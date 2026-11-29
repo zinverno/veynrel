@@ -675,21 +675,12 @@ export class PortraitView {
     const s = this.snapshot!,
       version = this.epoch,
       active = () => !this.disposed && this.epoch === version;
-    if (!detail.paths) {
-      const row = s.ranks.get(detail.key)!;
-      const metrics = parent.createDiv({ cls: "veynrel-portrait-metrics veynrel-portrait-detail-counts" });
-      for (const [label, value] of [[counts(), row.count], [docs(), row.docs]] as const) {
-        const metric = metrics.createDiv({ cls: "veynrel-portrait-card" });
-        metric.createEl("small", { text: label });
-        metric.createEl("strong", { text: fmt(value) });
-      }
-    }
-    const card = panel(parent, detail.paths ? tr("Members", "Участники") : tr("Contexts", "Контекст употребления"));
     const go = (p: number) => {
       detail.page = p;
       this.render();
     };
     if (detail.paths) {
+      const card = panel(parent, tr("Members", "Участники"));
       for (const path of detail.paths.slice(detail.page * pageSize, (detail.page + 1) * pageSize)) {
         const entry = s.files.get(path);
         button(
@@ -704,6 +695,14 @@ export class PortraitView {
       pager(card, detail.paths.length, detail.page, pageSize, go);
       return;
     }
+    const row = s.ranks.get(detail.key)!;
+    const metrics = parent.createDiv({ cls: "veynrel-portrait-metrics veynrel-portrait-detail-counts" });
+    for (const [label, value] of [[counts(), row.count], [docs(), row.docs]] as const) {
+      const metric = metrics.createDiv({ cls: "veynrel-portrait-card" });
+      metric.createEl("small", { text: label });
+      metric.createEl("strong", { text: fmt(value) });
+    }
+    const card = panel(parent, tr("Contexts", "Контекст употребления"));
     const reads = new Map<RecordEntry, Promise<string | undefined>>(),
       size = 8;
     for (const [i, hit] of occurrences(s, detail.key, detail.page * size, size).entries()) {
