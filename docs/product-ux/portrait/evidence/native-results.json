@@ -1,0 +1,878 @@
+{
+  "full": {
+    "source": {
+      "commit": "12a6f401ee56aa86ee93a038f10294a592057c4c",
+      "diffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scenario": "portrait-full",
+    "status": "PASS",
+    "assets": {
+      "main.js": "6cbbcbfcb9ec0e70bceac1655b18066dccec02bb7fc9212e090bc2a5538a2240",
+      "styles.css": "006cd2fa3a56e2d3d532bfdb890a0c2df26d19b1bbb87ba3e1920cb75b910bc5",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "versions": {
+      "obsidian": "1.13.7",
+      "electron": "43.6.0",
+      "chrome": "150.0.7871.250",
+      "plugin": "2.4.0"
+    },
+    "checks": [
+      "Native frame applies only to the disposable host",
+      "Settings and Refresh have separate hit targets",
+      "Cloud labels fit without intersections",
+      "390px portrait has no horizontal overflow, reduced motion active",
+      "Settings and Refresh have separate hit targets",
+      "Context Back restores list page, metric, focus and scroll",
+      "Manual corpus in native Obsidian gives 18 tokens, 8 forms, three analyzed files and one excluded",
+      "Explicit empty scope has zero eligible files and no fabricated words",
+      "Independent split starts idle",
+      "Popout has its own first-use route",
+      "Zero plugin Markdown writes and external network requests",
+      "Real editor selected the exact clicked term",
+      "Presentation controls read zero Markdown files",
+      "Popover, ring and chooser performed zero Markdown reads",
+      "Zero provider requests and zero observed renderer HTTP(S) requests",
+      "All Markdown byte-identical"
+    ],
+    "metadataWaitMs": 461,
+    "io": {
+      "read": 129,
+      "write": 2,
+      "process": 0,
+      "pluginRead": 125,
+      "pluginWrite": 0
+    },
+    "recording": {
+      "file": "journey.mp4",
+      "frames": 128,
+      "seconds": 15.226135969161987,
+      "source": "Native CDP frames and timestamps; main client area, no cuts"
+    },
+    "dom": {
+      "elements": 42,
+      "findings": 0
+    },
+    "process": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 34.531
+    },
+    "providerRequests": 0,
+    "rendererExternalRequests": 0,
+    "exceptions": [],
+    "markdownFilesCompared": 47,
+    "changedMarkdownPaths": []
+  },
+  "families": {
+    "source": {
+      "commit": "12a6f401ee56aa86ee93a038f10294a592057c4c",
+      "diffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scenario": "portrait-families",
+    "status": "PASS",
+    "assets": {
+      "main.js": "6cbbcbfcb9ec0e70bceac1655b18066dccec02bb7fc9212e090bc2a5538a2240",
+      "styles.css": "006cd2fa3a56e2d3d532bfdb890a0c2df26d19b1bbb87ba3e1920cb75b910bc5",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "versions": {
+      "obsidian": "1.13.7",
+      "electron": "43.6.0",
+      "chrome": "150.0.7871.250",
+      "plugin": "2.4.0"
+    },
+    "checks": [
+      "Native frame applies only to the disposable host",
+      "Existing family members projected into analyzed paths",
+      "Members are existing analyzed source paths",
+      "Zero provider requests and zero observed renderer HTTP(S) requests",
+      "All Markdown byte-identical"
+    ],
+    "metadataWaitMs": 690,
+    "recording": {
+      "file": "journey.mp4",
+      "frames": 52,
+      "seconds": 1.3985249996185303,
+      "source": "Native CDP frames and timestamps; main client area, no cuts"
+    },
+    "dom": {
+      "elements": 45,
+      "findings": 0
+    },
+    "process": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 4.231
+    },
+    "providerRequests": 0,
+    "rendererExternalRequests": 0,
+    "exceptions": [],
+    "markdownFilesCompared": 154,
+    "changedMarkdownPaths": [],
+    "familySource": {
+      "state": "ready",
+      "mapped": 153
+    }
+  },
+  "edges": {
+    "source": {
+      "commit": "12a6f401ee56aa86ee93a038f10294a592057c4c",
+      "diffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scenario": "portrait-edges",
+    "status": "PASS",
+    "assets": {
+      "main.js": "6cbbcbfcb9ec0e70bceac1655b18066dccec02bb7fc9212e090bc2a5538a2240",
+      "styles.css": "006cd2fa3a56e2d3d532bfdb890a0c2df26d19b1bbb87ba3e1920cb75b910bc5",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "versions": {
+      "obsidian": "1.13.7",
+      "electron": "43.6.0",
+      "chrome": "150.0.7871.250",
+      "plugin": "2.4.0"
+    },
+    "checks": [
+      "Native frame applies only to the disposable host",
+      "Service markers, reports and configured templates excluded",
+      "One long token wraps within its cloud",
+      "Missing metadata stays unknown",
+      "Zero provider requests and zero observed renderer HTTP(S) requests",
+      "All Markdown byte-identical"
+    ],
+    "metadataWaitMs": 9,
+    "recording": {
+      "file": "journey.mp4",
+      "frames": 11,
+      "seconds": 0.43125295639038086,
+      "source": "Native CDP frames and timestamps; main client area, no cuts"
+    },
+    "dom": {
+      "elements": 76,
+      "findings": 0
+    },
+    "process": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 2.824
+    },
+    "providerRequests": 0,
+    "rendererExternalRequests": 0,
+    "exceptions": [],
+    "markdownFilesCompared": 4,
+    "changedMarkdownPaths": []
+  },
+  "lifecycle": {
+    "source": {
+      "commit": "12a6f401ee56aa86ee93a038f10294a592057c4c",
+      "diffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scenario": "portrait-lifecycle",
+    "status": "PASS",
+    "assets": {
+      "main.js": "6cbbcbfcb9ec0e70bceac1655b18066dccec02bb7fc9212e090bc2a5538a2240",
+      "styles.css": "006cd2fa3a56e2d3d532bfdb890a0c2df26d19b1bbb87ba3e1920cb75b910bc5",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "versions": {
+      "obsidian": "1.13.7",
+      "electron": "43.6.0",
+      "chrome": "150.0.7871.250",
+      "plugin": "2.4.0"
+    },
+    "checks": [
+      "Native frame applies only to the disposable host",
+      "Candidate analyzes locally with no configured key",
+      "Late A generation did not publish over the later A selection",
+      "Rename removes the old contribution and revalidates one file",
+      "Delete removes contribution without opening remaining sources",
+      "Plugin disable releases the scanning view",
+      "Zero provider requests and zero observed renderer HTTP(S) requests",
+      "All Markdown byte-identical"
+    ],
+    "metadataWaitMs": 311,
+    "recording": {
+      "file": "journey.mp4",
+      "frames": 44,
+      "seconds": 1.873732089996338,
+      "source": "Native CDP frames and timestamps; main client area, no cuts"
+    },
+    "dom": {
+      "elements": 0,
+      "findings": 0
+    },
+    "process": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 4.928
+    },
+    "providerRequests": 0,
+    "rendererExternalRequests": 0,
+    "exceptions": [],
+    "markdownFilesCompared": 47,
+    "changedMarkdownPaths": []
+  },
+  "fresh": {
+    "source": {
+      "commit": "12a6f401ee56aa86ee93a038f10294a592057c4c",
+      "diffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scenario": "portrait-fresh",
+    "status": "PASS",
+    "assets": {
+      "main.js": "6cbbcbfcb9ec0e70bceac1655b18066dccec02bb7fc9212e090bc2a5538a2240",
+      "styles.css": "006cd2fa3a56e2d3d532bfdb890a0c2df26d19b1bbb87ba3e1920cb75b910bc5",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "versions": {
+      "obsidian": "1.13.7",
+      "electron": "43.6.0",
+      "chrome": "150.0.7871.250",
+      "plugin": "2.4.0"
+    },
+    "checks": [
+      "Native frame applies only to the disposable host",
+      "Candidate analyzes locally with no configured key",
+      "Zero provider requests and zero observed renderer HTTP(S) requests",
+      "All Markdown byte-identical"
+    ],
+    "metadataWaitMs": 304,
+    "recording": {
+      "file": "journey.mp4",
+      "frames": 28,
+      "seconds": 0.8242239952087402,
+      "source": "Native CDP frames and timestamps; main client area, no cuts"
+    },
+    "dom": {
+      "elements": 211,
+      "findings": 0
+    },
+    "process": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 3.324
+    },
+    "providerRequests": 0,
+    "rendererExternalRequests": 0,
+    "exceptions": [],
+    "markdownFilesCompared": 47,
+    "changedMarkdownPaths": []
+  },
+  "upgrade": {
+    "source": {
+      "commit": "12a6f401ee56aa86ee93a038f10294a592057c4c",
+      "diffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scenario": "portrait-upgrade",
+    "status": "PASS",
+    "assets": {
+      "main.js": "6cbbcbfcb9ec0e70bceac1655b18066dccec02bb7fc9212e090bc2a5538a2240",
+      "styles.css": "006cd2fa3a56e2d3d532bfdb890a0c2df26d19b1bbb87ba3e1920cb75b910bc5",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "versions": {
+      "obsidian": "1.13.7",
+      "electron": "43.6.0",
+      "chrome": "150.0.7871.250",
+      "plugin": "2.4.0"
+    },
+    "checks": [
+      "Published build loaded before upgrade",
+      "Loading the upgrade preserves published synthetic settings bytes",
+      "Native frame applies only to the disposable host",
+      "Candidate analyzes locally with no configured key",
+      "Zero provider requests and zero observed renderer HTTP(S) requests",
+      "All Markdown byte-identical"
+    ],
+    "metadataWaitMs": 376,
+    "upgrade": {
+      "published": "2.4.0",
+      "assets": {
+        "main.js": "71315bb01e5c0b004656b3a81ee622150f5bd656f63618ff7b5b153d1d05652d",
+        "styles.css": "8a3830bc7fd836989e233055c8d30351ee6ea393f9612795115884c11d37b945",
+        "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+      },
+      "previousDataSha256": "10799191b63c14abdd7a02720621365f3dd188638497cd39d84c05f1c90db72d"
+    },
+    "recording": {
+      "file": "journey.mp4",
+      "frames": 25,
+      "seconds": 0.7108159065246582,
+      "source": "Native CDP frames and timestamps; main client area, no cuts"
+    },
+    "dom": {
+      "elements": 211,
+      "findings": 0
+    },
+    "process": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 3.273
+    },
+    "providerRequests": 0,
+    "rendererExternalRequests": 0,
+    "exceptions": [],
+    "markdownFilesCompared": 47,
+    "changedMarkdownPaths": []
+  },
+  "theme": {
+    "source": {
+      "commit": "12a6f401ee56aa86ee93a038f10294a592057c4c",
+      "diffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scenario": "portrait-theme",
+    "status": "PASS",
+    "assets": {
+      "main.js": "6cbbcbfcb9ec0e70bceac1655b18066dccec02bb7fc9212e090bc2a5538a2240",
+      "styles.css": "006cd2fa3a56e2d3d532bfdb890a0c2df26d19b1bbb87ba3e1920cb75b910bc5",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "versions": {
+      "obsidian": "1.13.7",
+      "electron": "43.6.0",
+      "chrome": "150.0.7871.250",
+      "plugin": "2.4.0"
+    },
+    "checks": [
+      "Actual installed Minimal theme is active",
+      "Native frame applies only to the disposable host",
+      "Candidate analyzes locally with no configured key",
+      "Zero provider requests and zero observed renderer HTTP(S) requests",
+      "All Markdown byte-identical"
+    ],
+    "metadataWaitMs": 313,
+    "recording": {
+      "file": "journey.mp4",
+      "frames": 24,
+      "seconds": 0.7646009922027588,
+      "source": "Native CDP frames and timestamps; main client area, no cuts"
+    },
+    "dom": {
+      "elements": 211,
+      "findings": 0
+    },
+    "communityTheme": {
+      "name": "Minimal",
+      "cssSha256": "9710f2d7cedadf668e61fafd42b3a9fc939026a2458b609d559fd99686feaef3",
+      "source": {
+        "repository": "kepano/obsidian-minimal",
+        "commit": "6d260b4e0ce60e9563b2d9a268310b88934d0384"
+      }
+    },
+    "process": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 3.526
+    },
+    "providerRequests": 0,
+    "rendererExternalRequests": 0,
+    "exceptions": [],
+    "markdownFilesCompared": 47,
+    "changedMarkdownPaths": []
+  },
+  "1000": {
+    "source": {
+      "commit": "1e722ffc69e4f3cfadb26d470a3506cd5735b9b3",
+      "diffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scenario": "portrait-1000",
+    "status": "PASS",
+    "assets": {
+      "main.js": "6cbbcbfcb9ec0e70bceac1655b18066dccec02bb7fc9212e090bc2a5538a2240",
+      "styles.css": "006cd2fa3a56e2d3d532bfdb890a0c2df26d19b1bbb87ba3e1920cb75b910bc5",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "versions": {
+      "obsidian": "1.13.7",
+      "electron": "43.6.0",
+      "chrome": "150.0.7871.250",
+      "plugin": "2.4.0"
+    },
+    "checks": [
+      "Native frame applies only to the disposable host",
+      "Native cold, warm, changed-file and cancellation measurements",
+      "Zero provider requests and zero observed renderer HTTP(S) requests",
+      "All Markdown byte-identical"
+    ],
+    "performance": {
+      "cold": {
+        "indicatorMs": 20.099999994039536,
+        "wallMs": 434.79999999701977,
+        "maxTickGapMs": 34.70000000298023,
+        "sampledPeakHeapBytes": 75696416,
+        "dom": 174,
+        "reads": 1000,
+        "files": 1000,
+        "words": 35001,
+        "state": "ready"
+      },
+      "warm": {
+        "indicatorMs": 1.0999999940395355,
+        "wallMs": 20.299999997019768,
+        "maxTickGapMs": 20,
+        "sampledPeakHeapBytes": 79371806,
+        "dom": 174,
+        "reads": 0,
+        "files": 1000,
+        "words": 35001,
+        "state": "ready"
+      },
+      "changed": {
+        "indicatorMs": 1.199999988079071,
+        "wallMs": 20.69999998807907,
+        "maxTickGapMs": 12.299999997019768,
+        "sampledPeakHeapBytes": 54310270,
+        "dom": 176,
+        "reads": 1,
+        "files": 1000,
+        "words": 35003,
+        "state": "ready"
+      },
+      "cancelMs": 0.5
+    },
+    "metadataWaitMs": 2800,
+    "recording": {
+      "file": "journey.mp4",
+      "frames": 167,
+      "seconds": 4.015521049499512,
+      "source": "Native CDP frames and timestamps; main client area, no cuts"
+    },
+    "dom": {
+      "elements": 46,
+      "findings": 0
+    },
+    "process": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 7.087
+    },
+    "providerRequests": 0,
+    "rendererExternalRequests": 0,
+    "exceptions": [],
+    "markdownFilesCompared": 1000,
+    "changedMarkdownPaths": []
+  },
+  "5000": {
+    "source": {
+      "commit": "1e722ffc69e4f3cfadb26d470a3506cd5735b9b3",
+      "diffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scenario": "portrait-5000",
+    "status": "PASS",
+    "assets": {
+      "main.js": "6cbbcbfcb9ec0e70bceac1655b18066dccec02bb7fc9212e090bc2a5538a2240",
+      "styles.css": "006cd2fa3a56e2d3d532bfdb890a0c2df26d19b1bbb87ba3e1920cb75b910bc5",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "versions": {
+      "obsidian": "1.13.7",
+      "electron": "43.6.0",
+      "chrome": "150.0.7871.250",
+      "plugin": "2.4.0"
+    },
+    "checks": [
+      "Native frame applies only to the disposable host",
+      "Native cold, warm, changed-file and cancellation measurements",
+      "Zero provider requests and zero observed renderer HTTP(S) requests",
+      "All Markdown byte-identical"
+    ],
+    "performance": {
+      "cold": {
+        "indicatorMs": 8.400000005960464,
+        "wallMs": 1838.7000000029802,
+        "maxTickGapMs": 30.399999991059303,
+        "sampledPeakHeapBytes": 94992009,
+        "dom": 174,
+        "reads": 5000,
+        "files": 5000,
+        "words": 75001,
+        "state": "ready"
+      },
+      "warm": {
+        "indicatorMs": 1.1000000089406967,
+        "wallMs": 47.1000000089407,
+        "maxTickGapMs": 24.30000001192093,
+        "sampledPeakHeapBytes": 83774489,
+        "dom": 174,
+        "reads": 0,
+        "files": 5000,
+        "words": 75001,
+        "state": "ready"
+      },
+      "changed": {
+        "indicatorMs": 1.5,
+        "wallMs": 58.79999999701977,
+        "maxTickGapMs": 24.399999991059303,
+        "sampledPeakHeapBytes": 97351238,
+        "dom": 176,
+        "reads": 1,
+        "files": 5000,
+        "words": 75003,
+        "state": "ready"
+      },
+      "cancelMs": 0.30000001192092896
+    },
+    "metadataWaitMs": 11817,
+    "recording": {
+      "file": "journey.mp4",
+      "frames": 830,
+      "seconds": 14.600856065750122,
+      "source": "Native CDP frames and timestamps; main client area, no cuts"
+    },
+    "dom": {
+      "elements": 46,
+      "findings": 0
+    },
+    "process": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 19.868
+    },
+    "providerRequests": 0,
+    "rendererExternalRequests": 0,
+    "exceptions": [],
+    "markdownFilesCompared": 5000,
+    "changedMarkdownPaths": []
+  },
+  "10000": {
+    "source": {
+      "commit": "1e722ffc69e4f3cfadb26d470a3506cd5735b9b3",
+      "diffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scenario": "portrait-10000",
+    "status": "PASS",
+    "assets": {
+      "main.js": "6cbbcbfcb9ec0e70bceac1655b18066dccec02bb7fc9212e090bc2a5538a2240",
+      "styles.css": "006cd2fa3a56e2d3d532bfdb890a0c2df26d19b1bbb87ba3e1920cb75b910bc5",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "versions": {
+      "obsidian": "1.13.7",
+      "electron": "43.6.0",
+      "chrome": "150.0.7871.250",
+      "plugin": "2.4.0"
+    },
+    "checks": [
+      "Native frame applies only to the disposable host",
+      "Native cold, warm, changed-file and cancellation measurements",
+      "Zero provider requests and zero observed renderer HTTP(S) requests",
+      "All Markdown byte-identical"
+    ],
+    "performance": {
+      "cold": {
+        "indicatorMs": 25,
+        "wallMs": 3249.9000000059605,
+        "maxTickGapMs": 33.70000000298023,
+        "sampledPeakHeapBytes": 129461110,
+        "dom": 174,
+        "reads": 10000,
+        "files": 10000,
+        "words": 125001,
+        "state": "ready"
+      },
+      "warm": {
+        "indicatorMs": 3.0999999940395355,
+        "wallMs": 107.20000000298023,
+        "maxTickGapMs": 26.299999997019768,
+        "sampledPeakHeapBytes": 127984361,
+        "dom": 174,
+        "reads": 0,
+        "files": 10000,
+        "words": 125001,
+        "state": "ready"
+      },
+      "changed": {
+        "indicatorMs": 1.2000000029802322,
+        "wallMs": 85.90000000596046,
+        "maxTickGapMs": 24.100000008940697,
+        "sampledPeakHeapBytes": 142976463,
+        "dom": 176,
+        "reads": 1,
+        "files": 10000,
+        "words": 125003,
+        "state": "ready"
+      },
+      "cancelMs": 0.4000000059604645
+    },
+    "metadataWaitMs": 17322,
+    "recording": {
+      "file": "journey.mp4",
+      "frames": 969,
+      "seconds": 21.609690189361572,
+      "source": "Native CDP frames and timestamps; main client area, no cuts"
+    },
+    "dom": {
+      "elements": 46,
+      "findings": 0
+    },
+    "process": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 28.034
+    },
+    "providerRequests": 0,
+    "rendererExternalRequests": 0,
+    "exceptions": [],
+    "markdownFilesCompared": 10000,
+    "changedMarkdownPaths": []
+  },
+  "r05": {
+    "scenario": "r05-local-link-native-v1",
+    "status": "PASS",
+    "assets": {
+      "main.js": "6cbbcbfcb9ec0e70bceac1655b18066dccec02bb7fc9212e090bc2a5538a2240",
+      "styles.css": "006cd2fa3a56e2d3d532bfdb890a0c2df26d19b1bbb87ba3e1920cb75b910bc5",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "versions": {
+      "obsidian": "1.13.7",
+      "electron": "43.6.0",
+      "chrome": "150.0.7871.250",
+      "plugin": "2.4.0"
+    },
+    "checks": [
+      "Passive Workspace and Findings navigation does not scan, read Markdown or write",
+      "Check exposes bounded evidence-backed findings",
+      "Selected Workspace folder is one; the explicitly shown pair may include an external target",
+      "Real pair retains exact homonym paths and saved source context",
+      "No note writes before separate Apply confirmation",
+      "Explicit Apply adds only the full-path link; target, diary, YAML, CRLF, Unicode and unrelated notes preserved",
+      "Separate Undo restores every original Markdown byte",
+      "Returning retains originating finding and route",
+      "Native split buffer contains an unsaved test edit",
+      "Affected open split editor refuses write consent",
+      "en/dark/390px local plan uses native theme without horizontal overflow",
+      "en/dark: keyboard focus remains in local plan",
+      "en/light/390px local plan uses native theme without horizontal overflow",
+      "en/light: keyboard focus remains in local plan",
+      "ru/dark/390px local plan uses native theme without horizontal overflow",
+      "ru/dark: keyboard focus remains in local plan",
+      "ru/light/390px local plan uses native theme without horizontal overflow",
+      "ru/light: keyboard focus remains in local plan",
+      "Real popout owns local-plan document and focus",
+      "Focus returns to main after popout close",
+      "BOM stripped by native Vault.read refuses preparation before a new journal or Markdown write",
+      "Finding dismissal survives a repeated local scan without Markdown changes",
+      "Zero model requests and unhandled exceptions; all original files byte-identical at finish"
+    ],
+    "io": {
+      "reads": 72,
+      "writes": 4,
+      "creates": 0,
+      "metadata": 89,
+      "enumerations": 6,
+      "models": 0,
+      "adapterWrites": 26,
+      "phase": "dismiss-and-rescan"
+    },
+    "recording": {
+      "file": "journey.mp4",
+      "encodedSeconds": 11.3,
+      "frames": 56,
+      "seconds": 10.928797960281372,
+      "source": "Native CDP frames and timestamps; main client area, no cuts"
+    },
+    "process": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 21.434
+    },
+    "providerRequests": 0,
+    "rendererExternalRequests": 0,
+    "exceptions": [],
+    "markdownFilesCompared": 7,
+    "changedMarkdownPaths": []
+  },
+  "semantic-full": {
+    "source": {
+      "commit": "12a6f401ee56aa86ee93a038f10294a592057c4c",
+      "diffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scenario": "semantic-floating-full",
+    "status": "PASS",
+    "assets": {
+      "main.js": "6cbbcbfcb9ec0e70bceac1655b18066dccec02bb7fc9212e090bc2a5538a2240",
+      "styles.css": "006cd2fa3a56e2d3d532bfdb890a0c2df26d19b1bbb87ba3e1920cb75b910bc5",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "versions": {
+      "obsidian": "1.13.7",
+      "electron": "43.6.0",
+      "chrome": "150.0.7871.250",
+      "plugin": "2.4.0"
+    },
+    "checks": [
+      "Native frame applies only to the disposable host",
+      "No-index retains neighborhood intent and source choice",
+      "Setup returns to the original intent",
+      "map keeps its own first surface",
+      "Unloaded map shows its compact empty state",
+      "Loaded map restores its graph layout",
+      "map narrow has no overflow",
+      "families keeps its own first surface",
+      "Family displays member paths from the stored index",
+      "Family opens its existing map context",
+      "Family Back restores selected membership",
+      "families narrow has no overflow",
+      "pair keeps its own first surface",
+      "Pair mounts the existing review without model requests",
+      "pair narrow has no overflow",
+      "neighborhood keeps its own first surface",
+      "neighborhood requires an explicit source",
+      "neighborhood choose does not compute",
+      "Neighborhood shows indexed fragment text and line evidence",
+      "neighborhood narrow has no overflow",
+      "opportunities keeps its own first surface",
+      "opportunities narrow has no overflow",
+      "focus keeps its own first surface",
+      "focus requires an explicit source",
+      "focus choose does not compute",
+      "Focus computes every eligible document and displays a page",
+      "Full global result is accessible beyond the first page",
+      "focus narrow has no overflow",
+      "similar keeps its own first surface",
+      "similar requires an explicit source",
+      "similar choose does not compute",
+      "Similar notes shows ranked document rows with a separate fragments action",
+      "similar narrow has no overflow",
+      "map keeps its own first surface",
+      "Loaded map restores its graph layout",
+      "map narrow has no overflow",
+      "families keeps its own first surface",
+      "Family displays member paths from the stored index",
+      "Family opens its existing map context",
+      "Family Back restores selected membership",
+      "families narrow has no overflow",
+      "pair keeps its own first surface",
+      "Pair mounts the existing review without model requests",
+      "pair narrow has no overflow",
+      "neighborhood keeps its own first surface",
+      "neighborhood requires an explicit source",
+      "neighborhood choose does not compute",
+      "Neighborhood shows indexed fragment text and line evidence",
+      "neighborhood narrow has no overflow",
+      "opportunities keeps its own first surface",
+      "opportunities narrow has no overflow",
+      "focus keeps its own first surface",
+      "focus requires an explicit source",
+      "focus choose does not compute",
+      "Focus computes every eligible document and displays a page",
+      "Full global result is accessible beyond the first page",
+      "focus narrow has no overflow",
+      "similar keeps its own first surface",
+      "similar requires an explicit source",
+      "similar choose does not compute",
+      "Similar notes shows ranked document rows with a separate fragments action",
+      "similar narrow has no overflow",
+      "Explore explicitly changes the source",
+      "Back restores indexed fragments and source",
+      "Late A preparation cannot load into selected B",
+      "Rename retains exact old source and intent",
+      "Pair decision returns to selected opportunity and durable owner",
+      "Missing metadata remains unclassified",
+      "Changing scope invalidates late preparation and keeps requested paths",
+      "Split shows its own explicit A/B selector",
+      "Closing a view leaves shared topology ready",
+      "Popout route owns its explicit pair selector",
+      "Popout Back returns to its hub",
+      "Floating is OFF by default",
+      "Expand retains exact selection and sends nothing",
+      "Drag preserves selection and starts no action",
+      "Pointer cancel leaves no drag or action",
+      "Consent is passive and hides the panel",
+      "Real response is previewed without a live write",
+      "Apply changes only the captured selection",
+      "One native Undo restores the entire original",
+      "Style native Redo reapplies the exact range",
+      "Escape closes only modal and restores origin",
+      "Settings change before consent removes Generate",
+      "Closed modal controls cannot submit a new consent",
+      "Recall inserts and updates its existing queue",
+      "Recall native Undo restores original",
+      "Recall native Redo restores generated cards",
+      "Style cancel leaves original recoverable",
+      "Style source blocks late Apply",
+      "Style source leaves original recoverable",
+      "Style provider blocks late Apply",
+      "Style provider leaves original recoverable",
+      "Style switch blocks late Apply",
+      "Switch never writes old response into B",
+      "Style switch leaves original recoverable",
+      "Actual buffered timeout leaves source untouched",
+      "Recall cancel refuses the late response and preserves the queue",
+      "Recall provider refuses the late response and preserves the queue",
+      "Recall provider-cycle refuses the late response and preserves the queue",
+      "Recall tuning-cycle refuses the late response and preserves the queue",
+      "Recall source refuses the late response and preserves the queue",
+      "Provider error is safe and does not write",
+      "Source changed at Apply refuses the transaction",
+      "No selection is explicitly whole-note",
+      "Whole-note Apply has native Undo",
+      "Whole Markdown preserves YAML links code and Unicode",
+      "Protected whole-note native Undo",
+      "Tag explanation identifies whole exact file",
+      "R05 open-editor refusal stays under the existing owner",
+      "Atomization receives exact whole file",
+      "Search opens passively without submitting selection",
+      "Split shows the actual B source",
+      "Non-Markdown disables all source actions",
+      "Popout modal is in the source document and panel is inert",
+      "Popout Escape restores exact originating control",
+      "Closing pending Style popout preserves main source",
+      "Recall consent belongs to the popout source",
+      "Closing pending Recall popout preserves main and original popout note",
+      "Closing popout preserves one main toolbar",
+      "Floating stays inside 390px viewport",
+      "Panel fits central workspace below tabs and above status bar",
+      "Zoom clamps the toolbar",
+      "Reduced motion disables expansion animation",
+      "Escape collapses the toolbar",
+      "Disable/re-enable has one instance",
+      "Toolbar en/dark/1100 fits",
+      "Toolbar en/dark/390 fits",
+      "Toolbar en/light/1100 fits",
+      "Toolbar en/light/390 fits",
+      "Toolbar ru/dark/1100 fits",
+      "Toolbar ru/dark/390 fits",
+      "Toolbar ru/light/1100 fits",
+      "Toolbar ru/light/390 fits",
+      "Unload removes roots and blocks late pending writes",
+      "Reload restores only bounded position and enabled flag",
+      "Actual process restart restores bounded position and one root",
+      "All Markdown byte-identical"
+    ],
+    "recording": {
+      "file": "journey.mp4",
+      "frames": 985,
+      "seconds": 79.4288899898529,
+      "source": "Native CDP frames and timestamps; main client area, no cuts"
+    },
+    "dom": {
+      "elements": 0,
+      "findings": 0
+    },
+    "process": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 93.347
+    },
+    "providerRequests": 28,
+    "rendererExternalRequests": 0,
+    "exceptions": [],
+    "markdownFilesCompared": 154,
+    "changedMarkdownPaths": []
+  }
+}
