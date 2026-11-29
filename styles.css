@@ -3699,6 +3699,9 @@
 .veynrel-semantic-scenario > .veynrel-connections > h2 { display: none; }
 
 /* Scoped to the native workspace leaf, including split panes and popouts. */
+.veynrel-health-view .veynrel-workspace[data-page="portrait"] .veynrel-topbar { inset-block-start: 18px; }
+.veynrel-portrait > button { justify-self: start; }
+.veynrel-portrait-metrics.veynrel-portrait-detail-counts { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .veynrel-portrait { container-type: inline-size; display: grid; gap: var(--size-4-3); min-width: 0; color: var(--text-normal); }
 .veynrel-portrait h1, .veynrel-portrait h2, .veynrel-portrait h3, .veynrel-portrait p { margin: 0; }
 .veynrel-portrait h1 { font-size: var(--h1-size); line-height: 1.15; }

@@ -224,6 +224,7 @@ export async function runPortrait({
   await key("Enter", "Enter", 13, "\r");
   await wait("!!document.querySelector('.modal-container .modal')");
   await shot("ring-explanation", main, true);
+  await pause(1000);
   await key("Escape", "Escape", 27);
   await click("tool-chooser");
   await wait("!!document.querySelector('.prompt-input')");
@@ -233,8 +234,12 @@ export async function runPortrait({
   await ev("document.querySelector('.veynrel-tool-explanation button.mod-cta').click();void 0");
   await state("idle");
   await shot("first-use");
+  await pause(1000);
   assert.equal(await ev("uxIO.pluginRead"), initial);
   await scan();
+  const headerClear = () => pass("Settings and Refresh have separate hit targets",
+    "(()=>{const a=hv.contentEl.querySelector('.veynrel-topbar summary').getBoundingClientRect(),b=hv.contentEl.querySelector('[data-health-action=portrait-scan]').getBoundingClientRect();return a.bottom<=b.top||b.bottom<=a.top||a.right<=b.left||b.right<=a.left})()");
+  await headerClear();
   await shot("summary-dark");
   await ev("hv.contentEl.scrollTop=hv.contentEl.scrollHeight;void 0");
   await shot("summary-lower");
@@ -249,11 +254,13 @@ export async function runPortrait({
   await action("cloud-0");
   await wait("!!document.querySelector('[data-health-action=portrait-open-0]')");
   await shot("word-context");
+  await pause(1000);
   const term = await ev("hv.portrait.detail.key");
   await action("open-0");
   await wait("app.workspace.activeLeaf.view.getViewType()==='markdown'&&!!app.workspace.activeEditor?.editor?.getSelection()");
   assert.equal((await ev("app.workspace.activeEditor.editor.getSelection()")).toLowerCase().normalize("NFC"), term);
   await shot("verified-source", main, true);
+  await pause(1000);
   const tab = await ev("(()=>{const r=hv.leaf.tabHeaderEl.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");
   for (const type of ["mousePressed", "mouseReleased"])
     await main.send("Input.dispatchMouseEvent", { type, ...tab, button: "left", clickCount: 1 });
@@ -261,17 +268,20 @@ export async function runPortrait({
   await action("back");
   await action("filters");
   await shot("filters");
+  await pause(1000);
   await action("filters");
   await action("phrases");
   await shot("phrases");
   await action("phrases-row-0");
   await wait("!!document.querySelector('[data-health-action=portrait-open-0]')");
   await shot("phrase-context");
+  await pause(1000);
   await action("back");
   await action("topics");
   await shot("topics-no-index");
   await ev("document.querySelector('[data-group=tags] button').click();void 0");
   await shot("topic-members");
+  await pause(1000);
   await action("back");
   await stopVideo();
   const reads = await ev("uxIO.pluginRead");
@@ -289,6 +299,7 @@ export async function runPortrait({
     "390px portrait has no horizontal overflow, reduced motion active",
     "hv.contentEl.scrollWidth<=hv.contentEl.clientWidth+1&&matchMedia('(prefers-reduced-motion:reduce)').matches"
   );
+  await headerClear();
   await shot("summary-390");
   await ev("document.querySelector('.veynrel-portrait-cloud').scrollIntoView({block:'center'});void 0");
   await shot("cloud-390");
