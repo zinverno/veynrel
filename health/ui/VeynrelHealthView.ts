@@ -75,6 +75,8 @@ import type { SemanticNeighborhoodPort } from "../semanticNeighborhoodPort";
 import { renderSemanticNeighborhood, neighborhoodStatus } from "./renderSemanticNeighborhood";
 import type { SemanticNeighborhoodViewState } from "./renderSemanticNeighborhood";
 
+import { PortraitView } from "../portrait/portraitView";
+
 export class VeynrelHealthView extends ItemView {
   // One transient review surface per plugin owner, including duplicated workspace tabs.
   private static readonly recallViews = new WeakMap<RecallProductPort, VeynrelHealthView>();
@@ -115,6 +117,7 @@ export class VeynrelHealthView extends ItemView {
   private restoreRouteContext?: string;
   private areaIndex?: VaultScopeIndex;
   private workbench?: ReviewListView;
+  private portrait?: PortraitView;
   private scenario?: SemanticScenarioView;
   private scenarioEntry?: SemanticEntry;
   private scenarioRevision = -1;
@@ -217,6 +220,7 @@ export class VeynrelHealthView extends ItemView {
   }
 
   async onClose(): Promise<void> {
+    this.portrait?.dispose(); this.portrait = undefined;
     this.scenario?.dispose(); this.scenario = undefined; this.scenarioEntry = undefined; this.semanticReturn = undefined;
     this.workbench?.dispose(); this.workbench = undefined; this.shellMain = undefined;
     this.searchQuery.value = ""; this.toolSelection = {};
@@ -276,6 +280,7 @@ export class VeynrelHealthView extends ItemView {
     const choose = (profile: VaultProfile): void => { void this.savePreferences({ profile, profileChosen: true }); };
     const normal = !model.recovery && !state.recovering;
     if (!normal && this.route.page === "recall") this.leaveRecall();
+    if (!normal && this.portrait) { this.portrait.dispose(); this.portrait = undefined; }
     if (!normal) this.route = { page: "home" };
     if (!normal) { this.connectSetup = undefined; this.connectConfirmation = undefined; this.semanticSetup = undefined; this.deepSetup = undefined; this.knowledgeConfirmation = undefined; }
     // A newer scan/mutation or a dominant recovery/onboarding surface ends the failed interaction.
@@ -309,6 +314,9 @@ export class VeynrelHealthView extends ItemView {
     }
     if (normal && this.route.page === "semantic-scenario" && this.scenarioEntry === this.route.entry && this.scenarioRevision === this.scopeRevision && this.scenario && main.contains(this.scenario.element)) {
       this.scenario.update(); return;
+    }
+    if (normal && this.route.page === "portrait" && this.portrait && main.contains(this.portrait.element)) {
+      this.portrait.updateProfile(state.preferences.profile); return;
     }
     main.empty();
     const feedback = main.createDiv({ cls: "veynrel-workspace-message", attr: { "data-workspace-message": "true" } });
@@ -421,6 +429,10 @@ export class VeynrelHealthView extends ItemView {
       this.cleanupTopology = renderTopology(surface, this.topology, this.topologyView, {
         back: () => this.navigate({ page: "discover" }), openNote: (path) => { void this.openNote(path); },
       });
+    } else if (normal && this.route.page === "portrait") {
+      if (!this.portrait) this.portrait = new PortraitView(this.app, surface, this.contentEl, scope, state.preferences.profile,
+        () => (this.scenarioRevision === this.scopeRevision ? this.scenario?.data.semantic : undefined) ?? this.globalMap, () => this.navigate({ page: "semantic" }), () => this.tools.portraitRegistryPath?.());
+      else { surface.appendChild(this.portrait.element); this.portrait.updateProfile(state.preferences.profile); }
     } else if (normal && this.route.page === "tools") {
       const route = this.route;
       renderTools(surface, toolsViewModel(), (action) => { void this.launchTool(action, route); }, (page) => this.navigate({ page }), this.toolSelection, this.app);
@@ -693,6 +705,7 @@ export class VeynrelHealthView extends ItemView {
   }
 
   /** Transient product navigation only; never persisted and never starts analysis. */
+  openPortrait(): void { this.navigate({ page: "portrait" }); }
   openReviewVault(): void { this.navigate({ page: "discover" }); }
 
   private semanticScope(): SemanticMapScope {
@@ -733,7 +746,8 @@ export class VeynrelHealthView extends ItemView {
     this.knowledgeConfirmation = undefined;
     this.connectSetup = undefined; this.connectConfirmation = undefined; this.connectResult = undefined;
     this.scopeAcknowledged = acknowledgeScope; this.pendingTool = undefined; this.shellState.menuOpen = false;
-    this.toolSelection = {};
+    if (this.route.page === "portrait" && route.page !== "portrait") { this.portrait?.dispose(); this.portrait = undefined; }
+    this.toolSelection = route.page === "tools" && this.route.page === "portrait" ? { selected: "tools-portrait" } : {};
     this.route = route; this.expandedPaths = context?.paths ?? false; this.expandedSnooze = context?.snooze ?? false;
     this.changingProfile = false; this.navigationMessage = undefined;
     this.findingMutationErrorRoute = undefined;
