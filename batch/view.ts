@@ -122,6 +122,7 @@ class BatchRunView {
   private plan?: Plan;
   private chosenActions = new Map<number, Action>();
   private page = 0;
+  private historyPosition = { page: 0, search: "", id: "" };
   private returnFile?: number;
   private filter = "";
   private search = "";
@@ -254,8 +255,8 @@ class BatchRunView {
     const v = ++this.version;
     this.screen = "history";
     if (reset) {
-      this.page = 0;
-      this.search = "";
+      this.page = this.historyPosition.page;
+      this.search = this.historyPosition.search;
       this.job = undefined;
     }
     const b = this.frame(l("История запусков", "Run history"), this.close);
@@ -294,7 +295,17 @@ class BatchRunView {
             try {
               const h = await this.owner.ledger.header(id);
               name = runName(h.op, h.supplement);
-              detail = h.done + " / " + h.files + " · " + date(h.at);
+              const status =
+                this.owner.active?.id === id
+                  ? l("Выполняется", "Running")
+                  : h.done === h.files
+                    ? word("done")
+                    : h.stop
+                      ? l("Приостановлен", "Stopped")
+                      : l("Не завершён", "Unfinished");
+              detail = [status, h.done + " / " + h.files, date(h.at)].join(
+                " · ",
+              );
             } catch {
               name = l("Ошибка журнала", "Damaged journal");
               detail = id;
@@ -310,14 +321,28 @@ class BatchRunView {
           button(
             row,
             l("Открыть", "Open"),
-            () => void this.detail(id),
+            () => {
+              this.historyPosition = {
+                page: this.page,
+                search: this.search,
+                id,
+              };
+              void this.detail(id);
+            },
             "chevron-right",
-          );
+          ).dataset.batchJob = id;
         }
         this.pager(table, matches.length, () => void render());
       };
       this.find(filters, () => void render());
       await render();
+      if (this.historyPosition.id && this.screen === "history") {
+        table
+          .querySelector<HTMLElement>(
+            '[data-batch-job="' + this.historyPosition.id + '"]',
+          )
+          ?.focus();
+      }
       b.createEl("small", {
         text: l(
           "Старые отчёты Batch остаются обычными Markdown-файлами.",
@@ -381,8 +406,31 @@ class BatchRunView {
       r = job.manifest.recipe;
     const summary = b.createDiv({ cls: "rb-panel" }),
       bar = summary.createDiv({ cls: "rb-bar" });
+    const groups = [
+      [
+        "done",
+        l("Готово", "Completed"),
+        states.filter((s) => s === "done").length,
+      ],
+      [
+        "pending",
+        l("Осталось", "Unfinished"),
+        states.filter((s) => s === "new" || s === "repeat").length,
+      ],
+      [
+        "local",
+        l("Локальные действия", "Local actions"),
+        states.filter((s) => ["import", "apply", "verify"].includes(s)).length,
+      ],
+      [
+        "review",
+        l("Требуют проверки", "Need review"),
+        states.filter((s) => s === "changed" || s === "unknown").length,
+      ],
+    ] as const;
+    const completed = groups[0][2];
     bar.createEl("h3", {
-      text: l("Завершено", "Completed") + " " + h.done + " / " + h.files,
+      text: l("Завершено", "Completed") + " " + completed + " / " + h.files,
     });
     const active =
       this.owner.active?.id === h.id ? this.owner.active : undefined;
@@ -416,30 +464,25 @@ class BatchRunView {
         "play",
         true,
       );
-    summary.createEl("progress", {
+    const progress = summary.createDiv({
+      cls: "rb-progress",
       attr: {
-        max: String(h.files),
-        value: String(h.done),
+        role: "progressbar",
+        "aria-valuemin": "0",
+        "aria-valuemax": String(h.files),
+        "aria-valuenow": String(completed),
         "aria-label": l("Завершено", "Completed"),
+        "aria-valuetext": groups
+          .map(([, name, count]) => name + " " + count)
+          .join(", "),
       },
     });
-
     const metrics = b.createDiv({ cls: "rb-metrics" });
-    for (const [name, count] of [
-      [l("Готово", "Completed"), states.filter((s) => s === "done").length],
-      [
-        l("Осталось", "Unfinished"),
-        states.filter((s) => s === "new" || s === "repeat").length,
-      ],
-      [
-        l("Локальные действия", "Local actions"),
-        states.filter((s) => ["import", "apply", "verify"].includes(s)).length,
-      ],
-      [
-        l("Требуют проверки", "Need review"),
-        states.filter((s) => ["changed", "unknown"].includes(s)).length,
-      ],
-    ] as const) {
+    for (const [kind, name, count] of groups) {
+      if (count) {
+        const segment = progress.createSpan({ cls: "rb-progress-" + kind });
+        segment.setCssProps({ "--rb-count": String(count) });
+      }
       const cell = metrics.createDiv({ cls: "rb-panel" });
       cell.createEl("small", { text: name });
       cell.createEl("strong", { text: String(count) });
@@ -536,9 +579,12 @@ class BatchRunView {
         const row = table.createDiv({ cls: "rb-row" });
         row.createSpan({ text: file.path });
         row.createSpan({
-          text: ["no-new", "unchanged"].includes(lastEvent(job.rows[i])?.phase)
-            ? phaseName(lastEvent(job.rows[i]).phase)
-            : word(states[i]),
+          text:
+            states[i] === "repeat" ||
+            (states[i] === "done" &&
+              ["no-new", "unchanged"].includes(lastEvent(job.rows[i])?.phase))
+              ? phaseName(lastEvent(job.rows[i]).phase)
+              : word(states[i]),
         });
         button(
           row,
@@ -762,6 +808,24 @@ class BatchRunView {
         },
       );
     const counts = b.createEl("h3", { text: this.counts() });
+    if (this.job) {
+      const completed = p.choices.filter(
+        (choice) => choice.state === "done",
+      ).length;
+      const blocked = p.choices.filter(
+        (choice) => choice.state === "changed" || choice.state === "unknown",
+      ).length;
+      b.createEl("small", {
+        text:
+          l("Завершены и исключены", "Completed and excluded") +
+          " " +
+          completed +
+          " · " +
+          l("Требуют проверки", "Need review") +
+          " " +
+          blocked,
+      });
+    }
     const render = () => {
       this.planView();
     };

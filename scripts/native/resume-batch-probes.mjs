@@ -64,13 +64,18 @@ export async function runBatchProbes({
     assert.equal(passive.writes, 0);
     assert(passive.dom < 480);
     await ev("window.openAt=performance.now();void 0");
-    await click("Open");
+    await ev("document.querySelector('[data-batch-job]').click();void 0");
     await w("!!document.querySelector('.rb-metrics')");
     const detail = await ev(
       "({ms:performance.now()-openAt,dom:document.querySelectorAll('.veynrel-batch-surface *').length,rows:document.querySelectorAll('.rb-row').length})",
     );
     assert.equal(detail.rows, 32);
     await picture("inventory-" + n);
+    const page = await ev(
+      "(()=>{const first=document.querySelector('.rb-row').textContent,at=performance.now();[...document.querySelectorAll('.rb-body button')].find(e=>e.textContent.trim()==='Next').click();return {ms:performance.now()-at,rows:document.querySelectorAll('.rb-row').length,changed:document.querySelector('.rb-row').textContent!==first}})()",
+    );
+    assert.equal(page.rows, 32);
+    assert(page.changed);
     const filter = await ev(
       "(()=>{const s=document.querySelector('.rb-body input[type=search]'),at=performance.now();s.value='Note-29';s.dispatchEvent(new Event('input'));return {ms:performance.now()-at,visible:document.querySelectorAll('.rb-row').length}})()",
     );
@@ -93,6 +98,7 @@ export async function runBatchProbes({
       heapDelta: prepared.heapChange,
       passive,
       detail,
+      page,
       filter,
       targeted: one,
       timing,
@@ -149,6 +155,24 @@ export async function runBatchProbes({
     ]);
     await latest();
     await picture("fifteen-detail");
+    const breakdown = await ev(
+      "[...document.querySelectorAll('.rb-metrics strong')].map(e=>Number(e.textContent))",
+    );
+    assert.deepEqual(breakdown, [6, 5, 2, 2]);
+    assert.deepEqual(
+      await ev(
+        "[...document.querySelectorAll('.rb-progress span')].map(e=>Number(getComputedStyle(e).flexGrow))",
+      ),
+      breakdown,
+    );
+    await ev(
+      "{const el=document.querySelector('.rb-body select');el.value='repeat';el.dispatchEvent(new Event('change'));}void 0",
+    );
+    assert.equal(await ev("document.querySelectorAll('.rb-row').length"), 3);
+    await picture("previous-attempts");
+    await ev(
+      "{const el=document.querySelector('.rb-body select');el.value='';el.dispatchEvent(new Event('change'));}void 0",
+    );
     await click("Continue");
     await w("!!document.querySelector('.rb-body label')");
     const selected = await ev(
@@ -158,6 +182,13 @@ export async function runBatchProbes({
     assert(selected.every((t) => /Control (7|8|12)\.md/.test(t)));
     report.oracle = { states, selected, loopbackBefore: count() };
     await picture("fifteen-plan");
+    if (phase === "access") {
+      await ev("app.changeTheme('moonstone');void 0");
+      await w("document.body.classList.contains('theme-light')");
+      await picture("community-plan-light");
+      await ev("app.changeTheme('obsidian');void 0");
+      await w("document.body.classList.contains('theme-dark')");
+    }
     await click("Review and confirm");
     await picture("fifteen-consent");
     if (phase === "oracle") {

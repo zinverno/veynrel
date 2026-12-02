@@ -3805,7 +3805,12 @@
 .rb-row { justify-content: space-between; padding: var(--size-4-2) 0; border-bottom: 1px solid var(--background-modifier-border); }
 .rb-row > :first-child { flex: 1; min-width: 0; }
 .rb-row > input:first-child { flex: none; }
-.rb-body progress { width: 100%; accent-color: var(--interactive-accent); }
+.rb-progress { display: flex; gap: 1px; overflow: hidden; height: var(--size-2-2); margin-block-start: var(--size-4-2); border-radius: var(--radius-s); }
+.rb-progress > span { flex: var(--rb-count) 1 0; }
+.rb-progress-done { background: var(--interactive-accent); }
+.rb-progress-pending { background: var(--background-modifier-border-hover); }
+.rb-progress-local { background: var(--color-blue); }
+.rb-progress-review { background: var(--color-orange); }
 .rb-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: var(--size-4-3); }
 .rb-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(130px,100%),1fr)); gap: var(--size-4-2); }
 .rb-metrics strong,.rb-digest { display: block; }
