@@ -7,7 +7,7 @@ export function toolsViewModel() {
   const tool = (id: VeynrelToolAction, icon: string, effect: string): CatalogItem => ({ key: `tool-${id}`, action: id, icon, material: t(`@followup.material.${id}`),
     model: ["openAtomization", "openDeepAudit", "runLegacyVaultAudit"].includes(id) ? t("@followup.model.configured")
       : id === "generateMocs" ? t("@followup.model.mocs") : id === "openAskVault" ? t("@followup.model.ask")
-      : id === "openTagTaxonomy" ? t("@followup.model.taxonomy") : undefined,
+      : undefined,
     title: t(`@tools.${id}`), summary: t(`@polish.tool.${id}`), description: t(`@tools.${id}.description`), effect: t(`@polish.effect.${effect}`) });
   const page = (id: CatalogPage, icon: string, effect: string): CatalogItem => ({ key: `tools-${id}`, page: id, icon, material: t(`@followup.material.${id}`),
     model: id === "process" ? t("@followup.model.batch") : id === "recall" ? t("@followup.model.recall") : undefined,

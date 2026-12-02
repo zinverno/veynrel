@@ -3,6 +3,7 @@ import type { SafeApplyPort } from "./safeApply";
 import { readSavedNote, sameSavedNote } from "./savedNote";
 import type { SavedNote } from "./savedNote";
 import { localSource } from "./obsidianLocalNote";
+import { validateDestinations } from "./routingVault";
 import { localBytes, localPath } from "./localNotePlan";
 import { requireSafe } from "./operationJournal";
 import { ORGANIZATION_DOCUMENT_LIMIT, parseOrganizationDocument } from "./organizationProfile";
@@ -24,7 +25,7 @@ export class ObsidianRegistry implements RegistryPort {
     const path = this.registry().path; requireSafe(path && localPath(path), "stale");
     const file = this.app.vault.getFileByPath(path), created = file?.stat.ctime;
     requireSafe(file && file.stat.size <= ORGANIZATION_DOCUMENT_LIMIT * 4, "stale");
-    const note = await readSavedNote(this.app, path);
+    const note = await readSavedNote(this.app, path, "registry");
     requireSafe(note.state === "ready" && note.file === file && file.stat.ctime === created &&
       note.bytes === localBytes(note.content) && !note.content.startsWith("\uFEFF"), "stale");
     parseOrganizationDocument(note.content); this.guard(note, created); return note;
@@ -38,7 +39,9 @@ export class ObsidianRegistry implements RegistryPort {
   async check(plan: RegistryPlan, pinned?: readonly SavedNote[]): Promise<RegistryCheck> {
     validateRegistryPlan(plan); const note = await this.read();
     requireSafe(JSON.stringify(localSource(note)) === JSON.stringify(plan.source) && (!pinned || sameSavedNote(note, pinned[0])), "stale");
-    const guard = () => this.guard(note, plan.source.created); guard(); return { notes: [note], guard };
+    const registry=this.registry(), generation=registry.generation;
+    if(plan.choice.kind==="routing")validateDestinations(this.app,parseOrganizationDocument(plan.after));
+    const guard = () => {if(plan.choice.kind==="routing") requireSafe(registry.generation===generation,"stale");this.guard(note, plan.source.created);}; guard(); return { notes: [note], guard };
   }
   async undo(record: RegistryRecord, pinned?: readonly SavedNote[]): Promise<RegistryCheck> {
     const note = await this.read();

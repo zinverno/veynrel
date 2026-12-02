@@ -8,6 +8,10 @@ import type { TagTaxonomyProfile } from "./taxonomyProfile";
 import { ORGANIZATION_DOCUMENT_LIMIT, OrganizationError, organizationPreferences, parseOrganizationDocument } from "./organizationProfile";
 import type { OrganizationDefinitions, OrganizationPreferences } from "./organizationProfile";
 
+import { resolveRoute, routingPath, type RouteInput, type RouteResult } from "./routing";
+import { routeFacts, validateDestinations } from "./routingVault";
+import { stableHash } from "../utils/stableHash";
+
 export interface OrganizationPreferencesPort {
   get(): OrganizationPreferences;
   save(next: OrganizationPreferences, expected: OrganizationPreferences, signal: AbortSignal, expectedProfile?: string): Promise<void>;
@@ -22,9 +26,29 @@ export class OrganizationRegistry {
   private readonly listeners = new Set<() => void>();
   private stop?: () => void;
   private saving = false;
+  private creating?:string;
+  private readonly relocated = new WeakSet<object>();
+  isManaged(path:string):boolean{
+    const file=this.app.vault.getFileByPath?.(path);
+    return this.creating===path || !!file && this.relocated.has(file);
+  }
+  revision = 0;
+  private vaultRevision = 0;
+  private readonly reviews = new WeakMap<RegistryReview, number>();
+  get generation(): number { return this.vaultRevision; }
+  get sourceRevision(): string | undefined { return this.loaded ? stableHash(this.loaded.source.content) + "/" + this.revision : undefined; }
+  async resolve(input:RouteInput, revision=this.revision):Promise<RouteResult> {
+    const source=this.loaded?.source, path=this.path, generation=this.vaultRevision;
+    if(!source || !path || revision!==this.revision) return {status:"stale",reason:"authority",revision:this.revision,ruleIds:[]};
+    try {
+      const current=await this.read(path);
+      if(!sameSavedNote(source,current) || this.path!==path || generation!==this.vaultRevision || revision!==this.revision) throw Error("changed");
+      return resolveRoute(this.definitions,this.revision,revision,input,routeFacts(this.app));
+    } catch {return {status:"stale",revision:this.revision,reason:"source-changed",ruleIds:[]};}
+  }
   constructor(private readonly app: App, readonly preferences: OrganizationPreferencesPort,
     private readonly legacy: () => TagTaxonomyProfile | null, private readonly profileChanged: () => void) {}
-  private emit(): void { this.profileChanged(); for (const listener of this.listeners) listener(); }
+  private emit(): void { this.revision++; this.profileChanged(); for (const listener of this.listeners) listener(); }
   subscribe(listener: () => void): () => void { this.listeners.add(listener); return () => this.listeners.delete(listener); }
   get invalidPreferences(): boolean { try { this.preferences.get(); return false; } catch { return true; } }
   get path(): string | null { try { return this.preferences.get().registryPath; } catch { this.state = "invalid"; return null; } }
@@ -35,9 +59,14 @@ export class OrganizationRegistry {
     return structuredClone(this.loaded!.definitions);
   }
   get profile(): TagTaxonomyProfile | null { return this.invalidPreferences ? null : this.path ? this.definitions?.profile ?? null : this.legacy(); }
-  private watch(): void {
+  watch(): void {
     if (this.stop) return;
     const changed = (file: { path: string }, old?: string): void => {
+      this.vaultRevision++;
+      if(old && (this.path===old || this.relocated.has(file) || (!this.invalidPreferences && this.preferences.get().retiredPaths?.includes(old)))){
+        this.relocated.add(file);
+        void this.updateDecisions(p=>({...p,retiredPaths:[...new Set([...(p.retiredPaths??[]),file.path])]}),new AbortController().signal).catch(()=>{this.state="save";this.emit();});
+      }
       if (file.path !== this.path && old !== this.path) return;
       this.loaded = undefined; this.state = "changed"; this.emit();
     };
@@ -45,17 +74,35 @@ export class OrganizationRegistry {
     this.stop = () => refs.forEach(ref => this.app.vault.offref(ref));
   }
   private safePath(path: string): void {
-    if (!isCanonicalMarkdownPath(path) || path.split("/").some(part => part.startsWith(".") || part.toLowerCase() === "node_modules") ||
+    if (!routingPath(path) || path.split("/").some(part=>/^(?:backups?|резервные копии)$/iu.test(part)) || !isCanonicalMarkdownPath(path) || path.split("/").some(part => part.startsWith(".") || part.toLowerCase() === "node_modules") ||
       path === this.app.vault.configDir || path.startsWith(this.app.vault.configDir + "/")) throw new OrganizationError("invalid");
+  }
+  private checkNewPath(path:string):void {
+    const facts=routeFacts(this.app), slash=path.lastIndexOf("/");
+    if(this.app.vault.getAbstractFileByPath(path) || facts.kind(path)!=="missing")throw new OrganizationError("conflict");
+    if(slash>=0 && facts.kind(path.slice(0,slash))!=="folder")throw new OrganizationError("invalid");
   }
   private async read(path: string): Promise<SavedNote> {
     this.safePath(path);
     const file = this.app.vault.getFileByPath(path);
     if (!file) throw new OrganizationError("missing");
     if (file.stat.size > ORGANIZATION_DOCUMENT_LIMIT * 4) throw new OrganizationError("limit");
-    const source = await readSavedNote(this.app, path);
+    const source = await readSavedNote(this.app, path, "registry");
     if (source.state !== "ready") throw new OrganizationError(source.state === "missing" ? "missing" : source.state === "changed" ? "changed" : "invalid");
+    this.app.workspace?.iterateAllLeaves?.(leaf=>{
+      const view=leaf.view as unknown as {file?: {path:string}; getViewData?:()=>string};
+      if(view.file?.path===path && view.getViewData && view.getViewData()!==source.content) throw new OrganizationError("changed");
+    });
     parseOrganizationDocument(source.content); return source;
+  }
+  async load(signal: AbortSignal): Promise<void> {
+    this.watch(); const path=this.path, revision=this.revision;
+    if (!path) return;
+    try {
+      const source=await this.read(path);
+      if(signal.aborted || revision!==this.revision || this.path!==path) throw new OrganizationError("changed");
+      this.loaded={source,definitions:parseOrganizationDocument(source.content)}; this.state="ready"; this.emit();
+    } catch (e) { if(!signal.aborted && this.path===path && this.revision===revision){this.loaded=undefined;this.state=e instanceof OrganizationError?e.reason:"invalid";this.emit();} throw e; }
   }
   async prepare(kind: RegistryReview["kind"], path: string, content = ""): Promise<RegistryReview> {
     const expected = this.preferences.get(), profileStamp = JSON.stringify(this.legacy());
@@ -64,11 +111,12 @@ export class OrganizationRegistry {
       if (kind !== "disconnect") this.safePath(path);
       if (kind === "connect") { this.watch(); source = await this.read(path); content = source.content; }
       if (kind === "create") {
+        this.watch();
         if (!/^---\r?\nveynrel-service: organization-registry\r?\n---\r?\n/.test(content)) throw new OrganizationError("invalid");
-        if (this.app.vault.getAbstractFileByPath(path)) throw new OrganizationError("conflict");
+        this.checkNewPath(path);
         parseOrganizationDocument(content);
       }
-      return { kind, path, content, source, expected, profileStamp };
+      const review=Object.freeze({ kind, path, content, source, expected, profileStamp }); this.reviews.set(review,this.vaultRevision); return review;
     } catch (error) { this.state = error instanceof OrganizationError ? error.reason : "invalid"; throw error; }
   }
   async confirm(review: RegistryReview, signal: AbortSignal): Promise<void> {
@@ -76,12 +124,15 @@ export class OrganizationRegistry {
     this.saving = true;
     try {
       if (signal.aborted) throw new OrganizationError("cancelled");
+      if(this.reviews.get(review)!==this.vaultRevision)throw new OrganizationError("changed");
       if (JSON.stringify(this.preferences.get()) !== JSON.stringify(review.expected) || JSON.stringify(this.legacy()) !== review.profileStamp) throw new OrganizationError("conflict");
       if (review.kind === "create") {
         this.safePath(review.path); parseOrganizationDocument(review.content);
         if (!/^---\r?\nveynrel-service: organization-registry\r?\n---\r?\n/.test(review.content)) throw new OrganizationError("invalid");
-        if (this.app.vault.getAbstractFileByPath(review.path)) throw new OrganizationError("conflict");
-        await this.app.vault.create(review.path, review.content);
+        this.checkNewPath(review.path);
+        validateDestinations(this.app,parseOrganizationDocument(review.content));
+        this.creating=review.path;
+        const made=await this.app.vault.create(review.path, review.content);this.relocated.add(made);
         const created = await this.read(review.path);
         if (created.content !== review.content) throw new OrganizationError("changed");
         this.state = "created"; // Creation does not silently replace the active definition source.
@@ -92,7 +143,10 @@ export class OrganizationRegistry {
           if (!review.source || !sameSavedNote(review.source, source)) throw new OrganizationError("changed");
         }
         if (signal.aborted) throw new OrganizationError("cancelled");
-        await this.preferences.save({ ...review.expected, registryPath: source?.path ?? null }, review.expected, signal, review.profileStamp);
+        const retired = new Set(review.expected.retiredPaths ?? []);
+        if(review.expected.registryPath && review.expected.registryPath!==source?.path) retired.add(review.expected.registryPath);
+        if(source) retired.delete(source.path);
+        await this.preferences.save({ ...review.expected, ...(retired.size || review.expected.retiredPaths ? {retiredPaths:[...retired]}:{}), registryPath: source?.path ?? null }, review.expected, signal, review.profileStamp);
         this.loaded = undefined;
         if (source) {
           const after = await this.read(source.path);
@@ -100,11 +154,11 @@ export class OrganizationRegistry {
           this.loaded = { source: after, definitions: parseOrganizationDocument(after.content) }; this.state = "ready";
         } else this.state = "unloaded";
       }
-      this.emit();
+      this.vaultRevision++; this.emit();
     } catch (error) {
       this.state = error instanceof OrganizationError ? error.reason : "save"; this.emit();
       throw error instanceof OrganizationError ? error : new OrganizationError("save");
-    } finally { this.saving = false; }
+    } finally { this.saving = false; this.creating=undefined; }
   }
   /** Only after the executor's verified readback; never a passive read or settings write. */
   async refreshAfterWrite(saved: SavedNote): Promise<void> {

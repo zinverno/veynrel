@@ -41,6 +41,7 @@ export interface JournalSnapshot { registry?: RegistryEntry[]; localNote?: Local
 export interface SafeApplyPort {
   check(plan: ChangePlan, analysis: RelationshipAnalysis): Promise<() => void>;
   checkLocalLink?(plan: LocalLinkPlan): Promise<() => void>;
+  readRegistry?(path: string): Promise<SavedNote | null>;
   read(path: string): Promise<SavedNote | null>;
   guard(note: SavedNote): void;
   process(note: SavedNote, before: string, after: string, guard: () => void): Promise<void>;

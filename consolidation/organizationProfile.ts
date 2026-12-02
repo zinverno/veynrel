@@ -4,10 +4,13 @@ import { isCanonicalMarkdownPath } from "../chunking/reconstructChunks";
 import { requireTaxonomyProfile, taxonomyToken } from "./taxonomyProfile";
 import type { TagTaxonomyProfile } from "./taxonomyProfile";
 
-export type OrganizationPreferences = { version: 1; registryPath: string | null; dismissed: string[] } |
-  { version: 2; registryPath: string | null; dismissed: string[]; decisions: OrganizationDecision[] };
+import { validateRouting, type Routing } from "./routing";
+
+export type OrganizationPreferences = ( { version: 1; registryPath: string | null; dismissed: string[] } |
+  { version: 2; registryPath: string | null; dismissed: string[]; decisions: OrganizationDecision[] }) & { retiredPaths?: string[] };
 export interface OrganizationDefinitions {
-  version: 1;
+  version: 1 | 2;
+  routing?: Routing;
   profile: TagTaxonomyProfile;
   tags: { tag: string; state: "allowed" | "excluded" | "deprecated"; description: string }[];
   conventions: { subject: "folder" | "property" | "type"; value: string; description: string }[];
@@ -26,7 +29,12 @@ function text(value: unknown, max: number, empty = false): asserts value is stri
 export function organizationPreferences(value?: unknown): OrganizationPreferences {
   if (value === undefined) return { version: 1, registryPath: null, dismissed: [] };
   const version = value && typeof value === "object" && "version" in value ? value.version : undefined;
-  object(value, version === 2 ? ["version", "registryPath", "dismissed", "decisions"] : ["version", "registryPath", "dismissed"]);
+  const keys = version === 2 ? ["version","registryPath","dismissed","decisions"] : ["version","registryPath","dismissed"];
+  if (value && typeof value === "object" && "retiredPaths" in value) {
+    if (!Array.isArray(value.retiredPaths) || value.retiredPaths.length>2048 || !value.retiredPaths.every(p=>typeof p === "string" && isCanonicalMarkdownPath(p))) throw new OrganizationError("invalid");
+    keys.push("retiredPaths");
+  }
+  object(value,keys);
   if (![1, 2].includes(value.version as number) || !(value.registryPath === null || typeof value.registryPath === "string" && isCanonicalMarkdownPath(value.registryPath)) ||
     !Array.isArray(value.dismissed) || value.dismissed.length > 200 || value.dismissed.some(id => typeof id !== "string" || !/^[a-z0-9:-]{1,100}$/i.test(id)) ||
     new Set(value.dismissed).size !== value.dismissed.length) throw new OrganizationError("invalid");
@@ -42,9 +50,10 @@ export function organizationPreferences(value?: unknown): OrganizationPreference
   return structuredClone(value as unknown as OrganizationPreferences);
 }
 export function requireOrganizationDefinitions(value: unknown): OrganizationDefinitions {
-  if (value && typeof value === "object" && "version" in value && typeof value.version === "number" && value.version !== 1) throw new OrganizationError("unsupported");
-  object(value, ["version", "profile", "tags", "conventions"]);
-  if (value.version !== 1) throw new OrganizationError("unsupported");
+  const v2 = value && typeof value === "object" && "version" in value && value.version === 2 && "routing" in value;
+  if (value && typeof value === "object" && "version" in value && value.version !== 1 && !v2) throw new OrganizationError("unsupported");
+  object(value, ["version", "profile", "tags", "conventions", ...(v2 ? ["routing"] : [])]);
+  if (v2) { try { validateRouting(value.routing); } catch { throw new OrganizationError("invalid"); } }
   try { requireTaxonomyProfile(value.profile); } catch { throw new OrganizationError("invalid"); }
   if (!Array.isArray(value.tags) || value.tags.length > 1000 || !Array.isArray(value.conventions) || value.conventions.length > 100) throw new OrganizationError("limit");
   const tags = new Set<string>(), conventions = new Set<string>();

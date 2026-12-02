@@ -18,6 +18,7 @@ import uuid
 
 REPO = Path(__file__).resolve().parents[2]
 SUITES = {
+    'organization-rules': ('veynrel-organization-rules-native-', 'scripts/native/organization-rules.mjs'),
     'resume-batch': ('veynrel-resume-batch-native-', 'scripts/native/resume-batch.mjs'),
     'instructions': ('veynrel-instructions-native-', 'scripts/native/instructions.mjs'),
     'portrait': ('veynrel-portrait-native-', 'scripts/native/portrait.mjs'),
