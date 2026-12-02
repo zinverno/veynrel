@@ -11,7 +11,7 @@ function fixture() {
   const files = new Map<string, TFile>(), contents = new Map<TFile, string>();
   const add = (path: string, content = organizationDocument(null)) => { const f = new TFile(); f.path = path; f.stat.size = content.length; files.set(path, f); contents.set(f, content); return f; };
   const file = add("Rules.md");
-  const app = { vault: { configDir: ".obsidian", getFileByPath: (path: string) => files.get(path), getAbstractFileByPath: (path: string) => files.get(path),
+  const app = { vault: { getRoot:()=>({children:[...files.keys()].map(name=>({name}))}), configDir: ".obsidian", getFileByPath: (path: string) => files.get(path), getAbstractFileByPath: (path: string) => files.get(path),
     on: (_event: string, listener: (file: TFile) => void) => { listeners.add(listener); return listener; }, offref: (listener: (file: TFile) => void) => listeners.delete(listener),
     read: vi.fn(async (f: TFile) => contents.get(f)!), create: vi.fn(async (path: string, content: string) => { if (files.has(path)) throw Error("exists"); return add(path, content); }), modify: vi.fn() } };
   const legacy = { version: 1 as const, categories: [] };

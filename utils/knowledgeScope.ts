@@ -10,7 +10,23 @@ export function setInstructionScope(
   };
 }
 export function instructionPath(vault: object, path: string): boolean {
+  return (
+    promptPath(vault, path) || organizationScopes.get(vault)?.(path) === true
+  );
+}
+export function promptPath(vault: object, path: string): boolean {
   return scopes.get(vault)?.(path) ?? false;
+}
+const organizationScopes = new WeakMap<object, (path: string) => boolean>();
+export function setOrganizationScope(
+  vault: object,
+  test: (path: string) => boolean,
+) {
+  organizationScopes.set(vault, test);
+  return () => {
+    if (organizationScopes.get(vault) === test)
+      organizationScopes.delete(vault);
+  };
 }
 const listeners = new WeakMap<object, Set<() => void>>();
 export function observeInstructionScope(

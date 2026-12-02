@@ -120,6 +120,9 @@ export class VeynrelHealthView extends ItemView {
   private areaIndex?: VaultScopeIndex;
   private workbench?: ReviewListView;
   private batchRun?:{element:HTMLElement;dispose():void};
+  private rulesView?:{element:HTMLElement;dispose():void};
+  startWithRules():void {this.startInstructions=true;this.route={page:"vault-rules"};}
+  openRules():void {this.navigate({page:"vault-rules"});}
   private instructions?:{element:HTMLElement;dispose():void;selectRecall():void};
   private portrait?: PortraitView;
   private scenario?: SemanticScenarioView;
@@ -225,6 +228,7 @@ export class VeynrelHealthView extends ItemView {
 
   async onClose(): Promise<void> {
     this.batchRun?.dispose();this.batchRun=undefined;
+    this.rulesView?.dispose();this.rulesView=undefined;
     this.instructions?.dispose();this.instructions=undefined;
     this.portrait?.dispose(); this.portrait = undefined;
     this.scenario?.dispose(); this.scenario = undefined; this.scenarioEntry = undefined; this.semanticReturn = undefined;
@@ -325,6 +329,7 @@ export class VeynrelHealthView extends ItemView {
       this.portrait.updateProfile(state.preferences.profile); return;
     }
     if (normal && this.route.page==="process" && this.batchRun && main.contains(this.batchRun.element)) return;
+    if (normal && this.route.page==="vault-rules" && this.rulesView && main.contains(this.rulesView.element)) return;
     if (normal && this.route.page==="instructions" && this.instructions && main.contains(this.instructions.element)) return;
     main.empty();
     const feedback = main.createDiv({ cls: "veynrel-workspace-message", attr: { "data-workspace-message": "true" } });
@@ -446,6 +451,8 @@ export class VeynrelHealthView extends ItemView {
       this.cleanupTopology = renderTopology(surface, this.topology, this.topologyView, {
         back: () => this.navigate({ page: "discover" }), openNote: (path) => { void this.openNote(path); },
       });
+    } else if(normal && this.route.page==="vault-rules"){
+      if(this.rulesView)surface.appendChild(this.rulesView.element);else this.rulesView=this.tools.mountVaultRules?.(surface);
     } else if (normal && this.route.page==="instructions") {
       if(this.instructions)surface.appendChild(this.instructions.element);else this.instructions=this.tools.mountInstructions?.(surface,this.leaf);
     } else if (normal && this.route.page === "portrait") {
@@ -744,7 +751,7 @@ export class VeynrelHealthView extends ItemView {
     this.navigate({ page: "semantic-scenario", entry: { intent, sourcePath, scope: this.semanticScope(), returnTo: "semantic" } });
   }
   private navigate(route: VeynrelHealthRoute, acknowledgeScope = false): void {
-    if(route.page!=="instructions"){this.startInstructions=false;this.areaIndex?.activate();}
+    if(route.page!=="instructions" && route.page!=="vault-rules"){this.startInstructions=false;this.areaIndex?.activate();}
     if (!this.body || Boolean(healthHomeViewModel(this.controller.getState()).recovery)) return;
     if (["home", "findings"].includes(this.route.page) && !this.body.querySelector('[data-health-action="scope-continue"]')) {
       const active = this.contentEl.ownerDocument.activeElement;
@@ -769,6 +776,7 @@ export class VeynrelHealthView extends ItemView {
     this.connectSetup = undefined; this.connectConfirmation = undefined; this.connectResult = undefined;
     this.scopeAcknowledged = acknowledgeScope; this.pendingTool = undefined; this.shellState.menuOpen = false;
     this.batchRun?.dispose();this.batchRun=undefined;
+    if(this.route.page==="vault-rules" && route.page!=="vault-rules"){this.rulesView?.dispose();this.rulesView=undefined;}
     if (this.route.page==="instructions" && route.page!=="instructions"){this.instructions?.dispose();this.instructions=undefined;}
     if (this.route.page === "portrait" && route.page !== "portrait") { this.portrait?.dispose(); this.portrait = undefined; }
     this.toolSelection = route.page === "tools" && this.route.page === "portrait" ? { selected: "tools-portrait" } : {};
@@ -803,6 +811,7 @@ export class VeynrelHealthView extends ItemView {
     }
     const epoch = this.epoch, scopeRevision = this.scopeRevision;
     if (this.navigationMessage) { this.navigationMessage = undefined; this.render(); }
+    if(action==="openTagTaxonomy" && this.tools.mountVaultRules){this.openRules();return;}
     try { await this.tools[action](); }
     catch {
       // Workflow UI owns detailed results. A failed launcher never exposes raw errors.

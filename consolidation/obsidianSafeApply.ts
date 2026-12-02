@@ -88,6 +88,7 @@ export function obsidianSafeApplyPort(app: App, isReadOnlyView?: (view: View) =>
       };
       check(); return check;
     },
+    async readRegistry(path) { const result = await readSavedNote(app,path,"registry"); return result.state === "ready" ? result : null; },
     async read(path) { const result = await readSavedNote(app, path); return result.state === "ready" ? result : null; },
     guard,
     async process(note, before, after, check) {

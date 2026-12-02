@@ -31,7 +31,7 @@ export class RegistryApply {
     const row: RegistryHistory = { ...entry, state: "conflict", canUndo: false, recovered: false,
       blocking: entry.damaged || !entry.record || !marked("undone") && (!marked("applied") || marked("undo_intent")) };
     const r = entry.record; if (!r || entry.damaged) return row;
-    const n = await this.port.read(r.plan.source.path);
+    const n = await (this.port.readRegistry?.(r.plan.source.path) ?? this.port.read(r.plan.source.path));
     if (!n || n.file.stat.ctime !== r.plan.source.created || n.bytes !== localBytes(n.content)) return row;
     if (n.content === r.plan.source.content) {
       const undone = entry.receipts.find(m => m.state === "undone");
@@ -110,7 +110,7 @@ export class RegistryApply {
       try { await this.port.process(checked.notes[0], forward ? r.plan.source.content : r.plan.after, forward ? r.plan.after : r.plan.source.content, guard); }
       catch { throw new SafeApplyError("write"); }
       // Observe an already dispatched write even when its own event revoked the UI lifetime.
-      const saved = await this.port.read(r.plan.source.path);
+      const saved = await (this.port.readRegistry?.(r.plan.source.path) ?? this.port.read(r.plan.source.path));
       requireSafe(saved && saved.file === checked.notes[0].file && saved.file.stat.ctime === r.plan.source.created &&
         saved.content === (forward ? r.plan.after : r.plan.source.content) && saved.bytes === localBytes(saved.content), "conflict");
       this.port.guard(saved); await this.intact(r); await this.owner.blockers(paths, r.id); this.port.guard(saved);

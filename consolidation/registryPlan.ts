@@ -10,15 +10,16 @@ function canonical(value: unknown): string {
   return JSON.stringify(value, (_key, item: unknown) => Array.isArray(item) && item.every((x): x is string => typeof x === "string") ? [...item].sort() : isRecord(item) ? Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]])) : item);
 }
 export type RegistryKind = "tag" | "convention" | "category";
-export type RegistryChoice =
+export type DefinitionChoice =
   { kind: "tag"; key: string | null; value: OrganizationDefinitions["tags"][number] | null } |
   { kind: "convention"; key: string | null; value: OrganizationDefinitions["conventions"][number] | null } |
   { kind: "category"; key: string | null; value: OrganizationDefinitions["profile"]["categories"][number] | null };
+export type RegistryChoice = DefinitionChoice | { kind: "routing"; key: null; value: NonNullable<OrganizationDefinitions["routing"]> };
 export interface RegistryPlan {
   version: 1; source: LocalSource; choice: RegistryChoice; after: string;
   edit: { start: number; end: number; removed: string; inserted: string };
 }
-export function registryKey(kind: RegistryKind, entry: NonNullable<RegistryChoice["value"]>): string {
+export function registryKey(kind: RegistryKind, entry: NonNullable<DefinitionChoice["value"]>): string {
   if (kind === "tag") return (entry as OrganizationDefinitions["tags"][number]).tag;
   if (kind === "category") return (entry as OrganizationDefinitions["profile"]["categories"][number]).id;
   const c = entry as OrganizationDefinitions["conventions"][number]; return JSON.stringify([c.subject, c.value]);
@@ -51,10 +52,14 @@ export function registryBlock(content: string): { start: number; end: number; ne
   return { start, end, newline };
 }
 export function registryDefinitionsAfter(before: OrganizationDefinitions, choice: RegistryChoice): OrganizationDefinitions {
+  if (isRecord(choice) && choice.kind === "routing") {
+    requireSafe(hasOnlyKeys(choice, ["kind","key","value"]) && choice.key === null, "stale");
+    return requireOrganizationDefinitions({...before, version: 2, routing: choice.value});
+  }
   requireSafe(isRecord(choice) && hasOnlyKeys(choice, ["kind", "key", "value"]) && ["tag", "convention", "category"].includes(choice.kind) &&
     (choice.key === null || typeof choice.key === "string") && (choice.value === null || isRecord(choice.value)), "stale");
   const next = requireOrganizationDefinitions(before);
-  const entries: NonNullable<RegistryChoice["value"]>[] = choice.kind === "tag" ? next.tags : choice.kind === "convention" ? next.conventions : next.profile.categories;
+  const entries: NonNullable<DefinitionChoice["value"]>[] = choice.kind === "tag" ? next.tags : choice.kind === "convention" ? next.conventions : next.profile.categories;
   const index = choice.key === null ? -1 : entries.findIndex(entry => registryKey(choice.kind, entry) === choice.key);
   requireSafe(choice.key === null ? choice.value !== null : index >= 0, "stale");
   if (index >= 0 && choice.value !== null && choice.kind !== "convention") requireSafe(registryKey(choice.kind, choice.value) === choice.key, "stale");

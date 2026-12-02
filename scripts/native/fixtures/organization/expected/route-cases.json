@@ -1,0 +1,84 @@
+[
+  {
+    "case": "generic idea",
+    "typeId": "idea",
+    "projectId": "Other",
+    "title": "Новая идея",
+    "expect": {
+      "status": "resolved",
+      "folder": "03_Проекты/Идеи",
+      "rules": [
+        "ideas"
+      ]
+    }
+  },
+  {
+    "case": "specific rule",
+    "typeId": "idea",
+    "projectId": "Atlas",
+    "title": "Новая идея",
+    "expect": {
+      "status": "resolved",
+      "folder": "03_Проекты/Atlas",
+      "rules": [
+        "atlas-ideas"
+      ]
+    }
+  },
+  {
+    "case": "concept with template",
+    "typeId": "concept",
+    "title": "Новый индекс",
+    "expect": {
+      "status": "resolved",
+      "folder": "04_Знания/Понятия",
+      "templatePath": "Шаблоны/Понятие.md",
+      "rules": [
+        "concepts"
+      ]
+    }
+  },
+  {
+    "case": "unmatched known type",
+    "typeId": "custom",
+    "title": "Пример",
+    "expect": {
+      "status": "unmatched",
+      "suggestedInbox": "00_Входящие",
+      "selectedDestination": null
+    }
+  },
+  {
+    "case": "equal project conflict",
+    "registry": "organization-conflict.md",
+    "typeId": "idea",
+    "projectId": "Atlas",
+    "title": "Идея",
+    "expect": {
+      "status": "conflict",
+      "rules": [
+        "atlas-ideas",
+        "second-atlas"
+      ],
+      "selectedDestination": null
+    }
+  },
+  {
+    "case": "existing title collision",
+    "typeId": "concept",
+    "title": "Индексы",
+    "expect": {
+      "status": "blocked",
+      "reason": "collision"
+    }
+  },
+  {
+    "case": "unsafe title",
+    "typeId": "concept",
+    "title": "../Вне области",
+    "expect": {
+      "status": "blocked",
+      "reason": "unsafe-title"
+    }
+  }
+]

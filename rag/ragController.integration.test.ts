@@ -1,3 +1,4 @@
+import {setOrganizationScope,setInstructionScope} from "../utils/knowledgeScope";
 import { DEFAULT_DECISIONS_SETTINGS } from "../decisions/types";
 import { DEFAULT_RERANK_SETTINGS } from "../rerank/types";
 import { DEFAULT_HEALTH_PREFERENCES } from "../health/preferences";
@@ -324,6 +325,23 @@ describe("Ask your Vault controller integration", () => {
       harness.controller,
     );
     expect(harness.runtimeFactory).not.toHaveBeenCalled();
+  });
+
+  it("hides rules and instructions present in an older index from Search and Ask while keeping their sibling",async()=>{
+    const h=createHarness(), paths=["Docs/Rules.md","Docs/Prompt.md","Docs/Note.md"];
+    const rules=setOrganizationScope(h.plugin.app.vault,path=>path===paths[0]);
+    const prompts=setInstructionScope(h.plugin.app.vault,path=>path===paths[1]);
+    try {
+      const context=ragContext();
+      h.first.setContext({...context,sources:paths.map((path,i)=>({...context.sources[0],id:"S"+(i+1),path,text:"excerpt-"+i}))});
+      vi.mocked(h.first.runtime.search).mockResolvedValue(paths.map(path=>({path,score:1,matches:[]})));
+      expect((await h.controller.search("example")).map(r=>r.path)).toEqual([paths[2]]);
+      const result=await h.controller.askVault("example",{},new AbortController().signal);
+      expect(result.context.sources.map(r=>r.path)).toEqual([paths[2]]);
+      const prompt=h.streamLanguageModel.mock.calls[0][2];
+      expect(prompt).toContain("excerpt-2");expect(prompt).not.toContain("excerpt-0");expect(prompt).not.toContain("excerpt-1");
+      expect(h.first.runtime.indexVault).not.toHaveBeenCalled();expect(h.first.runtime.indexDocument).not.toHaveBeenCalled();
+    } finally {rules();prompts();}
   });
 
   it("does not silently enable semantic features", () => {

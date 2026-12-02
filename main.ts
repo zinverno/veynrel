@@ -3,6 +3,9 @@ import { BatchRunModal, mountBatchHistory } from "./batch/view";
 import { safeNote, type Operation } from "./batch/ledger";
 import { label as batchLabel, title as batchTitle } from "./instructions/catalog";
 import { stageMessages } from "./instructions/stageMessages";
+import { VaultRulesView } from "./consolidation/vaultRulesView";
+import { setOrganizationScope, notifyInstructionScope } from "./utils/knowledgeScope";
+import { serviceMarker } from "./consolidation/routingVault";
 import { InstructionView } from "./instructions/view";
 import { PromptRegistry, registryFor, instructionPath, type PromptTicket } from "./instructions/registry";
 import { batchIds, editRoles, systemWith, type Workflow } from "./instructions/catalog";
@@ -191,6 +194,9 @@ export default class AIHubPlugin extends Plugin {
       },
       openDeepAudit: () => this.openAuditModeModal(),
       generateMocs: () => this.generateMOCsFromClusters(),
+      mountVaultRules: parent => new VaultRulesView(this.app,parent,this.getOrganizationRegistry(),
+        new ObsidianRegistry(this.app,obsidianSafeApplyPort(this.app),()=>this.getOrganizationRegistry()),this.safeApply!,
+        ()=>this.getToolsPort().openTagTaxonomy(),()=>this.getToolsPort().openOperationHistory()),
       mountInstructions:(surface,leaf)=>new InstructionView(registryFor(this.app)!,surface,leaf),
       portraitRegistryPath: () => organizationPreferences(this.settings.organizationAudit).registryPath,
       savedMocClusterCount: async () => (await this.getIndex()).getClusters().length,
@@ -252,6 +258,14 @@ export default class AIHubPlugin extends Plugin {
   async onload() {
     try {
       await this.loadSettings();
+      this.register(setOrganizationScope(this.app.vault,path=>{
+        const prefs=this.settings.organizationAudit;
+        if(this.organizationRegistry?.isManaged(path))return true;
+        if(path && (path===prefs?.registryPath || Array.isArray(prefs?.retiredPaths) && prefs.retiredPaths.includes(path)))return true;
+        const f=this.app.vault.getFileByPath?.(path);
+        return !!f && serviceMarker(this.app.metadataCache?.getFileCache?.(f)?.frontmatter?.["veynrel-service"]);
+      }));
+      if(this.settings.organizationAudit?.registryPath || this.settings.organizationAudit?.retiredPaths?.length)this.getOrganizationRegistry().watch();
       new PromptRegistry(this.app, () => this.settings, (edit,guard) => {
         const save = this.settingsSave.then(async () => {
           const candidate = structuredClone(this.settings);
@@ -707,7 +721,7 @@ export default class AIHubPlugin extends Plugin {
       if (connection) Object.assign(this.settings, connection);
       if (companionConnection) Object.assign(this.settings.companion, companionConnection);
       if (nextTaxonomy) this.settings.tagTaxonomyProfile = nextTaxonomy;
-      if (nextOrganization) this.settings.organizationAudit = nextOrganization;
+      if (nextOrganization) {this.settings.organizationAudit = nextOrganization;notifyInstructionScope(this.app.vault);}
       this.notifyCompanionSettingsChanged();
       this.notifyLanguageModelSettingsChanged();
       this.floating?.refresh();

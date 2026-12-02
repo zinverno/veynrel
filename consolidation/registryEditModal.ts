@@ -5,7 +5,7 @@ import { orgText } from "./organizationView";
 import { OrganizationError, parseOrganizationDocument } from "./organizationProfile";
 import type { OrganizationDefinitions } from "./organizationProfile";
 import { registryKey, RegistryUnchangedError } from "./registryPlan";
-import type { RegistryChoice, RegistryKind } from "./registryPlan";
+import type { DefinitionChoice as RegistryChoice, RegistryKind } from "./registryPlan";
 import { RegistryApplyModal } from "./registryApplyModal";
 import { SafeApplyError } from "./operationJournal";
 import type { SafeApplyService } from "./safeApply";

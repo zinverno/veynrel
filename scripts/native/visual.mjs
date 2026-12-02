@@ -14,10 +14,11 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { assertNativeRoot, launchObsidian, nativeEndpoint } from './session.mjs';
 
+const organizationRules = process.argv[5] === 'organization-rules';
 const resumeBatch=process.argv[5]==='resume-batch';
 const instructions=process.argv[5]==='instructions';
 const portrait = process.argv[5] === 'portrait';
-const noteCount = (instructions || resumeBatch) && ["1000","5000","10000"].includes(process.argv[3]) ? Number(process.argv[3]) : semanticFloating && process.argv[3] === "cap" ? 502 : 154;
+const noteCount = (instructions || resumeBatch || organizationRules) && ["1000","5000","10000"].includes(process.argv[3]) ? Number(process.argv[3]) : semanticFloating && process.argv[3] === "cap" ? 502 : 154;
 assert([154,502,1000,5000,10000].includes(noteCount));
 const root = process.argv[2], phase = process.argv[3] ?? 'baseline', build = process.argv[4] ?? fileURLToPath(new URL('../../', import.meta.url));
 assertNativeRoot(root); assert(!fs.existsSync(root));
@@ -32,6 +33,15 @@ for (const [name, text] of Object.entries(originals)) {
   fs.mkdirSync(`${vault}/${name.substring(0,name.lastIndexOf('/')+1)}`, {recursive:true});
   fs.writeFileSync(`${vault}/${name}`, text);
 }
+if(organizationRules && !["1000","5000","10000","empty"].includes(phase)) {
+  const fixtures=new URL('./fixtures/organization/',import.meta.url);
+  fs.cpSync(fileURLToPath(new URL('vault/',fixtures)),vault,{recursive:true});
+  for(const name of ["organization-v2","organization-conflict","organization-duplicate-keys","organization-unsupported"])
+    fs.copyFileSync(new URL("expected/"+name+".md",fixtures),vault+"/Служебное/"+name+".md");
+  fs.writeFileSync(vault+"/.obsidian/templates.json",JSON.stringify({folder:"Шаблоны"}));
+  for(const name of fs.readdirSync(vault,{recursive:true}).map(String).filter(name=>name.endsWith('.md') && !name.startsWith('.obsidian/'))) originals[name]=fs.readFileSync(vault+'/'+name,'utf8');
+}
+if(organizationRules && phase==="empty"){for(const name of Object.keys(originals))fs.unlinkSync(vault+"/"+name); originals={};}
 if (portrait && phase==='edges') fs.writeFileSync(vault+'/.obsidian/templates.json',JSON.stringify({folder:'Custom Templates'}));
 fs.writeFileSync(`${vault}/.obsidian/community-plugins.json`, '["ai-knowledge-hub"]');
 fs.writeFileSync(`${vault}/.obsidian/app.json`, '{"checkForUpdates":false}');
@@ -40,15 +50,15 @@ if (!((portrait || instructions) && phase === 'fresh')) fs.writeFileSync(`${plug
 const sha = value => createHash('sha256').update(value).digest('hex');
 const source = { commit: spawnSync('git',['rev-parse','HEAD'],{cwd:build,encoding:'utf8'}).stdout.trim(), diffSha256: sha(spawnSync('git',['diff','HEAD','--','*.ts','*.mjs','*.py','styles.css'],{cwd:build,encoding:'utf8'}).stdout) };
 const baselineReceipt=fs.existsSync(`${build}/source-receipt.json`)?JSON.parse(fs.readFileSync(`${build}/source-receipt.json`,'utf8')):undefined;
-const report = { source: baselineReceipt ? {...baselineReceipt.source, provenance:'pinned baseline assets', originalReceipt:baselineReceipt.nativeBaseline+'/report.json'} : source, scenario: (resumeBatch?'resume-batch-':instructions?'instructions-':portrait?'portrait-':semanticFloating?'semantic-floating-':followup?'followup-':'visual-')+phase, checks: [], exceptions: [], actions: [], screenshots: [], assets: {}, externalRequests: [], recording: null };
-report.harnessHashes = Object.fromEntries(['visual.mjs','visual-journey.mjs','followup.mjs','followup-journey.mjs','overview-fixture.ts','session.mjs','run.py',...(resumeBatch?['resume-batch.mjs','resume-batch-journey.mjs','resume-batch-probes.mjs']:[]),...(instructions?['instructions.mjs','instructions-journey.mjs','instructions-probes.mjs']:[]),...(portrait?['portrait.mjs','portrait-journey.mjs','portrait-fixture.mjs']:[]),...(semanticFloating?['semantic-floating.mjs','semantic-floating-journey.mjs','floating-actions-journey.mjs','semantic-limits-journey.mjs','semantic-state-journey.mjs','floating-source-journey.mjs']:[])].map(name=>[name,sha(fs.readFileSync(new URL(name,import.meta.url)))]));
+const report = { source: baselineReceipt ? {...baselineReceipt.source, provenance:'pinned baseline assets', originalReceipt:baselineReceipt.nativeBaseline+'/report.json'} : source, scenario: (organizationRules?"organization-rules-":resumeBatch?'resume-batch-':instructions?'instructions-':portrait?'portrait-':semanticFloating?'semantic-floating-':followup?'followup-':'visual-')+phase, checks: [], exceptions: [], actions: [], screenshots: [], assets: {}, externalRequests: [], recording: null };
+report.harnessHashes = Object.fromEntries(['visual.mjs','visual-journey.mjs','followup.mjs','followup-journey.mjs','overview-fixture.ts','session.mjs','run.py',...(organizationRules?['organization-rules.mjs','organization-rules-journey.mjs']:[]),...(resumeBatch?['resume-batch.mjs','resume-batch-journey.mjs','resume-batch-probes.mjs']:[]),...(instructions?['instructions.mjs','instructions-journey.mjs','instructions-probes.mjs']:[]),...(portrait?['portrait.mjs','portrait-journey.mjs','portrait-fixture.mjs']:[]),...(semanticFloating?['semantic-floating.mjs','semantic-floating-journey.mjs','floating-actions-journey.mjs','semantic-limits-journey.mjs','semantic-state-journey.mjs','floating-source-journey.mjs']:[])].map(name=>[name,sha(fs.readFileSync(new URL(name,import.meta.url)))]));
 for (const name of ['main.js', 'styles.css', 'manifest.json']) { const bytes = fs.readFileSync(`${build}/${name}`); fs.writeFileSync(`${pluginDir}/${name}`, bytes); report.assets[name] = sha(bytes); if(baselineReceipt)assert.equal(report.assets[name],baselineReceipt.assets[name]); }
-if ((portrait || instructions || resumeBatch) && phase === 'upgrade' || instructions && phase==='upgrade-r07' || resumeBatch && phase==='upgrade-r08') {
-  const expected = phase==='upgrade-r08' ? {'main.js':'f11d3a3e52c8d8e269beb60d1df993d637f61c973924f30c020646030ed9afdc','styles.css':'c212111d655c99f2889275519ce89e573fab061598d0c8ff8fec78d0c25f40e1','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : phase==='upgrade-r07' ? {'main.js':'6cbbcbfcb9ec0e70bceac1655b18066dccec02bb7fc9212e090bc2a5538a2240','styles.css':'006cd2fa3a56e2d3d532bfdb890a0c2df26d19b1bbb87ba3e1920cb75b910bc5','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : {'main.js':'71315bb01e5c0b004656b3a81ee622150f5bd656f63618ff7b5b153d1d05652d','styles.css':'8a3830bc7fd836989e233055c8d30351ee6ea393f9612795115884c11d37b945','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'};
+if ((portrait || instructions || resumeBatch || organizationRules) && phase === 'upgrade' || organizationRules && phase==='upgrade-main' || instructions && phase==='upgrade-r07' || resumeBatch && phase==='upgrade-r08') {
+  const expected = phase==='upgrade-main' ? {'main.js':'c9aca6c69a4a37c069721214f4117c040ef36bd8961d24911a1e57a67ae9077f','styles.css':'de8d9c6fa889c66056192a0415adc238b961a2a64e78fbce649a84981a101a49','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : phase==='upgrade-r08' ? {'main.js':'f11d3a3e52c8d8e269beb60d1df993d637f61c973924f30c020646030ed9afdc','styles.css':'c212111d655c99f2889275519ce89e573fab061598d0c8ff8fec78d0c25f40e1','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : phase==='upgrade-r07' ? {'main.js':'6cbbcbfcb9ec0e70bceac1655b18066dccec02bb7fc9212e090bc2a5538a2240','styles.css':'006cd2fa3a56e2d3d532bfdb890a0c2df26d19b1bbb87ba3e1920cb75b910bc5','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : {'main.js':'71315bb01e5c0b004656b3a81ee622150f5bd656f63618ff7b5b153d1d05652d','styles.css':'8a3830bc7fd836989e233055c8d30351ee6ea393f9612795115884c11d37b945','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'};
   for(const [name,hash] of Object.entries(expected)) {
     const asset=fs.readFileSync(process.env.UX_PUBLISHED_ASSETS+'/'+name);assert.equal(sha(asset),hash);fs.writeFileSync(pluginDir+'/'+name,asset);
   }
-  if(instructions || resumeBatch){
+  if(instructions || resumeBatch || organizationRules){
     const fixture=JSON.parse(fs.readFileSync(new URL('../../studio/community/fixtures/recipe.json',import.meta.url),'utf8'));
     const id='00000000-0000-4000-8000-000000000008', journal=pluginDir+'/studio/runs/'+id;
     fs.mkdirSync(journal,{recursive:true});
@@ -56,7 +66,7 @@ if ((portrait || instructions || resumeBatch) && phase === 'upgrade' || instruct
     fs.writeFileSync(journal+'/start.json',JSON.stringify({schemaVersion:1,id,recipeId:fixture.id,provider:'ollama',model:'synthetic',paths:['Source.md'],createdAt:1700000000000}));
   }
   if(resumeBatch){fs.mkdirSync(vault+'/.ai-backup-historical',{recursive:true});fs.writeFileSync(vault+'/.ai-backup-historical/Source.md','Historical backup, retained exactly.');}
-  report.upgrade={published:phase==='upgrade-r08'?'main after #163':phase==='upgrade-r07'?'main after #162':'2.4.0',assets:expected};
+  report.upgrade={published:phase==='upgrade-main'?'main after #164':phase==='upgrade-r08'?'main after #163':phase==='upgrade-r07'?'main after #162':'2.4.0',assets:expected};
 }
 if(process.env.UX_THEME_DIR){
   const theme=JSON.parse(fs.readFileSync(`${process.env.UX_THEME_DIR}/manifest.json`,'utf8'));assert.equal(theme.name,'Minimal');
@@ -134,7 +144,7 @@ for(const [name,value]of index)fs.writeFileSync(`${pluginDir}/semantic-index/${n
 }
 const pause = ms => new Promise(r => setTimeout(r, ms));
 // Private display capture continues through intervals where neither Electron renderer exists.
-const desktopRecorder=resumeBatch && phase==='full' ? spawn('ffmpeg',['-hide_banner','-loglevel','error','-f','x11grab','-draw_mouse','0','-framerate','12','-video_size','1600x1000','-i',process.env.DISPLAY+'+0,0','-c:v','libx264','-preset','veryfast','-threads','2','-pix_fmt','yuv420p','-movflags','+faststart',root+'/restart-journey.mp4'],{stdio:['pipe','ignore','inherit']}) : undefined;
+const desktopRecorder=(resumeBatch || organizationRules) && phase==='full' ? spawn('ffmpeg',['-hide_banner','-loglevel','error','-f','x11grab','-draw_mouse','0','-framerate','12','-video_size','1600x1000','-i',process.env.DISPLAY+'+0,0','-c:v','libx264','-preset','veryfast','-threads','2','-pix_fmt','yuv420p','-movflags','+faststart',root+'/restart-journey.mp4'],{stdio:['pipe','ignore','inherit']}) : undefined;
 const recordedDesktop=desktopRecorder && new Promise(resolve=>desktopRecorder.once('exit',resolve));
 let child = launchObsidian(root);
 const connections = [], frames = [];
@@ -197,35 +207,45 @@ try {
   await wait("!!app.commands.commands['ai-knowledge-hub:veynrel-open-health']");
   await main.ev("window.plugin=app.plugins.plugins['ai-knowledge-hub'];window.resizeTrace=[];window.addEventListener('resize',()=>resizeTrace.push({at:Date.now(),width:innerWidth,height:innerHeight}));void 0");
   report.versions = await main.ev('({obsidian:plugin.app.getVersion?.()??document.title.match(/Obsidian ([0-9.]+)/)?.[1],electron:process.versions.electron,chrome:process.versions.chrome,plugin:plugin.manifest.version})');
-  if ((portrait || instructions || resumeBatch) && phase === 'upgrade' || instructions && phase==='upgrade-r07' || resumeBatch && phase==='upgrade-r08') {
-    await pass('Previous build loaded before upgrade',resumeBatch?"!plugin.batch":instructions?"!app.commands.commands['ai-knowledge-hub:veynrel-open-instructions']":"!app.commands.commands['ai-knowledge-hub:veynrel-open-portrait']");
-    if(instructions || resumeBatch){
+  if ((portrait || instructions || resumeBatch || organizationRules) && phase === 'upgrade' || organizationRules && phase==='upgrade-main' || instructions && phase==='upgrade-r07' || resumeBatch && phase==='upgrade-r08') {
+    await pass('Previous build loaded before upgrade',organizationRules?"!app.commands.commands['ai-knowledge-hub:veynrel-open-vault-rules']":resumeBatch?"!plugin.batch":instructions?"!app.commands.commands['ai-knowledge-hub:veynrel-open-instructions']":"!app.commands.commands['ai-knowledge-hub:veynrel-open-portrait']");
+    if(instructions || resumeBatch || organizationRules){
       await main.ev("Object.assign(plugin.settings,{recallPrompt:'R08_LEGACY_RECALL',mocFolder:'Synthetic MOCs'});plugin.saveSettings()");
       await main.ev("app.commands.executeCommandById('ai-knowledge-hub:veynrel-open-health');void 0");
       await wait("!!app.workspace.getLeavesOfType('veynrel-health')[0]?.view.recall");
       await main.ev("(async()=>{const product=app.workspace.getLeavesOfType('veynrel-health')[0].view.recall;await product.initialize();await product.refreshCards();await product.startSession();product.revealAnswer();await product.rate('good');product.endSession();const index=await plugin.getIndex();index.setClusters([{name:'Synthetic cluster',description:'Original description',filePaths:['Source.md']}]);await index.save()})()");
     }
+    if(organizationRules && phase==="upgrade-main"){
+      await main.ev("app.workspace.leftSplit.collapse();app.workspace.rightSplit.collapse();app.changeTheme('obsidian');app.workspace.getLeavesOfType('veynrel-health')[0].view.navigate({page:'tools'});void 0");
+      await wait("!!document.querySelector('[data-health-action=tool-chooser]')");await shot('before-tools',main,true);
+      await focus();await main.ev("plugin.getToolsPort().openTagTaxonomy();void 0");await wait("!!document.querySelector('.ai-taxonomy')");await shot('before-taxonomy',main,true);await key('Escape','Escape',27);
+    }
     await main.ev("app.plugins.disablePlugin('ai-knowledge-hub')");
     const previous=fs.readFileSync(pluginDir+'/data.json');report.upgrade.previousDataSha256=sha(previous);
     const stored=()=>Object.fromEntries(fs.readdirSync(pluginDir,{recursive:true}).map(String).filter(n=>!['main.js','manifest.json','styles.css'].includes(n) && fs.statSync(pluginDir+'/'+n).isFile()).sort().map(n=>[n,sha(fs.readFileSync(pluginDir+'/'+n))]));
-    const retained=instructions || resumeBatch ? stored():{};
+    const retained=instructions || resumeBatch || organizationRules ? stored():{};
     for(const name of Object.keys(report.assets))fs.copyFileSync(build+'/'+name,pluginDir+'/'+name);
-    await main.ev("app.plugins.enablePlugin('ai-knowledge-hub')");await wait(resumeBatch?"!!app.plugins.plugins['ai-knowledge-hub']?.batch":instructions?"!!app.commands.commands['ai-knowledge-hub:veynrel-open-instructions']":"!!app.commands.commands['ai-knowledge-hub:veynrel-open-portrait']");
+    await main.ev("app.plugins.enablePlugin('ai-knowledge-hub')");await wait(organizationRules?"!!app.commands.commands['ai-knowledge-hub:veynrel-open-vault-rules']":resumeBatch?"!!app.plugins.plugins['ai-knowledge-hub']?.batch":instructions?"!!app.commands.commands['ai-knowledge-hub:veynrel-open-instructions']":"!!app.commands.commands['ai-knowledge-hub:veynrel-open-portrait']");
     assert.deepEqual(fs.readFileSync(pluginDir+'/data.json'),previous);
-    if(instructions || resumeBatch){assert.deepEqual(stored(),retained);report.upgrade.retained=retained;}
+    if(instructions || resumeBatch || organizationRules){assert.deepEqual(stored(),retained);report.upgrade.retained=retained;}
     if(resumeBatch)assert.equal(fs.readFileSync(vault+'/.ai-backup-historical/Source.md','utf8'),'Historical backup, retained exactly.');
     report.checks.push('Loading the upgrade preserves published synthetic settings bytes');
     await main.ev("window.plugin=app.plugins.plugins['ai-knowledge-hub'];void 0");
   }
   if(report.communityTheme)await pass('Actual installed Minimal theme is active',"app.customCss.theme==='Minimal'");
   await pass('Native frame applies only to the disposable host', "window.titlebarStyle==='native' && !window.frameDom");
-  await main.ev("app.workspace.getLeaf(false).openFile(app.vault.getFileByPath('Source.md'),{state:{mode:'preview'}})");
+  if (!organizationRules || phase!=="empty") await main.ev("app.workspace.getLeaf(false).openFile(app.vault.getFileByPath('Source.md'),{state:{mode:'preview'}})");
   await focus(); await main.ev('window.electronWindow.setContentSize(1100,800);void 0'); await wait('innerWidth===1100&&innerHeight===800');
   await main.send('Page.startScreencast', { format:'jpeg',quality:70,maxWidth:1600,maxHeight:1000,everyNthFrame:1 }); recording=true;
 
   await main.ev(`window.uxIO={read:0,write:0,process:0,pluginRead:0,pluginWrite:0};for(const k of ['read','cachedRead','modify','create','process']){const old=app.vault[k].bind(app.vault);app.vault[k]=(...a)=>{if(String(a[0]?.path??a[0]).endsWith('.md')){uxIO[k==='read'||k==='cachedRead'?'read':k==='process'?'process':'write']++;if(new Error().stack.includes('plugin:ai-knowledge-hub'))uxIO[k==='read'||k==='cachedRead'?'pluginRead':'pluginWrite']++;}return old(...a)}};void 0`);
-  if(semanticFloating || instructions || resumeBatch)await main.ev(`window.stageIO={configWrite:0,semanticRead:0,semanticWrite:0,hostAdapterRead:0,hostAdapterWrite:0};for(const k of ['read','readBinary','write','writeBinary']){const old=app.vault.adapter[k].bind(app.vault.adapter);app.vault.adapter[k]=(...a)=>{const path=String(a[0]),read=k.startsWith('read');if(path.includes('/semantic-index/'))stageIO[read?'semanticRead':'semanticWrite']++;else if(path.endsWith('/ai-knowledge-hub/data.json')&&!read)stageIO.configWrite++;else stageIO[read?'hostAdapterRead':'hostAdapterWrite']++;return old(...a)}};void 0`);
-  if(instructions && (["1000","5000","10000","fresh"].includes(phase))){
+  if(semanticFloating || instructions || resumeBatch || organizationRules)await main.ev(`window.stageIO={configWrite:0,semanticRead:0,semanticWrite:0,hostAdapterRead:0,hostAdapterWrite:0};for(const k of ['read','readBinary','write','writeBinary']){const old=app.vault.adapter[k].bind(app.vault.adapter);app.vault.adapter[k]=(...a)=>{const path=String(a[0]),read=k.startsWith('read');if(path.includes('/semantic-index/'))stageIO[read?'semanticRead':'semanticWrite']++;else if(path.endsWith('/ai-knowledge-hub/data.json')&&!read)stageIO.configWrite++;else stageIO[read?'hostAdapterRead':'hostAdapterWrite']++;return old(...a)}};void 0`);
+  if(organizationRules){
+    await main.ev("window.orEnum=0;window.originalList=app.vault.getMarkdownFiles.bind(app.vault);app.vault.getMarkdownFiles=(...a)=>{if(new Error().stack.includes('plugin:ai-knowledge-hub'))orEnum++;return originalList(...a)};window.openStart=performance.now();window.orInitial={reads:uxIO.pluginRead,writes:uxIO.pluginWrite,settings:stageIO.configWrite};app.commands.executeCommandById('ai-knowledge-hub:veynrel-open-vault-rules');void 0");
+    await wait("!!document.querySelector('.veynrel-vault-rules .or-body')");
+    report.cold=await main.ev("({ms:performance.now()-openStart,enumerations:orEnum,reads:uxIO.pluginRead-orInitial.reads,writes:uxIO.pluginWrite-orInitial.writes,settings:stageIO.configWrite-orInitial.settings})");
+    assert.equal(report.cold.enumerations,0);assert.equal(report.cold.reads,0);assert.equal(report.cold.writes,0);assert.equal(report.cold.settings,0);
+  }else if(instructions && (["1000","5000","10000","fresh"].includes(phase))){
     await main.ev("window.coldEnums=0;window.originalColdList=app.vault.getMarkdownFiles.bind(app.vault);app.vault.getMarkdownFiles=(...a)=>{if(new Error().stack.includes('plugin:ai-knowledge-hub'))coldEnums++;return originalColdList(...a)};window.coldStart=performance.now();app.commands.executeCommandById('ai-knowledge-hub:veynrel-open-instructions');void 0");
     await wait("!!document.querySelector('.vi-panel pre')");report.cold=await main.ev("({ms:performance.now()-coldStart,enumerations:coldEnums,reads:uxIO.pluginRead,writes:uxIO.pluginWrite,settings:stageIO.configWrite})");assert.equal(report.cold.enumerations,0);await main.ev("app.vault.getMarkdownFiles=originalColdList;void 0");
   } else await main.ev("app.commands.executeCommandById('ai-knowledge-hub:veynrel-open-health');void 0");
@@ -243,9 +263,9 @@ try {
     await main.send('Page.startScreencast',{format:'jpeg',quality:70,maxWidth:1600,maxHeight:1000,everyNthFrame:1});
     report.restart={processRestart:true};return main;
   }
-  await (resumeBatch ? (await import('./resume-batch-journey.mjs')).runBatchJourney : instructions ? (await import("./instructions-journey.mjs")).runInstructions : portrait ? (await import('./portrait-journey.mjs')).runPortrait : semanticFloating ? runSemanticFloating : followup ? runFollowupUX : runVisualUX)({main,wait,pass,shot,focus,key,report,phase,connection,endpoint,pause,providerUrl,stopVideo,pendingReply,restartBatchHost,vault,pluginDir});
-  if (portrait) {
-    assert.deepEqual(requests, [], 'Portrait made no provider request');
+  await (organizationRules ? (await import('./organization-rules-journey.mjs')).runOrganization : resumeBatch ? (await import('./resume-batch-journey.mjs')).runBatchJourney : instructions ? (await import("./instructions-journey.mjs")).runInstructions : portrait ? (await import('./portrait-journey.mjs')).runPortrait : semanticFloating ? runSemanticFloating : followup ? runFollowupUX : runVisualUX)({main,wait,pass,shot,focus,key,report,phase,connection,endpoint,pause,providerUrl,stopVideo,pendingReply,restartBatchHost,vault,pluginDir});
+  if (portrait || organizationRules) {
+    assert.deepEqual(requests, [], 'No provider request');
     assert.deepEqual(report.externalRequests, [], 'No HTTP(S) requests in the native renderer');
     report.checks.push('Zero provider requests and zero observed renderer HTTP(S) requests');
   }
@@ -270,7 +290,7 @@ try {
     report.checks.push('Exactly one confirmed selected file replaced; every other Markdown file byte-identical');
   } else {assert(Object.values(report.markdown).every(h=>h.before===h.after));report.checks.push('All Markdown byte-identical');}
   assert.equal(report.exceptions.length,0,'Unfiltered native exceptions');report.status='PASS';
-} catch(error) { report.status='FAIL'; report.error=String(error.stack??error); process.exitCode=1; try { if(main) { if(resumeBatch)report.failureState=await main.ev("({errors:window.captureErrors,owner:window.plugin?.batch?.error,modal:document.querySelector('.modal')?.textContent?.slice(0,1800),notices:document.querySelector('.notice-container')?.textContent})"); if(semanticFloating)report.failureState=await main.ev('({recall:{state:plugin.recallAuthoring?.getSnapshot().state,result:plugin.recallAuthoring?.getSnapshot().result},style:document.querySelector("[data-style-state]")?.dataset.styleState})'); await shot('failure',main,semanticFloating); } await stopVideo(); } catch(e) {report.captureError=String(e);} }
+} catch(error) { report.status='FAIL'; report.error=String(error.stack??error); process.exitCode=1; try { if(main) { if(organizationRules)report.failureState=await main.ev("({form:document.querySelector('.or-body')?.textContent?.slice(0,2000),modal:document.querySelector('.modal')?.textContent?.slice(0,500),width:document.querySelector('.or-body')?.clientWidth,scrollWidth:document.querySelector('.or-body')?.scrollWidth})"); if(resumeBatch)report.failureState=await main.ev("({errors:window.captureErrors,owner:window.plugin?.batch?.error,modal:document.querySelector('.modal')?.textContent?.slice(0,1800),notices:document.querySelector('.notice-container')?.textContent})"); if(semanticFloating)report.failureState=await main.ev('({recall:{state:plugin.recallAuthoring?.getSnapshot().state,result:plugin.recallAuthoring?.getSnapshot().result},style:document.querySelector("[data-style-state]")?.dataset.styleState})'); await shot('failure',main,semanticFloating); } await stopVideo(); } catch(e) {report.captureError=String(e);} }
 finally {
   if(desktopRecorder){
     desktopRecorder.stdin.end('q\n');const exit=await recordedDesktop;
