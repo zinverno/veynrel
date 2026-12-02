@@ -1,3 +1,5 @@
+import { type PromptRegistry, type PromptTicket } from "../instructions/registry";
+import { systemWith } from "../instructions/catalog";
 import type { App } from "obsidian";
 import { ApiRequestError, buildChatBody } from "../api";
 import type { CallOptions } from "../api";
@@ -39,6 +41,7 @@ export interface RelationshipView {
   diagnostics?: readonly EvidenceDiagnostic[];
 }
 export interface RelationshipDependencies {
+  registry?: PromptRegistry;
   settings: Pick<LanguageModelSettingsPort, "get" | "subscribe">;
   read(): Promise<RelationshipPair>;
   complete(settings: LanguageModelSettingsSnapshot, system: string, user: string, signal: AbortSignal, options: Readonly<CallOptions>): Promise<string>;
@@ -63,6 +66,7 @@ export class RelationshipSession {
   get errorReport(): ReturnType<typeof relationshipReport> | undefined {
     return this.view.stage === "error" ? relationshipReport(this.view, this.attempt) : undefined;
   }
+  private prompt?: PromptTicket;
   private generation = 0;
   private closed = false;
   private request?: AbortController;
@@ -71,9 +75,11 @@ export class RelationshipSession {
   private settingsStamp: string;
   constructor(private readonly deps: RelationshipDependencies) {
     this.settingsStamp = this.stamp();
-    this.unsubscribe = deps.settings.subscribe(() => {
+    const off = deps.registry?.subscribe(id => { if (id === "pair" && this.prompt) this.invalidate(); });
+    const settingsOff = deps.settings.subscribe(() => {
       if (this.settingsStamp !== this.stamp()) { this.settingsStamp = this.stamp(); this.invalidate(); }
     });
+    this.unsubscribe = () => { off?.(); settingsOff(); };
   }
   get analysisSource(): RelationshipAnalysis | undefined {
     if (this.settingsStamp !== this.stamp()) this.invalidate();
@@ -83,7 +89,7 @@ export class RelationshipSession {
   private stamp(): string { return JSON.stringify(this.deps.settings.get()); }
   private current(generation: number, stamp: string): boolean {
     if (this.closed || generation !== this.generation) return false;
-    if (stamp !== this.stamp()) { this.invalidate(); return false; }
+    if (this.prompt?.current() === false || stamp !== this.stamp()) { this.invalidate(); return false; }
     return true;
   }
   private publish(view: RelationshipView): void { if (!this.closed) { this.view = view; this.onChange(); } }
@@ -101,6 +107,7 @@ export class RelationshipSession {
   }
   async prepare(): Promise<void> {
     if (this.closed || this.busy) return;
+    this.prompt = this.deps.registry?.ticket("pair");
     const generation = ++this.generation, settings = { ...this.deps.settings.get() }, stamp = JSON.stringify(settings);
     this.prepared = undefined; this.analysis = undefined; this.settingsStamp = stamp;
     this.attempt = { provider: settings.provider, model: settings.model, dispatched: false, completed: false };
@@ -112,7 +119,8 @@ export class RelationshipSession {
       const characters: [number, number] = [pair[0].content.length, pair[1].content.length];
       if (characters.some(n => n > RELATIONSHIP_LIMITS.noteCharacters) || characters[0] + characters[1] > RELATIONSHIP_LIMITS.pairCharacters) throw new RelationshipError("tooLarge");
       const catalog = prepareEvidenceCatalog(pair);
-      const system = relationshipPrompt(currentLanguage()), user = evidenceRequest(catalog);
+      const system = systemWith("pair", relationshipPrompt(currentLanguage()), await this.prompt?.resolve()), user = evidenceRequest(catalog);
+      if (!this.current(generation, stamp)) return;
       const options = relationshipOptions(settings);
       const body = JSON.stringify(buildChatBody(settings, system, user, options));
       const bytes = new TextEncoder().encode(body).byteLength;

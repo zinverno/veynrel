@@ -1,6 +1,8 @@
+import { editRoles, sourceLabel } from "../instructions/catalog";
+import { type PromptTicket } from "../instructions/registry";
 import { callOpenRouter } from "../api";
-import { BATCH_PRESETS, MAX_TOKENS_BATCH, STREAM_CONTEXT_MAX_CHARS } from "../constants";
-import { t } from "../i18n";
+import { MAX_TOKENS_BATCH, STREAM_CONTEXT_MAX_CHARS } from "../constants";
+
 import type { LanguageModelSettingsPort, LanguageModelSettingsSnapshot } from "../deep/product/languageModelSettingsPort";
 import { validateLanguageModelSettings } from "../deep/product/validateLanguageModelSettings";
 import { assertSourceProperties } from "../studio/documentEnvelope";
@@ -18,18 +20,19 @@ export class StyleSession {
   private readonly abort = new AbortController();
   private readonly disconnect: () => void;
   constructor(readonly source: EditorSource, private readonly port: LanguageModelSettingsPort,
-    private readonly request = callOpenRouter, changed: () => void = () => {}) {
+    private readonly request = callOpenRouter, changed: () => void = () => {}, private readonly ticket?: PromptTicket) {
     this.settings = { ...port.get() };
     this.disconnect = port.subscribe(() => {
-      if (this.state === "applied" || this.state === "cancelled") return;
+      if (this.state === "applied" || this.state === "cancelled" || JSON.stringify(this.settings)===JSON.stringify(port.get()) && this.ticket?.current()!==false) return;
       this.reason = "settings"; this.state = "conflict"; this.abort.abort(); changed();
     });
   }
+  get instructionSource(): string { return sourceLabel(this.ticket?.binding); }
   private valid(): boolean {
     if (!this.source.current()) { this.reason = "source"; return false; }
     if (JSON.stringify(this.settings) !== JSON.stringify(this.port.get()) || validateLanguageModelSettings(this.settings)) { this.reason = "settings"; return false; }
     if (this.source.mode !== "source" || this.source.ranges.length !== 1) { this.reason = "unsupported"; return false; }
-    return !this.abort.signal.aborted;
+    return !this.abort.signal.aborted && this.ticket?.current() !== false;
   }
   async generate(): Promise<void> {
     if (this.state !== "consent") return;
@@ -40,8 +43,9 @@ export class StyleSession {
     try {
       if (!await this.source.supportsNativeEdit()) { this.reason = "format"; this.state = "error"; return; }
       if (!this.valid()) { if (!this.abort.signal.aborted) this.state = "conflict"; return; }
-      const draft = await this.request(this.settings,
-        t("@floating.style-system"), `${t(BATCH_PRESETS[0].prompt)}\n\n${material}`,
+      const roles = editRoles("style", material, "", this.ticket ? await this.ticket.resolve() : undefined);
+      this.ticket?.assert();
+      const draft = await this.request(this.settings, roles.system, roles.user,
         { signal: this.abort.signal, maxTokens: MAX_TOKENS_BATCH, requireFinishReason: true });
       if (this.abort.signal.aborted) return;
       if (!this.valid()) { this.state = "conflict"; return; }

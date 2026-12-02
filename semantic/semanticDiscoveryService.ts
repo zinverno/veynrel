@@ -319,6 +319,7 @@ export class SemanticDiscoveryService {
     private readonly vectorStore: VectorStore,
     private readonly dimensions: number,
     private readonly duplicateThreshold = DEFAULT_DUPLICATE_THRESHOLD,
+    private readonly excluded?:(path:string)=>boolean,
   ) {
     if (!vectorStore || typeof vectorStore.readSnapshot !== "function") {
       throw new SemanticValidationError(
@@ -549,7 +550,11 @@ export class SemanticDiscoveryService {
       );
     }
 
-    return snapshot;
+    if(!this.excluded || !snapshot.metadata.some(item=>this.excluded!(item.path)))return snapshot;
+    const rows=snapshot.metadata.map((item,index)=>({item,index})).filter(({item})=>!this.excluded!(item.path));
+    const vectors=new Float32Array(rows.length*this.dimensions);
+    rows.forEach(({index},out)=>vectors.set(snapshot.vectors.subarray(index*this.dimensions,(index+1)*this.dimensions),out*this.dimensions));
+    return {...snapshot,metadata:rows.map(({item})=>item),vectors};
   }
 
   private prepareSnapshot(): PreparedSnapshot {

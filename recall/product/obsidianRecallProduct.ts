@@ -6,10 +6,10 @@ import { RecallProductController } from "./recallProductController";
 import { RecallRecovery } from "./recallRecovery";
 
 /** Registration constructs no service and performs no IO. A replacement owner is made only after retry/recovery. */
-export function createObsidianRecallProduct(app: App, pluginId: string, openNote: (path: string) => Promise<boolean>, parseYaml?: (yaml: string) => unknown): RecallProductController {
+export function createObsidianRecallProduct(app: App, pluginId: string, openNote: (path: string) => Promise<boolean>, parseYaml?: (yaml: string) => unknown, excluded?: (path:string)=>boolean): RecallProductController {
   const product = new RecallProductController(() => new RecallService(
     new ObsidianRecallStorage(app.vault.adapter, app.vault.configDir, pluginId), new ObsidianRecallSource(app.vault, (path, content) => app.workspace.getLeavesOfType("markdown").every(leaf =>
-      leaf.view.getViewType() !== "markdown" || (leaf.view as MarkdownView).file?.path !== path || (leaf.view as MarkdownView).editor.getValue() === content), parseYaml)),
+      leaf.view.getViewType() !== "markdown" || (leaf.view as MarkdownView).file?.path !== path || (leaf.view as MarkdownView).editor.getValue() === content), parseYaml, excluded)),
   new RecallRecovery(app.vault.adapter, app.vault.configDir, pluginId), openNote);
   const timers = new Map<string, number>();
   const changed = (path: string) => {

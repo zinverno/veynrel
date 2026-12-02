@@ -1,9 +1,11 @@
+import { instructionPath, observeInstructionScope } from "../../utils/knowledgeScope";
 import { getAllTags, MarkdownView, TFile, type App, type EventRef, type TAbstractFile } from "obsidian";
 import { isVaultPath } from "../domain/validation";
 import { defaultLocalVaultScope } from "../analyzers/local/localVaultSource";
 import { confirmedText, type PortraitFile, type PortraitOptions, type PortraitSource, type Occurrence } from "./portraitScan";
 
 export class ObsidianPortraitSource implements PortraitSource {
+  private readonly stopScope:()=>void;
   private templateFolder = "";
   private versions = new WeakMap<object, number>();
   private readonly refs: EventRef[];
@@ -19,6 +21,7 @@ export class ObsidianPortraitSource implements PortraitSource {
       changed();
     };
     const vault = app.vault;
+    this.stopScope=observeInstructionScope(vault,changed);
     this.refs = [
       vault.on("create", invalidate),
       vault.on("modify", invalidate),
@@ -47,6 +50,7 @@ export class ObsidianPortraitSource implements PortraitSource {
       .filter(Boolean);
     for (const file of vault.getMarkdownFiles().sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0))) {
       const path = file.path;
+      if (instructionPath(vault,path)) continue;
       if (options.folder && !path.startsWith(options.folder + "/")) continue;
       const cache = metadataCache.getFileCache(file),
         fm = cache?.frontmatter;
@@ -102,6 +106,7 @@ export class ObsidianPortraitSource implements PortraitSource {
     return true;
   }
   dispose() {
+    this.stopScope();
     this.refs.forEach((ref) => this.app.vault.offref(ref));
     this.app.metadataCache.offref(this.metadata);
   }

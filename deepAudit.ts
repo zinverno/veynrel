@@ -1,3 +1,7 @@
+import { stageMessages } from "./instructions/stageMessages";
+import { registryFor } from "./instructions/registry";
+import { systemWith, type Workflow } from "./instructions/catalog";
+import { SINGLE_NOTE_PROMPT } from "./instructions/singlePrompt";
 import { t as tr, currentLanguage } from "./i18n";
 import {
   App,
@@ -200,6 +204,13 @@ export class DeepAuditEngine {
     detail?: string,
   ) => void;
 
+  private readonly prompts = (["deep-map", "deep-cluster", "deep-merge", "deep-final"] as Workflow[]).map(id => registryFor(this.app)?.ticket(id));
+  private checkPrompts(): void {
+    if (this.prompts.some(ticket=>ticket?.current()===false)) {
+      this.abortController.abort();
+      throw new DOMException(tr("Отменено пользователем"),"AbortError");
+    }
+  }
   constructor(
     private app: App,
     private settings: AIHubSettings,
@@ -268,6 +279,7 @@ export class DeepAuditEngine {
 
     // Сохраняем кластеры в индекс — их использует генератор MOC
     if (this.index) {
+      this.checkPrompts();
       this.index.setClusters(
         clusters.map((c) => ({
           name: c.name,
@@ -275,6 +287,7 @@ export class DeepAuditEngine {
           filePaths: c.filePaths,
         })),
       );
+      this.checkPrompts();
       await this.index.save();
     }
 
@@ -449,14 +462,18 @@ export class DeepAuditEngine {
     payload: string;
     files: TFile[];
   }, strict?: { language: "en" | "ru" }): Promise<BatchSummary> {
-    const user = tr("@map_user", { payload: batch.payload, n: batch.files.length }, strict?.language);
+    const user = stageMessages.map(batch.payload,batch.files.length,strict?.language);
 
+    this.checkPrompts();
+    const ticket=this.prompts.find(p=>p?.id==="deep-map");
+    const instruction=await ticket?.resolve();this.checkPrompts();
     const response = await callOpenRouter(
       this.settings,
-      strict ? tr("@map_sys", undefined, strict.language) : MAP_SYSTEM_PROMPT(),
+      systemWith("deep-map",strict ? tr("@map_sys", undefined, strict.language) : MAP_SYSTEM_PROMPT(),instruction),
       user,
       { maxTokens: MAX_TOKENS_BATCH, signal: this.signal },
     );
+    this.checkPrompts();
 
     let parsed: FileSummary[];
     try {
@@ -496,6 +513,7 @@ export class DeepAuditEngine {
         const wc = (await this.app.vault.cachedRead(f).catch(() => ""))
           .split(/\s+/)
           .filter(Boolean).length;
+        this.checkPrompts();
         this.index.set(s.path, {
           mtime: f.stat.mtime,
           analyzedAt: Date.now(),
@@ -511,6 +529,7 @@ export class DeepAuditEngine {
           mode: "batch",
         });
       }
+      this.checkPrompts();
       await this.index.save();
     }
 
@@ -628,13 +647,17 @@ export class DeepAuditEngine {
   }
 
   private async clusterize(data: unknown[]): Promise<ClusterSummary[]> {
-    const user = tr("@cluster_user", { data: JSON.stringify(data, null, 0) });
+    const user = stageMessages.cluster(data);
+    this.checkPrompts();
+    const ticket=this.prompts.find(p=>p?.id==="deep-cluster");
+    const instruction=await ticket?.resolve();this.checkPrompts();
     const response = await callOpenRouter(
       this.settings,
-      REDUCE_CLUSTER_PROMPT(),
+      systemWith("deep-cluster",REDUCE_CLUSTER_PROMPT(),instruction),
       user,
       { maxTokens: MAX_TOKENS_AUDIT, signal: this.signal },
     );
+    this.checkPrompts();
     const parsed = extractJSON<{ clusters: ClusterSummary[] }>(response);
     const clusters = parsed.clusters || [];
 
@@ -658,13 +681,17 @@ export class DeepAuditEngine {
       description: c.description,
       filePaths: c.filePaths,
     }));
-    const user = tr("@merge_user", { data: JSON.stringify(compact) });
+    const user = stageMessages.merge(compact);
+    this.checkPrompts();
+    const ticket=this.prompts.find(p=>p?.id==="deep-merge");
+    const instruction=await ticket?.resolve();this.checkPrompts();
     const response = await callOpenRouter(
       this.settings,
-      REDUCE_CLUSTER_PROMPT(),
+      systemWith("deep-merge",REDUCE_CLUSTER_PROMPT(),instruction),
       user,
       { maxTokens: MAX_TOKENS_AUDIT, signal: this.signal },
     );
+    this.checkPrompts();
     const parsed = extractJSON<{ clusters: ClusterSummary[] }>(response);
     return (parsed.clusters || []).map((c) => ({
       ...c,
@@ -697,21 +724,18 @@ export class DeepAuditEngine {
       suggestedMOC: c.suggestedMOC,
     }));
 
-    const user = tr("@final_user", {
-      clusters: JSON.stringify(compactClusters, null, 2),
-      total: summaries.length,
-      orphans: orphanCount,
-      draft: qualityStats.draft,
-      dev: qualityStats.developed,
-      pol: qualityStats.polished,
-    });
+    const user = stageMessages.final(compactClusters,summaries.length,orphanCount,qualityStats);
 
+    this.checkPrompts();
+    const ticket=this.prompts.find(p=>p?.id==="deep-final");
+    const instruction=await ticket?.resolve();this.checkPrompts();
     const response = await callOpenRouter(
       this.settings,
-      FINAL_INSIGHTS_PROMPT(),
+      systemWith("deep-final",FINAL_INSIGHTS_PROMPT(),instruction),
       user,
       { maxTokens: 3500, signal: this.signal },
     );
+    this.checkPrompts();
 
     // Разбиваем на две секции
     const insightsMatch = response.match(/##\s*🔍.*?(?=##\s*🎯|$)/s);
@@ -888,25 +912,7 @@ export interface SingleAuditReport {
 }
 
 // Промпт для глубокого анализа одиночной заметки
-const SINGLE_NOTE_PROMPT = `Ты — аналитик персональной базы знаний Obsidian.
-Детально проанализируй одну заметку. Верни СТРОГО валидный JSON-объект (не массив, не markdown):
 
-{
-  "mainIdea": "главная мысль в 1-2 предложениях на русском",
-  "keyPoints": ["тезис 1", "тезис 2", "тезис 3"],
-  "entities": ["имя/концепт/технология из текста"],
-  "quality": "draft",
-  "suggestedTags": ["#тег1", "#тег2"],
-  "suggestedLinks": ["название заметки которая вероятно связана"],
-  "topics": ["тема1", "тема2"]
-}
-
-Правила quality:
-- "draft" — пустая, заглушка, менее 100 слов без смысла
-- "developed" — есть содержание, но не завершена
-- "polished" — завершённая, структурированная
-
-Отвечай ТОЛЬКО JSON. Никаких пояснений, никакого markdown вокруг JSON.`;
 
 export class SingleAuditEngine {
   private config: SingleAuditConfig;
@@ -920,6 +926,13 @@ export class SingleAuditEngine {
     detail?: string,
   ) => void;
 
+  private readonly prompts = (["deep-single"] as Workflow[]).map(id => registryFor(this.app)?.ticket(id));
+  private checkPrompts(): void {
+    if (this.prompts.some(ticket=>ticket?.current()===false)) {
+      this.abortController.abort();
+      throw new DOMException(tr("Отменено пользователем"),"AbortError");
+    }
+  }
   constructor(
     private app: App,
     private settings: AIHubSettings,
@@ -965,8 +978,10 @@ export class SingleAuditEngine {
           this.config.maxRetries,
           this.signal,
         );
+        this.checkPrompts();
         this.index.set(file.path, record);
-        await this.index.save();
+        this.checkPrompts();
+      await this.index.save();
         processed++;
         this.onProgress?.(
           i + 1,
@@ -1021,20 +1036,18 @@ export class SingleAuditEngine {
       (targets) => targets[file.path] !== undefined,
     ).length;
 
-    const user = tr("@single_user", {
-      path: file.path,
-      tags: existingTags || tr(tr("нет")),
-      out: outLinks,
-      inn: inLinks,
-      content,
-    });
+    const user = stageMessages.single(file.path,existingTags || tr(tr("нет")),outLinks,inLinks,content);
 
+    this.checkPrompts();
+    const ticket=this.prompts.find(p=>p?.id==="deep-single");
+    const instruction=await ticket?.resolve();this.checkPrompts();
     const response = await callOpenRouter(
       this.settings,
-      SINGLE_NOTE_PROMPT,
+      systemWith("deep-single",SINGLE_NOTE_PROMPT,instruction),
       user,
       { maxTokens: 600, signal: this.signal },
     );
+    this.checkPrompts();
 
     let parsed: Partial<NoteRecord> = {};
     try {

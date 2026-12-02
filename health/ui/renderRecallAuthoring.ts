@@ -13,7 +13,7 @@ export function recallAuthoringStatus(snapshot: RecallAuthoringSnapshot): string
 }
 
 export function renderRecallAuthoring(parent: HTMLElement, snapshot: RecallAuthoringSnapshot,
-  actions: { configureOptions?: (options: Partial<RecallGenerationOptions>) => void; savePrompt?: (prompt?: string) => void; request: () => void; generate: () => void; cancel: () => void; configure: () => void }): void {
+  actions: { openEditor?:()=>void; configureOptions?: (options: Partial<RecallGenerationOptions>) => void; savePrompt?: (prompt?: string) => void; request: () => void; generate: () => void; cancel: () => void; configure: () => void }): void {
   const busy = snapshot.state === "generating" || snapshot.state === "ingesting";
   const section = parent.createEl("section", { cls: "veynrel-health-home veynrel-recall-authoring",
     attr: { "aria-label": t("@recall.authoring.title"), "aria-busy": String(busy) } });
@@ -21,6 +21,7 @@ export function renderRecallAuthoring(parent: HTMLElement, snapshot: RecallAutho
     ? { tabindex: "-1", "data-recall-authoring-confirmation": "true" } : {} });
   if (snapshot.sourcePath) section.createEl("p", { text: snapshot.sourcePath, cls: "veynrel-recall-source" });
   if (snapshot.state === "confirming") {
+    if(snapshot.instructionSource) section.createEl("p",{text:snapshot.instructionSource});
     if (snapshot.options && actions.configureOptions) {
       const options = snapshot.options, form = section.createDiv({ cls: "veynrel-recall-filters" });
       const field = (key: "count" | "tag" | "goal", label: string, choices?: [string, string][]) => {
@@ -41,7 +42,8 @@ export function renderRecallAuthoring(parent: HTMLElement, snapshot: RecallAutho
       const details = section.createEl("details"); details.createEl("summary", { text: t("@recall.topics.instructions") });
       const extra = details.createEl("textarea", { attr: { "aria-label": t("@recall.topics.extra"), maxlength: "4000" } });
       extra.value = options.instructions; extra.addEventListener("change", () => actions.configureOptions?.({ instructions: extra.value }));
-      if (snapshot.prompt !== undefined && actions.savePrompt) {
+      if (actions.openEditor) healthButton(details,t("@polish.catalog.instructions"),actions.openEditor,"recall-edit-instruction");
+      else if (snapshot.prompt !== undefined && actions.savePrompt) {
         details.createEl("p", { text: t("@recall.topics.prompt-help") });
         const prompt = details.createEl("textarea", { attr: { "aria-label": t("@recall.topics.prompt"), maxlength: "16000" } });
         prompt.value = snapshot.prompt;

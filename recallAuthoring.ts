@@ -1,3 +1,6 @@
+import { t } from "./i18n";
+import { registryFor, instructionPath, type PromptTicket } from "./instructions/registry";
+import { sourceLabel, systemWith } from "./instructions/catalog";
 import { insertRecallInEditor } from "./recallEditor";
 import { DEFAULT_GENERATION_OPTIONS, MAX_FLASHCARD_INPUT_LENGTH, RecallGenerationError } from "./recall/authoring";
 import type { RecallGenerationOptions } from "./recall/authoring";
@@ -18,7 +21,7 @@ import type { RecallAuthoringPort, RecallAuthoringResult, RecallAuthoringSnapsho
 export { MAX_FLASHCARD_INPUT_LENGTH } from "./recall/authoring";
 
 export function resolveFlashcardNote(app: App, path: unknown): TFile | undefined {
-  if (!isRecallSourcePath(path, app.vault.configDir)) return undefined;
+  if (!isRecallSourcePath(path, app.vault.configDir) || instructionPath(app.vault,path)) return undefined;
   const file = app.vault.getFileByPath(path);
   return file instanceof TFile && file.path === path && file.extension.toLowerCase() === "md" ? file : undefined;
 }
@@ -34,7 +37,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
   private options = { ...DEFAULT_GENERATION_OPTIONS };
   private state: RecallAuthoringSnapshot["state"] = "idle";
   private result?: RecallAuthoringResult;
-  private confirmation?: { file: TFile; path: string; view?: MarkdownView; settings: LanguageModelSettingsSnapshot };
+  private confirmation?: { prompt?: PromptTicket; file: TFile; path: string; view?: MarkdownView; settings: LanguageModelSettingsSnapshot };
   private operationPath?: string;
   private captured?: RecallSourceHandoff;
   private disposed = false;
@@ -84,6 +87,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
     // A completed result belongs to its source, including when the user switched notes while it was pending.
     const result = sourcePath === this.operationPath ? this.result : undefined;
     return { state: this.result && !result ? "idle" : this.state, configured: this.configured(), sourcePath,
+      instructionSource: this.confirmation?.prompt ? sourceLabel(this.confirmation.prompt.binding) : undefined,
       local: provider === "ollama", providerLabel: PROVIDER_PROFILES[provider]?.label ?? "",
       inputLimit: MAX_FLASHCARD_INPUT_LENGTH, options: { ...this.options }, prompt: this.prompts?.get(),
       tags: this.recall.getSnapshot().facets?.tags,
@@ -119,7 +123,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
     const contextTags = Array.isArray(tags) ? tags : typeof tags === "string" ? tags.split(/[ ,]+/u) : [];
     this.optionsPath = file.path;
     this.options = { ...DEFAULT_GENERATION_OPTIONS, tag: contextTags.find(isStudyTag) ?? "" };
-    this.confirmation = { file, view: this.captured?.view ?? this.currentEditor(file), path: file.path, settings: { ...this.settings.get() } };
+    this.confirmation = { prompt:registryFor(this.app)?.ticket("recall"), file, view: this.captured?.view ?? this.currentEditor(file), path: file.path, settings: { ...this.settings.get() } };
     this.state = "confirming"; this.result = undefined; this.notify();
   }
 
@@ -138,13 +142,13 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
       return this.finish({ status: "error", reason: "source-unavailable" });
     }
     if (!sameLanguageModelConnection(consent.settings, this.settings.get())) return this.finish({ status: "error", reason: "unconfigured" });
-    return this.generateForNote(consent.file, consent.view, undefined, this.captured);
+    return this.generateForNote(consent.file, consent.view, undefined, this.captured, consent.prompt);
   }
 
-  closedWriteGuard(file: TFile): () => void {
+  closedWriteGuard(file: TFile, ticket = registryFor(this.app)?.ticket("recall")): () => void {
     const path = file.path, settings = { ...this.settings.get() }, prompt = this.prompts?.get();
     return () => {
-      if (this.disposed || this.resolve(path) !== file || this.hasOpenEditor(file) ||
+      if (this.disposed || ticket?.current() === false || this.resolve(path) !== file || this.hasOpenEditor(file) ||
           !sameLanguageModelConnection(settings, this.settings.get()) || this.prompts?.get() !== prompt) throw new NoteWriteConflictError();
     };
   }
@@ -154,7 +158,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
   }
 
   /** Existing command/context actions already express generation intent. They share this exact write/ingest path. */
-  async generateForNote(file: TFile, capturedView?: MarkdownView, promptOverride?: string, handoff?: RecallSourceHandoff): Promise<RecallAuthoringResult | undefined> {
+  async generateForNote(file: TFile, capturedView?: MarkdownView, promptOverride?: string, handoff?: RecallSourceHandoff, ticket=registryFor(this.app)?.ticket("recall")): Promise<RecallAuthoringResult | undefined> {
     if (this.disposed || this.busy) return;
     this.confirmation = undefined;
     this.operationPath = file.path;
@@ -165,7 +169,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
       return this.finish({ status: "error", reason: "source-unavailable" });
     }
     const settings = { ...this.settings.get() }, promptSnapshot = this.prompts?.get();
-    const prompt = promptOverride ?? promptSnapshot;
+    let prompt = promptOverride ?? promptSnapshot;
     const views = this.app.workspace.getLeavesOfType("markdown").map(leaf => leaf.view)
       .filter((view): view is MarkdownView => view instanceof MarkdownView && view.file === file);
     const view = capturedView?.editor ? capturedView : this.currentEditor(file)?.editor ? this.currentEditor(file) : undefined;
@@ -181,12 +185,14 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
     if (views.some(view => view.editor && view.editor.getValue() !== content)) return this.finish({ status: "error", reason: "source-unsaved" });
     if (handoff && !handoff.current()) return this.finish({ status: "error", reason: "conflict" });
     let generated: { newContent: string; cardCount: number };
-    try { generated = await this.build(content, settings, options, prompt); }
+    try {
+      if (ticket) { const text=await ticket.resolve(); prompt = ticket.legacyRecall ? text : systemWith("recall", t("@flashcards_prompt"), text); ticket.assert(); }
+      generated = await this.build(content, settings, options, prompt); }
     catch (error) { return this.finish({ status: "error", reason: error instanceof RecallGenerationError ? error.reason : "generation-failed" }); }
     if (this.disposed) return this.finish({ status: "error", reason: "source-unavailable" });
     let editorInserted = false;
     try {
-      if (handoff && !handoff.current() || !sameLanguageModelConnection(settings, this.settings.get()) || this.prompts?.get() !== promptSnapshot || this.resolve(path) !== file) throw new NoteWriteConflictError();
+      if (ticket?.current() === false || handoff && !handoff.current() || !sameLanguageModelConnection(settings, this.settings.get()) || this.prompts?.get() !== promptSnapshot || this.resolve(path) !== file) throw new NoteWriteConflictError();
       if (view?.getMode() === "preview") {
         if (view.file !== file || view.editor.getValue() !== content ||
             !this.app.workspace.getLeavesOfType("markdown").some(leaf => leaf.view === view)) throw new NoteWriteConflictError();
@@ -194,7 +200,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
         await view.setState({ ...view.getState(), mode: "source" }, { history: false });
       }
       const current = await this.app.vault.read(file);
-      if (this.disposed || handoff && !handoff.current() || !sameLanguageModelConnection(settings, this.settings.get()) || this.prompts?.get() !== promptSnapshot || this.resolve(path) !== file) throw new NoteWriteConflictError();
+      if (this.disposed || ticket?.current() === false || handoff && !handoff.current() || !sameLanguageModelConnection(settings, this.settings.get()) || this.prompts?.get() !== promptSnapshot || this.resolve(path) !== file) throw new NoteWriteConflictError();
       const open = this.app.workspace.getLeavesOfType("markdown").map(leaf => leaf.view)
         .filter((leaf): leaf is MarkdownView => leaf instanceof MarkdownView && leaf.file === file);
       if (open.some(leaf => leaf.editor && leaf.editor.getValue() !== content) || current !== content) throw new NoteWriteConflictError();
@@ -204,7 +210,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
         await view.save();
         if (await this.app.vault.read(file) !== generated.newContent) throw new Error("Editor save did not persist questions.");
       } else if (open.some(leaf => leaf.editor)) throw new NoteWriteConflictError();
-      else await replaceNoteIfUnchanged(this.app.vault, file, path, content, generated.newContent, this.closedWriteGuard(file));
+      else await replaceNoteIfUnchanged(this.app.vault, file, path, content, generated.newContent, this.closedWriteGuard(file, ticket));
     }
     catch (error) { return this.finish(editorInserted
       ? { status: "partial", cardCount: generated.cardCount, reason: "editor-save-failed", needsRecovery: false }

@@ -18,6 +18,7 @@ import uuid
 
 REPO = Path(__file__).resolve().parents[2]
 SUITES = {
+    'instructions': ('veynrel-instructions-native-', 'scripts/native/instructions.mjs'),
     'portrait': ('veynrel-portrait-native-', 'scripts/native/portrait.mjs'),
     'semantic-floating': ('veynrel-semantic-floating-native-', 'scripts/native/semantic-floating.mjs'),
     'followup': ('veynrel-followup-native-', 'scripts/native/followup.mjs'),

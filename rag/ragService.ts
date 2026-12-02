@@ -1,3 +1,5 @@
+import { type PromptRegistry } from "../instructions/registry";
+
 import {
   RagGenerationError,
   RagInsufficientContextError,
@@ -65,7 +67,7 @@ export function parseRagCitations(
 }
 
 export class RagService {
-  constructor(private readonly loadContext: RagContextLoader) {
+  constructor(private readonly loadContext: RagContextLoader, private readonly registry?: () => PromptRegistry | undefined) {
     if (typeof loadContext !== "function") {
       throw new RagValidationError("A RAG context loader is required.");
     }
@@ -78,19 +80,23 @@ export class RagService {
     }
     if (options.signal?.aborted) throw abortError();
 
+    const ticket = this.registry?.()?.ticket("ask");
+    const text=ticket ? await ticket.resolve() : undefined;
     const context = await this.loadContext(question);
+    ticket?.assert();
     if (options.signal?.aborted) throw abortError();
     if (!context.sources.length) throw new RagInsufficientContextError();
 
     options.onContext?.(context);
     const prompt = buildRagPrompt(question, context);
+    const system = ticket ? ticket.system(prompt.system,text) : prompt.system;
     let answer = "";
     try {
       await options.generate({
-        ...prompt,
+        ...prompt, system,
         signal: options.signal,
         onToken: (token) => {
-          if (options.signal?.aborted) return;
+          if (options.signal?.aborted || ticket?.current()===false) return;
           answer += token;
           options.onToken?.(token);
         },
@@ -100,6 +106,7 @@ export class RagService {
       throw new RagGenerationError(undefined, error);
     }
     if (options.signal?.aborted) throw abortError();
+    ticket?.assert();
     if (!answer.trim()) {
       throw new RagGenerationError("Language model returned an empty answer.");
     }

@@ -27,12 +27,12 @@ function outsideRecallStorage(path: string, configDir: string): boolean {
 
 /** Read-only public Obsidian APIs. No metadata cache, plugin registry, index or provider. */
 export class ObsidianRecallSource implements RecallSource {
-  constructor(private readonly vault: RecallVault, private readonly bufferMatches: (path: string, content: string) => boolean = () => true, private readonly parseYaml?: (yaml: string) => unknown) {
+  constructor(private readonly vault: RecallVault, private readonly bufferMatches: (path: string, content: string) => boolean = () => true, private readonly parseYaml?: (yaml: string) => unknown, private readonly excluded: (path:string)=>boolean = ()=>false) {
     if (!isVaultPath(vault.configDir)) throw new Error("Invalid Recall configuration directory.");
   }
 
   private includes(path: string): boolean {
-    return outsideRecallStorage(path, this.vault.configDir);
+    return !this.excluded(path) && outsideRecallStorage(path, this.vault.configDir);
   }
 
   private inventory(signal: AbortSignal) {
@@ -65,7 +65,7 @@ export class ObsidianRecallSource implements RecallSource {
   /** Exactly one selected file; no enumeration and no claim of vault-wide coverage. */
   async captureNote(path: string, signal: AbortSignal) {
     throwIfAborted(signal);
-    if (!isRecallSourcePath(path, this.vault.configDir)) throw new RecallSourceUnavailableError();
+    if (!isRecallSourcePath(path, this.vault.configDir) || !this.includes(path)) throw new RecallSourceUnavailableError();
     const file = this.vault.getFileByPath(path);
     if (!file) return { cards: [], complete: true, diagnostics: [], isCurrent: () => !this.vault.getFileByPath(path) };
     if (file.path !== path || !isTimestamp(file.stat.mtime) || !Number.isSafeInteger(file.stat.size) || file.stat.size < 0) {

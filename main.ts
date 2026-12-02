@@ -1,3 +1,7 @@
+import { stageMessages } from "./instructions/stageMessages";
+import { InstructionView } from "./instructions/view";
+import { PromptRegistry, registryFor, instructionPath, type PromptTicket } from "./instructions/registry";
+import { batchIds, editRoles, systemWith, type Workflow } from "./instructions/catalog";
 import { FloatingActions, floatingPreferences, type FloatingPreferences } from "./floating/floatingPanel";
 import { FloatingRecallModal, StyleModal } from "./floating/actionModals";
 import { ToolExplanationModal } from "./health/ui/toolExplanationModal";
@@ -183,6 +187,7 @@ export default class AIHubPlugin extends Plugin {
       },
       openDeepAudit: () => this.openAuditModeModal(),
       generateMocs: () => this.generateMOCsFromClusters(),
+      mountInstructions:(surface,leaf)=>new InstructionView(registryFor(this.app)!,surface,leaf),
       portraitRegistryPath: () => organizationPreferences(this.settings.organizationAudit).registryPath,
       savedMocClusterCount: async () => (await this.getIndex()).getClusters().length,
       openBatchProcessing: () => new BatchProcessModal(this.app, this).open(),
@@ -193,6 +198,7 @@ export default class AIHubPlugin extends Plugin {
       openTagTaxonomy: (scope = { kind: "all" }, findings = []) => {
         const modal = new TagTaxonomyModal(this.app, this.getTaxonomyProfilePort(), () => { this.taxonomyModals.delete(modal); }, inventory =>
           new TagRecommendationSession({
+            registry: registryFor(this.app),
             allowed: () => !this.getOrganizationRegistry().invalidPreferences && !this.getOrganizationRegistry().path,
             settings: this.getLanguageModelSettingsPort(), profile: this.getTaxonomyProfilePort(), inventory,
             read: async path => {
@@ -232,6 +238,19 @@ export default class AIHubPlugin extends Plugin {
   async onload() {
     try {
       await this.loadSettings();
+      new PromptRegistry(this.app, () => this.settings, (edit,guard) => {
+        const save = this.settingsSave.then(async () => {
+          const candidate = structuredClone(this.settings);
+          edit(candidate);
+          await this.persistSettings(candidate);
+          try {guard();} catch (error) {await this.persistSettings(this.settings);throw error;}
+          this.settings.workflowInstructions = candidate.workflowInstructions;
+          if (candidate.recallPrompt === undefined) delete this.settings.recallPrompt;
+          else this.settings.recallPrompt = candidate.recallPrompt;
+        });
+        this.settingsSave = save.catch(() => undefined);
+        return save;
+      }, this);
       this.register(registerReviewDecisions(this.app, this.manifest.id));
       setLanguage(this.settings.language ?? "auto");
       const { registerStudio } = await import("./studio/registerStudio");
@@ -245,6 +264,7 @@ export default class AIHubPlugin extends Plugin {
       this.semanticController = new ObsidianSemanticController(this, {
         safeApply: this.safeApply,
         relationshipSession: paths => new RelationshipSession({
+          registry: registryFor(this.app),
           settings: this.getLanguageModelSettingsPort(), read: () => readRelationshipPair(this.app, paths),
           complete: (settings, system, user, signal, options) => callOpenRouter(settings, system, user, { ...options, signal }),
         }),
@@ -285,9 +305,9 @@ export default class AIHubPlugin extends Plugin {
           const authoring = new RecallAuthoringAdapter(this.app, this.getLanguageModelSettingsPort(), recall,
             (content, settings, options, prompt) => this.buildFlashcardsContent(content, prompt ?? tr("@flashcards_prompt"), { ...this.settings, ...settings }, options),
             { get: () => this.settings.recallPrompt ?? tr("@flashcards_prompt"), save: async prompt => {
-              if (prompt !== undefined && (!prompt.trim() || prompt.length > 16000)) throw new Error("Invalid Recall prompt.");
-              if (prompt === undefined) delete this.settings.recallPrompt; else this.settings.recallPrompt = prompt;
-              await this.saveSettings();
+              const registry=registryFor(this.app);
+              if (!registry) throw Error("Instruction registry unavailable.");
+              await registry.set(registry.ticket("recall",false),prompt===undefined ? undefined : {kind:"local",text:prompt},false);
             } });
           this.recallAuthoring = authoring;
           this.register(() => authoring.dispose());
@@ -540,6 +560,7 @@ export default class AIHubPlugin extends Plugin {
   }
 
   private notifyLanguageModelSettingsChanged(): void {
+    registryFor(this.app)?.modelChanged();
     for (const listener of [...this.languageModelListeners, ...this.taxonomyProfileListeners]) {
       try { listener(); } catch { /* Observers cannot fail settings persistence. */ }
     }
@@ -742,10 +763,9 @@ export default class AIHubPlugin extends Plugin {
       delayBetweenBatchesMs: this.settings.deepAudit.delayMs,
     };
 
+    const engine = new DeepAuditEngine(this.app, this.settings, config, index);
     const confirmed = await this.confirmDeepAudit(files.length);
     if (!confirmed) return;
-
-    const engine = new DeepAuditEngine(this.app, this.settings, config, index);
     const progressModal = new DeepAuditProgressModal(this.app);
     progressModal.attachEngine(engine);
     progressModal.open();
@@ -989,7 +1009,11 @@ export default class AIHubPlugin extends Plugin {
 
     const source = this.app.workspace.activeEditor?.file;
     if (!source) return;
-    const current = () => this.isStreamTarget(editor, source);
+    if (instructionPath(this.app.vault,source.path)) return;
+    const ticket=registryFor(this.app)?.ticket(mode==="selection" && editor.getSelection()?.trim() ? "editor-selection" : mode==="vault" ? "editor-vault" : "editor-write");
+    const current = () => ticket?.current()!==false && this.isStreamTarget(editor, source);
+    const original=editor.getValue(), selection=editor.getSelection();
+    const sourceCurrent=()=>current() && editor.getValue()===original && (mode!=="selection" || editor.getSelection()===selection);
     if (!current()) return;
     const selPreview =
       mode === "selection" ? editor.getSelection()?.slice(0, 200) : undefined;
@@ -1003,19 +1027,21 @@ export default class AIHubPlugin extends Plugin {
         lastPrompt: this.lastPrompt || undefined,
       },
     );
-    if (!prompt || !current()) return;
+    if (!prompt || !sourceCurrent()) return;
     this.lastPrompt = prompt;
 
     const target = await this.awaitInsertionMenu(editor, mode);
-    if (!target || !current()) return;
+    if (!target || !sourceCurrent()) return;
 
     const loadingNotice = notify("loading", tr("AI думает и пишет..."));
 
     try {
-      const { system, user } = this.buildPrompts(editor, mode, prompt);
+      const { system, user } = this.buildPrompts(editor, mode, prompt, await ticket?.resolve());
+      if (!sourceCurrent()) return;
 
       if (target === "clipboard") {
         const fullRes = await callOpenRouter(this.settings, system, user);
+        if (!sourceCurrent()) return;
         await navigator.clipboard.writeText(fullRes);
         loadingNotice.hide();
         notify("success", tr("Скопировано в буфер"));
@@ -1023,14 +1049,14 @@ export default class AIHubPlugin extends Plugin {
       }
 
       if (target === "new") {
-        await this.streamToNewNote(system, user, prompt, current);
+        await this.streamToNewNote(system, user, prompt, sourceCurrent, ticket);
         loadingNotice.hide();
         notify("success", tr("Новая заметка создана"));
         return;
       }
 
       await this.prepareInsertionPoint(editor, target);
-      await this.streamIntoEditor(editor, target, system, user, source);
+      await this.streamIntoEditor(editor, target, system, user, source, ticket);
 
       loadingNotice.hide();
       notify("success", tr("Готово"));
@@ -1044,36 +1070,16 @@ export default class AIHubPlugin extends Plugin {
   private buildPrompts(
     editor: Editor,
     mode: Mode,
-    prompt: string,
+    prompt: string, instruction?: string,
   ): { system: string; user: string } {
     const sel = editor.getSelection();
-
-    if (mode === "selection" && sel?.trim()) {
-      return {
-        system:
-          tr("Ты — редактор. Обработай текст по инструкции. Верни ТОЛЬКО результат без пояснений. Не повторяй фразы. Остановись когда задача выполнена."),
-        user: `Текст:\n${sel}\n\nИнструкция: ${prompt}`,
-      };
-    }
-
-    let fullText = editor.getValue();
-    if (fullText.length > STREAM_CONTEXT_MAX_CHARS) {
-      fullText =
-        fullText.slice(0, STREAM_CONTEXT_MAX_CHARS) +
-        "\n... [контекст обрезан]";
-    }
-
-    return {
-      system:
-        tr("Ты — ассистент для заметок Obsidian. ") +
-        tr("Дополни заметку согласно задаче. ") +
-        tr("НИКОГДА не повторяй уже написанный текст. ") +
-        tr("Остановись когда задача выполнена, не продолжай бесконечно."),
-      user: `Заметка:\n${fullText}\n\nЗадача: ${prompt}`,
-    };
+    if (mode === "selection" && sel?.trim()) return editRoles("editor-selection",sel,prompt,instruction);
+    let material = editor.getValue();
+    if (material.length > STREAM_CONTEXT_MAX_CHARS) material = material.slice(0,STREAM_CONTEXT_MAX_CHARS)+"\n... [контекст обрезан]";
+    return editRoles(mode === "vault" ? "editor-vault" : "editor-write",material,prompt,instruction);
   }
 
-  private async streamToNewNote(system: string, user: string, prompt: string, sourceCurrent: () => boolean) {
+  private async streamToNewNote(system: string, user: string, prompt: string, sourceCurrent: () => boolean, ticket?: PromptTicket) {
     const folder = this.settings.newNoteFolder?.trim() ?? "";
     const now = new Date();
     const dateStr = now.toISOString().slice(0, 10).replace(/-/g, "");
@@ -1111,7 +1117,7 @@ export default class AIHubPlugin extends Plugin {
     const destination = this.app.workspace.activeEditor;
     if (destination?.file !== newFile || !destination.editor)
       throw new DOMException(tr("Генерация отменена."), "AbortError");
-    await this.streamIntoEditor(destination.editor, "new", system, user, newFile);
+    await this.streamIntoEditor(destination.editor, "new", system, user, newFile, ticket);
   }
 
   private isStreamTarget(editor: Editor, file: TFile): boolean {
@@ -1124,13 +1130,13 @@ export default class AIHubPlugin extends Plugin {
     target: InsertionType,
     system: string,
     user: string,
-    file: TFile,
+    file: TFile, ticket?: PromptTicket,
   ) {
     const workspace = this.app.workspace;
     const controller = new AbortController();
     const lifetime = this.addChild(new Component());
     const checkSource = () => {
-      if (!this.isStreamTarget(editor, file)) controller.abort();
+      if (ticket?.current()===false || !this.isStreamTarget(editor, file)) controller.abort();
     };
     const requireCurrent = () => {
       checkSource();
@@ -1228,23 +1234,25 @@ export default class AIHubPlugin extends Plugin {
 
   // === Dataview ===
   async generateDataview(editor: Editor) {
+    if(instructionPath(this.app.vault,this.app.workspace.activeEditor?.file?.path??""))return;
     const err = validateSettings(this.settings);
     if (err) {
       new Notice(err);
       return;
     }
 
+    const ticket=registryFor(this.app)?.ticket("dataview");
     const p = await promptUser(this.app, tr("Что показать?"));
     if (!p) return;
 
     const notice = notify("loading", tr("Генерирую Dataview..."));
     try {
+      const roles=editRoles("dataview","",p,await ticket?.resolve()); ticket?.assert();
       const r = await callOpenRouter(
-        this.settings,
-        tr("Только код dataview. Начинай с TABLE/LIST/TASK/CALENDAR. Без markdown-обёртки."),
-        `Запрос: ${p}`,
+        this.settings, roles.system, roles.user,
         { maxTokens: MAX_TOKENS_DATAVIEW },
       );
+      ticket?.assert();
       const cleaned = r
         .replace(/```[a-zA-Z]*\n?/g, "")
         .replace(/```/g, "")
@@ -1274,21 +1282,21 @@ export default class AIHubPlugin extends Plugin {
         .setSection("ai-hub")
         .setTitle(tr("Улучшить стиль"))
         .setIcon("sparkles")
-        .onClick(() => this.quickAction(editor, sel, tr("Улучши стиль"))),
+        .onClick(() => this.quickAction(editor, sel, tr("Улучши стиль"), "quick-style")),
     );
     menu.addItem((sub) =>
       sub
         .setSection("ai-hub")
         .setTitle(tr("Сократить"))
         .setIcon("minimize-2")
-        .onClick(() => this.quickAction(editor, sel, tr("Сократи"))),
+        .onClick(() => this.quickAction(editor, sel, tr("Сократи"), "quick-shorten")),
     );
     menu.addItem((sub) =>
       sub
         .setSection("ai-hub")
         .setTitle(tr("Перефразировать"))
         .setIcon("refresh-cw")
-        .onClick(() => this.quickAction(editor, sel, tr("Перефразируй"))),
+        .onClick(() => this.quickAction(editor, sel, tr("Перефразируй"), "quick-rephrase")),
     );
     menu.addItem((sub) =>
       sub
@@ -1318,23 +1326,25 @@ export default class AIHubPlugin extends Plugin {
     );
   }
 
-  async quickAction(editor: Editor, sel: string, action: string) {
+  async quickAction(editor: Editor, sel: string, action: string, id: Workflow="quick-style") {
+    if(instructionPath(this.app.vault,this.app.workspace.activeEditor?.file?.path??""))return;
     if (!sel.trim()) {
       new Notice(tr("Сначала выделите текст"));
       return;
     }
     const notice = new Notice(tr("🤖 Думаю..."), 0);
     try {
+      const ticket=registryFor(this.app)?.ticket(id);
+      const roles=editRoles(id,sel,action,await ticket?.resolve());ticket?.assert();
       const r = await callOpenRouter(
-        this.settings,
-        tr("Верни только результат, без пояснений."),
-        `Текст:\n${sel}\n\nИнструкция: ${action}`,
+        this.settings, roles.system, roles.user,
         { maxTokens: MAX_TOKENS_BATCH },
       );
       const cleaned = r
         .replace(/```[a-zA-Z]*\n?/g, "")
         .replace(/```/g, "")
         .trim();
+      ticket?.assert();
       editor.replaceSelection(cleaned);
       notice.hide();
       new Notice(tr("✅ Готово"));
@@ -1350,7 +1360,9 @@ export default class AIHubPlugin extends Plugin {
     const progressModal = new ProgressModal(this.app, tr("Анализ хранилища"));
     progressModal.open();
 
+    const ticket=registryFor(this.app)?.ticket("audit");
     const allFiles = this.app.vault.getMarkdownFiles().filter((file) => {
+      if(instructionPath(this.app.vault,file.path))return false;
       const path = file.path.toLowerCase();
       const cfg = this.app.vault.configDir.toLowerCase() + "/";
       return (
@@ -1402,7 +1414,6 @@ export default class AIHubPlugin extends Plugin {
         snapshot.slice(0, VAULT_SNAPSHOT_MAX_CHARS) + "\n... [обрезано]";
     }
 
-    const isChaos = stats.withTags < stats.total * 0.2;
     const topFolders = Object.entries(stats.folderDistribution)
       .sort((a, b) => b[1] - a[1])
       .slice(0, 10);
@@ -1410,18 +1421,8 @@ export default class AIHubPlugin extends Plugin {
       .sort((a, b) => b[1] - a[1])
       .slice(0, 20);
 
-    const stateStr = isChaos
-      ? tr(tr("ХАОС (нужна первичная структура)"))
-      : tr(tr("ЕСТЬ СТРУКТУРА (нужна оптимизация)"));
-    const auditPrompt = tr("@audit_prompt", {
-      total: stats.total,
-      withTags: stats.withTags,
-      orphans: stats.orphaned,
-      state: stateStr,
-      snapshot,
-    });
-
-    await this.generateFinalReport(auditPrompt, stats, topFolders, topTags);
+    const auditPrompt = stageMessages.audit(stats.total, stats.withTags, stats.orphaned, snapshot);
+    await this.generateFinalReport(auditPrompt, stats, topFolders, topTags, ticket);
   }
 
   private async generateFinalReport(
@@ -1429,16 +1430,18 @@ export default class AIHubPlugin extends Plugin {
     stats: VaultAuditStats,
     folders: Array<[string, number]>,
     tags: Array<[string, number]>,
+    ticket?: PromptTicket,
   ) {
     const notice = new Notice(tr("ИИ формирует дашборд..."), 0);
     try {
       const aiAdvice = await callOpenRouter(
         { ...this.settings, temperature: 0.3 },
-        tr("Ты эксперт по визуализации знаний в Obsidian."),
+        systemWith("audit", tr("Ты эксперт по визуализации знаний в Obsidian."),await ticket?.resolve()),
         prompt,
         { maxTokens: MAX_TOKENS_AUDIT },
       );
 
+      ticket?.assert();
       const dateStr = new Date().toLocaleString(dateLocale()).replace(/[/:]/g, "-");
       const connectivity =
         stats.total > 0
@@ -1587,7 +1590,9 @@ export default class AIHubPlugin extends Plugin {
   }
 
   // === Батч-обработка ===
-  async runBatchProcessing(files: TFile[], query: string, append = false) {
+  async runBatchProcessing(files: TFile[], query: string, append = false, ticket=registryFor(this.app)?.ticket(append ? "recall" : "batch-custom")) {
+    files=files.filter(file=>!instructionPath(this.app.vault,file.path));
+    const instruction=await ticket?.resolve();
     const backupFolder = normalizePath(`.ai-backup-${Date.now()}-${window.crypto.randomUUID()}`);
 
     new Notice(`📦 Начало обработки ${files.length} заметок...`);
@@ -1601,13 +1606,13 @@ export default class AIHubPlugin extends Plugin {
     let recallUpdatesFailed = 0;
 
     for (const file of files) {
-      if (progress.isCancelled) break;
+      if (progress.isCancelled || ticket?.current()===false) break;
 
       try {
         progress.logPending(file.name);
         if (append && resolveFlashcardNote(this.app, file.path) !== file) throw new Error("Invalid flashcard source.");
         if (append && this.recallAuthoring?.hasOpenEditor(file)) {
-          const result = await this.recallAuthoring.generateForNote(file, undefined, this.settings.recallPrompt ?? query);
+          const result = await this.recallAuthoring.generateForNote(file, undefined, this.settings.recallPrompt ?? query, undefined, ticket);
           if (!result || result.status === "error") throw new Error("Recall batch authoring failed.");
           if (result.status === "partial" && result.reason === "editor-save-failed") {
             errorCount++;
@@ -1617,12 +1622,14 @@ export default class AIHubPlugin extends Plugin {
           }
           if (result.status === "partial") recallUpdatesFailed++;
         } else {
-          const guard = append ? this.recallAuthoring?.closedWriteGuard(file) : undefined;
-          if (append && !guard) throw new Error("Recall authoring is unavailable.");
+          const recallGuard = append ? this.recallAuthoring?.closedWriteGuard(file) : undefined;
+          const guard = () => { ticket?.assert(); recallGuard?.(); };
+          if (append && !recallGuard) throw new Error("Recall authoring is unavailable.");
           guard?.();
-          const generationSettings = { ...this.settings }, generationPrompt = this.settings.recallPrompt ?? query;
+          const generationSettings = { ...this.settings }, generationPrompt = ticket && !ticket.legacyRecall ? systemWith("recall",tr("@flashcards_prompt"),instruction) : instruction ?? this.settings.recallPrompt ?? query;
           const originalPath = file.path;
           const content = await this.app.vault.read(file);
+          guard();
 
           let newContent: string;
           if (append) {
@@ -1630,10 +1637,9 @@ export default class AIHubPlugin extends Plugin {
             newContent = (await this.buildFlashcardsContent(content, generationPrompt, generationSettings))
               .newContent;
           } else {
+            const roles=editRoles(ticket?.id ?? "batch-custom",content,query,instruction); guard();
             newContent = await callOpenRouter(
-              this.settings,
-              tr("Ты — редактор. Верни ТОЛЬКО изменённый текст, без пояснений."),
-              `Текст заметки:\n${content}\n\nИнструкция: ${query}\n\nВерни полный изменённый текст.`,
+              this.settings, roles.system, roles.user,
             );
           }
 
@@ -1658,8 +1664,9 @@ export default class AIHubPlugin extends Plugin {
     for (const path of new Set(flashcardPaths)) {
       if (await this.recallAuthoring?.ingestNote(path) !== "updated") recallUpdatesFailed++;
     }
-    await new Promise((r) => window.setTimeout(r, 1500));
+    if (ticket?.current() !== false) await new Promise((r) => window.setTimeout(r, 1500));
     progress.close();
+    if (ticket?.current() === false) return;
 
     let report = tr("@batch_report", {
       ok: processed,
@@ -1772,6 +1779,7 @@ export default class AIHubPlugin extends Plugin {
   }
 
   private async confirmMocs(): Promise<void> {
+    const ticket=registryFor(this.app)?.ticket("moc");
     const epoch = this.mocEpoch;
     try {
       const index = await this.getIndex();
@@ -1789,14 +1797,15 @@ export default class AIHubPlugin extends Plugin {
       if (current.error || current.signature !== prepared.signature) {
         new Notice(tr("@processing.stale")); return;
       }
-      await this.executePreparedMocs(prepared);
+      await this.executePreparedMocs(prepared,ticket);
     } catch {
       if (epoch === this.mocEpoch) new Notice(tr("@processing.failed"));
     }
   }
 
-  private async executePreparedMocs(prepared: MocPreparation): Promise<void> {
+  private async executePreparedMocs(prepared: MocPreparation,ticket?: PromptTicket): Promise<void> {
     const { clusters, folder, model } = prepared;
+    const instruction=await ticket?.resolve();ticket?.assert();
     if (!(await this.ensureFolder(folder))) {
       notify("error", tr("Не удалось создать папку: {p}", { p: folder }));
       return;
@@ -1832,15 +1841,13 @@ export default class AIHubPlugin extends Plugin {
       try {
         let desc = (cluster.description ?? "").trim();
         if (!desc) {
+          ticket?.assert();
           // Описания из reduce нет — один запрос к LLM на кластер
           desc = (
             await callOpenRouter(
               model,
-              tr("@moc_desc_sys"),
-              tr("@moc_desc_user", {
-                name,
-                files: paths.slice(0, 30).join("\n"),
-              }),
+              systemWith("moc",tr("@moc_desc_sys"),instruction),
+              stageMessages.moc(name,paths),
               { maxTokens: 200 },
             )
           ).trim();
@@ -1867,6 +1874,7 @@ export default class AIHubPlugin extends Plugin {
           links,
         });
 
+        ticket?.assert();
         const existing = existingByKey.get(pathKey(path));
         if (existing) {
           await this.app.vault.modify(existing, content);
@@ -2419,7 +2427,7 @@ export class BatchProcessModal extends Modal {
     stepLabel.createSpan({ text: tr("Шаг 2 — Выберите действие") });
     const grid = container.createDiv({ cls: "ai-hub-grid" });
 
-    BATCH_PRESETS.forEach((p: BatchPreset) => {
+    BATCH_PRESETS.forEach((p: BatchPreset, index) => {
       const card = grid.createDiv({ cls: "ai-hub-card" });
       card.setAttribute("tabindex", "0");
       card.setAttribute("role", "button");
@@ -2432,12 +2440,12 @@ export class BatchProcessModal extends Modal {
       card.createDiv({ text: tr(p.desc), cls: "ai-hub-card-desc" });
 
       card.addEventListener("click", () => {
-        void this.confirmAndRun(tr(p.prompt), tr(p.title), p.append);
+        void this.confirmAndRun(tr(p.prompt), tr(p.title), p.append, batchIds[index]);
       });
       card.addEventListener("keydown", (e: KeyboardEvent) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          void this.confirmAndRun(tr(p.prompt), tr(p.title), p.append);
+          void this.confirmAndRun(tr(p.prompt), tr(p.title), p.append, batchIds[index]);
         }
       });
     });
@@ -2497,6 +2505,7 @@ export class BatchProcessModal extends Modal {
       : "";
 
     return this.app.vault.getMarkdownFiles().filter((file) => {
+      if(instructionPath(this.app.vault,file.path))return false;
       const path = file.path;
       if (path.startsWith(".") || path.startsWith("templates/")) return false;
 
@@ -2569,7 +2578,7 @@ export class BatchProcessModal extends Modal {
   private async confirmAndRun(
     prompt: string,
     actionName: string,
-    append = false,
+    append = false, id: Workflow="batch-custom",
   ) {
     const files = this.getFilesToProcess();
     if (files.length === 0) {
@@ -2578,8 +2587,9 @@ export class BatchProcessModal extends Modal {
     }
     this.close();
 
+    const ticket=registryFor(this.app)?.ticket(id);
     const confirmed = await this.askConfirm(prompt, actionName, files.length);
-    if (confirmed) await this.plugin.runBatchProcessing(files, prompt, append);
+    if (confirmed) await this.plugin.runBatchProcessing(files,prompt,append,ticket);
   }
 
   private askConfirm(

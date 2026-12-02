@@ -1,3 +1,5 @@
+import type { CallOptions } from "./apiOptions";
+export type { CallOptions } from "./apiOptions";
 import { t as tr } from "./i18n";
 import { requestUrl } from "obsidian";
 import type { RequestUrlParam, RequestUrlResponse } from "obsidian";
@@ -297,19 +299,7 @@ function parseOllamaModelNames(text: string): string[] {
 // ─────────────────────────────────────────────
 //  Параметры запроса (можно расширять)
 // ─────────────────────────────────────────────
-export interface CallOptions {
-  maxTokens?: number;
-  temperature?: number;
-  repetitionPenalty?: number;
-  frequencyPenalty?: number;
-  signal?: AbortSignal;
-  /** Buffered requests only; stopping the wait cannot cancel requestUrl. */
-  timeoutMs?: number;
-  /** OpenRouter only. Call-specific; never inferred for other API clients. */
-  reasoning?: Readonly<{ enabled: false } | { effort: "low" }>;
-  /** Structured analysis must receive an explicit normal completion. */
-  requireFinishReason?: boolean;
-}
+
 
 /** Only safe categories and numeric status cross the transport boundary. */
 export class ApiRequestError extends Error {

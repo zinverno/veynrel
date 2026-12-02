@@ -1,3 +1,4 @@
+import { registryFor, type PromptTicket } from "../../instructions/registry";
 import type { App, TFile } from "obsidian";
 import { DeepAuditEngine } from "../../deepAudit";
 import { DEFAULT_SETTINGS } from "../../settings";
@@ -43,7 +44,8 @@ function draftCandidate(path: string): FindingCandidate {
 
 /** No storage capability: reuse the existing engine without attaching NoteIndexManager. */
 export class DeepHealthAnalysisAdapter implements DeepHealthAnalysisPort {
-  private readonly revisions = new WeakMap<DeepKnowledgeRevision, { vault: string; configuration: number }>();
+  private readonly prompts=new WeakMap<DeepKnowledgeConsent,PromptTicket>();
+  private readonly revisions = new WeakMap<DeepKnowledgeRevision, { vault: string; configuration: number; prompt?:PromptTicket }>();
 
   constructor(private readonly app: App, private readonly getConfiguration: () => DeepKnowledgeConfiguration) {}
 
@@ -51,7 +53,8 @@ export class DeepHealthAnalysisAdapter implements DeepHealthAnalysisPort {
     try {
       const { settings, revision, current } = this.getConfiguration();
       if (!current || validateLanguageModelSettings(settings)) return undefined;
-      return { configurationRevision: revision, providerKind: settings.provider === "ollama" ? "local" : settings.provider === "custom" ? "custom" : "cloud" };
+      const consent:DeepKnowledgeConsent={ configurationRevision: revision, providerKind: settings.provider === "ollama" ? "local" : settings.provider === "custom" ? "custom" : "cloud" };
+      const ticket=registryFor(this.app)?.ticket("deep-map");if(ticket)this.prompts.set(consent,ticket);return consent;
     } catch { return undefined; }
   }
 
@@ -61,7 +64,7 @@ export class DeepHealthAnalysisAdapter implements DeepHealthAnalysisPort {
     try {
       const current = this.getConfiguration();
       const available = this.getConsent();
-      if (!available || !consent || available.configurationRevision !== consent.configurationRevision || available.providerKind !== consent.providerKind) {
+      if (!available || !consent || this.prompts.get(consent)?.current()===false || available.configurationRevision !== consent.configurationRevision || available.providerKind !== consent.providerKind) {
         throw new DeepHealthAnalysisError("deep-config-changed");
       }
       const settings = deepKnowledgeSettingsSnapshot(current.settings);
@@ -69,7 +72,7 @@ export class DeepHealthAnalysisAdapter implements DeepHealthAnalysisPort {
       const files = collectDeepAuditFiles(this.app);
       totalFiles = files.length;
       const revision = Object.freeze({ token: crypto.randomUUID() });
-      this.revisions.set(revision, { vault: vaultRevision(files), configuration: current.revision });
+      this.revisions.set(revision, { vault: vaultRevision(files), configuration: current.revision,prompt:this.prompts.get(consent) });
       const engine = new DeepAuditEngine(this.app, { ...DEFAULT_SETTINGS, ...settings }, {
         batchSize: settings.deepAudit.batchSize, maxConcurrent: settings.deepAudit.maxConcurrent,
         delayBetweenBatchesMs: settings.deepAudit.delayMs,
@@ -98,7 +101,7 @@ export class DeepHealthAnalysisAdapter implements DeepHealthAnalysisPort {
     throwIfAborted(signal);
     const expected = this.revisions.get(revision);
     const current = this.getConfiguration();
-    if (!expected || !current.current || current.revision !== expected.configuration) throw new DeepHealthAnalysisError("deep-config-changed");
+    if (!expected || expected.prompt?.current()===false || !current.current || current.revision !== expected.configuration) throw new DeepHealthAnalysisError("deep-config-changed");
     try {
       if (vaultRevision(collectDeepAuditFiles(this.app)) !== expected.vault) throw new DeepHealthAnalysisError("deep-vault-changed");
     } catch { throw new DeepHealthAnalysisError("deep-vault-changed"); }

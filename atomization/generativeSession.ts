@@ -1,3 +1,5 @@
+import { registryFor, instructionPath, type PromptTicket } from "../instructions/registry";
+import { systemWith } from "../instructions/catalog";
 import { MarkdownView, TFolder, type App, type TFile, type WorkspaceLeaf, type FileView } from "obsidian";
 import type { AIHubSettings } from "../settings";
 import { callOpenRouter, validateSettings } from "../api";
@@ -23,7 +25,8 @@ export class GenerativeAtomization {
   private readonly settings: string;
   private readonly language = currentLanguage();
   readonly model: Readonly<LanguageModelSettingsSnapshot>;
-  readonly system = t("@atomize_prompt");
+  system = t("@atomize_prompt");
+  private ticket?: PromptTicket;
   readonly user: string;
   readonly folder: string;
   private readonly folders = new Map<string, TFolder | null>();
@@ -44,10 +47,15 @@ export class GenerativeAtomization {
     this.folder = settings.atomsLocation === "folder" ? settings.atomsFolder.replace(/\/+$/, "") || "Atoms" : source.path.split("/").slice(0, -1).join("/");
   }
   static async prepare(app: App, getSettings: () => AIHubSettings, file: TFile): Promise<GenerativeAtomization> {
+    const ticket = registryFor(app)?.ticket("atomize");
+    requireGeneration(!instructionPath(app.vault,file.path), "stale");
     const source = await readSavedNote(app, file.path);
     requireGeneration(source.state === "ready" && source.file === file, "stale");
     requireGeneration(!tAll("## Атомарные заметки").some(h => source.content.includes(h)), "already");
     const session = new GenerativeAtomization(app, getSettings, Object.freeze(source));
+    session.ticket = ticket;
+    session.system = systemWith("atomize", session.system, await ticket?.resolve());
+    ticket?.assert();
     session.checkPath(`${session.folder ? session.folder + "/" : ""}Atom.md`);
     let path = "";
     for (const part of session.folder.split("/").filter(Boolean)) {
@@ -68,7 +76,7 @@ export class GenerativeAtomization {
     try { validateAtomizationPath(path, this.app.vault.configDir); } catch { throw new GenerationError("path"); }
   }
   private async fresh(writing = false): Promise<void> {
-    requireGeneration(!this.stopped, "cancelled");
+    requireGeneration(!this.stopped && this.ticket?.current() !== false, "cancelled");
     const settings = this.getSettings();
     requireGeneration(this.language === currentLanguage() && this.settings === JSON.stringify({ model: languageModelSettingsSnapshot(settings), location: settings.atomsLocation, folder: settings.atomsFolder }), "stale");
     const source = await readSavedNote(this.app, this.source.path);
@@ -76,7 +84,7 @@ export class GenerativeAtomization {
     if (writing) {
       try { guardSavedEditors(this.app, [this.source, ...this.created.values()]); } catch { throw new GenerationError("editor"); }
     }
-    requireGeneration(!this.stopped, "cancelled");
+    requireGeneration(!this.stopped && this.ticket?.current() !== false, "cancelled");
   }
   /** Explicit UI action only: never close or discard an unsaved buffer. */
   async closeSavedTabs(): Promise<void> {

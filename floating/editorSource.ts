@@ -1,3 +1,4 @@
+import { instructionPath } from "../utils/knowledgeScope";
 import { MarkdownView, type App, type Editor, type EditorSelection, type TFile, type WorkspaceLeaf } from "obsidian";
 
 /** Transient only. Never serialized, logged, or re-resolved from the active editor. */
@@ -12,6 +13,7 @@ export interface EditorSource {
 export function captureEditorSource(app: App, leaf: WorkspaceLeaf | undefined, doc: Document, alive: () => boolean): EditorSource | undefined {
   const view = leaf?.view;
   if (!(view instanceof MarkdownView) || !view.file || !view.editor || view.containerEl.ownerDocument !== doc || !doc.defaultView) return;
+  if(view.file && instructionPath(app.vault,view.file.path))return undefined;
   const editor = view.editor, file = view.file, path = file.path, mode = view.getMode(), original = editor.getValue(), mtime = file.stat.mtime;
   const ranges = editor.listSelections().map(r => ({ anchor: { ...r.anchor }, head: { ...r.head } }));
   const range = ranges[0], start = range ? editor.posToOffset(range.anchor) : 0, end = range ? editor.posToOffset(range.head) : 0;

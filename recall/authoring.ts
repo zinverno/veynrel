@@ -96,7 +96,12 @@ export async function generateRecall(content: string, prompt: string, options: R
     throw new RecallGenerationError("invalid-options");
   }
   const source = prepareRecallSource(content, options.selection);
-  const raw = await call(`${prompt}\n\nRequested maximum: ${options.count}. Return fewer if unsupported. Output language: source language.\nGoal: ${options.goal || "remember"}.\nAdditional instructions: ${options.instructions}`, source);
+  const roles=recallRoles(prompt,source,options);
+  const raw = await call(roles.system,roles.user);
   const cards = await parseRecallOutput(raw, options.count);
   return { ...serializeRecallInsertion(content, cards, options.tag), cardCount: cards.length };
+}
+
+export function recallRoles(prompt:string, source:string, options:Pick<RecallGenerationOptions,"count"|"goal"|"instructions">) {
+  return {system:`${prompt}\n\nRequested maximum: ${options.count}. Return fewer if unsupported. Output language: source language.\nGoal: ${options.goal || "remember"}.\nAdditional instructions: ${options.instructions}`, user:source};
 }

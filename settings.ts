@@ -93,6 +93,7 @@ export interface AIHubSettings {
   organizationAudit?: OrganizationPreferences;
   /** Explicit Recall override; absence follows the current localized default. */
   recallPrompt?: string;
+  workflowInstructions?: import("./instructions/registry").InstructionSettings;
 }
 
 export const DEFAULT_SETTINGS: AIHubSettings = {
