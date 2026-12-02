@@ -1,3 +1,4 @@
+import { instructionPath } from "../utils/knowledgeScope";
 import type { App } from "obsidian";
 import { MarkdownChunker } from "../chunking";
 import { createEmbeddingProvider } from "../embeddings/factory";
@@ -138,7 +139,7 @@ export function createObsidianSemanticRuntime(
     return {
       indexingService,
       searchService,
-      discoveryService: new SemanticDiscoveryService(store, stats.dimensions),
+      discoveryService: new SemanticDiscoveryService(store, stats.dimensions,undefined,path=>instructionPath(options.app.vault,path)),
       vectorStore: store,
       source,
       ragContextBuilder: new RagContextBuilder(searchService, source, chunker),

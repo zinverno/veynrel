@@ -1,6 +1,7 @@
+import { stageMessages } from "./instructions/stageMessages";
 import { InstructionView } from "./instructions/view";
 import { PromptRegistry, registryFor, instructionPath, type PromptTicket } from "./instructions/registry";
-import { batchIds, editRoles, semanticText, systemWith, type Workflow } from "./instructions/catalog";
+import { batchIds, editRoles, systemWith, type Workflow } from "./instructions/catalog";
 import { FloatingActions, floatingPreferences, type FloatingPreferences } from "./floating/floatingPanel";
 import { FloatingRecallModal, StyleModal } from "./floating/actionModals";
 import { ToolExplanationModal } from "./health/ui/toolExplanationModal";
@@ -1011,6 +1012,8 @@ export default class AIHubPlugin extends Plugin {
     if (instructionPath(this.app.vault,source.path)) return;
     const ticket=registryFor(this.app)?.ticket(mode==="selection" && editor.getSelection()?.trim() ? "editor-selection" : mode==="vault" ? "editor-vault" : "editor-write");
     const current = () => ticket?.current()!==false && this.isStreamTarget(editor, source);
+    const original=editor.getValue(), selection=editor.getSelection();
+    const sourceCurrent=()=>current() && editor.getValue()===original && (mode!=="selection" || editor.getSelection()===selection);
     if (!current()) return;
     const selPreview =
       mode === "selection" ? editor.getSelection()?.slice(0, 200) : undefined;
@@ -1024,21 +1027,21 @@ export default class AIHubPlugin extends Plugin {
         lastPrompt: this.lastPrompt || undefined,
       },
     );
-    if (!prompt || !current()) return;
+    if (!prompt || !sourceCurrent()) return;
     this.lastPrompt = prompt;
 
     const target = await this.awaitInsertionMenu(editor, mode);
-    if (!target || !current()) return;
+    if (!target || !sourceCurrent()) return;
 
     const loadingNotice = notify("loading", tr("AI думает и пишет..."));
 
     try {
       const { system, user } = this.buildPrompts(editor, mode, prompt, await ticket?.resolve());
-      if (!current()) return;
+      if (!sourceCurrent()) return;
 
       if (target === "clipboard") {
         const fullRes = await callOpenRouter(this.settings, system, user);
-        if (!current()) return;
+        if (!sourceCurrent()) return;
         await navigator.clipboard.writeText(fullRes);
         loadingNotice.hide();
         notify("success", tr("Скопировано в буфер"));
@@ -1046,7 +1049,7 @@ export default class AIHubPlugin extends Plugin {
       }
 
       if (target === "new") {
-        await this.streamToNewNote(system, user, prompt, current, ticket);
+        await this.streamToNewNote(system, user, prompt, sourceCurrent, ticket);
         loadingNotice.hide();
         notify("success", tr("Новая заметка создана"));
         return;
@@ -1231,6 +1234,7 @@ export default class AIHubPlugin extends Plugin {
 
   // === Dataview ===
   async generateDataview(editor: Editor) {
+    if(instructionPath(this.app.vault,this.app.workspace.activeEditor?.file?.path??""))return;
     const err = validateSettings(this.settings);
     if (err) {
       new Notice(err);
@@ -1323,6 +1327,7 @@ export default class AIHubPlugin extends Plugin {
   }
 
   async quickAction(editor: Editor, sel: string, action: string, id: Workflow="quick-style") {
+    if(instructionPath(this.app.vault,this.app.workspace.activeEditor?.file?.path??""))return;
     if (!sel.trim()) {
       new Notice(tr("Сначала выделите текст"));
       return;
@@ -1618,7 +1623,7 @@ export default class AIHubPlugin extends Plugin {
         progress.logPending(file.name);
         if (append && resolveFlashcardNote(this.app, file.path) !== file) throw new Error("Invalid flashcard source.");
         if (append && this.recallAuthoring?.hasOpenEditor(file)) {
-          const result = await this.recallAuthoring.generateForNote(file, undefined, this.settings.recallPrompt ?? query);
+          const result = await this.recallAuthoring.generateForNote(file, undefined, this.settings.recallPrompt ?? query, undefined, ticket);
           if (!result || result.status === "error") throw new Error("Recall batch authoring failed.");
           if (result.status === "partial" && result.reason === "editor-save-failed") {
             errorCount++;
@@ -1635,6 +1640,7 @@ export default class AIHubPlugin extends Plugin {
           const generationSettings = { ...this.settings }, generationPrompt = ticket && !ticket.legacyRecall ? systemWith("recall",tr("@flashcards_prompt"),instruction) : instruction ?? this.settings.recallPrompt ?? query;
           const originalPath = file.path;
           const content = await this.app.vault.read(file);
+          guard();
 
           let newContent: string;
           if (append) {
@@ -1669,8 +1675,9 @@ export default class AIHubPlugin extends Plugin {
     for (const path of new Set(flashcardPaths)) {
       if (await this.recallAuthoring?.ingestNote(path) !== "updated") recallUpdatesFailed++;
     }
-    await new Promise((r) => window.setTimeout(r, 1500));
+    if (ticket?.current() !== false) await new Promise((r) => window.setTimeout(r, 1500));
     progress.close();
+    if (ticket?.current() === false) return;
 
     let report = tr("@batch_report", {
       ok: processed,
@@ -1851,10 +1858,7 @@ export default class AIHubPlugin extends Plugin {
             await callOpenRouter(
               model,
               systemWith("moc",tr("@moc_desc_sys"),instruction),
-              tr("@moc_desc_user", {
-                name,
-                files: paths.slice(0, 30).join("\n"),
-              }),
+              stageMessages.moc(name,paths),
               { maxTokens: 200 },
             )
           ).trim();

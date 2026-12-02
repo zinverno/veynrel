@@ -40,7 +40,8 @@ export function registerHealth(plugin: Plugin, tools: VeynrelToolsPort, preferen
   const createComparison = (map: SemanticGlobalMapPort): ConnectionComparisonController => new ConnectionComparisonController(map, topology);
   const comparison = globalMap ? createComparison(globalMap) : undefined;
   const controller = new HealthPluginController(plugin.app, plugin.manifest.id, preferences, semanticAnalysis, new RecallHealthAdapter(recall), deepAnalysis);
-  plugin.registerView(VEYNREL_HEALTH_VIEW_TYPE, (leaf) => new VeynrelHealthView(leaf, controller, tools, semantic, recall, deep, authoring, connect, topology, neighborhood, globalMap, comparison, pairReview ? { pair: pairReview, create: (scope, graphical = false) => {
+  let openingInstructions=false;
+  plugin.registerView(VEYNREL_HEALTH_VIEW_TYPE, (leaf) => {const view=new VeynrelHealthView(leaf, controller, tools, semantic, recall, deep, authoring, connect, topology, neighborhood, globalMap, comparison, pairReview ? { pair: pairReview, create: (scope, graphical = false) => {
     const tags = createTags?.(scope.paths);
     return new WorkbenchData(scope, {
       topology, createSemantic: globalMap?.createScoped ? (scope, selection) => globalMap.createScoped!(scope, selection) : undefined,
@@ -50,7 +51,7 @@ export function registerHealth(plugin: Plugin, tools: VeynrelToolsPort, preferen
       editRules: tags ? () => { const modal = new ConnectionRulesModal(plugin.app, rules, tags, scope.paths); modal.open(); return () => modal.close(); } : undefined,
       prepareExisting: () => globalMap?.prepareExisting?.() ?? Promise.resolve(), subscribeIndex: semantic ? listener => semantic.subscribe(listener) : undefined,
     }, graphical);
-  } } : undefined));
+  } } : undefined);if(openingInstructions)view.startWithInstructions();return view;});
   plugin.register(() => comparison?.dispose());
   plugin.register(() => globalMap?.dispose());
   plugin.register(() => neighborhood?.dispose());
@@ -64,7 +65,7 @@ export function registerHealth(plugin: Plugin, tools: VeynrelToolsPort, preferen
   plugin.addRibbonIcon("activity", t("@health.title"), open);
   plugin.addCommand({ id: "veynrel-open-health", name: t("@health.command"), callback: open });
   plugin.addCommand({ id: "veynrel-open-instructions", name: t("@polish.catalog.instructions"), callback: async () => {
-    await open();
+    openingInstructions=true;try {await open();} finally {openingInstructions=false;}
     const view = plugin.app.workspace.getLeavesOfType(VEYNREL_HEALTH_VIEW_TYPE)[0]?.view;
     if (view instanceof VeynrelHealthView) view.openInstructions();
   } });

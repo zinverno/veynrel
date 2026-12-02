@@ -1,5 +1,5 @@
 import { ACTIONS, CLAIM_KINDS, RELATIONS, RELATIONSHIP_SINGLE_SCHEMA } from "./relationshipContract";
-import type { CallOptions } from "../api";
+import type { CallOptions } from "../apiOptions";
 import type { LanguageModelSettingsSnapshot } from "../deep/product/languageModelSettingsPort";
 
 export const RELATIONSHIP_LIMITS = { noteCharacters: 20000, pairCharacters: 32000, requestBytes: 128 * 1024 } as const;

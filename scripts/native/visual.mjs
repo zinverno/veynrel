@@ -39,14 +39,21 @@ const sha = value => createHash('sha256').update(value).digest('hex');
 const source = { commit: spawnSync('git',['rev-parse','HEAD'],{cwd:build,encoding:'utf8'}).stdout.trim(), diffSha256: sha(spawnSync('git',['diff','HEAD','--','*.ts','*.mjs','*.py','styles.css'],{cwd:build,encoding:'utf8'}).stdout) };
 const baselineReceipt=fs.existsSync(`${build}/source-receipt.json`)?JSON.parse(fs.readFileSync(`${build}/source-receipt.json`,'utf8')):undefined;
 const report = { source: baselineReceipt ? {...baselineReceipt.source, provenance:'pinned baseline assets', originalReceipt:baselineReceipt.nativeBaseline+'/report.json'} : source, scenario: (instructions?'instructions-':portrait?'portrait-':semanticFloating?'semantic-floating-':followup?'followup-':'visual-')+phase, checks: [], exceptions: [], actions: [], screenshots: [], assets: {}, externalRequests: [], recording: null };
-report.harnessHashes = Object.fromEntries(['visual.mjs','visual-journey.mjs','followup.mjs','followup-journey.mjs','overview-fixture.ts','session.mjs','run.py',...(instructions?['instructions.mjs','instructions-journey.mjs']:[]),...(portrait?['portrait.mjs','portrait-journey.mjs','portrait-fixture.mjs']:[]),...(semanticFloating?['semantic-floating.mjs','semantic-floating-journey.mjs','floating-actions-journey.mjs','semantic-limits-journey.mjs','semantic-state-journey.mjs','floating-source-journey.mjs']:[])].map(name=>[name,sha(fs.readFileSync(new URL(name,import.meta.url)))]));
+report.harnessHashes = Object.fromEntries(['visual.mjs','visual-journey.mjs','followup.mjs','followup-journey.mjs','overview-fixture.ts','session.mjs','run.py',...(instructions?['instructions.mjs','instructions-journey.mjs','instructions-probes.mjs']:[]),...(portrait?['portrait.mjs','portrait-journey.mjs','portrait-fixture.mjs']:[]),...(semanticFloating?['semantic-floating.mjs','semantic-floating-journey.mjs','floating-actions-journey.mjs','semantic-limits-journey.mjs','semantic-state-journey.mjs','floating-source-journey.mjs']:[])].map(name=>[name,sha(fs.readFileSync(new URL(name,import.meta.url)))]));
 for (const name of ['main.js', 'styles.css', 'manifest.json']) { const bytes = fs.readFileSync(`${build}/${name}`); fs.writeFileSync(`${pluginDir}/${name}`, bytes); report.assets[name] = sha(bytes); if(baselineReceipt)assert.equal(report.assets[name],baselineReceipt.assets[name]); }
-if ((portrait || instructions) && phase === 'upgrade') {
-  const expected = {'main.js':'71315bb01e5c0b004656b3a81ee622150f5bd656f63618ff7b5b153d1d05652d','styles.css':'8a3830bc7fd836989e233055c8d30351ee6ea393f9612795115884c11d37b945','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'};
+if ((portrait || instructions) && phase === 'upgrade' || instructions && phase==='upgrade-r07') {
+  const expected = phase==='upgrade-r07' ? {'main.js':'6cbbcbfcb9ec0e70bceac1655b18066dccec02bb7fc9212e090bc2a5538a2240','styles.css':'006cd2fa3a56e2d3d532bfdb890a0c2df26d19b1bbb87ba3e1920cb75b910bc5','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : {'main.js':'71315bb01e5c0b004656b3a81ee622150f5bd656f63618ff7b5b153d1d05652d','styles.css':'8a3830bc7fd836989e233055c8d30351ee6ea393f9612795115884c11d37b945','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'};
   for(const [name,hash] of Object.entries(expected)) {
     const asset=fs.readFileSync(process.env.UX_PUBLISHED_ASSETS+'/'+name);assert.equal(sha(asset),hash);fs.writeFileSync(pluginDir+'/'+name,asset);
   }
-  report.upgrade={published:'2.4.0',assets:expected};
+  if(instructions){
+    const fixture=JSON.parse(fs.readFileSync(new URL('../../studio/community/fixtures/recipe.json',import.meta.url),'utf8'));
+    const id='00000000-0000-4000-8000-000000000008', journal=pluginDir+'/studio/runs/'+id;
+    fs.mkdirSync(journal,{recursive:true});
+    fs.writeFileSync(pluginDir+'/studio/recipes.json',JSON.stringify({schemaVersion:1,recipes:[fixture]}));
+    fs.writeFileSync(journal+'/start.json',JSON.stringify({schemaVersion:1,id,recipeId:fixture.id,provider:'ollama',model:'synthetic',paths:['Source.md'],createdAt:1700000000000}));
+  }
+  report.upgrade={published:phase==='upgrade-r07'?'main after #162':'2.4.0',assets:expected};
 }
 if(process.env.UX_THEME_DIR){
   const theme=JSON.parse(fs.readFileSync(`${process.env.UX_THEME_DIR}/manifest.json`,'utf8'));assert.equal(theme.name,'Minimal');
@@ -65,9 +72,24 @@ async function pendingReply() {
   return release;
 }
 const server = createServer(async (req,res) => {
+  if(instructions){res.setHeader('Access-Control-Allow-Origin','*');res.setHeader('Access-Control-Allow-Headers','Content-Type, Authorization');if(req.method==='OPTIONS'){res.writeHead(204);res.end();return;}}
   let body='';for await(const part of req)body+=part;
-  const data=JSON.parse(body||'{}');requests.push({path:req.url, model:data.model,...(instructions ? {roles:data.messages?.map(m=>m.role),linkedMarker:data.messages?.some(m=>m.content.includes("R08_STYLE_VALID_17")),digest:sha(JSON.stringify(data.messages))}: {})});
+  const data=JSON.parse(body||'{}');requests.push({path:req.url, model:data.model,...(instructions ? {roles:data.messages?.map(m=>m.role),legacyRecall:data.messages?.[0]?.content.includes('R08_LEGACY_RECALL'),linkedMarker:data.messages?.some(m=>m.content.includes("R08_STYLE_VALID_17")),controlInUser:data.messages?.at(-1)?.content.includes("R08_SCOPE_CONTROL_EXCLUDE"),workflowMarkers:(data.messages??[]).flatMap(m=>m.content.match(/R08_PROBE_[A-Za-z0-9_-]+/g)??[]),digest:sha(JSON.stringify(data.messages??[]))}: {})});
   if((instructions || semanticFloating) && req.url==='/v1/chat/completions') {
+    if(instructions && !data.stream && data.model==='fixture-deep'){
+      const id=data.messages[0].content.match(/R08_PROBE_(deep-[a-z]+)/)?.[1];
+      const paths=[...data.messages[1].content.matchAll(/^PATH: (.+)$/gm)].map(m=>m[1]);
+      const clusters=Array.from({length:3},(_,i)=>({name:"Synthetic cluster "+i,description:"",filePaths:["Source.md","Other.md"],fileCount:2,suggestedMOC:"Control"}));
+      const answer=id==="deep-map"?JSON.stringify(paths.map(path=>({path,topics:["example"],keyIdeas:"Synthetic evidence. ".repeat(20),entities:[],quality:"draft",suggestedTags:[],suggestedLinks:[]}))):id==="deep-final"?"## 🔍 Insights\nExamples.\n## 🎯 Action plan\nReview.":id==="deep-single"?JSON.stringify({mainIdea:"Synthetic idea",keyPoints:["test"],entities:[],quality:"draft",suggestedTags:[],suggestedLinks:[]}):JSON.stringify({clusters});
+      res.setHeader("content-type","application/json");res.end(JSON.stringify({choices:[{message:{content:answer},finish_reason:"stop"}]}));return;
+    }
+    if(instructions && data.stream && data.model==='fixture-sse-hold'){
+      const chunk=content=>'data: '+JSON.stringify({choices:[{delta:{content}}]})+'\n\n';
+      res.setHeader('content-type','text/event-stream');res.write(chunk('FIRST_R08'));
+      await new Promise(resolve=>{releasePending=()=>{resolve();return Promise.resolve()};});
+      res.end(chunk('LATE_R08')+'data: [DONE]\n\n');return;
+    }
+    if(instructions && data.stream){res.setHeader("content-type","text/event-stream");res.end('data: '+JSON.stringify({choices:[{delta:{content:"Synthetic streamed answer [S1]."}}]})+'\n\ndata: [DONE]\n\n');return;}
     const user=data.messages?.at(-1)?.content??'';
     requests.at(-1).inputSha256=sha(user); requests.at(-1).inputLength=user.length;
     if(data.model==='fixture-error'){res.writeHead(503);res.end('synthetic failure');return;}
@@ -81,7 +103,7 @@ const server = createServer(async (req,res) => {
       });
     }
     if(data.model==='fixture-timeout')await new Promise(r=>setTimeout(r,35000));
-    const content=data.model?.startsWith('fixture-recall')?'What connects notes?::Shared ideas\nWhat protects edits?::Explicit review\nWhat restores text?::Editor undo':user.split('\n\n').slice(1).join('\n\n').replace('Two facts stay unchanged.','Two facts remain unchanged.');
+    const content=data.model==='fixture-probe'?'Synthetic transformed sentence.':data.model?.startsWith('fixture-recall')?'What connects notes?::Shared ideas\nWhat protects edits?::Explicit review\nWhat restores text?::Editor undo':user.split('\n\n').slice(1).join('\n\n').replace('Two facts stay unchanged.','Two facts remain unchanged.');
     res.setHeader('content-type','application/json');res.end(JSON.stringify({choices:[{message:{content},finish_reason:'stop'}]}));return;
   }
   if(!['/api/embed','/api/embeddings'].includes(req.url)){res.writeHead(404);res.end();return;}
@@ -105,12 +127,13 @@ async function connection(target) {
   const socket = new WebSocket(target.webSocketDebuggerUrl); await new Promise((r,j) => { socket.onopen = r; socket.onerror = j; });
   let next = 0; const pending = new Map();
   const send = (method, params = {}) => new Promise((resolve,reject) => {
-    const id = ++next, timer = setTimeout(() => { pending.delete(id); reject(Error(`CDP timeout: ${method}`)); }, 15000);
+    const id = ++next, timer = setTimeout(() => { pending.delete(id); reject(Error(`CDP timeout: ${method}`)); }, instructions && phase==="analysis" ? 60000 : 15000);
     pending.set(id, { resolve: r => { clearTimeout(timer); resolve(r); }, reject: e => { clearTimeout(timer); reject(Error(JSON.stringify(e))); } }); socket.send(JSON.stringify({ id, method, params }));
   });
   socket.onmessage = e => {
     const m = JSON.parse(e.data);
     if (m.id) { const p = pending.get(m.id); pending.delete(m.id); if (p) m.error ? p.reject(m.error) : p.resolve(m.result); }
+    if(m.method==='Fetch.requestPaused'){const {requestId,request}=m.params;const local=request.url===providerUrl+'/v1/chat/completions';void send(local?'Fetch.continueRequest':'Fetch.failRequest',local?{requestId}:{requestId,errorReason:'BlockedByClient'});}
     if (m.method === 'Runtime.exceptionThrown') report.exceptions.push({ target: target.id, ...m.params });
     if (m.method === 'Network.requestWillBeSent' && /^https?:/.test(m.params.request.url)) report.externalRequests.push(m.params.request.url);
     if (m.method === 'Page.screencastFrame') {
@@ -123,7 +146,8 @@ async function connection(target) {
     assert(!r.exceptionDetails, JSON.stringify(r.exceptionDetails)); return r.result.value;
   } }; connections.push(c);
   await send('Runtime.enable'); await send('Page.enable'); await send('Network.enable');
-  await send('Network.setBlockedURLs', { urls: ['https://*', 'http://*'] }); return c;
+  if(instructions && ['probes','analysis','held'].includes(phase))await send('Fetch.enable',{patterns:[{urlPattern:'http://*'},{urlPattern:'https://*'}]});
+  else await send('Network.setBlockedURLs', { urls: ['https://*', 'http://*'] }); return c;
 }
 async function wait(expression, c = main) { for (let i = 0; i < 200; i++) { if (await c.ev(expression)) return; await pause(50); } throw Error(`Readiness: ${expression}`); }
 async function pass(name, expression, c = main) { assert(await c.ev(expression), name); report.checks.push(name); }
@@ -157,13 +181,22 @@ try {
   await wait("!!app.commands.commands['ai-knowledge-hub:veynrel-open-health']");
   await main.ev("window.plugin=app.plugins.plugins['ai-knowledge-hub'];window.resizeTrace=[];window.addEventListener('resize',()=>resizeTrace.push({at:Date.now(),width:innerWidth,height:innerHeight}));void 0");
   report.versions = await main.ev('({obsidian:plugin.app.getVersion?.()??document.title.match(/Obsidian ([0-9.]+)/)?.[1],electron:process.versions.electron,chrome:process.versions.chrome,plugin:plugin.manifest.version})');
-  if ((portrait || instructions) && phase === 'upgrade') {
-    await pass('Published build loaded before upgrade',"!app.commands.commands['ai-knowledge-hub:veynrel-open-portrait']");
+  if ((portrait || instructions) && phase === 'upgrade' || instructions && phase==='upgrade-r07') {
+    await pass('Previous build loaded before upgrade',instructions?"!app.commands.commands['ai-knowledge-hub:veynrel-open-instructions']":"!app.commands.commands['ai-knowledge-hub:veynrel-open-portrait']");
+    if(instructions){
+      await main.ev("Object.assign(plugin.settings,{recallPrompt:'R08_LEGACY_RECALL',mocFolder:'Synthetic MOCs'});plugin.saveSettings()");
+      await main.ev("app.commands.executeCommandById('ai-knowledge-hub:veynrel-open-health');void 0");
+      await wait("!!app.workspace.getLeavesOfType('veynrel-health')[0]?.view.recall");
+      await main.ev("(async()=>{const product=app.workspace.getLeavesOfType('veynrel-health')[0].view.recall;await product.initialize();await product.refreshCards();await product.startSession();product.revealAnswer();await product.rate('good');product.endSession();const index=await plugin.getIndex();index.setClusters([{name:'Synthetic cluster',description:'Original description',filePaths:['Source.md']}]);await index.save()})()");
+    }
     await main.ev("app.plugins.disablePlugin('ai-knowledge-hub')");
     const previous=fs.readFileSync(pluginDir+'/data.json');report.upgrade.previousDataSha256=sha(previous);
+    const stored=()=>Object.fromEntries(fs.readdirSync(pluginDir,{recursive:true}).map(String).filter(n=>!['main.js','manifest.json','styles.css'].includes(n) && fs.statSync(pluginDir+'/'+n).isFile()).sort().map(n=>[n,sha(fs.readFileSync(pluginDir+'/'+n))]));
+    const retained=instructions?stored():{};
     for(const name of Object.keys(report.assets))fs.copyFileSync(build+'/'+name,pluginDir+'/'+name);
-    await main.ev("app.plugins.enablePlugin('ai-knowledge-hub')");await wait("!!app.commands.commands['ai-knowledge-hub:veynrel-open-portrait']");
+    await main.ev("app.plugins.enablePlugin('ai-knowledge-hub')");await wait(instructions?"!!app.commands.commands['ai-knowledge-hub:veynrel-open-instructions']":"!!app.commands.commands['ai-knowledge-hub:veynrel-open-portrait']");
     assert.deepEqual(fs.readFileSync(pluginDir+'/data.json'),previous);
+    if(instructions){assert.deepEqual(stored(),retained);report.upgrade.retained=retained;}
     report.checks.push('Loading the upgrade preserves published synthetic settings bytes');
     await main.ev("window.plugin=app.plugins.plugins['ai-knowledge-hub'];void 0");
   }
@@ -175,7 +208,10 @@ try {
 
   await main.ev(`window.uxIO={read:0,write:0,process:0,pluginRead:0,pluginWrite:0};for(const k of ['read','cachedRead','modify','create','process']){const old=app.vault[k].bind(app.vault);app.vault[k]=(...a)=>{if(String(a[0]?.path??a[0]).endsWith('.md')){uxIO[k==='read'||k==='cachedRead'?'read':k==='process'?'process':'write']++;if(new Error().stack.includes('plugin:ai-knowledge-hub'))uxIO[k==='read'||k==='cachedRead'?'pluginRead':'pluginWrite']++;}return old(...a)}};void 0`);
   if(semanticFloating || instructions)await main.ev(`window.stageIO={configWrite:0,semanticRead:0,semanticWrite:0,hostAdapterRead:0,hostAdapterWrite:0};for(const k of ['read','readBinary','write','writeBinary']){const old=app.vault.adapter[k].bind(app.vault.adapter);app.vault.adapter[k]=(...a)=>{const path=String(a[0]),read=k.startsWith('read');if(path.includes('/semantic-index/'))stageIO[read?'semanticRead':'semanticWrite']++;else if(path.endsWith('/ai-knowledge-hub/data.json')&&!read)stageIO.configWrite++;else stageIO[read?'hostAdapterRead':'hostAdapterWrite']++;return old(...a)}};void 0`);
-  await main.ev("app.commands.executeCommandById('ai-knowledge-hub:veynrel-open-health');void 0");
+  if(instructions && (["1000","5000","10000","fresh"].includes(phase))){
+    await main.ev("window.coldEnums=0;window.originalColdList=app.vault.getMarkdownFiles.bind(app.vault);app.vault.getMarkdownFiles=(...a)=>{if(new Error().stack.includes('plugin:ai-knowledge-hub'))coldEnums++;return originalColdList(...a)};window.coldStart=performance.now();app.commands.executeCommandById('ai-knowledge-hub:veynrel-open-instructions');void 0");
+    await wait("!!document.querySelector('.vi-panel pre')");report.cold=await main.ev("({ms:performance.now()-coldStart,enumerations:coldEnums,reads:uxIO.pluginRead,writes:uxIO.pluginWrite,settings:stageIO.configWrite})");assert.equal(report.cold.enumerations,0);await main.ev("app.vault.getMarkdownFiles=originalColdList;void 0");
+  } else await main.ev("app.commands.executeCommandById('ai-knowledge-hub:veynrel-open-health');void 0");
   await wait("!!app.workspace.getLeavesOfType('veynrel-health')[0]?.view.body");
   await main.ev("window.hv=app.workspace.getLeavesOfType('veynrel-health')[0].view;void 0");
   await (instructions ? (await import("./instructions-journey.mjs")).runInstructions : portrait ? (await import('./portrait-journey.mjs')).runPortrait : semanticFloating ? runSemanticFloating : followup ? runFollowupUX : runVisualUX)({main,wait,pass,shot,focus,key,report,phase,connection,endpoint,pause,providerUrl,stopVideo,pendingReply});

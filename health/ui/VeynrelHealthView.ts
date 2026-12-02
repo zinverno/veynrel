@@ -111,6 +111,8 @@ export class VeynrelHealthView extends ItemView {
   private status?: HTMLElement;
   private navigationMessage?: string;
   private changingProfile = false;
+  private startInstructions=false;
+  startWithInstructions():void {this.startInstructions=true;this.route={page:"instructions"};}
   private route: VeynrelHealthRoute = { page: "home" };
   private lastFindingsRoute = findingsRoute();
   private routeContexts = new Map<string, { scroll: number; focus: string | null; disclosures: Map<string, boolean>; paths: boolean; snooze: boolean }>();
@@ -164,7 +166,7 @@ export class VeynrelHealthView extends ItemView {
       this.scopeRevision++; this.scopeAcknowledged = false; this.pendingTool = undefined; this.knowledgeConfirmation = undefined;
       if (this.route.page === "recall") this.leaveRecall();
       this.render();
-    });
+    },this.startInstructions);
     const ownerWindow = this.contentEl.ownerDocument.defaultView;
     if (ownerWindow?.IntersectionObserver) {
       this.sceneObserver = new ownerWindow.IntersectionObserver(entries => {
@@ -283,7 +285,7 @@ export class VeynrelHealthView extends ItemView {
     const normal = !model.recovery && !state.recovering;
     if (!normal && this.route.page === "recall") this.leaveRecall();
     if (!normal && this.portrait) { this.portrait.dispose(); this.portrait = undefined; }
-    if (!normal) this.route = { page: "home" };
+    if (!normal && !this.startInstructions) this.route = { page: "home" };
     if (!normal) { this.connectSetup = undefined; this.connectConfirmation = undefined; this.semanticSetup = undefined; this.deepSetup = undefined; this.knowledgeConfirmation = undefined; }
     // A newer scan/mutation or a dominant recovery/onboarding surface ends the failed interaction.
     if (state.busy || !normal) this.findingMutationErrorRoute = undefined;
@@ -730,6 +732,7 @@ export class VeynrelHealthView extends ItemView {
     this.navigate({ page: "semantic-scenario", entry: { intent, sourcePath, scope: this.semanticScope(), returnTo: "semantic" } });
   }
   private navigate(route: VeynrelHealthRoute, acknowledgeScope = false): void {
+    if(route.page!=="instructions"){this.startInstructions=false;this.areaIndex?.activate();}
     if (!this.body || Boolean(healthHomeViewModel(this.controller.getState()).recovery)) return;
     if (["home", "findings"].includes(this.route.page) && !this.body.querySelector('[data-health-action="scope-continue"]')) {
       const active = this.contentEl.ownerDocument.activeElement;

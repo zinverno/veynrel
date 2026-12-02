@@ -106,3 +106,5 @@ Found a broken link, unexpected AI behavior or a difficult workflow? [Open a Git
 ## R08 · Workflow instructions (development)
 
 In the development build, open **Tools → Instructions** to edit a workflow, compare it with its built-in instruction, preview System and User messages locally, or link a saved Markdown file. The public release is 2.4.0.
+
+[Workflow coverage](docs/product-ux/prompts/workflows.md) · [Mobbin research](docs/product-ux/prompts/mobbin-research.md)

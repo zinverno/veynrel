@@ -141,7 +141,7 @@ export function semanticText(id: Workflow, system = defaultSystem(id)): string {
   if (id === "batch-custom" || id === "dataview") return "";
   if (id === "recall" || id === "atomize")
     return system.split(/\r?\n\s*\r?\n/u)[0];
-  return system.split(/(?<=[.!?])\s|\n/u)[0];
+  return system.match(/^[^\n]*?(?:[.!?](?=\s)|(?=\n|$))/u)?.[0] ?? system;
 }
 export function systemWith(
   id: Workflow,

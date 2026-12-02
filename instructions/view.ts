@@ -172,6 +172,53 @@ class SourceModal extends Modal {
     this.contentEl.empty();
   }
 }
+class FolderModal extends Modal {
+  constructor(
+    app: App,
+    private registry: PromptRegistry,
+  ) {
+    super(app);
+  }
+  onOpen() {
+    this.setTitle(l("Папки инструкций", "Instructions folders"));
+    for (const folder of this.registry.folders()) {
+      const section = this.contentEl.createDiv(),
+        row = new Setting(section).setName(folder);
+      row.addButton((b) =>
+        b
+          .setButtonText(l("Проверить папку", "Inspect folder"))
+          .onClick(async () => {
+            b.setDisabled(true);
+            try {
+              const summary = await this.registry.inspectFolder(folder);
+              section.createEl("p", {
+                text:
+                  l("Заметок в папке: ", "Notes in folder: ") + summary.count,
+              });
+              button(
+                section,
+                l("Вернуть папку в анализ", "Include folder in analysis"),
+                () =>
+                  void summary
+                    .release()
+                    .then(() => this.close())
+                    .catch((e) => {
+                      section.createEl("p", { text: String(e) });
+                    }),
+                "include-folder",
+              );
+            } catch (e) {
+              section.createEl("p", { text: String(e) });
+              b.setDisabled(false);
+            }
+          }),
+      );
+    }
+  }
+  onClose() {
+    this.contentEl.empty();
+  }
+}
 export class InstructionView {
   readonly element: HTMLElement;
   private id: Workflow = "style";
@@ -194,7 +241,7 @@ export class InstructionView {
   ) {
     this.element = parent.createDiv({ cls: "veynrel-instructions" });
     this.ticket = registry.ticket(this.id, false);
-    this.drafts = draftsByLeaf.get(leaf) ?? new Map();
+    this.drafts = draftsByLeaf.get(leaf) ?? new Map<Workflow, Draft>();
     draftsByLeaf.set(leaf, this.drafts);
     this.unsubscribe = registry.subscribe((changed) => {
       if (changed === this.id) void this.load();
@@ -227,6 +274,23 @@ export class InstructionView {
       this.errors.set(id, e instanceof Error ? e.message : String(e));
     }
     this.render();
+  }
+  private async inspectBindings() {
+    for (const id of workflowIds) {
+      const ticket = this.registry.ticket(id, false);
+      if (!ticket.binding) continue;
+      try {
+        await ticket.resolve();
+        if (ticket.current()) this.errors.delete(id);
+      } catch (error) {
+        if (ticket.current())
+          this.errors.set(
+            id,
+            error instanceof Error ? error.message : String(error),
+          );
+      }
+    }
+    this.catalog();
   }
   private catalog() {
     const list = this.element.querySelector<HTMLElement>(".vi-list");
@@ -292,6 +356,11 @@ export class InstructionView {
         "Prompt settings for Veynrel tools",
       ),
     });
+    if (this.registry.scopeError)
+      root.createEl("p", {
+        text: this.registry.scopeError,
+        attr: { role: "alert" },
+      });
     const grid = root.createDiv({ cls: "vi-grid" }),
       nav = grid.createEl("nav", {
         cls: "vi-catalog",
@@ -321,6 +390,7 @@ export class InstructionView {
         n,
         () => {
           this.filter = v;
+          if (v === "error") void this.inspectBindings();
           this.render();
           this.element
             .querySelector<HTMLElement>('[data-instruction="' + v + '"]')
@@ -329,6 +399,13 @@ export class InstructionView {
         v,
       ).setAttr("aria-pressed", String(this.filter === v));
     nav.createDiv({ cls: "vi-list" });
+    if (this.registry.folders().length)
+      button(
+        nav,
+        l("Папки инструкций", "Instruction folders"),
+        () => new FolderModal(this.registry.app, this.registry).open(),
+        "folders",
+      );
     this.catalog();
     const detail = grid.createDiv({ cls: "vi-detail" }),
       back = button(
@@ -395,12 +472,14 @@ export class InstructionView {
       });
     const save = async () => {
       if (!draft) return;
+      const savedId = draft.ticket.id;
       try {
         await this.registry.set(draft.ticket, {
           kind: "local",
           text: draft.text,
         });
-        this.drafts.delete(this.id);
+        if (this.drafts.get(savedId) === draft) this.drafts.delete(savedId);
+        if (this.id !== savedId) return;
         this.message = "";
         await this.load();
       } catch (e) {
@@ -514,7 +593,7 @@ export class InstructionView {
           ).open(),
         "attach",
       );
-      if (binding)
+      if (binding !== undefined || bad)
         button(
           source,
           l("Восстановить встроенную", "Restore built-in"),

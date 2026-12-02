@@ -1,4 +1,5 @@
-import { currentLanguage, t } from "../i18n";
+import { stageMessages } from "./stageMessages";
+import { currentLanguage } from "../i18n";
 import { buildRagPrompt } from "../rag/ragPrompt";
 import { recallRoles } from "../recall/authoring";
 import {
@@ -6,7 +7,7 @@ import {
   prepareEvidenceCatalog,
 } from "../consolidation/relationshipEvidence";
 import type { SavedNote } from "../consolidation/savedNote";
-import { tagRequest } from "../consolidation/tagAnalyzer";
+import { prepareTagAnalysis } from "../consolidation/tagAnalyzer";
 import {
   defaultSystem,
   editRoles,
@@ -87,32 +88,53 @@ export function sampleRequest(
         note("Second.md", "Synthetic comparison note."),
       ]),
     );
-  } else if (id === "taxonomy")
-    user = tagRequest(material, { schemaVersion: 1, categories: [] }, []);
-  else if (id === "moc")
-    user = t("@moc_desc_user", { name: material, files: path });
-  else if (id === "deep-map")
-    user = t("@map_user", { payload: material, n: 1 });
-  else if (id === "deep-cluster" || id === "deep-merge")
-    user = t(id === "deep-merge" ? "@merge_user" : "@cluster_user", {
-      data: JSON.stringify([{ summary: material }]),
-    });
+  } else if (id === "taxonomy") {
+    user = prepareTagAnalysis(
+      {
+        content: material,
+        profile: {
+          version: 1,
+          categories: [
+            {
+              id: "topic",
+              name: "Topic",
+              purpose: "topic",
+              multiplicity: "multiple",
+              interpretation: "global",
+              prefixes: ["topic"],
+              tags: [],
+            },
+          ],
+        },
+        tags: ["topic/example"],
+      },
+      currentLanguage(),
+    ).user;
+  } else if (id === "moc") user = stageMessages.moc(material, [path]);
+  else if (id === "deep-map") user = stageMessages.map(material, 1);
+  else if (id === "deep-cluster")
+    user = stageMessages.cluster([
+      { p: path, t: ["Example"], k: material, tags: [] },
+    ]);
+  else if (id === "deep-merge")
+    user = stageMessages.merge([
+      { name: "Example", description: material, filePaths: [path] },
+    ]);
   else if (id === "deep-final")
-    user = t("@final_user", {
-      clusters: JSON.stringify([{ name: material }], null, 2),
-      total: 1,
-      orphans: 0,
-      draft: 1,
-      dev: 0,
-      pol: 0,
-    });
+    user = stageMessages.final(
+      [
+        {
+          name: material,
+          description: "Example",
+          fileCount: 1,
+          suggestedMOC: "Example",
+        },
+      ],
+      1,
+      0,
+      { draft: 1, developed: 0, polished: 0 },
+    );
   else if (id === "deep-single")
-    user = t("@single_user", {
-      path,
-      content: material,
-      tags: "#example",
-      out: 0,
-      inn: 0,
-    });
+    user = stageMessages.single(path, "#example", 0, 0, material);
   return { system, user };
 }

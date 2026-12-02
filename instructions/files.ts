@@ -29,7 +29,8 @@ export function safeFolder(folder: string, config: string): boolean {
           !!p &&
           p === p.trim() &&
           !p.startsWith(".") &&
-          !/[\\:*?"<>|\u0000-\u001f]/u.test(p),
+          !Array.from(p).some((c) => c.charCodeAt(0) < 32) &&
+          !/[\\:*?"<>|]/u.test(p),
       ) &&
     ![config, "templates", ".ai-backup"].some(
       (p) =>

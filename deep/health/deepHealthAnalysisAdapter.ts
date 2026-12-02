@@ -101,7 +101,7 @@ export class DeepHealthAnalysisAdapter implements DeepHealthAnalysisPort {
     throwIfAborted(signal);
     const expected = this.revisions.get(revision);
     const current = this.getConfiguration();
-    if (!expected || !current.current || current.revision !== expected.configuration) throw new DeepHealthAnalysisError("deep-config-changed");
+    if (!expected || expected.prompt?.current()===false || !current.current || current.revision !== expected.configuration) throw new DeepHealthAnalysisError("deep-config-changed");
     try {
       if (vaultRevision(collectDeepAuditFiles(this.app)) !== expected.vault) throw new DeepHealthAnalysisError("deep-vault-changed");
     } catch { throw new DeepHealthAnalysisError("deep-vault-changed"); }

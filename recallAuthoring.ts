@@ -144,8 +144,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
     return this.generateForNote(consent.file, consent.view, undefined, this.captured, consent.prompt);
   }
 
-  closedWriteGuard(file: TFile): () => void {
-    const ticket = registryFor(this.app)?.ticket("recall");
+  closedWriteGuard(file: TFile, ticket = registryFor(this.app)?.ticket("recall")): () => void {
     const path = file.path, settings = { ...this.settings.get() }, prompt = this.prompts?.get();
     return () => {
       if (this.disposed || ticket?.current() === false || this.resolve(path) !== file || this.hasOpenEditor(file) ||
@@ -210,7 +209,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
         await view.save();
         if (await this.app.vault.read(file) !== generated.newContent) throw new Error("Editor save did not persist questions.");
       } else if (open.some(leaf => leaf.editor)) throw new NoteWriteConflictError();
-      else await replaceNoteIfUnchanged(this.app.vault, file, path, content, generated.newContent, this.closedWriteGuard(file));
+      else await replaceNoteIfUnchanged(this.app.vault, file, path, content, generated.newContent, this.closedWriteGuard(file, ticket));
     }
     catch (error) { return this.finish(editorInserted
       ? { status: "partial", cardCount: generated.cardCount, reason: "editor-save-failed", needsRecovery: false }

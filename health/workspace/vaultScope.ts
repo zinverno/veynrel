@@ -1,4 +1,4 @@
-import { instructionPath } from "../../utils/knowledgeScope";
+import { instructionPath,observeInstructionScope } from "../../utils/knowledgeScope";
 import type { Vault } from "obsidian";
 import type { Finding } from "../domain/finding";
 
@@ -50,25 +50,28 @@ export class VaultScopeIndex {
   private disposed = false;
   private queued = false;
   private readonly refs;
-  constructor(private readonly vault: Vault, private readonly changed: () => void) {
-    this.refresh();
+  private stopScope:()=>void;
+  constructor(private readonly vault: Vault, private readonly changed: () => void, private deferred=false) {
+    this.stopScope=observeInstructionScope(vault,()=>this.queue());
+    if(!this.deferred)this.refresh();
     this.refs = [vault.on("create", () => this.queue()),
       vault.on("delete", file => { this.selection = invalidateScope(this.selection, file.path); this.queue(); }),
       vault.on("rename", (_file, oldPath) => { this.selection = invalidateScope(this.selection, oldPath); this.queue(); })];
   }
+  activate():void {if(this.deferred){this.deferred=false;this.refresh();}}
   select(path?: string): void {
     this.selection = path === undefined ? { kind: "all" } : {
       kind: "folder", path, ...(!this.snapshot.folders.some(folder => folder.path === path) ? { missing: true as const } : {}),
     };
   }
-  dispose(): void { this.disposed = true; this.refs.forEach(ref => this.vault.offref(ref)); }
+  dispose(): void { this.disposed = true; this.stopScope();this.refs.forEach(ref => this.vault.offref(ref)); }
   private refresh(): void {
     this.snapshot = scopeSnapshot(this.vault.getMarkdownFiles().filter(file=>!instructionPath(this.vault,file.path)).map(file => file.path), this.vault.getAllFolders().filter(folder=>!instructionPath(this.vault,folder.path)).map(folder => folder.path));
     const selection = this.selection;
     if (selection.kind === "folder" && !this.snapshot.folders.some(folder => folder.path === selection.path)) this.selection = { ...selection, missing: true };
   }
   private queue(): void {
-    if (this.queued || this.disposed) return;
+    if (this.deferred || this.queued || this.disposed) return;
     this.queued = true;
     queueMicrotask(() => { this.queued = false; if (!this.disposed) { this.refresh(); this.changed(); } });
   }

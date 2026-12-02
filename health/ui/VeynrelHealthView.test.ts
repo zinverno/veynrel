@@ -1247,11 +1247,11 @@ describe("final Tools and Settings IA", () => {
     const origin = f.content.action("tool-chooser"); origin.click();
     const chooser = mocks.Modal.opened.at(-1) as InstanceType<typeof mocks.FuzzySuggestModal>;
     const choices = chooser.getItems() as { title: string; icon: string }[];
-    expect(choices).toHaveLength(19); expect(choices.filter(c => c.title === "Vault portrait")).toHaveLength(1); expect(choices.every(c => c.icon)).toBe(true);
+    expect(choices).toHaveLength(19); expect(choices.filter(c => c.title === "Vault portrait")).toHaveLength(1); expect(choices.filter(c => c.title === "Instructions")).toHaveLength(1); expect(choices.every(c => c.icon)).toBe(true);
     chooser.onChooseItem(choices[0]); expect(currentPage(f.content)).toBe("tools"); passive(f);
     const info = mocks.Modal.opened.at(-1)!; expect(info.contentEl.action("tool-info-open")).toBeDefined();
     info.close(); await flush(); expect(origin.ownerDocument.activeElement).toBe(origin);
-    for (const editor of choices.slice(13)) {
+    for (const editor of choices.slice(-5)) {
       chooser.onChooseItem(editor); const help = mocks.Modal.opened.at(-1)!;
       expect(help.contentEl.action("tool-info-open")).toBeUndefined();
       expect(help.contentEl.texts()).toContain("command palette"); passive(f); help.close();
