@@ -27,9 +27,11 @@ export async function digest(text: string) {
 }
 export const phases = [
   "dispatch",
+  "interrupted",
   "failed",
   "incomplete",
   "no-new",
+  "unchanged",
   "prepared",
   "write",
   "saved",
@@ -161,13 +163,22 @@ function validateManifest(m: Manifest, id: string) {
   );
 }
 const next: Record<Phase, Phase[]> = {
-  dispatch: ["incomplete", "failed", "prepared", "no-new"],
+  interrupted: [],
+  dispatch: [
+    "interrupted",
+    "incomplete",
+    "failed",
+    "prepared",
+    "no-new",
+    "unchanged",
+  ],
   prepared: ["write"],
   write: ["saved"],
   saved: ["success"],
   failed: [],
   incomplete: [],
   "no-new": [],
+  unchanged: [],
   success: [],
 };
 export const lastAttempt = (row: Attempt[]) => row[row.length - 1];
@@ -190,7 +201,7 @@ function validRow(value: unknown, recall: boolean): asserts value is Attempt[] {
     seen.add(a.id);
     if (i)
       ensure(
-        ["dispatch", "failed", "incomplete"].includes(
+        ["dispatch", "interrupted", "failed", "incomplete"].includes(
           row[i - 1].events.slice(-1)[0].phase,
         ),
       );
@@ -204,7 +215,7 @@ function validRow(value: unknown, recall: boolean): asserts value is Attempt[] {
             ? next[a.events[j - 1].phase].includes(e.phase)
             : e.phase === "dispatch"),
       );
-      ensure(recall || e.phase !== "no-new");
+      ensure(recall ? e.phase !== "unchanged" : e.phase !== "no-new");
       if (e.phase === "prepared")
         ensure(
           hash(e.after) &&
@@ -368,10 +379,20 @@ export class BatchLedger {
     }
     ensure(
       rows.reduce((n, r) => n + r.length, 0) === h.intents &&
-        rows.filter((r) => ["no-new", "success"].includes(lastEvent(r)?.phase))
-          .length === h.done,
+        rows.filter((r) =>
+          ["no-new", "unchanged", "success"].includes(lastEvent(r)?.phase),
+        ).length === h.done,
     );
     return { head: h, manifest: m, rows };
+  }
+  async verifyWrite(job: Job, i: number, after: string) {
+    const h = await this.header(job.head.id);
+    ensure(JSON.stringify(h) === JSON.stringify(job.head));
+    const page = await this.page(h, Math.floor(i / LIMIT.page));
+    ensure(
+      lastEvent(page[i % LIMIT.page])?.phase === "write" &&
+        (await this.payload(job, i)) === after,
+    );
   }
   async updateStop(job: Job, stop: boolean) {
     const h = await this.header(job.head.id);
@@ -428,7 +449,9 @@ export class BatchLedger {
       used,
       revision: h.revision + 1,
       intents: h.intents + Number(event.phase === "dispatch"),
-      done: h.done + Number(["success", "no-new"].includes(event.phase)),
+      done:
+        h.done +
+        Number(["success", "unchanged", "no-new"].includes(event.phase)),
     };
     await this.head(updated);
     job.head = updated;

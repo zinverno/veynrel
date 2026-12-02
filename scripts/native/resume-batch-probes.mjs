@@ -111,9 +111,9 @@ export async function runBatchProbes({
     );
   if (phase === "oracle" || phase === "access") {
     const markers = {
-      8: "RB_HTTP_FAULT",
-      9: "RB_INCOMPLETE_FAULT",
-      10: "RB_INVALID_CARDS",
+      8: "RB_NETWORK_FAULT",
+      9: "RB_HTTP_FAULT",
+      10: "RB_INCOMPLETE_FAULT",
       13: "RB_NETWORK_FAULT",
     };
     for (let i = 0; i < 15; i++)
@@ -122,7 +122,7 @@ export async function runBatchProbes({
         (markers[i] || "usable") + "\n" + note,
       );
     await ev(
-      "(async()=>{window.b=plugin.batch;const files=Array.from({length:15},(_,i)=>app.vault.getFileByPath('Control '+(i+1)+'.md'));const p=await b.prepare(files,'Generate Recall','recall');window.oracle=(await b.ledger.create(p.manifest)).head.id;window.executeOne=async(i)=>{const p=await b.resume(oracle,[i]);await b.run(p,[{index:i,action:'new'}])};for(const i of [0,1,2,3,4,5,8,9,10])await executeOne(i);})()",
+      "(async()=>{window.b=plugin.batch;const files=Array.from({length:15},(_,i)=>app.vault.getFileByPath('Control '+(i+1)+'.md'));const p=await b.prepare(files,'Generate Recall','recall');window.oracle=(await b.ledger.create(p.manifest)).head.id;window.executeOne=async(i)=>{const p=await b.resume(oracle,[i]);await b.run(p,[{index:i,action:'new'}])};for(const i of [0,1,2,3,4,5,9,10])await executeOne(i);try{await executeOne(8)}catch{}await b.reconcileInterrupted(oracle,8);})()",
     );
     await ev(
       "(async()=>{const svc=b.recall(),refresh=svc.refreshNote.bind(svc);svc.refreshNote=async()=>'blocked';try{await executeOne(11)}catch{}svc.refreshNote=refresh;const backup=b.source.backup.bind(b.source);b.source.backup=async()=>{throw Error('backup')};try{await executeOne(12)}catch{}b.source.backup=backup;try{await executeOne(13)}catch{}await app.vault.modify(app.vault.getFileByPath('Control 15.md'),'Human revision.')})()",
@@ -200,6 +200,21 @@ export async function runBatchProbes({
         "15-file oracle, explicit repeated request, conflict and corrupted witness; exact two new calls and one local recovery",
       );
     } else {
+      await ev("window.electronWindow.setContentSize(390,800);void 0");
+      await w("innerWidth===390");
+      await picture("consent-390");
+      await check(
+        "Consent uses native checkbox and responsive selection",
+        "!document.querySelector('.rb-body input[type=checkbox]').checked && document.querySelector('.rb-body button.mod-cta').disabled && document.querySelector('.rb-body').scrollWidth<=document.querySelector('.rb-body').clientWidth+1",
+      );
+      await click("Back");
+      await picture("plan-390");
+      await ev(
+        "document.querySelector('.rb-body .rb-row input:not(:disabled)').focus();void 0",
+      );
+      await key("Escape", "Escape", 27);
+      await w("!!document.querySelector('.rb-metrics')");
+      await ev("window.electronWindow.setContentSize(1280,900);void 0");
       await close();
       await main.send("Emulation.setEmulatedMedia", {
         features: [{ name: "prefers-reduced-motion", value: "reduce" }],
@@ -260,6 +275,67 @@ export async function runBatchProbes({
         "Real split and second Electron document mount local run history; theme Minimal and RU layout",
       );
     }
+    return;
+  }
+  if (phase === "guards") {
+    await make("Capture.md", note);
+    await make("Shared.md", "RB_HOLD exact material.");
+    await ev(
+      "(async()=>{window.b=plugin.batch;window.f=app.vault.getFileByPath('Capture.md');window.leaf=app.workspace.getLeaf('split');await leaf.openFile(f,{state:{mode:'source'}});window.base=await app.vault.read(f);leaf.view.editor.setValue(base+'Unsaved');try{await b.prepare([f],'Task','batch-custom');return false}catch(e){return e.message==='editor'}})()",
+    ).then((ok) => assert(ok, "dirty editor blocks preparation"));
+    await ev(
+      "(async()=>{leaf.view.editor.setValue(base);await leaf.view.save();window.duplicate=app.workspace.getLeaf('split');await duplicate.openFile(f,{state:{mode:'source'}})})()",
+    );
+    await check(
+      "Ambiguous two-editor ownership refuses preparation",
+      "await b.prepare([f],'Task','batch-custom').then(()=>false,e=>e.message==='editor')",
+    );
+    await ev("duplicate.detach();leaf.detach();void 0");
+    await ev(
+      "(async()=>{window.source=app.vault.getFileByPath('Shared.md');window.plan=await b.prepare([source],'Task','batch-custom');window.running=b.run(plan,[{index:0,action:'new'}]).then(()=>false,()=>true)})()",
+    );
+    const release = await pendingReply();
+    await check(
+      "Second request while another leaf owns the vault is blocked",
+      "await b.run(plan,[{index:0,action:'new'}]).then(()=>false,e=>e.message==='busy')",
+    );
+    await ev("app.vault.rename(source,'Moved.md')");
+    await release();
+    assert(await ev("running"));
+    assert.equal(count(), 1);
+    await check(
+      "Rename while request is in flight preserves the exact file",
+      "await app.vault.read(source)==='RB_HOLD exact material.' && !app.vault.getFileByPath('Shared.md')",
+    );
+    await make("Recreated.md", note);
+    await ev(
+      "(async()=>{const f=app.vault.getFileByPath('Recreated.md');window.recreatePlan=await b.prepare([f],'Task','batch-custom');const old=await app.vault.read(f);await app.vault.delete(f);await app.vault.create('Recreated.md',old)})()",
+    );
+    await check(
+      "A new TFile with identical path and bytes is refused",
+      "await b.run(recreatePlan,[{index:0,action:'new'}]).then(()=>false,()=>true)",
+    );
+    await ev("hv.openInstructions();void 0");
+    await w("!!hv.instructions?.registry");
+    await ev(
+      "(async()=>{window.reg=hv.instructions.registry;await reg.create(reg.ticket('batch-custom',false),'Prompts','Prompts/Batch.md','Custom batch instruction');window.rule=app.vault.getFileByPath('Prompts/Batch.md');})()",
+    );
+    await check(
+      "Linked instruction is excluded from Batch inventory",
+      "await b.prepare([rule],'Task','batch-custom').then(()=>false,()=>true)",
+    );
+    await ev("app.vault.modify(rule,'Malformed file')");
+    await check(
+      "Malformed instruction cannot silently fall back",
+      "await b.prepare([f],'Task','batch-custom').then(()=>false,()=>true)",
+    );
+    await ev("app.vault.delete(rule)");
+    await check(
+      "Missing linked instruction blocks generation",
+      "await b.prepare([f],'Task','batch-custom').then(()=>false,()=>true)",
+    );
+    assert.equal(count(), 1);
+    await picture("source-safety");
     return;
   }
   if (phase === "edges") {

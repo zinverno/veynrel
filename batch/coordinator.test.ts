@@ -313,6 +313,43 @@ describe("Durable Batch execution", () => {
       );
     },
   );
+  it("identical generic output has its own receipt and never rewrites the note", async () => {
+    const f = fixture(),
+      p = await f.prepare();
+    api.mockResolvedValue(original);
+    await f.c.run(p, choice(p));
+    const j = await f.c.ledger.load(p.manifest.id);
+    expect(lastEvent(j.rows[0]).phase).toBe("unchanged");
+    expect(j.head.done).toBe(1);
+    expect(f.vault.process).not.toHaveBeenCalled();
+    expect(api).toHaveBeenCalledTimes(1);
+  });
+  it("freezes only the checked subset as the complete new inventory", async () => {
+    const f = fixture(3),
+      p = await f.prepare();
+    await f.c.run(p, [{ index: 2, action: "new" }]);
+    const j = await f.c.ledger.load(p.manifest.id);
+    expect(j.manifest.files.map((f) => f.path)).toEqual([f.files[2].path]);
+    expect(j.head).toMatchObject({ files: 1, done: 1, intents: 1 });
+    expect(api).toHaveBeenCalledTimes(1);
+    expect(f.disk.get(f.files[0].path)).toBe(original);
+  });
+  it("records local interruption without acquiring consent to repeat", async () => {
+    const f = fixture(),
+      p = await f.prepare();
+    api.mockRejectedValueOnce(Error("offline"));
+    await expect(f.c.run(p, choice(p))).rejects.toThrow();
+    await f.c.reconcileInterrupted(p.manifest.id, 0);
+    const j = await f.c.ledger.load(p.manifest.id);
+    expect(lastEvent(j.rows[0]).phase).toBe("interrupted");
+    expect(api).toHaveBeenCalledTimes(1);
+    expect(f.vault.process).not.toHaveBeenCalled();
+    const next = await f.c.resume(j.head.id);
+    expect(next.choices[0].state).toBe("repeat");
+    await expect(f.c.run(next, [{ index: 0, action: "new" }])).rejects.toThrow(
+      "scope",
+    );
+  });
   it("detects storage failure before payload and before backup, exposes the original file", async () => {
     for (const boundary of [".result", ".ai-backup-"]) {
       const f = fixture(),

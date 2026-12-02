@@ -1608,8 +1608,13 @@ export default class AIHubPlugin extends Plugin {
   // === Батч-обработка ===
   /** Programmatic entry for an already confirmed legacy Batch invocation. */
   async runBatchProcessing(files: TFile[], query: string, append = false, ticket=registryFor(this.app)?.ticket(append ? "recall" : "batch-custom")) {
-    const plan=await this.batch.prepare(files,query,(ticket?.id ?? (append ? "recall":"batch-custom")) as Operation,false,ticket);
-    await this.batch.run(plan,plan.choices.map(c=>({index:c.index,action:"new"})));
+    try {
+      const plan=await this.batch.prepare(files,query,(ticket?.id ?? (append ? "recall":"batch-custom")) as Operation,false,ticket);
+      await this.batch.run(plan,plan.choices.map(c=>({index:c.index,action:"new"})));
+    } catch (error) {
+      // Existing callers detach silently when their own R08 ticket is withdrawn.
+      if(ticket?.current()!==false)throw error;
+    }
   }
 
   // === Флешкарты (общая логика для батча и одной заметки) ===

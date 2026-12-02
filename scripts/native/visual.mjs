@@ -10,7 +10,7 @@ import {createRequire} from 'node:module';
 import {build as bundle} from 'esbuild';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { assertNativeRoot, launchObsidian, nativeEndpoint } from './session.mjs';
 
@@ -25,6 +25,7 @@ const vault = `${root}/vault`, pluginDir = `${vault}/.obsidian/plugins/ai-knowle
 fs.mkdirSync(pluginDir, { recursive: true }); fs.mkdirSync(`${root}/profile`); fs.mkdirSync(`${root}/frames`);
 let originals = { 'Source.md': '# Synthetic source\n\nTwo facts stay unchanged. Два факта сохранены.\n\n## Flashcards\n\nWhat links notes?::Ideas and references\n', 'Other.md': '# Synthetic second note\n\n[[Source]]\n' };
 for(let i=2;i<noteCount;i++) originals[`Note-${i}.md`]=`# Synthetic material ${i}\n\nDistinct explanation ${i} about ${['containers','databases','architecture','learning'][i%4]}.\n\n[[${i%7===0?'Missing-'+i:'Source'}]]\n`;
+if(resumeBatch && !["1000","5000","10000"].includes(phase)) originals['AI Batch Report 2026-01-03.md']='# Historical report\n\nSynthetic completed count 17.\n';
 if(followup) originals['Long source — '+ 'material and references '.repeat(6) + '.md'] = '# Long synthetic source\n\n[[Missing target with a deliberately long explanation about relationships and organisation across many different notes]]\n';
 if (portrait && phase !== "families") originals = (await import('./portrait-fixture.mjs')).portraitNotes(phase);
 for (const [name, text] of Object.entries(originals)) {
@@ -54,6 +55,7 @@ if ((portrait || instructions || resumeBatch) && phase === 'upgrade' || instruct
     fs.writeFileSync(pluginDir+'/studio/recipes.json',JSON.stringify({schemaVersion:1,recipes:[fixture]}));
     fs.writeFileSync(journal+'/start.json',JSON.stringify({schemaVersion:1,id,recipeId:fixture.id,provider:'ollama',model:'synthetic',paths:['Source.md'],createdAt:1700000000000}));
   }
+  if(resumeBatch){fs.mkdirSync(vault+'/.ai-backup-historical',{recursive:true});fs.writeFileSync(vault+'/.ai-backup-historical/Source.md','Historical backup, retained exactly.');}
   report.upgrade={published:phase==='upgrade-r08'?'main after #163':phase==='upgrade-r07'?'main after #162':'2.4.0',assets:expected};
 }
 if(process.env.UX_THEME_DIR){
@@ -78,7 +80,7 @@ const server = createServer(async (req,res) => {
   const data=JSON.parse(body||'{}');requests.push({path:req.url, model:data.model,...(instructions ? {roles:data.messages?.map(m=>m.role),legacyRecall:data.messages?.[0]?.content.includes('R08_LEGACY_RECALL'),linkedMarker:data.messages?.some(m=>m.content.includes("R08_STYLE_VALID_17")),controlInUser:data.messages?.at(-1)?.content.includes("R08_SCOPE_CONTROL_EXCLUDE"),workflowMarkers:(data.messages??[]).flatMap(m=>m.content.match(/R08_PROBE_[A-Za-z0-9_-]+/g)??[]),digest:sha(JSON.stringify(data.messages??[]))}: {})});
   if(resumeBatch && req.url==='/v1/chat/completions') {
     const user=data.messages[1].content;
-    if (requests.length===1 && phase==='full' || phase==='edges' && user.includes('RB_HOLD')) await new Promise(resolve=>{releasePending=async()=>{resolve();};});
+    if (requests.length===1 && phase==='full' || ['edges','guards'].includes(phase) && user.includes('RB_HOLD')) await new Promise(resolve=>{releasePending=async()=>{resolve();};});
     if(user.includes("RB_HTTP_FAULT")){res.writeHead(503);res.end("fixture");return;}
     if(user.includes("RB_NETWORK_FAULT")){req.socket.destroy();return;}
     const finish=user.includes("RB_INCOMPLETE_FAULT")?"length":user.includes("RB_MISSING_FINISH")?undefined:"stop";
@@ -124,13 +126,16 @@ const server = createServer(async (req,res) => {
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const providerUrl=`http://127.0.0.1:${server.address().port}`;
-if ((!portrait && !instructions && !resumeBatch) || phase === 'families') {
+if ((!portrait && !instructions && !resumeBatch) || phase === 'families' || resumeBatch && phase.startsWith('upgrade')) {
 await bundle({entryPoints:[fileURLToPath(new URL('./overview-fixture.ts',import.meta.url))],bundle:true,platform:'node',format:'cjs',outfile:`${root}/fixture.cjs`,plugins:[{name:"fixture-host",setup(b){b.onResolve({filter:/^obsidian$/},()=>({path:"obsidian",namespace:"fixture"}));b.onLoad({filter:/.*/,namespace:"fixture"},()=>({contents:'export const getLanguage=()=>"en";'}));}}]});
 const index=await createRequire(import.meta.url)(`${root}/fixture.cjs`).overviewIndex(originals,providerUrl,semanticFloating || portrait);
 fs.mkdirSync(`${pluginDir}/semantic-index`);
 for(const [name,value]of index)fs.writeFileSync(`${pluginDir}/semantic-index/${name.split('/').pop()}`,typeof value==='string'?value:Buffer.from(value));
 }
 const pause = ms => new Promise(r => setTimeout(r, ms));
+// Private display capture continues through intervals where neither Electron renderer exists.
+const desktopRecorder=resumeBatch && phase==='full' ? spawn('ffmpeg',['-hide_banner','-loglevel','error','-f','x11grab','-draw_mouse','0','-framerate','12','-video_size','1600x1000','-i',process.env.DISPLAY+'+0,0','-c:v','libx264','-preset','veryfast','-threads','2','-pix_fmt','yuv420p','-movflags','+faststart',root+'/restart-journey.mp4'],{stdio:['pipe','ignore','inherit']}) : undefined;
+const recordedDesktop=desktopRecorder && new Promise(resolve=>desktopRecorder.once('exit',resolve));
 let child = launchObsidian(root);
 const connections = [], frames = [];
 let main, endpoint, recording = false;
@@ -208,6 +213,7 @@ try {
     await main.ev("app.plugins.enablePlugin('ai-knowledge-hub')");await wait(resumeBatch?"!!app.plugins.plugins['ai-knowledge-hub']?.batch":instructions?"!!app.commands.commands['ai-knowledge-hub:veynrel-open-instructions']":"!!app.commands.commands['ai-knowledge-hub:veynrel-open-portrait']");
     assert.deepEqual(fs.readFileSync(pluginDir+'/data.json'),previous);
     if(instructions || resumeBatch){assert.deepEqual(stored(),retained);report.upgrade.retained=retained;}
+    if(resumeBatch)assert.equal(fs.readFileSync(vault+'/.ai-backup-historical/Source.md','utf8'),'Historical backup, retained exactly.');
     report.checks.push('Loading the upgrade preserves published synthetic settings bytes');
     await main.ev("window.plugin=app.plugins.plugins['ai-knowledge-hub'];void 0");
   }
@@ -266,6 +272,12 @@ try {
   assert.equal(report.exceptions.length,0,'Unfiltered native exceptions');report.status='PASS';
 } catch(error) { report.status='FAIL'; report.error=String(error.stack??error); process.exitCode=1; try { if(main) { if(resumeBatch)report.failureState=await main.ev("({errors:window.captureErrors,owner:window.plugin?.batch?.error,modal:document.querySelector('.modal')?.textContent?.slice(0,1800),notices:document.querySelector('.notice-container')?.textContent})"); if(semanticFloating)report.failureState=await main.ev('({recall:{state:plugin.recallAuthoring?.getSnapshot().state,result:plugin.recallAuthoring?.getSnapshot().result},style:document.querySelector("[data-style-state]")?.dataset.styleState})'); await shot('failure',main,semanticFloating); } await stopVideo(); } catch(e) {report.captureError=String(e);} }
 finally {
+  if(desktopRecorder){
+    desktopRecorder.stdin.end('q\n');const exit=await recordedDesktop;
+    const verified=spawnSync('ffprobe',['-v','error','-select_streams','v:0','-show_entries','stream=codec_name,width,height,nb_frames,duration','-of','json',root+'/restart-journey.mp4'],{encoding:'utf8'});
+    if(exit!==0 || verified.status!==0){report.status='FAIL';report.error='Continuous desktop capture failed';process.exitCode=1;}
+    else report.desktopRecording={file:'restart-journey.mp4',...JSON.parse(verified.stdout).streams[0]};
+  }
   report.providerRequests=requests;server.close();
   fs.writeFileSync(`${root}/report.json`, JSON.stringify(report,null,2)+'\n'); for(const c of connections)c.socket.close();
   if(child.exitCode===null&&child.signalCode===null){const exited=new Promise(r=>child.once('exit',r));child.kill('SIGTERM');const timer=setTimeout(()=>child.kill('SIGKILL'),3000);await exited;clearTimeout(timer);}

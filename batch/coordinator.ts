@@ -29,7 +29,7 @@ import {
   type Receipt,
   type Recipe,
 } from "./ledger";
-import { recallRequest, verifyMaterial } from "./material";
+import { recallRequest, verifyMaterial, verifySavedCards } from "./material";
 import { BatchSource } from "./source";
 
 export type Action = "new" | "repeat" | "apply" | "import" | "verify";
@@ -37,6 +37,7 @@ export type State = Action | "unknown" | "done" | "changed";
 interface Choice {
   index: number;
   state: State;
+  observed?: string;
   file?: TFile;
   revision?: number;
 }
@@ -59,6 +60,7 @@ export function recordedState(job: Job, index: number): State {
   switch (lastEvent(job.rows[index])?.phase) {
     case "dispatch":
       return "unknown";
+    case "interrupted":
     case "failed":
     case "incomplete":
       return "repeat";
@@ -67,6 +69,7 @@ export function recordedState(job: Job, index: number): State {
       return "apply";
     case "saved":
       return job.head.op === "recall" ? "import" : "verify";
+    case "unchanged":
     case "no-new":
     case "success":
       return "done";
@@ -86,6 +89,7 @@ export class BatchCoordinator {
   readonly source: BatchSource;
   active?: { id: string; index?: number; stopping: boolean; job?: Job };
   error = "";
+  errorJob?: string;
   private disposed = false;
   private cleanups = new Set<() => void>();
   onDispose(fn: () => void) {
@@ -114,7 +118,14 @@ export class BatchCoordinator {
     return () => this.listeners.delete(fn);
   }
   private emit() {
-    if (!this.disposed) for (const fn of this.listeners) fn();
+    if (!this.disposed)
+      for (const fn of this.listeners) {
+        try {
+          fn();
+        } catch {
+          /* A detached view cannot interrupt a durable transition. */
+        }
+      }
   }
   dispose() {
     this.disposed = true;
@@ -310,7 +321,13 @@ export class BatchCoordinator {
       phase === "success"
     )
       state = "changed";
-    return { index: i, state, file, revision: this.source.revision(file) };
+    return {
+      index: i,
+      state,
+      file,
+      observed: actual,
+      revision: this.source.revision(file),
+    };
   }
   async resume(
     id: string,
@@ -344,6 +361,26 @@ export class BatchCoordinator {
       revision: job.head.revision,
       choices,
     };
+  }
+  async reconcileInterrupted(id: string, i: number) {
+    ensure(!this.disposed && !this.vault[vaultLease], "busy");
+    this.vault[vaultLease] = this;
+    try {
+      const job = await this.ledger.load(id),
+        choice = await this.inspect(job, i);
+      ensure(
+        !this.disposed && choice.state === "unknown" && choice.file,
+        "source",
+      );
+      await this.ledger.record(job, i, lastAttempt(job.rows[i]).id, {
+        at: Date.now(),
+        phase: "interrupted",
+        mode: "resume",
+        run: crypto.randomUUID(),
+      });
+    } finally {
+      delete this.vault[vaultLease];
+    }
   }
   async removeCompleted(id: string) {
     ensure(!this.vault[vaultLease] && !this.disposed, "busy");
@@ -402,6 +439,7 @@ export class BatchCoordinator {
     };
     this.active = active;
     this.error = "";
+    this.errorJob = active.id;
     this.emit();
     const run = crypto.randomUUID();
     const guard = () => {
@@ -411,7 +449,10 @@ export class BatchCoordinator {
     try {
       const job =
         plan.revision === undefined
-          ? await this.ledger.create(plan.manifest)
+          ? await this.ledger.create({
+              ...plan.manifest,
+              files: selection.map((s) => plan.manifest.files[s.index]),
+            })
           : await this.ledger.load(active.id);
       if (plan.revision !== undefined)
         ensure(job.head.revision === plan.revision, "stale");
@@ -420,7 +461,9 @@ export class BatchCoordinator {
       if (job.head.stop || active.stopping)
         await this.serial(() => this.ledger.updateStop(job, active.stopping));
       let lastDispatch = 0;
-      for (const { index, action } of selection) {
+      for (const [position, selected] of selection.entries()) {
+        const { action } = selected,
+          index = plan.revision === undefined ? position : selected.index;
         const network = action === "new" || action === "repeat";
         const delay = BATCH_DELAY_MS - (Date.now() - lastDispatch);
         if (network && delay > 0 && !active.stopping)
@@ -439,7 +482,7 @@ export class BatchCoordinator {
         if (active.stopping) break;
         active.index = index;
         this.emit();
-        const choice = allowed.get(index)!;
+        const choice = allowed.get(selected.index)!;
         ensure(
           choice.file && choice.revision === this.source.revision(choice.file),
           "source",
@@ -451,6 +494,7 @@ export class BatchCoordinator {
       this.error =
         e instanceof Error &&
         [
+          "remote-unknown",
           "capacity",
           "backup",
           "source",
@@ -591,12 +635,12 @@ export class BatchCoordinator {
                 ? "question-conflict"
                 : "output",
           });
-        else throw e;
+        else throw Error("remote-unknown");
         return;
       }
-      if (recall && !generated.cards.length) {
+      if (recall ? !generated.cards.length : generated.text === snap.text) {
         await checkOriginal();
-        await record({ phase: "no-new" });
+        await record({ phase: recall ? "no-new" : "unchanged" });
         return;
       }
       await record(
@@ -612,6 +656,7 @@ export class BatchCoordinator {
     ensure(result, "ledger");
     const after = await this.ledger.payload(job, i),
       backup = folder(job, i);
+    if (recall) await verifySavedCards(item.path, after, result.cards!);
     let phase = lastEvent(job.rows[i]).phase;
     if (["write", "saved"].includes(phase))
       ensure(
@@ -641,6 +686,8 @@ export class BatchCoordinator {
       if (phase === "prepared")
         await record({ phase: "write" }, undefined, size);
       await checkOriginal();
+      await this.serial(() => this.ledger.verifyWrite(job, i, after));
+      guard();
       await this.source.write(snap, after, recall, guard);
     }
     await verifyAfter();

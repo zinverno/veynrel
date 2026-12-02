@@ -1,8 +1,8 @@
 # Resume Batch — deferred owner requirement
 
-The owner deferred Resume Batch from early 2.4.0 on 2026-11-18. It requires a separately commissioned PR. No implementation or later release date is confirmed. [Current scope decision](../community-version-policy.md).
+The owner deferred Resume Batch from early 2.4.0 on 2026-11-18. It requires a separately commissioned PR. At deferral, no implementation or release date was confirmed. [Current scope decision](../community-version-policy.md).
 
-## Current boundary
+## Boundary at deferral
 
 Legacy `runBatchProcessing` processes its supplied file list; it has no durable
 selection of only previously unfinished notes. Regenerating can insert repeated

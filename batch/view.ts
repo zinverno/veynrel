@@ -22,6 +22,14 @@ const word = (state: State) =>
     import: l("Ожидает импорта", "Import pending"),
     verify: l("Проверить запись", "Verify write"),
   })[state];
+const effect = (action: Action) =>
+  ({
+    new: l("Новый запрос", "New request"),
+    repeat: l("Повторный запрос", "Repeated request"),
+    import: l("Импорт Recall", "Recall import"),
+    apply: l("Локальная запись", "Local write"),
+    verify: l("Проверка записи", "Verify write"),
+  })[action];
 const runName = (op: Job["head"]["op"], supplement: boolean) =>
   supplement ? l("Дополнить карточки", "Supplement cards") : title(op);
 const date = (v: number) => new Date(v).toLocaleString();
@@ -32,9 +40,11 @@ const retention = () =>
   );
 const phaseName = (phase: Phase) =>
   ({
+    interrupted: l("Попытка прервана локально", "Locally interrupted"),
     dispatch: l("Намерение отправить запрос", "Dispatch intent"),
     failed: l("Ошибка провайдера", "Provider failure"),
     incomplete: l("Неполный ответ", "Incomplete response"),
+    unchanged: l("Без изменений", "Unchanged"),
     "no-new": l("Новых карточек нет", "No new cards"),
     prepared: l("Ответ сохранён", "Result retained"),
     write: l("Запись подготовлена", "Write intent"),
@@ -59,6 +69,11 @@ function button(
 }
 function errorText(e: unknown) {
   const code = e instanceof Error ? e.message : "";
+  if (code === "remote-unknown")
+    return l(
+      "Ответ не подтверждён. Провайдер мог списать оплату.",
+      "Response unconfirmed. The provider may have charged for the attempt.",
+    );
   if (code === "capacity")
     return l(
       "Достигнут предел размера или числа записей. Состав запуска сохранён.",
@@ -107,6 +122,7 @@ class BatchRunView {
   private plan?: Plan;
   private chosenActions = new Map<number, Action>();
   private page = 0;
+  private returnFile?: number;
   private filter = "";
   private search = "";
   private version = 0;
@@ -175,8 +191,16 @@ class BatchRunView {
     });
   }
   private frame(name: string, back?: () => void) {
+    const doc = this.contentEl.ownerDocument,
+      previous = doc.activeElement;
+    const restore =
+      this.contentEl.contains(previous) ||
+      previous === doc.body ||
+      previous === this.titleEl;
     this.contentEl.empty();
     this.titleEl.setText(name);
+    this.titleEl.tabIndex = -1;
+    if (restore) this.titleEl.focus({ preventScroll: true });
     if (back)
       button(this.contentEl, l("Назад", "Back"), back, "arrow-left").addClass(
         "rb-back",
@@ -317,8 +341,30 @@ class BatchRunView {
         (this.owner.active?.id === id && this.owner.active.job) ||
         (await this.owner.ledger.load(id));
       if (this.closed || v !== this.version) return;
+      const states = job.rows.map((_, i) => recordedState(job, i));
+      if (!this.owner.active && states.length <= 32) {
+        for (let i = 0; i < states.length; i += 4) {
+          const checked = await Promise.all(
+            states
+              .slice(i, i + 4)
+              .map((_, k) => this.owner.inspect(job, i + k)),
+          );
+          if (this.closed || v !== this.version) return;
+          checked.forEach((c) => {
+            states[c.index] = c.state;
+          });
+        }
+      }
       this.job = job;
-      this.detailView(job);
+      this.detailView(job, states);
+      if (this.returnFile !== undefined) {
+        this.contentEl
+          .querySelector<HTMLElement>(
+            '[data-batch-file="' + this.returnFile + '"]',
+          )
+          ?.focus({ preventScroll: true });
+        this.returnFile = undefined;
+      }
     } catch (e) {
       if (!this.closed && v === this.version) {
         this.frame(
@@ -329,7 +375,7 @@ class BatchRunView {
       }
     }
   }
-  private detailView(job: Job) {
+  private detailView(job: Job, states: State[]) {
     const b = this.frame(this.label(job), () => void this.history()),
       h = job.head,
       r = job.manifest.recipe;
@@ -352,13 +398,19 @@ class BatchRunView {
       summary.createEl("small", {
         text: job.manifest.files[active.index ?? 0]?.path,
       });
-    } else if (h.done < h.files)
+    } else if (states.some((s) => ["new", "repeat", "import"].includes(s)))
       button(
         bar,
         l("Продолжить", "Continue"),
         () =>
           this.safe(async () => {
-            this.setPlan(await this.owner.resume(h.id));
+            this.setPlan(
+              await this.owner.resume(
+                h.id,
+                undefined,
+                states.some((s) => s === "new" || s === "repeat"),
+              ),
+            );
             this.planView();
           }),
         "play",
@@ -371,18 +423,21 @@ class BatchRunView {
         "aria-label": l("Завершено", "Completed"),
       },
     });
-    const states = job.rows.map((_, i) => recordedState(job, i));
+
     const metrics = b.createDiv({ cls: "rb-metrics" });
     for (const [name, count] of [
-      [l("Готово", "Completed"), h.done],
-      [l("Не начато", "Pending"), states.filter((s) => s === "new").length],
+      [l("Готово", "Completed"), states.filter((s) => s === "done").length],
+      [
+        l("Осталось", "Unfinished"),
+        states.filter((s) => s === "new" || s === "repeat").length,
+      ],
       [
         l("Локальные действия", "Local actions"),
         states.filter((s) => ["import", "apply", "verify"].includes(s)).length,
       ],
       [
-        l("Попытки для проверки", "Review attempts"),
-        states.filter((s) => ["repeat", "unknown"].includes(s)).length,
+        l("Требуют проверки", "Need review"),
+        states.filter((s) => ["changed", "unknown"].includes(s)).length,
       ],
     ] as const) {
       const cell = metrics.createDiv({ cls: "rb-panel" });
@@ -481,17 +536,16 @@ class BatchRunView {
         const row = table.createDiv({ cls: "rb-row" });
         row.createSpan({ text: file.path });
         row.createSpan({
-          text:
-            lastEvent(job.rows[i])?.phase === "no-new"
-              ? phaseName("no-new")
-              : word(states[i]),
+          text: ["no-new", "unchanged"].includes(lastEvent(job.rows[i])?.phase)
+            ? phaseName(lastEvent(job.rows[i]).phase)
+            : word(states[i]),
         });
         button(
           row,
           l("Детали", "Details"),
           () => this.safe(() => this.receipt(job, i)),
           "chevron-right",
-        );
+        ).dataset.batchFile = String(i);
       }
       this.pager(table, found.length, render);
     };
@@ -511,11 +565,13 @@ class BatchRunView {
       render();
     };
     render();
-    if (this.owner.error && !active) this.message(Error(this.owner.error));
+    if (this.owner.error && this.owner.errorJob === h.id && !active)
+      this.message(Error(this.owner.error));
   }
   private async receipt(job: Job, i: number) {
     const v = ++this.version;
     this.screen = "item";
+    this.returnFile = i;
     const item = job.manifest.files[i],
       row = job.rows[i],
       b = this.frame(item.path, () => void this.detail(job.head.id, false));
@@ -527,6 +583,9 @@ class BatchRunView {
     for (const text of [
       l("Исходный SHA-256", "Original SHA-256") + " · " + item.before,
       l("Материал", "Material") + " · " + item.material,
+      ...(c.observed
+        ? [l("Текущий SHA-256", "Current SHA-256") + " · " + c.observed]
+        : []),
       ...(result ? [l("Результат", "Output") + " · " + result.after] : []),
     ])
       b.createEl("small", { cls: "rb-digest", text });
@@ -596,6 +655,21 @@ class BatchRunView {
           "The provider may have charged for this attempt. No retained result was confirmed.",
         ),
       });
+    if (state === "unknown") {
+      button(
+        b,
+        l(
+          "Отметить локальную попытку прерванной",
+          "Acknowledge local interruption",
+        ),
+        () =>
+          this.safe(async () => {
+            await this.owner.reconcileInterrupted(job.head.id, i);
+            await this.detail(job.head.id, false);
+          }),
+        "list-checks",
+      );
+    }
     if (state === "changed") {
       button(
         b,
@@ -679,8 +753,13 @@ class BatchRunView {
     this.screen = "plan";
     const p = this.plan!,
       b = this.frame(
-        l("План продолжения", "Resume plan"),
-        () => void this.detail(p.manifest.id, false),
+        this.job
+          ? l("План продолжения", "Resume plan")
+          : l("Выбор файлов", "Select files"),
+        () => {
+          if (this.job) void this.detail(p.manifest.id, false);
+          else this.consent();
+        },
       );
     const counts = b.createEl("h3", { text: this.counts() });
     const render = () => {
@@ -725,6 +804,16 @@ class BatchRunView {
         }
       });
     b.createEl("h3", { text: l("Подтверждение запуска", "Confirm run") });
+    if (!this.job && p.choices.length > 1)
+      button(
+        b,
+        l("Выбрать файлы", "Choose files"),
+        () => {
+          this.page = 0;
+          this.planView();
+        },
+        "list-checks",
+      );
     b.createEl("p", { text: this.counts() });
     const chosen = [...this.chosenActions];
     const remote = chosen.some(([, a]) => a === "repeat" || a === "new");
@@ -741,7 +830,16 @@ class BatchRunView {
             "Local actions only. Model requests: 0.",
           ),
     });
-    if (remote) b.createEl("small", { text: r.query });
+    if (remote) {
+      const preview = b.createEl("details");
+      preview.createEl("summary", {
+        text: l("Инструкция и задача", "Instruction and task"),
+      });
+      preview.createEl("pre", {
+        cls: "rb-preview",
+        text: [p.instruction, r.query].filter(Boolean).join("\n\n"),
+      });
+    }
     if (chosen.some(([, a]) => a === "repeat"))
       b.createEl("p", {
         cls: "rb-error",
@@ -752,7 +850,7 @@ class BatchRunView {
       });
     const list = b.createDiv({ cls: "rb-panel" });
     for (const [i, a] of chosen.slice(this.page * 32, (this.page + 1) * 32))
-      list.createDiv({ text: p.manifest.files[i].path + " · " + word(a) });
+      list.createDiv({ text: p.manifest.files[i].path + " · " + effect(a) });
     this.pager(b, chosen.length, () => this.consent());
     b.createEl("small", {
       text:

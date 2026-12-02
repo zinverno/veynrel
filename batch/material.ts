@@ -26,6 +26,25 @@ export function verifyMaterial(before: string, after: string) {
   );
 }
 
+export async function verifySavedCards(
+  path: string,
+  content: string,
+  ids: readonly string[],
+) {
+  const extracted = await parseMarkdownFlashcards(
+    path,
+    content,
+    undefined,
+    parseYaml,
+  );
+  ensure(
+    extracted.complete &&
+      ids.length &&
+      ids.every((id) => extracted.cards.some((c) => c.id === id)),
+    "output",
+  );
+}
+
 export async function recallRequest(
   path: string,
   content: string,
