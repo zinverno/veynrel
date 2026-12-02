@@ -358,6 +358,8 @@ async function callBuffered(
 
   if (res.status < 200 || res.status >= 300) throw httpError(res.status);
 
+  if(opts.maxResponseBytes!==undefined && (res.text.length>opts.maxResponseBytes || new TextEncoder().encode(res.text).length>opts.maxResponseBytes))
+    throw new ApiRequestError("outputLimit",tr("@relationship.error.outputLimit"));
   const json = parseOpenRouterResponse(res.text);
 
   if (json.error) {

@@ -14,11 +14,12 @@ import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { assertNativeRoot, launchObsidian, nativeEndpoint } from './session.mjs';
 
+const classify=process.argv[5]==="classify";
 const organizationRules = process.argv[5] === 'organization-rules';
 const resumeBatch=process.argv[5]==='resume-batch';
 const instructions=process.argv[5]==='instructions';
 const portrait = process.argv[5] === 'portrait';
-const noteCount = (instructions || resumeBatch || organizationRules) && ["1000","5000","10000"].includes(process.argv[3]) ? Number(process.argv[3]) : semanticFloating && process.argv[3] === "cap" ? 502 : 154;
+const noteCount = (instructions || resumeBatch || organizationRules || classify) && ["1000","5000","10000"].includes(process.argv[3]) ? Number(process.argv[3]) : semanticFloating && process.argv[3] === "cap" ? 502 : 154;
 assert([154,502,1000,5000,10000].includes(noteCount));
 const root = process.argv[2], phase = process.argv[3] ?? 'baseline', build = process.argv[4] ?? fileURLToPath(new URL('../../', import.meta.url));
 assertNativeRoot(root); assert(!fs.existsSync(root));
@@ -41,6 +42,20 @@ if(organizationRules && !["1000","5000","10000","empty"].includes(phase)) {
   fs.writeFileSync(vault+"/.obsidian/templates.json",JSON.stringify({folder:"Шаблоны"}));
   for(const name of fs.readdirSync(vault,{recursive:true}).map(String).filter(name=>name.endsWith('.md') && !name.startsWith('.obsidian/'))) originals[name]=fs.readFileSync(vault+'/'+name,'utf8');
 }
+const classFixtures=new URL('./fixtures/classification/',import.meta.url);
+if(classify){
+  if(["1000","5000","10000"].includes(phase)){
+    const fixtureCount=fs.readdirSync(new URL('vault/',classFixtures),{recursive:true}).filter(n=>String(n).endsWith('.md')).length+1;
+    for(let i=noteCount-fixtureCount;i<noteCount;i++){const name='Note-'+i+'.md';delete originals[name];fs.unlinkSync(vault+'/'+name);}
+  }
+  fs.cpSync(fileURLToPath(new URL('vault/',classFixtures)),vault,{recursive:true});
+  const ruleText=fs.readFileSync(vault+'/Служебное/Правила.md','utf8');
+  const definitions=JSON.parse(ruleText.split('```veynrel-organization')[1].split('```')[0]);
+  for(const {destination} of definitions.routing.rules)fs.mkdirSync(vault+'/'+destination.folder,{recursive:true});
+  fs.copyFileSync(new URL('organization-conflict.md',classFixtures),vault+'/Служебное/Conflict.md');
+  fs.writeFileSync(vault+'/.obsidian/templates.json',JSON.stringify({folder:'Шаблоны'}));
+  for(const name of fs.readdirSync(vault,{recursive:true}).map(String).filter(n=>n.endsWith('.md') && !n.startsWith('.obsidian/')))originals[name]=fs.readFileSync(vault+'/'+name,'utf8');
+}
 if(organizationRules && phase==="empty"){for(const name of Object.keys(originals))fs.unlinkSync(vault+"/"+name); originals={};}
 if (portrait && phase==='edges') fs.writeFileSync(vault+'/.obsidian/templates.json',JSON.stringify({folder:'Custom Templates'}));
 fs.writeFileSync(`${vault}/.obsidian/community-plugins.json`, '["ai-knowledge-hub"]');
@@ -50,15 +65,15 @@ if (!((portrait || instructions) && phase === 'fresh')) fs.writeFileSync(`${plug
 const sha = value => createHash('sha256').update(value).digest('hex');
 const source = { commit: spawnSync('git',['rev-parse','HEAD'],{cwd:build,encoding:'utf8'}).stdout.trim(), diffSha256: sha(spawnSync('git',['diff','HEAD','--','*.ts','*.mjs','*.py','styles.css'],{cwd:build,encoding:'utf8'}).stdout) };
 const baselineReceipt=fs.existsSync(`${build}/source-receipt.json`)?JSON.parse(fs.readFileSync(`${build}/source-receipt.json`,'utf8')):undefined;
-const report = { source: baselineReceipt ? {...baselineReceipt.source, provenance:'pinned baseline assets', originalReceipt:baselineReceipt.nativeBaseline+'/report.json'} : source, scenario: (organizationRules?"organization-rules-":resumeBatch?'resume-batch-':instructions?'instructions-':portrait?'portrait-':semanticFloating?'semantic-floating-':followup?'followup-':'visual-')+phase, checks: [], exceptions: [], actions: [], screenshots: [], assets: {}, externalRequests: [], recording: null };
-report.harnessHashes = Object.fromEntries(['visual.mjs','visual-journey.mjs','followup.mjs','followup-journey.mjs','overview-fixture.ts','session.mjs','run.py',...(organizationRules?['organization-rules.mjs','organization-rules-journey.mjs']:[]),...(resumeBatch?['resume-batch.mjs','resume-batch-journey.mjs','resume-batch-probes.mjs']:[]),...(instructions?['instructions.mjs','instructions-journey.mjs','instructions-probes.mjs']:[]),...(portrait?['portrait.mjs','portrait-journey.mjs','portrait-fixture.mjs']:[]),...(semanticFloating?['semantic-floating.mjs','semantic-floating-journey.mjs','floating-actions-journey.mjs','semantic-limits-journey.mjs','semantic-state-journey.mjs','floating-source-journey.mjs']:[])].map(name=>[name,sha(fs.readFileSync(new URL(name,import.meta.url)))]));
+const report = { source: baselineReceipt ? {...baselineReceipt.source, provenance:'pinned baseline assets', originalReceipt:baselineReceipt.nativeBaseline+'/report.json'} : source, scenario: (classify?"classify-":organizationRules?"organization-rules-":resumeBatch?'resume-batch-':instructions?'instructions-':portrait?'portrait-':semanticFloating?'semantic-floating-':followup?'followup-':'visual-')+phase, checks: [], exceptions: [], actions: [], screenshots: [], assets: {}, externalRequests: [], recording: null };
+report.harnessHashes = Object.fromEntries(['visual.mjs','visual-journey.mjs','followup.mjs','followup-journey.mjs','overview-fixture.ts','session.mjs','run.py',...(classify?['classify.mjs','classify-journey.mjs','classify-sources.mjs']:[]),...(organizationRules?['organization-rules.mjs','organization-rules-journey.mjs']:[]),...(resumeBatch?['resume-batch.mjs','resume-batch-journey.mjs','resume-batch-probes.mjs']:[]),...(instructions?['instructions.mjs','instructions-journey.mjs','instructions-probes.mjs']:[]),...(portrait?['portrait.mjs','portrait-journey.mjs','portrait-fixture.mjs']:[]),...(semanticFloating?['semantic-floating.mjs','semantic-floating-journey.mjs','floating-actions-journey.mjs','semantic-limits-journey.mjs','semantic-state-journey.mjs','floating-source-journey.mjs']:[])].map(name=>[name,sha(fs.readFileSync(new URL(name,import.meta.url)))]));
 for (const name of ['main.js', 'styles.css', 'manifest.json']) { const bytes = fs.readFileSync(`${build}/${name}`); fs.writeFileSync(`${pluginDir}/${name}`, bytes); report.assets[name] = sha(bytes); if(baselineReceipt)assert.equal(report.assets[name],baselineReceipt.assets[name]); }
-if ((portrait || instructions || resumeBatch || organizationRules) && phase === 'upgrade' || organizationRules && phase==='upgrade-main' || instructions && phase==='upgrade-r07' || resumeBatch && phase==='upgrade-r08') {
-  const expected = phase==='upgrade-main' ? {'main.js':'c9aca6c69a4a37c069721214f4117c040ef36bd8961d24911a1e57a67ae9077f','styles.css':'de8d9c6fa889c66056192a0415adc238b961a2a64e78fbce649a84981a101a49','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : phase==='upgrade-r08' ? {'main.js':'f11d3a3e52c8d8e269beb60d1df993d637f61c973924f30c020646030ed9afdc','styles.css':'c212111d655c99f2889275519ce89e573fab061598d0c8ff8fec78d0c25f40e1','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : phase==='upgrade-r07' ? {'main.js':'6cbbcbfcb9ec0e70bceac1655b18066dccec02bb7fc9212e090bc2a5538a2240','styles.css':'006cd2fa3a56e2d3d532bfdb890a0c2df26d19b1bbb87ba3e1920cb75b910bc5','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : {'main.js':'71315bb01e5c0b004656b3a81ee622150f5bd656f63618ff7b5b153d1d05652d','styles.css':'8a3830bc7fd836989e233055c8d30351ee6ea393f9612795115884c11d37b945','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'};
+if ((portrait || instructions || resumeBatch || organizationRules || classify) && phase === 'upgrade' || organizationRules && phase==='upgrade-main' || classify && phase==='upgrade-r091' || instructions && phase==='upgrade-r07' || resumeBatch && phase==='upgrade-r08') {
+  const expected = phase==='upgrade-r091' ? {'main.js':'158a1ddb98baa6720ba2a94123d18aca4a3bba44dd5ef0b05cae3a3bad7df592','styles.css':'0f24ba1d7e03761bdd8a7d8fd640a00facc4fbe937bcc1eb916bf0e08bb26ff2','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : phase==='upgrade-main' ? {'main.js':'c9aca6c69a4a37c069721214f4117c040ef36bd8961d24911a1e57a67ae9077f','styles.css':'de8d9c6fa889c66056192a0415adc238b961a2a64e78fbce649a84981a101a49','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : phase==='upgrade-r08' ? {'main.js':'f11d3a3e52c8d8e269beb60d1df993d637f61c973924f30c020646030ed9afdc','styles.css':'c212111d655c99f2889275519ce89e573fab061598d0c8ff8fec78d0c25f40e1','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : phase==='upgrade-r07' ? {'main.js':'6cbbcbfcb9ec0e70bceac1655b18066dccec02bb7fc9212e090bc2a5538a2240','styles.css':'006cd2fa3a56e2d3d532bfdb890a0c2df26d19b1bbb87ba3e1920cb75b910bc5','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : {'main.js':'71315bb01e5c0b004656b3a81ee622150f5bd656f63618ff7b5b153d1d05652d','styles.css':'8a3830bc7fd836989e233055c8d30351ee6ea393f9612795115884c11d37b945','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'};
   for(const [name,hash] of Object.entries(expected)) {
     const asset=fs.readFileSync(process.env.UX_PUBLISHED_ASSETS+'/'+name);assert.equal(sha(asset),hash);fs.writeFileSync(pluginDir+'/'+name,asset);
   }
-  if(instructions || resumeBatch || organizationRules){
+  if(instructions || resumeBatch || organizationRules || classify){
     const fixture=JSON.parse(fs.readFileSync(new URL('../../studio/community/fixtures/recipe.json',import.meta.url),'utf8'));
     const id='00000000-0000-4000-8000-000000000008', journal=pluginDir+'/studio/runs/'+id;
     fs.mkdirSync(journal,{recursive:true});
@@ -66,7 +81,7 @@ if ((portrait || instructions || resumeBatch || organizationRules) && phase === 
     fs.writeFileSync(journal+'/start.json',JSON.stringify({schemaVersion:1,id,recipeId:fixture.id,provider:'ollama',model:'synthetic',paths:['Source.md'],createdAt:1700000000000}));
   }
   if(resumeBatch){fs.mkdirSync(vault+'/.ai-backup-historical',{recursive:true});fs.writeFileSync(vault+'/.ai-backup-historical/Source.md','Historical backup, retained exactly.');}
-  report.upgrade={published:phase==='upgrade-main'?'main after #164':phase==='upgrade-r08'?'main after #163':phase==='upgrade-r07'?'main after #162':'2.4.0',assets:expected};
+  report.upgrade={published:phase==='upgrade-r091'?'main after #165':phase==='upgrade-main'?'main after #164':phase==='upgrade-r08'?'main after #163':phase==='upgrade-r07'?'main after #162':'2.4.0',assets:expected};
 }
 if(process.env.UX_THEME_DIR){
   const theme=JSON.parse(fs.readFileSync(`${process.env.UX_THEME_DIR}/manifest.json`,'utf8'));assert.equal(theme.name,'Minimal');
@@ -88,6 +103,15 @@ const server = createServer(async (req,res) => {
   if(instructions){res.setHeader('Access-Control-Allow-Origin','*');res.setHeader('Access-Control-Allow-Headers','Content-Type, Authorization');if(req.method==='OPTIONS'){res.writeHead(204);res.end();return;}}
   let body='';for await(const part of req)body+=part;
   const data=JSON.parse(body||'{}');requests.push({path:req.url, model:data.model,...(instructions ? {roles:data.messages?.map(m=>m.role),legacyRecall:data.messages?.[0]?.content.includes('R08_LEGACY_RECALL'),linkedMarker:data.messages?.some(m=>m.content.includes("R08_STYLE_VALID_17")),controlInUser:data.messages?.at(-1)?.content.includes("R08_SCOPE_CONTROL_EXCLUDE"),workflowMarkers:(data.messages??[]).flatMap(m=>m.content.match(/R08_PROBE_[A-Za-z0-9_-]+/g)??[]),digest:sha(JSON.stringify(data.messages??[]))}: {})});
+  if(classify)requests.at(-1).payload=data;
+  if(classify && req.url==='/v1/chat/completions'){
+    const {material}=JSON.parse(data.messages[1].content), cases=JSON.parse(fs.readFileSync(new URL('classification-cases.json',classFixtures)));
+    const sample=cases.find(v=>v.input===material);requests.at(-1).payload=data;
+    if(material==="HTTP"){res.writeHead(503);res.end();return;}
+    if(material==="TIMEOUT")await new Promise(resolve=>res.once('close',resolve));
+    if(material==="HOLD")await new Promise(resolve=>{releasePending=async()=>resolve();});
+    res.setHeader("content-type","application/json");res.end(JSON.stringify({choices:[{finish_reason:material==="PARTIAL"?"length":"stop",message:{content:JSON.stringify(sample?.mockResponse??{})}}]}));return;
+  }
   if(resumeBatch && req.url==='/v1/chat/completions') {
     const user=data.messages[1].content;
     if (requests.length===1 && phase==='full' || ['edges','guards'].includes(phase) && user.includes('RB_HOLD')) await new Promise(resolve=>{releasePending=async()=>{resolve();};});
@@ -137,14 +161,21 @@ const server = createServer(async (req,res) => {
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const providerUrl=`http://127.0.0.1:${server.address().port}`;
 if ((!portrait && !instructions && !resumeBatch) || phase === 'families' || resumeBatch && phase.startsWith('upgrade')) {
+if(classify){
+  const cfg=JSON.parse(fs.readFileSync(pluginDir+'/data.json'));
+  Object.assign(cfg,{language:phase==='ru'?'ru':'en',provider:'ollama',baseUrl:providerUrl+'/v1',model:'fixture-classify',
+    organizationAudit:{version:2,registryPath:phase==='guards'?null:'Служебное/Правила.md',decisions:[],dismissed:[]},
+    workflowInstructions:{folders:['Veynrel Instructions'],bindings:{'material-classify':{kind:'file',folder:'Veynrel Instructions',path:'Veynrel Instructions/material-classify.md'}}}});
+  fs.writeFileSync(pluginDir+'/data.json',JSON.stringify(cfg));
+}
 await bundle({entryPoints:[fileURLToPath(new URL('./overview-fixture.ts',import.meta.url))],bundle:true,platform:'node',format:'cjs',outfile:`${root}/fixture.cjs`,plugins:[{name:"fixture-host",setup(b){b.onResolve({filter:/^obsidian$/},()=>({path:"obsidian",namespace:"fixture"}));b.onLoad({filter:/.*/,namespace:"fixture"},()=>({contents:'export const getLanguage=()=>"en";'}));}}]});
-const index=await createRequire(import.meta.url)(`${root}/fixture.cjs`).overviewIndex(originals,providerUrl,semanticFloating || portrait);
+const index=await createRequire(import.meta.url)(`${root}/fixture.cjs`).overviewIndex(originals,providerUrl,semanticFloating || portrait,classify && ["semantic","1000","5000","10000"].includes(phase));
 fs.mkdirSync(`${pluginDir}/semantic-index`);
 for(const [name,value]of index)fs.writeFileSync(`${pluginDir}/semantic-index/${name.split('/').pop()}`,typeof value==='string'?value:Buffer.from(value));
 }
 const pause = ms => new Promise(r => setTimeout(r, ms));
 // Private display capture continues through intervals where neither Electron renderer exists.
-const desktopRecorder=(resumeBatch || organizationRules) && phase==='full' ? spawn('ffmpeg',['-hide_banner','-loglevel','error','-f','x11grab','-draw_mouse','0','-framerate','12','-video_size','1600x1000','-i',process.env.DISPLAY+'+0,0','-c:v','libx264','-preset','veryfast','-threads','2','-pix_fmt','yuv420p','-movflags','+faststart',root+'/restart-journey.mp4'],{stdio:['pipe','ignore','inherit']}) : undefined;
+const desktopRecorder=(resumeBatch || organizationRules || classify) && phase==='full' ? spawn('ffmpeg',['-hide_banner','-loglevel','error','-f','x11grab','-draw_mouse','0','-framerate','12','-video_size','1600x1000','-i',process.env.DISPLAY+'+0,0','-c:v','libx264','-preset','veryfast','-threads','2','-pix_fmt','yuv420p','-movflags','+faststart',root+'/restart-journey.mp4'],{stdio:['pipe','ignore','inherit']}) : undefined;
 const recordedDesktop=desktopRecorder && new Promise(resolve=>desktopRecorder.once('exit',resolve));
 let child = launchObsidian(root);
 const connections = [], frames = [];
@@ -207,13 +238,18 @@ try {
   await wait("!!app.commands.commands['ai-knowledge-hub:veynrel-open-health']");
   await main.ev("window.plugin=app.plugins.plugins['ai-knowledge-hub'];window.resizeTrace=[];window.addEventListener('resize',()=>resizeTrace.push({at:Date.now(),width:innerWidth,height:innerHeight}));void 0");
   report.versions = await main.ev('({obsidian:plugin.app.getVersion?.()??document.title.match(/Obsidian ([0-9.]+)/)?.[1],electron:process.versions.electron,chrome:process.versions.chrome,plugin:plugin.manifest.version})');
-  if ((portrait || instructions || resumeBatch || organizationRules) && phase === 'upgrade' || organizationRules && phase==='upgrade-main' || instructions && phase==='upgrade-r07' || resumeBatch && phase==='upgrade-r08') {
-    await pass('Previous build loaded before upgrade',organizationRules?"!app.commands.commands['ai-knowledge-hub:veynrel-open-vault-rules']":resumeBatch?"!plugin.batch":instructions?"!app.commands.commands['ai-knowledge-hub:veynrel-open-instructions']":"!app.commands.commands['ai-knowledge-hub:veynrel-open-portrait']");
-    if(instructions || resumeBatch || organizationRules){
+  if ((portrait || instructions || resumeBatch || organizationRules || classify) && phase === 'upgrade' || organizationRules && phase==='upgrade-main' || classify && phase==='upgrade-r091' || instructions && phase==='upgrade-r07' || resumeBatch && phase==='upgrade-r08') {
+    await pass('Previous build loaded before upgrade',classify?"!app.commands.commands['ai-knowledge-hub:veynrel-classify-material']":organizationRules?"!app.commands.commands['ai-knowledge-hub:veynrel-open-vault-rules']":resumeBatch?"!plugin.batch":instructions?"!app.commands.commands['ai-knowledge-hub:veynrel-open-instructions']":"!app.commands.commands['ai-knowledge-hub:veynrel-open-portrait']");
+    if(instructions || resumeBatch || organizationRules || classify){
       await main.ev("Object.assign(plugin.settings,{recallPrompt:'R08_LEGACY_RECALL',mocFolder:'Synthetic MOCs'});plugin.saveSettings()");
       await main.ev("app.commands.executeCommandById('ai-knowledge-hub:veynrel-open-health');void 0");
       await wait("!!app.workspace.getLeavesOfType('veynrel-health')[0]?.view.recall");
       await main.ev("(async()=>{const product=app.workspace.getLeavesOfType('veynrel-health')[0].view.recall;await product.initialize();await product.refreshCards();await product.startSession();product.revealAnswer();await product.rate('good');product.endSession();const index=await plugin.getIndex();index.setClusters([{name:'Synthetic cluster',description:'Original description',filePaths:['Source.md']}]);await index.save()})()");
+    }
+    if(classify){
+      await main.ev("app.workspace.leftSplit.collapse();app.workspace.rightSplit.collapse();app.workspace.getLeavesOfType('veynrel-health')[0].view.navigate({page:'tools'});void 0");
+      await wait("!!document.querySelector('[data-health-action=tool-chooser]')");await shot('before-tools',main,true);
+      if(phase==='upgrade-r091')await main.ev("(async()=>{const p=await plugin.batch.prepare([app.vault.getFileByPath('Other.md')],'Synthetic migration','batch-custom');await plugin.batch.ledger.create(p.manifest);})()");
     }
     if(organizationRules && phase==="upgrade-main"){
       await main.ev("app.workspace.leftSplit.collapse();app.workspace.rightSplit.collapse();app.changeTheme('obsidian');app.workspace.getLeavesOfType('veynrel-health')[0].view.navigate({page:'tools'});void 0");
@@ -223,11 +259,11 @@ try {
     await main.ev("app.plugins.disablePlugin('ai-knowledge-hub')");
     const previous=fs.readFileSync(pluginDir+'/data.json');report.upgrade.previousDataSha256=sha(previous);
     const stored=()=>Object.fromEntries(fs.readdirSync(pluginDir,{recursive:true}).map(String).filter(n=>!['main.js','manifest.json','styles.css'].includes(n) && fs.statSync(pluginDir+'/'+n).isFile()).sort().map(n=>[n,sha(fs.readFileSync(pluginDir+'/'+n))]));
-    const retained=instructions || resumeBatch || organizationRules ? stored():{};
+    const retained=instructions || resumeBatch || organizationRules || classify ? stored():{};
     for(const name of Object.keys(report.assets))fs.copyFileSync(build+'/'+name,pluginDir+'/'+name);
-    await main.ev("app.plugins.enablePlugin('ai-knowledge-hub')");await wait(organizationRules?"!!app.commands.commands['ai-knowledge-hub:veynrel-open-vault-rules']":resumeBatch?"!!app.plugins.plugins['ai-knowledge-hub']?.batch":instructions?"!!app.commands.commands['ai-knowledge-hub:veynrel-open-instructions']":"!!app.commands.commands['ai-knowledge-hub:veynrel-open-portrait']");
+    await main.ev("app.plugins.enablePlugin('ai-knowledge-hub')");await wait(classify?"!!app.commands.commands['ai-knowledge-hub:veynrel-classify-material']":organizationRules?"!!app.commands.commands['ai-knowledge-hub:veynrel-open-vault-rules']":resumeBatch?"!!app.plugins.plugins['ai-knowledge-hub']?.batch":instructions?"!!app.commands.commands['ai-knowledge-hub:veynrel-open-instructions']":"!!app.commands.commands['ai-knowledge-hub:veynrel-open-portrait']");
     assert.deepEqual(fs.readFileSync(pluginDir+'/data.json'),previous);
-    if(instructions || resumeBatch || organizationRules){assert.deepEqual(stored(),retained);report.upgrade.retained=retained;}
+    if(instructions || resumeBatch || organizationRules || classify){assert.deepEqual(stored(),retained);report.upgrade.retained=retained;}
     if(resumeBatch)assert.equal(fs.readFileSync(vault+'/.ai-backup-historical/Source.md','utf8'),'Historical backup, retained exactly.');
     report.checks.push('Loading the upgrade preserves published synthetic settings bytes');
     await main.ev("window.plugin=app.plugins.plugins['ai-knowledge-hub'];void 0");
@@ -239,10 +275,10 @@ try {
   await main.send('Page.startScreencast', { format:'jpeg',quality:70,maxWidth:1600,maxHeight:1000,everyNthFrame:1 }); recording=true;
 
   await main.ev(`window.uxIO={read:0,write:0,process:0,pluginRead:0,pluginWrite:0};for(const k of ['read','cachedRead','modify','create','process']){const old=app.vault[k].bind(app.vault);app.vault[k]=(...a)=>{if(String(a[0]?.path??a[0]).endsWith('.md')){uxIO[k==='read'||k==='cachedRead'?'read':k==='process'?'process':'write']++;if(new Error().stack.includes('plugin:ai-knowledge-hub'))uxIO[k==='read'||k==='cachedRead'?'pluginRead':'pluginWrite']++;}return old(...a)}};void 0`);
-  if(semanticFloating || instructions || resumeBatch || organizationRules)await main.ev(`window.stageIO={configWrite:0,semanticRead:0,semanticWrite:0,hostAdapterRead:0,hostAdapterWrite:0};for(const k of ['read','readBinary','write','writeBinary']){const old=app.vault.adapter[k].bind(app.vault.adapter);app.vault.adapter[k]=(...a)=>{const path=String(a[0]),read=k.startsWith('read');if(path.includes('/semantic-index/'))stageIO[read?'semanticRead':'semanticWrite']++;else if(path.endsWith('/ai-knowledge-hub/data.json')&&!read)stageIO.configWrite++;else stageIO[read?'hostAdapterRead':'hostAdapterWrite']++;return old(...a)}};void 0`);
-  if(organizationRules){
-    await main.ev("window.orEnum=0;window.originalList=app.vault.getMarkdownFiles.bind(app.vault);app.vault.getMarkdownFiles=(...a)=>{if(new Error().stack.includes('plugin:ai-knowledge-hub'))orEnum++;return originalList(...a)};window.openStart=performance.now();window.orInitial={reads:uxIO.pluginRead,writes:uxIO.pluginWrite,settings:stageIO.configWrite};app.commands.executeCommandById('ai-knowledge-hub:veynrel-open-vault-rules');void 0");
-    await wait("!!document.querySelector('.veynrel-vault-rules .or-body')");
+  if(semanticFloating || instructions || resumeBatch || organizationRules || classify)await main.ev(`window.stageIO={configWrite:0,semanticRead:0,semanticWrite:0,hostAdapterRead:0,hostAdapterWrite:0};for(const k of ['read','readBinary','write','writeBinary']){const old=app.vault.adapter[k].bind(app.vault.adapter);app.vault.adapter[k]=(...a)=>{const path=String(a[0]),read=k.startsWith('read');if(path.includes('/semantic-index/'))stageIO[read?'semanticRead':'semanticWrite']++;else if(path.endsWith('/ai-knowledge-hub/data.json')&&!read)stageIO.configWrite++;else stageIO[read?'hostAdapterRead':'hostAdapterWrite']++;return old(...a)}};void 0`);
+  if(organizationRules || classify){
+    await main.ev(("window.orEnum=0;window.originalList=app.vault.getMarkdownFiles.bind(app.vault);app.vault.getMarkdownFiles=(...a)=>{if(new Error().stack.includes('plugin:ai-knowledge-hub'))orEnum++;return originalList(...a)};window.openStart=performance.now();window.orInitial={reads:uxIO.pluginRead,writes:uxIO.pluginWrite,settings:stageIO.configWrite};app.commands.executeCommandById('ai-knowledge-hub:veynrel-open-vault-rules');void 0").replace('veynrel-open-vault-rules',classify?'veynrel-classify-material':'veynrel-open-vault-rules'));
+    await wait(classify?"!!document.querySelector('.veynrel-classify')":"!!document.querySelector('.veynrel-vault-rules .or-body')");
     report.cold=await main.ev("({ms:performance.now()-openStart,enumerations:orEnum,reads:uxIO.pluginRead-orInitial.reads,writes:uxIO.pluginWrite-orInitial.writes,settings:stageIO.configWrite-orInitial.settings})");
     assert.equal(report.cold.enumerations,0);assert.equal(report.cold.reads,0);assert.equal(report.cold.writes,0);assert.equal(report.cold.settings,0);
   }else if(instructions && (["1000","5000","10000","fresh"].includes(phase))){
@@ -263,7 +299,7 @@ try {
     await main.send('Page.startScreencast',{format:'jpeg',quality:70,maxWidth:1600,maxHeight:1000,everyNthFrame:1});
     report.restart={processRestart:true};return main;
   }
-  await (organizationRules ? (await import('./organization-rules-journey.mjs')).runOrganization : resumeBatch ? (await import('./resume-batch-journey.mjs')).runBatchJourney : instructions ? (await import("./instructions-journey.mjs")).runInstructions : portrait ? (await import('./portrait-journey.mjs')).runPortrait : semanticFloating ? runSemanticFloating : followup ? runFollowupUX : runVisualUX)({main,wait,pass,shot,focus,key,report,phase,connection,endpoint,pause,providerUrl,stopVideo,pendingReply,restartBatchHost,vault,pluginDir});
+  await (classify ? (await import('./classify-journey.mjs')).runClassify : organizationRules ? (await import('./organization-rules-journey.mjs')).runOrganization : resumeBatch ? (await import('./resume-batch-journey.mjs')).runBatchJourney : instructions ? (await import("./instructions-journey.mjs")).runInstructions : portrait ? (await import('./portrait-journey.mjs')).runPortrait : semanticFloating ? runSemanticFloating : followup ? runFollowupUX : runVisualUX)({main,wait,pass,shot,focus,key,report,phase,connection,endpoint,pause,providerUrl,stopVideo,pendingReply,restartBatchHost,vault,pluginDir,requests});
   if (portrait || organizationRules) {
     assert.deepEqual(requests, [], 'No provider request');
     assert.deepEqual(report.externalRequests, [], 'No HTTP(S) requests in the native renderer');
@@ -290,7 +326,7 @@ try {
     report.checks.push('Exactly one confirmed selected file replaced; every other Markdown file byte-identical');
   } else {assert(Object.values(report.markdown).every(h=>h.before===h.after));report.checks.push('All Markdown byte-identical');}
   assert.equal(report.exceptions.length,0,'Unfiltered native exceptions');report.status='PASS';
-} catch(error) { report.status='FAIL'; report.error=String(error.stack??error); process.exitCode=1; try { if(main) { if(organizationRules)report.failureState=await main.ev("({form:document.querySelector('.or-body')?.textContent?.slice(0,2000),modal:document.querySelector('.modal')?.textContent?.slice(0,500),width:document.querySelector('.or-body')?.clientWidth,scrollWidth:document.querySelector('.or-body')?.scrollWidth})"); if(resumeBatch)report.failureState=await main.ev("({errors:window.captureErrors,owner:window.plugin?.batch?.error,modal:document.querySelector('.modal')?.textContent?.slice(0,1800),notices:document.querySelector('.notice-container')?.textContent})"); if(semanticFloating)report.failureState=await main.ev('({recall:{state:plugin.recallAuthoring?.getSnapshot().state,result:plugin.recallAuthoring?.getSnapshot().result},style:document.querySelector("[data-style-state]")?.dataset.styleState})'); await shot('failure',main,semanticFloating); } await stopVideo(); } catch(e) {report.captureError=String(e);} }
+} catch(error) { report.status='FAIL'; report.error=String(error.stack??error); process.exitCode=1; try { if(main) { if(classify)report.failureState=await main.ev("({view:document.querySelector('.veynrel-classify')?.innerText,dialog:document.querySelector('.modal,.prompt')?.innerText,notice:document.querySelector('.notice-container')?.innerText,active:document.activeElement?.outerHTML?.slice(0,350)})"); if(organizationRules)report.failureState=await main.ev("({form:document.querySelector('.or-body')?.textContent?.slice(0,2000),modal:document.querySelector('.modal')?.textContent?.slice(0,500),width:document.querySelector('.or-body')?.clientWidth,scrollWidth:document.querySelector('.or-body')?.scrollWidth})"); if(resumeBatch)report.failureState=await main.ev("({errors:window.captureErrors,owner:window.plugin?.batch?.error,modal:document.querySelector('.modal')?.textContent?.slice(0,1800),notices:document.querySelector('.notice-container')?.textContent})"); if(semanticFloating)report.failureState=await main.ev('({recall:{state:plugin.recallAuthoring?.getSnapshot().state,result:plugin.recallAuthoring?.getSnapshot().result},style:document.querySelector("[data-style-state]")?.dataset.styleState})'); await shot('failure',main,semanticFloating); } await stopVideo(); } catch(e) {report.captureError=String(e);} }
 finally {
   if(desktopRecorder){
     desktopRecorder.stdin.end('q\n');const exit=await recordedDesktop;

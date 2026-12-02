@@ -37,14 +37,16 @@ export class OrganizationRegistry {
   private readonly reviews = new WeakMap<RegistryReview, number>();
   get generation(): number { return this.vaultRevision; }
   get sourceRevision(): string | undefined { return this.loaded ? stableHash(this.loaded.source.content) + "/" + this.revision : undefined; }
+  async verifyRevision(revision:number):Promise<boolean>{
+    const source=this.loaded?.source,path=this.path,generation=this.vaultRevision;
+    if(!source || !path || revision!==this.revision)return false;
+    try{const current=await this.read(path);return sameSavedNote(source,current) && this.path===path &&
+      this.vaultRevision===generation && revision===this.revision;}catch{return false;}
+  }
   async resolve(input:RouteInput, revision=this.revision):Promise<RouteResult> {
-    const source=this.loaded?.source, path=this.path, generation=this.vaultRevision;
-    if(!source || !path || revision!==this.revision) return {status:"stale",reason:"authority",revision:this.revision,ruleIds:[]};
-    try {
-      const current=await this.read(path);
-      if(!sameSavedNote(source,current) || this.path!==path || generation!==this.vaultRevision || revision!==this.revision) throw Error("changed");
-      return resolveRoute(this.definitions,this.revision,revision,input,routeFacts(this.app));
-    } catch {return {status:"stale",revision:this.revision,reason:"source-changed",ruleIds:[]};}
+    if(!this.loaded || !this.path || revision!==this.revision)return {status:"stale",reason:"authority",revision:this.revision,ruleIds:[]};
+    if(!await this.verifyRevision(revision))return {status:"stale",revision:this.revision,reason:"source-changed",ruleIds:[]};
+    return resolveRoute(this.definitions,this.revision,revision,input,routeFacts(this.app));
   }
   constructor(private readonly app: App, readonly preferences: OrganizationPreferencesPort,
     private readonly legacy: () => TagTaxonomyProfile | null, private readonly profileChanged: () => void) {}

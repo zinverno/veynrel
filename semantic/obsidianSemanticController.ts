@@ -1,3 +1,4 @@
+import { buildEmbeddingEndpoint } from "../embeddings/shared";
 import { registryFor, instructionPath } from "../instructions/registry";
 import { createReviewFacts } from "../consolidation/obsidianReviewFacts";
 import type { SafeApplyService } from "../consolidation/safeApply";
@@ -976,6 +977,35 @@ export class ObsidianSemanticController {
       const runtime = await this.runtimeForDiscovery();
       return runtime.listIndexedPaths();
     });
+  }
+
+  /** Classification may only borrow an already loaded, compatible snapshot. */
+  classificationContext() {
+    const slot=this.runtimeSlot, settings=this.plugin.settings.semantic;
+    if(!slot || !settings.enabled || this.operationBusy || this.getSemanticStatus().kind!=="ready")return;
+    const runtime=slot.runtime, stats=runtime.getStats(), revision=this.sourceRevision;
+    const current=()=>!this.isDisposed() && !this.operationBusy && this.runtimeSlot===slot &&
+      this.snapshotIsCurrent(slot.snapshot,slot.epoch) && revision===this.sourceRevision &&
+      runtime.getStats().vectorGeneration===stats.vectorGeneration;
+    if(!current() || !stats.initialized || stats.indexing || !stats.vectorCount)return;
+    const verify=(alive:()=>boolean)=>{if(!current() || !alive())throw Error("stale");};
+    return {
+      current, provider:settings.embeddingProvider, model:settings.embeddingModel,
+      endpoint:buildEmbeddingEndpoint(settings.embeddingBaseUrl, settings.embeddingProvider==="ollama"?"api/embed":"embeddings"),
+      indexed:(path:string,content:string)=>runtime.classificationSourceState?.({path,content,cache:this.plugin.app.metadataCache.getFileCache(this.plugin.app.vault.getFileByPath(path)!)} )??"stale",
+      related:(path:string|undefined, query:string, allowed:(p:string)=>boolean, alive:()=>boolean)=>this.barrier.withShared(async()=>{
+        verify(alive);
+        let results:SemanticDocumentResult[];
+        if(path) results=await runtime.findSimilarNotes(path,{limit:8,matchesPerDocument:2,allowed});
+        else {
+          const excluded=(await runtime.listIndexedPaths()).filter(p=>!allowed(p));verify(alive);
+          results=await runtime.search(query,{limit:8,matchesPerDocument:2,excludePaths:excluded,isCurrent:()=>current() && alive()});
+        }
+        verify(alive);
+        const prepared=await runtime.prepareRerankCandidates?.(results.filter(r=>allowed(r.path)),()=>current() && alive());
+        verify(alive);return prepared??[];
+      })
+    };
   }
 
   async findSimilarNotes(

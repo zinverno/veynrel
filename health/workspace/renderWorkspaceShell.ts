@@ -8,7 +8,7 @@ export function workspaceSection(page: VeynrelHealthRoute["page"]): string {
   if (page === "home") return "home";
   if (["health", "findings"].includes(page)) return "check";
   if (page === "semantic" || page === "semantic-scenario") return "semantic";
-  if (page === "vault-rules" || page === "instructions" || page === "process" || page === "portrait") return "tools";
+  if (page === "classify" || page === "vault-rules" || page === "instructions" || page === "process" || page === "portrait") return "tools";
   if (["discover", "topology", "semantic-neighborhood", "semantic-map", "connection-opportunities"].includes(page)) return "semantic";
   return page === "connect" ? "settings" : page;
 }
@@ -18,7 +18,7 @@ export function renderWorkspaceShell(parent: HTMLElement, route: VeynrelHealthRo
   const shell = parent.createDiv({ cls: "veynrel-shell", attr: { "data-menu-open": String(state.menuOpen) } });
   const content = shell.createDiv({ cls: "veynrel-shell-content" });
   const top = content.createEl("header", { cls: "veynrel-topbar" });
-  if (route.page === "vault-rules" || route.page === "instructions" || route.page === "portrait") healthButton(content, "← " + t("@workspace.tools"), () => navigate({ page: "tools" }), "portrait-tools").addClass("veynrel-overview-back");
+  if (route.page === "classify" || route.page === "vault-rules" || route.page === "instructions" || route.page === "portrait") healthButton(content, "← " + t("@workspace.tools"), () => navigate({ page: "tools" }), "portrait-tools").addClass("veynrel-overview-back");
   else if (route.page !== "home") healthButton(content, "← " + t("@workspace.home"), () => navigate({ page: "home" }), "nav-home").addClass("veynrel-overview-back");
   const extra = top.createEl("details", { cls: "veynrel-workspace-more", attr: { "data-health-disclosure": "workspace-more" } });
   const summary = extra.createEl("summary", { attr: { "aria-label": t("@ux.more"), "data-health-action": "workspace-menu" } });

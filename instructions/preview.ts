@@ -1,3 +1,4 @@
+import { CLASSIFY_ID, userRole } from "../classification/contract";
 import { stageMessages } from "./stageMessages";
 import { currentLanguage } from "../i18n";
 import { buildRagPrompt } from "../rag/ragPrompt";
@@ -43,6 +44,7 @@ export function sampleRequest(
       instruction,
     );
   const system = systemWith(id, defaultSystem(id), instruction);
+  if (id === CLASSIFY_ID) return {system,user:userRole(material,{types:[{id:"idea",label:"Idea"}],projects:[]},[])};
   if (id === "recall")
     return recallRoles(
       legacyRecall && instruction !== undefined ? instruction : system,

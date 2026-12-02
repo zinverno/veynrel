@@ -12,6 +12,7 @@ import type { CompanionSnapshot } from "../companionSync/types";
 import type { SemanticIndexFailureReason, SemanticIndexProgress, SemanticRejectedBatchDiagnostic } from "../utils/semanticIndexDiagnostics";
 
 export interface SemanticSearchOptions {
+  isCurrent?: () => boolean;
   limit?: number;
   minScore?: number;
   matchesPerDocument?: number;
@@ -36,6 +37,7 @@ export interface SemanticDocumentResult {
 }
 
 export interface SemanticSimilarNotesOptions {
+  allowed?: (path:string)=>boolean;
   limit?: number;
   matchesPerDocument?: number;
 }
@@ -75,6 +77,7 @@ export interface SemanticPathChanges {
 }
 
 export interface SemanticRuntime {
+  classificationSourceState?(document: import("../chunking/types").MarkdownChunkInput): "ready"|"missing"|"stale";
   analyzeSemanticFocus: (sourcePath: string) => Promise<SemanticFocusAnalysis | undefined>;
   analyzeGlobalSemanticMap: (options?: GlobalSemanticOptions) => Promise<GlobalSemanticAnalysis>;
   listIndexedPaths: () => Promise<readonly string[]>;

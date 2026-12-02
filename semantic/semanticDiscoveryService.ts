@@ -460,7 +460,7 @@ export class SemanticDiscoveryService {
     return prepared.documents
       .filter(
         (document) =>
-          document.path !== sourcePath && this.eligible(document),
+          document.path !== sourcePath && this.eligible(document) && (rawOptions?.allowed?.(document.path) ?? true),
       )
       .map((document) => ({
         path: document.path,

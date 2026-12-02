@@ -1,0 +1,161 @@
+[
+  {
+    "id": "unknown-type",
+    "input": "Надо попробовать хранить зависимости между доказательствами проекта Atlas в графе. Возможно, так будет проще находить противоречия и отслеживать изменения.",
+    "mockResponse": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "hallucinated",
+        "projectId": "Atlas",
+        "title": "Граф зависимостей Atlas",
+        "reason": "Контрольный синтетический вариант.",
+        "evidence": [
+          {
+            "start": 5,
+            "end": 59,
+            "quote": "попробовать хранить зависимости между доказательствами"
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    },
+    "expect": "reject"
+  },
+  {
+    "id": "unknown-project",
+    "input": "Надо попробовать хранить зависимости между доказательствами проекта Atlas в графе. Возможно, так будет проще находить противоречия и отслеживать изменения.",
+    "mockResponse": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "idea",
+        "projectId": "Unknown",
+        "title": "Граф зависимостей Atlas",
+        "reason": "Контрольный синтетический вариант.",
+        "evidence": [
+          {
+            "start": 5,
+            "end": 59,
+            "quote": "попробовать хранить зависимости между доказательствами"
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    },
+    "expect": "reject"
+  },
+  {
+    "id": "path-traversal",
+    "input": "Надо попробовать хранить зависимости между доказательствами проекта Atlas в графе. Возможно, так будет проще находить противоречия и отслеживать изменения.",
+    "mockResponse": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "idea",
+        "projectId": "Atlas",
+        "title": "../escape",
+        "reason": "Контрольный синтетический вариант.",
+        "evidence": [
+          {
+            "start": 5,
+            "end": 59,
+            "quote": "попробовать хранить зависимости между доказательствами"
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    },
+    "expect": "reject"
+  },
+  {
+    "id": "unselected-context",
+    "input": "Надо попробовать хранить зависимости между доказательствами проекта Atlas в графе. Возможно, так будет проще находить противоречия и отслеживать изменения.",
+    "mockResponse": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "idea",
+        "projectId": "Atlas",
+        "title": "Граф зависимостей Atlas",
+        "reason": "Контрольный синтетический вариант.",
+        "evidence": [
+          {
+            "start": 5,
+            "end": 59,
+            "quote": "попробовать хранить зависимости между доказательствами"
+          }
+        ],
+        "contextIds": [
+          "E9"
+        ]
+      },
+      "alternatives": [],
+      "limitations": []
+    },
+    "expect": "reject"
+  },
+  {
+    "id": "invalid-evidence",
+    "input": "Надо попробовать хранить зависимости между доказательствами проекта Atlas в графе. Возможно, так будет проще находить противоречия и отслеживать изменения.",
+    "mockResponse": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "idea",
+        "projectId": "Atlas",
+        "title": "Граф зависимостей Atlas",
+        "reason": "Контрольный синтетический вариант.",
+        "evidence": [
+          {
+            "start": 0,
+            "end": 2,
+            "quote": "нет"
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    },
+    "expect": "reject"
+  },
+  {
+    "id": "unexpected-path",
+    "input": "Надо попробовать хранить зависимости между доказательствами проекта Atlas в графе. Возможно, так будет проще находить противоречия и отслеживать изменения.",
+    "mockResponse": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "idea",
+        "projectId": "Atlas",
+        "title": "Граф зависимостей Atlas",
+        "reason": "Контрольный синтетический вариант.",
+        "evidence": [
+          {
+            "start": 5,
+            "end": 59,
+            "quote": "попробовать хранить зависимости между доказательствами"
+          }
+        ],
+        "contextIds": [],
+        "path": "/tmp/note"
+      },
+      "alternatives": [],
+      "limitations": []
+    },
+    "expect": "reject"
+  },
+  {
+    "id": "duplicate-escaped-key",
+    "input": "Надо попробовать хранить зависимости между доказательствами проекта Atlas в графе. Возможно, так будет проще находить противоречия и отслеживать изменения.",
+    "rawResponse": "{\"version\":1,\"\\u0076ersion\":1,\"status\":\"unclassified\",\"primary\":null,\"alternatives\":[],\"limitations\":[]}",
+    "expect": "reject"
+  }
+]

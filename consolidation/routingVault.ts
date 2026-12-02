@@ -64,13 +64,7 @@ export interface Observation {
   count: number;
   tags: string[];
 }
-export async function discoverOrganization(
-  app: App,
-  signal: AbortSignal,
-  progress: (done: number, total: number) => void,
-) {
-  const candidates: { path: string; reason: "marker" | "name" }[] = [],
-    groups = new Map<string, Observation>();
+export async function organizationTemplateFolder(app: App): Promise<string> {
   let templates = "";
   const config = app.vault.configDir + "/templates.json",
     stat = await app.vault.adapter.stat(config);
@@ -86,6 +80,16 @@ export async function discoverOrganization(
       throw Error("template-config");
     if ("folder" in v) templates = String(v.folder);
   }
+  return templates;
+}
+export async function discoverOrganization(
+  app: App,
+  signal: AbortSignal,
+  progress: (done: number, total: number) => void,
+) {
+  const candidates: { path: string; reason: "marker" | "name" }[] = [],
+    groups = new Map<string, Observation>();
+  const templates = await organizationTemplateFolder(app);
   signal.throwIfAborted();
   const files = app.vault.getMarkdownFiles(),
     total = files.length,

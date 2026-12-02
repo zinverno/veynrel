@@ -5,6 +5,8 @@ import { tagSystemPrompt } from "../consolidation/tagAnalyzer";
 import { RAG_SYSTEM_PROMPT } from "../rag/ragPrompt";
 import { SINGLE_NOTE_PROMPT } from "./singlePrompt";
 
+import { CLASSIFY_ID, protocol } from "../classification/contract";
+
 export const batchIds = [
   "batch-style",
   "batch-examples",
@@ -37,11 +39,13 @@ export const workflowIds = [
   "deep-merge",
   "deep-final",
   "deep-single",
+  CLASSIFY_ID,
 ] as const;
 export type Workflow = (typeof workflowIds)[number];
 export type Roles = { system: string; user: string };
 export const label = localLabel;
 const names: Partial<Record<Workflow, [string, string]>> = {
+  [CLASSIFY_ID]: ["Разобрать материал", "Classify material"],
   style: ["Улучшить стиль", "Improve style"],
   recall: ["Карточки Recall", "Recall cards"],
   atomize: ["Атомизация", "Atomization"],
@@ -75,7 +79,7 @@ export function group(id: Workflow): string {
     return label("Пакетная обработка", "Batch processing");
   if (id.startsWith("deep-") || id === "audit" || id === "moc")
     return label("Аудит и MOC", "Audit and MOC");
-  if (["ask", "pair", "taxonomy", "atomize", "recall"].includes(id))
+  if ([CLASSIFY_ID, "ask", "pair", "taxonomy", "atomize", "recall"].includes(id))
     return label("Инструменты", "Tools");
   return label("Редактор", "Editor");
 }
@@ -100,6 +104,7 @@ export function outputFormat(id: Workflow): string {
   if (id === "dataview") return label("Запрос Dataview", "Dataview query");
   if (
     [
+      CLASSIFY_ID,
       "atomize",
       "pair",
       "taxonomy",
@@ -116,6 +121,8 @@ export function outputFormat(id: Workflow): string {
 }
 export function defaultSystem(id: Workflow): string {
   switch (id) {
+    case CLASSIFY_ID:
+      return label("Определи назначение материала по подтверждённым типам.", "Identify the material’s purpose using the confirmed types.") + "\n\n" + protocol;
     case "style":
       return t("@floating.style-system");
     case "recall":

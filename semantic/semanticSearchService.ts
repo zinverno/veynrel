@@ -252,6 +252,7 @@ export class SemanticSearchService {
     }
     if (vectorCount === 0) return [];
 
+    if(rawOptions?.isCurrent && !rawOptions.isCurrent())throw new SemanticValidationError("Search expired.");
     let output: unknown;
     try {
       output = await this.provider.embed([query]);
