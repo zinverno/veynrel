@@ -1,3 +1,7 @@
+import { BatchCoordinator } from "./batch/coordinator";
+import { BatchRunModal, mountBatchHistory } from "./batch/view";
+import { safeNote, type Operation } from "./batch/ledger";
+import { label as batchLabel, title as batchTitle } from "./instructions/catalog";
 import { stageMessages } from "./instructions/stageMessages";
 import { InstructionView } from "./instructions/view";
 import { PromptRegistry, registryFor, instructionPath, type PromptTicket } from "./instructions/registry";
@@ -78,8 +82,7 @@ import {
   SingleAuditReport,
 } from "./deepAudit";
 import { NoteIndexManager } from "./noteIndex";
-import { backupAndReplaceNote } from "./noteWrites";
-import { RecallAuthoringAdapter, resolveFlashcardNote } from "./recallAuthoring";
+import { RecallAuthoringAdapter } from "./recallAuthoring";
 import { mergeEmbeddingSettings } from "./embeddings/types";
 import type { EmbeddingSettings, StoredEmbeddingSettings } from "./embeddings/types";
 import {
@@ -146,6 +149,7 @@ export default class AIHubPlugin extends Plugin {
   private atomizationTasks = new Map<TFile, Promise<void>>();
   private atomizationModals = new Set<GenerativeAtomizationModal>();
   private atomizationPicker?: AtomizationPicker;
+  batch!: BatchCoordinator;
   private recallAuthoring?: RecallAuthoringAdapter;
   private floating?: FloatingActions;
   private semanticIntelligence?: SemanticIntelligenceController;
@@ -190,6 +194,16 @@ export default class AIHubPlugin extends Plugin {
       mountInstructions:(surface,leaf)=>new InstructionView(registryFor(this.app)!,surface,leaf),
       portraitRegistryPath: () => organizationPreferences(this.settings.organizationAudit).registryPath,
       savedMocClusterCount: async () => (await this.getIndex()).getClusters().length,
+      batchHistory: {
+        mount: (parent,back,id)=>mountBatchHistory(parent,this.batch,()=>new BatchProcessModal(this.app,this).open(),back,id),
+        open: id => new BatchRunModal(this.app, this.batch, () => new BatchProcessModal(this.app,this).open(),id).open(),
+        latest: async () => {
+          const id=(await this.batch.ledger.ids()).sort().pop();
+          if (!id) return;
+          const h=await this.batch.ledger.header(id);
+          return {id, label: (h.supplement ? batchLabel("Дополнить карточки","Supplement cards") : batchTitle(h.op)) + " · " + h.done + " / " + h.files};
+        },
+      },
       openBatchProcessing: () => new BatchProcessModal(this.app, this).open(),
       runLegacyVaultAudit: () => this.runVaultAudit(),
       openOperationHistory: () => { if (this.safeApply) new OperationHistoryModal(this.app, this.safeApply).open(); },
@@ -309,6 +323,8 @@ export default class AIHubPlugin extends Plugin {
               if (!registry) throw Error("Instruction registry unavailable.");
               await registry.set(registry.ticket("recall",false),prompt===undefined ? undefined : {kind:"local",text:prompt},false);
             } });
+          this.batch = new BatchCoordinator(this.app, this.manifest.id, () => this.getLanguageModelSettingsPort().get(), () => recall);
+          this.register(() => this.batch.dispose());
           this.recallAuthoring = authoring;
           this.register(() => authoring.dispose());
           return authoring;
@@ -1590,114 +1606,15 @@ export default class AIHubPlugin extends Plugin {
   }
 
   // === Батч-обработка ===
+  /** Programmatic entry for an already confirmed legacy Batch invocation. */
   async runBatchProcessing(files: TFile[], query: string, append = false, ticket=registryFor(this.app)?.ticket(append ? "recall" : "batch-custom")) {
-    files=files.filter(file=>!instructionPath(this.app.vault,file.path));
-    const instruction=await ticket?.resolve();
-    const backupFolder = normalizePath(`.ai-backup-${Date.now()}-${window.crypto.randomUUID()}`);
-
-    new Notice(`📦 Начало обработки ${files.length} заметок...`);
-    const progress = new BatchProgressModal(this.app, files.length);
-    progress.open();
-
-    let processed = 0;
-    let errorCount = 0;
-    const errors: string[] = [];
-    const flashcardPaths: string[] = [];
-    let recallUpdatesFailed = 0;
-
-    for (const file of files) {
-      if (progress.isCancelled || ticket?.current()===false) break;
-
-      try {
-        progress.logPending(file.name);
-        if (append && resolveFlashcardNote(this.app, file.path) !== file) throw new Error("Invalid flashcard source.");
-        if (append && this.recallAuthoring?.hasOpenEditor(file)) {
-          const result = await this.recallAuthoring.generateForNote(file, undefined, this.settings.recallPrompt ?? query, undefined, ticket);
-          if (!result || result.status === "error") throw new Error("Recall batch authoring failed.");
-          if (result.status === "partial" && result.reason === "editor-save-failed") {
-            errorCount++;
-            const message = tr("@recall.authoring.editor-save-failed");
-            errors.push(`${file.name}: ${message}`); progress.update(processed, errorCount); progress.logError(file.name, message);
-            continue;
-          }
-          if (result.status === "partial") recallUpdatesFailed++;
-        } else {
-          const recallGuard = append ? this.recallAuthoring?.closedWriteGuard(file) : undefined;
-          const guard = () => { ticket?.assert(); recallGuard?.(); };
-          if (append && !recallGuard) throw new Error("Recall authoring is unavailable.");
-          guard?.();
-          const generationSettings = { ...this.settings }, generationPrompt = ticket && !ticket.legacyRecall ? systemWith("recall",tr("@flashcards_prompt"),instruction) : instruction ?? this.settings.recallPrompt ?? query;
-          const originalPath = file.path;
-          const content = await this.app.vault.read(file);
-          guard();
-
-          let newContent: string;
-          if (append) {
-            // Closed batch notes retain exact-source backups and guarded writes.
-            newContent = (await this.buildFlashcardsContent(content, generationPrompt, generationSettings))
-              .newContent;
-          } else {
-            const roles=editRoles(ticket?.id ?? "batch-custom",content,query,instruction); guard();
-            newContent = await callOpenRouter(
-              this.settings, roles.system, roles.user,
-            );
-          }
-
-          await backupAndReplaceNote(this.app.vault, file, originalPath, content, newContent, backupFolder, guard);
-          if (append) flashcardPaths.push(originalPath);
-        }
-
-        processed++;
-        progress.update(processed, errorCount);
-        progress.logSuccess(file.name);
-
-        await new Promise((r) => window.setTimeout(r, BATCH_DELAY_MS));
-      } catch (err) {
-        errorCount++;
-        const msg = append ? tr("@recall.authoring.generation-failed") : err instanceof Error ? err.message : String(err);
-        errors.push(`${file.name}: ${msg}`);
-        progress.update(processed, errorCount);
-        progress.logError(file.name, msg);
-      }
+    try {
+      const plan=await this.batch.prepare(files,query,(ticket?.id ?? (append ? "recall":"batch-custom")) as Operation,false,ticket);
+      await this.batch.run(plan,plan.choices.map(c=>({index:c.index,action:"new"})));
+    } catch (error) {
+      // Existing callers detach silently when their own R08 ticket is withdrawn.
+      if(ticket?.current()!==false)throw error;
     }
-
-    for (const path of new Set(flashcardPaths)) {
-      if (await this.recallAuthoring?.ingestNote(path) !== "updated") recallUpdatesFailed++;
-    }
-    if (ticket?.current() !== false) await new Promise((r) => window.setTimeout(r, 1500));
-    progress.close();
-    if (ticket?.current() === false) return;
-
-    let report = tr("@batch_report", {
-      ok: processed,
-      err: errorCount,
-      backup: backupFolder,
-    });
-    if (errors.length) {
-      report += tr("@batch_errors", {
-        list: errors
-          .slice(0, 20)
-          .map((e) => `- ${e}`)
-          .join("\n"),
-      });
-    }
-    if (recallUpdatesFailed) report += `\n\n${tr("@recall.authoring.recall-update-failed")}\n`;
-
-    const reportPath = normalizePath(
-      `AI Batch Report ${new Date().toISOString().slice(0, 10)}.md`,
-    );
-    const reportFile = await this.app.vault
-      .create(reportPath, report)
-      .catch(
-        async () =>
-          await this.app.vault.create(
-            normalizePath(`AI Batch Report ${Date.now()}.md`),
-            report,
-          ),
-      );
-    await this.app.workspace.getLeaf().openFile(reportFile);
-
-    new Notice(tr("✅ Готово! Успешно: {ok}, ошибок: {err}", { ok: processed, err: errorCount }));
   }
 
   // === Флешкарты (общая логика для батча и одной заметки) ===
@@ -1962,80 +1879,6 @@ class ProgressModal extends Modal {
   }
 }
 
-class BatchProgressModal extends Modal {
-  private bar: HTMLProgressElement;
-  private text: HTMLElement;
-  private log: HTMLElement;
-  private spinner: HTMLElement;
-  isCancelled = false;
-  private total: number;
-
-  constructor(app: App, total: number) {
-    super(app);
-    this.total = total;
-    this.titleEl.setText(tr("Пакетная обработка"));
-  }
-
-  onOpen() {
-    const root = this.contentEl.createDiv({ cls: "ai-hub-progress-root" });
-
-    const statusRow = root.createDiv({ cls: "ai-hub-status-row" });
-    this.spinner = statusRow.createSpan({ cls: "ai-hub-spinner" });
-    this.text = statusRow.createDiv({
-      cls: "ai-hub-progress-text",
-      text: `0 / ${this.total}`,
-    });
-    this.text.addClass("ai-hub-status-text");
-
-    this.bar = root.createEl("progress", { cls: "ai-hub-progress-bar" });
-    this.bar.setAttribute("aria-label", tr("Прогресс обработки заметок"));
-    this.bar.max = this.total;
-    this.bar.value = 0;
-
-    this.log = root.createDiv({ cls: "ai-hub-progress-log" });
-    this.log.setAttribute("role", "log");
-    this.log.setAttribute("aria-live", "polite");
-    this.log.setAttribute("aria-label", tr("Журнал обработки"));
-
-    const btnRow = root.createDiv({ cls: "ai-hub-progress-btnrow" });
-    new Setting(btnRow).addButton((btn) =>
-      btn
-        .setButtonText(tr("Остановить"))
-        .setIcon("square")
-        .setDestructive()
-        .onClick(() => {
-          this.isCancelled = true;
-          this.spinner.addClass("ai-hub-hidden");
-          new Notice(tr("⏹ Остановка после текущей заметки..."));
-        }),
-    );
-  }
-
-  update(processed: number, errors: number) {
-    const done = processed + errors;
-    this.bar.value = done;
-    this.bar.setAttribute("aria-valuenow", String(done));
-    const pct = this.total > 0 ? Math.round((done / this.total) * 100) : 0;
-    this.text.setText(`${done} / ${this.total} (${pct}%) · ошибок: ${errors}`);
-  }
-
-  private addEntry(text: string, cls: string) {
-    const el = this.log.createDiv({ cls: `ai-hub-log-entry ${cls}` });
-    el.setText(text);
-    this.log.scrollTop = this.log.scrollHeight;
-  }
-
-  logPending(name: string) {
-    this.addEntry(`⧗ ${name}`, "ai-hub-log-pending");
-  }
-  logSuccess(name: string) {
-    this.addEntry(`✓ ${name}`, "ai-hub-log-success");
-  }
-  logError(name: string, msg: string) {
-    this.addEntry(`✗ ${name}: ${msg}`, "ai-hub-log-error");
-  }
-}
-
 // === УВЕДОМЛЕНИЯ ===
 /**
  * Типизированные уведомления с цветовой полосой слева.
@@ -2255,6 +2098,7 @@ export class BatchProcessModal extends Modal {
   private previewToggleIconEl: HTMLElement | null = null;
   private filterPillsEl: HTMLElement | null = null;
   private previewOpen = false;
+  private preparing?:AbortController;
 
   constructor(app: App, plugin: AIHubPlugin) {
     super(app);
@@ -2267,6 +2111,9 @@ export class BatchProcessModal extends Modal {
     contentEl.addClass("ai-hub-modal-content");
 
     this.renderHeader(contentEl);
+    new ButtonComponent(contentEl).setIcon("history").setButtonText(batchLabel("История запусков","Run history")).onClick(()=>{
+      this.close();new BatchRunModal(this.app,this.plugin.batch,()=>new BatchProcessModal(this.app,this.plugin).open()).open();
+    });
     this.renderFilters(contentEl);
     this.renderPresets(contentEl);
     this.renderCustomPrompt(contentEl);
@@ -2449,6 +2296,8 @@ export class BatchProcessModal extends Modal {
         }
       });
     });
+    new ButtonComponent(container).setIcon("list-plus").setButtonText(batchLabel("Дополнить существующие карточки","Supplement existing cards"))
+      .onClick(()=>void this.confirmAndRun(tr("@flashcards_prompt"),"",true,"recall",true));
   }
 
   private renderCustomPrompt(container: HTMLElement) {
@@ -2507,7 +2356,7 @@ export class BatchProcessModal extends Modal {
     return this.app.vault.getMarkdownFiles().filter((file) => {
       if(instructionPath(this.app.vault,file.path))return false;
       const path = file.path;
-      if (path.startsWith(".") || path.startsWith("templates/")) return false;
+      if (!safeNote(path)) return false;
 
       if (targetFolder && !path.startsWith(targetFolder)) return false;
 
@@ -2575,79 +2424,24 @@ export class BatchProcessModal extends Modal {
     if (this.previewOpen) this.renderPreviewList();
   }
 
-  private async confirmAndRun(
-    prompt: string,
-    actionName: string,
-    append = false, id: Workflow="batch-custom",
-  ) {
-    const files = this.getFilesToProcess();
-    if (files.length === 0) {
-      notify("warning", tr("Нет заметок под эти фильтры"));
-      return;
-    }
-    this.close();
-
-    const ticket=registryFor(this.app)?.ticket(id);
-    const confirmed = await this.askConfirm(prompt, actionName, files.length);
-    if (confirmed) await this.plugin.runBatchProcessing(files,prompt,append,ticket);
-  }
-
-  private askConfirm(
-    prompt: string,
-    actionName: string,
-    count: number,
-  ): Promise<boolean> {
-    return new Promise((resolve) => {
-      const modal = new Modal(this.app);
-      modal.titleEl.setText(tr("Подтверждение"));
-      const c = modal.contentEl;
-
-      c.createEl("p", {
-        text: `Действие: ${actionName}`,
-        cls: "ai-hub-confirm-title",
-      });
-      c.createEl("p", {
-        text: tr("Файлов: {n}", { n: count }),
-        cls: "ai-hub-confirm-count",
-      });
-
-      const box = c.createDiv({ cls: "ai-hub-query-box" });
-      box.setText(prompt);
-
-      c.createDiv({
-        text: tr("Заметки будут изменены. Автобекап сохраняется в .ai-backup-*"),
-        cls: "ai-hub-warning",
-      });
-
-      let done = false;
-      const btns = c.createDiv({ cls: "modal-button-container" });
-      new ButtonComponent(btns)
-        .setButtonText(tr("Отмена"))
-        .setIcon("x")
-        .onClick(() => {
-          done = true;
-          resolve(false);
-          modal.close();
-        });
-      new ButtonComponent(btns)
-        .setButtonText(tr("Запустить"))
-        .setIcon("play")
-        .setCta()
-        .onClick(() => {
-          done = true;
-          resolve(true);
-          modal.close();
-        });
-
-      modal.onClose = () => {
-        if (!done) resolve(false);
-      };
-      modal.open();
-    });
+  private async confirmAndRun(prompt:string, _actionName:string, _append=false, id:Operation="batch-custom", supplement=false) {
+    if(this.preparing)return;
+    const files=this.getFilesToProcess();
+    if (!files.length) { notify("warning",tr("Нет заметок под эти фильтры")); return; }
+    const controller=new AbortController();this.preparing=controller;
+    try {
+      const plan=await this.plugin.batch.prepare(files,prompt,id,supplement,undefined,controller.signal);
+      if (!this.contentEl.isConnected) return;
+      this.close();
+      new BatchRunModal(this.app,this.plugin.batch,()=>new BatchProcessModal(this.app,this.plugin).open(),undefined,plan).open();
+    } catch (e) {
+      if(controller.signal.aborted)return;
+      new Notice(batchLabel("Подготовка остановлена. Проверьте подключение, инструкцию и выбранные файлы.","Preparation stopped. Check the connection, instruction and selected files.")+" ("+(e instanceof Error && ["source","editor","capacity","card-limit","scope","provider"].includes(e.message) ? e.message : "unavailable")+")");
+    } finally {this.preparing=undefined;}
   }
 
   onClose() {
-    this.contentEl.empty();
+    this.preparing?.abort();this.contentEl.empty();
   }
 }
 

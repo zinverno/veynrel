@@ -5,11 +5,16 @@ import { NoteWriteConflictError } from "./noteWrites";
 
 /** A single CM6 change, fenced from adjacent typing in both history directions. */
 export function insertRecallInEditor(editor: Editor, original: string, replacement: string): void {
+  const {at,text}=recallInsertion(original,replacement);
+  replaceInEditor(editor, original, at, at, text);
+}
+
+export function recallInsertion(original:string,replacement:string) {
   let at = 0;
   while (at < original.length && original[at] === replacement[at]) at++;
   const added = replacement.length - original.length;
   if (added <= 0 || replacement.slice(at + added) !== original.slice(at)) throw new NoteWriteConflictError();
-  replaceInEditor(editor, original, at, at, replacement.slice(at, at + added));
+  return {at,text:replacement.slice(at,at+added)};
 }
 
 /** Exact captured range, one native undo transaction; shared by Recall insertion and Style Apply. */

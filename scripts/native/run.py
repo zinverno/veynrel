@@ -18,6 +18,7 @@ import uuid
 
 REPO = Path(__file__).resolve().parents[2]
 SUITES = {
+    'resume-batch': ('veynrel-resume-batch-native-', 'scripts/native/resume-batch.mjs'),
     'instructions': ('veynrel-instructions-native-', 'scripts/native/instructions.mjs'),
     'portrait': ('veynrel-portrait-native-', 'scripts/native/portrait.mjs'),
     'semantic-floating': ('veynrel-semantic-floating-native-', 'scripts/native/semantic-floating.mjs'),

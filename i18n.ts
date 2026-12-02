@@ -7,18 +7,25 @@ export type AIHubLang = "auto" | "en" | "ru";
 
 let resolved: "en" | "ru" = "ru";
 
+let localeRevision = 0;
+export const languageRevision = () => localeRevision;
+
 export function setLanguage(l: AIHubLang): void {
+  const previous = resolved;
   if (l === "auto") {
     const sys = getLanguage();
     resolved = sys && sys.toLowerCase().startsWith("ru") ? "ru" : "en";
   } else {
     resolved = l;
   }
+  if (previous !== resolved) localeRevision++;
 }
 
 export function currentLanguage(): "en" | "ru" {
   return resolved;
 }
+
+export const localLabel = (ru: string, en: string) => resolved === "ru" ? ru : en;
 
 export function dateLocale(): string {
   return resolved === "ru" ? "ru-RU" : "en-US";

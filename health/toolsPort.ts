@@ -13,6 +13,7 @@ export interface VeynrelToolsPort {
   mountInstructions?(parent:HTMLElement,leaf:object):{element:HTMLElement;dispose():void;selectRecall():void};
   portraitRegistryPath?(): string | null | undefined;
   savedMocClusterCount?(): Promise<number>;
+  batchHistory?: { mount(parent:HTMLElement, back:()=>void, id?:string):{element:HTMLElement;dispose():void}; open(id?: string):void; latest():Promise<{id:string;label:string}|undefined> };
   openBatchProcessing(): void;
   runLegacyVaultAudit(): Promise<void>;
   openTagTaxonomy(scope?: WorkspaceScope, findings?: readonly Finding[]): void;
@@ -21,4 +22,4 @@ export interface VeynrelToolsPort {
   openLocalNoteRepair?(path: string): void;
 }
 
-export type VeynrelToolAction = Exclude<keyof VeynrelToolsPort, "mountInstructions" | "portraitRegistryPath" | "savedMocClusterCount" | "openLocalTag" | "openLocalNoteRepair" | "openLocalLink" | "openStudioNote" | "openSettings">;
+export type VeynrelToolAction = Exclude<keyof VeynrelToolsPort, "batchHistory" | "mountInstructions" | "portraitRegistryPath" | "savedMocClusterCount" | "openLocalTag" | "openLocalNoteRepair" | "openLocalLink" | "openStudioNote" | "openSettings">;

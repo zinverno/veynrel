@@ -119,6 +119,7 @@ export class VeynrelHealthView extends ItemView {
   private restoreRouteContext?: string;
   private areaIndex?: VaultScopeIndex;
   private workbench?: ReviewListView;
+  private batchRun?:{element:HTMLElement;dispose():void};
   private instructions?:{element:HTMLElement;dispose():void;selectRecall():void};
   private portrait?: PortraitView;
   private scenario?: SemanticScenarioView;
@@ -223,6 +224,7 @@ export class VeynrelHealthView extends ItemView {
   }
 
   async onClose(): Promise<void> {
+    this.batchRun?.dispose();this.batchRun=undefined;
     this.instructions?.dispose();this.instructions=undefined;
     this.portrait?.dispose(); this.portrait = undefined;
     this.scenario?.dispose(); this.scenario = undefined; this.scenarioEntry = undefined; this.semanticReturn = undefined;
@@ -322,6 +324,7 @@ export class VeynrelHealthView extends ItemView {
     if (normal && this.route.page === "portrait" && this.portrait && main.contains(this.portrait.element)) {
       this.portrait.updateProfile(state.preferences.profile); return;
     }
+    if (normal && this.route.page==="process" && this.batchRun && main.contains(this.batchRun.element)) return;
     if (normal && this.route.page==="instructions" && this.instructions && main.contains(this.instructions.element)) return;
     main.empty();
     const feedback = main.createDiv({ cls: "veynrel-workspace-message", attr: { "data-workspace-message": "true" } });
@@ -398,7 +401,16 @@ export class VeynrelHealthView extends ItemView {
         t("@followup.semantic.similar-action"), () => this.openSemanticEntry("similar"));
     } else if (normal && this.route.page === "process") {
       const route = this.route;
-      renderProcessing(surface, this.processingClusters, {
+      const history=this.tools.batchHistory;
+      if (this.batchRun) surface.appendChild(this.batchRun.element);
+      else renderProcessing(surface, this.processingClusters, {
+        history: history && {latest: ()=>history.latest(), open: id=>{
+          surface.empty();
+          this.batchRun=history.mount(surface,()=>{
+            this.batchRun?.dispose();this.batchRun=undefined;this.render();
+            this.contentEl.querySelector<HTMLElement>('[data-health-action="batch-history"]')?.focus();
+          },id);
+        }},
         atomization: () => { void this.launchTool("openAtomization", route, true); },
         batch: () => { void this.launchTool("openBatchProcessing", route); },
         mocs: () => { void this.launchTool("generateMocs", route); },
@@ -756,6 +768,7 @@ export class VeynrelHealthView extends ItemView {
     this.knowledgeConfirmation = undefined;
     this.connectSetup = undefined; this.connectConfirmation = undefined; this.connectResult = undefined;
     this.scopeAcknowledged = acknowledgeScope; this.pendingTool = undefined; this.shellState.menuOpen = false;
+    this.batchRun?.dispose();this.batchRun=undefined;
     if (this.route.page==="instructions" && route.page!=="instructions"){this.instructions?.dispose();this.instructions=undefined;}
     if (this.route.page === "portrait" && route.page !== "portrait") { this.portrait?.dispose(); this.portrait = undefined; }
     this.toolSelection = route.page === "tools" && this.route.page === "portrait" ? { selected: "tools-portrait" } : {};

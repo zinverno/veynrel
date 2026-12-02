@@ -38,15 +38,20 @@ export async function backupAndReplaceNote(
   guard?: () => void,
 ): Promise<void> {
   guard?.();
+  await storeNoteBackup(vault.adapter, originalPath, original, backupFolder);
+  await replaceNoteIfUnchanged(vault, file, originalPath, original, replacement, guard);
+}
+
+export async function storeNoteBackup(adapter: Pick<DataAdapter, "exists" | "mkdir" | "write">,
+  originalPath: string, original: string, backupFolder: string): Promise<void> {
   const backupPath = normalizePath(`${backupFolder}/${originalPath}`);
   // Hidden backups are not visible to Vault's file cache; use its adapter.
   let parent = "";
   for (const segment of backupPath.split("/").slice(0, -1)) {
     parent = parent ? `${parent}/${segment}` : segment;
-    if (!(await vault.adapter.exists(parent))) await vault.adapter.mkdir(parent);
+    if (!(await adapter.exists(parent))) await adapter.mkdir(parent);
   }
   // A failed backup must stop the write, including collisions and disk errors.
-  if (await vault.adapter.exists(backupPath)) throw new Error("A backup already exists; no note was changed.");
-  await vault.adapter.write(backupPath, original);
-  await replaceNoteIfUnchanged(vault, file, originalPath, original, replacement, guard);
+  if (await adapter.exists(backupPath)) throw new Error("A backup already exists; no note was changed.");
+  await adapter.write(backupPath, original);
 }

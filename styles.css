@@ -3789,3 +3789,41 @@
   .veynrel-instructions[data-detail=true] .vi-catalog,.veynrel-instructions[data-detail=false] .vi-detail { display:none; }
 }
 .veynrel-instructions .vi-tabs button[aria-pressed=true] { border-bottom:2px solid var(--interactive-accent); }
+
+/* Durable Batch views inherit the workspace surface and theme. */
+.modal.veynrel-batch-modal { width: min(940px, 94vw); max-width: 100%; }
+.veynrel-batch-modal .modal-content { min-width: 0; overflow-wrap: anywhere; }
+.rb-body { display: grid; gap: var(--size-4-3); padding-top: var(--size-4-2); }
+.rb-body h3, .rb-panel h3 { margin: 0; font-size: var(--font-ui-medium); }
+.rb-body small, .rb-panel small { color: var(--text-muted); }
+.rb-panel { min-width: 0; border: 1px solid var(--background-modifier-border); background: var(--background-secondary); border-radius: var(--radius-m); padding: var(--size-4-3); }
+.veynrel-processing > .rb-panel { margin-block: var(--size-4-4); }
+.rb-bar,.rb-row,.rb-body button,.rb-back { display: flex; align-items: center; gap: var(--size-4-2); }
+.rb-bar { flex-wrap: wrap; justify-content: space-between; }
+.rb-body button { width: fit-content; max-width: 100%; white-space: normal; height: auto; min-height: var(--input-height); }
+.rb-body button svg,.rb-back svg { width: var(--icon-s); height: var(--icon-s); }
+.rb-row { justify-content: space-between; padding: var(--size-4-2) 0; border-bottom: 1px solid var(--background-modifier-border); }
+.rb-row > :first-child { flex: 1; min-width: 0; }
+.rb-row > input:first-child { flex: none; }
+.rb-progress { display: flex; gap: 1px; overflow: hidden; height: var(--size-2-2); margin-block-start: var(--size-4-2); border-radius: var(--radius-s); }
+.rb-progress > span { flex: var(--rb-count) 1 0; }
+.rb-progress-done { background: var(--interactive-accent); }
+.rb-progress-pending { background: var(--background-modifier-border-hover); }
+.rb-progress-local { background: var(--color-blue); }
+.rb-progress-review { background: var(--color-orange); }
+.rb-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: var(--size-4-3); }
+.rb-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(130px,100%),1fr)); gap: var(--size-4-2); }
+.rb-metrics strong,.rb-digest { display: block; }
+.rb-metrics strong { margin-top: var(--size-4-2); font-size: var(--font-ui-large); }
+.rb-preview { max-height: 36vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rb-error { color: var(--text-error); }
+.modal.veynrel-batch-modal, .veynrel-batch-workspace { container-type:inline-size; }
+.veynrel-batch-workspace { max-width:1100px; margin-inline:auto; overflow-wrap:anywhere; }
+.veynrel-batch-workspace > h2 { margin-block:var(--size-4-3); }
+@container (max-width: 580px) {
+  .rb-grid { grid-template-columns: 1fr; }
+  .rb-row { flex-wrap: wrap; }
+  .rb-row > :first-child { flex-basis: 100%; }
+  .rb-row > input:first-child { flex-basis:auto; }
+  .rb-body input[type=search] { max-width:100%; }
+}
