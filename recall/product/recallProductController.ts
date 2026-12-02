@@ -1,6 +1,6 @@
 import type { RecallScope } from "../domain/topics";
 import { isStudyTag } from "../domain/topics";
-import { isRecallPath } from "../domain/identity";
+import { createRecallCandidate, isRecallPath } from "../domain/identity";
 import type { RecallCard } from "../domain/card";
 import type { RecallService } from "../services/recallService";
 import { RECALL_RATINGS } from "../scheduler/types";
@@ -99,6 +99,18 @@ export class RecallProductController implements RecallProductPort {
       await this.updateLoadState();
       return "failed";
     } finally { this.ingestions--; this.notify(); }
+  }
+
+  async containsCards(path: string, ids: readonly string[]): Promise<boolean> {
+    await this.initialize();
+    if (this.disposed || this.loadState !== "ready" || !ids.length) return false;
+    if(ids.every(id=>{
+      const card=this.service?.getCard(id);return card?.state==="active" && card.path===path;
+    }))return true;
+    // A rename keeps the scheduler's original identity anchor.
+    const current=new Set(this.service?.listCards({path,state:"active"}).map(card=>
+      createRecallCandidate({...card,sourceKey:path}).id));
+    return ids.every(id=>current.has(id));
   }
 
   async refreshCards(): Promise<void> {

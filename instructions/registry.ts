@@ -5,7 +5,7 @@ import {
 } from "../utils/knowledgeScope";
 export { instructionPath } from "../utils/knowledgeScope";
 import type { App, Plugin, TFile } from "obsidian";
-import { currentLanguage } from "../i18n";
+import { currentLanguage, languageRevision } from "../i18n";
 import type { LanguageModelSettingsSnapshot } from "../deep/product/languageModelSettingsPort";
 interface RegistrySettings extends LanguageModelSettingsSnapshot {
   recallPrompt?: string;
@@ -273,7 +273,7 @@ export class PromptRegistry {
         ? JSON.stringify(languageModelSettingsSnapshot(this.settings()))
         : undefined;
     const revision = this.epochs.get(id) ?? 0,
-      lang = currentLanguage(),
+      locale = languageRevision(), lang = currentLanguage(),
       binding = this.binding(id),
       stamp = JSON.stringify(binding);
     const current = () =>
@@ -284,7 +284,7 @@ export class PromptRegistry {
           signature ===
             JSON.stringify(languageModelSettingsSnapshot(this.settings())))) &&
       (this.epochs.get(id) ?? 0) === revision &&
-      currentLanguage() === lang &&
+      languageRevision() === locale && currentLanguage() === lang &&
       JSON.stringify(this.binding(id)) === stamp;
     const assert = () => {
       if (!current()) throw stale();

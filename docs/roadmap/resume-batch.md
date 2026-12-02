@@ -32,3 +32,9 @@ complete resumable interrupted folder run. These are distinct responsibilities.
 
 R05.2 changes neither Legacy Batch nor Recall data. The implementation unit and
 its dependencies must be assigned explicitly before release acceptance.
+
+## Resume Batch implementation after #163
+
+The new Batch coordinator implements this deferred requirement for the six transformation presets, custom tasks, bulk Recall and explicit card supplementation. Bulk Audit and both existing commands share it. The history screen reads private plugin data. Historical Markdown reports retain their original meaning. See the [durability and recovery contract](../product-ux/resume-batch/contract.md) and [design research](../product-ux/resume-batch/mobbin-research.md).
+
+Provider billing can remain unknown after interruption. A replacement path, unresolved editor buffer, damaged journal or unverified backup requires inspection. Stored results and note backups contain private content. This increment leaves public version 2.4.0 and the earlier Studio, Community and semantic performance decisions in place. Owner review, merge and release remain separate decisions.

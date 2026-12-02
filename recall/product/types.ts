@@ -37,6 +37,7 @@ export interface RecallProductSnapshot {
 export interface RecallProductPort {
   initialize(): Promise<void>;
   getSnapshot(): RecallProductSnapshot;
+  containsCards?(path: string, ids: readonly string[]): Promise<boolean>;
   refreshCards(): Promise<void>;
   refreshNote(path: string): Promise<"updated" | "blocked" | "failed">;
   setScope?(scope: RecallScope): void;

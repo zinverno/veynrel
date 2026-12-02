@@ -1,5 +1,5 @@
 import { BATCH_PRESETS } from "../constants";
-import { currentLanguage, t } from "../i18n";
+import { currentLanguage, localLabel, t } from "../i18n";
 import { relationshipPrompt } from "../consolidation/relationshipPrompt";
 import { tagSystemPrompt } from "../consolidation/tagAnalyzer";
 import { RAG_SYSTEM_PROMPT } from "../rag/ragPrompt";
@@ -40,8 +40,7 @@ export const workflowIds = [
 ] as const;
 export type Workflow = (typeof workflowIds)[number];
 export type Roles = { system: string; user: string };
-export const label = (ru: string, en: string) =>
-  currentLanguage() === "ru" ? ru : en;
+export const label = localLabel;
 const names: Partial<Record<Workflow, [string, string]>> = {
   style: ["Улучшить стиль", "Improve style"],
   recall: ["Карточки Recall", "Recall cards"],
