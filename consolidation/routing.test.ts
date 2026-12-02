@@ -1,3 +1,4 @@
+import routeCases from "../scripts/native/fixtures/organization/expected/route-cases.json";
 import { describe, expect, it, vi } from "vitest";
 import { readFileSync, statSync } from "node:fs";
 import type { App } from "obsidian";
@@ -58,9 +59,7 @@ type Example = RouteInput & {
     folder?: string;
   };
 };
-const examples: Example[] = JSON.parse(
-  readFileSync(new URL("expected/route-cases.json", root), "utf8"),
-);
+const examples: Example[] = routeCases;
 const input = { typeId: "idea", projectId: "Atlas", title: "A" };
 describe("R09.1 authority and route resolution", () => {
   it.each(examples)("$case", (sample) => {
