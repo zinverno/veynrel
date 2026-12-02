@@ -26,9 +26,9 @@ export function sampleRequest(
   const task =
       currentLanguage() === "en" ? "Explain the example." : "Объясни пример.",
     path = "Example.md";
+  if (id === "dataview") return editRoles(id, "", material, instruction);
   if (
     id === "style" ||
-    id === "dataview" ||
     id.startsWith("editor-") ||
     id.startsWith("quick-") ||
     id.startsWith("batch-")
@@ -110,6 +110,13 @@ export function sampleRequest(
       },
       currentLanguage(),
     ).user;
+  } else if (id === "audit") {
+    user = stageMessages.audit(
+      1,
+      0,
+      1,
+      "NAME | PATH | TAGS | LINKS\n" + material + " | " + path + " |  | 0\n",
+    );
   } else if (id === "moc") user = stageMessages.moc(material, [path]);
   else if (id === "deep-map") user = stageMessages.map(material, 1);
   else if (id === "deep-cluster")

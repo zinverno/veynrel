@@ -11,6 +11,8 @@ import {
   group,
   label as l,
   semanticText,
+  stateName,
+  outputFormat,
   title,
   workflowIds,
   type Workflow,
@@ -22,12 +24,6 @@ import { sampleRequest } from "./preview";
 type Tab = "edit" | "diff" | "preview";
 type Draft = { ticket: PromptTicket; text: string };
 const draftsByLeaf = new WeakMap<object, Map<Workflow, Draft>>();
-const stateName = (kind?: string) =>
-  kind === "file"
-    ? l("Markdown-файл", "Markdown file")
-    : kind === "local"
-      ? l("Локальная", "Local")
-      : l("Встроенная", "Built-in");
 function button(
   parent: HTMLElement,
   name: string,
@@ -608,29 +604,16 @@ export class InstructionView {
             ).open(),
           "reset",
         );
-      const rules = detail.createEl("details", { cls: "vi-rules" });
-      rules.createEl("summary", {
-        text: l("Неизменяемые условия операции", "Fixed execution rules"),
-      });
-      const system = defaultSystem(this.id),
-        prefix = semanticText(this.id);
-      rules.createEl("pre", {
-        text:
-          (prefix && system.startsWith(prefix)
-            ? system.slice(prefix.length).trim()
-            : system) ||
-          l(
-            "Роли и проверка результата заданы инструментом.",
-            "The tool controls roles and validates the result.",
-          ),
-      });
     } else if (this.tab === "diff") {
+      if (bad && !draft) return;
       const changes = lineDiff(semanticText(this.id), text);
       content.createEl("h3", {
         text: l("Сравнение со встроенной", "Compare with built-in"),
       });
       content.createEl("small", {
-        text: `+ ${changes.filter((c) => c.kind === "add").length}   − ${changes.filter((c) => c.kind === "remove").length}`,
+        text: changes.every((row) => row.kind === "same")
+          ? l("Различий нет", "No differences")
+          : `+ ${changes.filter((c) => c.kind === "add").length}   − ${changes.filter((c) => c.kind === "remove").length}`,
       });
       const panes = content.createDiv({ cls: "vi-diff" });
       for (const side of ["before", "after"] as const) {
@@ -654,7 +637,10 @@ export class InstructionView {
       }
     } else if (!bad || draft) {
       content.createEl("h3", {
-        text: l("Пример итогового запроса", "Example request"),
+        text: l(
+          "Предпросмотр без запроса к модели",
+          "Local request preview · no model call",
+        ),
       });
       content.createEl("small", {
         text: draft
@@ -664,7 +650,15 @@ export class InstructionView {
               "Active instruction · local example",
             ),
       });
-      const example = content.createEl("input", {
+      const sampleLabel = content.createEl("label", {
+        text:
+          this.id === "dataview"
+            ? l("Пример задачи", "Sample task")
+            : this.id === "audit"
+              ? l("Пример названия заметки", "Sample note title")
+              : l("Пример материала", "Sample material"),
+      });
+      const example = sampleLabel.createEl("input", {
         attr: { "aria-label": l("Пример материала", "Sample material") },
       });
       example.value = this.sample;
@@ -687,6 +681,28 @@ export class InstructionView {
         show();
       };
       show();
+      content.createEl("small", {
+        text:
+          l("Формат ответа", "Response format") + " · " + outputFormat(this.id),
+      });
+    }
+    if (this.tab === "edit" || this.tab === "preview") {
+      const rules = detail.createEl("details", { cls: "vi-rules" });
+      rules.createEl("summary", {
+        text: l("Неизменяемые условия операции", "Fixed execution rules"),
+      });
+      const system = defaultSystem(this.id),
+        prefix = semanticText(this.id);
+      rules.createEl("pre", {
+        text:
+          (prefix && system.startsWith(prefix)
+            ? system.slice(prefix.length).trim()
+            : system) ||
+          l(
+            "Роли и проверка результата заданы инструментом.",
+            "The tool controls roles and validates the result.",
+          ),
+      });
     }
   }
 }

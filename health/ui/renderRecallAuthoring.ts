@@ -21,6 +21,7 @@ export function renderRecallAuthoring(parent: HTMLElement, snapshot: RecallAutho
     ? { tabindex: "-1", "data-recall-authoring-confirmation": "true" } : {} });
   if (snapshot.sourcePath) section.createEl("p", { text: snapshot.sourcePath, cls: "veynrel-recall-source" });
   if (snapshot.state === "confirming") {
+    if(snapshot.instructionSource) section.createEl("p",{text:snapshot.instructionSource});
     if (snapshot.options && actions.configureOptions) {
       const options = snapshot.options, form = section.createDiv({ cls: "veynrel-recall-filters" });
       const field = (key: "count" | "tag" | "goal", label: string, choices?: [string, string][]) => {

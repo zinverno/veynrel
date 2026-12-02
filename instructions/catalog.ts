@@ -80,6 +80,41 @@ export function group(id: Workflow): string {
     return label("Инструменты", "Tools");
   return label("Редактор", "Editor");
 }
+export const stateName = (kind?: string) =>
+  kind === "file"
+    ? label("Markdown-файл", "Markdown file")
+    : kind === "local"
+      ? label("Локальная", "Local")
+      : label("Встроенная", "Built-in");
+
+export function sourceLabel(binding?: { kind: string; path?: string }): string {
+  return (
+    label("Инструкция", "Instruction") +
+    " · " +
+    stateName(binding?.kind) +
+    (binding?.path ? " · " + binding.path : "")
+  );
+}
+export function outputFormat(id: Workflow): string {
+  if (id === "recall")
+    return label("Карточки вопрос::ответ", "Question::answer cards");
+  if (id === "dataview") return label("Запрос Dataview", "Dataview query");
+  if (
+    [
+      "atomize",
+      "pair",
+      "taxonomy",
+      "deep-map",
+      "deep-cluster",
+      "deep-merge",
+      "deep-single",
+    ].includes(id)
+  )
+    return "JSON";
+  if (id === "ask")
+    return label("Ответ с цитатами [S1…Sn]", "Answer with [S1…Sn] citations");
+  return label("Текст / Markdown", "Text / Markdown");
+}
 export function defaultSystem(id: Workflow): string {
   switch (id) {
     case "style":

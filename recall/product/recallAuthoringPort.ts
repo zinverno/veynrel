@@ -10,6 +10,7 @@ export interface RecallAuthoringSnapshot {
   readonly state: "idle" | "confirming" | "generating" | "ingesting" | "success" | "error";
   readonly configured: boolean;
   readonly sourcePath?: string;
+  readonly instructionSource?: string;
   readonly local: boolean;
   readonly providerLabel: string;
   readonly inputLimit: number;

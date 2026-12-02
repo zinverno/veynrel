@@ -1,4 +1,4 @@
-import { editRoles } from "../instructions/catalog";
+import { editRoles, sourceLabel } from "../instructions/catalog";
 import { type PromptTicket } from "../instructions/registry";
 import { callOpenRouter } from "../api";
 import { MAX_TOKENS_BATCH, STREAM_CONTEXT_MAX_CHARS } from "../constants";
@@ -27,6 +27,7 @@ export class StyleSession {
       this.reason = "settings"; this.state = "conflict"; this.abort.abort(); changed();
     });
   }
+  get instructionSource(): string { return sourceLabel(this.ticket?.binding); }
   private valid(): boolean {
     if (!this.source.current()) { this.reason = "source"; return false; }
     if (JSON.stringify(this.settings) !== JSON.stringify(this.port.get()) || validateLanguageModelSettings(this.settings)) { this.reason = "settings"; return false; }

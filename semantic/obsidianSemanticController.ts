@@ -883,8 +883,8 @@ export class ObsidianSemanticController {
         generation = runtime.getStats().vectorGeneration;
       });
       indexed = new Set(original.map(item => item.path));
-      const allowed = (path: string) => !instructionPath(this.plugin.app.vault,path) && indexed.has(path) &&
-        !instructionPath(this.plugin.app.vault,path) && !!this.plugin.app.vault.getMarkdownFiles().find(file => file.path === path);
+      const allowed = (path: string) => !instructionPath(this.plugin.app.vault, path) && indexed.has(path) &&
+        this.plugin.app.vault.getMarkdownFiles().some(file => file.path === path);
       const baseline = (): RefinedSearchUpdate => ({
         results: original.filter(item => allowed(item.path)).slice(0, RERANK_LIMITS.results), stage: "semantic",
       });

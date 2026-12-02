@@ -1,6 +1,6 @@
 import { t } from "./i18n";
 import { registryFor, instructionPath, type PromptTicket } from "./instructions/registry";
-import { systemWith } from "./instructions/catalog";
+import { sourceLabel, systemWith } from "./instructions/catalog";
 import { insertRecallInEditor } from "./recallEditor";
 import { DEFAULT_GENERATION_OPTIONS, MAX_FLASHCARD_INPUT_LENGTH, RecallGenerationError } from "./recall/authoring";
 import type { RecallGenerationOptions } from "./recall/authoring";
@@ -87,6 +87,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
     // A completed result belongs to its source, including when the user switched notes while it was pending.
     const result = sourcePath === this.operationPath ? this.result : undefined;
     return { state: this.result && !result ? "idle" : this.state, configured: this.configured(), sourcePath,
+      instructionSource: this.confirmation?.prompt ? sourceLabel(this.confirmation.prompt.binding) : undefined,
       local: provider === "ollama", providerLabel: PROVIDER_PROFILES[provider]?.label ?? "",
       inputLimit: MAX_FLASHCARD_INPUT_LENGTH, options: { ...this.options }, prompt: this.prompts?.get(),
       tags: this.recall.getSnapshot().facets?.tags,

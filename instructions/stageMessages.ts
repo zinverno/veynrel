@@ -2,6 +2,13 @@ import { t } from "../i18n";
 
 /** Actual owner-provided substitutions. Instruction text is never interpolated here. */
 export const stageMessages = {
+  audit(total: number, withTags: number, orphans: number, snapshot: string) {
+    const state =
+      withTags < total * 0.2
+        ? t(t("ХАОС (нужна первичная структура)"))
+        : t(t("ЕСТЬ СТРУКТУРА (нужна оптимизация)"));
+    return t("@audit_prompt", { total, withTags, orphans, state, snapshot });
+  },
   map(payload: string, n: number, language?: "en" | "ru") {
     return t("@map_user", { payload, n }, language);
   },

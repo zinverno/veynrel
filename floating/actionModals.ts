@@ -28,6 +28,7 @@ export class StyleModal extends Modal {
       healthButton(this.contentEl, t("@recall.authoring.configure"), () => { this.close(); this.setup(); }, "float-settings");
       healthButton(this.contentEl, t("@health.cancel"), () => this.close(), "float-cancel");
     } else if (s.state === "consent") {
+      this.contentEl.createEl("p", {text:s.instructionSource});
       const url = new URL(s.settings.baseUrl);
       this.contentEl.createEl("p", { text: `${s.settings.provider} · ${s.settings.model} · ${url.origin}${url.pathname}` });
       this.contentEl.createEl("p", { text: t("@floating.style-consent") });

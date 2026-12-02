@@ -20,6 +20,8 @@ import {
   safeFolder,
   validateText,
 } from "./files";
+import { sampleRequest } from "./preview";
+import { stageMessages } from "./stageMessages";
 import { lineDiff } from "./diff";
 import { defaultSystem, editRoles, semanticText, workflowIds } from "./catalog";
 vi.mock("obsidian", () => ({ getLanguage: () => "en" }));
@@ -299,4 +301,20 @@ it.each([
       .map((r) => r.line)
       .join("\n"),
   ).toBe(b);
+});
+
+it("uses the owner’s audit snapshot and the chosen Dataview task in the preview", () => {
+  setLanguage("en");
+  const material = "Synthetic document";
+  expect(sampleRequest("audit", material).user).toBe(
+    stageMessages.audit(
+      1,
+      0,
+      1,
+      "NAME | PATH | TAGS | LINKS\nSynthetic document | Example.md |  | 0\n",
+    ),
+  );
+  expect(sampleRequest("dataview", material)).toEqual(
+    editRoles("dataview", "", material),
+  );
 });

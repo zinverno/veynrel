@@ -1414,7 +1414,6 @@ export default class AIHubPlugin extends Plugin {
         snapshot.slice(0, VAULT_SNAPSHOT_MAX_CHARS) + "\n... [обрезано]";
     }
 
-    const isChaos = stats.withTags < stats.total * 0.2;
     const topFolders = Object.entries(stats.folderDistribution)
       .sort((a, b) => b[1] - a[1])
       .slice(0, 10);
@@ -1422,17 +1421,7 @@ export default class AIHubPlugin extends Plugin {
       .sort((a, b) => b[1] - a[1])
       .slice(0, 20);
 
-    const stateStr = isChaos
-      ? tr(tr("ХАОС (нужна первичная структура)"))
-      : tr(tr("ЕСТЬ СТРУКТУРА (нужна оптимизация)"));
-    const auditPrompt = tr("@audit_prompt", {
-      total: stats.total,
-      withTags: stats.withTags,
-      orphans: stats.orphaned,
-      state: stateStr,
-      snapshot,
-    });
-
+    const auditPrompt = stageMessages.audit(stats.total, stats.withTags, stats.orphaned, snapshot);
     await this.generateFinalReport(auditPrompt, stats, topFolders, topTags, ticket);
   }
 
