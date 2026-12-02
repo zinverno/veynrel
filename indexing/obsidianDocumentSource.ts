@@ -1,3 +1,4 @@
+import { instructionPath } from "../utils/knowledgeScope";
 import { TFile } from "obsidian";
 import type { CachedMetadata, TAbstractFile } from "obsidian";
 import { IndexingSourceError } from "./errors";
@@ -37,7 +38,7 @@ export class ObsidianMarkdownDocumentSource
 
   async readAll(): Promise<IndexDocumentInput[]> {
     const files = [...this.app.vault.getMarkdownFiles()]
-      .filter((file) => isMarkdownPath(file.path))
+      .filter((file) => isMarkdownPath(file.path) && !instructionPath(this.app.vault,file.path))
       .sort((left, right) => compareStrings(left.path, right.path));
     return this.readFiles(files);
   }
@@ -55,7 +56,7 @@ export class ObsidianMarkdownDocumentSource
     for (const path of uniquePaths) {
       const abstractFile = this.app.vault.getAbstractFileByPath?.(path);
       const file = abstractFile ?? filesByPath.get(path) ?? null;
-      if (!file || !isMarkdownTFile(file)) {
+      if (!file || !isMarkdownTFile(file) || instructionPath(this.app.vault,path)) {
         missingPaths.push(path);
         continue;
       }

@@ -53,7 +53,7 @@ describe("Recall consumes the unchanged legacy flashcard producer", () => {
     expect(menu).toMatch(/\.setTitle\(tr\("Флешкарты"\)\)[\s\S]*?this\.generateFlashcardsForNote\(file\)/u);
     expect(method("runBatchProcessing")).toMatch(/if \(append\)[\s\S]*?this\.buildFlashcardsContent\(content, generationPrompt, generationSettings\)/u);
     expect(readFileSync("constants.ts", "utf8")).toMatch(/title: "Флешкарты",[\s\S]*?prompt: "@flashcards_prompt",\s*append: true/u);
-    expect(main).toContain("this.plugin.runBatchProcessing(files, prompt, append)");
+    expect(main).toContain("this.plugin.runBatchProcessing(files,prompt,append,ticket)");
     expect(method("generateFlashcardsForNote")).toContain('this.recallAuthoring?.generateForNote(file)');
     expect(method("onload")).toContain('this.buildFlashcardsContent(content, prompt ?? tr("@flashcards_prompt")');
     expect(method("runBatchProcessing")).toContain('this.recallAuthoring?.ingestNote(path)');
@@ -77,7 +77,7 @@ describe("Recall consumes the unchanged legacy flashcard producer", () => {
     class BatchProgressModal { isCancelled = false; open() {} close() {} logPending() {} logSuccess() {} update() {} logError() {} }
     const code = `class Producer { ${method("runBatchProcessing")} }\nnew Producer()`;
     const producer = runInNewContext(ts.transpileModule(code, { compilerOptions: { target: ts.ScriptTarget.ES2020 } }).outputText,
-      { backupAndReplaceNote, resolveFlashcardNote: (_app: unknown, path: string) => files.find((file) => file.path === path),
+      { registryFor:()=>undefined,instructionPath:()=>false,backupAndReplaceNote, resolveFlashcardNote: (_app: unknown, path: string) => files.find((file) => file.path === path),
         normalizePath: (path: string) => path, Notice: class {}, BatchProgressModal, BATCH_DELAY_MS: 0,
         window: { crypto: { randomUUID: () => "fixture" }, setTimeout: (callback: () => void) => { callback(); } },
         tr: (key: string, values: unknown) => `${key} ${JSON.stringify(values ?? {})}` }) as {

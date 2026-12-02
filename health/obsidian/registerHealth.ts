@@ -1,3 +1,4 @@
+import { instructionPath } from "../../utils/knowledgeScope";
 import { parseYaml } from "obsidian";
 import { ConnectionRulesModal } from "./connectionRulesModal";
 import { createConnectionRules } from "./connectionRules";
@@ -33,7 +34,7 @@ export function registerHealth(plugin: Plugin, tools: VeynrelToolsPort, preferen
   createAuthoring?: (recall: RecallProductPort) => RecallAuthoringPort, connect?: ConnectPort, neighborhood?: SemanticNeighborhoodPort, globalMap?: SemanticGlobalMapPort, pairReview?: PairReviewPort,
   createTags?: (paths: readonly string[]) => WorkbenchTagsPort): void {
   const rules = createConnectionRules(plugin);
-  const recall = createObsidianRecallProduct(plugin.app, plugin.manifest.id, (path) => openHealthNote(plugin.app, path), parseYaml);
+  const recall = createObsidianRecallProduct(plugin.app, plugin.manifest.id, (path) => openHealthNote(plugin.app, path), parseYaml,path=>instructionPath(plugin.app.vault,path));
   const authoring = createAuthoring?.(recall);
   const topology = createObsidianVaultTopology(plugin.app);
   const createComparison = (map: SemanticGlobalMapPort): ConnectionComparisonController => new ConnectionComparisonController(map, topology);
@@ -62,6 +63,11 @@ export function registerHealth(plugin: Plugin, tools: VeynrelToolsPort, preferen
   };
   plugin.addRibbonIcon("activity", t("@health.title"), open);
   plugin.addCommand({ id: "veynrel-open-health", name: t("@health.command"), callback: open });
+  plugin.addCommand({ id: "veynrel-open-instructions", name: t("@polish.catalog.instructions"), callback: async () => {
+    await open();
+    const view = plugin.app.workspace.getLeavesOfType(VEYNREL_HEALTH_VIEW_TYPE)[0]?.view;
+    if (view instanceof VeynrelHealthView) view.openInstructions();
+  } });
   plugin.addCommand({ id: "veynrel-open-portrait", name: t("@polish.catalog.portrait"), callback: async () => {
     await open();
     const view = plugin.app.workspace.getLeavesOfType(VEYNREL_HEALTH_VIEW_TYPE)[0]?.view;

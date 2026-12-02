@@ -1,3 +1,5 @@
+import { type PromptRegistry, type PromptTicket } from "../instructions/registry";
+import { systemWith } from "../instructions/catalog";
 import { buildChatBody } from "../api";
 import { PROVIDER_PROFILES } from "../constants";
 import { currentLanguage } from "../i18n";
@@ -12,6 +14,7 @@ import type { TaxonomyProfilePort } from "./taxonomyProfile";
 import type { TaxonomyInventory } from "./taxonomyScan";
 
 export interface TagRecommendationDependencies {
+  registry?: PromptRegistry;
   allowed?(): boolean;
   settings: Pick<LanguageModelSettingsPort, "get" | "subscribe">;
   profile: Pick<TaxonomyProfilePort, "get" | "subscribe">;
@@ -34,6 +37,7 @@ export class TagRecommendationSession {
   path = "";
   hasDispatched = false;
   onChange: () => void = () => {};
+  private prompt?: PromptTicket;
   private generation = 0;
   private closed = false;
   private request?: AbortController;
@@ -44,6 +48,7 @@ export class TagRecommendationSession {
     this.observedStamp = this.settingsStamp();
     const changed = () => { const stamp = this.settingsStamp(); if (stamp !== this.observedStamp) { this.observedStamp = stamp; this.invalidate(); } };
     this.unsubscribe = [deps.settings.subscribe(changed), deps.profile.subscribe(changed)];
+    if (deps.registry) this.unsubscribe.push(deps.registry.subscribe(id => { if(id==="taxonomy" && this.prompt)this.invalidate(); }));
   }
   get busy(): boolean { return this.view.stage === "preparing" || this.view.stage === "running"; }
   select(path: string): void { if (this.closed || this.path === path) return; this.path = path; this.clear("idle"); }
@@ -52,7 +57,7 @@ export class TagRecommendationSession {
   private stamp(): string { return JSON.stringify([this.deps.settings.get(), this.deps.profile.get(), this.deps.inventory(), this.deps.allowed?.()]); }
   private current(generation: number, stamp: string): boolean {
     if (this.closed || generation !== this.generation) return false;
-    if (stamp !== this.stamp()) { this.invalidate(); return false; }
+    if (this.prompt?.current() === false || stamp !== this.stamp()) { this.invalidate(); return false; }
     return true;
   }
   private publish(view: TagRecommendationView): void { if (!this.closed) { this.view = view; this.onChange(); } }
@@ -65,6 +70,7 @@ export class TagRecommendationSession {
   close(): void { this.closed = true; this.clear("idle"); this.view = { stage: "idle" }; this.unsubscribe.forEach(fn => fn()); this.onChange = () => {}; }
   async prepare(): Promise<void> {
     if (this.closed || this.busy) return;
+    this.prompt = this.deps.registry?.ticket("taxonomy");
     const generation = ++this.generation, stamp = this.stamp(), settings = { ...this.deps.settings.get() };
     this.prepared = undefined; this.publish({ stage: "preparing" });
     try {
@@ -77,6 +83,8 @@ export class TagRecommendationSession {
       const note = await this.deps.read(this.path);
       if (!this.current(generation, stamp)) return;
       const analysis = prepareTagAnalysis({ content: note.content, profile, tags: inventory.tags.map(item => item.tag) }, currentLanguage());
+      analysis.system = systemWith("taxonomy",analysis.system,await this.prompt?.resolve());
+      if (!this.current(generation,stamp)) return;
       const body = JSON.stringify(buildChatBody(settings, analysis.system, analysis.user, TAG_OPTIONS));
       const bytes = new TextEncoder().encode(body).byteLength;
       if (bytes > TAG_LIMITS.requestBytes) throw new TagRecommendationError("tooLarge");

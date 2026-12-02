@@ -1,3 +1,4 @@
+import { instructionPath } from "../../utils/knowledgeScope";
 import { getAllTags, MarkdownView, TFile, type App, type EventRef, type TAbstractFile } from "obsidian";
 import { isVaultPath } from "../domain/validation";
 import { defaultLocalVaultScope } from "../analyzers/local/localVaultSource";
@@ -47,6 +48,7 @@ export class ObsidianPortraitSource implements PortraitSource {
       .filter(Boolean);
     for (const file of vault.getMarkdownFiles().sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0))) {
       const path = file.path;
+      if (instructionPath(vault,path)) continue;
       if (options.folder && !path.startsWith(options.folder + "/")) continue;
       const cache = metadataCache.getFileCache(file),
         fm = cache?.frontmatter;

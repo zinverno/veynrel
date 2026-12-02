@@ -3750,3 +3750,42 @@
   .veynrel-health-view .veynrel-portrait-nav button { font-size: var(--font-ui-smaller); padding-inline: var(--size-2-2); }
   .veynrel-health-view .veynrel-portrait-metrics .veynrel-portrait-card { padding: var(--size-4-3); }
 }
+
+/* Workflow instruction manager. All layout responds to the owning workspace pane. */
+.veynrel-instructions { container-type:inline-size; width:100%; min-width:0; color:var(--text-normal); }
+.veynrel-instructions h1 { margin:.3em 0; }
+.veynrel-instructions .vi-sub,.veynrel-instructions small { color:var(--text-muted); }
+.veynrel-instructions .vi-grid { display:grid; grid-template-columns:minmax(178px,23%) minmax(0,1fr); gap:18px; align-items:start; }
+.veynrel-instructions .vi-catalog,.veynrel-instructions .vi-panel,.veynrel-instructions .vi-rules { padding:14px; border:1px solid var(--background-modifier-border); border-radius:var(--radius-m); background:var(--background-secondary); min-width:0; }
+.veynrel-instructions .vi-catalog input,.veynrel-instructions .vi-panel input { width:100%; margin:.7em 0; }
+.veynrel-instructions .vi-list { overflow:auto; max-height:58vh; }
+.veynrel-instructions .vi-list button { width:100%; display:flex; text-align:start; justify-content:start; align-items:center; gap:9px; height:auto; padding:7px; color:var(--text-normal); }
+.veynrel-instructions button { white-space:normal; }
+.veynrel-instructions .vi-list button,.veynrel-instructions .vi-tabs button { background:transparent; box-shadow:none; }
+.veynrel-instructions .vi-list button[aria-pressed=true],.veynrel-instructions .vi-tabs button[aria-pressed=true] { background:var(--background-modifier-active-hover); color:var(--text-accent); }
+.veynrel-instructions .vi-list small,.veynrel-instructions .vi-source code { display:block; }
+.veynrel-instructions .vi-list h4,.veynrel-instructions .vi-panel h4 { color:var(--text-muted); font-weight:500; margin:1em 0 .4em; }
+.veynrel-instructions .vi-tabs,.veynrel-instructions .vi-title,.veynrel-instructions .vi-row { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+.veynrel-instructions .vi-tabs { border-bottom:1px solid var(--background-modifier-border); padding-bottom:6px; margin-bottom:12px; }
+.veynrel-instructions .vi-title h2,.veynrel-instructions .vi-row h3 { margin:.4em 0; flex:1; }
+.veynrel-instructions .vi-content { display:grid; grid-template-columns:minmax(0,2.4fr) minmax(132px,1fr); gap:12px; }
+.veynrel-instructions .vi-panel pre,.veynrel-instructions .vi-rules pre,.veynrel-instructions textarea { white-space:pre-wrap; overflow-wrap:anywhere; font-family:var(--font-monospace); background:var(--background-primary); padding:12px; font-size:var(--font-smaller); border-radius:var(--radius-s); }
+.veynrel-instructions .vi-content pre,.veynrel-instructions textarea { min-height:12em; max-height:42vh; overflow:auto; }
+.veynrel-instructions textarea { width:100%; resize:vertical; }
+.veynrel-instructions .vi-source { display:flex; flex-direction:column; align-items:flex-start; gap:.7em; overflow-wrap:anywhere; }
+.veynrel-instructions .vi-source h3,.veynrel-instructions .vi-panel h3 { margin-top:0; }
+.veynrel-instructions .vi-rules { margin-top:12px; }
+.veynrel-instructions .vi-diff { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.veynrel-instructions .vi-diff pre { margin:0; padding:3px; }
+.veynrel-instructions .vi-add { color:var(--text-success); }
+.veynrel-instructions .vi-remove,.veynrel-instructions .vi-message { color:var(--text-error); }
+.veynrel-instructions .vi-mobile { display:none; }
+@container (max-width:780px) {
+  .veynrel-instructions .vi-content { grid-template-columns:minmax(0,1fr); }
+}
+@container (max-width:580px) {
+  .veynrel-instructions .vi-grid,.veynrel-instructions .vi-diff { grid-template-columns:minmax(0,1fr); }
+  .veynrel-instructions .vi-mobile { display:inline-flex; }
+  .veynrel-instructions[data-detail=true] .vi-catalog,.veynrel-instructions[data-detail=false] .vi-detail { display:none; }
+}
+.veynrel-instructions .vi-tabs button[aria-pressed=true] { border-bottom:2px solid var(--interactive-accent); }

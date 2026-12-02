@@ -117,6 +117,7 @@ export class VeynrelHealthView extends ItemView {
   private restoreRouteContext?: string;
   private areaIndex?: VaultScopeIndex;
   private workbench?: ReviewListView;
+  private instructions?:{element:HTMLElement;dispose():void;selectRecall():void};
   private portrait?: PortraitView;
   private scenario?: SemanticScenarioView;
   private scenarioEntry?: SemanticEntry;
@@ -220,6 +221,7 @@ export class VeynrelHealthView extends ItemView {
   }
 
   async onClose(): Promise<void> {
+    this.instructions?.dispose();this.instructions=undefined;
     this.portrait?.dispose(); this.portrait = undefined;
     this.scenario?.dispose(); this.scenario = undefined; this.scenarioEntry = undefined; this.semanticReturn = undefined;
     this.workbench?.dispose(); this.workbench = undefined; this.shellMain = undefined;
@@ -318,6 +320,7 @@ export class VeynrelHealthView extends ItemView {
     if (normal && this.route.page === "portrait" && this.portrait && main.contains(this.portrait.element)) {
       this.portrait.updateProfile(state.preferences.profile); return;
     }
+    if (normal && this.route.page==="instructions" && this.instructions && main.contains(this.instructions.element)) return;
     main.empty();
     const feedback = main.createDiv({ cls: "veynrel-workspace-message", attr: { "data-workspace-message": "true" } });
     const surface = main.createDiv({ cls: enteringPage ? "veynrel-health-page-enter" : "" });
@@ -429,6 +432,8 @@ export class VeynrelHealthView extends ItemView {
       this.cleanupTopology = renderTopology(surface, this.topology, this.topologyView, {
         back: () => this.navigate({ page: "discover" }), openNote: (path) => { void this.openNote(path); },
       });
+    } else if (normal && this.route.page==="instructions") {
+      if(this.instructions)surface.appendChild(this.instructions.element);else this.instructions=this.tools.mountInstructions?.(surface,this.leaf);
     } else if (normal && this.route.page === "portrait") {
       if (!this.portrait) this.portrait = new PortraitView(this.app, surface, this.contentEl, scope, state.preferences.profile,
         () => (this.scenarioRevision === this.scopeRevision ? this.scenario?.data.semantic : undefined) ?? this.globalMap, () => this.navigate({ page: "semantic" }), () => this.tools.portraitRegistryPath?.());
@@ -467,6 +472,7 @@ export class VeynrelHealthView extends ItemView {
         const author = this.authoring;
         renderRecallAuthoring(surface, authoring, {
           configureOptions: options => author.configure?.(options),
+          openEditor:()=>this.openInstructions(true),
           savePrompt: prompt => { void author.savePrompt?.(prompt).then(() => this.render()).catch(() => { new Notice(t("@recall.authoring.invalid-options")); }); },
           request: () => { this.focusDestination = "recall-authoring"; author.requestGeneration(); },
           generate: () => { void author.generate(); }, cancel: () => author.cancelConfirmation(),
@@ -705,6 +711,7 @@ export class VeynrelHealthView extends ItemView {
   }
 
   /** Transient product navigation only; never persisted and never starts analysis. */
+  openInstructions(recall=false):void { this.navigate({page:"instructions"});if(recall)this.instructions?.selectRecall(); }
   openPortrait(): void { this.navigate({ page: "portrait" }); }
   openReviewVault(): void { this.navigate({ page: "discover" }); }
 
@@ -746,6 +753,7 @@ export class VeynrelHealthView extends ItemView {
     this.knowledgeConfirmation = undefined;
     this.connectSetup = undefined; this.connectConfirmation = undefined; this.connectResult = undefined;
     this.scopeAcknowledged = acknowledgeScope; this.pendingTool = undefined; this.shellState.menuOpen = false;
+    if (this.route.page==="instructions" && route.page!=="instructions"){this.instructions?.dispose();this.instructions=undefined;}
     if (this.route.page === "portrait" && route.page !== "portrait") { this.portrait?.dispose(); this.portrait = undefined; }
     this.toolSelection = route.page === "tools" && this.route.page === "portrait" ? { selected: "tools-portrait" } : {};
     this.route = route; this.expandedPaths = context?.paths ?? false; this.expandedSnooze = context?.snooze ?? false;

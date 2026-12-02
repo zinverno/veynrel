@@ -1,3 +1,4 @@
+import { registryFor, instructionPath } from "../instructions/registry";
 import { createReviewFacts } from "../consolidation/obsidianReviewFacts";
 import type { SafeApplyService } from "../consolidation/safeApply";
 import type { GlobalSemanticAnalysis, GlobalSemanticOptions, SemanticFocusAnalysis } from "./globalSemanticMap";
@@ -387,7 +388,7 @@ export class ObsidianSemanticController {
     this.streamLanguageModel =
       dependencies.streamLanguageModel ?? streamOpenRouter;
     this.ragService = new RagService((question) =>
-      this.materializeRagContext(question),
+      this.materializeRagContext(question), () => registryFor(this.plugin.app),
     );
     this.resetStorage = dependencies.resetStorage ?? resetSemanticStorage;
     this.probeIndex = dependencies.probeIndex ?? probeSemanticIndex;
@@ -467,14 +468,14 @@ export class ObsidianSemanticController {
       this.plugin.app.vault.on("create", (file) => {
         this.invalidateOverlapSources(file.path);
         this.invalidateRerankSources();
-        if (isMarkdownTFile(file)) this.autoSync.upsert(file.path);
+        if (isMarkdownTFile(file) && !instructionPath(this.plugin.app.vault,file.path)) this.autoSync.upsert(file.path);
       }),
     );
     this.plugin.registerEvent(
       this.plugin.app.vault.on("modify", (file) => {
         this.invalidateOverlapSources(file.path);
         this.invalidateRerankSources();
-        if (isMarkdownTFile(file)) this.autoSync.upsert(file.path);
+        if (isMarkdownTFile(file) && !instructionPath(this.plugin.app.vault,file.path)) this.autoSync.upsert(file.path);
       }),
     );
     this.plugin.registerEvent(
@@ -802,7 +803,7 @@ export class ObsidianSemanticController {
         if (!current()) throw new DecisionsError("stale");
         const runtime = await this.runtimeForDiscovery();
         const indexed = new Set(await runtime.listIndexedPaths());
-        const allowed = (path: string) => indexed.has(path) && this.plugin.app.vault.getMarkdownFiles().some(file => file.path === path);
+        const allowed = (path: string) => !instructionPath(this.plugin.app.vault,path) && indexed.has(path) && this.plugin.app.vault.getMarkdownFiles().some(file => file.path === path);
         if (!current() || !runtime.prepareOverlapPair) throw new DecisionsError("stale");
         return runtime.prepareOverlapPair(selected, current, allowed);
       }),
@@ -882,8 +883,8 @@ export class ObsidianSemanticController {
         generation = runtime.getStats().vectorGeneration;
       });
       indexed = new Set(original.map(item => item.path));
-      const allowed = (path: string) => indexed.has(path) &&
-        !!this.plugin.app.vault.getMarkdownFiles().find(file => file.path === path);
+      const allowed = (path: string) => !instructionPath(this.plugin.app.vault,path) && indexed.has(path) &&
+        !instructionPath(this.plugin.app.vault,path) && !!this.plugin.app.vault.getMarkdownFiles().find(file => file.path === path);
       const baseline = (): RefinedSearchUpdate => ({
         results: original.filter(item => allowed(item.path)).slice(0, RERANK_LIMITS.results), stage: "semantic",
       });
@@ -952,7 +953,7 @@ export class ObsidianSemanticController {
         );
       }
       capture?.(runtime);
-      return runtime.search(query, { limit, matchesPerDocument: 3 });
+      return (await runtime.search(query, { limit, matchesPerDocument: 3 })).filter(hit=>!instructionPath(this.plugin.app.vault,hit.path));
     });
   }
 
@@ -1330,8 +1331,8 @@ export class ObsidianSemanticController {
     file: TAbstractFile,
     oldPath: string,
   ): void {
-    const oldWasMarkdown = isMarkdownPath(oldPath);
-    const newIsMarkdown = isMarkdownTFile(file);
+    const oldWasMarkdown = isMarkdownPath(oldPath) && !instructionPath(this.plugin.app.vault,oldPath);
+    const newIsMarkdown = isMarkdownTFile(file) && !instructionPath(this.plugin.app.vault,file.path);
     if (oldWasMarkdown && newIsMarkdown) {
       const origin = this.pendingCompanionRenames.get(oldPath) ?? oldPath;
       this.pendingCompanionRenames.delete(oldPath);
@@ -1348,7 +1349,8 @@ export class ObsidianSemanticController {
   private materializeRagContext(question: string): Promise<RagContext> {
     return this.barrier.withShared(async () => {
       const runtime = await this.runtimeForDiscovery();
-      const context = await runtime.buildRagContext(question);
+      const initial = await runtime.buildRagContext(question);
+      const context = {...initial,sources:initial.sources.filter(source=>!instructionPath(this.plugin.app.vault,source.path))};
       this.updateReadyStatus(runtime);
       return context;
     });

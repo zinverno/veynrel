@@ -21,3 +21,7 @@ Open **Veynrel → Overview** for Vault Check, semantic exploration, Tools, Bulk
 Synthetic vault in real Obsidian; counts describe this fixture only. Model demonstrations elsewhere use controlled responses, not a quality benchmark.
 
 [Help](Troubleshooting.md) · [Contributing](Contributing.md) · [Release notes](../releases/2.4.0.md)
+
+## R08 · Workflow instructions (development)
+
+In the development build, open **Tools → Instructions** to edit a workflow, compare it with its built-in instruction, preview System and User messages locally, or link a saved Markdown file. The public release is 2.4.0.

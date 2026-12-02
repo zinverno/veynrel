@@ -1,3 +1,4 @@
+import { instructionPath } from "./utils/knowledgeScope";
 import { App, Modal, TFile, TFolder, normalizePath, setIcon } from "obsidian";
 import type { ClusterRecord } from "./noteIndex";
 import type { AIHubSettings } from "./settings";
@@ -8,7 +9,7 @@ import { healthButton } from "./health/ui/renderHealthHome";
 
 /** Read only: capture the inputs and existing destination files before asking permission. */
 export async function prepareMocs(app: App, clusters: ClusterRecord[], settings: AIHubSettings) {
-  const copied = clusters.map(c => ({ ...c, filePaths: [...(c.filePaths ?? [])] }));
+  const copied = clusters.filter(c=>!(c.filePaths??[]).some(path=>instructionPath(app.vault,path))).map(c => ({ ...c, filePaths: [...(c.filePaths ?? [])] }));
   const folder = normalizePath(settings.mocFolder.replace(/\/+$/, "") || "MOCs");
   const model = languageModelSettingsSnapshot(settings);
   const requests = copied.filter(c => !(c.description ?? "").trim()).length;

@@ -1,3 +1,4 @@
+import { instructionPath } from "../utils/knowledgeScope";
 import { includesScope } from "../health/workspace/vaultScope";
 import type { WorkspaceScope } from "../health/workspace/vaultScope";
 import { OrganizationCollector } from "./organizationAudit";
@@ -45,7 +46,7 @@ export async function scanTaxonomy(app: App, excluded: string[], signal: AbortSi
       cleanup.push(() => app.metadataCache.offref(changedRef), () => app.metadataCache.offref(resolvedRef));
     }
     // Obsidian owns enumeration; all subsequent processing yields between bounded batches.
-    const files = app.vault.getMarkdownFiles().filter(file => !organizationScope || includesScope(organizationScope, file.path));
+    const files = app.vault.getMarkdownFiles().filter(file => !instructionPath(app.vault,file.path) && (!organizationScope || includesScope(organizationScope, file.path)));
     if (organization) files.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
     if (organizationScope?.kind === "folder" && (organizationScope.missing || !isCanonicalMarkdownPath(organizationScope.path + "/_.md") ||
       !app.vault.getAllFolders().some(folder => folder.path === organizationScope.path))) {

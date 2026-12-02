@@ -1,3 +1,6 @@
+import { openHealthView, VEYNREL_HEALTH_VIEW_TYPE } from "../health/obsidian/openHealthView";
+import type { VeynrelHealthView } from "../health/ui/VeynrelHealthView";
+import { registryFor } from "../instructions/registry";
 import { Modal, setIcon, type App } from "obsidian";
 import { t } from "../i18n";
 import { healthButton } from "../health/ui/renderHealthHome";
@@ -12,7 +15,7 @@ export class StyleModal extends Modal {
   private live = false;
   private readonly session: StyleSession;
   constructor(app: App, source: EditorSource, settings: LanguageModelSettingsPort, private readonly origin: HTMLElement, private readonly setup: () => void) {
-    super(app); this.session = new StyleSession(source, settings, undefined, () => this.render());
+    super(app); this.session = new StyleSession(source, settings, undefined, () => this.render(), registryFor(app)?.ticket("style"));
   }
   onOpen(): void { this.live = true; this.modalEl.addClass("veynrel-floating-style"); this.render(); }
   private render(): void {
@@ -98,6 +101,7 @@ export class FloatingRecallModal extends Modal {
     const ownsSource = () => this.live && handoff !== undefined && this.author.ownsCapturedSource(handoff);
     if (snapshot.state === "confirming" ? ownsSource() : !snapshot.configured) renderRecallAuthoring(this.contentEl, snapshot, {
       configureOptions: options => { if (ownsSource()) this.author.configure(options); },
+      openEditor:()=>{this.close();void openHealthView(this.app.workspace).then(()=>{(this.app.workspace.getLeavesOfType(VEYNREL_HEALTH_VIEW_TYPE)[0]?.view as VeynrelHealthView)?.openInstructions(true);});},
       savePrompt: prompt => { if (ownsSource()) void this.author.savePrompt(prompt); },
       request: () => {}, generate: () => { if (ownsSource()) void this.author.generate(); }, cancel: () => this.close(), configure: () => { this.close(); this.setup(); },
     });

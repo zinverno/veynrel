@@ -1,3 +1,4 @@
+import { instructionPath } from "../utils/knowledgeScope";
 import { TFile } from "obsidian";
 import type { App } from "obsidian";
 import { isCanonicalMarkdownPath } from "../chunking/reconstructChunks";
@@ -14,7 +15,7 @@ export interface SavedNote {
 export async function readSavedNote(app: App, path: string): Promise<
   ({ state: "ready" } & SavedNote) | { path: string; state: "missing" | "changed" | "error" }
 > {
-  if (!isCanonicalMarkdownPath(path)) return { path, state: "missing" };
+  if (!isCanonicalMarkdownPath(path) || instructionPath(app.vault,path)) return { path, state: "missing" };
   try {
     const file = app.vault.getFileByPath(path);
     if (!(file instanceof TFile) || file.path !== path) return { path, state: "missing" };

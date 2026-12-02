@@ -167,7 +167,7 @@ it("preserves baseline controls except the verified release and native markup fi
   delete sharedCallbacks["method:display"];
   expect(Object.fromEntries(Object.entries(callbacks).filter(([key]) => !key.startsWith("rerank.") && !key.startsWith("decisions.") && !key.startsWith("floatingActions.") && !["method:hide", "method:rerankSettingsChanged", "method:decisionsSettingsChanged"].includes(key)))).toEqual({ ...sharedCallbacks, ...releaseSafety,
     // Optional confirmed taxonomy profile and R04 registry selection/decisions; defaults and controls stay frozen.
-    AIHubSettings: "d2e24668e6b8a545c943777229348d367d4745a952b48178cfaaa00a8f5b8870",
+    AIHubSettings: "b37cdf428054c4dce130be547d1123def1037d737358417abfed9eb7eb4eb5c8",
     // UI consolidation: native headings/buttons and the existing free-model translation; durable callbacks stay frozen.
     // Obsidian 1.13 displays slider values inline and uses setDestructive for the existing index actions.
     "temperature": "f216296bbba91c0b894ab03bfd0f57af817a48a4b0823ff941604855f44b02a7",

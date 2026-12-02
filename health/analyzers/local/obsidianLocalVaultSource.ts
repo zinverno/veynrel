@@ -1,3 +1,4 @@
+import { instructionPath } from "../../../utils/knowledgeScope";
 import { parseLinktext } from "obsidian";
 import type { MetadataCache, TFile, Vault } from "obsidian";
 import { compareStrings, isText, isTimestamp, isVaultPath } from "../../domain/validation";
@@ -57,6 +58,7 @@ export class ObsidianLocalVaultSource implements LocalVaultSource, LocalVaultFre
     for (const file of files) {
       throwIfAborted(signal);
       const { path, basename } = file;
+      if (instructionPath(this.app.vault,path)) continue;
       if (!/\.md$/iu.test(path) || !scope.includes(path) || (this.additionalScope && !this.additionalScope.includes(path))) continue;
       if (!isVaultPath(path) || !isText(basename, 4096) || !isTimestamp(file.stat.mtime) || paths.has(path)) {
         noteListComplete = false;

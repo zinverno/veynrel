@@ -1,7 +1,7 @@
 import { t } from "../../i18n";
 import type { VeynrelToolAction } from "../toolsPort";
 
-export type CatalogPage = "recall" | "discover" | "connect" | "health" | "process" | "semantic" | "portrait";
+export type CatalogPage = "recall" | "discover" | "connect" | "health" | "process" | "semantic" | "portrait" | "instructions";
 interface CatalogItem { key: string; title: string; summary: string; description: string; effect: string; material: string; model?: string; icon: string; action?: VeynrelToolAction; page?: CatalogPage }
 export function toolsViewModel() {
   const tool = (id: VeynrelToolAction, icon: string, effect: string): CatalogItem => ({ key: `tool-${id}`, action: id, icon, material: t(`@followup.material.${id}`),
@@ -15,7 +15,7 @@ export function toolsViewModel() {
   return {
     title: t("@workspace.tools"), description: t("@polish.catalog.description"),
     groups: [
-      { title: t("@polish.group.process"), tools: [page("process", "layers", "preview"), tool("openAtomization", "git-fork", "preview"), tool("generateMocs", "network", "write")] },
+      { title: t("@polish.group.process"), tools: [page("process", "layers", "preview"), page("instructions","sliders-horizontal","instructions"), tool("openAtomization", "git-fork", "preview"), tool("generateMocs", "network", "write")] },
       { title: t("@polish.group.explore"), tools: [tool("openDeepAudit", "scan-text", "audit"), tool("openAskVault", "messages-square", "model"), page("discover", "search", "index"), page("portrait", "chart-no-axes-column", "portrait")] },
       { title: t("@polish.group.check"), tools: [page("health", "list-checks", "local"), tool("runLegacyVaultAudit", "chart-no-axes-combined", "write")] },
       { title: t("@polish.group.organize"), tools: [tool("openTagTaxonomy", "tags", "local"), tool("openOperationHistory", "history", "journal"), page("connect", "plug", "proposals"), page("recall", "gallery-vertical-end", "cards")] },

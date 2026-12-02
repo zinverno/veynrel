@@ -1,3 +1,4 @@
+import { instructionPath } from "../../utils/knowledgeScope";
 import type { Vault } from "obsidian";
 import type { Finding } from "../domain/finding";
 
@@ -62,7 +63,7 @@ export class VaultScopeIndex {
   }
   dispose(): void { this.disposed = true; this.refs.forEach(ref => this.vault.offref(ref)); }
   private refresh(): void {
-    this.snapshot = scopeSnapshot(this.vault.getMarkdownFiles().map(file => file.path), this.vault.getAllFolders().map(folder => folder.path));
+    this.snapshot = scopeSnapshot(this.vault.getMarkdownFiles().filter(file=>!instructionPath(this.vault,file.path)).map(file => file.path), this.vault.getAllFolders().filter(folder=>!instructionPath(this.vault,folder.path)).map(folder => folder.path));
     const selection = this.selection;
     if (selection.kind === "folder" && !this.snapshot.folders.some(folder => folder.path === selection.path)) this.selection = { ...selection, missing: true };
   }
