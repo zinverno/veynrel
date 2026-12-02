@@ -62,6 +62,11 @@ export function registerHealth(plugin: Plugin, tools: VeynrelToolsPort, preferen
   };
   plugin.addRibbonIcon("activity", t("@health.title"), open);
   plugin.addCommand({ id: "veynrel-open-health", name: t("@health.command"), callback: open });
+  plugin.addCommand({ id: "veynrel-open-portrait", name: t("@polish.catalog.portrait"), callback: async () => {
+    await open();
+    const view = plugin.app.workspace.getLeavesOfType(VEYNREL_HEALTH_VIEW_TYPE)[0]?.view;
+    if (view instanceof VeynrelHealthView) view.openPortrait();
+  } });
   plugin.addCommand({ id: "veynrel-review-vault", name: t("@review.title"), callback: () => {
     void open().then(() => {
       const view = plugin.app.workspace.getLeavesOfType(VEYNREL_HEALTH_VIEW_TYPE)[0]?.view;

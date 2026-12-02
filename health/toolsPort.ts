@@ -10,6 +10,7 @@ export interface VeynrelToolsPort {
   openSettings?(): void;
   openDeepAudit(): Promise<void>;
   generateMocs(): Promise<void>;
+  portraitRegistryPath?(): string | null | undefined;
   savedMocClusterCount?(): Promise<number>;
   openBatchProcessing(): void;
   runLegacyVaultAudit(): Promise<void>;
@@ -19,4 +20,4 @@ export interface VeynrelToolsPort {
   openLocalNoteRepair?(path: string): void;
 }
 
-export type VeynrelToolAction = Exclude<keyof VeynrelToolsPort, "savedMocClusterCount" | "openLocalTag" | "openLocalNoteRepair" | "openLocalLink" | "openStudioNote" | "openSettings">;
+export type VeynrelToolAction = Exclude<keyof VeynrelToolsPort, "portraitRegistryPath" | "savedMocClusterCount" | "openLocalTag" | "openLocalNoteRepair" | "openLocalLink" | "openStudioNote" | "openSettings">;

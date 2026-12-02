@@ -14,26 +14,39 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { assertNativeRoot, launchObsidian, nativeEndpoint } from './session.mjs';
 
+const portrait = process.argv[5] === 'portrait';
 const noteCount = semanticFloating && process.argv[3] === "cap" ? 502 : 154;
 assert([154,502,1000,5000,10000].includes(noteCount));
 const root = process.argv[2], phase = process.argv[3] ?? 'baseline', build = process.argv[4] ?? fileURLToPath(new URL('../../', import.meta.url));
 assertNativeRoot(root); assert(!fs.existsSync(root));
 const vault = `${root}/vault`, pluginDir = `${vault}/.obsidian/plugins/ai-knowledge-hub`;
 fs.mkdirSync(pluginDir, { recursive: true }); fs.mkdirSync(`${root}/profile`); fs.mkdirSync(`${root}/frames`);
-const originals = { 'Source.md': '# Synthetic source\n\nTwo facts stay unchanged. Два факта сохранены.\n\n## Flashcards\n\nWhat links notes?::Ideas and references\n', 'Other.md': '# Synthetic second note\n\n[[Source]]\n' };
+let originals = { 'Source.md': '# Synthetic source\n\nTwo facts stay unchanged. Два факта сохранены.\n\n## Flashcards\n\nWhat links notes?::Ideas and references\n', 'Other.md': '# Synthetic second note\n\n[[Source]]\n' };
 for(let i=2;i<noteCount;i++) originals[`Note-${i}.md`]=`# Synthetic material ${i}\n\nDistinct explanation ${i} about ${['containers','databases','architecture','learning'][i%4]}.\n\n[[${i%7===0?'Missing-'+i:'Source'}]]\n`;
 if(followup) originals['Long source — '+ 'material and references '.repeat(6) + '.md'] = '# Long synthetic source\n\n[[Missing target with a deliberately long explanation about relationships and organisation across many different notes]]\n';
-for (const [name, text] of Object.entries(originals)) fs.writeFileSync(`${vault}/${name}`, text);
+if (portrait && phase !== "families") originals = (await import('./portrait-fixture.mjs')).portraitNotes(phase);
+for (const [name, text] of Object.entries(originals)) {
+  fs.mkdirSync(`${vault}/${name.substring(0,name.lastIndexOf('/')+1)}`, {recursive:true});
+  fs.writeFileSync(`${vault}/${name}`, text);
+}
+if (portrait && phase==='edges') fs.writeFileSync(vault+'/.obsidian/templates.json',JSON.stringify({folder:'Custom Templates'}));
 fs.writeFileSync(`${vault}/.obsidian/community-plugins.json`, '["ai-knowledge-hub"]');
 fs.writeFileSync(`${vault}/.obsidian/app.json`, '{"checkForUpdates":false}');
 fs.writeFileSync(`${root}/profile/obsidian.json`, JSON.stringify({ updateDisabled: true, vaults: { smoke: { path: vault, open: true, ts: Date.now() } } }));
-fs.writeFileSync(`${pluginDir}/data.json`, JSON.stringify({ language: 'en', apiKey: '', provider: 'ollama', baseUrl: 'http://127.0.0.1:1/v1', model: 'unused', semanticAutoSyncSuspended: true, semantic: { enabled: false }, decisions: { enabled: false }, companion: { enabled: false }, health: { onboardingCompleted: false, profileChosen: false } }));
+if (!(portrait && phase === 'fresh')) fs.writeFileSync(`${pluginDir}/data.json`, JSON.stringify({ language: 'en', apiKey: '', provider: 'ollama', baseUrl: 'http://127.0.0.1:1/v1', model: 'unused', semanticAutoSyncSuspended: true, semantic: { enabled: false }, decisions: { enabled: false }, companion: { enabled: false }, health: { onboardingCompleted: false, profileChosen: false } }));
 const sha = value => createHash('sha256').update(value).digest('hex');
 const source = { commit: spawnSync('git',['rev-parse','HEAD'],{cwd:build,encoding:'utf8'}).stdout.trim(), diffSha256: sha(spawnSync('git',['diff','HEAD','--','*.ts','*.mjs','*.py','styles.css'],{cwd:build,encoding:'utf8'}).stdout) };
 const baselineReceipt=fs.existsSync(`${build}/source-receipt.json`)?JSON.parse(fs.readFileSync(`${build}/source-receipt.json`,'utf8')):undefined;
-const report = { source: baselineReceipt ? {...baselineReceipt.source, provenance:'pinned baseline assets', originalReceipt:baselineReceipt.nativeBaseline+'/report.json'} : source, scenario: (semanticFloating?'semantic-floating-':followup?'followup-':'visual-')+phase, checks: [], exceptions: [], actions: [], screenshots: [], assets: {}, externalRequests: [], recording: null };
-report.harnessHashes = Object.fromEntries(['visual.mjs','visual-journey.mjs','followup.mjs','followup-journey.mjs','overview-fixture.ts','session.mjs','run.py',...(semanticFloating?['semantic-floating.mjs','semantic-floating-journey.mjs','floating-actions-journey.mjs','semantic-limits-journey.mjs','semantic-state-journey.mjs','floating-source-journey.mjs']:[])].map(name=>[name,sha(fs.readFileSync(new URL(name,import.meta.url)))]));
+const report = { source: baselineReceipt ? {...baselineReceipt.source, provenance:'pinned baseline assets', originalReceipt:baselineReceipt.nativeBaseline+'/report.json'} : source, scenario: (portrait?'portrait-':semanticFloating?'semantic-floating-':followup?'followup-':'visual-')+phase, checks: [], exceptions: [], actions: [], screenshots: [], assets: {}, externalRequests: [], recording: null };
+report.harnessHashes = Object.fromEntries(['visual.mjs','visual-journey.mjs','followup.mjs','followup-journey.mjs','overview-fixture.ts','session.mjs','run.py',...(portrait?['portrait.mjs','portrait-journey.mjs','portrait-fixture.mjs']:[]),...(semanticFloating?['semantic-floating.mjs','semantic-floating-journey.mjs','floating-actions-journey.mjs','semantic-limits-journey.mjs','semantic-state-journey.mjs','floating-source-journey.mjs']:[])].map(name=>[name,sha(fs.readFileSync(new URL(name,import.meta.url)))]));
 for (const name of ['main.js', 'styles.css', 'manifest.json']) { const bytes = fs.readFileSync(`${build}/${name}`); fs.writeFileSync(`${pluginDir}/${name}`, bytes); report.assets[name] = sha(bytes); if(baselineReceipt)assert.equal(report.assets[name],baselineReceipt.assets[name]); }
+if (portrait && phase === 'upgrade') {
+  const expected = {'main.js':'71315bb01e5c0b004656b3a81ee622150f5bd656f63618ff7b5b153d1d05652d','styles.css':'8a3830bc7fd836989e233055c8d30351ee6ea393f9612795115884c11d37b945','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'};
+  for(const [name,hash] of Object.entries(expected)) {
+    const asset=fs.readFileSync(process.env.UX_PUBLISHED_ASSETS+'/'+name);assert.equal(sha(asset),hash);fs.writeFileSync(pluginDir+'/'+name,asset);
+  }
+  report.upgrade={published:'2.4.0',assets:expected};
+}
 if(process.env.UX_THEME_DIR){
   const theme=JSON.parse(fs.readFileSync(`${process.env.UX_THEME_DIR}/manifest.json`,'utf8'));assert.equal(theme.name,'Minimal');
   const dir=`${vault}/.obsidian/themes/Minimal`;fs.mkdirSync(dir,{recursive:true});
@@ -77,10 +90,12 @@ const server = createServer(async (req,res) => {
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const providerUrl=`http://127.0.0.1:${server.address().port}`;
+if (!portrait || phase === 'families') {
 await bundle({entryPoints:[fileURLToPath(new URL('./overview-fixture.ts',import.meta.url))],bundle:true,platform:'node',format:'cjs',outfile:`${root}/fixture.cjs`,plugins:[{name:"fixture-host",setup(b){b.onResolve({filter:/^obsidian$/},()=>({path:"obsidian",namespace:"fixture"}));b.onLoad({filter:/.*/,namespace:"fixture"},()=>({contents:'export const getLanguage=()=>"en";'}));}}]});
-const index=await createRequire(import.meta.url)(`${root}/fixture.cjs`).overviewIndex(originals,providerUrl,semanticFloating);
+const index=await createRequire(import.meta.url)(`${root}/fixture.cjs`).overviewIndex(originals,providerUrl,semanticFloating || portrait);
 fs.mkdirSync(`${pluginDir}/semantic-index`);
 for(const [name,value]of index)fs.writeFileSync(`${pluginDir}/semantic-index/${name.split('/').pop()}`,typeof value==='string'?value:Buffer.from(value));
+}
 const pause = ms => new Promise(r => setTimeout(r, ms));
 let child = launchObsidian(root);
 const connections = [], frames = [];
@@ -141,6 +156,16 @@ try {
   await wait("!!app.commands.commands['ai-knowledge-hub:veynrel-open-health']");
   await main.ev("window.plugin=app.plugins.plugins['ai-knowledge-hub'];window.resizeTrace=[];window.addEventListener('resize',()=>resizeTrace.push({at:Date.now(),width:innerWidth,height:innerHeight}));void 0");
   report.versions = await main.ev('({obsidian:plugin.app.getVersion?.()??document.title.match(/Obsidian ([0-9.]+)/)?.[1],electron:process.versions.electron,chrome:process.versions.chrome,plugin:plugin.manifest.version})');
+  if (portrait && phase === 'upgrade') {
+    await pass('Published build loaded before upgrade',"!app.commands.commands['ai-knowledge-hub:veynrel-open-portrait']");
+    await main.ev("app.plugins.disablePlugin('ai-knowledge-hub')");
+    const previous=fs.readFileSync(pluginDir+'/data.json');report.upgrade.previousDataSha256=sha(previous);
+    for(const name of Object.keys(report.assets))fs.copyFileSync(build+'/'+name,pluginDir+'/'+name);
+    await main.ev("app.plugins.enablePlugin('ai-knowledge-hub')");await wait("!!app.commands.commands['ai-knowledge-hub:veynrel-open-portrait']");
+    assert.deepEqual(fs.readFileSync(pluginDir+'/data.json'),previous);
+    report.checks.push('Loading the upgrade preserves published synthetic settings bytes');
+    await main.ev("window.plugin=app.plugins.plugins['ai-knowledge-hub'];void 0");
+  }
   if(report.communityTheme)await pass('Actual installed Minimal theme is active',"app.customCss.theme==='Minimal'");
   await pass('Native frame applies only to the disposable host', "window.titlebarStyle==='native' && !window.frameDom");
   await main.ev("app.workspace.getLeaf(false).openFile(app.vault.getFileByPath('Source.md'),{state:{mode:'preview'}})");
@@ -152,7 +177,12 @@ try {
   await main.ev("app.commands.executeCommandById('ai-knowledge-hub:veynrel-open-health');void 0");
   await wait("!!app.workspace.getLeavesOfType('veynrel-health')[0]?.view.body");
   await main.ev("window.hv=app.workspace.getLeavesOfType('veynrel-health')[0].view;void 0");
-  await (semanticFloating ? runSemanticFloating : followup ? runFollowupUX : runVisualUX)({main,wait,pass,shot,focus,key,report,phase,connection,endpoint,pause,providerUrl,stopVideo,pendingReply});
+  await (portrait ? (await import('./portrait-journey.mjs')).runPortrait : semanticFloating ? runSemanticFloating : followup ? runFollowupUX : runVisualUX)({main,wait,pass,shot,focus,key,report,phase,connection,endpoint,pause,providerUrl,stopVideo,pendingReply});
+  if (portrait) {
+    assert.deepEqual(requests, [], 'Portrait made no provider request');
+    assert.deepEqual(report.externalRequests, [], 'No HTTP(S) requests in the native renderer');
+    report.checks.push('Zero provider requests and zero observed renderer HTTP(S) requests');
+  }
   report.dom=await main.ev('({elements:document.querySelectorAll(".veynrel-health-view *").length,findings:hv.controller.listFindings().length})');
   await stopVideo();
   if(semanticFloating&&['panel','full'].includes(phase)) {

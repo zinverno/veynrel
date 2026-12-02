@@ -183,6 +183,7 @@ export default class AIHubPlugin extends Plugin {
       },
       openDeepAudit: () => this.openAuditModeModal(),
       generateMocs: () => this.generateMOCsFromClusters(),
+      portraitRegistryPath: () => organizationPreferences(this.settings.organizationAudit).registryPath,
       savedMocClusterCount: async () => (await this.getIndex()).getClusters().length,
       openBatchProcessing: () => new BatchProcessModal(this.app, this).open(),
       runLegacyVaultAudit: () => this.runVaultAudit(),

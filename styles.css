@@ -3697,3 +3697,56 @@
 .veynrel-floating-recall .veynrel-recall-authoring > h2, .veynrel-floating-recall .veynrel-recall-authoring > .veynrel-recall-source { display: none; }
 .veynrel-floating-style details pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 30vh; overflow: auto; }
 .veynrel-semantic-scenario > .veynrel-connections > h2 { display: none; }
+
+/* Scoped to the native workspace leaf, including split panes and popouts. */
+.veynrel-health-view .veynrel-workspace[data-page="portrait"] .veynrel-topbar { inset-block-start: 18px; }
+.veynrel-portrait > button { justify-self: start; }
+.veynrel-portrait-metrics.veynrel-portrait-detail-counts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.veynrel-portrait { container-type: inline-size; display: grid; gap: var(--size-4-3); min-width: 0; color: var(--text-normal); }
+.veynrel-portrait h1, .veynrel-portrait h2, .veynrel-portrait h3, .veynrel-portrait p { margin: 0; }
+.veynrel-portrait h1 { font-size: var(--h1-size); line-height: 1.15; }
+.veynrel-portrait h3 { font-size: var(--font-ui-medium); }
+.veynrel-portrait small, .veynrel-portrait-muted, .veynrel-portrait-status { color: var(--text-muted); font-size: var(--font-ui-small); }
+.veynrel-portrait-top, .veynrel-portrait-controls, .veynrel-portrait-nav, .veynrel-portrait-pager, .veynrel-portrait-check { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-4-2); }
+.veynrel-portrait-top { justify-content: space-between; }
+.veynrel-portrait-nav { border-bottom: 1px solid var(--background-modifier-border); padding-bottom: var(--size-4-2); }
+.veynrel-portrait-nav button, .veynrel-portrait-card td button, .veynrel-portrait-group button, .veynrel-portrait-cloud button { box-shadow: none; background: transparent; height: auto; }
+.veynrel-portrait button[aria-pressed=true] { background: var(--background-modifier-hover); color: var(--text-normal); font-weight: var(--font-semibold); }
+.veynrel-portrait button:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 1px; }
+.veynrel-portrait-field { display: grid; gap: var(--size-2-1); min-width: 0; font-size: var(--font-ui-small); }
+.veynrel-portrait :is(input,select,textarea) { max-width: 100%; }
+.veynrel-portrait input[type=number] { width: 7em; }
+.veynrel-portrait-metrics, .veynrel-portrait-grid { display: grid; gap: var(--size-4-3); }
+.veynrel-portrait-metrics { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.veynrel-portrait-grid { grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); }
+.veynrel-portrait-card { display: grid; align-content: start; min-width: 0; overflow-wrap: anywhere; gap: var(--size-4-2); padding: var(--size-4-4); border: 1px solid var(--background-modifier-border); border-radius: var(--radius-l); background: var(--background-secondary); }
+.veynrel-portrait-card > strong { font-size: 1.8em; font-variant-numeric: tabular-nums; }
+.veynrel-portrait-card > button { justify-self: start; }
+.veynrel-portrait-icon { float: right; color: var(--text-faint); }
+.veynrel-portrait-cloud { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; align-items: baseline; min-height: 11em; gap: var(--size-2-2) var(--size-4-2); }
+.veynrel-portrait-cloud button { font-size: var(--portrait-size); white-space: normal; max-width: 100%; overflow-wrap: anywhere; font-weight: var(--font-semibold); color: var(--text-normal); line-height: 1.15; padding: var(--size-2-1); }
+.veynrel-portrait-cloud button:nth-child(3n) { color: var(--text-accent); }
+.veynrel-portrait table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--font-ui-small); }
+.veynrel-portrait :is(th,td) { padding: var(--size-2-2); text-align: end; border-bottom: 1px solid var(--background-modifier-border); }
+.veynrel-portrait :is(th,td):first-child { text-align: start; }
+.veynrel-portrait td button, .veynrel-portrait-group button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; padding-inline: 0; text-align: start; }
+.veynrel-portrait progress { display: block; width: 100%; height: 3px; accent-color: var(--text-accent); }
+.veynrel-portrait-group { display: flex; justify-content: space-between; align-items: baseline; gap: var(--size-4-2); }
+.veynrel-portrait-context { display: grid; gap: var(--size-4-1); border-top: 1px solid var(--background-modifier-border); padding-block: var(--size-4-2); }
+.veynrel-portrait-context button { justify-self: end; }
+.veynrel-portrait-context mark { color: var(--text-normal); background: var(--text-highlight-bg); }
+.veynrel-portrait-empty { min-height: 14em; text-align: center; justify-items: center; align-content: center; }
+@container (max-width: 640px) {
+  .veynrel-portrait-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .veynrel-portrait-grid { grid-template-columns: minmax(0,1fr); }
+}
+.veynrel-health-view .veynrel-portrait-top h1 { margin: 0 0 var(--size-4-1); }
+.veynrel-health-view .veynrel-portrait-nav button, .veynrel-health-view .veynrel-portrait :is(td,.veynrel-portrait-group) button { min-height: 0; padding-block: var(--size-2-2); }
+.veynrel-health-view .veynrel-portrait-cloud button { min-height: 0; padding: var(--size-2-1); }
+.veynrel-health-view .veynrel-portrait :is(small,.veynrel-portrait-muted) { font-size: var(--font-ui-smaller); }
+.veynrel-portrait-top > div:first-child { padding-inline-end: var(--size-4-3); }
+@container (max-width: 640px) {
+  .veynrel-health-view .veynrel-portrait-nav { gap: var(--size-2-1); }
+  .veynrel-health-view .veynrel-portrait-nav button { font-size: var(--font-ui-smaller); padding-inline: var(--size-2-2); }
+  .veynrel-health-view .veynrel-portrait-metrics .veynrel-portrait-card { padding: var(--size-4-3); }
+}
