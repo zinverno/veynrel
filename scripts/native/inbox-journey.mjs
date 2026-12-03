@@ -136,6 +136,7 @@ export async function runInbox({
     );
   };
   const manual = async (path, type, project, title) => {
+    await wait("!iv.working && !!document.querySelector("+q('[data-path="'+path+'"]')+")",main);
     await select(path);
     await click("manual");
     await vis("typeId");
@@ -170,6 +171,11 @@ export async function runInbox({
   assert.equal(requests.length, 0);
   assert.equal(report.inventory.folder, "00_Входящие");
   await picture("inbox");
+  if(phase.startsWith("apply-")){
+    await (await import("./organization-apply-journey.mjs")).runOrganizationApply({phase,ev,waitFor:expression=>wait(expression,main),picture,manual,click,select,restart,report,vault,paths,cases,requests,pluginDir,consent,agree});
+    assert.equal(requests.length,phase==="apply-ai"?1:0); assert.equal(sha(fs.readFileSync(binary)),initial);
+    return;
+  }
   if (phase === "full") {
     await wait(
       "iq.paths().length===14 && [...iq.inventory.rows.values()].every(r=>r.metadata)",
@@ -285,6 +291,8 @@ export async function runInbox({
     await ev("clearInterval(measure)");
     assert.equal(count(), 0);
     assert(res.selectedReads < 32);
+    res.organization = await ev("(async()=>{const path="+q(idea)+",s=iq.session();try{await iq.source(path,s);await iq.save(path,s,{typeId:'idea',projectId:'Atlas',title:'Scale fixture'})}finally{iq.release(s)}const at=performance.now(),reads=uxIO.pluginRead,r=iq.store.records.get(path),service=plugin.safeApply.organization,token=await service.review({label:path,read:async()=>({proposal:(await iq.prepareHandoff(path,r.revision)).proposal})},false,()=>true);service.discard(token);return {ms:performance.now()-at,selectedBodyReads:uxIO.pluginRead-reads}})()");
+    assert(res.organization.selectedBodyReads<32);assert.equal(count(),0);
     report.scale = res;
   } else if (phase === "faults") {
     const runFault = async (where) => {
@@ -436,6 +444,7 @@ export async function runInbox({
       "iq.inventory.folder==='00_Входящие'&&iq.paths().length===14",
     );
     assert(report.upgrade.retained["data.json"]);
+    if(phase==="upgrade-r093"){assert.equal(await ev("iq.store.records.get('00_Входящие/Telegram/Идея для Atlas.md')?.fields.title"),"Upgrade fixture");assert(Object.keys(report.upgrade.retained).some(k=>k.includes("inbox")));}
     await picture("after-upgrade");
   }
   report.inboxRequests = {

@@ -1,3 +1,5 @@
+import type { OrganizationApply } from "../organizationApply/service";
+import type { MultiOwner } from "./multiFileApply";
 import { RegistryApply } from "./registryApply";
 import type { RegistryJournal, RegistryEntry } from "./registryJournal";
 import type { RegistryPort } from "./obsidianRegistry";
@@ -166,10 +168,26 @@ export class SafeApplyService {
       }, history: () => this.historyJournals(),
     });
   }
-  dispose(): void { this.closed = true; this.tickets.clear(); this.resolutions.clear(); this.multi?.dispose(); this.merge?.dispose(); this.archive?.dispose(); this.bundle?.dispose(); this.group?.dispose(); this.emptyAtom?.dispose(); this.structuralArchive?.dispose(); this.localNote?.dispose(); this.registry?.dispose(); }
+  organization?: OrganizationApply;
+  attachOrganization(make: (gate: MultiOwner) => OrganizationApply) {
+    this.organization=make({
+      exclusive: work=>this.exclusive(work),
+      active: current=>this.active(current??(()=>true)),
+      blockers: async (paths, own) => {
+        const snapshot=await this.historyJournals();
+        for(const entry of snapshot.single){
+          if(entry.resolution || !entry.record || !paths.some(p=>p===entry.record!.sourcePath || p===entry.record!.targetPath))continue;
+          requireSafe(entry.marks.includes("undone") || entry.marks.includes("applied")&&!entry.marks.includes("undo_pending"),"storage");
+        }
+        await this.checkBlockers(paths,undefined,undefined,undefined,snapshot,undefined,undefined,undefined,undefined,undefined,undefined,own);
+      },
+    });
+  }
+  dispose(): void { this.closed = true; this.organization?.dispose(); this.tickets.clear(); this.resolutions.clear(); this.multi?.dispose(); this.merge?.dispose(); this.archive?.dispose(); this.bundle?.dispose(); this.group?.dispose(); this.emptyAtom?.dispose(); this.structuralArchive?.dispose(); this.localNote?.dispose(); this.registry?.dispose(); }
   discard(review: ApplyReview): void { this.tickets.delete(review); }
   discardResolution(review: ResolutionReview): void { this.resolutions.delete(review); }
-  private async checkBlockers(paths: readonly string[], ownMultiId?: string, ownMergeId?: string, ownArchiveId?: string, snapshot?: JournalSnapshot, ownBundleId?: string, ownGroupId?: string, ownEmptyAtomId?: string, ownStructuralArchiveId?: string, ownLocalNoteId?: string, ownRegistryId?: string): Promise<void> {
+  private async checkBlockers(paths: readonly string[], ownMultiId?: string, ownMergeId?: string, ownArchiveId?: string, snapshot?: JournalSnapshot, ownBundleId?: string, ownGroupId?: string, ownEmptyAtomId?: string, ownStructuralArchiveId?: string, ownLocalNoteId?: string, ownRegistryId?: string, ownOrganizationId?:string): Promise<void> {
+    await this.organization?.blockers(paths, ownOrganizationId);
     snapshot ??= await this.historyJournals();
     const blocked = (snapshot?.single ?? await this.journal.entries()).some(entry => !entry.resolution && entry.damaged &&
       (entry.scope === "global" || !entry.record || paths.includes(entry.record.sourcePath) || paths.includes(entry.record.targetPath)));
@@ -285,6 +303,7 @@ export class SafeApplyService {
       this.active(current);
       const entry = (await this.journal.entries()).find(item => item.id === id); requireSafe(entry, "conflict");
       const row = await this.inspect(entry); requireSafe(row.canResolve && row.record, "conflict");
+      await this.organization?.blockers([row.record.sourcePath,row.record.targetPath]);
       await this.archive?.blockers([row.record.sourcePath, row.record.targetPath]);
       await this.bundle?.blockers([row.record.sourcePath, row.record.targetPath]);
       await this.group?.blockers([row.record.sourcePath, row.record.targetPath]);
@@ -313,6 +332,7 @@ export class SafeApplyService {
         const saved = await this.port.read(record.sourcePath);
         requireSafe(saved && saved.file.stat.ctime === record.sourceCreated && sameSavedNote(saved, source), "conflict");
         this.port.guard(saved); this.active(current);
+        await this.organization?.blockers([record.sourcePath,record.targetPath]);
         await this.archive?.blockers([record.sourcePath, record.targetPath]);
         await this.bundle?.blockers([record.sourcePath, record.targetPath]);
         await this.group?.blockers([record.sourcePath, record.targetPath]);

@@ -43,10 +43,16 @@ export class OrganizationRegistry {
     try{const current=await this.read(path);return sameSavedNote(source,current) && this.path===path &&
       this.vaultRevision===generation && revision===this.revision;}catch{return false;}
   }
-  async resolve(input:RouteInput, revision=this.revision):Promise<RouteResult> {
+  async resolve(input:RouteInput, revision=this.revision, inPlace?:SavedNote):Promise<RouteResult> {
     if(!this.loaded || !this.path || revision!==this.revision)return {status:"stale",reason:"authority",revision:this.revision,ruleIds:[]};
     if(!await this.verifyRevision(revision))return {status:"stale",revision:this.revision,reason:"source-changed",ruleIds:[]};
-    return resolveRoute(this.definitions,this.revision,revision,input,routeFacts(this.app));
+    const facts=routeFacts(this.app);
+    if(inPlace){
+      const live=await readSavedNote(this.app,inPlace.path);
+      if(live.state!=="ready"||!sameSavedNote(live,inPlace)||facts.kind(live.path)!=="file")return {status:"stale",reason:"source-changed",revision,ruleIds:[]};
+      return resolveRoute(this.definitions,this.revision,revision,input,{kind:path=>path===live.path?"missing":facts.kind(path)});
+    }
+    return resolveRoute(this.definitions,this.revision,revision,input,facts);
   }
   constructor(private readonly app: App, readonly preferences: OrganizationPreferencesPort,
     private readonly legacy: () => TagTaxonomyProfile | null, private readonly profileChanged: () => void) {}

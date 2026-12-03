@@ -37,7 +37,8 @@ export type Status =
   | "stale"
   | "unsupported"
   | "deferred"
-  | "orphan";
+  | "orphan"
+  | "organized";
 export type Group = "all" | "new" | "ready" | "review" | "deferred";
 export const groupOf = (s: Status): Group =>
   s === "new" || s === "ready" || s === "deferred" ? s : "review";
@@ -69,6 +70,7 @@ interface Proof {
   templateDigest: string | null;
 }
 export class InboxCoordinator {
+  private outcomes={moved:new Set<string>(),formatted:new Set<string>()};
   readonly inventory: InboxInventory;
   readonly store: InboxStore;
   private readonly listeners = new Set<() => void>();
@@ -94,10 +96,12 @@ export class InboxCoordinator {
     readonly registry: OrganizationRegistry,
     readonly make: (changed?: (expired: boolean) => void) => MaterialSession,
     root: string,
+    private readOutcomes?:()=>Promise<{moved:Set<string>;formatted:Set<string>}>,
   ) {
     this.inventory = new InboxInventory(app);
     this.store = new InboxStore(app.vault.adapter, root);
     const event = (f: TAbstractFile, old?: string) => {
+      this.outcomes.formatted.delete(f.path);if(old)this.outcomes.formatted.delete(old);
       for (const [path, r] of this.store.records)
         if (
           [
@@ -198,6 +202,7 @@ export class InboxCoordinator {
     this.notify();
     try {
       await this.store.load();
+      if(this.readOutcomes)this.outcomes=await this.readOutcomes();
     } catch {
       this.state = "storage-error";
       return;
@@ -252,6 +257,7 @@ export class InboxCoordinator {
     const row = this.inventory.rows.get(path),
       r = this.store.records.get(path);
     if (!row) return "orphan";
+    if(this.outcomes.formatted.has(path))return "organized";
     if (r?.deferred) return "deferred";
     if (row.unsupported) return "unsupported";
     const last = r?.attempts.at(-1)?.phase;
@@ -272,7 +278,7 @@ export class InboxCoordinator {
   }
   paths() {
     return [
-      ...new Set([...this.inventory.rows.keys(), ...this.store.records.keys()]),
+      ...new Set([...this.inventory.rows.keys(), ...Array.from(this.store.records.keys()).filter(p=>!this.outcomes.moved.has(p))]),
     ];
   }
   private async proof(template?: string): Promise<Proof> {
@@ -595,7 +601,7 @@ export class InboxCoordinator {
     }
     return r;
   }
-  async recheck(path: string, expected: number, recalculate = false) {
+  async recheck(path: string, expected: number, recalculate = false, inPlace = false) {
     const s = this.session();
     try {
       const r = await this.restore(path, s);
@@ -620,6 +626,7 @@ export class InboxCoordinator {
           r.fields,
           o ?? undefined,
           r.rule ?? undefined,
+          inPlace,
         ),
         proof = await this.proof(p.route.templatePath);
       ensure(
@@ -644,7 +651,7 @@ export class InboxCoordinator {
       this.release(s);
     }
   }
-  async prepareHandoff(path: string, expected: number): Promise<InboxHandoff> {
+  async prepareHandoff(path: string, expected: number, inPlace = false): Promise<InboxHandoff> {
     this.assertPath(path);
     ensure(
       !this.inventory.partial &&
@@ -654,7 +661,8 @@ export class InboxCoordinator {
       "stale",
     );
     await this.verifyStore();
-    const p = await this.recheck(path, expected);
+    let p = await this.recheck(path, expected);
+    if(inPlace && p?.route.reason==="same-source")p=await this.recheck(path,expected,false,true);
     ensure(
       p?.route.status === "resolved" && this.status(path) === "ready",
       "stale",

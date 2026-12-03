@@ -624,6 +624,7 @@ export class MaterialSession {
     fields: Fields,
     option?: Option,
     chosenRuleId?: string,
+    inPlace = false,
   ): Promise<ClassificationProposal> {
     const epoch = ++this.routeEpoch;
     this.proposal = undefined;
@@ -663,13 +664,13 @@ export class MaterialSession {
       projectId: fields.projectId ?? undefined,
       existingProperties: existing,
     };
-    let route = await this.registry.resolve(input, revision);
+    let route = await this.registry.resolve(input, revision, inPlace?this.saved:undefined);
     if (chosenRuleId) {
       check(
         route.status === "conflict" && route.ruleIds.includes(chosenRuleId),
         "rule",
       );
-      route = await this.registry.resolve({ ...input, chosenRuleId }, revision);
+      route = await this.registry.resolve({ ...input, chosenRuleId }, revision, inPlace?this.saved:undefined);
     }
     if (
       route.status === "resolved" &&
@@ -734,6 +735,15 @@ export class MaterialSession {
     this.routeGuard = verify;
     this.proposal = proposal;
     return structuredClone(proposal);
+  }
+  async organizationProposal() {
+    const p=this.proposal;
+    if(p?.route.reason==="same-source" && this.saved && !this.selection){
+      const option=p.basis?[this.result?.primary,...this.result?.alternatives??[]].find(o=>o&&JSON.stringify(o)===JSON.stringify(p.basis)):undefined;
+      if(p.basis)check(option,"stale");
+      await this.resolveProposal(p.fields,option??undefined,undefined,true);
+    }
+    return this.finish();
   }
   async finish() {
     const p = this.proposal;

@@ -1,3 +1,4 @@
+import { PreferenceModal } from "../organizationApply/view";
 import { routeReason } from "./routeReason";
 import { setIcon, type App } from "obsidian";
 import { orgText as l } from "./organizationView";
@@ -863,6 +864,7 @@ export class VaultRulesView {
       () => this.types(defs),
       "types",
     );
+    if (!draft && this.service.organization) button(top,l("Rule preferences","Предпочтения правил"),()=>new PreferenceModal(this.app,this.service.organization!).open(),"organization-preferences");
     if (!draft)
       button(
         top,

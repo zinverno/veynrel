@@ -12,7 +12,16 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const scratch = await mkdtemp(join(tmpdir(), "vault-proposal-mutations-"));
 const application = "proposals/application.test.ts";
 const hashCheck = 'if (stableHash(current) !== proposal.baseContentHash || current !== proposal.baseContent) throw new ProposalConflict();';
-const cases = [
+const org = process.argv.includes("--organization");
+const orgTest="organizationApply/organization.test.ts";
+const organizationCases=[
+  {id:"AP21",name:"write without a verified journal",file:"organizationApply/service.ts",from:"await this.journal.prepare(r);\n        await this.intact(r);",to:"/* no prepare */",test:orgTest,pattern:"storage failure at backup"},
+  {id:"AP28",name:"accept oversized batch",file:"organizationApply/plan.ts",from:"plans.length <= 20",to:"plans.length <= 21",test:orgTest,pattern:"batch limits and overlapping"},
+  {id:"AP16",name:"ignore unresolved incoming references",file:"organizationApply/plan.ts",from:"[cache.resolvedLinks, cache.unresolvedLinks]",to:"[cache.resolvedLinks]",test:orgTest,pattern:"link proof refuses"},
+  {id:"AP37",name:"ignore the persisted rule signature",file:"organizationApply/preferences.ts",from:"=== p.signature",to:"!== ''",test:orgTest,pattern:"preferences require explicit storage"},
+  {id:"AP10",name:"accept a conflicting property",file:"organizationApply/format.ts",from:'insist(props[key] === value, "property")',to:'void props[key]',test:orgTest,pattern:"blocks uncertain frontmatter without coercion: kind: another"},
+];
+const cases = org ? organizationCases : [
   { id: "B", name: "approval skips base hash precondition", file: "proposals/application.ts", from: hashCheck,
     to: '// mutation: base precondition skipped', test: application, pattern: "stale expected hash conflicts" },
   { id: "D", name: "Vault write precedes successful claim", file: "proposals/application.ts",
@@ -34,7 +43,8 @@ function run(item) {
 }
 function passes(result) { assert.equal(result.status, 0, result.stdout + result.stderr); assert.match(result.stdout, /[1-9][0-9]* passed/); }
 try {
-  for (const path of ["package.json", "tsconfig.json", "proposals", "chunking", "companionSync", "utils"]) {
+  const paths=org?spawnSync("git",["ls-files","*.ts","package.json","tsconfig.json","manifest.json"],{cwd:root,encoding:"utf8"}).stdout.trim().split("\n"):["package.json","tsconfig.json","proposals","chunking","companionSync","utils"];
+  for (const path of paths) {
     await cp(join(root, path), join(scratch, path), { recursive: true });
   }
   await symlink(join(root, "node_modules"), join(scratch, "node_modules"), "dir");
@@ -50,5 +60,5 @@ try {
     } finally { await writeFile(path, original); }
     passes(run(item));
   }
-  process.stdout.write(`${cases.length}/${cases.length} Stage 11 mutations killed; every restored test passed.\n`);
+  process.stdout.write(`${cases.length}/${cases.length} ${org?"organization":"Stage 11"} mutations killed; every restored test passed.\n`);
 } finally { await rm(scratch, { recursive: true, force: true }); }
