@@ -115,6 +115,8 @@ import { SemanticNeighborhoodController } from "./semantic/product/semanticNeigh
 import { SemanticHealthAnalysisAdapter } from "./semantic/health/semanticHealthAnalysisAdapter";
 import { captureEditorSource } from "./floating/editorSource";
 import { InboxCoordinator } from "./inbox/coordinator";
+import { inboxInput } from "./organizationApply/plan";
+import { OrganizationApply } from "./organizationApply/service";
 import { InboxView } from "./inbox/view";
 import { MaterialView } from "./classification/view";
 import { MaterialSession } from "./classification/session";
@@ -150,7 +152,7 @@ export default class AIHubPlugin extends Plugin {
   }
   getInbox():InboxCoordinator {
     if(!this.incoming){
-      this.incoming=new InboxCoordinator(this.app,this.getOrganizationRegistry(),(changed)=>this.materialSession(changed ?? (()=>{})),this.app.vault.configDir+"/plugins/"+this.manifest.id+"/inbox");
+      this.incoming=new InboxCoordinator(this.app,this.getOrganizationRegistry(),(changed)=>this.materialSession(changed ?? (()=>{})),this.app.vault.configDir+"/plugins/"+this.manifest.id+"/inbox",()=>this.safeApply!.organization!.inboxOutcomes());
       this.register(this.getLanguageModelSettingsPort().subscribe(()=>this.incoming?.invalidateProposals()));
       this.register(registryFor(this.app)!.subscribe(id=>{if(id==="material-classify")this.incoming?.invalidateProposals();}));
       this.register(()=>{this.incoming?.dispose();this.incoming=undefined;});
@@ -225,8 +227,8 @@ export default class AIHubPlugin extends Plugin {
         const editor=workspace.on("editor-change",(_e,info)=>{if(info.file)changed(info.file);});
         return {source,release:()=>{workspace.offref(editor);for(const ref of files)vault.offref(ref);}};
       },
-      mountInbox:(parent,rules)=>new InboxView(parent,this.getInbox(),rules),
-      mountClassify:(parent,rules,back)=>new MaterialView(parent,changed=>this.materialSession(changed),rules,back),
+      mountInbox:(parent,rules)=>new InboxView(parent,this.getInbox(),rules,this.safeApply?.organization),
+      mountClassify:(parent,rules,back)=>new MaterialView(parent,changed=>this.materialSession(changed),rules,back,this.safeApply?.organization),
       mountVaultRules: parent => new VaultRulesView(this.app,parent,this.getOrganizationRegistry(),
         new ObsidianRegistry(this.app,obsidianSafeApplyPort(this.app),()=>this.getOrganizationRegistry()),this.safeApply!,
         ()=>this.getToolsPort().openTagTaxonomy(),()=>this.getToolsPort().openOperationHistory()),
@@ -318,6 +320,11 @@ export default class AIHubPlugin extends Plugin {
       this.studio = registerStudio(this, this.getLanguageModelSettingsPort());
       this.safeApply = createSafeApplyService(this.app, this.manifest.id, () =>
         organizationPreferences(this.settings.organizationAudit).registryPath ? [organizationPreferences(this.settings.organizationAudit).registryPath!] : [], () => ({ profile: this.settings.tagTaxonomyProfile, registryPath: organizationPreferences(this.settings.organizationAudit).registryPath }), () => this.getOrganizationRegistry());
+      this.safeApply.attachOrganization(gate=>new OrganizationApply(this.app,this.manifest.id,()=>this.getOrganizationRegistry(),gate));
+      this.safeApply.organization!.resumeInputs=async paths=>{
+        const inbox=this.getInbox();await inbox.refresh();
+        return paths.map(path=>inboxInput(inbox,path));
+      };
       this.register(() => this.safeApply?.dispose());
       this.addCommand({ id: "consolidation-operation-history", name: tr("@ux.historyCommand"), callback: () => {
         if (this.safeApply) new OperationHistoryModal(this.app, this.safeApply).open();

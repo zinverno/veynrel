@@ -1,3 +1,6 @@
+import { OrganizationModal, preferenceHint } from "../organizationApply/view";
+import { sessionInput } from "../organizationApply/plan";
+import type { OrganizationApply } from "../organizationApply/service";
 import { Modal, SuggestModal, setIcon, type App, type TFile } from "obsidian";
 import { routeReason } from "../consolidation/routeReason";
 import { localLabel as l } from "../i18n";
@@ -309,6 +312,7 @@ export class MaterialView {
   private loading = false;
   private attempt = 0;
   private dialog?: Modal;
+  private organizationDialog?: OrganizationModal;
   private pane!: HTMLElement;
   private output!: HTMLElement;
   constructor(
@@ -316,6 +320,7 @@ export class MaterialView {
     session: (changed: (expired: boolean) => void) => MaterialSession,
     private rules: () => void,
     private back: () => void,
+    private apply?: OrganizationApply,
   ) {
     this.element = root.createDiv({ cls: "veynrel-classify" });
     this.session = session((expired) =>
@@ -338,6 +343,7 @@ export class MaterialView {
     this.render();
   }
   suspend() {
+    this.organizationDialog?.close();
     this.attempt++;
     this.session.cancel();
     this.dialog?.close();
@@ -348,6 +354,7 @@ export class MaterialView {
     this.render();
   }
   dispose() {
+    this.organizationDialog?.close();
     this.attempt++;
     this.session.dispose();
     this.dialog?.close();
@@ -593,6 +600,11 @@ export class MaterialView {
         "Preview only · files stay unchanged",
       ),
     });
+    if(this.apply && (this.session.proposal?.route.status==="resolved" || this.session.proposal?.route.reason==="same-source"))
+      button(foot,"prepare-changes",l("Подготовить изменения","Prepare changes"),()=>{
+        this.organizationDialog=new OrganizationModal(this.session.app,this.apply!,[sessionInput(this.session)],undefined,()=>this.element.isConnected);
+        this.organizationDialog.open();
+      });
     if (this.session.proposal?.route.status === "resolved")
       button(
         foot,
@@ -847,6 +859,7 @@ export class MaterialView {
     if (route.tags?.length) row(dl, l("Теги", "Tags"), route.tags.join(", "));
     if (route.templatePath)
       row(dl, l("Шаблон", "Template"), route.templatePath);
+    if(this.apply && route.status==="conflict")preferenceHint(r,this.apply,proposal.fields.typeId,proposal.fields.projectId,route.ruleIds);
     if (route.status === "conflict")
       for (const id of route.ruleIds)
         button(

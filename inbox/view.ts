@@ -1,3 +1,6 @@
+import { OrganizationModal, preferenceHint } from "../organizationApply/view";
+import { inboxInput } from "../organizationApply/plan";
+import type { OrganizationApply } from "../organizationApply/service";
 import { Modal, setIcon } from "obsidian";
 import { currentLanguage, localLabel as l } from "../i18n";
 import type {
@@ -30,6 +33,7 @@ const labels: Record<Status, [string, string]> = {
   stale: ["Требуется перепроверка", "Recheck required"],
   unsupported: ["Нужен текст", "Text needed"],
   deferred: ["Отложена", "Deferred"],
+  organized: ["Оформлено","Organized"],
   orphan: ["Исходник отсутствует", "Source missing"],
 };
 const groups: Record<Group, [string, string]> = {
@@ -98,6 +102,7 @@ export class InboxView {
     parent: HTMLElement,
     readonly owner: InboxCoordinator,
     private rules: () => void,
+    private apply?: OrganizationApply,
   ) {
     this.element = parent.createDiv({ cls: "veynrel-material-inbox" });
     this.off = owner.subscribe(() => this.render());
@@ -334,6 +339,11 @@ export class InboxView {
       this.release();
     }
   }
+  private prepareChanges(paths:string[]) {
+    if(!this.apply || !paths.length || paths.length>20) return;
+    this.modal=new OrganizationModal(this.owner.app,this.apply,paths.map(p=>inboxInput(this.owner,p)),undefined,()=>!this.closed,()=>{if(!this.closed)void this.task(()=>this.owner.refresh());});
+    this.modal.open();
+  }
   private runButton(
     el: HTMLElement,
     key: string,
@@ -379,6 +389,11 @@ export class InboxView {
         true,
       );
       b.disabled ||= !this.checked.size;
+      if(this.apply && this.checked.size){
+        const paths=[...this.checked];
+        if(paths.some(p=>this.owner.store.records.get(p)?.fields))
+          button(actions,"prepare-batch",l("Подготовить выбранные","Prepare selected"),()=>this.prepareChanges(paths));
+      }
       const remaining = this.owner.remaining();
       if (remaining.length && !this.owner.progress)
         this.runButton(
@@ -655,6 +670,9 @@ export class InboxView {
     el.createEl("h2", { text: row?.name ?? path });
     el.createEl("small", { text: path });
     el.createDiv({ cls: "inbox-status", text: label(status) });
+    if(this.apply && status!=="organized" && r?.fields && !r.deferred && row && !row.unsupported){
+      button(el,"prepare-changes",l("Подготовить изменения","Prepare changes"),()=>this.prepareChanges([path]),true);
+    }
     const info = el.createEl("dl");
     if (row) {
       pair(
@@ -706,6 +724,7 @@ export class InboxView {
           .join(" · "),
       });
     const actions = el.createDiv({ cls: "inbox-actions" });
+
     if (row && !row.unsupported && !r?.deferred) {
       this.runButton(
         actions,
@@ -903,6 +922,7 @@ export class InboxView {
           el.createEl("blockquote", { text: e.quote }),
         );
       }
+      if(this.apply && route.status==="conflict")preferenceHint(el,this.apply,p.fields.typeId,p.fields.projectId,route.ruleIds);
       if (route.status === "conflict" && this.session && this.fields)
         for (const id of route.ruleIds)
           this.runButton(el, "rule", id, async () => {

@@ -55,6 +55,12 @@ if(classify){
   fs.cpSync(fileURLToPath(new URL('vault/',classFixtures)),vault,{recursive:true});
   const ruleText=fs.readFileSync(vault+'/Служебное/Правила.md','utf8');
   const definitions=JSON.parse(ruleText.split('```veynrel-organization')[1].split('```')[0]);
+  if(phase.startsWith("apply-in-place")){
+    const rule=definitions.routing.rules.find(r=>r.match.typeId==="idea"&&r.match.projectId==="Atlas");
+    rule.destination.folder='00_Входящие/Telegram';
+    if(phase==='apply-in-place-template')rule.destination.templatePath='Шаблоны/Понятие.md';
+    fs.writeFileSync(vault+'/Служебное/Правила.md',ruleText.replace(/(\x60{3}veynrel-organization\n)[\s\S]*?(\n\x60{3})/u,(_m,a,b)=>a+JSON.stringify(definitions,null,2)+b));
+  }
   for(const {destination} of definitions.routing.rules)fs.mkdirSync(vault+'/'+destination.folder,{recursive:true});
   fs.copyFileSync(new URL('organization-conflict.md',classFixtures),vault+'/Служебное/Conflict.md');
   fs.writeFileSync(vault+'/.obsidian/templates.json',JSON.stringify({folder:'Шаблоны'}));
@@ -70,10 +76,10 @@ const sha = value => createHash('sha256').update(value).digest('hex');
 const source = { commit: spawnSync('git',['rev-parse','HEAD'],{cwd:build,encoding:'utf8'}).stdout.trim(), diffSha256: sha(spawnSync('git',['diff','HEAD','--','*.ts','*.mjs','*.py','styles.css'],{cwd:build,encoding:'utf8'}).stdout) };
 const baselineReceipt=fs.existsSync(`${build}/source-receipt.json`)?JSON.parse(fs.readFileSync(`${build}/source-receipt.json`,'utf8')):undefined;
 const report = { source: baselineReceipt ? {...baselineReceipt.source, provenance:'pinned baseline assets', originalReceipt:baselineReceipt.nativeBaseline+'/report.json'} : source, scenario: (inbox?"inbox-":classify?"classify-":organizationRules?"organization-rules-":resumeBatch?'resume-batch-':instructions?'instructions-':portrait?'portrait-':semanticFloating?'semantic-floating-':followup?'followup-':'visual-')+phase, checks: [], exceptions: [], actions: [], screenshots: [], assets: {}, externalRequests: [], recording: null };
-report.harnessHashes = Object.fromEntries(['visual.mjs','visual-journey.mjs','followup.mjs','followup-journey.mjs','overview-fixture.ts','session.mjs','run.py',...(inbox?['inbox.mjs','inbox-journey.mjs','inbox-probes.mjs']:[]),...(classify?['classify.mjs','classify-journey.mjs','classify-sources.mjs']:[]),...(organizationRules?['organization-rules.mjs','organization-rules-journey.mjs']:[]),...(resumeBatch?['resume-batch.mjs','resume-batch-journey.mjs','resume-batch-probes.mjs']:[]),...(instructions?['instructions.mjs','instructions-journey.mjs','instructions-probes.mjs']:[]),...(portrait?['portrait.mjs','portrait-journey.mjs','portrait-fixture.mjs']:[]),...(semanticFloating?['semantic-floating.mjs','semantic-floating-journey.mjs','floating-actions-journey.mjs','semantic-limits-journey.mjs','semantic-state-journey.mjs','floating-source-journey.mjs']:[])].map(name=>[name,sha(fs.readFileSync(new URL(name,import.meta.url)))]));
+report.harnessHashes = Object.fromEntries(['visual.mjs','visual-journey.mjs','followup.mjs','followup-journey.mjs','overview-fixture.ts','session.mjs','run.py',...(phase.startsWith('apply-')?['organization-apply-journey.mjs']:[]),...(inbox?['inbox.mjs','inbox-journey.mjs','inbox-probes.mjs']:[]),...(classify?['classify.mjs','classify-journey.mjs','classify-sources.mjs']:[]),...(organizationRules?['organization-rules.mjs','organization-rules-journey.mjs']:[]),...(resumeBatch?['resume-batch.mjs','resume-batch-journey.mjs','resume-batch-probes.mjs']:[]),...(instructions?['instructions.mjs','instructions-journey.mjs','instructions-probes.mjs']:[]),...(portrait?['portrait.mjs','portrait-journey.mjs','portrait-fixture.mjs']:[]),...(semanticFloating?['semantic-floating.mjs','semantic-floating-journey.mjs','floating-actions-journey.mjs','semantic-limits-journey.mjs','semantic-state-journey.mjs','floating-source-journey.mjs']:[])].map(name=>[name,sha(fs.readFileSync(new URL(name,import.meta.url)))]));
 for (const name of ['main.js', 'styles.css', 'manifest.json']) { const bytes = fs.readFileSync(`${build}/${name}`); fs.writeFileSync(`${pluginDir}/${name}`, bytes); report.assets[name] = sha(bytes); if(baselineReceipt)assert.equal(report.assets[name],baselineReceipt.assets[name]); }
-if ((portrait || instructions || resumeBatch || organizationRules || classify) && phase === 'upgrade' || organizationRules && phase==='upgrade-main' || classify && (phase==='upgrade-r091' || phase==='upgrade-r092') || instructions && phase==='upgrade-r07' || resumeBatch && phase==='upgrade-r08') {
-  const expected = inbox && phase==='upgrade-r092'?{'main.js':'649370a9a95013c8d9d2cb9db72096255b57ec59b89eddde4fb4d3bbd23da4ca','styles.css':'d256dfb95f1c247fbca61fa1d92c8f8a863821dd6351d7df0cd91f8310c98c2c','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'}:phase==='upgrade-r091' ? {'main.js':'158a1ddb98baa6720ba2a94123d18aca4a3bba44dd5ef0b05cae3a3bad7df592','styles.css':'0f24ba1d7e03761bdd8a7d8fd640a00facc4fbe937bcc1eb916bf0e08bb26ff2','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : phase==='upgrade-main' ? {'main.js':'c9aca6c69a4a37c069721214f4117c040ef36bd8961d24911a1e57a67ae9077f','styles.css':'de8d9c6fa889c66056192a0415adc238b961a2a64e78fbce649a84981a101a49','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : phase==='upgrade-r08' ? {'main.js':'f11d3a3e52c8d8e269beb60d1df993d637f61c973924f30c020646030ed9afdc','styles.css':'c212111d655c99f2889275519ce89e573fab061598d0c8ff8fec78d0c25f40e1','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : phase==='upgrade-r07' ? {'main.js':'6cbbcbfcb9ec0e70bceac1655b18066dccec02bb7fc9212e090bc2a5538a2240','styles.css':'006cd2fa3a56e2d3d532bfdb890a0c2df26d19b1bbb87ba3e1920cb75b910bc5','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : {'main.js':'71315bb01e5c0b004656b3a81ee622150f5bd656f63618ff7b5b153d1d05652d','styles.css':'8a3830bc7fd836989e233055c8d30351ee6ea393f9612795115884c11d37b945','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'};
+if ((portrait || instructions || resumeBatch || organizationRules || classify) && phase === 'upgrade' || organizationRules && phase==='upgrade-main' || classify && (['upgrade-r091','upgrade-r092','upgrade-r093'].includes(phase)) || instructions && phase==='upgrade-r07' || resumeBatch && phase==='upgrade-r08') {
+  const expected = phase==='upgrade-r093'?{'main.js':'e04f5c366f0ee70dbff2d6f3b6a4eadde29edd42e1712aac6bddf61591da9443','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3','styles.css':'b2f084a3b67a54020befb75b56f77258c140933f186fc2029b0f6d2a8d648939'}:inbox && phase==='upgrade-r092'?{'main.js':'649370a9a95013c8d9d2cb9db72096255b57ec59b89eddde4fb4d3bbd23da4ca','styles.css':'d256dfb95f1c247fbca61fa1d92c8f8a863821dd6351d7df0cd91f8310c98c2c','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'}:phase==='upgrade-r091' ? {'main.js':'158a1ddb98baa6720ba2a94123d18aca4a3bba44dd5ef0b05cae3a3bad7df592','styles.css':'0f24ba1d7e03761bdd8a7d8fd640a00facc4fbe937bcc1eb916bf0e08bb26ff2','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : phase==='upgrade-main' ? {'main.js':'c9aca6c69a4a37c069721214f4117c040ef36bd8961d24911a1e57a67ae9077f','styles.css':'de8d9c6fa889c66056192a0415adc238b961a2a64e78fbce649a84981a101a49','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : phase==='upgrade-r08' ? {'main.js':'f11d3a3e52c8d8e269beb60d1df993d637f61c973924f30c020646030ed9afdc','styles.css':'c212111d655c99f2889275519ce89e573fab061598d0c8ff8fec78d0c25f40e1','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : phase==='upgrade-r07' ? {'main.js':'6cbbcbfcb9ec0e70bceac1655b18066dccec02bb7fc9212e090bc2a5538a2240','styles.css':'006cd2fa3a56e2d3d532bfdb890a0c2df26d19b1bbb87ba3e1920cb75b910bc5','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'} : {'main.js':'71315bb01e5c0b004656b3a81ee622150f5bd656f63618ff7b5b153d1d05652d','styles.css':'8a3830bc7fd836989e233055c8d30351ee6ea393f9612795115884c11d37b945','manifest.json':'9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3'};
   for(const [name,hash] of Object.entries(expected)) {
     const asset=fs.readFileSync(process.env.UX_PUBLISHED_ASSETS+'/'+name);assert.equal(sha(asset),hash);fs.writeFileSync(pluginDir+'/'+name,asset);
   }
@@ -85,7 +91,7 @@ if ((portrait || instructions || resumeBatch || organizationRules || classify) &
     fs.writeFileSync(journal+'/start.json',JSON.stringify({schemaVersion:1,id,recipeId:fixture.id,provider:'ollama',model:'synthetic',paths:['Source.md'],createdAt:1700000000000}));
   }
   if(resumeBatch){fs.mkdirSync(vault+'/.ai-backup-historical',{recursive:true});fs.writeFileSync(vault+'/.ai-backup-historical/Source.md','Historical backup, retained exactly.');}
-  report.upgrade={published:phase==='upgrade-r092'?'main after #166':phase==='upgrade-r091'?'main after #165':phase==='upgrade-main'?'main after #164':phase==='upgrade-r08'?'main after #163':phase==='upgrade-r07'?'main after #162':'2.4.0',assets:expected};
+  report.upgrade={published:phase==='upgrade-r093'?'main after #167':phase==='upgrade-r092'?'main after #166':phase==='upgrade-r091'?'main after #165':phase==='upgrade-main'?'main after #164':phase==='upgrade-r08'?'main after #163':phase==='upgrade-r07'?'main after #162':'2.4.0',assets:expected};
 }
 if(process.env.UX_THEME_DIR){
   const theme=JSON.parse(fs.readFileSync(`${process.env.UX_THEME_DIR}/manifest.json`,'utf8'));assert.equal(theme.name,'Minimal');
@@ -167,7 +173,7 @@ const providerUrl=`http://127.0.0.1:${server.address().port}`;
 if ((!portrait && !instructions && !resumeBatch) || phase === 'families' || resumeBatch && phase.startsWith('upgrade')) {
 if(classify){
   const cfg=JSON.parse(fs.readFileSync(pluginDir+'/data.json'));
-  Object.assign(cfg,{language:phase==='ru' || inbox && phase==='full'?'ru':'en',provider:'ollama',baseUrl:providerUrl+'/v1',model:'fixture-classify',
+  Object.assign(cfg,{language:phase==='ru' || phase==='apply-single' || inbox && phase==='full'?'ru':'en',provider:'ollama',baseUrl:providerUrl+'/v1',model:'fixture-classify',
     organizationAudit:{version:2,registryPath:phase==='guards'?null:'Служебное/Правила.md',decisions:[],dismissed:[]},
     workflowInstructions:{folders:['Veynrel Instructions'],bindings:{'material-classify':{kind:'file',folder:'Veynrel Instructions',path:'Veynrel Instructions/material-classify.md'}}}});
   fs.writeFileSync(pluginDir+'/data.json',JSON.stringify(cfg));
@@ -179,7 +185,7 @@ for(const [name,value]of index)fs.writeFileSync(`${pluginDir}/semantic-index/${n
 }
 const pause = ms => new Promise(r => setTimeout(r, ms));
 // Private display capture continues through intervals where neither Electron renderer exists.
-const desktopRecorder=(resumeBatch || organizationRules || classify) && phase==='full' ? spawn('ffmpeg',['-hide_banner','-loglevel','error','-f','x11grab','-draw_mouse','0','-framerate','12','-video_size','1600x1000','-i',process.env.DISPLAY+'+0,0','-c:v','libx264','-preset','veryfast','-threads','2','-pix_fmt','yuv420p','-movflags','+faststart',root+'/restart-journey.mp4'],{stdio:['pipe','ignore','inherit']}) : undefined;
+const desktopRecorder=(resumeBatch || organizationRules || classify) && (phase==='full' || phase.startsWith('apply-')) ? spawn('ffmpeg',['-hide_banner','-loglevel','error','-f','x11grab','-draw_mouse','0','-framerate','12','-video_size','1600x1000','-i',process.env.DISPLAY+'+0,0','-c:v','libx264','-preset','veryfast','-threads','2','-pix_fmt','yuv420p','-movflags','+faststart',root+'/restart-journey.mp4'],{stdio:['pipe','ignore','inherit']}) : undefined;
 const recordedDesktop=desktopRecorder && new Promise(resolve=>desktopRecorder.once('exit',resolve));
 let child = launchObsidian(root);
 const connections = [], frames = [];
@@ -242,8 +248,8 @@ try {
   await wait("!!app.commands.commands['ai-knowledge-hub:veynrel-open-health']");
   await main.ev("window.plugin=app.plugins.plugins['ai-knowledge-hub'];window.resizeTrace=[];window.addEventListener('resize',()=>resizeTrace.push({at:Date.now(),width:innerWidth,height:innerHeight}));void 0");
   report.versions = await main.ev('({obsidian:plugin.app.getVersion?.()??document.title.match(/Obsidian ([0-9.]+)/)?.[1],electron:process.versions.electron,chrome:process.versions.chrome,plugin:plugin.manifest.version})');
-  if ((portrait || instructions || resumeBatch || organizationRules || classify) && phase === 'upgrade' || organizationRules && phase==='upgrade-main' || classify && (phase==='upgrade-r091' || phase==='upgrade-r092') || instructions && phase==='upgrade-r07' || resumeBatch && phase==='upgrade-r08') {
-    await pass('Previous build loaded before upgrade',inbox?"!app.commands.commands['ai-knowledge-hub:veynrel-open-inbox']":classify?"!app.commands.commands['ai-knowledge-hub:veynrel-classify-material']":organizationRules?"!app.commands.commands['ai-knowledge-hub:veynrel-open-vault-rules']":resumeBatch?"!plugin.batch":instructions?"!app.commands.commands['ai-knowledge-hub:veynrel-open-instructions']":"!app.commands.commands['ai-knowledge-hub:veynrel-open-portrait']");
+  if ((portrait || instructions || resumeBatch || organizationRules || classify) && phase === 'upgrade' || organizationRules && phase==='upgrade-main' || classify && (['upgrade-r091','upgrade-r092','upgrade-r093'].includes(phase)) || instructions && phase==='upgrade-r07' || resumeBatch && phase==='upgrade-r08') {
+    await pass('Previous build loaded before upgrade',phase==='upgrade-r093'?"!!plugin.getInbox && !plugin.safeApply?.organization":inbox?"!app.commands.commands['ai-knowledge-hub:veynrel-open-inbox']":classify?"!app.commands.commands['ai-knowledge-hub:veynrel-classify-material']":organizationRules?"!app.commands.commands['ai-knowledge-hub:veynrel-open-vault-rules']":resumeBatch?"!plugin.batch":instructions?"!app.commands.commands['ai-knowledge-hub:veynrel-open-instructions']":"!app.commands.commands['ai-knowledge-hub:veynrel-open-portrait']");
     if(instructions || resumeBatch || organizationRules || classify){
       await main.ev("Object.assign(plugin.settings,{recallPrompt:'R08_LEGACY_RECALL',mocFolder:'Synthetic MOCs'});plugin.saveSettings()");
       await main.ev("app.commands.executeCommandById('ai-knowledge-hub:veynrel-open-health');void 0");
@@ -253,7 +259,10 @@ try {
     if(classify){
       await main.ev("app.workspace.leftSplit.collapse();app.workspace.rightSplit.collapse();app.workspace.getLeavesOfType('veynrel-health')[0].view.navigate({page:'tools'});void 0");
       await wait("!!document.querySelector('[data-health-action=tool-chooser]')");await shot('before-tools',main,true);
-      if(phase==='upgrade-r091'||phase==='upgrade-r092')await main.ev("(async()=>{const p=await plugin.batch.prepare([app.vault.getFileByPath('Other.md')],'Synthetic migration','batch-custom');await plugin.batch.ledger.create(p.manifest);})()");
+      if(['upgrade-r091','upgrade-r092','upgrade-r093'].includes(phase))await main.ev("(async()=>{const p=await plugin.batch.prepare([app.vault.getFileByPath('Other.md')],'Synthetic migration','batch-custom');await plugin.batch.ledger.create(p.manifest);})()");
+    }
+    if(phase==="upgrade-r093"){
+      await main.ev("(async()=>{const iq=plugin.getInbox();await iq.refresh();const path='00_Входящие/Telegram/Идея для Atlas.md',s=iq.session();try{await iq.source(path,s);await iq.save(path,s,{typeId:'idea',projectId:'Atlas',title:'Upgrade fixture'})}finally{iq.release(s)}})()");
     }
     if(organizationRules && phase==="upgrade-main"){
       await main.ev("app.workspace.leftSplit.collapse();app.workspace.rightSplit.collapse();app.changeTheme('obsidian');app.workspace.getLeavesOfType('veynrel-health')[0].view.navigate({page:'tools'});void 0");
@@ -261,6 +270,7 @@ try {
       await focus();await main.ev("plugin.getToolsPort().openTagTaxonomy();void 0");await wait("!!document.querySelector('.ai-taxonomy')");await shot('before-taxonomy',main,true);await key('Escape','Escape',27);
     }
     await main.ev("app.plugins.disablePlugin('ai-knowledge-hub')");
+    if(inbox && process.env.UX_PRIOR_R05)fs.cpSync(process.env.UX_PRIOR_R05,pluginDir+'/consolidation-operations',{recursive:true});
     const previous=fs.readFileSync(pluginDir+'/data.json');report.upgrade.previousDataSha256=sha(previous);
     const stored=()=>Object.fromEntries(fs.readdirSync(pluginDir,{recursive:true}).map(String).filter(n=>!['main.js','manifest.json','styles.css'].includes(n) && fs.statSync(pluginDir+'/'+n).isFile()).sort().map(n=>[n,sha(fs.readFileSync(pluginDir+'/'+n))]));
     const retained=instructions || resumeBatch || organizationRules || classify ? stored():{};

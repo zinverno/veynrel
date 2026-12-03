@@ -37,9 +37,9 @@ export function routeFacts(app: App): RouteFacts {
       let parent = app.vault.getRoot();
       const parts = path.split("/");
       for (const [i, name] of parts.entries()) {
-        const key = name.normalize("NFC").toLowerCase();
+        const key = name.normalize("NFKC").toLowerCase();
         const matches = parent.children.filter(
-          (c) => c.name.normalize("NFC").toLowerCase() === key,
+          (c) => c.name.normalize("NFKC").toLowerCase() === key,
         );
         if (!matches.length) return "missing";
         if (matches.length !== 1 || matches[0].name !== name)

@@ -1,3 +1,5 @@
+import { renderHistory as renderOrganizationHistory } from "../organizationApply/view";
+import { localLabel } from "../i18n";
 import { RegistryApplyModal, renderRegistryHistory } from "./registryApplyModal";
 import { LocalNoteApplyModal, renderLocalNoteHistory } from "./localNoteApplyModal";
 import { refreshReviewFacts, checkedReviewHistory } from "./reviewRefresh";
@@ -232,11 +234,14 @@ export class OperationHistoryModal extends Modal {
       checkedReviewHistory(this.app, [...rows, ...multi, ...merge, ...bundle, ...group, ...emptyAtom]);
       this.contentEl.empty(); this.contentEl.createEl("p", { text: tr("@safeApply.historyScope") });
       button(this.contentEl, "refresh", () => { void this.refresh(); });
-      if (!rows.length && !multi.length && !merge.length && !archive.length && !bundle.length && !group.length && !emptyAtom.length && !structuralArchive.length && !localNote.length && !registry.length) this.contentEl.createEl("p", { text: tr("@safeApply.empty") });
+      const organization=await this.service.organization?.history() ?? [];
+      if(!current())return;
+      if (!organization.length && !rows.length && !multi.length && !merge.length && !archive.length && !bundle.length && !group.length && !emptyAtom.length && !structuralArchive.length && !localNote.length && !registry.length) this.contentEl.createEl("p", { text: tr("@safeApply.empty") });
       const items: HistoryPresentation[] = [];
       const released = () => { if (this.active) void this.refresh(); };
       // Returning from a child closes it and refreshes this existing history once.
       const history = () => {};
+      for(const row of organization)items.push({family:"organization",row,render:root=>renderOrganizationHistory(root,this.service.organization!,row,released)});
       for (const row of registry) items.push({ family: "registry", row, render: root => renderRegistryHistory(root, row,
         () => new RegistryApplyModal(this.app, this.service, current => this.service.registry!.reviewUndo(row.id, current), history, released).open()) });
       for (const row of localNote) items.push({ family: "localNote", row, render: root => renderLocalNoteHistory(root, row,
@@ -262,7 +267,13 @@ export class OperationHistoryModal extends Modal {
       for (const row of multi) items.push({ family: "multi", row, render: root => renderMultiHistory(root, row,
         () => new MultiFileApplyModal(this.app, this.service.multi!, current => this.service.multi!.reviewUndo(row.id, current), history, released).open()) });
       for (const row of rows) items.push({ family: "single", row, render: root => this.row(root, row) });
-      renderConsolidationHistory(this.contentEl, items);
+      if(organization.length){
+        const label=this.contentEl.createEl("label"), filter=label.createEl("input",{attr:{type:"checkbox"}});
+        label.appendText(localLabel("Только организация","Organization only"));
+        const list=this.contentEl.createDiv();
+        filter.onchange=()=>{list.empty();renderConsolidationHistory(list,filter.checked?items.filter(i=>i.family==="organization"):items);};
+        renderConsolidationHistory(list,items);
+      }else renderConsolidationHistory(this.contentEl, items);
       focusStatus(this.contentEl);
     } catch (error) {
       if (this.active && this.generation === generation) {

@@ -12,11 +12,12 @@ export interface RegistryRecord {
   plan: RegistryPlan; hashes: { before: string; after: string };
 }
 export type RegistryMark = "applied" | "undo_intent" | "undone";
-export interface RegistryReceipt { state: RegistryMark; modified: number; bytes: number; hash: string }
-export interface RegistryEntry {
-  id: string; record?: RegistryRecord; damaged: boolean; scope: "none" | "local" | "global";
+export interface RegistryReceipt { created?:number; state: RegistryMark; modified: number; bytes: number; hash: string }
+export interface PlanEntry<R> {
+  id: string; record?: R; damaged: boolean; scope: "none" | "local" | "global";
   receipts: RegistryReceipt[]; issues: string[];
 }
+export type RegistryEntry = PlanEntry<RegistryRecord>;
 const hash = (v: unknown): v is string => typeof v === "string" && /^[a-f0-9]{64}$/u.test(v);
 const bytes = registryBytes;
 const exact = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -40,11 +41,11 @@ export async function registryRecord(plan: RegistryPlan): Promise<RegistryRecord
 type Adapter = Pick<DataAdapter, "exists" | "stat" | "mkdir" | "write" | "read" | "list" | "copy">;
 const uuid = "[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}";
 /** Append-only evidence in its own directory. No repair, deletion or startup writes. */
-export class RegistryJournal {
+export class VerifiedPlanJournal<R extends {id: string; operation: string; plan: {source: {content:string}; after:string}; hashes:{before:string;after:string}}> {
   readonly root: string;
-  constructor(private readonly adapter: Adapter, configDir: string, pluginId: string) {
+  constructor(private readonly adapter: Adapter, configDir: string, pluginId: string, family: "registry" | "organization", private readonly validate: (v:unknown,id:string)=>Promise<R>) {
     requireSafe(isVaultPath(configDir) && isIdentifier(pluginId) && isVaultPath(pluginId), "storage");
-    this.root = `${configDir}/plugins/${pluginId}/consolidation-registry-operations`;
+    this.root = `${configDir}/plugins/${pluginId}/consolidation-${family}-operations`;
   }
   private dir(id: string): string { requireSafe(hash(id), "storage"); return `${this.root}/${id}`; }
   private async read(path: string): Promise<string> {
@@ -52,8 +53,8 @@ export class RegistryJournal {
     const raw = await this.adapter.read(path); requireSafe(raw.length <= 6_000_000, "storage"); return raw;
   }
   has(id: string): Promise<boolean> { return this.adapter.exists(this.dir(id)); }
-  async prepare(r: RegistryRecord): Promise<void> {
-    await validateRegistryRecord(r, r.id); const dir = this.dir(r.id), raw = JSON.stringify(r);
+  async prepare(r: R): Promise<void> {
+    await this.validate(r, r.id); const dir = this.dir(r.id), raw = JSON.stringify(r);
     requireSafe(!await this.has(r.id), "used"); let parent = "";
     for (const part of dir.split("/")) {
       parent = parent ? `${parent}/${part}` : part;
@@ -64,14 +65,14 @@ export class RegistryJournal {
     await this.adapter.copy(`${dir}/record.json`, `${dir}/backup.json`); requireSafe(await this.read(`${dir}/backup.json`) === raw, "storage");
     requireSafe(await this.read(`${dir}/record.json`) === raw, "storage");
   }
-  async mark(r: RegistryRecord, state: RegistryMark, note: SavedNote): Promise<void> {
+  async mark(r: R, state: RegistryMark, note: Pick<SavedNote,"modified"|"bytes"|"content"> & {created?:number}): Promise<void> {
     const attempt = crypto.randomUUID(), path = `${this.dir(r.id)}/mark-${attempt}.json`;
     const raw = JSON.stringify({ version: 1, operation: r.operation, id: r.id, attempt, state, recordHash: await checksum(JSON.stringify(r)),
-      modified: note.modified, bytes: note.bytes, hash: await checksum(note.content) });
+      ...(r.operation==="organize_material"?{created:note.created}:{}),modified: note.modified, bytes: note.bytes, hash: await checksum(note.content) });
     requireSafe(!await this.adapter.exists(path), "storage"); await this.adapter.write(path, raw); requireSafe(await this.read(path) === raw, "storage");
   }
-  async entries(): Promise<RegistryEntry[]> {
-    const unknown = (id: string): RegistryEntry => ({ id, damaged: true, scope: "global", receipts: [], issues: ["structure"] });
+  async entries(): Promise<PlanEntry<R>[]> {
+    const unknown = (id: string): PlanEntry<R> => ({ id, damaged: true, scope: "global", receipts: [], issues: ["structure"] });
     let listing: { files: string[]; folders: string[] };
     try {
       if (!await this.adapter.exists(this.root)) return [];
@@ -81,9 +82,9 @@ export class RegistryJournal {
     for (const dir of listing.folders.sort()) {
       const id = dir.slice(this.root.length + 1);
       if (!hash(id) || dir !== `${this.root}/${id}`) { rows.push(unknown(dir)); continue; }
-      const row: RegistryEntry = { id, damaged: false, scope: "none", receipts: [], issues: [] }, valid: RegistryRecord[] = [];
+      const row: PlanEntry<R> = { id, damaged: false, scope: "none", receipts: [], issues: [] }, valid: R[] = [];
       for (const name of ["record.json", "backup.json"]) {
-        try { valid.push(await validateRegistryRecord(JSON.parse(await this.read(`${dir}/${name}`)), id)); }
+        try { valid.push(await this.validate(JSON.parse(await this.read(`${dir}/${name}`)), id)); }
         catch { row.issues.push(name); }
       }
       row.record = valid[0];
@@ -97,12 +98,12 @@ export class RegistryJournal {
           if (!match || file !== `${dir}/mark-${match[1]}.json`) { row.scope = "global"; row.issues.push("structure"); continue; }
           try {
             const m: unknown = JSON.parse(await this.read(file)), r = row.record;
-            requireSafe(r && isRecord(m) && hasOnlyKeys(m, ["version", "operation", "id", "attempt", "state", "recordHash", "modified", "bytes", "hash"]) &&
+            requireSafe(r && isRecord(m) && hasOnlyKeys(m, ["version", "operation", "id", "attempt", "state", "recordHash", "modified", "bytes", "hash", ...(r.operation==="organize_material"?["created"]:[])]) &&
               m.version === 1 && m.operation === r.operation && m.id === id && m.attempt === match[1] &&
               ["applied", "undo_intent", "undone"].includes(m.state as string) && m.recordHash === await checksum(JSON.stringify(r)) &&
-              isTimestamp(m.modified) && m.bytes === bytes(m.state === "undone" ? r.plan.source.content : r.plan.after) &&
+              (r.operation!=="organize_material"||isTimestamp(m.created)) && isTimestamp(m.modified) && m.bytes === bytes(m.state === "undone" ? r.plan.source.content : r.plan.after) &&
               m.hash === (m.state === "undone" ? r.hashes.before : r.hashes.after), "storage");
-            row.receipts.push({ state: m.state as RegistryMark, modified: m.modified, bytes: m.bytes, hash: m.hash });
+            row.receipts.push({ ...(typeof m.created==="number"?{created:m.created}:{}),state: m.state as RegistryMark, modified: m.modified, bytes: m.bytes, hash: m.hash });
           } catch { row.issues.push(file.slice(dir.length + 1)); }
         }
       } catch { row.scope = "global"; row.issues.push("structure"); }
@@ -119,5 +120,11 @@ export class RegistryJournal {
       rows.push(row);
     }
     return rows;
+  }
+}
+
+export class RegistryJournal extends VerifiedPlanJournal<RegistryRecord> {
+  constructor(adapter: Adapter, configDir: string, pluginId: string) {
+    super(adapter,configDir,pluginId,"registry",validateRegistryRecord);
   }
 }
