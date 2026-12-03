@@ -575,7 +575,7 @@ export class VeynrelHealthView extends ItemView {
         more: () => { this.noteLimit += 80; this.render(); }, open: path => { void this.openNote(path); },
       });
     } else if (normal && ["home", "health", "findings"].includes(this.route.page)) {
-      renderCheckSummary(surface, state, scope.snapshot.paths.length, scan, path => { void this.openNote(path); });
+      renderCheckSummary(surface, state, scope.available ? scope.snapshot.paths.length : undefined, scan, path => { void this.openNote(path); });
       const route = this.route.page === "findings" ? this.route : this.lastFindingsRoute;
       const inbox = findingsInboxViewModel({ findings: this.controller.listFindings(), route,
         busy: state.busy, mutatingFindingId: state.mutatingFindingId });
@@ -769,7 +769,7 @@ export class VeynrelHealthView extends ItemView {
     this.navigate({ page: "semantic-scenario", entry: { intent, sourcePath, scope: this.semanticScope(), returnTo: "semantic" } });
   }
   private navigate(route: VeynrelHealthRoute, acknowledgeScope = false): void {
-    if(route.page!=="home" && route.page!=="material-inbox" && route.page!=="classify" && route.page!=="instructions" && route.page!=="vault-rules"){this.startInstructions=false;this.areaIndex?.activate();}
+    if(!["home","health","findings","tools","material-inbox","classify","instructions","vault-rules"].includes(route.page)){this.startInstructions=false;this.areaIndex?.activate();}
     if (!this.body || Boolean(healthHomeViewModel(this.controller.getState()).recovery)) return;
     if (["home", "findings"].includes(this.route.page) && !this.body.querySelector('[data-health-action="scope-continue"]')) {
       const active = this.contentEl.ownerDocument.activeElement;

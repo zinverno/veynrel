@@ -73,6 +73,7 @@ export async function runInbox({
         q(list) +
         "){const e=document.querySelector('[data-path=\"'+p+'\"]').parentElement.querySelector(\"input\");if(!e.checked)e.click()};void 0",
     );
+    await wait("!!document.querySelector('[data-inbox=batch]:not(:disabled)')&&!iv.working",main);
     await click("batch");
     await vis("send");
     const actual = await ev(
@@ -94,7 +95,7 @@ export async function runInbox({
   };
   const open = async () => {
     await ev(
-      "app.workspace.leftSplit.collapse();app.workspace.rightSplit.collapse();app.commands.executeCommandById('ai-knowledge-hub:veynrel-open-inbox');void 0",
+      "app.workspace.leftSplit.collapse();app.workspace.rightSplit.collapse();if(!document.querySelector('.veynrel-material-inbox'))app.commands.executeCommandById('ai-knowledge-hub:veynrel-open-inbox');void 0",
     );
     await wait(
       "!!app.workspace.getLeavesOfType('veynrel-health').find(l=>l.view.incoming)?.view.incoming",
@@ -234,7 +235,7 @@ export async function runInbox({
         ")?.metadata",
       main,
     );
-    const warmBy = Date.now() + 240000;
+    const warmBy = Date.now() + 480000;
     while (await ev("[...iq.inventory.rows.values()].some(r=>!r.metadata)")) {
       assert(Date.now() < warmBy, "Host metadata indexing timed out");
       await pause(500);

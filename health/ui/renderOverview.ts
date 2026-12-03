@@ -15,7 +15,7 @@ export function renderOverview(parent: HTMLElement, state: HealthControllerState
   const page = parent.createEl("section", { cls: "veynrel-overview" });
   const header = page.createEl("header", { cls: "veynrel-overview-heading" });
   header.createEl("h1", { text: t("@workspace.home"), attr: { tabindex: "-1", "data-health-heading": "true" } });
-  if(loadCounts){const b=header.createEl("button",{text:t("@inbox.show-counts"),cls:"clickable-icon",attr:{type:"button","data-health-action":"overview-counts"}});b.onclick=loadCounts;}
+  if(loadCounts){const b=header.createEl("button",{text:t("@inbox.show-counts"),cls:"clickable-icon",attr:{type:"button","data-health-action":"overview-counts"}});b.addEventListener("click",loadCounts);}
   else header.createEl("small", { text: t("@visual.inventory", { notes: inventory.paths.length, folders: inventory.folders.length }) });
   renderSearchEntry(page, semantic, query, actions.search, actions.setup);
   const grid = page.createDiv({ cls: "veynrel-overview-grid" });
@@ -82,5 +82,5 @@ export function renderOverview(parent: HTMLElement, state: HealthControllerState
   next(recall, t("@overview.open-recall"));
   const inbox=page.createEl("button",{cls:"veynrel-overview-inbox",attr:{type:"button","data-health-action":"overview-inbox"}});
   icon(inbox,"inbox");inbox.createSpan({text:t("@polish.catalog.material-inbox")});icon(inbox,"arrow-right");
-  inbox.onclick=()=>actions.navigate({page:"material-inbox"});
+  inbox.addEventListener("click",()=>actions.navigate({page:"material-inbox"}));
 }

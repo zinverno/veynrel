@@ -148,10 +148,20 @@ function fixture(initial: Partial<HealthPreferences> = { profileChosen: true, on
 }
 
 describe("native Health view lifecycle", () => {
+  it("loads the vault counts only after the Overview count action", async () => {
+    const f = fixture(); await f.view.onOpen();
+    expect(f.vault.getMarkdownFiles).not.toHaveBeenCalled();
+    f.content.action("overview-counts").click();
+    expect(f.vault.getMarkdownFiles).toHaveBeenCalledTimes(1);
+    go(f.content,"health");
+    expect(f.content.texts()).toContain("Notes: 1");
+    expect(f.vault.getMarkdownFiles).toHaveBeenCalledTimes(1);
+    await f.view.onClose();
+  });
   it("opening only initializes storage; a click scans once and notifications update the dashboard", async () => {
     const f = fixture(); await f.view.onOpen(); go(f.content, "health", true);
     expect(f.vault.read).not.toHaveBeenCalled(); expect(f.adapter.write).not.toHaveBeenCalled();
-    expect(f.content.texts()).toContain("Notes: 1");
+    expect(f.vault.getMarkdownFiles).not.toHaveBeenCalled();
     let release!: (body: string) => void; f.vault.read.mockReturnValueOnce(new Promise((resolve) => { release = resolve; }));
     const oldButton = f.content.action("scan"); oldButton.click(); oldButton.click(); await flush();
     expect(f.vault.read).toHaveBeenCalledTimes(1); expect(f.content.action("scan").disabled).toBe(true);
@@ -211,7 +221,7 @@ describe("native Health view lifecycle", () => {
     f.content.action("recover").click(); const confirmation = mocks.Modal.opened[1];
     confirmation.contentEl.all().find((e) => e.text === "Back up and reset")!.click();
     await vi.waitFor(() => expect(f.content.action("overview-check")).toBeDefined()); go(f.content, "health");
-    expect(f.content.texts()).toContain("Notes: 1"); expect(f.vault.read).not.toHaveBeenCalled();
+    expect(f.vault.getMarkdownFiles).not.toHaveBeenCalled(); expect(f.vault.read).not.toHaveBeenCalled();
   });
 });
 
@@ -233,8 +243,8 @@ describe("inline Deep Intelligence boundaries", () => {
     return { ...f, second, secondContent, deep, settings, connection, cachedRead,
       change: (patch: Partial<LanguageModelSettingsSnapshot>) => { current = { ...current, ...patch }; emit(); } };
   }
-  function noWork(f: ReturnType<typeof deepFixture>, openedViews = 1) {
-    expect(f.vault.getMarkdownFiles).toHaveBeenCalledTimes(openedViews); expect(f.vault.read).not.toHaveBeenCalled();
+  function noWork(f: ReturnType<typeof deepFixture>, inventories = 1) {
+    expect(f.vault.getMarkdownFiles).toHaveBeenCalledTimes(inventories); expect(f.vault.read).not.toHaveBeenCalled();
     expect(f.cachedRead).not.toHaveBeenCalled(); expect(f.adapter.write).not.toHaveBeenCalled(); expect(f.save).not.toHaveBeenCalled();
   }
   it("retains a disclosure and its keyboard focus on notification, but resets it on navigation", async () => {
@@ -266,11 +276,11 @@ describe("inline Deep Intelligence boundaries", () => {
     expect(f.content.texts()).toContain(language === "en" ? "bounded note content" : "ограниченный объём");
     expect(f.content.texts()).toContain(language === "en" ? "costs" : "плату");
     expect(f.content.ownerDocument.activeElement?.attrs["data-knowledge-confirmation"]).toBe("true");
-    noWork(f); expect(mocks.requestUrl).not.toHaveBeenCalled(); expect(f.analysis.analyzeKnowledge).not.toHaveBeenCalled();
+    noWork(f, 0); expect(mocks.requestUrl).not.toHaveBeenCalled(); expect(f.analysis.analyzeKnowledge).not.toHaveBeenCalled();
     const staleStart = f.content.action("knowledge-start");
-    f.content.action("knowledge-back").click(); staleStart.click(); noWork(f);
+    f.content.action("knowledge-back").click(); staleStart.click(); noWork(f, 0);
     f.content.action("deep-knowledge").click(); go(f.content, "health"); go(f.content, "health"); go(f.content, "health");
-    expect(f.content.action("knowledge-start")).toBeUndefined(); staleStart.click(); noWork(f);
+    expect(f.content.action("knowledge-start")).toBeUndefined(); staleStart.click(); noWork(f, 0);
     await f.view.onClose(); expect(f.analysis.analyzeKnowledge).not.toHaveBeenCalled();
   });
   it.each(["en", "ru"] as const)("confirmed Knowledge creates one localized Finding and card filter in %s", async (language) => {
@@ -371,7 +381,7 @@ describe("inline Deep Intelligence boundaries", () => {
     expect(f.content.texts()).toContain(language === "en" ? "Enter a model" : "Укажите модель");
     expect(f.content.texts()).not.toContain("@deep.");
     for (const reason of ["connection", "save", "busy", "invalid"] as const) expect(deepSetupError({ ok: false, reason })).not.toContain("@deep.");
-    expect(f.connection.test).not.toHaveBeenCalled(); noWork(f);
+    expect(f.connection.test).not.toHaveBeenCalled(); noWork(f, 0);
   });
   it("keys appear only in intentional password editing and drafts are discarded on Back", async () => {
     const f = deepFixture(); await f.view.onOpen(); go(f.content, "health", true); f.content.action("nav-settings")?.click(); f.content.action("deep-change").click(); f.content.action("deep-provider-openrouter").click();
@@ -426,7 +436,7 @@ describe("inline Deep Intelligence boundaries", () => {
     expect(f.content.action("deep-field-model")).toBeUndefined(); expect(f.secondContent.texts()).toContain("Connected");
     if (action === "close") expect(f.content.children).toHaveLength(0);
     if (action === "navigate") expect(currentPage(f.content)).toBe("health");
-    noWork(f, 2);
+    noWork(f, 0);
   });
   it.each(["connection", "save"] as const)("failed %s keeps the form and committed configuration with safe feedback", async (failure) => {
     const f = deepFixture(); await f.view.onOpen(); go(f.content, "health", true); f.content.action("nav-settings")?.click(); const before = f.settings.get();
@@ -498,7 +508,7 @@ describe("inline Semantic Intelligence boundaries", () => {
     expect(f.engine.openPotentialDuplicates).not.toHaveBeenCalled();
     expect(f.engine.findPotentialDuplicates).not.toHaveBeenCalled(); expect(f.semanticScan).not.toHaveBeenCalled();
     expect(Boolean(f.content.action("semantic-health-scan"))).toBe(false); // Reopened on Health, never auto-run.
-    expect(f.vault.read).not.toHaveBeenCalled(); expect(f.vault.getMarkdownFiles).toHaveBeenCalledTimes(2);
+    expect(f.vault.read).not.toHaveBeenCalled(); expect(f.vault.getMarkdownFiles).toHaveBeenCalledTimes(1);
     expect(f.scan).not.toHaveBeenCalled(); expect(f.save).not.toHaveBeenCalled(); expect(f.settings.update.mock.calls.length).toBe(0);
     expect(f.adapter.write).not.toHaveBeenCalled(); await f.view.onClose();
   });
@@ -1034,7 +1044,7 @@ describe("Findings navigation and lifecycle integration", () => {
     f.vault.getAbstractFileByPath.mockReturnValue(null); f.content.action("finding-note-0").click(); await flush();
     expect(f.content.texts()).toContain("This note is no longer available"); expect(f.controller.listFindings()).toEqual(before);
     expect(f.content.texts()).not.toMatch(/fix-link|Delete|Fix automatically/u); expect(f.adapter.write).not.toHaveBeenCalled();
-    expect(f.vault.read).not.toHaveBeenCalled(); expect(f.vault.getMarkdownFiles).toHaveBeenCalledTimes(1);
+    expect(f.vault.read).not.toHaveBeenCalled(); expect(f.vault.getMarkdownFiles).not.toHaveBeenCalled();
   });
   it("bounds representative paths to ten, expands/collapses them, resets expansion and route when reopened", async () => {
     const f = fixture(); const item = inboxFinding({ type: "exact-duplicate-group", notePaths: Array.from({ length: 100 }, (_, i) => `Note${i}.md`),
@@ -1185,9 +1195,9 @@ describe("final Tools and Settings IA", () => {
     Object.assign(f.vault, { cachedRead: vi.fn(), modify: vi.fn(), create: vi.fn() });
     return { ...f, deep, semantic, connect, recall, work };
   }
-  function passive(f: ReturnType<typeof overviewFixture>) {
+  function passive(f: ReturnType<typeof overviewFixture>, inventories = 1) {
     for (const operation of f.work) expect(operation).not.toHaveBeenCalled();
-    expect(f.vault.getMarkdownFiles).toHaveBeenCalledTimes(1);
+    expect(f.vault.getMarkdownFiles).toHaveBeenCalledTimes(inventories);
     for (const name of ["read", "cachedRead", "modify", "create"] as const) expect(Reflect.get(f.vault, name)).not.toHaveBeenCalled();
     expect(f.adapter.write).not.toHaveBeenCalled(); expect(f.save).not.toHaveBeenCalled();
     expect(mocks.requestUrl).not.toHaveBeenCalled();
@@ -1197,7 +1207,7 @@ describe("final Tools and Settings IA", () => {
     expect(f.content.all().filter((e) => e.attrs["data-health-action"]?.startsWith("nav-")).map((e) => e.attrs["data-health-action"]))
       .toEqual(["nav-history", "nav-settings", "nav-home"]);
     for (const page of ["tools", "settings"] as const) {
-      go(f.content, page); passive(f);
+      go(f.content, page); passive(f, page === "tools" ? 0 : 1);
       expect(currentPage(f.content)).toBe(page);
       expect(f.content.ownerDocument.activeElement?.attrs["data-health-heading"]).toBe("true");
       expect(f.content.texts()).not.toMatch(/@(?:tools|settings|deep|semantic|connect)|PRIVATE_ENDPOINT|AI Hub|Vault Audit AI/u);
@@ -1231,7 +1241,7 @@ describe("final Tools and Settings IA", () => {
     const info = mocks.Modal.opened.at(-1)!;
     expect(info.modalEl.cls).toContain("veynrel-tool-explanation");
     expect(info.contentEl.texts()).toContain("semantic index");
-    expect(f.tools.openAskVault).not.toHaveBeenCalled(); passive(f);
+    expect(f.tools.openAskVault).not.toHaveBeenCalled(); passive(f, 0);
     origin.ownerDocument.activeElement = null;
     f.content.all().find(e => e.cls === "veynrel-tool-wheel")!.emit("pointerleave");
     expect(origin.hidden).toBe(false);
@@ -1248,13 +1258,13 @@ describe("final Tools and Settings IA", () => {
     const chooser = mocks.Modal.opened.at(-1) as InstanceType<typeof mocks.FuzzySuggestModal>;
     const choices = chooser.getItems() as { title: string; icon: string }[];
     expect(choices).toHaveLength(21); expect(choices.filter(c => c.title === "Inbox")).toHaveLength(1); expect(choices.filter(c => c.title === "Classify material")).toHaveLength(1); expect(choices.filter(c => c.title === "Vault portrait")).toHaveLength(1); expect(choices.filter(c => c.title === "Instructions")).toHaveLength(1); expect(choices.every(c => c.icon)).toBe(true);
-    chooser.onChooseItem(choices[0]); expect(currentPage(f.content)).toBe("tools"); passive(f);
+    chooser.onChooseItem(choices[0]); expect(currentPage(f.content)).toBe("tools"); passive(f, 0);
     const info = mocks.Modal.opened.at(-1)!; expect(info.contentEl.action("tool-info-open")).toBeDefined();
     info.close(); await flush(); expect(origin.ownerDocument.activeElement).toBe(origin);
     for (const editor of choices.slice(-5)) {
       chooser.onChooseItem(editor); const help = mocks.Modal.opened.at(-1)!;
       expect(help.contentEl.action("tool-info-open")).toBeUndefined();
-      expect(help.contentEl.texts()).toContain("command palette"); passive(f); help.close();
+      expect(help.contentEl.texts()).toContain("command palette"); passive(f, 0); help.close();
     }
     await f.view.onClose(); f.recall.dispose(); f.controller.dispose();
   });
@@ -1337,7 +1347,7 @@ describe("visual Health dashboard", () => {
     const readCount = f.adapter.read.mock.calls.length;
     await f.view.onClose(); await f.view.onOpen(); go(f.content, "health", true);
     expect(f.adapter.read).toHaveBeenCalledTimes(readCount);
-    expect(f.vault.getMarkdownFiles).toHaveBeenCalledTimes(2);
+    expect(f.vault.getMarkdownFiles).not.toHaveBeenCalled();
     for (const effect of [f.vault.read, f.adapter.write, f.save, mocks.requestUrl, localScan, deepScan, semanticScan]) expect(effect).not.toHaveBeenCalled();
     // The existing metadata initialization entry is retained; it has no inventory capability.
     expect(recallInit).toHaveBeenCalled();
