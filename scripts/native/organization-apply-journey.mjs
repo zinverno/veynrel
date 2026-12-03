@@ -124,6 +124,93 @@ export async function runOrganizationApply({
     );
     return;
   }
+  if (phase === "apply-subset") {
+    const [a, b] = paths,
+      base = cases[0].expected_folder,
+      da = base + "/Reviewed subset A.md",
+      db = base + "/Reviewed subset B.md";
+    await waitFor("[...iq.inventory.rows.values()].every(r=>r.metadata)");
+    await prepareManual(a, "Reviewed subset A");
+    await manual(b, "idea", "Atlas", "Reviewed subset B");
+    await ev(
+      "app.vault.create(" + q(db) + ",'Occupied before review').then(()=>true)",
+    );
+    for (const p of [a, b])
+      await ev(
+        "(()=>{const input=document.querySelector(" +
+          q('[data-path="' + p + '"]') +
+          ").parentElement.querySelector('input');if(!input.checked)input.click()})();void 0",
+      );
+    await click("prepare-batch");
+    await modal();
+    assert(
+      await ev("document.querySelector('[data-org-apply=review]').disabled"),
+    );
+    await picture("blocked-subset");
+    await ev(
+      "document.querySelector(" +
+        q('.oa-rows input[aria-label="' + b + '"]') +
+        ").click();void 0",
+    );
+    await action("review");
+    const confirmation = await ev(
+      "document.querySelector('[data-org-apply=apply]').closest('.modal-content').innerText",
+    );
+    report.confirmations = [confirmation];
+    assert(confirmation.includes(da) && confirmation.includes(b));
+    await picture("excluded-subset-confirm");
+    const frozen = tree();
+    assert.equal(frozen[a], origin[a]);
+    assert.equal(frozen[b], origin[b]);
+    await action("apply");
+    await waitFor("!!document.querySelector('[data-org-apply=close]')");
+    const expected = { ...frozen, [da]: origin[a] };
+    delete expected[a];
+    assert.deepEqual(tree(), expected);
+    await action("close");
+    await ev(
+      "window.sa=plugin.safeApply.organization;(async()=>{const r=(await sa.history())[0];await sa.undo(await sa.undoReview(r.id,()=>true))})()",
+    );
+    await ev("app.vault.delete(app.vault.getFileByPath(" + q(db) + "))");
+    assert.deepEqual(tree(), origin);
+    const dst = base + "/Copy with backlink.md",
+      body = "Exact copied material";
+    await ev(
+      "(async()=>{const s=iq.session();try{s.paste(" +
+        q(body) +
+        ");await s.prepareCatalog();await s.resolveProposal({typeId:'idea',projectId:'Atlas',title:'Copy with backlink'});const review=await sa.review({label:'Pasted material',read:async()=>({proposal:await s.organizationProposal(),text:s.text})},false,()=>true);await sa.apply([review],()=>false,()=>{})}finally{iq.release(s)}})()",
+    );
+    const copied = { ...origin, [dst]: sha(Buffer.from(body)) };
+    assert.deepEqual(tree(), copied);
+    await ev(
+      "app.vault.create('New dependency.md','[[Copy with backlink]]').then(()=>true)",
+    );
+    await waitFor(
+      "!!app.metadataCache.getFileCache(app.vault.getFileByPath('New dependency.md'))?.links?.length",
+    );
+    const pre = tree();
+    const refused = await ev(
+      "(async()=>{const r=(await sa.history()).find(x=>x.record.plan.action==='create');try{await sa.undoReview(r.id,()=>true);return false}catch(e){return e.message}})()",
+    );
+    assert.equal(refused, "links");
+    assert.deepEqual(tree(), pre);
+    await ev("app.vault.delete(app.vault.getFileByPath('New dependency.md'))");
+    await waitFor("!app.metadataCache.resolvedLinks['New dependency.md']");
+    await ev(
+      "(async()=>{const r=(await sa.history()).find(x=>x.record.plan.action==='create');await sa.undo(await sa.undoReview(r.id,()=>true))})()",
+    );
+    assert.deepEqual(tree(), {
+      ...origin,
+      [".trash/Copy with backlink.md"]: copied[dst],
+    });
+
+    report.checks.push(
+      "Blocked batch member required explicit exclusion; only the named file changed",
+      "New backlink blocked Undo-create, fresh consent after fixture cleanup restored the reviewed trash path",
+    );
+    verifyNoTransport();
+    return;
+  }
   await prepareManual(
     source,
     phase.startsWith("apply-in-place")
@@ -285,6 +372,7 @@ export async function runOrganizationApply({
     if (phase === "apply-single") {
       await action("close");
       await close();
+      await waitFor("!document.querySelector('.veynrel-organization-apply')");
       await ev(
         "app.commands.executeCommandById('ai-knowledge-hub:veynrel-open-vault-rules');void 0",
       );
@@ -600,6 +688,7 @@ export async function runOrganizationApply({
     await settled();
     assert.equal(fs.readFileSync(vault + "/" + dst, "utf8"), "occupied");
     assert.deepEqual(fs.readFileSync(vault + "/" + source), before);
+    assert((await text()).includes("occupied"), await text());
     await picture("05-name-conflict");
     await action("close");
     await ev("app.vault.delete(app.vault.getFileByPath(" + q(dst) + "))");

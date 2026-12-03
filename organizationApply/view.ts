@@ -5,6 +5,10 @@ import { assertIndependent, footprint, type Input } from "./plan";
 import type { HistoryRow, OrganizationApply, Review } from "./service";
 
 const reasons: Record<string, [string, string]> = {
+  rule: [
+    "Выберите действующее правило в предложении.",
+    "Choose an eligible rule in the proposal.",
+  ],
   stale: [
     "Материал или правила изменились. Пересчитайте предложение.",
     "Material or rules changed. Recalculate the proposal.",
@@ -403,7 +407,9 @@ export class OrganizationModal extends Modal {
           " · " +
           (this.inverse ? p.destination : p.source.path || "∅") +
           " → " +
-          (this.inverse ? p.source.path || "∅" : p.destination),
+          (this.inverse
+            ? t!.trash?.path || p.source.path || "∅"
+            : p.destination),
       });
     }
     if (this.inverse && items[0].review?.trash)
@@ -451,6 +457,27 @@ export class OrganizationModal extends Modal {
       attr: { max: String(items.length), value: "0" },
     });
     const status = root.createEl("p", { attr: { role: "status" } });
+    const itemStates = items.map((i) => {
+      const row = root.createDiv({ cls: "oa-progress-row" });
+      row.createSpan({ text: i.review!.plan.destination, cls: "oa-path" });
+      return row.createEl("small");
+    });
+    const showProgress = (done: number) => {
+      progress.value = done;
+      status.setText(
+        l("Проверено", "Verified") + " · " + done + " / " + items.length,
+      );
+      itemStates.forEach((state, index) =>
+        state.setText(
+          index < done
+            ? l("Проверено", "Verified")
+            : index === done
+              ? l("В работе", "In progress")
+              : l("Не начато", "Not started"),
+        ),
+      );
+    };
+    showProgress(0);
     button(
       root,
       "stop",
@@ -470,8 +497,7 @@ export class OrganizationModal extends Modal {
           () => this.stop,
           (n) => {
             this.completed = n;
-            progress.value = n;
-            status.setText(n + " / " + items.length);
+            showProgress(n);
           },
         );
     } catch (e) {
@@ -481,8 +507,10 @@ export class OrganizationModal extends Modal {
     if (!this.live) return;
     root.empty();
     this.titleEl.setText(
-      this.inverse && this.completed
-        ? l("Отмена проверена", "Undo verified")
+      this.inverse
+        ? this.completed
+          ? l("Отмена проверена", "Undo verified")
+          : l("Отмена остановлена", "Undo stopped")
         : l("Результат применения", "Apply result"),
     );
     root.createEl("p", {
@@ -507,7 +535,22 @@ export class OrganizationModal extends Modal {
               : l("Не начато", "Not started")),
       }),
     );
-    if (!this.inverse && this.completed === 1) {
+    if (this.inverse && this.failure) {
+      const file = this.app.vault.getFileByPath(
+        items[0].review!.plan.destination,
+      );
+      if (file)
+        button(
+          root,
+          "open-current",
+          l("Открыть изменённую заметку", "Open current note"),
+          () => {
+            this.close();
+            void this.app.workspace.getLeaf().openFile(file);
+          },
+        );
+    }
+    if (!this.inverse && this.completed === 1 && items.length === 1) {
       const p = items[0].review!.plan;
       const label = root.createEl("label"),
         ck = label.createEl("input", {

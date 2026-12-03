@@ -670,6 +670,9 @@ export class InboxView {
     el.createEl("h2", { text: row?.name ?? path });
     el.createEl("small", { text: path });
     el.createDiv({ cls: "inbox-status", text: label(status) });
+    if(this.apply && status!=="organized" && r?.fields && !r.deferred && row && !row.unsupported){
+      button(el,"prepare-changes",l("Подготовить изменения","Prepare changes"),()=>this.prepareChanges([path]),true);
+    }
     const info = el.createEl("dl");
     if (row) {
       pair(
@@ -721,8 +724,7 @@ export class InboxView {
           .join(" · "),
       });
     const actions = el.createDiv({ cls: "inbox-actions" });
-    if(this.apply && status!=="organized" && r?.fields && !r.deferred && row && !row.unsupported)
-      button(actions,"prepare-changes",l("Подготовить изменения","Prepare changes"),()=>this.prepareChanges([path]),true);
+
     if (row && !row.unsupported && !r?.deferred) {
       this.runButton(
         actions,

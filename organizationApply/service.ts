@@ -512,8 +512,8 @@ export class OrganizationApply {
         "collision",
       );
       guard();
-      // eslint-disable-next-line obsidianmd/prefer-file-manager-trash-file -- Consent names the local trash destination. The configurable command can permanently delete the file.
-      await v.trash(note.file, false);
+      // The inverse explicitly names the vault-local trash and verifies its bytes.
+      await v.adapter.trashLocal(src);
       insist(await this.trashMatches(p), "recovery");
     } else {
       if (src !== dst) await v.rename(note.file, dst);
@@ -572,6 +572,11 @@ export class OrganizationApply {
           p = job.plan;
         const fresh = async () => {
           this.alive(current);
+          if (p.source.path !== p.destination)
+            insist(
+              !(await this.app.vault.adapter.exists(p.destination)),
+              "collision",
+            );
           const rebuilt = await buildPlan(
             this.app,
             this.registry(),

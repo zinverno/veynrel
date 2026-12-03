@@ -3947,3 +3947,5 @@
 .oa-facts dt { color: var(--text-muted); }
 .oa-facts dd { margin: 0; overflow-wrap: anywhere; }
 .veynrel-organization-apply details pre { max-height: 16rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.oa-progress-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--size-4-2); padding: var(--size-4-2) 0; border-top: 1px solid var(--background-modifier-border); }
+.oa-progress-row small { color: var(--text-muted); }

@@ -670,6 +670,11 @@ export class InboxCoordinator {
     await this.verifyStore();
     let p = await this.recheck(path, expected);
     if(inPlace && p?.route.reason==="same-source")p=await this.recheck(path,expected,false,true);
+    if(inPlace && p && p.route.status!=="resolved"){
+      if(p.route.reason==="collision")throw Error("collision");
+      if(p.route.status==="conflict")throw Error("rule");
+      if(p.route.reason==="property-conflict")throw Error("property");
+    }
     ensure(
       p?.route.status === "resolved" && this.status(path) === "ready",
       "stale",
