@@ -120,6 +120,9 @@ export class VeynrelHealthView extends ItemView {
   private areaIndex?: VaultScopeIndex;
   private workbench?: ReviewListView;
   private batchRun?:{element:HTMLElement;dispose():void};
+  private incoming?:ReturnType<NonNullable<VeynrelToolsPort["mountInbox"]>>;
+  startWithInbox():void {this.startInstructions=true;this.route={page:"material-inbox"};}
+  openInbox():void {this.navigate({page:"material-inbox"});}
   private classifier?:ReturnType<NonNullable<VeynrelToolsPort["mountClassify"]>>;
   startWithClassify():void {this.startInstructions=true;this.route={page:"classify"};}
   openClassify(source?:import("../../floating/editorSource").EditorSource):void {this.navigate({page:"classify"});if(source)this.classifier?.capture(source);}
@@ -173,7 +176,7 @@ export class VeynrelHealthView extends ItemView {
       this.scopeRevision++; this.scopeAcknowledged = false; this.pendingTool = undefined; this.knowledgeConfirmation = undefined;
       if (this.route.page === "recall") this.leaveRecall();
       this.render();
-    },this.startInstructions);
+    },this.startInstructions || this.route.page==="home");
     const ownerWindow = this.contentEl.ownerDocument.defaultView;
     if (ownerWindow?.IntersectionObserver) {
       this.sceneObserver = new ownerWindow.IntersectionObserver(entries => {
@@ -231,6 +234,7 @@ export class VeynrelHealthView extends ItemView {
 
   async onClose(): Promise<void> {
     this.batchRun?.dispose();this.batchRun=undefined;
+    this.incoming?.dispose();this.incoming=undefined;
     this.classifier?.dispose();this.classifier=undefined;
     this.rulesView?.dispose();this.rulesView=undefined;
     this.instructions?.dispose();this.instructions=undefined;
@@ -333,6 +337,7 @@ export class VeynrelHealthView extends ItemView {
       this.portrait.updateProfile(state.preferences.profile); return;
     }
     if (normal && this.route.page==="process" && this.batchRun && main.contains(this.batchRun.element)) return;
+    if(normal && this.route.page==="material-inbox" && this.incoming && main.contains(this.incoming.element))return;
     if (normal && this.route.page==="classify" && this.classifier && main.contains(this.classifier.element)) return;
     if (normal && this.route.page==="vault-rules" && this.rulesView && main.contains(this.rulesView.element)) return;
     if (normal && this.route.page==="instructions" && this.instructions && main.contains(this.instructions.element)) return;
@@ -381,7 +386,7 @@ export class VeynrelHealthView extends ItemView {
       renderOverview(surface, state, this.controller.listFindings(), semanticSnapshot, {
         navigate: route => this.navigate(route), search: query => this.semantic?.openSearch(query),
         setup: () => this.settingsAction("semantic"),
-      }, this.searchQuery, scope.snapshot);
+      }, this.searchQuery, scope.snapshot, scope.available?undefined:()=>{scope.activate();this.render();});
     } else if (normal && this.route.page === "semantic-scenario" && this.workbenchHost) {
       const entry = this.route.entry;
       if (!this.scenario || this.scenarioEntry !== entry || this.scenarioRevision !== this.scopeRevision) {
@@ -456,10 +461,14 @@ export class VeynrelHealthView extends ItemView {
       this.cleanupTopology = renderTopology(surface, this.topology, this.topologyView, {
         back: () => this.navigate({ page: "discover" }), openNote: (path) => { void this.openNote(path); },
       });
+    } else if(normal && this.route.page==="material-inbox"){
+      if(this.incoming)surface.appendChild(this.incoming.element);
+      else this.incoming=this.tools.mountInbox?.(surface,()=>this.openRules());
     } else if(normal && this.route.page==="classify"){
       if(this.classifier)surface.appendChild(this.classifier.element);
       else this.classifier=this.tools.mountClassify?.(surface,()=>this.openRules(),()=>{this.classifier?.dispose();this.classifier=undefined;this.navigate({page:"tools"});});
     } else if(normal && this.route.page==="vault-rules"){
+      if(this.incoming)healthButton(surface,t("@polish.catalog.material-inbox"),()=>this.openInbox(),"back-material-inbox");
       if(this.classifier)healthButton(surface,t("@polish.catalog.classify"),()=>this.openClassify(),"back-classify");
       if(this.rulesView)surface.appendChild(this.rulesView.element);else this.rulesView=this.tools.mountVaultRules?.(surface);
     } else if (normal && this.route.page==="instructions") {
@@ -760,7 +769,7 @@ export class VeynrelHealthView extends ItemView {
     this.navigate({ page: "semantic-scenario", entry: { intent, sourcePath, scope: this.semanticScope(), returnTo: "semantic" } });
   }
   private navigate(route: VeynrelHealthRoute, acknowledgeScope = false): void {
-    if(route.page!=="classify" && route.page!=="instructions" && route.page!=="vault-rules"){this.startInstructions=false;this.areaIndex?.activate();}
+    if(route.page!=="home" && route.page!=="material-inbox" && route.page!=="classify" && route.page!=="instructions" && route.page!=="vault-rules"){this.startInstructions=false;this.areaIndex?.activate();}
     if (!this.body || Boolean(healthHomeViewModel(this.controller.getState()).recovery)) return;
     if (["home", "findings"].includes(this.route.page) && !this.body.querySelector('[data-health-action="scope-continue"]')) {
       const active = this.contentEl.ownerDocument.activeElement;
@@ -785,6 +794,7 @@ export class VeynrelHealthView extends ItemView {
     this.connectSetup = undefined; this.connectConfirmation = undefined; this.connectResult = undefined;
     this.scopeAcknowledged = acknowledgeScope; this.pendingTool = undefined; this.shellState.menuOpen = false;
     this.batchRun?.dispose();this.batchRun=undefined;
+    if(!["material-inbox","vault-rules"].includes(route.page)){this.incoming?.dispose();this.incoming=undefined;}
     if(this.route.page==="classify" && route.page!=="classify")this.classifier?.suspend();
     if(!["classify","vault-rules","tools"].includes(route.page)){this.classifier?.dispose();this.classifier=undefined;}
     if(this.route.page==="vault-rules" && route.page!=="vault-rules"){this.rulesView?.dispose();this.rulesView=undefined;}

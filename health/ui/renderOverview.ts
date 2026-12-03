@@ -11,11 +11,12 @@ import { toolsViewModel } from "./toolsViewModel";
 export function renderOverview(parent: HTMLElement, state: HealthControllerState, findings: readonly Finding[],
   semantic: SemanticIntelligenceSnapshot | undefined, actions: {
     navigate: (route: VeynrelHealthRoute) => void; search: (query: string) => void; setup: () => void;
-  }, query: { value: string }, inventory: VaultScopeSnapshot): void {
+  }, query: { value: string }, inventory: VaultScopeSnapshot, loadCounts?:()=>void): void {
   const page = parent.createEl("section", { cls: "veynrel-overview" });
   const header = page.createEl("header", { cls: "veynrel-overview-heading" });
   header.createEl("h1", { text: t("@workspace.home"), attr: { tabindex: "-1", "data-health-heading": "true" } });
-  header.createEl("small", { text: t("@visual.inventory", { notes: inventory.paths.length, folders: inventory.folders.length }) });
+  if(loadCounts){const b=header.createEl("button",{text:t("@inbox.show-counts"),cls:"clickable-icon",attr:{type:"button","data-health-action":"overview-counts"}});b.onclick=loadCounts;}
+  else header.createEl("small", { text: t("@visual.inventory", { notes: inventory.paths.length, folders: inventory.folders.length }) });
   renderSearchEntry(page, semantic, query, actions.search, actions.setup);
   const grid = page.createDiv({ cls: "veynrel-overview-grid" });
   const icon = (target: HTMLElement, name: string): void => setIcon(target.createSpan({ cls: "veynrel-overview-icon", attr: { "aria-hidden": "true" } }), name);
@@ -79,4 +80,7 @@ export function renderOverview(parent: HTMLElement, state: HealthControllerState
   for (let i = 0; i < 3; i++) stack.createSpan();
   if (summary?.loadState !== "ready") recall.createEl("small", { text: t("@visual.recall-unknown") });
   next(recall, t("@overview.open-recall"));
+  const inbox=page.createEl("button",{cls:"veynrel-overview-inbox",attr:{type:"button","data-health-action":"overview-inbox"}});
+  icon(inbox,"inbox");inbox.createSpan({text:t("@polish.catalog.material-inbox")});icon(inbox,"arrow-right");
+  inbox.onclick=()=>actions.navigate({page:"material-inbox"});
 }

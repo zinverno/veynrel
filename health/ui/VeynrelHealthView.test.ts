@@ -1214,7 +1214,7 @@ describe("final Tools and Settings IA", () => {
   it("each Tools action invokes one host operation and editor entries never guess an editor", async () => {
     const f = overviewFixture(); mocks.requestUrl.mockClear(); await f.view.onOpen(); go(f.content, "health", true); go(f.content, "tools");
     f.content.action("tool-chooser").click();
-    expect((mocks.Modal.opened.at(-1) as InstanceType<typeof mocks.FuzzySuggestModal>).getItems()).toHaveLength(20);
+    expect((mocks.Modal.opened.at(-1) as InstanceType<typeof mocks.FuzzySuggestModal>).getItems()).toHaveLength(21);
     for (const [name, operation] of Object.entries(f.tools)) {
       if (name === "openBatchProcessing") openBatch(f.content);
       else toolDetails(f.content, name);
@@ -1247,7 +1247,7 @@ describe("final Tools and Settings IA", () => {
     const origin = f.content.action("tool-chooser"); origin.click();
     const chooser = mocks.Modal.opened.at(-1) as InstanceType<typeof mocks.FuzzySuggestModal>;
     const choices = chooser.getItems() as { title: string; icon: string }[];
-    expect(choices).toHaveLength(20); expect(choices.filter(c => c.title === "Classify material")).toHaveLength(1); expect(choices.filter(c => c.title === "Vault portrait")).toHaveLength(1); expect(choices.filter(c => c.title === "Instructions")).toHaveLength(1); expect(choices.every(c => c.icon)).toBe(true);
+    expect(choices).toHaveLength(21); expect(choices.filter(c => c.title === "Inbox")).toHaveLength(1); expect(choices.filter(c => c.title === "Classify material")).toHaveLength(1); expect(choices.filter(c => c.title === "Vault portrait")).toHaveLength(1); expect(choices.filter(c => c.title === "Instructions")).toHaveLength(1); expect(choices.every(c => c.icon)).toBe(true);
     chooser.onChooseItem(choices[0]); expect(currentPage(f.content)).toBe("tools"); passive(f);
     const info = mocks.Modal.opened.at(-1)!; expect(info.contentEl.action("tool-info-open")).toBeDefined();
     info.close(); await flush(); expect(origin.ownerDocument.activeElement).toBe(origin);

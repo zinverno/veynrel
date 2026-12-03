@@ -8,7 +8,7 @@ export function workspaceSection(page: VeynrelHealthRoute["page"]): string {
   if (page === "home") return "home";
   if (["health", "findings"].includes(page)) return "check";
   if (page === "semantic" || page === "semantic-scenario") return "semantic";
-  if (page === "classify" || page === "vault-rules" || page === "instructions" || page === "process" || page === "portrait") return "tools";
+  if (page === "material-inbox" || page === "classify" || page === "vault-rules" || page === "instructions" || page === "process" || page === "portrait") return "tools";
   if (["discover", "topology", "semantic-neighborhood", "semantic-map", "connection-opportunities"].includes(page)) return "semantic";
   return page === "connect" ? "settings" : page;
 }

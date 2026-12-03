@@ -58,6 +58,7 @@ export class VaultScopeIndex {
       vault.on("delete", file => { this.selection = invalidateScope(this.selection, file.path); this.queue(); }),
       vault.on("rename", (_file, oldPath) => { this.selection = invalidateScope(this.selection, oldPath); this.queue(); })];
   }
+  get available():boolean{return !this.deferred;}
   activate():void {if(this.deferred){this.deferred=false;this.refresh();}}
   select(path?: string): void {
     this.selection = path === undefined ? { kind: "all" } : {

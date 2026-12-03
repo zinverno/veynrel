@@ -1,0 +1,260 @@
+[
+  {
+    "path": "00_Входящие/Telegram/Идея для Atlas.md",
+    "source_sha256": "df1a0a58c33c001396732ddd59cb5fd9b75c255c3f06c6c525cd22a2d3f9c579",
+    "expected_status": "classified",
+    "expected_folder": "03_Проекты/Atlas",
+    "notes": "Run independent of gallery ledger.",
+    "response": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "idea",
+        "projectId": "Atlas",
+        "title": "Граф зависимостей Atlas",
+        "reason": "Контрольный синтетический ответ; назначение размечено вручную.",
+        "evidence": [
+          {
+            "start": 85,
+            "end": 211,
+            "quote": "Надо попробовать хранить связи между доказательствами Atlas в графе. Проверить, позволит ли это находить противоречия быстрее."
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    }
+  },
+  {
+    "path": "00_Входящие/Индексы PostgreSQL.md",
+    "source_sha256": "66a99bf38b5e4ab4be1c4ee1c4c41fe44cfa326574be3069001f44e5b952cafa",
+    "expected_status": "classified",
+    "expected_folder": "04_Знания/Понятия",
+    "notes": "Run independent of gallery ledger.",
+    "response": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "concept",
+        "projectId": null,
+        "title": "B-tree и диапазонные запросы",
+        "reason": "Контрольный синтетический ответ; назначение размечено вручную.",
+        "evidence": [
+          {
+            "start": 65,
+            "end": 169,
+            "quote": "B-tree индекс упорядочивает ключи. Для запроса с диапазоном он позволяет быстро найти подходящие записи."
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    }
+  },
+  {
+    "path": "00_Входящие/Telegram/Проверить API.md",
+    "source_sha256": "7bd6cf7ee40910715ddc259917cfe3103071d4b96a1853f87c1dfd474374357c",
+    "expected_status": "classified",
+    "expected_folder": "03_Проекты/Задачи",
+    "notes": "Run independent of gallery ledger.",
+    "response": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "task",
+        "projectId": null,
+        "title": "Проверить отмену API",
+        "reason": "Контрольный синтетический ответ; назначение размечено вручную.",
+        "evidence": [
+          {
+            "start": 85,
+            "end": 179,
+            "quote": "До пятницы проверить отмену запроса и сценарий таймаута API. Записать результаты тестирования."
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    }
+  },
+  {
+    "path": "00_Входящие/Заметка о кэше.md",
+    "source_sha256": "307c2ee0574d04a0f8b877abdf2600ed90e66ac843571939cca4c75c8433fab5",
+    "expected_status": "classified",
+    "expected_folder": "04_Знания/Понятия",
+    "notes": "Run independent of gallery ledger.",
+    "response": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "concept",
+        "projectId": null,
+        "title": "Инвалидация кэша",
+        "reason": "Контрольный синтетический ответ; назначение размечено вручную.",
+        "evidence": [
+          {
+            "start": 65,
+            "end": 141,
+            "quote": "Кэширование экономит повторные вычисления, но требует стратегии инвалидации."
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    }
+  },
+  {
+    "path": "00_Входящие/Telegram/Голосовое 11-08.md",
+    "source_sha256": "ce123891c14fafceb3366c6f36ad5730fc76fd735dc4ae42ffb2dcd707fbd7a9",
+    "expected_status": "classified",
+    "expected_folder": "03_Проекты/Atlas",
+    "notes": "Run independent of gallery ledger.",
+    "response": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "idea",
+        "projectId": "Atlas",
+        "title": "Очередь учебных материалов",
+        "reason": "Контрольный синтетический ответ; назначение размечено вручную.",
+        "evidence": [
+          {
+            "start": 121,
+            "end": 191,
+            "quote": "Попробовать отдельную очередь для подготовки учебных материалов Atlas."
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    }
+  },
+  {
+    "path": "00_Входящие/Ссылка на статью.md",
+    "source_sha256": "b29c3f4e6177f92cb629bd2849699c5d060538310b560ffbc2f0280a06932a24",
+    "expected_status": "classified",
+    "expected_folder": "04_Знания/Источники",
+    "notes": "Run independent of gallery ledger.",
+    "response": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "source",
+        "projectId": null,
+        "title": "Архитектура очередей",
+        "reason": "Контрольный синтетический ответ; назначение размечено вручную.",
+        "evidence": [
+          {
+            "start": 98,
+            "end": 155,
+            "quote": "Материал об архитектуре очередей. Вернуться к нему позже."
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    }
+  },
+  {
+    "path": "00_Входящие/Рабочая запись.md",
+    "source_sha256": "14d2e8a9b59bf193826ac62967b1893ee02b1cc434026f6cc5d2abf82c685a02",
+    "expected_status": "classified",
+    "expected_folder": "03_Проекты/Задачи",
+    "notes": "Run independent of gallery ledger.",
+    "response": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "task",
+        "projectId": null,
+        "title": "Критерии приёмки",
+        "reason": "Контрольный синтетический ответ; назначение размечено вручную.",
+        "evidence": [
+          {
+            "start": 65,
+            "end": 151,
+            "quote": "Подготовить критерии приёмки. Обсудить с командой, что считать завершённой обработкой."
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    }
+  },
+  {
+    "path": "00_Входящие/Идея и задача.md",
+    "source_sha256": "1d5f1a1b407bcf52b4c1f13b4e60d35b497d6736f6368a98020c92467b000d1e",
+    "expected_status": "ambiguous",
+    "expected_folder": null,
+    "notes": "Run independent of gallery ledger.",
+    "response": {
+      "version": 1,
+      "status": "ambiguous",
+      "primary": {
+        "typeId": "idea",
+        "projectId": "Atlas",
+        "title": "Очередь Atlas",
+        "reason": "Контрольный синтетический ответ; назначение размечено вручную.",
+        "evidence": [
+          {
+            "start": 65,
+            "end": 163,
+            "quote": "Идея: визуализировать очередь Atlas графом. Задача: завтра проверить производительность прототипа."
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [
+        {
+          "typeId": "task",
+          "projectId": null,
+          "title": "Проверить производительность прототипа",
+          "reason": "Контрольный синтетический ответ; назначение размечено вручную.",
+          "evidence": [
+            {
+              "start": 65,
+              "end": 163,
+              "quote": "Идея: визуализировать очередь Atlas графом. Задача: завтра проверить производительность прототипа."
+            }
+          ],
+          "contextIds": []
+        }
+      ],
+      "limitations": []
+    }
+  },
+  {
+    "path": "00_Входящие/План обзора.md",
+    "source_sha256": "d108d4babe459f077c6621c144d26a2d97831926d832ef25206f77973ff3e6a8",
+    "expected_status": "classified",
+    "expected_folder": null,
+    "notes": "Use organization-conflict.md only for case i; expected conflict.",
+    "response": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "idea",
+        "projectId": "Atlas",
+        "title": "Обзор восстановления",
+        "reason": "Контрольный синтетический ответ; назначение размечено вручную.",
+        "evidence": [
+          {
+            "start": 65,
+            "end": 132,
+            "quote": "Идея для Atlas: собрать обзор механизмов восстановления после сбоя."
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    }
+  }
+]

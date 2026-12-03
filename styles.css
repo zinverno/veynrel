@@ -3886,3 +3886,47 @@
 .modal .classify-excerpt-source {width:100%;height:12rem;resize:vertical}
 
 .veynrel-classify .classify-path {display:flex;align-items:center;gap:var(--size-4-2);background:var(--background-modifier-hover);border-inline-start:2px solid var(--interactive-accent);padding:var(--size-4-3);border-radius:var(--radius-s);overflow-wrap:anywhere}
+
+.veynrel-overview .veynrel-overview-inbox {display:flex;align-items:center;gap:var(--size-4-2);width:100%;margin-top:var(--size-4-3);min-height:44px;background:var(--background-secondary);border:1px solid var(--background-modifier-border);text-align:start}
+.veynrel-overview-inbox .veynrel-overview-icon:last-child {margin-inline-start:auto}
+.veynrel-material-inbox {container-type:inline-size;color:var(--text-normal);min-width:0}
+.veynrel-material-inbox .inbox-head,.veynrel-material-inbox .inbox-actions,.veynrel-material-inbox .inbox-tabs,.veynrel-material-inbox .inbox-pager {display:flex;align-items:center;gap:var(--size-4-2);flex-wrap:wrap}
+.veynrel-material-inbox .inbox-head,.veynrel-material-inbox .inbox-pager {justify-content:space-between}
+.veynrel-material-inbox :is(h1,h2) {margin:0 0 var(--size-4-1)}
+.veynrel-material-inbox small,.veynrel-material-inbox dt {color:var(--text-muted);overflow-wrap:anywhere}
+.veynrel-material-inbox .inbox-metrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--size-4-2);margin:var(--size-4-3) 0}
+.veynrel-material-inbox .inbox-metrics button {display:grid;justify-items:start;height:auto;padding:var(--size-4-3);text-align:start;white-space:normal}
+.veynrel-material-inbox .inbox-metrics strong {font-size:var(--h2-size)}
+.veynrel-material-inbox button[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--interactive-accent)}
+.veynrel-material-inbox .inbox-panes {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:var(--size-4-3);margin-top:var(--size-4-3);align-items:start}
+.veynrel-material-inbox :is(.inbox-list,.inbox-detail,.inbox-empty,.inbox-progress) {padding:var(--size-4-3);border:1px solid var(--background-modifier-border);border-radius:var(--radius-m);background:var(--background-secondary);min-width:0;overflow-wrap:anywhere}
+.veynrel-material-inbox .inbox-empty {padding:var(--size-4-8);margin-top:var(--size-4-4);text-align:center}
+.veynrel-material-inbox .inbox-tabs {gap:var(--size-2-2);margin:var(--size-4-2) 0}
+.veynrel-material-inbox .inbox-tabs button,.veynrel-material-inbox .inbox-row-status {font-size:var(--font-ui-smaller)}
+.veynrel-material-inbox .inbox-list input[type=search] {width:100%}
+.veynrel-material-inbox .inbox-rows {max-height:62vh;overflow:auto}
+.veynrel-material-inbox .inbox-row {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--size-4-1);border-bottom:1px solid var(--background-modifier-border);padding:var(--size-4-1)}
+.veynrel-material-inbox .inbox-row.is-selected {background:var(--background-modifier-active-hover);border-inline-start:2px solid var(--interactive-accent)}
+.veynrel-material-inbox .inbox-row button {display:block;text-align:start;white-space:normal;overflow-wrap:anywhere;height:auto;padding:var(--size-4-2);background:transparent;box-shadow:none}
+.veynrel-material-inbox .inbox-row small {display:block;line-height:1.35}
+.veynrel-material-inbox .inbox-checkbox {display:flex;align-items:center;gap:var(--size-4-2);font-size:var(--font-ui-small);margin-block:var(--size-4-2)}
+.veynrel-material-inbox .inbox-row-status {text-align:end;max-width:12ch;color:var(--text-muted)}
+.veynrel-material-inbox .inbox-pager,.veynrel-material-inbox .inbox-progress {margin-top:var(--size-4-2)}
+.veynrel-material-inbox .inbox-progress {display:flex;align-items:center;gap:var(--size-4-2);flex-wrap:wrap}
+.veynrel-material-inbox dl,.veynrel-inbox-dialog dl {display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--size-4-1) var(--size-4-3);font-size:var(--font-ui-small)}
+.veynrel-material-inbox dd,.veynrel-inbox-dialog dd {margin:0;overflow-wrap:anywhere}
+.veynrel-material-inbox .inbox-status,.veynrel-material-inbox .inbox-notice {margin-block:var(--size-4-2);color:var(--text-accent)}
+.veynrel-material-inbox blockquote,.veynrel-inbox-dialog pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:15rem;overflow:auto;margin-inline:0;padding:var(--size-4-2);background:var(--background-primary)}
+.veynrel-material-inbox .inbox-form {display:grid;gap:var(--size-4-2);margin-block:var(--size-4-3)}
+.veynrel-material-inbox .inbox-form label {display:grid;gap:var(--size-2-2)}
+.veynrel-material-inbox .inbox-form :is(input,select) {width:100%}
+.veynrel-material-inbox .inbox-mobile-back {display:none}
+.veynrel-inbox-dialog .modal-content {overflow:auto}
+.veynrel-inbox-dialog summary {overflow-wrap:anywhere}
+@container (max-width: 640px) {
+ .veynrel-material-inbox .inbox-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .veynrel-material-inbox .inbox-panes {display:block}
+ .veynrel-material-inbox .inbox-detail {display:none}
+ .veynrel-material-inbox.inbox-detail-open .inbox-detail,.veynrel-material-inbox .inbox-mobile-back {display:block}
+ .veynrel-material-inbox.inbox-detail-open .inbox-list {display:none}
+}
