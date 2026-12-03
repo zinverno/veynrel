@@ -117,6 +117,18 @@ export function validateClassification(
 ): Classification {
   check(bytes(raw) <= limits.response);
   const v = parseUniqueJson(raw);
+  return inspectClassification(v, text, c, context);
+}
+/** Storage shape only. Restoration must also verify current material, catalog and excerpts. */
+export function validateRetainedShape(v: unknown) {
+  return inspectClassification(v);
+}
+function inspectClassification(
+  v: unknown,
+  text?: string,
+  c?: Catalog,
+  context?: Excerpt[],
+): Classification {
   keys(v, ["version", "status", "primary", "alternatives", "limitations"]);
   check(
     v.version === 1 &&
@@ -148,14 +160,24 @@ export function validateClassification(
       "evidence",
       "contextIds",
     ]);
-    validFields(opt as unknown as Fields, c);
+    if (c) validFields(opt as unknown as Fields, c);
+    else {
+      bounded(opt.typeId, 80);
+      if (opt.projectId !== null) bounded(opt.projectId, 128);
+      bounded(opt.title, 180);
+    }
     types.add(String(opt.typeId));
     prose(opt.reason);
     check(
       Array.isArray(opt.contextIds) &&
         opt.contextIds.length <= 8 &&
         new Set(opt.contextIds).size === opt.contextIds.length &&
-        opt.contextIds.every((id) => context.some((e) => id === e.id)),
+        opt.contextIds.every(
+          (id) =>
+            typeof id === "string" &&
+            /^E[1-8]$/u.test(id) &&
+            (!context || context.some((e) => id === e.id)),
+        ),
     );
     check(
       Array.isArray(opt.evidence) &&
@@ -173,8 +195,9 @@ export function validateClassification(
           Number.isInteger(end) &&
           start >= 0 &&
           end > start &&
-          end <= text.length &&
-          text.slice(start, end) === e.quote,
+          end <= limits.material &&
+          end - start === e.quote.length &&
+          (text === undefined || text.slice(start, end) === e.quote),
       );
     }
   }

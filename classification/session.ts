@@ -119,7 +119,10 @@ export class MaterialSession {
   private abort = new AbortController();
   private disposed = false;
   private releases: (() => void)[] = [];
-  private pending?: { consent: Consent; run: () => Promise<void> };
+  private pending?: {
+    consent: Consent;
+    run: (beforeSend?: () => Promise<void>) => Promise<void>;
+  };
   private resultGuard?: () => Promise<void>;
   private routeGuard?: () => Promise<void>;
   private modelRevision?: number;
@@ -388,6 +391,7 @@ export class MaterialSession {
     start = 0,
     end?: number,
     expected?: SavedNote,
+    method: Fragment["method"] = "manual",
   ) {
     const current = this.guard();
     const { s } = await this.read(path);
@@ -422,8 +426,40 @@ export class MaterialSession {
       line: s.content.slice(0, start).split("\n").length,
       heading: "",
       selected: false,
-      method: "manual",
+      method,
     });
+  }
+  async instructionFingerprint() {
+    const ticket = this.prompts.ticket(CLASSIFY_ID),
+      settings = this.model.get();
+    const system = ticket.system(
+      defaultSystem(CLASSIFY_ID),
+      await ticket.resolve(),
+    );
+    ticket.assert();
+    return checksum(
+      JSON.stringify([
+        settings.provider,
+        settings.baseUrl,
+        settings.model,
+        system,
+        sourceLabel(ticket.binding),
+        options,
+      ]),
+    );
+  }
+  async restoreClassification(value: Classification) {
+    const catalog = await this.prepareCatalog(),
+      { verify, ticket } = this.snapshot();
+    await verify();
+    this.result = validateClassification(
+      JSON.stringify(value),
+      this.text,
+      catalog,
+      this.selected().map((c, i) => ({ id: "E" + (i + 1), quote: c.quote })),
+    );
+    this.resultGuard = verify;
+    this.modelRevision = ticket.revision;
   }
   async prepareClassification(): Promise<Consent> {
     this.cancel();
@@ -461,8 +497,12 @@ export class MaterialSession {
     await verify();
     this.pending = {
       consent,
-      run: async () => {
+      run: async (beforeSend) => {
         await verify();
+        if (beforeSend) {
+          await beforeSend();
+          await verify();
+        }
         const raw = await this.send(settings, system, user, {
           ...options,
           signal: this.abort.signal,
@@ -484,11 +524,14 @@ export class MaterialSession {
     };
     return consent;
   }
-  async classifyAfterConsent(consent: Consent) {
+  async classifyAfterConsent(
+    consent: Consent,
+    beforeSend?: () => Promise<void>,
+  ) {
     const p = this.pending;
     check(p && p.consent === consent, "stale");
     this.pending = undefined;
-    await p.run();
+    await p.run(beforeSend);
   }
   async prepareRelated(): Promise<Consent | undefined> {
     this.cancel();

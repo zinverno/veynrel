@@ -264,7 +264,7 @@ describe("Recall Health integration", () => {
     expect(recallCard(f).texts()).toContain("Review recommended"); expectRecallCounts(f.content, 1, 1);
     expect(f.health.getState().snapshot?.recall?.new).toBe(1); expect(f.files.get(cardsPath)).toBe(raw);
     expect(f.adapter.read.mock.calls.filter(([path]) => path === cardsPath)).toHaveLength(1);
-    expect(f.adapter.write).not.toHaveBeenCalled(); expect(f.vault.read).not.toHaveBeenCalled(); expect(f.vault.getMarkdownFiles).toHaveBeenCalledTimes(1);
+    expect(f.adapter.write).not.toHaveBeenCalled(); expect(f.vault.read).not.toHaveBeenCalled(); expect(f.vault.getMarkdownFiles).not.toHaveBeenCalled();
   });
 
   it.each([200, 60_200])("restarts from persisted v2 with correct state at %s before visiting Recall", async (at) => {
@@ -274,7 +274,7 @@ describe("Recall Health integration", () => {
     const f = fixture(raw); f.time(at); await f.view.onOpen(); go(f.content, "health", true); await flush();
     expect(recallCard(f).texts()).toContain(at === 200 ? "Good" : "Review recommended");
     expect(f.factory).toHaveBeenCalledTimes(1); expect(f.files.get(cardsPath)).toBe(raw);
-    expect(f.vault.read).not.toHaveBeenCalled(); expect(f.vault.getMarkdownFiles).toHaveBeenCalledTimes(1); expect(f.adapter.write).not.toHaveBeenCalled();
+    expect(f.vault.read).not.toHaveBeenCalled(); expect(f.vault.getMarkdownFiles).not.toHaveBeenCalled(); expect(f.adapter.write).not.toHaveBeenCalled();
   });
 
   it("explicit empty/retiring inventory shows No active cards, and later additions appear immediately", async () => {

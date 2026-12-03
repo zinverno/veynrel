@@ -4,14 +4,15 @@ import { healthHomeViewModel } from "./healthHomeViewModel";
 import { healthButton, healthDetails } from "./renderHealthHome";
 
 /** Presents the existing global local-check receipt; no inference from a missing index. */
-export function renderCheckSummary(parent: HTMLElement, state: HealthControllerState, noteCount: number,
+export function renderCheckSummary(parent: HTMLElement, state: HealthControllerState, noteCount: number | undefined,
   scan: () => void, openNote: (path: string) => void): void {
   const model = healthHomeViewModel(state), outcome = state.outcome;
   const run = outcome?.scan ?? state.snapshot?.lastLocalScan;
   parent.createEl("h1", { text: t("@ux.check"), attr: { tabindex: "-1", "data-health-heading": "true" } });
   const section = parent.createEl("section", { cls: "veynrel-check-status", attr: { "aria-label": t("@ux.check") } });
   const headline = section.createDiv({ cls: "veynrel-check-headline" });
-  headline.createEl("strong", { text: run ? model.count : t("@workspace.notes", { n: noteCount }), cls: "veynrel-check-count" });
+  const count = run ? model.count : noteCount === undefined ? undefined : t("@workspace.notes", { n: noteCount });
+  if (count !== undefined) headline.createEl("strong", { text: count, cls: "veynrel-check-count" });
   if (run) {
     const receipt = outcome?.coverage;
     headline.createEl("p", { text: receipt ? t("@ux.checked", { n: receipt.fullyAvailable, total: receipt.listed }) : t("@ux.seen", { n: run.notesSeen }), attr: { "data-workspace-check-receipt": "true" } });
