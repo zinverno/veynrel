@@ -10,4 +10,6 @@ export interface CallOptions {
   reasoning?: Readonly<{ enabled: false } | { effort: "low" }>;
   /** Structured analysis must receive an explicit normal completion. */
   requireFinishReason?: boolean;
+  /** Optional UTF-8 envelope budget before parsing buffered JSON. */
+  maxResponseBytes?: number;
 }

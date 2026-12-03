@@ -155,6 +155,14 @@ export class LazySemanticRuntime implements SemanticRuntime {
     return this.ragContextBuilder.build(question);
   }
 
+  classificationSourceState(document: import("../chunking/types").MarkdownChunkInput): "ready"|"missing"|"stale" {
+    const {vectorStore,chunker}=this.requireComponents();
+    if(!chunker)return "stale";
+    const stored=vectorStore.listMetadata().filter(m=>m.path===document.path), chunks=chunker.chunk(document);
+    if(!stored.length)return "missing";
+    return chunks.length===stored.length && chunks.every(c=>this.chunkMatchesStored(c,stored))?"ready":"stale";
+  }
+
   async prepareRerankCandidates(results: readonly SemanticDocumentResult[], isCurrent: () => boolean) {
     const { source, chunker } = this.requireComponents();
     return chunker ? prepareRerankCandidates(results, source, chunker, isCurrent) : [];

@@ -120,6 +120,9 @@ export class VeynrelHealthView extends ItemView {
   private areaIndex?: VaultScopeIndex;
   private workbench?: ReviewListView;
   private batchRun?:{element:HTMLElement;dispose():void};
+  private classifier?:ReturnType<NonNullable<VeynrelToolsPort["mountClassify"]>>;
+  startWithClassify():void {this.startInstructions=true;this.route={page:"classify"};}
+  openClassify(source?:import("../../floating/editorSource").EditorSource):void {this.navigate({page:"classify"});if(source)this.classifier?.capture(source);}
   private rulesView?:{element:HTMLElement;dispose():void};
   startWithRules():void {this.startInstructions=true;this.route={page:"vault-rules"};}
   openRules():void {this.navigate({page:"vault-rules"});}
@@ -228,6 +231,7 @@ export class VeynrelHealthView extends ItemView {
 
   async onClose(): Promise<void> {
     this.batchRun?.dispose();this.batchRun=undefined;
+    this.classifier?.dispose();this.classifier=undefined;
     this.rulesView?.dispose();this.rulesView=undefined;
     this.instructions?.dispose();this.instructions=undefined;
     this.portrait?.dispose(); this.portrait = undefined;
@@ -329,6 +333,7 @@ export class VeynrelHealthView extends ItemView {
       this.portrait.updateProfile(state.preferences.profile); return;
     }
     if (normal && this.route.page==="process" && this.batchRun && main.contains(this.batchRun.element)) return;
+    if (normal && this.route.page==="classify" && this.classifier && main.contains(this.classifier.element)) return;
     if (normal && this.route.page==="vault-rules" && this.rulesView && main.contains(this.rulesView.element)) return;
     if (normal && this.route.page==="instructions" && this.instructions && main.contains(this.instructions.element)) return;
     main.empty();
@@ -451,7 +456,11 @@ export class VeynrelHealthView extends ItemView {
       this.cleanupTopology = renderTopology(surface, this.topology, this.topologyView, {
         back: () => this.navigate({ page: "discover" }), openNote: (path) => { void this.openNote(path); },
       });
+    } else if(normal && this.route.page==="classify"){
+      if(this.classifier)surface.appendChild(this.classifier.element);
+      else this.classifier=this.tools.mountClassify?.(surface,()=>this.openRules(),()=>{this.classifier?.dispose();this.classifier=undefined;this.navigate({page:"tools"});});
     } else if(normal && this.route.page==="vault-rules"){
+      if(this.classifier)healthButton(surface,t("@polish.catalog.classify"),()=>this.openClassify(),"back-classify");
       if(this.rulesView)surface.appendChild(this.rulesView.element);else this.rulesView=this.tools.mountVaultRules?.(surface);
     } else if (normal && this.route.page==="instructions") {
       if(this.instructions)surface.appendChild(this.instructions.element);else this.instructions=this.tools.mountInstructions?.(surface,this.leaf);
@@ -751,7 +760,7 @@ export class VeynrelHealthView extends ItemView {
     this.navigate({ page: "semantic-scenario", entry: { intent, sourcePath, scope: this.semanticScope(), returnTo: "semantic" } });
   }
   private navigate(route: VeynrelHealthRoute, acknowledgeScope = false): void {
-    if(route.page!=="instructions" && route.page!=="vault-rules"){this.startInstructions=false;this.areaIndex?.activate();}
+    if(route.page!=="classify" && route.page!=="instructions" && route.page!=="vault-rules"){this.startInstructions=false;this.areaIndex?.activate();}
     if (!this.body || Boolean(healthHomeViewModel(this.controller.getState()).recovery)) return;
     if (["home", "findings"].includes(this.route.page) && !this.body.querySelector('[data-health-action="scope-continue"]')) {
       const active = this.contentEl.ownerDocument.activeElement;
@@ -776,6 +785,8 @@ export class VeynrelHealthView extends ItemView {
     this.connectSetup = undefined; this.connectConfirmation = undefined; this.connectResult = undefined;
     this.scopeAcknowledged = acknowledgeScope; this.pendingTool = undefined; this.shellState.menuOpen = false;
     this.batchRun?.dispose();this.batchRun=undefined;
+    if(this.route.page==="classify" && route.page!=="classify")this.classifier?.suspend();
+    if(!["classify","vault-rules","tools"].includes(route.page)){this.classifier?.dispose();this.classifier=undefined;}
     if(this.route.page==="vault-rules" && route.page!=="vault-rules"){this.rulesView?.dispose();this.rulesView=undefined;}
     if (this.route.page==="instructions" && route.page!=="instructions"){this.instructions?.dispose();this.instructions=undefined;}
     if (this.route.page === "portrait" && route.page !== "portrait") { this.portrait?.dispose(); this.portrait = undefined; }

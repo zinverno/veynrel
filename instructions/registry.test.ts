@@ -28,7 +28,7 @@ vi.mock("obsidian", () => ({ getLanguage: () => "en" }));
 
 describe("default request capture from main after #162", () => {
   for (const lang of ["en", "ru"] as const)
-    for (const id of workflowIds)
+    for (const id of workflowIds.filter(id=>id!=="material-classify"))
       it(lang + " " + id, () => {
         setLanguage(lang);
         const system = defaultSystem(id),

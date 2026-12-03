@@ -7,6 +7,7 @@ import type { IndexDocumentInput, MarkdownDocumentSource } from "./types";
 export interface ObsidianMarkdownSourceApp {
   vault: {
     getMarkdownFiles(): TFile[];
+    getFileByPath?(path:string):TFile|null;
     getAbstractFileByPath?(path: string): TAbstractFile | null;
     cachedRead(file: TFile): Promise<string>;
   };
@@ -47,15 +48,19 @@ export class ObsidianMarkdownDocumentSource
     documents: IndexDocumentInput[];
     missingPaths: string[];
   }> {
-    const filesByPath = new Map(
-      this.app.vault.getMarkdownFiles().map((file) => [file.path, file]),
-    );
+    let filesByPath: Map<string,TFile> | undefined;
+    const findFile=(path:string)=>{
+      if(this.app.vault.getFileByPath)return this.app.vault.getFileByPath(path);
+      const direct=this.app.vault.getAbstractFileByPath?.(path);
+      if(direct)return direct;
+      filesByPath??=new Map(this.app.vault.getMarkdownFiles().map(file=>[file.path,file]));
+      return filesByPath.get(path);
+    };
     const documents: IndexDocumentInput[] = [];
     const missingPaths: string[] = [];
     const uniquePaths = [...new Set(paths)].sort(compareStrings);
     for (const path of uniquePaths) {
-      const abstractFile = this.app.vault.getAbstractFileByPath?.(path);
-      const file = abstractFile ?? filesByPath.get(path) ?? null;
+      const file = findFile(path);
       if (!file || !isMarkdownTFile(file) || instructionPath(this.app.vault,path)) {
         missingPaths.push(path);
         continue;

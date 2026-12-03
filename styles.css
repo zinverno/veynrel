@@ -3857,3 +3857,32 @@
 .veynrel-vault-rules .or-panel .or-panel { background:var(--background-primary); }
 .veynrel-vault-rules { padding-inline-end:var(--size-4-3); }
 .veynrel-vault-rules .or-bar:first-child { padding-inline-end:var(--size-4-6); }
+
+.veynrel-classify {container-type:inline-size;display:grid;align-content:start;gap:var(--size-4-3);color:var(--text-normal);padding-block:var(--size-4-3)}
+.veynrel-classify :is(h2,h3,p,blockquote) {margin:0}
+.veynrel-classify :is(header,footer,.classify-actions,h3) {display:flex;align-items:center;flex-wrap:wrap;gap:var(--size-4-2)}
+.veynrel-classify :is(header,footer) {justify-content:space-between}
+.veynrel-classify :is(.classify-sub,small,footer) {font-size:var(--font-ui-small);color:var(--text-muted)}
+.veynrel-classify .classify-grid {display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:var(--size-4-3);align-items:start}
+.veynrel-classify section {background:var(--background-secondary);border:1px solid var(--background-modifier-border);border-radius:var(--radius-l);padding:var(--size-4-4);display:grid;align-content:start;min-width:0;gap:var(--size-4-3);overflow-wrap:anywhere}
+.veynrel-classify h3 {font-size:var(--font-ui-medium)}
+.veynrel-classify .classify-start {min-height:14rem;text-align:center;display:grid;align-content:center;justify-items:center;gap:var(--size-4-3)}
+.veynrel-classify .classify-start>span {color:var(--text-accent)}
+.veynrel-classify :is(textarea,select,input[type=text]) {width:100%;min-width:0}
+.veynrel-classify textarea {min-height:8rem;resize:vertical}
+.veynrel-classify label,.veynrel-classify .classify-context {display:grid;gap:var(--size-4-2)}
+.veynrel-classify .classify-context {border-top:1px solid var(--background-modifier-border);padding-top:var(--size-4-3)}
+.veynrel-classify .classify-context-list label {display:block;padding-block:var(--size-4-2)}
+.veynrel-classify .classify-context-list small {display:block}
+.veynrel-classify blockquote,.veynrel-classify .classify-notice {border-inline-start:2px solid var(--interactive-accent);background:var(--background-primary-alt);padding:var(--size-4-2);white-space:pre-wrap;max-height:14rem;overflow:auto}
+.veynrel-classify .classify-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--size-4-2)}
+.veynrel-classify dl,.veynrel-classify-consent dl {display:grid;grid-template-columns:minmax(5rem,.4fr) minmax(0,1fr);gap:var(--size-4-2);margin:0}
+.veynrel-classify dt,.veynrel-classify-consent dt {color:var(--text-muted)}
+.veynrel-classify dd,.veynrel-classify-consent dd {margin:0;overflow-wrap:anywhere}
+.veynrel-classify-consent pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:30vh;overflow:auto}
+.veynrel-classify-consent details,.veynrel-classify-consent label {display:block;margin-block:var(--size-4-3)}
+@container (max-width:640px) {.veynrel-classify .classify-grid {grid-template-columns:minmax(0,1fr)}}
+
+.modal .classify-excerpt-source {width:100%;height:12rem;resize:vertical}
+
+.veynrel-classify .classify-path {display:flex;align-items:center;gap:var(--size-4-2);background:var(--background-modifier-hover);border-inline-start:2px solid var(--interactive-accent);padding:var(--size-4-3);border-radius:var(--radius-s);overflow-wrap:anywhere}

@@ -1,3 +1,4 @@
+import { parseUniqueJson } from "../utils/parseUniqueJson";
 import { authorityKey, validOrganizationAuthority } from "./organizationIdentity";
 import type { OrganizationDecision } from "./organizationIdentity";
 import { isCanonicalMarkdownPath } from "../chunking/reconstructChunks";
@@ -78,17 +79,7 @@ export function parseOrganizationDocument(content: string): OrganizationDefiniti
   if (blocks.length !== 1 || (content.match(/^```veynrel-organization\b/gm) ?? []).length !== 1) throw new OrganizationError("invalid");
   const raw = blocks[0][1];
   try {
-    // Refuse duplicate JSON keys rather than silently keeping the last definition.
-    const tokens = raw.match(/"(?:\\.|[^"\\])*"|[{}:]/g) ?? [], stack: Set<string>[] = [];
-    tokens.forEach((token, i) => {
-      if (token === "{") stack.push(new Set());
-      else if (token === "}") stack.pop();
-      else if (token.startsWith('"') && tokens[i + 1] === ":") {
-        const key = JSON.parse(token) as string, fields = stack[stack.length - 1];
-        if (!fields || fields.has(key)) throw new OrganizationError("invalid"); fields.add(key);
-      }
-    });
-    return requireOrganizationDefinitions(JSON.parse(raw));
+    return requireOrganizationDefinitions(parseUniqueJson(raw));
   } catch (error) { throw error instanceof OrganizationError ? error : new OrganizationError("invalid"); }
 }
 export function organizationDocument(profile: TagTaxonomyProfile | null, current?: OrganizationDefinitions): string {

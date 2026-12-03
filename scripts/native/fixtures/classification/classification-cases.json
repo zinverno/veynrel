@@ -1,0 +1,327 @@
+[
+  {
+    "id": "idea-atlas",
+    "input": "Надо попробовать хранить зависимости между доказательствами проекта Atlas в графе. Возможно, так будет проще находить противоречия и отслеживать изменения.",
+    "expected": {
+      "typeId": "idea",
+      "projectId": "Atlas",
+      "route": {
+        "status": "resolved",
+        "folder": "03_Проекты/Atlas/Идеи",
+        "ruleIds": [
+          "atlas-idea"
+        ]
+      }
+    },
+    "mockResponse": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "idea",
+        "projectId": "Atlas",
+        "title": "Граф зависимостей Atlas",
+        "reason": "Контрольный синтетический вариант.",
+        "evidence": [
+          {
+            "start": 5,
+            "end": 59,
+            "quote": "попробовать хранить зависимости между доказательствами"
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    }
+  },
+  {
+    "id": "task-delta",
+    "input": "До пятницы отправить отчёт по проекту Delta.",
+    "expected": {
+      "typeId": "task",
+      "projectId": "Delta",
+      "route": {
+        "status": "resolved",
+        "folder": "03_Проекты/Задачи",
+        "ruleIds": [
+          "delta-task"
+        ]
+      }
+    },
+    "mockResponse": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "task",
+        "projectId": "Delta",
+        "title": "Отправить отчёт Delta",
+        "reason": "Контрольный синтетический вариант.",
+        "evidence": [
+          {
+            "start": 0,
+            "end": 26,
+            "quote": "До пятницы отправить отчёт"
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    }
+  },
+  {
+    "id": "concept",
+    "input": "MVCC — механизм многоверсионного управления конкурентным доступом.",
+    "expected": {
+      "typeId": "concept",
+      "projectId": null,
+      "route": {
+        "status": "resolved",
+        "folder": "04_Знания/Понятия",
+        "templatePath": "Шаблоны/Понятие.md"
+      }
+    },
+    "mockResponse": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "concept",
+        "projectId": null,
+        "title": "MVCC",
+        "reason": "Контрольный синтетический вариант.",
+        "evidence": [
+          {
+            "start": 7,
+            "end": 43,
+            "quote": "механизм многоверсионного управления"
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    }
+  },
+  {
+    "id": "source",
+    "input": "Сохранить как источник статью о графах https://example.org/graph.",
+    "expected": {
+      "typeId": "source",
+      "projectId": null,
+      "route": {
+        "status": "resolved",
+        "folder": "04_Знания/Источники"
+      }
+    },
+    "mockResponse": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "source",
+        "projectId": null,
+        "title": "Статья о графах",
+        "reason": "Контрольный синтетический вариант.",
+        "evidence": [
+          {
+            "start": 0,
+            "end": 29,
+            "quote": "Сохранить как источник статью"
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    }
+  },
+  {
+    "id": "reference",
+    "input": "Референс интерфейса: компактная карточка поиска. Сохранить для будущего дизайна.",
+    "expected": {
+      "typeId": "reference",
+      "projectId": null,
+      "route": {
+        "status": "resolved",
+        "folder": "04_Знания/Референсы"
+      }
+    },
+    "mockResponse": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "reference",
+        "projectId": null,
+        "title": "Карточка поиска",
+        "reason": "Контрольный синтетический вариант.",
+        "evidence": [
+          {
+            "start": 0,
+            "end": 19,
+            "quote": "Референс интерфейса"
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    }
+  },
+  {
+    "id": "project",
+    "input": "Новый самостоятельный проект: построить каталог локальных документов.",
+    "expected": {
+      "typeId": "project",
+      "projectId": null,
+      "route": {
+        "status": "resolved",
+        "folder": "03_Проекты"
+      }
+    },
+    "mockResponse": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "project",
+        "projectId": null,
+        "title": "Каталог документов",
+        "reason": "Контрольный синтетический вариант.",
+        "evidence": [
+          {
+            "start": 0,
+            "end": 28,
+            "quote": "Новый самостоятельный проект"
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    }
+  },
+  {
+    "id": "custom",
+    "input": "Этот материал относится к типу «Мой тип».",
+    "expected": {
+      "typeId": "custom",
+      "projectId": null,
+      "route": {
+        "status": "unmatched",
+        "suggestedInbox": "00_Входящие"
+      }
+    },
+    "mockResponse": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "custom",
+        "projectId": null,
+        "title": "Материал моего типа",
+        "reason": "Контрольный синтетический вариант.",
+        "evidence": [
+          {
+            "start": 26,
+            "end": 40,
+            "quote": "типу «Мой тип»"
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    }
+  },
+  {
+    "id": "unicode",
+    "input": "🧠 Идея: проверить графовые зависимости.",
+    "expected": {
+      "typeId": "idea",
+      "projectId": null,
+      "route": {
+        "status": "resolved",
+        "folder": "03_Проекты/Идеи"
+      }
+    },
+    "mockResponse": {
+      "version": 1,
+      "status": "classified",
+      "primary": {
+        "typeId": "idea",
+        "projectId": null,
+        "title": "Графовые зависимости",
+        "reason": "Контрольный синтетический вариант.",
+        "evidence": [
+          {
+            "start": 3,
+            "end": 18,
+            "quote": "Идея: проверить"
+          }
+        ],
+        "contextIds": []
+      },
+      "alternatives": [],
+      "limitations": []
+    }
+  },
+  {
+    "id": "mixed",
+    "input": "Для Atlas: изучить графовые зависимости и сделать эксперимент. До пятницы отправить отчёт. Ещё сохранить статью как источник.",
+    "expected": {
+      "status": "ambiguous",
+      "noAutomaticChoice": true
+    },
+    "mockResponse": {
+      "version": 1,
+      "status": "ambiguous",
+      "primary": null,
+      "alternatives": [
+        {
+          "typeId": "idea",
+          "projectId": "Atlas",
+          "title": "Эксперимент Atlas",
+          "reason": "Контрольный синтетический вариант.",
+          "evidence": [
+            {
+              "start": 11,
+              "end": 39,
+              "quote": "изучить графовые зависимости"
+            }
+          ],
+          "contextIds": []
+        },
+        {
+          "typeId": "task",
+          "projectId": null,
+          "title": "Отправить отчёт",
+          "reason": "Контрольный синтетический вариант.",
+          "evidence": [
+            {
+              "start": 63,
+              "end": 89,
+              "quote": "До пятницы отправить отчёт"
+            }
+          ],
+          "contextIds": []
+        }
+      ],
+      "limitations": [
+        "В тексте несколько целей."
+      ]
+    }
+  },
+  {
+    "id": "unknown",
+    "input": "Хм.",
+    "expected": {
+      "status": "unclassified"
+    },
+    "mockResponse": {
+      "version": 1,
+      "status": "unclassified",
+      "primary": null,
+      "alternatives": [],
+      "limitations": [
+        "Недостаточно материала."
+      ]
+    }
+  }
+]

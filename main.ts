@@ -41,6 +41,7 @@ import {
   Modal,
   Menu,
   App,
+  MarkdownView,
   TFile,
   TFolder,
   Setting,
@@ -112,6 +113,9 @@ import type { VeynrelToolsPort } from "./health/toolsPort";
 import { SemanticIntelligenceController } from "./semantic/product/semanticIntelligenceController";
 import { SemanticNeighborhoodController } from "./semantic/product/semanticNeighborhoodController";
 import { SemanticHealthAnalysisAdapter } from "./semantic/health/semanticHealthAnalysisAdapter";
+import { captureEditorSource } from "./floating/editorSource";
+import { MaterialView } from "./classification/view";
+import { MaterialSession } from "./classification/session";
 import type { SemanticSettingsPort } from "./semantic/product/semanticSettingsPort";
 import { DeepIntelligenceController } from "./deep/product/deepIntelligenceController";
 import { DeepHealthAnalysisAdapter, deepKnowledgeSettingsSnapshot } from "./deep/health/deepHealthAnalysisAdapter";
@@ -194,6 +198,19 @@ export default class AIHubPlugin extends Plugin {
       },
       openDeepAudit: () => this.openAuditModeModal(),
       generateMocs: () => this.generateMOCsFromClusters(),
+      captureClassifySelection:()=>{
+        const leaf=this.app.workspace.getActiveViewOfType(MarkdownView)?.leaf;
+        if(!leaf || !(leaf.view instanceof MarkdownView) || !leaf.view.editor?.somethingSelected())return;
+        let current=true;
+        const source=captureEditorSource(this.app,leaf,leaf.view.containerEl.ownerDocument,()=>current);
+        if(!source || source.ranges.length!==1)return;
+        const changed=(file:{path:string},old?:string)=>{if(file===source.file || file.path===source.path || old===source.path)current=false;};
+        const {vault,workspace}=this.app;
+        const files=[vault.on("rename",changed),vault.on("modify",changed),vault.on("delete",changed)];
+        const editor=workspace.on("editor-change",(_e,info)=>{if(info.file)changed(info.file);});
+        return {source,release:()=>{workspace.offref(editor);for(const ref of files)vault.offref(ref);}};
+      },
+      mountClassify:(parent,rules,back)=>new MaterialView(parent,changed=>new MaterialSession(this.app,this.getOrganizationRegistry(),registryFor(this.app)!,this.getLanguageModelSettingsPort(),()=>this.getSemanticController().classificationContext(),changed),rules,back),
       mountVaultRules: parent => new VaultRulesView(this.app,parent,this.getOrganizationRegistry(),
         new ObsidianRegistry(this.app,obsidianSafeApplyPort(this.app),()=>this.getOrganizationRegistry()),this.safeApply!,
         ()=>this.getToolsPort().openTagTaxonomy(),()=>this.getToolsPort().openOperationHistory()),
