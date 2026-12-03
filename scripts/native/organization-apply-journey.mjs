@@ -126,10 +126,12 @@ export async function runOrganizationApply({
   }
   await prepareManual(
     source,
-    phase === "apply-in-place" ? source.split("/").pop().slice(0, -3) : title,
+    phase.startsWith("apply-in-place")
+      ? source.split("/").pop().slice(0, -3)
+      : title,
   );
   await picture("01-inbox-proposal");
-  if (phase === "apply-in-place") {
+  if (phase.startsWith("apply-in-place")) {
     await open(source);
     await action("format");
     await modal();
@@ -455,6 +457,39 @@ export async function runOrganizationApply({
       "Actual process restart at " +
         boundary +
         " boundary, read-only reconciliation verified by full-tree hashes",
+    );
+    verifyNoTransport();
+    return;
+  }
+  if (phase === "apply-consent") {
+    await open(source);
+    await action("review");
+    oracle(origin);
+    await action("back");
+    await action("back");
+    oracle(origin);
+    await open(source);
+    await action("review");
+    await close();
+    oracle(origin);
+    const probe = await ev(
+      "(async()=>{const owner=plugin.safeApply,service=owner.organization,path=" +
+        q(source) +
+        ",rev=iq.store.records.get(path).revision;const ticket=await service.review({label:path,read:async()=>({proposal:(await iq.prepareHandoff(path,rev)).proposal})},false,()=>true);let unlock,started;const held=new Promise(r=>unlock=r),entered=new Promise(r=>started=r);const read=owner.journal.entries.bind(owner.journal);owner.journal.entries=async()=>{started();await held;return read()};const old=owner.history();await entered;const call=()=>service.apply([ticket],()=>false,()=>{});let reason,reused;try{await call()}catch(e){reason=e.reason??e.message}finally{unlock();await old;owner.journal.entries=read}try{await call()}catch(e){reused=e.reason??e.message}return {reason,reused}})()",
+    );
+    assert.equal(probe.reason, "busy");
+    assert.equal(probe.reused, "used");
+    oracle(origin);
+    await open(source);
+    await action("review");
+    await restart();
+    oracle(origin);
+    assert(
+      !fs.existsSync(pluginDir + "/consolidation-organization-operations"),
+    );
+    assert(!(await ev("!!document.querySelector('[data-org-apply=apply]')")));
+    report.checks.push(
+      "Back, close, restart and concurrent R05 history each performed zero Markdown or organization journal writes; the consumed ticket could not be reused",
     );
     verifyNoTransport();
     return;

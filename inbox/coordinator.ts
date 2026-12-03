@@ -281,6 +281,13 @@ export class InboxCoordinator {
       ...new Set([...this.inventory.rows.keys(), ...Array.from(this.store.records.keys()).filter(p=>!this.outcomes.moved.has(p))]),
     ];
   }
+  private proposalProof(proposal: ClassificationProposal) {
+    // A collision with this same file precedes the resolver's template projection.
+    const rule = proposal.route.reason === "same-source"
+      ? this.registry.definitions?.routing?.rules.find(r => proposal.route.ruleIds.includes(r.id))
+      : undefined;
+    return this.proof(proposal.route.templatePath ?? rule?.destination.templatePath);
+  }
   private async proof(template?: string): Promise<Proof> {
     const authority = this.registry.path;
     ensure(authority, "rules");
@@ -523,7 +530,7 @@ export class InboxCoordinator {
         o ?? undefined,
         rule ?? undefined,
       ),
-      proof = await this.proof(p.route.templatePath);
+      proof = await this.proposalProof(p);
     this.assertPath(r.path);
     ensure(s.proposal && s.saved?.path === r.path, "stale");
     Object.assign(r, proof, {
@@ -628,7 +635,7 @@ export class InboxCoordinator {
           r.rule ?? undefined,
           inPlace,
         ),
-        proof = await this.proof(p.route.templatePath);
+        proof = await this.proposalProof(p);
       ensure(
         recalculate ||
           (Object.keys(proof) as (keyof Proof)[]).every(

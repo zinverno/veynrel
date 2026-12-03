@@ -430,12 +430,11 @@ export class OrganizationApply {
           p.inputHashes[path],
         "stale",
       );
-    if (p.template)
-      insist(
-        (await checksum((await saved(app, p.template)).content)) ===
-          p.templateHash,
-        "stale",
-      );
+    if (p.template) {
+      const template = await saved(app, p.template);
+      guardSavedEditors(app, [template]);
+      insist((await checksum(template.content)) === p.templateHash, "stale");
+    }
   }
   private async moveOrCreate(
     p: Plan,

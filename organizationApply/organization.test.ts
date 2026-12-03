@@ -298,6 +298,9 @@ describe("Organization journal and authority boundaries", () => {
       undo: true,
     });
     await expect(f.service.blockers([f.target])).rejects.toThrow("recovery");
+    await f.service.undo(await f.service.undoReview(row.id, () => true));
+    expect(f.contents.get(f.source)).toBe(f.original);
+    expect((await f.service.history())[0].state).toBe("undone");
   });
   it("preferences require explicit storage, the same scope and the current rule", async () => {
     const f = await fixture(),

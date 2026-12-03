@@ -55,9 +55,10 @@ if(classify){
   fs.cpSync(fileURLToPath(new URL('vault/',classFixtures)),vault,{recursive:true});
   const ruleText=fs.readFileSync(vault+'/Служебное/Правила.md','utf8');
   const definitions=JSON.parse(ruleText.split('```veynrel-organization')[1].split('```')[0]);
-  if(phase==="apply-in-place"){
+  if(phase.startsWith("apply-in-place")){
     const rule=definitions.routing.rules.find(r=>r.match.typeId==="idea"&&r.match.projectId==="Atlas");
     rule.destination.folder='00_Входящие/Telegram';
+    if(phase==='apply-in-place-template')rule.destination.templatePath='Шаблоны/Понятие.md';
     fs.writeFileSync(vault+'/Служебное/Правила.md',ruleText.replace(/(\x60{3}veynrel-organization\n)[\s\S]*?(\n\x60{3})/u,(_m,a,b)=>a+JSON.stringify(definitions,null,2)+b));
   }
   for(const {destination} of definitions.routing.rules)fs.mkdirSync(vault+'/'+destination.folder,{recursive:true});

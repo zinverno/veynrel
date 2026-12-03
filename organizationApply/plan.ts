@@ -284,9 +284,9 @@ export async function buildPlan(
       facts.kind(dst) === "missing" && !(await app.vault.adapter.exists(dst)),
       "collision",
     );
-  const template = r.templatePath
-    ? (await saved(app, r.templatePath)).content
-    : "";
+  const templateNote = r.templatePath ? await saved(app, r.templatePath) : null;
+  if (templateNote) guardSavedEditors(app, [templateNote]);
+  const template = templateNote?.content ?? "";
   const after = format
     ? formatOrganization(content, r, template, p.fields.title)
     : content;

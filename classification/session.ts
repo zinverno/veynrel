@@ -108,6 +108,7 @@ export class MaterialSession {
   candidates: Candidate[] = [];
   result?: Classification;
   proposal?: ClassificationProposal;
+  private proposalRule?: string;
   private sourceExpired = false;
   private routeEpoch = 0;
   clearRoute() {
@@ -734,6 +735,7 @@ export class MaterialSession {
     check(epoch === this.routeEpoch, "stale");
     this.routeGuard = verify;
     this.proposal = proposal;
+    this.proposalRule = chosenRuleId;
     return structuredClone(proposal);
   }
   async organizationProposal() {
@@ -741,7 +743,7 @@ export class MaterialSession {
     if(p?.route.reason==="same-source" && this.saved && !this.selection){
       const option=p.basis?[this.result?.primary,...this.result?.alternatives??[]].find(o=>o&&JSON.stringify(o)===JSON.stringify(p.basis)):undefined;
       if(p.basis)check(option,"stale");
-      await this.resolveProposal(p.fields,option??undefined,undefined,true);
+      await this.resolveProposal(p.fields,option??undefined,this.proposalRule,true);
     }
     return this.finish();
   }
