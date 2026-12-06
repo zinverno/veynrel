@@ -1,27 +1,74 @@
 import { instructionPath } from "./utils/knowledgeScope";
-import { App, Modal, TFile, TFolder, normalizePath, setIcon } from "obsidian";
+import { App, MarkdownView, Modal, TFile, TFolder, normalizePath, setIcon } from "obsidian";
 import type { ClusterRecord } from "./noteIndex";
 import type { AIHubSettings } from "./settings";
 import { languageModelSettingsSnapshot } from "./deep/product/languageModelSettingsPort";
 import { currentLanguage, t } from "./i18n";
 import { validateSettings } from "./api";
+import { digest } from "./batch/ledger";
+import { pathKey, sanitizeFileName } from "./utils/noteNames";
+import { validProposalPath } from "./companionSync/proposalTypes";
 import { healthButton } from "./health/ui/renderHealthHome";
 
-/** Read only: capture the inputs and existing destination files before asking permission. */
+// Binding the digest to its path also protects a user copy of a generated map.
+export async function sealMoc(path: string, text: string): Promise<string> {
+  const hash = await digest(JSON.stringify([path, text]));
+  return text + `<!-- veynrel-moc-v1 ${hash} -->\n`;
+}
+
+async function unchangedMoc(path: string, text: string): Promise<boolean> {
+  const marker = /<!-- veynrel-moc-v1 [0-9a-f]{64} -->\n$/u.exec(text);
+  return Boolean(marker && await sealMoc(path, text.slice(0, marker.index)) === text);
+}
+
+export function canWriteMoc(app: App, path: string, file?: TFile, before?: string): boolean {
+  const current = app.vault.getAbstractFileByPath(path) ?? undefined;
+  if (instructionPath(app.vault, path) || current !== file) return false;
+  const folder = app.vault.getAbstractFileByPath(path.slice(0, path.lastIndexOf("/")));
+  if (!(folder instanceof TFolder) || folder.children.some(child => child !== file && pathKey(child.path) === pathKey(path))) return false;
+  return !file || !app.workspace.getLeavesOfType("markdown").some(({view}) =>
+    view instanceof MarkdownView && view.file === file && view.getMode() === "source" && view.editor.getValue() !== before);
+}
+
 export async function prepareMocs(app: App, clusters: ClusterRecord[], settings: AIHubSettings) {
   const copied = clusters.filter(c=>!(c.filePaths??[]).some(path=>instructionPath(app.vault,path))).map(c => ({ ...c, filePaths: [...(c.filePaths ?? [])] }));
-  const folder = normalizePath(settings.mocFolder.replace(/\/+$/, "") || "MOCs");
+  const configuredFolder = settings.mocFolder.replace(/\/+$/, "") || "MOCs";
+  const folder = normalizePath(configuredFolder);
   const model = languageModelSettingsSnapshot(settings);
   const requests = copied.filter(c => !(c.description ?? "").trim()).length;
-  const root = copied.length ? app.vault.getAbstractFileByPath(folder) : null;
-  const files = root instanceof TFolder ? root.children.filter((f): f is TFile => f instanceof TFile && f.extension === "md") : [];
-  const destinations = await Promise.all(files.map(async f => ({ path: f.path, content: await app.vault.read(f),
-    generated: app.metadataCache.getFileCache(f)?.frontmatter?.["type"] === "moc" })));
-  destinations.sort((a, b) => a.path.localeCompare(b.path));
   const language = currentLanguage();
-  const error = root && !(root instanceof TFolder) ? t("@processing.folder-error") : requests ? validateSettings(model) : null;
-  return { clusters: copied, folder, model, requests, error, language,
-    signature: JSON.stringify({ clusters: copied, folder, model: requests ? model : undefined, language, exists: !!root, destinations }) };
+  const validFolder = validProposalPath(`${configuredFolder}/MOC.md`, app.vault.configDir ?? ".obsidian") && !instructionPath(app.vault, folder);
+  const root = copied.length && validFolder ? app.vault.getAbstractFileByPath(folder) : null;
+  let error = !validFolder ? t("@processing.destination-blocked") : root && !(root instanceof TFolder) ? t("@processing.folder-error") : requests ? validateSettings(model) : null;
+  const occupied = new Map<string, TFile | null>();
+  if (root instanceof TFolder) for (const child of root.children) {
+    const key = pathKey(child.path);
+    occupied.set(key, !occupied.has(key) && child instanceof TFile ? child : null);
+  }
+  const targets: {path:string; existing?:TFile; before?:string}[] = [];
+  const observed: { path: string; before: string; marked: boolean }[] = [];
+  for (const cluster of copied) {
+    if (error) break;
+    const base = sanitizeFileName(cluster.name?.trim()) || "MOC";
+    for (let suffix = 1; ; suffix++) {
+      const path = normalizePath(`${folder}/${base}${suffix === 1 ? "" : `-${suffix}`}.md`);
+      const key = pathKey(path);
+      if (instructionPath(app.vault, path)) { error = t("@processing.destination-blocked"); break; }
+      if (!occupied.has(key)) {
+        targets.push({path}); occupied.set(key, null); break;
+      }
+      const existing = occupied.get(key);
+      if (!existing || existing.path !== path) continue;
+      const before = await app.vault.read(existing);
+      observed.push({ path, before, marked: app.metadataCache.getFileCache(existing)?.frontmatter?.type === "moc" });
+      if (await unchangedMoc(path, before) && canWriteMoc(app, path, existing, before)) {
+        targets.push({path, existing, before}); occupied.set(key, null); break;
+      }
+    }
+  }
+  return { clusters: copied, folder, model, requests, error, language, targets,
+    signature: JSON.stringify({ clusters: copied, folder, model: requests ? model : undefined, language, exists: !!root,
+      targets: targets.map(target => target.path), observed }) };
 }
 export type MocPreparation = Awaited<ReturnType<typeof prepareMocs>>;
 
@@ -41,6 +88,10 @@ export class MocPreparationModal extends Modal {
       const data = summary.createEl("dl");
       data.createEl("dt", { text: t("@processing.folder") }); data.createEl("dd", { text: p.folder });
       summary.createEl("p", { text: t("@processing.write-effect") });
+      const list = summary.createEl("ul");
+      for (const target of p.targets) list.createEl("li", {
+        text: t(target.existing ? "@processing.update-target" : "@processing.create-target", { path: target.path }),
+      });
       this.contentEl.createEl("p", { text: t(p.requests ? "@processing.requests" : "@processing.no-requests", { n: p.requests, provider: p.model.provider, model: p.model.model }) });
       if (p.requests) this.contentEl.createEl("p", { cls: "veynrel-moc-cost", text: t("@processing.cost") });
       if (p.error) this.contentEl.createEl("p", { attr: { role: "alert" }, text: p.error });

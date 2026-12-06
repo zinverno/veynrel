@@ -27,7 +27,7 @@ vi.mock("obsidian", () => ({ ...mocks, Plugin: class { constructor(public app: A
 vi.mock("./api", async importOriginal => ({ ...await importOriginal<typeof import("./api")>(), callOpenRouter: mocks.call }));
 let Plugin: typeof import("./main").default;
 import { DEFAULT_SETTINGS } from "./settings";
-import { prepareMocs } from "./mocPreparation";
+import { prepareMocs, sealMoc } from "./mocPreparation";
 import { setLanguage } from "./i18n";
 import type { ClusterRecord } from "./noteIndex";
 const flush = async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); };
@@ -36,13 +36,13 @@ function fixture(clusters: ClusterRecord[] = [{ name: "Topic", description: "Sav
   const text = new Map<string, string>();
   const vault = { getAbstractFileByPath: vi.fn((p: string) => files.get(p)), read: vi.fn(async (f: { path: string }) => text.get(f.path) ?? ""),
     createFolder: vi.fn(async (p: string) => { if (!files.has(p)) files.set(p, new mocks.TFolder(p)); }),
-    create: vi.fn(async (p: string, body: string) => { const f = new mocks.TFile(p); files.set(p, f); text.set(p, body); (files.get(p.slice(0, p.lastIndexOf("/"))) as InstanceType<typeof mocks.TFolder>).children.push(f); return f; }),
-    modify: vi.fn(async (f: { path: string }, body: string) => { text.set(f.path, body); }),
+    create: vi.fn(async (p: string, body: string) => { if (files.has(p)) throw Error("occupied"); const f = new mocks.TFile(p); files.set(p, f); text.set(p, body); (files.get(p.slice(0, p.lastIndexOf("/"))) as InstanceType<typeof mocks.TFolder>).children.push(f); return f; }),
+    process: vi.fn(async (f: { path: string }, update: (before: string) => string) => { text.set(f.path, update(text.get(f.path)!)); }),
   };
-  const generated = new Set<string>(); const app = { vault, metadataCache: { getFileCache: (f: { path: string }) => ({ frontmatter: { type: generated.has(f.path) ? "moc" : undefined } }) } } as unknown as App;
+  const generated = new Set<string>(); const app = { vault, workspace: {getLeavesOfType: () => []}, metadataCache: { getFileCache: (f: { path: string }) => ({ frontmatter: { type: generated.has(f.path) ? "moc" : undefined } }) } } as unknown as App;
   const plugin = new Plugin(app, {} as PluginManifest); plugin.settings = { ...structuredClone(DEFAULT_SETTINGS), mocFolder: "MOCs", provider: "ollama", baseUrl: "http://localhost:11434/v1", model: "synthetic" };
   const index = { getClusters: () => clusters }; Object.assign(plugin, { noteIndexPromise: Promise.resolve(index) });
-  return { app, plugin, vault, clusters, generated, files, text, writes: () => vault.create.mock.calls.length + vault.modify.mock.calls.length + vault.createFolder.mock.calls.length };
+  return { app, plugin, vault, clusters, generated, files, text, writes: () => vault.create.mock.calls.length + vault.process.mock.calls.length + vault.createFolder.mock.calls.length };
 }
 beforeEach(async () => { Plugin = (await vi.importActual<typeof import("./main")>("./main.ts")).default; mocks.Modal.opened = []; mocks.notices = []; mocks.call.mockClear(); setLanguage("en"); });
 afterEach(() => { vi.unstubAllGlobals(); });
@@ -58,12 +58,50 @@ describe("MOC preparation protects all existing generator entry points", () => {
   });
   it("deduplicates pending launches and retains handwritten suffixes and generated-file updates", async () => {
     const f = fixture(); f.clusters.push({ name: "Other", description: "Saved", filePaths: ["B/Note.md"] });
-    await f.vault.createFolder("MOCs"); await f.vault.create("MOCs/Topic.md", "Handwritten"); await f.vault.create("MOCs/Other.md", "Old generated"); f.generated.add("MOCs/Other.md");
-    const pending = f.plugin.generateMOCsFromClusters(); expect(f.plugin.generateMOCsFromClusters()).toBe(pending); await flush();
+    await f.vault.createFolder("MOCs"); await f.vault.create("MOCs/Topic.md", "Handwritten"); await f.vault.create("MOCs/Other.md", await sealMoc("MOCs/Other.md", "Old generated")); f.generated.add("MOCs/Other.md");
+    const pending = f.plugin.generateMOCsFromClusters(); expect(f.plugin.generateMOCsFromClusters()).toBe(pending); await vi.waitFor(() => expect(mocks.Modal.opened).toHaveLength(1));
     expect(mocks.Modal.opened).toHaveLength(1); expect(modal().contentEl.texts()).toContain("No model requests or charges");
     modal().contentEl.action("moc-confirm").click(); await pending;
     expect(f.text.get("MOCs/Topic.md")).toBe("Handwritten"); expect(f.text.get("MOCs/Topic-2.md")).toContain("[[A/Note|Note]]");
-    expect(f.text.get("MOCs/Other.md")).toContain("[[B/Note|Note]]"); expect(f.vault.modify).toHaveBeenCalledTimes(1); expect(mocks.call).not.toHaveBeenCalled();
+    expect(f.text.get("MOCs/Other.md")).toContain("[[B/Note|Note]]"); expect(f.vault.process).toHaveBeenCalledTimes(1); expect(mocks.call).not.toHaveBeenCalled();
+  });
+  it("preserves a handwritten type:moc and a personal edit to a previously generated map", async () => {
+    const f = fixture();
+    await f.vault.createFolder("MOCs");
+    const path = "MOCs/Topic.md";
+    const handwritten = "---\ntype: moc\n---\n# Topic\nMy private paragraph.\n";
+    await f.vault.create(path, handwritten);
+    f.generated.add(path);
+    const run = async () => {
+      const count = mocks.Modal.opened.length;
+      const pending = f.plugin.generateMOCsFromClusters();
+      await vi.waitFor(() => expect(mocks.Modal.opened).toHaveLength(count + 1));
+      modal().contentEl.action("moc-confirm").click(); await pending;
+    };
+    await run();
+    expect(f.text.get(path)).toBe(handwritten);
+    const generated = f.text.get("MOCs/Topic-2.md")!;
+    expect(generated).toContain("[[A/Note|Note]]");
+    f.text.set("MOCs/Topic-2.md", generated + "Personal addition.\n");
+    f.generated.add("MOCs/Topic-2.md");
+    await run();
+    expect(f.text.get("MOCs/Topic-2.md")).toBe(generated + "Personal addition.\n");
+    expect(f.text.get("MOCs/Topic-3.md")).toContain("[[A/Note|Note]]");
+  });
+  it("rechecks approved bytes inside the atomic update after confirmation", async () => {
+    const f = fixture();
+    await f.vault.createFolder("MOCs");
+    const path = "MOCs/Topic.md";
+    await f.vault.create(path, await sealMoc(path, "Previously generated\n"));
+    f.vault.process.mockImplementationOnce(async (file, update) => {
+      f.text.set(file.path, "Concurrent owner edit");
+      f.text.set(file.path, update(f.text.get(file.path)!));
+    });
+    const pending = f.plugin.generateMOCsFromClusters();
+    await vi.waitFor(() => expect(mocks.Modal.opened).toHaveLength(1));
+    expect(modal().contentEl.texts()).toContain("Update · MOCs/Topic.md");
+    modal().contentEl.action("moc-confirm").click(); await pending;
+    expect(f.text.get(path)).toBe("Concurrent owner edit");
   });
   it.each(["clusters", "folder", "model", "content", "classification"])("rejects stale %s before IO", async change => {
     const f = fixture(); f.clusters[0].description = "";

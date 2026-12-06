@@ -137,6 +137,7 @@ export async function runInbox({
   };
   const manual = async (path, type, project, title) => {
     await wait("!iv.working && !!document.querySelector("+q('[data-path="'+path+'"]')+")",main);
+    await wait("!!iq.inventory.rows.get(" + q(path) + ")?.metadata", main);
     await select(path);
     await click("manual");
     await vis("typeId");
@@ -296,6 +297,7 @@ export async function runInbox({
     report.scale = res;
   } else if (phase === "faults") {
     const runFault = async (where) => {
+      await wait("!!iq.inventory.rows.get(" + q(idea) + ")?.metadata", main);
       const n = count();
       await ev(
         "(async()=>{const owner=iq,r=await owner.prepare([" +
@@ -323,7 +325,14 @@ export async function runInbox({
     );
     await runFault("after-intent");
     await check(
-      "Dispatch intent survives before transport",
+      "Pre-transport failure is retained as not sent",
+      "iq.status(" + q(idea) + ')==="not-sent"',
+    );
+    await select(idea);
+    await picture("not-sent");
+    await runFault("after-transport");
+    await check(
+      "No retained response after delivery, no automatic retry",
       "iq.status(" + q(idea) + ')==="unknown-dispatch"',
     );
     await select(idea);
@@ -339,11 +348,6 @@ export async function runInbox({
       "document.querySelector('[data-inbox=send]').disabled",
     );
     await click("cancel");
-    await runFault("after-transport");
-    await check(
-      "No retained response after delivery, no automatic retry",
-      "iq.status(" + q(idea) + ')==="unknown-dispatch"',
-    );
     await select(idea);
     await click("analyze");
     await vis("send");

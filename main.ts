@@ -22,8 +22,8 @@ import type { TaxonomyInventory } from "./consolidation/taxonomyScan";
 import { DEFAULT_GENERATION_OPTIONS, generateRecall } from "./recallAuthoring";
 import type { RecallGenerationOptions } from "./recallAuthoring";
 import { AtomizationPicker, GenerativeAtomizationModal } from "./atomization/generativeModal";
-import { sanitizeFileName, noteToWikiLink, pathKey } from "./utils/noteNames";
-import { MocPreparationModal, prepareMocs, type MocPreparation } from "./mocPreparation";
+import { sanitizeFileName, noteToWikiLink } from "./utils/noteNames";
+import { MocPreparationModal, prepareMocs, canWriteMoc, sealMoc, type MocPreparation } from "./mocPreparation";
 import { registerReviewDecisions, reviewDecisions } from "./consolidation/reviewDecisions";
 import { createSafeApplyService } from "./consolidation/obsidianSafeApply";
 import type { SafeApplyService } from "./consolidation/safeApply";
@@ -1724,35 +1724,6 @@ export default class AIHubPlugin extends Plugin {
     return this.app.vault.getAbstractFileByPath(folder) instanceof TFolder;
   }
 
-  /** md-файлы папки (прямые дети) по нормализованному ключу пути */
-  private mdFilesIn(folder: string): Map<string, TFile> {
-    const map = new Map<string, TFile>();
-    const root = folder
-      ? this.app.vault.getAbstractFileByPath(folder)
-      : this.app.vault.getRoot();
-    if (root instanceof TFolder) {
-      for (const child of root.children) {
-        if (child instanceof TFile && child.extension === "md") {
-          map.set(pathKey(child.path), child);
-        }
-      }
-    }
-    return map;
-  }
-
-  /** Свободный путь в папке: base.md, base-2.md, base-3.md... */
-  private findFreePath(
-    base: string,
-    folder: string,
-    isTaken: (key: string) => boolean,
-  ): string {
-    let path = normalizePath(`${folder}/${base}.md`);
-    for (let i = 2; isTaken(pathKey(path)); i++) {
-      path = normalizePath(`${folder}/${base}-${i}.md`);
-    }
-    return path;
-  }
-
   // === MOC из кластеров аудита ===
   generateMOCsFromClusters(): Promise<void> {
     if (this.mocTask) return this.mocTask;
@@ -1780,26 +1751,20 @@ export default class AIHubPlugin extends Plugin {
       if (current.error || current.signature !== prepared.signature) {
         new Notice(tr("@processing.stale")); return;
       }
-      await this.executePreparedMocs(prepared,ticket);
+      await this.executePreparedMocs(prepared, epoch, ticket);
     } catch {
       if (epoch === this.mocEpoch) new Notice(tr("@processing.failed"));
     }
   }
 
-  private async executePreparedMocs(prepared: MocPreparation,ticket?: PromptTicket): Promise<void> {
+  private async executePreparedMocs(prepared: MocPreparation, epoch: number, ticket?: PromptTicket): Promise<void> {
     const { clusters, folder, model } = prepared;
     const instruction=await ticket?.resolve();ticket?.assert();
+    if (epoch !== this.mocEpoch || instructionPath(this.app.vault, folder)) return;
     if (!(await this.ensureFolder(folder))) {
       notify("error", tr("Не удалось создать папку: {p}", { p: folder }));
       return;
     }
-
-    const existingByKey = this.mdFilesIn(folder);
-    // Перезаписываем только свои сгенерированные MOC — рукописные заметки
-    // пользователя с совпавшим именем получают суффикс, а не затираются
-    const isGeneratedMoc = (f: TFile) =>
-      this.app.metadataCache.getFileCache(f)?.frontmatter?.["type"] === "moc";
-    const usedKeys = new Set<string>();
 
     const notice = notify("loading", tr("Генерирую MOC..."));
     let cancelled = false;
@@ -1810,7 +1775,7 @@ export default class AIHubPlugin extends Plugin {
     let created = 0;
     const errors: string[] = [];
     for (let ci = 0; ci < clusters.length; ci++) {
-      if (cancelled) break;
+      if (cancelled || epoch !== this.mocEpoch) break;
       const cluster = clusters[ci];
       const name = (cluster.name ?? "").trim();
       const paths = cluster.filePaths ?? [];
@@ -1822,6 +1787,7 @@ export default class AIHubPlugin extends Plugin {
       );
       // Ошибка одного кластера не обрывает остальные
       try {
+        if (paths.some(path => instructionPath(this.app.vault, path))) throw Error(tr("@processing.destination-blocked"));
         let desc = (cluster.description ?? "").trim();
         if (!desc) {
           ticket?.assert();
@@ -1839,31 +1805,28 @@ export default class AIHubPlugin extends Plugin {
 
         const links = paths.map((p) => `- ${noteToWikiLink(p)}`).join("\n");
 
-        // Свободное имя: занято в этом прогоне или чужой (не-MOC) файл
-        // на диске → суффикс -2, -3...
-        const base = sanitizeFileName(name) || "MOC";
-        const path = this.findFreePath(base, folder, (key) => {
-          if (usedKeys.has(key)) return true;
-          const onDisk = existingByKey.get(key);
-          return onDisk !== undefined && !isGeneratedMoc(onDisk);
-        });
-        usedKeys.add(pathKey(path));
-
+        const { path, existing, before } = prepared.targets[ci];
         const content = tr("@moc_note", {
           iso: new Date().toISOString(),
-          title: name || base,
+          title: name || "MOC",
           desc,
           n: paths.length,
           links,
         });
 
+        const sealed = await sealMoc(path, content);
+        if (cancelled || epoch !== this.mocEpoch) break;
         ticket?.assert();
-        const existing = existingByKey.get(pathKey(path));
+        if (!canWriteMoc(this.app, path, existing, before)) throw Error(tr("@processing.destination-blocked"));
         if (existing) {
-          await this.app.vault.modify(existing, content);
+          await this.app.vault.process(existing, current => {
+            if (current !== before || cancelled || epoch !== this.mocEpoch || !canWriteMoc(this.app, path, existing, before)) {
+              throw Error(tr("@processing.destination-blocked"));
+            }
+            return sealed;
+          });
         } else {
-          const nf = await this.app.vault.create(path, content);
-          existingByKey.set(pathKey(path), nf);
+          await this.app.vault.create(path, sealed);
         }
         created++;
       } catch (err) {
