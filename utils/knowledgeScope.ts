@@ -41,3 +41,13 @@ export function observeInstructionScope(
 export function notifyInstructionScope(vault: object): void {
   for (const fn of listeners.get(vault) ?? []) fn();
 }
+
+export const serviceMarker = (marker: unknown) =>
+  typeof marker === "string" &&
+  [
+    "organization-registry",
+    "instructions",
+    "prompt",
+    "report",
+    "organization-report",
+  ].includes(marker);

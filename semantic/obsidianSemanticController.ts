@@ -1,3 +1,4 @@
+import { protectedMarkdownContent } from "../utils/protectedMarkdown";
 import { embeddingApiKey } from "../embeddings/factory";
 import { buildEmbeddingEndpoint, parseEmbeddingBaseUrl } from "../embeddings/shared";
 import { registryFor, instructionPath } from "../instructions/registry";
@@ -1143,6 +1144,10 @@ export class ObsidianSemanticController {
             return;
           }
           if (!current()) return;
+          if (protectedMarkdownContent(document.content)) {
+            this.notice(tr("@semantic.currentExcluded"));
+            return;
+          }
           const preflight = await this.probeRuntimeDescriptor(this.basePath());
           if (preflight.state === "absent") {
             this.status = this.defaultStatus("not-initialized", snapshot);

@@ -298,7 +298,8 @@ export default class AIHubPlugin extends Plugin {
         if(this.organizationRegistry?.isManaged(path))return true;
         if(path && (path===prefs?.registryPath || Array.isArray(prefs?.retiredPaths) && prefs.retiredPaths.includes(path)))return true;
         const f=this.app.vault.getFileByPath?.(path);
-        return !!f && serviceMarker(this.app.metadataCache?.getFileCache?.(f)?.frontmatter?.["veynrel-service"]);
+        const fm = f && this.app.metadataCache?.getFileCache?.(f)?.frontmatter;
+        return serviceMarker(fm?.["veynrel-service"]) || fm?.veynrel_prompt === 1;
       }));
       if(this.settings.organizationAudit?.registryPath || this.settings.organizationAudit?.retiredPaths?.length)this.getOrganizationRegistry().watch();
       new PromptRegistry(this.app, () => this.settings, (edit,guard) => {

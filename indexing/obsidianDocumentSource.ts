@@ -1,3 +1,4 @@
+import { protectedMarkdownContent } from "../utils/protectedMarkdown";
 import { instructionPath } from "../utils/knowledgeScope";
 import { TFile } from "obsidian";
 import type { CachedMetadata, TAbstractFile } from "obsidian";
@@ -65,7 +66,9 @@ export class ObsidianMarkdownDocumentSource
         missingPaths.push(path);
         continue;
       }
-      documents.push(await this.readFile(file));
+      const document = await this.readFile(file);
+      if (document) documents.push(document);
+      else missingPaths.push(path);
     }
     return { documents, missingPaths };
   }
@@ -75,16 +78,23 @@ export class ObsidianMarkdownDocumentSource
   ): Promise<IndexDocumentInput[]> {
     const documents: IndexDocumentInput[] = [];
     for (const file of files) {
-      documents.push(await this.readFile(file));
+      const document = await this.readFile(file);
+      if (document) documents.push(document);
     }
     return documents;
   }
 
-  private async readFile(file: TFile): Promise<IndexDocumentInput> {
+  private async readFile(file: TFile): Promise<IndexDocumentInput | null> {
     try {
-      const content = await this.app.vault.cachedRead(file);
+      const { vault } = this.app;
+      const path = file.path, mtime = file.stat?.mtime, size = file.stat?.size;
+      const isCurrent = () => file.path === path && file.stat?.mtime === mtime && file.stat?.size === size &&
+        (!vault.getFileByPath || vault.getFileByPath(path) === file);
+      const content = await vault.cachedRead(file);
+      if (!isCurrent()) throw new IndexingSourceError("Source changed during read.");
+      if (protectedMarkdownContent(content) || instructionPath(this.app.vault, file.path)) return null;
       const cache = this.app.metadataCache.getFileCache(file);
-      return { path: file.path, content, cache };
+      return { path, content, cache, isCurrent };
     } catch {
       throw new IndexingSourceError(
         `Failed to read Markdown document "${file.path}".`,

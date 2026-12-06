@@ -1,5 +1,6 @@
 import { getAllTags, TFile, TFolder, type App } from "obsidian";
-import { instructionPath, promptPath } from "../utils/knowledgeScope";
+export { serviceMarker } from "../utils/knowledgeScope";
+import { instructionPath, promptPath, serviceMarker } from "../utils/knowledgeScope";
 import { OrganizationCollector } from "./organizationAudit";
 import type { TaxonomyInventory } from "./taxonomyScan";
 import { taxonomyFileEligible } from "./taxonomyScan";
@@ -13,15 +14,6 @@ import { taxonomyToken } from "./taxonomyProfile";
 
 const under = (path: string, dir: string) =>
   !!dir && (path === dir || path.startsWith(dir + "/"));
-export const serviceMarker = (marker: unknown) =>
-  typeof marker === "string" &&
-  [
-    "organization-registry",
-    "instructions",
-    "prompt",
-    "report",
-    "organization-report",
-  ].includes(marker);
 export function routeFacts(app: App): RouteFacts {
   return {
     kind(path) {

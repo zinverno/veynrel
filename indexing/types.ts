@@ -9,6 +9,8 @@ import type { VectorStore } from "../vectorStore/types";
 
 export interface IndexDocumentInput {
   path: string;
+  /** Verifies the physical source still matches the revision read for this operation. */
+  isCurrent?: () => boolean;
   content: string;
   cache?: MarkdownChunkInput["cache"];
 }

@@ -53,6 +53,11 @@ export interface SemanticRuntimeComponents {
 export type SemanticRuntimeInitializer =
   () => Promise<SemanticRuntimeComponents>;
 
+function guardSourceRevisions(documents: readonly IndexDocumentInput[], options: IndexingExecutionOptions): IndexingExecutionOptions {
+  const sources = new Map(documents.map(doc => [doc.path, doc.isCurrent]));
+  return { ...options, allowPath: path => (options.allowPath?.(path) ?? true) && (sources.get(path)?.() ?? true) };
+}
+
 export class LazySemanticRuntime implements SemanticRuntime {
   private readonly initializer: SemanticRuntimeInitializer;
   private components: SemanticRuntimeComponents | null = null;
@@ -98,7 +103,7 @@ export class LazySemanticRuntime implements SemanticRuntime {
       reportIndexingProgress(options.onProgress, { phase: "reading" });
       const documents = await components.source.readAll();
       if (options.isCurrent && !options.isCurrent()) throw new IndexingObsoleteError();
-      return await components.indexingService.reconcileAll(documents, options);
+      return await components.indexingService.reconcileAll(documents, guardSourceRevisions(documents, options));
     } finally {
       this.indexing = false;
     }
@@ -121,7 +126,7 @@ export class LazySemanticRuntime implements SemanticRuntime {
           upsertDocuments: selection.documents,
           deletePaths,
         },
-        options,
+        guardSourceRevisions(selection.documents, options),
       );
     } finally {
       this.indexing = false;
@@ -238,6 +243,7 @@ export class LazySemanticRuntime implements SemanticRuntime {
     }
     const notes: CompanionNote[] = [];
     for (const document of selection.documents.sort((left, right) => left.path.localeCompare(right.path))) {
+      if (document.isCurrent && !document.isCurrent()) continue;
       const chunks = chunker.chunk(document);
       const stored = metadataByPath.get(document.path) ?? [];
       if (chunks.length !== stored.length || !chunks.every((chunk) => this.chunkMatchesStored(chunk, stored))) {
