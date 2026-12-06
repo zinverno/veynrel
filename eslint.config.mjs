@@ -7,6 +7,7 @@ export default defineConfig(
     'node_modules',
     '.esbuild',
     'scripts',
+    'delivery/verification/performance/lifecycle/**/harness/**/*.mjs',
     'dist',
     'esbuild.config.mjs',
     'version-bump.mjs',
