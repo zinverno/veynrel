@@ -1,0 +1,7 @@
+{
+  "checks": [],
+  "fixture": "Two deterministic synthetic vectors via existing fixture, actual Discover/discovery engine and current saved files",
+  "limits": "Native network counters cover fetch/XHR and Decisions/Rerank factories. No requestUrl instrumentation. Linux desktop only. No physical mobile, other OS, screen reader, custom theme or paid provider tests.",
+  "status": "FAIL",
+  "error": "Error: timeout: !!app.workspace.getLeavesOfType('veynrel-health')[0]?.view.contentEl.querySelector('[data-health-action=nav-discover]') {\"states\":[],\"buttons\":0,\"modals\":0,\"semantic\":\"ready\",\"language\":\"en\",\"titles\":[],\"notices\":[]}"
+}

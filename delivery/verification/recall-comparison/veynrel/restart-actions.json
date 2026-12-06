@@ -1,0 +1,14 @@
+[
+  {
+    "event": "invoke user command",
+    "detail": "veynrel-open-health"
+  },
+  {
+    "event": "activate visible button",
+    "detail": "overview-recall"
+  },
+  {
+    "event": "activate visible button",
+    "detail": "recall-start"
+  }
+]

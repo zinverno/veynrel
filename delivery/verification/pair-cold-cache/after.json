@@ -1,0 +1,112 @@
+{
+  "sha256": "6297ec6a993d24dbb2fbbb6b21e80a51de91287160bf11274ac531d398f26b55",
+  "cold": {
+    "layoutMs": 2086.82261,
+    "pluginReadyMs": 2221.1208880000004
+  },
+  "warm": [],
+  "httpRequests": [],
+  "trustPrompt": true,
+  "arms": [
+    {
+      "kind": "quiet",
+      "initial": {
+        "count": 2,
+        "status": "ready",
+        "sides": [
+          {
+            "crlf": true,
+            "title": true,
+            "edited": false
+          },
+          {
+            "crlf": true,
+            "title": true,
+            "edited": false
+          }
+        ],
+        "reads": 2
+      },
+      "refreshed": null
+    },
+    {
+      "kind": "resolved",
+      "initial": {
+        "count": 2,
+        "status": "ready",
+        "sides": [
+          {
+            "crlf": true,
+            "title": true,
+            "edited": false
+          },
+          {
+            "crlf": true,
+            "title": true,
+            "edited": false
+          }
+        ],
+        "reads": 2
+      },
+      "refreshed": null
+    },
+    {
+      "kind": "unrelated",
+      "initial": {
+        "count": 2,
+        "status": "ready",
+        "sides": [
+          {
+            "crlf": true,
+            "title": true,
+            "edited": false
+          },
+          {
+            "crlf": true,
+            "title": true,
+            "edited": false
+          }
+        ],
+        "reads": 2
+      },
+      "refreshed": null
+    },
+    {
+      "kind": "selected",
+      "initial": {
+        "count": 0,
+        "status": "stale",
+        "sides": [],
+        "reads": 2
+      },
+      "refreshed": {
+        "count": 2,
+        "status": "ready",
+        "sides": [
+          {
+            "crlf": true,
+            "title": true,
+            "edited": true
+          },
+          {
+            "crlf": true,
+            "title": true,
+            "edited": false
+          }
+        ],
+        "reads": 4
+      }
+    },
+    {
+      "kind": "close",
+      "initial": {
+        "count": 0,
+        "status": null,
+        "sides": [],
+        "reads": 2
+      },
+      "refreshed": null
+    }
+  ],
+  "complete": true
+}

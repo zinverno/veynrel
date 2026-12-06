@@ -1,0 +1,332 @@
+{
+  "source": {
+    "commit": "0f5867385eb0be9ec7c4f1583a1dabbdc14b3243"
+  },
+  "assets": {
+    "main.js": "fea4818e7bd82dba53ab5df1ef3217d1868d1ccd5de0207a3e8f69b697ec7324",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+  },
+  "nativeBaseline": "independent git archive build",
+  "host": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.4.0"
+  },
+  "paid_requests": 0,
+  "native_harness_sha256": {
+    "visual.mjs": "1ebe45d299408a2338f83868574e156d71aaf5be5b54912bca2ebbe7222a95bf",
+    "visual-journey.mjs": "53dea94bb50a384abc96452688643008d5fba4bdc15129721f14c166f13eaa10",
+    "followup.mjs": "fb44c6d831d990b5e01345c240da23bfbdc287e6f773228647e3cb58f901235a",
+    "followup-journey.mjs": "187cf083662fd22e8c127d6c4ceb466fe3fd5e22eb58e1a457d5eff7bf44930f",
+    "overview-fixture.ts": "c39db97f395d464cf62acb811c30eda0c6e8790b66c1be231c705a3454bcde37",
+    "session.mjs": "c2889faceab427d86e5c2eb01f4230fd71310e42cb1afc23e5bcfb5f64dba96d",
+    "run.py": "a15e3577178a8e8ec72a0b501b0409e29c18556146ca86cfb4440a3e56338ffe",
+    "inbox.mjs": "c55d409037eb7d581f9023e73a1fa5110cbb24a960f13a4088a0848057827300",
+    "inbox-journey.mjs": "e96b3b9c8fefd0448ee01a559ee84405684a7dbfc64565472e985f7bb87c6489",
+    "inbox-probes.mjs": "7dfc17839d8bafb934e80eb4f72277014c31607b269d38726d4c9415157515b4",
+    "classify.mjs": "0c30ab0c5f2b05e2f96d26e233014806cd467e7ef775f91531d18ad81c7666af",
+    "classify-journey.mjs": "020493381fa981d3deeb76d1a7b2b277ce91c975ee24026ee86fe0fca12e7f49",
+    "classify-sources.mjs": "518cef4cbd80f3bc30fca86d59bee85062916621724f5d543e6961ca64a36ab7"
+  },
+  "external_network_disabled": true,
+  "synthetic_account_only": true,
+  "physical_mobile": "unverified",
+  "earlier_control_runs": [],
+  "guard": {
+    "status": "new",
+    "attempts": 0,
+    "message": "RouterAI needs a web engine with streamed upload support. Update Obsidian or use another device. No request was sent."
+  },
+  "ignoredRedirect": {
+    "status": "new",
+    "attempts": 0,
+    "message": "RouterAI needs a web engine with streamed upload support. Update Obsidian or use another device. No request was sent."
+  },
+  "rows": [
+    {
+      "id": "stream-ok",
+      "newChars": 9,
+      "result": "success"
+    },
+    {
+      "id": "stream-drop",
+      "newChars": 0,
+      "result": "error",
+      "message": "Could not receive a RouterAI response. Check the connection, HTTP/2 support and cross-origin permissions. Review the attempt before sending again."
+    },
+    {
+      "id": "stream-warm",
+      "newChars": 9,
+      "result": "success"
+    },
+    {
+      "id": "stream-redirect-same",
+      "newChars": 0,
+      "result": "error",
+      "message": "Could not receive a RouterAI response. Check the connection, HTTP/2 support and cross-origin permissions. Review the attempt before sending again."
+    },
+    {
+      "id": "stream-redirect-cross",
+      "newChars": 0,
+      "result": "error",
+      "message": "Could not receive a RouterAI response. Check the connection, HTTP/2 support and cross-origin permissions. Review the attempt before sending again."
+    },
+    {
+      "id": "catalog-text",
+      "choice": "control/text"
+    },
+    {
+      "id": "catalog-embeddings",
+      "choice": "control/embeddings"
+    },
+    {
+      "id": "buffered-ok",
+      "message": "✓ RouterAI is responding · Model: control/text"
+    },
+    {
+      "id": "buffered-drop",
+      "message": "✗ Could not receive a RouterAI response. Check the connection, HTTP/2 support and cross-origin permissions. Review the attempt before sending again."
+    },
+    {
+      "id": "buffered-warm",
+      "message": "✓ RouterAI is responding · Model: control/text"
+    },
+    {
+      "id": "buffered-redirect-same",
+      "message": "✗ Could not receive a RouterAI response. Check the connection, HTTP/2 support and cross-origin permissions. Review the attempt before sending again."
+    },
+    {
+      "id": "buffered-redirect-cross",
+      "message": "✗ Could not receive a RouterAI response. Check the connection, HTTP/2 support and cross-origin permissions. Review the attempt before sending again."
+    },
+    {
+      "id": "embeddings-ok",
+      "message": "Connection successful\nProvider: RouterAI\nModel: control/embeddings\nDimensions: 3"
+    },
+    {
+      "id": "embeddings-drop",
+      "message": "Embeddings error: Could not receive a RouterAI response. Check the connection, HTTP/2 support and cross-origin permissions. Review the attempt before sending again.\nProvider: RouterAI\nModel: control/embeddings"
+    },
+    {
+      "id": "embeddings-warm",
+      "message": "Connection successful\nProvider: RouterAI\nModel: control/embeddings\nDimensions: 3"
+    },
+    {
+      "id": "embeddings-redirect-same",
+      "message": "Embeddings error: Could not receive a RouterAI response. Check the connection, HTTP/2 support and cross-origin permissions. Review the attempt before sending again.\nProvider: RouterAI\nModel: control/embeddings"
+    },
+    {
+      "id": "embeddings-redirect-cross",
+      "message": "Embeddings error: Could not receive a RouterAI response. Check the connection, HTTP/2 support and cross-origin permissions. Review the attempt before sending again.\nProvider: RouterAI\nModel: control/embeddings"
+    }
+  ],
+  "received": [
+    {
+      "slot": "stream-ok",
+      "target": "/api/v1/chat/completions",
+      "origin": "routerai.ru",
+      "version": "2.0",
+      "method": "OPTIONS",
+      "bytes": 0,
+      "bodySha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "authorization": "absent"
+    },
+    {
+      "slot": "stream-ok",
+      "target": "/api/v1/chat/completions",
+      "origin": "routerai.ru",
+      "version": "2.0",
+      "method": "POST",
+      "bytes": 244,
+      "bodySha": "562d93c7bbd9c6345ab0fb96eddac9e0fd131fef5407a400f89f0835a67500fe",
+      "authorization": "fixture-chat",
+      "stream": true
+    },
+    {
+      "slot": "stream-drop",
+      "target": "/api/v1/chat/completions",
+      "origin": "routerai.ru",
+      "version": "2.0",
+      "method": "POST",
+      "bytes": 244,
+      "bodySha": "562d93c7bbd9c6345ab0fb96eddac9e0fd131fef5407a400f89f0835a67500fe",
+      "authorization": "fixture-chat",
+      "stream": true
+    },
+    {
+      "slot": "stream-warm",
+      "target": "/api/v1/chat/completions",
+      "origin": "routerai.ru",
+      "version": "2.0",
+      "method": "POST",
+      "bytes": 244,
+      "bodySha": "562d93c7bbd9c6345ab0fb96eddac9e0fd131fef5407a400f89f0835a67500fe",
+      "authorization": "fixture-chat",
+      "stream": true
+    },
+    {
+      "slot": "stream-redirect-same",
+      "target": "/api/v1/chat/completions",
+      "origin": "routerai.ru",
+      "version": "2.0",
+      "method": "POST",
+      "bytes": 244,
+      "bodySha": "562d93c7bbd9c6345ab0fb96eddac9e0fd131fef5407a400f89f0835a67500fe",
+      "authorization": "fixture-chat",
+      "stream": true
+    },
+    {
+      "slot": "stream-redirect-cross",
+      "target": "/api/v1/chat/completions",
+      "origin": "routerai.ru",
+      "version": "2.0",
+      "method": "POST",
+      "bytes": 244,
+      "bodySha": "562d93c7bbd9c6345ab0fb96eddac9e0fd131fef5407a400f89f0835a67500fe",
+      "authorization": "fixture-chat",
+      "stream": true
+    },
+    {
+      "slot": "catalog-text",
+      "target": "/api/v1/models",
+      "origin": "routerai.ru",
+      "version": "2.0",
+      "method": "GET",
+      "bytes": 0,
+      "bodySha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "authorization": "absent"
+    },
+    {
+      "slot": "catalog-embeddings",
+      "target": "/api/v1/models",
+      "origin": "routerai.ru",
+      "version": "2.0",
+      "method": "GET",
+      "bytes": 0,
+      "bodySha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "authorization": "absent"
+    },
+    {
+      "slot": "buffered-ok",
+      "target": "/api/v1/chat/completions",
+      "origin": "routerai.ru",
+      "version": "2.0",
+      "method": "POST",
+      "bytes": 167,
+      "bodySha": "813192cfd1ceba58f76dd662ceea7e82000f54db71da3871421b93932be0f7d3",
+      "authorization": "fixture-chat",
+      "stream": false
+    },
+    {
+      "slot": "buffered-drop",
+      "target": "/api/v1/chat/completions",
+      "origin": "routerai.ru",
+      "version": "2.0",
+      "method": "POST",
+      "bytes": 167,
+      "bodySha": "813192cfd1ceba58f76dd662ceea7e82000f54db71da3871421b93932be0f7d3",
+      "authorization": "fixture-chat",
+      "stream": false
+    },
+    {
+      "slot": "buffered-warm",
+      "target": "/api/v1/chat/completions",
+      "origin": "routerai.ru",
+      "version": "2.0",
+      "method": "POST",
+      "bytes": 167,
+      "bodySha": "813192cfd1ceba58f76dd662ceea7e82000f54db71da3871421b93932be0f7d3",
+      "authorization": "fixture-chat",
+      "stream": false
+    },
+    {
+      "slot": "buffered-redirect-same",
+      "target": "/api/v1/chat/completions",
+      "origin": "routerai.ru",
+      "version": "2.0",
+      "method": "POST",
+      "bytes": 167,
+      "bodySha": "813192cfd1ceba58f76dd662ceea7e82000f54db71da3871421b93932be0f7d3",
+      "authorization": "fixture-chat",
+      "stream": false
+    },
+    {
+      "slot": "buffered-redirect-cross",
+      "target": "/api/v1/chat/completions",
+      "origin": "routerai.ru",
+      "version": "2.0",
+      "method": "POST",
+      "bytes": 167,
+      "bodySha": "813192cfd1ceba58f76dd662ceea7e82000f54db71da3871421b93932be0f7d3",
+      "authorization": "fixture-chat",
+      "stream": false
+    },
+    {
+      "slot": "embeddings-ok",
+      "target": "/api/v1/embeddings",
+      "origin": "routerai.ru",
+      "version": "2.0",
+      "method": "OPTIONS",
+      "bytes": 0,
+      "bodySha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "authorization": "absent"
+    },
+    {
+      "slot": "embeddings-ok",
+      "target": "/api/v1/embeddings",
+      "origin": "routerai.ru",
+      "version": "2.0",
+      "method": "POST",
+      "bytes": 98,
+      "bodySha": "04f24cfe3c3c52d8f92ed5d0e98b97c64f1550c1e1be1c8bce65990c4434af3e",
+      "authorization": "fixture-embedding",
+      "stream": false
+    },
+    {
+      "slot": "embeddings-drop",
+      "target": "/api/v1/embeddings",
+      "origin": "routerai.ru",
+      "version": "2.0",
+      "method": "POST",
+      "bytes": 98,
+      "bodySha": "04f24cfe3c3c52d8f92ed5d0e98b97c64f1550c1e1be1c8bce65990c4434af3e",
+      "authorization": "fixture-embedding",
+      "stream": false
+    },
+    {
+      "slot": "embeddings-warm",
+      "target": "/api/v1/embeddings",
+      "origin": "routerai.ru",
+      "version": "2.0",
+      "method": "POST",
+      "bytes": 98,
+      "bodySha": "04f24cfe3c3c52d8f92ed5d0e98b97c64f1550c1e1be1c8bce65990c4434af3e",
+      "authorization": "fixture-embedding",
+      "stream": false
+    },
+    {
+      "slot": "embeddings-redirect-same",
+      "target": "/api/v1/embeddings",
+      "origin": "routerai.ru",
+      "version": "2.0",
+      "method": "POST",
+      "bytes": 98,
+      "bodySha": "04f24cfe3c3c52d8f92ed5d0e98b97c64f1550c1e1be1c8bce65990c4434af3e",
+      "authorization": "fixture-embedding",
+      "stream": false
+    },
+    {
+      "slot": "embeddings-redirect-cross",
+      "target": "/api/v1/embeddings",
+      "origin": "routerai.ru",
+      "version": "2.0",
+      "method": "POST",
+      "bytes": 98,
+      "bodySha": "04f24cfe3c3c52d8f92ed5d0e98b97c64f1550c1e1be1c8bce65990c4434af3e",
+      "authorization": "fixture-embedding",
+      "stream": false
+    }
+  ]
+}

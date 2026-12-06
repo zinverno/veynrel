@@ -1,0 +1,7 @@
+{
+  "checks": [],
+  "fixture": "Two deterministic synthetic vectors via existing fixture, actual Discover/discovery engine and current saved files",
+  "limits": "Native network counters cover fetch/XHR and Decisions/Rerank factories. No requestUrl instrumentation. Linux desktop only. No physical mobile, other OS, screen reader, custom theme or paid provider tests.",
+  "status": "FAIL",
+  "error": "Error: timeout: !!document.querySelector('[data-planner-action=open]') {\"relationship\":\"error\",\"states\":[\"\",\"Analysis · no change authority granted\",\"No keys, URLs, note paths/names/text, raw response or reasoning.\",\"Snapshot collected. Availability is shown for each note below.\"],\"buttons\":0,\"modals\":1,\"semantic\":\"ready\",\"language\":\"en\",\"titles\":[\"modal ai-pair-inspector-modal\"],\"notices\":[]}"
+}

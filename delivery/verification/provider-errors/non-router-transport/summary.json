@@ -1,0 +1,37 @@
+{
+  "source_commit": "0f5867385eb0be9ec7c4f1583a1dabbdc14b3243",
+  "plugin": "ai-knowledge-hub",
+  "runtime_sha256": "fea4818e7bd82dba53ab5df1ef3217d1868d1ccd5de0207a3e8f69b697ec7324",
+  "styles_sha256": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+  "manifest_sha256": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+  "host": "Obsidian 1.13.7 desktop Linux, Electron 43, synthetic English vault, fresh profile for each arm",
+  "source": "Example.md containing only The bulletin board is cork.",
+  "fixture_sha256": "203bec6a148b4111a33eda3750776e3b555121579b9f518e319d86f0250cdc66",
+  "external_egress": false,
+  "paid_requests": 0,
+  "chat_successes": 5,
+  "specialized_openrouter_successes": 2,
+  "authenticated_companion_get_successes": 1,
+  "index_ready": 3,
+  "distinct_embedding_requests_per_run": 2,
+  "redirect_statuses": [
+    301,
+    302,
+    303,
+    307,
+    308
+  ],
+  "original_posts_per_redirect": 1,
+  "destination_requests_for_redirects": 0,
+  "physical_posts_on_dropped_response": 1,
+  "physical_posts_on_truncated_response": 1,
+  "provider_statuses_preserved": [
+    401,
+    429,
+    503
+  ],
+  "rejected_tls_wrong_name_and_unknown_ca": 2,
+  "http_payloads_received_through_invalid_tls": 0,
+  "mobile": "Feature tests cover one-shot upload capability and refusal. No physical iOS/Android session.",
+  "remote_provider_accounts": "No live connection. TLS hostnames terminate inside the private network namespace."
+}

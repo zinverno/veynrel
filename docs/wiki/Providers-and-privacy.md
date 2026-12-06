@@ -25,3 +25,11 @@ Remote endpoints have their own logging, retention and charges. Local cancellati
 Settings and operation journals are local plaintext, not encrypted storage. Journals can hold before/after note text and may be copied by vault Sync/backup tools. Never include keys, entire private vaults, private model responses or raw account metadata in issue reports.
 
 [Studio](Studio-recipes.md) · [Recovery](Safety-history-and-recovery.md) · [Security policy](../../SECURITY.md)
+
+### R11 transport and recovery
+
+RouterAI chat, streaming and embeddings use the official endpoint and an upload that the browser cannot replay. Unsupported upload engines stop before dispatch. Catalog discovery is a separate, explicit action. Desktop connections to the other configured models, Decisions, rerank and Companion use direct buffered HTTP or HTTPS with redirects disabled. HTTPS verifies the certificate. Desktop HTTP/1 services such as local Ollama remain supported. Corporate proxies and physical mobile deployments require separate verification. The mobile protected upload path requires compatible web streaming, HTTP/2 or higher, and CORS.
+
+If a provider fails during a vault embedding update, confirm an update before resuming the pending work. A lost response can still incur a charge. Consult the attempt state and your provider account before sending a new request. [R11 transport evidence](../../delivery/verification/provider-errors)
+
+Veynrel also checks the actual Markdown for service records, instruction notes and unreadable frontmatter before sending note content. With a cold Obsidian metadata cache, a selected note can still show the confirmation dialog. Inspection of its local bytes determines whether a request can proceed. [Native source-boundary checks](../../delivery/verification/ingress)

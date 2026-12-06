@@ -1,0 +1,380 @@
+[
+  {
+    "path": "benchmark/classification.png",
+    "format": "PNG",
+    "width": 1150,
+    "height": 415
+  },
+  {
+    "path": "benchmark/controls/native/broken-links.png",
+    "format": "PNG",
+    "width": 1024,
+    "height": 799
+  },
+  {
+    "path": "benchmark/controls/native/copilot-related-default.png",
+    "format": "PNG",
+    "width": 1024,
+    "height": 799
+  },
+  {
+    "path": "benchmark/controls/native/copilot-related-enabled.png",
+    "format": "PNG",
+    "width": 1024,
+    "height": 799
+  },
+  {
+    "path": "benchmark/controls/native/core-file-links.png",
+    "format": "PNG",
+    "width": 1024,
+    "height": 799
+  },
+  {
+    "path": "benchmark/controls/native/inbox-curator-review-fields.png",
+    "format": "PNG",
+    "width": 1024,
+    "height": 799
+  },
+  {
+    "path": "benchmark/controls/native/lexical.png",
+    "format": "PNG",
+    "width": 1024,
+    "height": 799
+  },
+  {
+    "path": "benchmark/controls/native/linter.png",
+    "format": "PNG",
+    "width": 1024,
+    "height": 799
+  },
+  {
+    "path": "benchmark/controls/native/note-companion-source.png",
+    "format": "PNG",
+    "width": 1024,
+    "height": 799
+  },
+  {
+    "path": "benchmark/controls/native/prelabelled-route.png",
+    "format": "PNG",
+    "width": 1024,
+    "height": 799
+  },
+  {
+    "path": "benchmark/controls/native/review-after-restart.png",
+    "format": "PNG",
+    "width": 1024,
+    "height": 799
+  },
+  {
+    "path": "benchmark/controls/native/smart-connections-models-related-view-short-notes.png",
+    "format": "PNG",
+    "width": 1024,
+    "height": 799
+  },
+  {
+    "path": "benchmark/controls/native/smart-connections-models-related-view-stock.png",
+    "format": "PNG",
+    "width": 1024,
+    "height": 799
+  },
+  {
+    "path": "benchmark/controls/native/smart-lookup.png",
+    "format": "PNG",
+    "width": 1024,
+    "height": 799
+  },
+  {
+    "path": "benchmark/intelligence/native/H036-live-worker.mp4",
+    "codec_name": "h264",
+    "width": 1600,
+    "height": 1000,
+    "duration": "25.840000",
+    "nb_frames": "95"
+  },
+  {
+    "path": "benchmark/intelligence/native/H036-review-to-undo.mp4",
+    "codec_name": "h264",
+    "width": 1600,
+    "height": 1000,
+    "duration": "30.166667",
+    "nb_frames": "359"
+  },
+  {
+    "path": "benchmark/intelligence/native/embedding-test.png",
+    "format": "PNG",
+    "width": 900,
+    "height": 700
+  },
+  {
+    "path": "benchmark/intelligence/native/real-response-diff.png",
+    "format": "PNG",
+    "width": 1100,
+    "height": 800
+  },
+  {
+    "path": "benchmark/intelligence/native/real-response-history.png",
+    "format": "PNG",
+    "width": 1100,
+    "height": 800
+  },
+  {
+    "path": "native/contact-sheet.jpg",
+    "format": "JPEG",
+    "width": 1600,
+    "height": 2556
+  },
+  {
+    "path": "native/screenshots/00-r10-03-format-diff.png",
+    "format": "PNG",
+    "width": 1100,
+    "height": 800
+  },
+  {
+    "path": "native/screenshots/00-r10-keyboard-checkbox.png",
+    "format": "PNG",
+    "width": 1100,
+    "height": 800
+  },
+  {
+    "path": "native/screenshots/00-r10-keyboard-selection.png",
+    "format": "PNG",
+    "width": 1100,
+    "height": 800
+  },
+  {
+    "path": "native/screenshots/00-r10-keyboard-title.png",
+    "format": "PNG",
+    "width": 1100,
+    "height": 800
+  },
+  {
+    "path": "native/screenshots/00-r10-r10-visual-ru-obsidian-1280.png",
+    "format": "PNG",
+    "width": 1280,
+    "height": 820
+  },
+  {
+    "path": "native/screenshots/00-r10-routes-map-ru-dark.png",
+    "format": "PNG",
+    "width": 1316,
+    "height": 872
+  },
+  {
+    "path": "native/screenshots/00-r10-ru-obsidian-1280-home.png",
+    "format": "PNG",
+    "width": 1280,
+    "height": 830
+  },
+  {
+    "path": "native/screenshots/00-r10-ru-obsidian-1280-inbox.png",
+    "format": "PNG",
+    "width": 1280,
+    "height": 830
+  },
+  {
+    "path": "native/screenshots/00-r10-vocabulary-question.png",
+    "format": "PNG",
+    "width": 1024,
+    "height": 800
+  },
+  {
+    "path": "native/screenshots/01-ru-obsidian-1280-home.png",
+    "format": "PNG",
+    "width": 1280,
+    "height": 830
+  },
+  {
+    "path": "native/screenshots/02-ru-obsidian-1280-inbox.png",
+    "format": "PNG",
+    "width": 1280,
+    "height": 830
+  },
+  {
+    "path": "native/screenshots/03-ru-moonstone-390-inbox.png",
+    "format": "PNG",
+    "width": 390,
+    "height": 830
+  },
+  {
+    "path": "native/screenshots/04-keyboard-title.png",
+    "format": "PNG",
+    "width": 1100,
+    "height": 800
+  },
+  {
+    "path": "native/screenshots/05-keyboard-selection.png",
+    "format": "PNG",
+    "width": 1100,
+    "height": 800
+  },
+  {
+    "path": "native/screenshots/06-keyboard-checkbox.png",
+    "format": "PNG",
+    "width": 1100,
+    "height": 800
+  },
+  {
+    "path": "native/screenshots/07-current-note-consent.png",
+    "format": "PNG",
+    "width": 1100,
+    "height": 800
+  },
+  {
+    "path": "native/screenshots/08-batch-consent.png",
+    "format": "PNG",
+    "width": 1100,
+    "height": 800
+  },
+  {
+    "path": "native/screenshots/09-unknown.png",
+    "format": "PNG",
+    "width": 1100,
+    "height": 800
+  },
+  {
+    "path": "native/screenshots/10-03-format-diff.png",
+    "format": "PNG",
+    "width": 1100,
+    "height": 800
+  },
+  {
+    "path": "native/screenshots/11-13-history.png",
+    "format": "PNG",
+    "width": 1280,
+    "height": 820
+  },
+  {
+    "path": "native/screenshots/12-14-undo.png",
+    "format": "PNG",
+    "width": 1280,
+    "height": 820
+  },
+  {
+    "path": "native/screenshots/13-15-undo-conflict.png",
+    "format": "PNG",
+    "width": 1280,
+    "height": 820
+  },
+  {
+    "path": "native/screenshots/14-routes-map-ru-dark.png",
+    "format": "PNG",
+    "width": 1316,
+    "height": 872
+  },
+  {
+    "path": "native/screenshots/15-routes-neighborhood-en-dark.png",
+    "format": "PNG",
+    "width": 1316,
+    "height": 872
+  },
+  {
+    "path": "native/screenshots/16-routes-pair-review-en.png",
+    "format": "PNG",
+    "width": 1316,
+    "height": 872
+  },
+  {
+    "path": "native/screenshots/17-panel-expanded-ru-light-1100.png",
+    "format": "PNG",
+    "width": 1100,
+    "height": 900
+  },
+  {
+    "path": "native/screenshots/18-finding-evidence-en-dark.png",
+    "format": "PNG",
+    "width": 1100,
+    "height": 900
+  },
+  {
+    "path": "native/screenshots/19-vocabulary-question.png",
+    "format": "PNG",
+    "width": 1024,
+    "height": 800
+  },
+  {
+    "path": "native/screenshots/20-r10-visual-ru-obsidian-1280.png",
+    "format": "PNG",
+    "width": 1280,
+    "height": 820
+  },
+  {
+    "path": "native/screenshots/21-r10-visual-ru-embeddings-moonstone-390.png",
+    "format": "PNG",
+    "width": 390,
+    "height": 820
+  },
+  {
+    "path": "native/screenshots/22-after-upgrade.png",
+    "format": "PNG",
+    "width": 1100,
+    "height": 800
+  },
+  {
+    "path": "native/screenshots/23-not-sent.png",
+    "format": "PNG",
+    "width": 1100,
+    "height": 800
+  },
+  {
+    "path": "native/screenshots/24-tag-choices.png",
+    "format": "PNG",
+    "width": 1100,
+    "height": 900
+  },
+  {
+    "path": "native/screenshots/25-repair-review.png",
+    "format": "PNG",
+    "width": 1100,
+    "height": 900
+  },
+  {
+    "path": "native/video/01-inbox-apply-undo.mp4",
+    "codec_name": "h264",
+    "width": 1600,
+    "height": 1000,
+    "duration": "27.083333",
+    "nb_frames": "325"
+  },
+  {
+    "path": "native/video/02-health-check-preview.mp4",
+    "codec_name": "h264",
+    "width": 1600,
+    "height": 1000,
+    "duration": "11.133008",
+    "nb_frames": "334"
+  },
+  {
+    "path": "native/video/03-semantic-and-toolbar.mp4",
+    "codec_name": "h264",
+    "width": 1600,
+    "height": 1000,
+    "duration": "149.480000",
+    "nb_frames": "1032"
+  },
+  {
+    "path": "native/video/04-link-repair-and-tag.mp4",
+    "codec_name": "h264",
+    "width": 1600,
+    "height": 1000,
+    "duration": "17.766667",
+    "nb_frames": "533"
+  },
+  {
+    "path": "verification/health/vault/Assets/pixel.png",
+    "format": "PNG",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "path": "verification/transforms/moc-after-consent.png",
+    "format": "PNG",
+    "width": 1024,
+    "height": 800
+  },
+  {
+    "path": "verification/transforms/moc-before-consent.png",
+    "format": "PNG",
+    "width": 1024,
+    "height": 800
+  }
+]

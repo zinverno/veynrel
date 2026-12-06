@@ -1,0 +1,25 @@
+{
+  "head": "fa578fd0327e408ff196c45dc00dfe2ef808266a",
+  "run": 47691870014,
+  "artifactId": 16005413577,
+  "checks": {
+    "verify": "SUCCESS",
+    "Scanner install (npm 10.9.2)": "SUCCESS",
+    "Scanner install (npm 11.11.0)": "SUCCESS"
+  },
+  "vitest": {
+    "tests": 5780,
+    "files": 228
+  },
+  "mutations": {
+    "stage11": "5/5",
+    "organization": "5/5"
+  },
+  "runtimeBytesIdentical": true,
+  "runtime": {
+    "main.js": "3e116d2d1ac2d1db984329026780323ad0e564987815b4c094fec74c888a0b0b",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+  },
+  "installerSha256": "9796a6ef628ac1983a35b528e1ddf2524f5ccb2aa11b6e1ab5276af4fa7db3b9"
+}

@@ -1,0 +1,17 @@
+{
+  "question": "flashcards\n0/2\nCards > Flashcards\n\nDue control?\n\nShow Answer",
+  "clock": "2026-12-06T16:40:06.978Z",
+  "tz": "UTC",
+  "config": {
+    "burySiblingCards": false,
+    "flashcardCardOrder": "DueFirstRandom",
+    "flashcardDeckOrder": "PrevDeckComplete_Sequential",
+    "reviewReminderIntervalMinutes": 5,
+    "openRandomNote": false,
+    "showIntervalInReviewButtons": true,
+    "algorithm": "SM-2-OSR",
+    "baseEase": 250,
+    "lapsesIntervalChange": 0.5,
+    "maximumInterval": 36525
+  }
+}

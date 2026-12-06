@@ -1,0 +1,860 @@
+{
+  "source": {
+    "commit": "0f5867385eb0be9ec7c4f1583a1dabbdc14b3243"
+  },
+  "assets": {
+    "main.js": "fea4818e7bd82dba53ab5df1ef3217d1868d1ccd5de0207a3e8f69b697ec7324",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+  },
+  "nativeBaseline": "independent git archive build",
+  "host": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.4.0"
+  },
+  "paid_requests": 0,
+  "external_network_disabled": true,
+  "counts": {
+    "posts": 22,
+    "scheduled": 23,
+    "afterRestartPosts": 0
+  },
+  "user_files_byte_identical": true,
+  "all_user_file_hash_count": 199,
+  "observations": [
+    {
+      "id": "E01",
+      "scenario": "cancel-ui",
+      "error": null,
+      "renderedMessage": null,
+      "status": "new",
+      "rowText": "New",
+      "phase": null,
+      "attempts": 0,
+      "digest": null,
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": false,
+      "posts": 0,
+      "sourceUnchanged": true,
+      "elapsedMs": 348,
+      "syntheticReplyCompleted": false,
+      "afterRestart": {
+        "status": "new",
+        "phase": null,
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [],
+      "ingress_hashes": []
+    },
+    {
+      "id": "E02",
+      "scenario": "401",
+      "error": {
+        "type": "ApiRequestError",
+        "reason": "http",
+        "http": 401,
+        "text": "The API returned HTTP 401. Check the API key."
+      },
+      "renderedMessage": "The API returned HTTP 401. Check the API key.",
+      "status": "failed",
+      "rowText": "Request failed",
+      "phase": "failed",
+      "attempts": 1,
+      "digest": "b85cfe899c8f517e7e36b3b64e52d1a41c8cd445aa409b396b249e26147e9922",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 661,
+      "syntheticReplyCompleted": true,
+      "afterRestart": {
+        "status": "failed",
+        "phase": "failed",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        1
+      ],
+      "ingress_hashes": [
+        "b85cfe899c8f517e7e36b3b64e52d1a41c8cd445aa409b396b249e26147e9922"
+      ]
+    },
+    {
+      "id": "E03",
+      "scenario": "403",
+      "error": {
+        "type": "ApiRequestError",
+        "reason": "http",
+        "http": 403,
+        "text": "The API returned HTTP 403. Access denied."
+      },
+      "renderedMessage": "The API returned HTTP 403. Access denied.",
+      "status": "failed",
+      "rowText": "Request failed",
+      "phase": "failed",
+      "attempts": 1,
+      "digest": "928cfd06da6b07cebad429cc03906ad82847116e5b6be67241abc06fc7b17df0",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 392,
+      "syntheticReplyCompleted": true,
+      "afterRestart": {
+        "status": "failed",
+        "phase": "failed",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        1
+      ],
+      "ingress_hashes": [
+        "928cfd06da6b07cebad429cc03906ad82847116e5b6be67241abc06fc7b17df0"
+      ]
+    },
+    {
+      "id": "E04",
+      "scenario": "402",
+      "error": {
+        "type": "ApiRequestError",
+        "reason": "http",
+        "http": 402,
+        "text": "The API returned HTTP 402. Insufficient balance."
+      },
+      "renderedMessage": "The API returned HTTP 402. Insufficient balance.",
+      "status": "failed",
+      "rowText": "Request failed",
+      "phase": "failed",
+      "attempts": 1,
+      "digest": "d055b10963982e6ddcecace00545463e4e87edcf1b64acdfb41749987d3f6328",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 451,
+      "syntheticReplyCompleted": true,
+      "afterRestart": {
+        "status": "failed",
+        "phase": "failed",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        1
+      ],
+      "ingress_hashes": [
+        "d055b10963982e6ddcecace00545463e4e87edcf1b64acdfb41749987d3f6328"
+      ]
+    },
+    {
+      "id": "E05",
+      "scenario": "429",
+      "error": {
+        "type": "ApiRequestError",
+        "reason": "http",
+        "http": 429,
+        "text": "The API returned HTTP 429. Request rate limit reached."
+      },
+      "renderedMessage": "The API returned HTTP 429. Request rate limit reached.",
+      "status": "failed",
+      "rowText": "Request failed",
+      "phase": "failed",
+      "attempts": 1,
+      "digest": "ac158666dcbc401b63d2145205bbca7f94e6de58ba3b9e4426f4c9da7686fea7",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 449,
+      "syntheticReplyCompleted": true,
+      "afterRestart": {
+        "status": "failed",
+        "phase": "failed",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        1
+      ],
+      "ingress_hashes": [
+        "ac158666dcbc401b63d2145205bbca7f94e6de58ba3b9e4426f4c9da7686fea7"
+      ]
+    },
+    {
+      "id": "E06",
+      "scenario": "500",
+      "error": {
+        "type": "ApiRequestError",
+        "reason": "http",
+        "http": 500,
+        "text": "The API returned HTTP 500."
+      },
+      "renderedMessage": "The API returned HTTP 500.",
+      "status": "failed",
+      "rowText": "Request failed",
+      "phase": "failed",
+      "attempts": 1,
+      "digest": "8f1d63b4475de56ce13d3b359e00943409feafee9eea56a78faeca594d26cfb2",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 634,
+      "syntheticReplyCompleted": true,
+      "afterRestart": {
+        "status": "failed",
+        "phase": "failed",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        1
+      ],
+      "ingress_hashes": [
+        "8f1d63b4475de56ce13d3b359e00943409feafee9eea56a78faeca594d26cfb2"
+      ]
+    },
+    {
+      "id": "E07",
+      "scenario": "502",
+      "error": {
+        "type": "ApiRequestError",
+        "reason": "http",
+        "http": 502,
+        "text": "The API returned HTTP 502."
+      },
+      "renderedMessage": "The API returned HTTP 502.",
+      "status": "failed",
+      "rowText": "Request failed",
+      "phase": "failed",
+      "attempts": 1,
+      "digest": "8a569f6a710a62facd06ff0710a3ffff62e535f4dbb87545b282d352d8bae33b",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 751,
+      "syntheticReplyCompleted": true,
+      "afterRestart": {
+        "status": "failed",
+        "phase": "failed",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        1
+      ],
+      "ingress_hashes": [
+        "8a569f6a710a62facd06ff0710a3ffff62e535f4dbb87545b282d352d8bae33b"
+      ]
+    },
+    {
+      "id": "E08",
+      "scenario": "503",
+      "error": {
+        "type": "ApiRequestError",
+        "reason": "http",
+        "http": 503,
+        "text": "The API returned HTTP 503."
+      },
+      "renderedMessage": "The API returned HTTP 503.",
+      "status": "failed",
+      "rowText": "Request failed",
+      "phase": "failed",
+      "attempts": 1,
+      "digest": "7416ff805b589b2906504703ad529ebd6139db6cae5af7622d4c723d5181d6a5",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 887,
+      "syntheticReplyCompleted": true,
+      "afterRestart": {
+        "status": "failed",
+        "phase": "failed",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        1
+      ],
+      "ingress_hashes": [
+        "7416ff805b589b2906504703ad529ebd6139db6cae5af7622d4c723d5181d6a5"
+      ]
+    },
+    {
+      "id": "E09",
+      "scenario": "504",
+      "error": {
+        "type": "ApiRequestError",
+        "reason": "http",
+        "http": 504,
+        "text": "The API returned HTTP 504."
+      },
+      "renderedMessage": "The API returned HTTP 504.",
+      "status": "failed",
+      "rowText": "Request failed",
+      "phase": "failed",
+      "attempts": 1,
+      "digest": "dd8f3bd554b3e3a1e6144d03b83ddbe09c0905f560629f9c3570dc879888f259",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 805,
+      "syntheticReplyCompleted": true,
+      "afterRestart": {
+        "status": "failed",
+        "phase": "failed",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        1
+      ],
+      "ingress_hashes": [
+        "dd8f3bd554b3e3a1e6144d03b83ddbe09c0905f560629f9c3570dc879888f259"
+      ]
+    },
+    {
+      "id": "E10",
+      "scenario": "wire-json",
+      "error": {
+        "type": "ApiRequestError",
+        "reason": "invalidEnvelope",
+        "http": null,
+        "text": "The API returned invalid JSON."
+      },
+      "renderedMessage": "The API returned invalid JSON.",
+      "status": "failed",
+      "rowText": "Request failed",
+      "phase": "failed",
+      "attempts": 1,
+      "digest": "33666fc040c0cfa26bad22496dde5599015123418ba8625dfffb2c67c8f5e731",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 920,
+      "syntheticReplyCompleted": true,
+      "afterRestart": {
+        "status": "failed",
+        "phase": "failed",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        1
+      ],
+      "ingress_hashes": [
+        "33666fc040c0cfa26bad22496dde5599015123418ba8625dfffb2c67c8f5e731"
+      ]
+    },
+    {
+      "id": "E11",
+      "scenario": "envelope",
+      "error": {
+        "type": "ApiRequestError",
+        "reason": "invalidEnvelope",
+        "http": null,
+        "text": "The API returned a malformed response."
+      },
+      "renderedMessage": "The API returned a malformed response.",
+      "status": "failed",
+      "rowText": "Request failed",
+      "phase": "failed",
+      "attempts": 1,
+      "digest": "9426a18d8049b7de494be0c700575f49a7b6b60b9c268e5184de012407faf4d7",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 1015,
+      "syntheticReplyCompleted": true,
+      "afterRestart": {
+        "status": "failed",
+        "phase": "failed",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        1
+      ],
+      "ingress_hashes": [
+        "9426a18d8049b7de494be0c700575f49a7b6b60b9c268e5184de012407faf4d7"
+      ]
+    },
+    {
+      "id": "E12",
+      "scenario": "content-json",
+      "error": {
+        "type": "Error",
+        "reason": null,
+        "http": null,
+        "text": "invalid"
+      },
+      "renderedMessage": "Validation failed. Choose the classification manually.",
+      "status": "failed",
+      "rowText": "Request failed",
+      "phase": "failed",
+      "attempts": 1,
+      "digest": "08a5cc92614eb95dcdff35881064439ce682eb86344e95186ded617dd653a9ea",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 858,
+      "syntheticReplyCompleted": true,
+      "afterRestart": {
+        "status": "failed",
+        "phase": "failed",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        1
+      ],
+      "ingress_hashes": [
+        "08a5cc92614eb95dcdff35881064439ce682eb86344e95186ded617dd653a9ea"
+      ]
+    },
+    {
+      "id": "E13",
+      "scenario": "missing-finish",
+      "error": {
+        "type": "ApiRequestError",
+        "reason": "unexpectedCompletion",
+        "http": null,
+        "text": "The provider did not confirm normal completion of a text response. The analysis was not accepted. Notes were not changed."
+      },
+      "renderedMessage": "The provider did not confirm normal completion of a text response. The analysis was not accepted. Notes were not changed.",
+      "status": "incomplete",
+      "rowText": "Incomplete response",
+      "phase": "incomplete",
+      "attempts": 1,
+      "digest": "45ec5077f346b981a5e14e405626792fee0d0c103ccf4fd9d5899d41a02f1106",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 638,
+      "syntheticReplyCompleted": true,
+      "afterRestart": {
+        "status": "incomplete",
+        "phase": "incomplete",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        1
+      ],
+      "ingress_hashes": [
+        "45ec5077f346b981a5e14e405626792fee0d0c103ccf4fd9d5899d41a02f1106"
+      ]
+    },
+    {
+      "id": "E14",
+      "scenario": "length",
+      "error": {
+        "type": "ApiRequestError",
+        "reason": "outputLimit",
+        "http": null,
+        "text": "The model reached the generation limit before completing the analysis. No result was received. Notes were not changed."
+      },
+      "renderedMessage": "The model reached the generation limit before completing the analysis. No result was received. Notes were not changed.",
+      "status": "incomplete",
+      "rowText": "Incomplete response",
+      "phase": "incomplete",
+      "attempts": 1,
+      "digest": "b8938dd0982341b669b9e3280d7dfe4022d89960cb9256067633ba3a2133942f",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 953,
+      "syntheticReplyCompleted": true,
+      "afterRestart": {
+        "status": "incomplete",
+        "phase": "incomplete",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        1
+      ],
+      "ingress_hashes": [
+        "b8938dd0982341b669b9e3280d7dfe4022d89960cb9256067633ba3a2133942f"
+      ]
+    },
+    {
+      "id": "E15",
+      "scenario": "content-filter",
+      "error": {
+        "type": "ApiRequestError",
+        "reason": "refused",
+        "http": null,
+        "text": "The provider refused the response or stopped it with a content filter. No analysis was received. Notes were not changed."
+      },
+      "renderedMessage": "The provider refused the response or stopped it with a content filter. No analysis was received. Notes were not changed.",
+      "status": "failed",
+      "rowText": "Request failed",
+      "phase": "failed",
+      "attempts": 1,
+      "digest": "d79b159aa169c36176619630b5093d214270a957649f104376266e69d32e162a",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 1158,
+      "syntheticReplyCompleted": true,
+      "afterRestart": {
+        "status": "failed",
+        "phase": "failed",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        1
+      ],
+      "ingress_hashes": [
+        "d79b159aa169c36176619630b5093d214270a957649f104376266e69d32e162a"
+      ]
+    },
+    {
+      "id": "E16",
+      "scenario": "empty-content",
+      "error": {
+        "type": "ApiRequestError",
+        "reason": "emptyResponse",
+        "http": null,
+        "text": "The API returned a malformed response."
+      },
+      "renderedMessage": "The API returned a malformed response.",
+      "status": "failed",
+      "rowText": "Request failed",
+      "phase": "failed",
+      "attempts": 1,
+      "digest": "79bce6470a3353638357cba508057dbd47349d6b623d4c3d8f0b6ff514b2771a",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 752,
+      "syntheticReplyCompleted": true,
+      "afterRestart": {
+        "status": "failed",
+        "phase": "failed",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        1
+      ],
+      "ingress_hashes": [
+        "79bce6470a3353638357cba508057dbd47349d6b623d4c3d8f0b6ff514b2771a"
+      ]
+    },
+    {
+      "id": "E17",
+      "scenario": "abort-in-flight",
+      "error": {
+        "type": "AbortError",
+        "reason": null,
+        "http": null,
+        "text": "The API request was cancelled."
+      },
+      "renderedMessage": "Operation stopped. Check the item status.",
+      "status": "unknown-dispatch",
+      "rowText": "Outcome unknown",
+      "phase": "dispatch",
+      "attempts": 1,
+      "digest": "1de195e1576881ef9a08c2d84c07ec36d90d26c6b6755cc19ecfb692691ed336",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 1181,
+      "syntheticReplyCompleted": true,
+      "afterRestart": {
+        "status": "unknown-dispatch",
+        "phase": "dispatch",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        1
+      ],
+      "ingress_hashes": [
+        "1de195e1576881ef9a08c2d84c07ec36d90d26c6b6755cc19ecfb692691ed336"
+      ]
+    },
+    {
+      "id": "E18",
+      "scenario": "disconnected",
+      "error": {
+        "type": "ApiRequestError",
+        "reason": "network",
+        "http": null,
+        "text": "Could not receive a RouterAI response. Check the connection, HTTP/2 support and cross-origin permissions. Review the attempt before sending again."
+      },
+      "renderedMessage": "Could not receive a RouterAI response. Check the connection, HTTP/2 support and cross-origin permissions. Review the attempt before sending again.",
+      "status": "unknown-dispatch",
+      "rowText": "Outcome unknown",
+      "phase": "dispatch",
+      "attempts": 1,
+      "digest": "6ae489279d4bda514d42e8bcb922038eaab2ed5d87995f2093acfaf5a131b71c",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 1715,
+      "syntheticReplyCompleted": false,
+      "afterRestart": {
+        "status": "unknown-dispatch",
+        "phase": "dispatch",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        1
+      ],
+      "ingress_hashes": [
+        "6ae489279d4bda514d42e8bcb922038eaab2ed5d87995f2093acfaf5a131b71c"
+      ]
+    },
+    {
+      "id": "E19",
+      "scenario": "timeout",
+      "error": {
+        "type": "TimeoutError",
+        "reason": null,
+        "http": null,
+        "text": "The API request timed out."
+      },
+      "renderedMessage": "Request timed out. Check the status or choose manually.",
+      "status": "unknown-dispatch",
+      "rowText": "Outcome unknown",
+      "phase": "dispatch",
+      "attempts": 1,
+      "digest": "a0f55d94d51355ed3231162b98f33d3c22aac3551dba9c8c614d1aa54efaa8f9",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 61090,
+      "syntheticReplyCompleted": true,
+      "afterRestart": {
+        "status": "unknown-dispatch",
+        "phase": "dispatch",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        2
+      ],
+      "ingress_hashes": [
+        "a0f55d94d51355ed3231162b98f33d3c22aac3551dba9c8c614d1aa54efaa8f9"
+      ]
+    },
+    {
+      "id": "E20",
+      "scenario": "valid-control",
+      "error": null,
+      "renderedMessage": null,
+      "status": "unclassified",
+      "rowText": "Unclassified",
+      "phase": "result",
+      "attempts": 1,
+      "digest": "eaadfe70039f2f85ce175a156b99fab12877ea0772409349163f112b15930743",
+      "hasResult": true,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 541,
+      "syntheticReplyCompleted": true,
+      "afterRestart": {
+        "status": "stale",
+        "phase": "result",
+        "hasResult": true,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        2
+      ],
+      "ingress_hashes": [
+        "eaadfe70039f2f85ce175a156b99fab12877ea0772409349163f112b15930743"
+      ]
+    },
+    {
+      "id": "E21",
+      "scenario": "disconnected-again",
+      "error": {
+        "type": "ApiRequestError",
+        "reason": "network",
+        "http": null,
+        "text": "Could not receive a RouterAI response. Check the connection, HTTP/2 support and cross-origin permissions. Review the attempt before sending again."
+      },
+      "renderedMessage": "Could not receive a RouterAI response. Check the connection, HTTP/2 support and cross-origin permissions. Review the attempt before sending again.",
+      "status": "unknown-dispatch",
+      "rowText": "Outcome unknown",
+      "phase": "dispatch",
+      "attempts": 1,
+      "digest": "dc98faa344e61fea1de0e9da1324c68733862693592ec3016c2f48000b759cc4",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 188,
+      "syntheticReplyCompleted": false,
+      "afterRestart": {
+        "status": "unknown-dispatch",
+        "phase": "dispatch",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        2
+      ],
+      "ingress_hashes": [
+        "dc98faa344e61fea1de0e9da1324c68733862693592ec3016c2f48000b759cc4"
+      ]
+    },
+    {
+      "id": "E22",
+      "scenario": "partial-then-disconnect",
+      "error": {
+        "type": "ApiRequestError",
+        "reason": "network",
+        "http": null,
+        "text": "Could not connect to the API."
+      },
+      "renderedMessage": "Could not connect to the API.",
+      "status": "unknown-dispatch",
+      "rowText": "Outcome unknown",
+      "phase": "dispatch",
+      "attempts": 1,
+      "digest": "c48053e6ea38528f70d5d4852d829e966b359ebbe74eba3352235b8fe7175919",
+      "hasResult": false,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 252,
+      "syntheticReplyCompleted": false,
+      "afterRestart": {
+        "status": "unknown-dispatch",
+        "phase": "dispatch",
+        "hasResult": false,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        3
+      ],
+      "ingress_hashes": [
+        "c48053e6ea38528f70d5d4852d829e966b359ebbe74eba3352235b8fe7175919"
+      ]
+    },
+    {
+      "id": "E23",
+      "scenario": "valid-after-disconnect",
+      "error": null,
+      "renderedMessage": null,
+      "status": "unclassified",
+      "rowText": "Unclassified",
+      "phase": "result",
+      "attempts": 1,
+      "digest": "f58febf85dea922d30eeff6a4fbc3a7fafdc190a15a903a1ee6a2841e696eb62",
+      "hasResult": true,
+      "hasDestination": false,
+      "canApply": false,
+      "consentInitiallyDisabled": true,
+      "explicitlyApproved": true,
+      "posts": 1,
+      "sourceUnchanged": true,
+      "elapsedMs": 246,
+      "syntheticReplyCompleted": true,
+      "afterRestart": {
+        "status": "stale",
+        "phase": "result",
+        "hasResult": true,
+        "hasDestination": false
+      },
+      "received_on_connections": [
+        4
+      ],
+      "ingress_hashes": [
+        "f58febf85dea922d30eeff6a4fbc3a7fafdc190a15a903a1ee6a2841e696eb62"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+[
+  {
+    "product": "Obsidian Spaced Repetition",
+    "runtimeSha256": "e2af1a3477ad54bf063ee8787a465661cf6725d88394e9f2f15e78e0bc29993b",
+    "settings": {
+      "burySiblingCards": false,
+      "flashcardCardOrder": "DueFirstRandom",
+      "flashcardDeckOrder": "PrevDeckComplete_Sequential",
+      "reviewReminderIntervalMinutes": 5,
+      "openRandomNote": false,
+      "showIntervalInReviewButtons": true,
+      "algorithm": "SM-2-OSR",
+      "baseEase": 250,
+      "lapsesIntervalChange": 0.5,
+      "maximumInterval": 36525
+    },
+    "whenUTC": "2026-12-06T16:40:06.978Z",
+    "timeZone": "UTC",
+    "sources": {
+      "markdownBefore": "2d502622b25c756d45348043083d2528609575ed4b785fae117e09256c93eabd",
+      "markdownAfter": "77d401304053057c405770ca93d79e71f17005ba21cbf12ea5d4036baef74e89"
+    },
+    "initialDueIncludingNew": 2,
+    "afterRatingAndRestart": 1,
+    "futureSelected": false,
+    "initialUserActionsFromOpenNote": 3,
+    "visibleActionsToRevealAndRateFromQuestion": 2,
+    "entryAfterRestartActionsUntilNextQuestion": 1,
+    "actions": [
+      {
+        "event": "invoke user command",
+        "detail": "srs-review-flashcards-in-note"
+      },
+      {
+        "event": "activate visible button",
+        "detail": "Show Answer"
+      },
+      {
+        "event": "activate visible button",
+        "detail": "Good - 8 day(s)"
+      }
+    ],
+    "externalNetworkRoutes": 0
+  },
+  {
+    "product": "Veynrel",
+    "runtimeSha256": "fea4818e7bd82dba53ab5df1ef3217d1868d1ccd5de0207a3e8f69b697ec7324",
+    "settings": {
+      "algorithm": "fsrs-6",
+      "policyVersion": 1,
+      "desiredRetention": 0.9,
+      "learningStepsMinutes": [
+        1,
+        10
+      ],
+      "maximumIntervalDays": 36500,
+      "fuzzing": false
+    },
+    "whenUTC": "2026-12-06T16:41:07.455Z",
+    "timeZone": "UTC",
+    "sources": {
+      "markdownBefore": "716350b910ada8d906d92341d86cb144a4661ff4ee9720098efe6eb4b855bc27",
+      "markdownAfter": "716350b910ada8d906d92341d86cb144a4661ff4ee9720098efe6eb4b855bc27"
+    },
+    "initialDueIncludingNew": 2,
+    "afterRatingAndRestart": 1,
+    "futureSelected": false,
+    "initialUserActionsFromOpenNote": 5,
+    "visibleActionsToRevealAndRateFromQuestion": 2,
+    "entryAfterRestartActionsUntilNextQuestion": 3,
+    "actions": [
+      {
+        "event": "invoke user command",
+        "detail": "veynrel-open-health"
+      },
+      {
+        "event": "activate visible button",
+        "detail": "overview-recall"
+      },
+      {
+        "event": "activate visible button",
+        "detail": "recall-start"
+      },
+      {
+        "event": "activate visible button",
+        "detail": "recall-reveal"
+      },
+      {
+        "event": "activate visible button",
+        "detail": "recall-good"
+      }
+    ],
+    "externalNetworkRoutes": 0
+  }
+]

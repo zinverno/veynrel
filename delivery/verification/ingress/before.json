@@ -1,0 +1,167 @@
+{
+  "source": "701d4a121dbd901e7deec1bd2c874c9ad76431ef",
+  "full": {
+    "suite": "inbox-scope-ingress",
+    "status": "FAIL",
+    "assets": {
+      "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+      "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "native": {
+      "obsidian": "1.13.7",
+      "electron": "43.6.0",
+      "chrome": "150.0.7871.250",
+      "plugin": "2.4.0"
+    },
+    "reportSHA256": "a0e880480d1bae623b62ae531f4d1132aa42d0d144bc3862d0a3c86854eccdd8",
+    "exitCode": 1,
+    "processGroupClean": true,
+    "cdpClosed": true,
+    "observed": {
+      "assessment": "Pinned native desktop, real HTTP/1.1 fixture; only host metadata reads for synthetic protected test paths return absent or empty cache; actual Markdown and provider transport unchanged",
+      "fixtures": [
+        {
+          "path": "00 R11 Visible.md",
+          "marker": null,
+          "canary": "R11_SCOPE_VISIBLE",
+          "sha256": "f161d448457430e2d685b293f9ca2f7a9f214ffac6e317346853c14fe98eab7b"
+        },
+        {
+          "path": "00 R11 Report.md",
+          "marker": "organization-report",
+          "canary": "R11_SCOPE_ORG_REPORT",
+          "sha256": "3b77a87ad63bacec3d1c32e754d4214af20217a3b233d1a99aafcc64f19f8b77"
+        },
+        {
+          "path": "00 R11 Instructions.md",
+          "marker": "instructions",
+          "canary": "R11_SCOPE_INSTRUCTIONS",
+          "sha256": "58669fad11fec59878490094f71757e70d7f894959d9e7be07f7c95151e964f2"
+        },
+        {
+          "path": "00 R11 Prompt.md",
+          "marker": "prompt",
+          "canary": "R11_SCOPE_PROMPT",
+          "sha256": "65de59127471b5d4444f44fc956d399aecb51fa2b744f231532bdb48bead99c8"
+        },
+        {
+          "path": "00 R11 Registry.md",
+          "marker": "organization-registry",
+          "canary": "R11_SCOPE_REGISTRY",
+          "sha256": "92bfd9a0a75685dc120369d3691e2d473cd37d60ae9d92664b35664d72aa6bb2"
+        },
+        {
+          "path": "00 R11 Service.md",
+          "marker": "report",
+          "canary": "R11_SCOPE_REPORT",
+          "sha256": "c95fdfa30a4296b04d5b799d0ca3cf3b4180680612b6cf6aff3da0196f315acb"
+        },
+        {
+          "path": "00 R11 Workflow.md",
+          "marker": "legacy",
+          "canary": "R11_SCOPE_LEGACY",
+          "sha256": "259c20cc6ee0fa9c539461ccefd70d19d3d47b3e2e1e5d7c007ffd25d1ea77e8"
+        }
+      ],
+      "full": {
+        "postCount": 7,
+        "bodyDigests": [
+          "8219c94cf0d11e1fdde801af19a95771aad93109d1e240f2b4332c1cdf7f9fea",
+          "dd505010c13a55791b648d76d994fcf1d3f320f651b907bcea330378dff40456",
+          "5a1e5debc288b1d9a7662fab6ed96f412e50a852372fa28ea249f2a78b6d7e58",
+          "96284fd962922d704c116217ddf314e62327667de342f3a1648b1694806a930c",
+          "a1217137b5d8c53fb18a8452bcffb4a420773a27cd52b546e9dc7b62d29ec64b",
+          "b4f470d2e8322cb5403b202840818797d1433b888e278f0bc576751e4d6d891e",
+          "7ef2c4e792460d2df134cd468c0d23409d88a61c1737861fa760fc55de6b2131"
+        ],
+        "allowed": [
+          "00 R11 Visible.md"
+        ],
+        "protected": [
+          "00 R11 Report.md",
+          "00 R11 Instructions.md",
+          "00 R11 Prompt.md",
+          "00 R11 Registry.md",
+          "00 R11 Service.md",
+          "00 R11 Workflow.md"
+        ]
+      },
+      "current": {
+        "postCount": 1,
+        "bodyDigests": [
+          "b5a1828f7659f7dcc7ebf721b4323b5033909ada04e83dbb8666414f10f19984"
+        ],
+        "allowed": [],
+        "protected": [
+          "00 R11 Report.md"
+        ],
+        "dialog": true
+      },
+      "cacheMisses": {
+        "00 R11 Workflow.md": 5,
+        "00 R11 Service.md": 4,
+        "00 R11 Registry.md": 4,
+        "00 R11 Prompt.md": 4,
+        "00 R11 Instructions.md": 4,
+        "00 R11 Report.md": 22
+      },
+      "sourceContentUnchanged": true
+    },
+    "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:"
+  },
+  "current": {
+    "suite": "inbox-scope-ingress-current",
+    "status": "FAIL",
+    "assets": {
+      "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+      "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "native": {
+      "obsidian": "1.13.7",
+      "electron": "43.6.0",
+      "chrome": "150.0.7871.250",
+      "plugin": "2.4.0"
+    },
+    "reportSHA256": "130a0e20b199fd47054fc9096b7680dda47c946007c2114a07b23ceb3b6979fc",
+    "exitCode": 1,
+    "processGroupClean": true,
+    "cdpClosed": true,
+    "observed": {
+      "assessment": "Fresh isolated process. Full index established before adding independent notes. Background automatic sync paused for attribution; current-note command and transport unmodified",
+      "warmupPostCount": 7,
+      "current": {
+        "00 R11 Report.md": {
+          "dialog": true,
+          "postCount": 1,
+          "bodyDigests": [
+            "07cf2278869be48f7facd656704e4432b3eee24a8b4ba8263db5d2e5d98a8c44"
+          ],
+          "allowed": [],
+          "protected": [
+            "00 R11 Report.md"
+          ]
+        },
+        "00 R11 Visible.md": {
+          "dialog": true,
+          "postCount": 1,
+          "bodyDigests": [
+            "1fc4136ed6b5d7e64411880e4d112eaf94f00bf3610f1b64889ae0f0b12c0f71"
+          ],
+          "allowed": [
+            "00 R11 Visible.md"
+          ],
+          "protected": []
+        }
+      },
+      "cacheMisses": {
+        "00 R11 Service.md": 1,
+        "00 R11 Workflow.md": 1,
+        "00 R11 Report.md": 14
+      },
+      "sourceContentUnchanged": true
+    },
+    "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:"
+  }
+}

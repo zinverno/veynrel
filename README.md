@@ -8,9 +8,9 @@ Veynrel is an Obsidian plugin for local vault checks, semantic search and explor
 
 [**Install in Obsidian**](#install) · [Get started](#get-started) · [Explore the tools](#what-you-can-do) · [Privacy](#privacy-and-control) · [Releases](https://github.com/zinverno/veynrel/releases) · [Report an issue](https://github.com/zinverno/veynrel/issues)
 
-The R11 review build still identifies as 2.4.0. In Inbox you can edit a proposed title with the keyboard before confirming its destination. If a cloud classification times out, check the attempt in Inbox before deciding whether to send another request. Local Recall reviews and manual Inbox organization work offline. [Review notes](docs/releases/2.5.0.md)
+The R11 review build still identifies as 2.4.0. In Inbox you can edit a proposed title with the keyboard before confirming its destination. If a cloud classification times out, check the attempt in Inbox before deciding whether to send another request. Local Recall reviews and manual Inbox organization work offline. [Review notes](docs/releases/2.5.0.md) · [R11 acceptance](delivery/MATRIX.md)
 
-В сборке R11 идентификатор версии остаётся 2.4.0. Во входящих можно отредактировать предложенный заголовок с клавиатуры до подтверждения пути. Если облачный запрос прервался, проверьте состояние попытки во входящих перед новой отправкой. Ручная организация и повторение карточек работают локально. [Примечания к сборке](docs/releases/2.5.0.md)
+В сборке R11 идентификатор версии остаётся 2.4.0. Во входящих можно отредактировать предложенный заголовок с клавиатуры до подтверждения пути. Если облачный запрос прервался, проверьте состояние попытки во входящих перед новой отправкой. Ручная организация и повторение карточек работают локально. [Примечания к сборке](docs/releases/2.5.0.md) · [Матрица R11](delivery/MATRIX.md)
 
 ## At a glance
 
@@ -56,7 +56,7 @@ The ring-shaped **Tools** selector shows an explanation before opening an operat
 
 ### Connect RouterAI
 
-In **Settings → Veynrel → Language model**, choose **RouterAI**, enter your own API key and choose **Search model catalog** or enter the exact ID. The initial text model is `openai/gpt-4o-mini`. Connection testing sends a short billable message. To use RouterAI for semantic search, select it separately in the embeddings settings and supply the embedding key and model. Catalog discovery sends no note content. [Configuration and privacy](docs/wiki/Providers-and-privacy.md)
+In **Settings → Veynrel → Language model**, choose **RouterAI**, enter your own API key and choose **Search model catalog** or enter the exact ID. The initial text model is `openai/gpt-4o-mini`. Connection testing sends a short billable message. To use RouterAI for semantic search, select it separately in the embeddings settings and supply the embedding key and model. Catalog discovery sends no note content. RouterAI generation and embeddings require streamed uploads and HTTP/2 or higher. [Configuration and privacy](docs/wiki/Providers-and-privacy.md)
 
 ### Recall without AI
 

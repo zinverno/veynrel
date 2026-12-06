@@ -1,0 +1,14 @@
+[
+  {
+    "event": "invoke user command",
+    "detail": "srs-review-flashcards-in-note"
+  },
+  {
+    "event": "activate visible button",
+    "detail": "Show Answer"
+  },
+  {
+    "event": "activate visible button",
+    "detail": "Good - 8 day(s)"
+  }
+]

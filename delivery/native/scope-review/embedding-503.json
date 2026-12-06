@@ -1,0 +1,112 @@
+{
+  "baselineSource": "86719a6b1b20b1d0564feea3bc8e6e94570de0cd",
+  "baselineRuntime": {
+    "main.js": "a2cee17492a060e6d44a7cafc6d75028181d065de0ccfa3ecffd446117a86574",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+  },
+  "baselineAssertion": "FAIL",
+  "baselineReportSHA256": "20d8e2c6f1d92723da9f80ebb66b3efb5a1eeedc2ec1cbc7ee7e75c45424ea1d",
+  "before": {
+    "provider": "OpenAI-compatible, HTTP/1.1 fixture in the process network namespace",
+    "automaticRequestsBeforeConsent": 0,
+    "explicitIndexCommands": 1,
+    "confirmations": 1,
+    "physicalPosts": 4,
+    "dimensionProbePosts": 1,
+    "noteBatchPosts": 3,
+    "trace": [
+      {
+        "method": "POST",
+        "path": "/v1/embeddings",
+        "httpVersion": "1.1",
+        "status": 200,
+        "kind": "dimension-probe",
+        "authHeader": false,
+        "at": 1796573393639,
+        "model": "r11-compatible-embeddings-503",
+        "inputDigest": "8219c94cf0d11e1fdde801af19a95771aad93109d1e240f2b4332c1cdf7f9fea",
+        "chunks": 1
+      },
+      {
+        "method": "POST",
+        "path": "/v1/embeddings",
+        "httpVersion": "1.1",
+        "status": 503,
+        "kind": "note-batch",
+        "authHeader": false,
+        "at": 1796573393670,
+        "model": "r11-compatible-embeddings-503",
+        "inputDigest": "c139f2683522ec5f613046560d65607f63460eb86cdc2acaf3ba52ee7100edb3",
+        "chunks": 32
+      },
+      {
+        "method": "POST",
+        "path": "/v1/embeddings",
+        "httpVersion": "1.1",
+        "status": 503,
+        "kind": "note-batch",
+        "authHeader": false,
+        "at": 1796573394678,
+        "model": "r11-compatible-embeddings-503",
+        "inputDigest": "c139f2683522ec5f613046560d65607f63460eb86cdc2acaf3ba52ee7100edb3",
+        "chunks": 32
+      },
+      {
+        "method": "POST",
+        "path": "/v1/embeddings",
+        "httpVersion": "1.1",
+        "status": 503,
+        "kind": "note-batch",
+        "authHeader": false,
+        "at": 1796573397685,
+        "model": "r11-compatible-embeddings-503",
+        "inputDigest": "c139f2683522ec5f613046560d65607f63460eb86cdc2acaf3ba52ee7100edb3",
+        "chunks": 32
+      }
+    ],
+    "noteCount": 176,
+    "noteTreeBefore": "acb634ac3d380085e3fc2815597b629e8c156adce9075d4dff08532055e8118d",
+    "noteTreeAfter": "acb634ac3d380085e3fc2815597b629e8c156adce9075d4dff08532055e8118d",
+    "terminal": "Embedding provider is temporarily unavailable. Try again later."
+  },
+  "after": {
+    "provider": "OpenAI-compatible, HTTP/1.1 fixture in the process network namespace",
+    "automaticRequestsBeforeConsent": 0,
+    "explicitIndexCommands": 1,
+    "confirmations": 1,
+    "physicalPosts": 2,
+    "dimensionProbePosts": 1,
+    "noteBatchPosts": 1,
+    "trace": [
+      {
+        "method": "POST",
+        "path": "/v1/embeddings",
+        "httpVersion": "1.1",
+        "status": 200,
+        "kind": "dimension-probe",
+        "authHeader": false,
+        "at": 1796574675997,
+        "model": "r11-compatible-embeddings-503",
+        "inputDigest": "8219c94cf0d11e1fdde801af19a95771aad93109d1e240f2b4332c1cdf7f9fea",
+        "chunks": 1
+      },
+      {
+        "method": "POST",
+        "path": "/v1/embeddings",
+        "httpVersion": "1.1",
+        "status": 503,
+        "kind": "note-batch",
+        "authHeader": false,
+        "at": 1796574676874,
+        "model": "r11-compatible-embeddings-503",
+        "inputDigest": "c139f2683522ec5f613046560d65607f63460eb86cdc2acaf3ba52ee7100edb3",
+        "chunks": 32
+      }
+    ],
+    "noteCount": 176,
+    "noteTreeBefore": "acb634ac3d380085e3fc2815597b629e8c156adce9075d4dff08532055e8118d",
+    "noteTreeAfter": "acb634ac3d380085e3fc2815597b629e8c156adce9075d4dff08532055e8118d",
+    "terminal": "Embedding provider is temporarily unavailable. Try again later."
+  }
+}
