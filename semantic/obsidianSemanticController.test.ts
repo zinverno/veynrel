@@ -491,11 +491,14 @@ describe("ObsidianSemanticController commands and lazy behavior", () => {
     await harness.controller.indexCurrentNote();
     expect(harness.app.vault.cachedRead).toHaveBeenCalledOnce();
     expect(harness.app.vault.getMarkdownFiles).not.toHaveBeenCalled();
-    expect(harness.runtimes[0].indexDocument).toHaveBeenCalledWith({
+    const [document, options] = vi.mocked(harness.runtimes[0].indexDocument).mock.calls[0];
+    expect(document).toEqual({
       path: "Alpha.md",
       content: "alpha body",
       cache: null,
-    }, { isCurrent: expect.any(Function), shouldCommit: expect.any(Function) });
+    });
+    expect(typeof options?.isCurrent).toBe("function");
+    expect(typeof options?.shouldCommit).toBe("function");
     expect(harness.runtimes[0].indexVault).not.toHaveBeenCalled();
   });
 

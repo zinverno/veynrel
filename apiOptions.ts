@@ -3,7 +3,7 @@ export function isRouterAiGenerationId(value: unknown): value is string {
 }
 
 export interface BufferedAttemptObserver {
-  onDispatch(): void;
+  onDispatch(this: void): void;
   onGenerationId(id: string): void;
 }
 
