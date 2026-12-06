@@ -52,7 +52,7 @@ describe("audit choices reflect existing work and cache semantics", () => {
       .mockResolvedValueOnce("[]").mockResolvedValueOnce('{"globalInsights":[],"actionPlan":[]}');
     const report = await new DeepAuditEngine(f.app, DEFAULT_SETTINGS, { delayBetweenBatchesMs: 0 }, index).run();
     expect(report.processedFiles).toBe(1);
-    expect(new Set(f.vault.cachedRead.mock.calls.map(([f]) => f.path))).toEqual(new Set(["B.md"]));
+    expect(new Set(f.vault.read.mock.calls.map(([f]) => f.path))).toEqual(new Set(["B.md"]));
     expect(index.get("A.md")).toEqual(record);
   });
 });

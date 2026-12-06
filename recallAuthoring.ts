@@ -1,8 +1,9 @@
+import { protectedMarkdownContent } from "./utils/protectedMarkdown";
 import { t } from "./i18n";
 import { registryFor, instructionPath, type PromptTicket } from "./instructions/registry";
 import { sourceLabel, systemWith } from "./instructions/catalog";
 import { insertRecallInEditor } from "./recallEditor";
-import { DEFAULT_GENERATION_OPTIONS, MAX_FLASHCARD_INPUT_LENGTH, RecallGenerationError } from "./recall/authoring";
+import { DEFAULT_GENERATION_OPTIONS, MAX_FLASHCARD_INPUT_LENGTH, RecallGenerationError, generateRecall as generateCards } from "./recall/authoring";
 import type { RecallGenerationOptions } from "./recall/authoring";
 import { isStudyTag } from "./recall/domain/topics";
 import { MarkdownView, TFile } from "obsidian";
@@ -178,15 +179,27 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
     const selection = handoff ? handoff.selection : view?.editor.getSelection();
     const options = { ...this.options, ...(selection ? { selection } : {}) };
     this.state = "generating"; this.result = undefined; this.operationPath = path; this.notify();
+    try {
+      if (ticket) {
+        const text = await ticket.resolve();
+        prompt = ticket.legacyRecall ? text : systemWith("recall", t("@flashcards_prompt"), text);
+        ticket.assert();
+      }
+    } catch { return this.finish({ status: "error", reason: "generation-failed" }); }
+    const {mtime, size} = file.stat;
     let content: string;
     try { content = await this.app.vault.read(file); }
     catch { return this.finish({ status: "error", reason: "source-unavailable" }); }
-    if (this.disposed || this.resolve(path) !== file || content.length > MAX_NOTE_LENGTH) return this.finish({ status: "error", reason: "source-unavailable" });
-    if (views.some(view => view.editor && view.editor.getValue() !== content)) return this.finish({ status: "error", reason: "source-unsaved" });
+    if (this.disposed || this.resolve(path) !== file || file.stat.mtime !== mtime || file.stat.size !== size || content.length > MAX_NOTE_LENGTH || protectedMarkdownContent(content)) return this.finish({ status: "error", reason: "source-unavailable" });
+    if (ticket?.current() === false || !sameLanguageModelConnection(settings, this.settings.get()) || this.prompts?.get() !== promptSnapshot)
+      return this.finish({ status: "error", reason: "conflict" });
+    const currentViews = this.app.workspace.getLeavesOfType("markdown").map(leaf => leaf.view)
+      .filter((leaf): leaf is MarkdownView => leaf instanceof MarkdownView && leaf.file === file);
+    if (view && !currentViews.includes(view)) return this.finish({ status: "error", reason: "conflict" });
+    if (currentViews.some(view => view.editor && view.editor.getValue() !== content)) return this.finish({ status: "error", reason: "source-unsaved" });
     if (handoff && !handoff.current()) return this.finish({ status: "error", reason: "conflict" });
     let generated: { newContent: string; cardCount: number };
     try {
-      if (ticket) { const text=await ticket.resolve(); prompt = ticket.legacyRecall ? text : systemWith("recall", t("@flashcards_prompt"), text); ticket.assert(); }
       generated = await this.build(content, settings, options, prompt); }
     catch (error) { return this.finish({ status: "error", reason: error instanceof RecallGenerationError ? error.reason : "generation-failed" }); }
     if (this.disposed) return this.finish({ status: "error", reason: "source-unavailable" });
@@ -236,5 +249,11 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
   private notify(): void { if (!this.disposed) for (const listener of [...this.listeners]) { try { listener(); } catch { /* Presentation cannot fail writes. */ } } }
 }
 
-export { DEFAULT_GENERATION_OPTIONS, generateRecall } from "./recall/authoring";
+/** Also protect programmatic generation before the domain parser strips frontmatter or selects a fragment. */
+export async function generateRecall(...args: Parameters<typeof generateCards>) {
+  if (protectedMarkdownContent(args[0])) throw new RecallGenerationError("insufficient-material");
+  return generateCards(...args);
+}
+
+export { DEFAULT_GENERATION_OPTIONS } from "./recall/authoring";
 export type { RecallGenerationOptions } from "./recall/authoring";
