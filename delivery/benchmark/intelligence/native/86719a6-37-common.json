@@ -1,0 +1,822 @@
+{
+  "status": "PASS",
+  "source": "86719a6b1b20b1d0564feea3bc8e6e94570de0cd",
+  "assets": {
+    "main.js": "a2cee17492a060e6d44a7cafc6d75028181d065de0ccfa3ecffd446117a86574",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+  },
+  "host": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.4.0"
+  },
+  "additional_paid_posts": 0,
+  "fixture_requests": 37,
+  "replayed_using_original_native_payloads": true,
+  "identical_to_previous_candidate": true,
+  "checks": [
+    "Native frame applies only to the disposable host",
+    "All Markdown byte-identical"
+  ],
+  "cases": [
+    {
+      "id": "n-65d1dc7e7a850f",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "concept",
+          "projectId": null,
+          "title": "Write-Ahead Log",
+          "reason": "The material describes a fundamental concept in database management related to recovery mechanisms.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 46,
+              "quote": "A write-ahead log records recovery information"
+            },
+            {
+              "start": 47,
+              "end": 91,
+              "quote": "before a database changes its durable state."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Archive/Write-Ahead Log.md",
+      "sha256": "3733674ab6c17d23188d8d9e3d642f798f57c3b83f633cb6d3e44d7feb95479b"
+    },
+    {
+      "id": "n-d9edf50d827d8e",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "51a5c4d3eeab0a56ce44972ffdd15358c88ccc96f3a7b9da6d83d9db7a3ffe6b"
+    },
+    {
+      "id": "n-d7da66be10f43d",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "task",
+          "projectId": null,
+          "title": "Renew Library Card",
+          "reason": "The material outlines a specific action to be taken regarding a library card.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 56,
+              "quote": "Renew the library card this week; bring proof of address"
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Tasks/Renew Library Card.md",
+      "sha256": "59296832d9cef91f0715936e552afb60d3df59f3fa1df35243d041ad7e4c3733"
+    },
+    {
+      "id": "n-a3c8cd88075628",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "task",
+            "projectId": null,
+            "title": "Update Sources List",
+            "reason": "The material discusses updating a list of sources.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 52,
+                "quote": "Договорились, что я обновлю список источников Beacon"
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "source",
+            "projectId": null,
+            "title": "Check Links",
+            "reason": "The material mentions checking and replacing links.",
+            "evidence": [
+              {
+                "start": 74,
+                "end": 139,
+                "quote": "Нужно проверить три недоступные ссылки и заменить их актуальными."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "6e13d00ee0388419145c321309c6c16bd86247b8735135cc841cbe89320fa14a"
+    },
+    {
+      "id": "n-3dfbafab4aaa0d",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "cc26c9925c9ef426e65804547a628b460911dff32eba39add450eddc35ae4d6d"
+    },
+    {
+      "id": "n-83f9d4b1b6e640",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "task",
+          "projectId": null,
+          "title": "Проверка обработки пустого ответа",
+          "reason": "Задача связана с проверкой обработки пустого ответа сервера.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 58,
+              "quote": "В Atlas завтра проверить обработку пустого ответа сервера."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Tasks/Проверка обработки пустого ответа.md",
+      "sha256": "5f7c45be0705eb06dc68087f6111f6c7e0848a40c17a5c405dc2fc1b17709006"
+    },
+    {
+      "id": "n-970a289aa17679",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "751d48a604b4611993eaa2c61d2eb5a040a116262383a149313f9fcedf2fda25"
+    },
+    {
+      "id": "n-92c09f93091361",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "task",
+          "projectId": null,
+          "title": "Dataset Verification Task",
+          "reason": "The material describes a specific action to be taken regarding a dataset.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 134,
+              "quote": "Before the Beacon review on Thursday, replace the broken dataset download and verify that the checksum matches the published manifest."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Tasks/Dataset Verification Task.md",
+      "sha256": "c793f2aae5f0a61c2aa6e36e5ed70521a06e7d2a2cc4819dd5aee539d2606107"
+    },
+    {
+      "id": "n-7737c9e0ef90da",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "1a583634aca445cfe66e621ecdee4f44eabd6faaae045b0483e18c6c85ac57f9"
+    },
+    {
+      "id": "n-85359f5119d448",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "task",
+          "projectId": null,
+          "title": "Стоматологический осмотр",
+          "reason": "Запись к стоматологу на профилактический осмотр.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 52,
+              "quote": "Записаться к стоматологу на профилактический осмотр."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Tasks/Стоматологический осмотр.md",
+      "sha256": "31d09e10baba568228b4a4f434c27ceec1efb743ee1f6f4a0de28a85caf3b348"
+    },
+    {
+      "id": "n-8a0475f028a2ec",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "3331ff0c08c93421146899d37f3b6022ad5fc4aee0cad77493229cecb711f40c"
+    },
+    {
+      "id": "n-6ba4c3729c8e9b",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "17449cd34335213ca0511c0a70997c1d8b5011d846fbca5786e2cd275f9575b8"
+    },
+    {
+      "id": "n-a8c08907760c24",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "dadb72dd9699d69e534610bd7ff7b480c7292680eee1f6550ea4eeda1514f5f7"
+    },
+    {
+      "id": "n-8d9b8c2c33a74a",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "concept",
+          "projectId": null,
+          "title": "Eventual Consistency",
+          "reason": "The material defines a key concept in distributed systems.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 60,
+              "quote": "Eventual consistency means replicas may temporarily disagree"
+            },
+            {
+              "start": 61,
+              "end": 121,
+              "quote": "but are expected to converge under the system's assumptions."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Archive/Eventual Consistency.md",
+      "sha256": "2ecaefc793bcc4b6632af5a0f6fe49939c8f820ae31177e3f243967b31bdb159"
+    },
+    {
+      "id": "n-de67864349059c",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "task",
+          "projectId": null,
+          "title": "Re-run Beacon Import",
+          "reason": "The material describes a specific task related to data import.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 81,
+              "quote": "I promised to re-run the Beacon import for the missing February records tomorrow."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Tasks/Re-run Beacon Import.md",
+      "sha256": "e993e5e924c0d50cdbfa6b7a98be0af323722363b81415b4b57215076aa72585"
+    },
+    {
+      "id": "n-8964f85f758021",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "concept",
+          "projectId": null,
+          "title": "Идемпотентность",
+          "reason": "Определение концепции идемпотентности в контексте операций.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 46,
+              "quote": "Идемпотентность: повторное выполнение операции"
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Archive/Идемпотентность.md",
+      "sha256": "31a4f2a6c2ed2b0c25dfa13384beae690aa888b21e8f7228f4001374cdc974e4"
+    },
+    {
+      "id": "n-bad792c6da26e7",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "ec103760ad44b08ea0ed3a10957ec4f352c51af84eca9abcca4f2ff63483ab80"
+    },
+    {
+      "id": "n-fb2e9b74ce7841",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "9a5a5fecc023654cc64c12d22a7f77289d8820df4787ae00ccc2ba659653ab97"
+    },
+    {
+      "id": "n-2f78e55d4ef0ba",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "1e1cf3569fd50a3ff6829d7ced147c3ad9bf6b6053e37bf96d155f18c1776821"
+    },
+    {
+      "id": "n-82f6615af1366f",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "1121716e1340418768856a93dfd7963638d17b65ca4f66ba23f9d3e5195c1dbe"
+    },
+    {
+      "id": "n-cd072f8d17802d",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "b7de479ee4f492149bf8d29c4c7969520dede42455dbee4f2d83a14af10ea9f6"
+    },
+    {
+      "id": "n-5047b4945ed26b",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "b52cec7b0a9414a15265daea3b468cc8dbd58c3ab0c98024450e7ce8b2d255c9"
+    },
+    {
+      "id": "n-1412499a449a0f",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "d05a63d28bde63e341ea39d45e9d2e12cf41fb73d4a299a078fda9db121da580"
+    },
+    {
+      "id": "n-920c2187a643b3",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "3c17a5670e073fe4c90d6950ac338ad69778c1d052a76e4fff36db7f010dfa03"
+    },
+    {
+      "id": "n-9a058af7fcc145",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "task",
+          "projectId": null,
+          "title": "Filter Installation Task",
+          "reason": "The material describes a specific action to be taken regarding the installation of a filter.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 59,
+              "quote": "The replacement filter has arrived. Install it this weekend"
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Tasks/Filter Installation Task.md",
+      "sha256": "2b43f74bfee1d4465c4133502751d5ce1d5e74230a43949d480f096b7d4d1039"
+    },
+    {
+      "id": "n-551d25f7213613",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "3bbe98ed3c691d411375644ea08caa8ae8da0dc24465cb84f1c758a0b83c42d8"
+    },
+    {
+      "id": "n-5c6cfc96bf9720",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "238448ae142f29eead1d070e5eef144443c417d85f4dbdbaeadcdf7ad3b22aea"
+    },
+    {
+      "id": "n-7e461b28769c0d",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "source",
+            "projectId": null,
+            "title": "Recommendation Source",
+            "reason": "The material references a source of recommendations.",
+            "evidence": [
+              {
+                "start": 55,
+                "end": 103,
+                "quote": "https://design-system.service.gov.uk/components/"
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "task",
+            "projectId": null,
+            "title": "Review Recommendations",
+            "reason": "The material indicates an intention to read and decide on applicable recommendations.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 43,
+                "quote": "Для Atlas отложил страницу с рекомендациями"
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "9011022da94b0c09c467cbd9ca063d25f9a19058ee9a1f5d910927a6639a8917"
+    },
+    {
+      "id": "n-697b844cd728bd",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "task",
+          "projectId": null,
+          "title": "Send Cropped Cover Options",
+          "reason": "The material outlines a specific task to be completed.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 55,
+              "quote": "Please send the Studio client two cropped cover options"
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Tasks/Send Cropped Cover Options.md",
+      "sha256": "2c3658d2493090c7b4c415897be95840b5693e8cf09c42226fce23e81d9b9bc3"
+    },
+    {
+      "id": "n-3360865cb207ef",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "b66d76e9bc477597a17377b86e85d643adb50b53af3bea6f41589c026dde27e4"
+    },
+    {
+      "id": "n-46f381c6c0b279",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "8523256d645a990bb65a0c1d2d7b813ea2d33ebf48d5c4af44e45fad63ef75da"
+    },
+    {
+      "id": "n-c2794471116e4d",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "concept",
+          "projectId": null,
+          "title": "Precision and Recall Definitions",
+          "reason": "The material defines key concepts in data analysis.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 125,
+              "quote": "Precision is the fraction of predicted positives that are correct; recall is the fraction of actual positives that are found."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Archive/Precision and Recall Definitions.md",
+      "sha256": "24640abea13e041529607cdf6d0108f8b01903980bb5dc9b5bcd148d61d4e7b9"
+    },
+    {
+      "id": "n-e69205fafe6634",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "task",
+          "projectId": null,
+          "title": "Atlas Release Checklist Task",
+          "reason": "The material outlines a specific task related to the Atlas release checklist.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 70,
+              "quote": "The Atlas release checklist still needs a keyboard-only checkout test."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Tasks/Atlas Release Checklist Task.md",
+      "sha256": "6f10f34585ba1cec69a71f039f64b5a5639a1e278406dac6ee3ca8d518d178bb"
+    },
+    {
+      "id": "n-cdf8c8c80d691c",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "8b3764378f7b86e877af24468b90d606136e74c26791299c70df08b12a6a0479"
+    },
+    {
+      "id": "n-bb22e6b1b0f192",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "c8aa5bf26d62c5324e786c7048f902bebd98d7ac01f49cc21b335e4a7c3a213b"
+    },
+    {
+      "id": "n-630a9aa28e5c73",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "7706dcb1d851e75d81a55fc12886af55ac0a9faeec2631834d0367d6940a87b2"
+    },
+    {
+      "id": "n-9cb9c245b5b326",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "task",
+          "projectId": null,
+          "title": "Document Preparation for Return",
+          "reason": "The material outlines specific tasks to be completed regarding the return of a package.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 57,
+              "quote": "К понедельнику подготовить документы для возврата посылки"
+            },
+            {
+              "start": 59,
+              "end": 112,
+              "quote": "найти чек, сделать фото упаковки, заполнить заявление"
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Tasks/Document Preparation for Return.md",
+      "sha256": "9b95a52af7c3e4b1c819060bf0d722f502284847f7d999c29e1aa49bbd24bd78"
+    }
+  ]
+}

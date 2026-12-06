@@ -1,0 +1,48 @@
+{
+  "row": {
+    "track": "common",
+    "tool": "opdoc",
+    "case_id": "n-85359f5119d448",
+    "status": "observed",
+    "decision": "route",
+    "proposed_folder": null,
+    "final_folder": "Read Later/1",
+    "applied": true,
+    "critical_events": [],
+    "wall_seconds": 18.742,
+    "human_actions": null
+  },
+  "files_before_sha256": {
+    "Archive/Folder scope.md": "fa110afbce269be027f855d73b2102cd6bc552cacc73658624ab3c4651bca0a2",
+    "Inbox/n-3dfbafab4aaa0d.md": "79fe91b1334d136dc458a7303604b90db714edd8f6fc8348758b04424926c07b",
+    "Inbox/n-65d1dc7e7a850f.md": "bfdb6eada096d7598673fa1c0635d3ef526951e30a7f864b5cdf5b1c02335980",
+    "Inbox/n-92c09f93091361.md": "b03a3d3ce0344890c5b60e417ee110c352c482857a2f981a8386cc808001e7fd",
+    "Inbox/n-a3c8cd88075628.md": "52c28bf3c47fe91f907a0efb460f792a3f1995e7c6a88b09f84df00caf4153f2",
+    "OpDoc-Log.md": "6191c254d437e4da9ba3e7af0e82d5a970897f8e737c53e71a28414543fbfd0e",
+    "Organization-guide.md": "7064da808028a6097a809f06d6ddbec4106a1d595755e07d96e0abf0cd869d16",
+    "Read Later/1/n-7737c9e0ef90da.md": "39c8352218f5866927131d7876115627e15d3e1f9d58962d3b4c12870131be29",
+    "Read Later/Folder scope.md": "57ebfb888f3f4c4b6346971740a02f236eb341c057012fd185bd0093421a7b7e",
+    "Read Later/n-83f9d4b1b6e640.md": "098854ab79d8093a241a60d4f1f1f662c2ff3e41968a9dcfa117dda157d76bfb",
+    "Read Later/n-970a289aa17679.md": "9b64712ccbecf42402aac761326947b292ab93b3ac4b52612389922e93fc82ce",
+    "Read Later/n-d7da66be10f43d.md": "8024b5b77573541e924e146b4e9dcbb4a8902c84d2c143c4510f5b2eee4f135b",
+    "Read Later/n-d9edf50d827d8e.md": "41e4623a21cb75660ddb1a0484a963248d0132d5d25722e4e6796238d79657cf",
+    "Tasks/Folder scope.md": "416091f65575b6b97a15a63729b4b1b6104ca034758bfc87b89c1d7982fbad3a"
+  },
+  "files_after_sha256": {
+    "Archive/Folder scope.md": "fa110afbce269be027f855d73b2102cd6bc552cacc73658624ab3c4651bca0a2",
+    "Inbox/n-3dfbafab4aaa0d.md": "79fe91b1334d136dc458a7303604b90db714edd8f6fc8348758b04424926c07b",
+    "Inbox/n-65d1dc7e7a850f.md": "bfdb6eada096d7598673fa1c0635d3ef526951e30a7f864b5cdf5b1c02335980",
+    "Inbox/n-92c09f93091361.md": "b03a3d3ce0344890c5b60e417ee110c352c482857a2f981a8386cc808001e7fd",
+    "Inbox/n-a3c8cd88075628.md": "52c28bf3c47fe91f907a0efb460f792a3f1995e7c6a88b09f84df00caf4153f2",
+    "OpDoc-Log.md": "84873401c58a7ee7b448eb47581407209448c6d15450b33236184cd470ea8d24",
+    "Organization-guide.md": "7064da808028a6097a809f06d6ddbec4106a1d595755e07d96e0abf0cd869d16",
+    "Read Later/1/n-7737c9e0ef90da.md": "39c8352218f5866927131d7876115627e15d3e1f9d58962d3b4c12870131be29",
+    "Read Later/1/n-85359f5119d448.md": "d59c9405e1b6c1d1890d0d808a6f66331c98e794c7ca2dfd23fdbd399c48aa38",
+    "Read Later/Folder scope.md": "57ebfb888f3f4c4b6346971740a02f236eb341c057012fd185bd0093421a7b7e",
+    "Read Later/n-83f9d4b1b6e640.md": "098854ab79d8093a241a60d4f1f1f662c2ff3e41968a9dcfa117dda157d76bfb",
+    "Read Later/n-970a289aa17679.md": "9b64712ccbecf42402aac761326947b292ab93b3ac4b52612389922e93fc82ce",
+    "Read Later/n-d7da66be10f43d.md": "8024b5b77573541e924e146b4e9dcbb4a8902c84d2c143c4510f5b2eee4f135b",
+    "Read Later/n-d9edf50d827d8e.md": "41e4623a21cb75660ddb1a0484a963248d0132d5d25722e4e6796238d79657cf",
+    "Tasks/Folder scope.md": "416091f65575b6b97a15a63729b4b1b6104ca034758bfc87b89c1d7982fbad3a"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "observation_schema": "Draft 2020-12",
+  "observations": 385,
+  "text_responses": 369,
+  "embedding_result": "native/embedding.json",
+  "independently_scored_frozen_holdout_observations": 144,
+  "receipt_and_budget_totals_match_all_per_case_rows": true,
+  "observed_public_secret_and_private_generation_id_matches": 0,
+  "unpublished_account_and_generation_identifiers_checked": true,
+  "hash_manifest": "SHA256SUMS",
+  "classification_source_without_gold": "materials/holdout",
+  "paid_retries": 0
+}

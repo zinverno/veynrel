@@ -1,0 +1,9 @@
+{
+  "paired": 48,
+  "requests_equivalent": true,
+  "product_results_different": [],
+  "identical_result_count": 48,
+  "charges": 0,
+  "final_main_sha256": "a87512a9fa524109e4b5cc5b8ffc4b808183d2da4588bad0df2aa481d433636f",
+  "baseline_main_sha256": "47645b92e6a22abac2e63e4097bbfeebcb2030a78399bfd7aec67603882c3b86"
+}

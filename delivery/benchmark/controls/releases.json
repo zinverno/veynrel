@@ -1,0 +1,156 @@
+[
+  {
+    "id": "find-unlinked-files",
+    "repo": "vinzent03/find-unlinked-files",
+    "tag": "1.11.0",
+    "url": "https://github.com/Vinzent03/find-unlinked-files/releases/tag/1.11.0",
+    "license": "MIT",
+    "sha256": {
+      "main.js": "ebc0745195fd1c883874a0cecbab936f4c19f6194b691cae1c155c8d5906db09",
+      "manifest.json": "258e86537694a67f056ca103d3041c67e1fdf86e20ab8a39418b4f9250f1059b"
+    },
+    "archived": false,
+    "catalog": true
+  },
+  {
+    "id": "obsidian-linter",
+    "repo": "platers/obsidian-linter",
+    "tag": "1.35.0",
+    "url": "https://github.com/platers/obsidian-linter/releases/tag/1.35.0",
+    "license": "MIT",
+    "sha256": {
+      "main.js": "2b162b8b3acd7eda564c1bccaceb48164abddfe5a000892395c82c86e1d08d37",
+      "manifest.json": "c462f2ec0ed09b858513f0f0b122a0a41b68fc82015e5b091a20f5877969b150",
+      "styles.css": "aeda3a668070de1e48650d1613a96bd018e0b7b3aa5fabdc85263589f1198634"
+    },
+    "archived": false,
+    "catalog": true
+  },
+  {
+    "id": "obsidian-spaced-repetition",
+    "repo": "st3v3nmw/obsidian-spaced-repetition",
+    "tag": "1.15.4",
+    "url": "https://github.com/st3v3nmw/obsidian-spaced-repetition/releases/tag/1.15.4",
+    "license": "MIT",
+    "sha256": {
+      "main.js": "e2af1a3477ad54bf063ee8787a465661cf6725d88394e9f2f15e78e0bc29993b",
+      "manifest.json": "6b4bf78256cd0ef8816fa2cf4f00248c01b18066f8e69fee969d48a3791bcd65",
+      "styles.css": "c62ae5fab547d74d8446e05aa20cb55efebbfa7cd0e0743c951dcc2b77b49abd"
+    },
+    "archived": false,
+    "catalog": true
+  },
+  {
+    "id": "smart-connections",
+    "repo": "brianpetro/obsidian-smart-connections",
+    "tag": "4.7.2",
+    "url": "https://github.com/brianpetro/obsidian-smart-connections/releases/tag/4.7.2",
+    "license": "LicenseRef-SmartPlugins-1.0",
+    "sha256": {
+      "main.js": "f5b1e045e9427a7b7ffc43cd46ba7e0b9223adcc856037d4e0571dc7a9c08083",
+      "manifest.json": "781506575bc026f94923789b0377214908889e4ae13289391d0e94c58727fa32",
+      "styles.css": "5892f589156b29078642513ae56ed1e513eb9b04b6ce4fd89fbacdd395bf6580"
+    },
+    "archived": false,
+    "catalog": true,
+    "license_reference": "https://smartconnections.app/legal/license/"
+  },
+  {
+    "id": "copilot",
+    "repo": "logancyang/obsidian-copilot",
+    "tag": "4.1.1",
+    "url": "https://github.com/logancyang/obsidian-copilot/releases/tag/4.1.1",
+    "license": "AGPL-3.0",
+    "sha256": {
+      "main.js": "d6f88a23c01f76d07cc91183781449a42420e6367be4df0bdc4a1ab05bc1d61e",
+      "manifest.json": "3dc8882cbc0a2fe6940e1de9304aa7cf023bbaabd6b92cfb7d62402879d2692e",
+      "styles.css": "93e94151631486f28b383cd4bd8bf5f325c07e2cce410b6bd18b696a05f0733b"
+    },
+    "archived": false,
+    "catalog": true
+  },
+  {
+    "id": "fileorganizer2000",
+    "repo": "nexus-jpf/note-companion",
+    "tag": "3.6.50",
+    "url": "https://github.com/Nexus-JPF/note-companion/releases/tag/3.6.50",
+    "license": "MIT",
+    "sha256": {
+      "main.js": "29bed397cdb6a3946fa89cb3d9e25cf74a8f1d0645781244773f14e23fa3e1e5",
+      "manifest.json": "25a9ce0c658d09997f5b12185b5952b0586b6306cd8bdbb1807429ac664507d2",
+      "styles.css": "f9895b286706640f8855ac1f9335b283cade20ab9f58e417a94716d3f16a4013"
+    },
+    "archived": true,
+    "catalog": true
+  },
+  {
+    "id": "ai-organizer",
+    "repo": "pitkil/obsidian-AI-organization-plugin",
+    "tag": "0.1.3",
+    "url": "https://github.com/Pitkil/obsidian-AI-organization-plugin/releases/tag/0.1.3",
+    "license": "MIT",
+    "sha256": {
+      "main.js": "33dfaed0b78ef2919f218e862922513fb8150f7ba9ab679cab1927e6dcea9d0b",
+      "manifest.json": "03e26777491c4cb04c8120dfcff81bcd0934b7caa41716017edd5d462a7802b3",
+      "styles.css": "7c4672b5b0d6e06bb962f33719942e5d2f6a31c7cb9a5091d988be82756e415c"
+    },
+    "archived": true,
+    "catalog": true
+  },
+  {
+    "id": "clip-tidy",
+    "repo": "heiyuai/obsidian-clip-tidy",
+    "tag": "0.2.2",
+    "url": "https://github.com/heiyuai/obsidian-clip-tidy/releases/tag/0.2.2",
+    "license": "MIT",
+    "sha256": {
+      "main.js": "f67fed263a42dcc4a00a39514745a1ca3931c5d186da516e02a8e96e36f80319",
+      "manifest.json": "1a7aca2ce71fd06f74ee23559d76989fa960e34e6a53618f4c108934d550f701",
+      "styles.css": "bac4d94ef21132111b4e531a36919cd3b016ec6a277bd4e584a835bd3969616f"
+    },
+    "archived": true,
+    "catalog": true
+  },
+  {
+    "id": "opdoc-ai-auto-organizer",
+    "repo": "rklpoi5678/OpDoc-AI-Auto-Organizer",
+    "tag": "0.1.2",
+    "url": "https://github.com/rklpoi5678/OpDoc-AI-Auto-Organizer/releases/tag/0.1.2",
+    "license": "0BSD",
+    "sha256": {
+      "main.js": "5cef0444e32994d4aca194e560fbcaa36c8f897a2701179d1ed5d6af19e7d401",
+      "manifest.json": "b0004dfd0aa70c993b98126ff3dceeb073731aefa375deb404a06a9490bbba18",
+      "styles.css": "91709561c02ce5a3cd39c037644444ff18ae71d18fe1ecec7cda153c99caf887"
+    },
+    "archived": true,
+    "catalog": true
+  },
+  {
+    "id": "kzyiym-inbox-curator",
+    "repo": "kzyiym/inbox-curator",
+    "tag": "1.2.0",
+    "url": "https://github.com/kzyiym/inbox-curator/releases/tag/1.2.0",
+    "license": "MIT",
+    "sha256": {
+      "main.js": "d049843a0acde4d4e571007c54509074a3aa58431706134306c650e9336fdcc4",
+      "manifest.json": "abb8d11a3cef60b069ae10616914b02dbd877768913dc4f28fba0d4b52761ade",
+      "styles.css": "dc1ace46f053b8fa8fc9968758d84f22fd9094706b15a68b87b67a5fd42178a3"
+    },
+    "archived": true,
+    "catalog": true
+  },
+  {
+    "id": "note-mover-shortcut",
+    "repo": "bueckerlars/obsidian-note-mover-shortcut",
+    "tag": "1.4.4",
+    "url": "https://github.com/bueckerlars/obsidian-note-mover-shortcut/releases/tag/1.4.4",
+    "license": "MIT",
+    "sha256": {
+      "main.js": "926fc1845bdef4fa36cda377c852c13431621aa2cb23f57aae23949d1be1185d",
+      "manifest.json": "fbe83553e356cd1735a4cbdd12345a8d755bd4452bdb31a73f05dafd52a76c40",
+      "styles.css": "754ac88c978dad10054dda7df5cb697663c703d37330a434cd602233e2cbbfac"
+    },
+    "archived": true,
+    "catalog": true
+  }
+]

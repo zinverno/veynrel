@@ -1,0 +1,51 @@
+{
+  "all": {
+    "assigned": 48,
+    "returned_observations": 48,
+    "answerable_scored": 36,
+    "precision5": 0.0,
+    "recall5": 0.0,
+    "recall10": 0.0,
+    "rr10": 0,
+    "ndcg10": 0.0,
+    "returned_on_unanswerable": 1
+  },
+  "classes": {
+    "cross-language": {
+      "assigned": 12,
+      "returned_observations": 12,
+      "answerable_scored": 12,
+      "precision5": 0.0,
+      "recall5": 0.0,
+      "recall10": 0.0,
+      "rr10": 0,
+      "ndcg10": 0.0
+    },
+    "exact/entity": {
+      "assigned": 12,
+      "returned_observations": 12,
+      "answerable_scored": 12,
+      "precision5": 0.0,
+      "recall5": 0.0,
+      "recall10": 0.0,
+      "rr10": 0,
+      "ndcg10": 0.0
+    },
+    "paraphrase": {
+      "assigned": 12,
+      "returned_observations": 12,
+      "answerable_scored": 12,
+      "precision5": 0.0,
+      "recall5": 0.0,
+      "recall10": 0.0,
+      "rr10": 0,
+      "ndcg10": 0.0
+    },
+    "unanswerable": {
+      "assigned": 12,
+      "returned_observations": 12,
+      "answerable_scored": 0,
+      "returned_on_unanswerable": 1
+    }
+  }
+}

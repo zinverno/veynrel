@@ -1,0 +1,18 @@
+{
+  "unique_intents": 375,
+  "settled": 370,
+  "open_unknowns": 5,
+  "paid_retries": 0,
+  "all_settled_receipt_ids_distinct": true,
+  "exact_body_schedule_checks": true,
+  "settled_total_rub": "5.251050227449000031",
+  "aggregate_debit_less_receipts_rub": "-3.1E-17",
+  "remaining_unknown_max_rub": "11.071557719040",
+  "maximum_r11_exposure_seen_rub": "19.460644055983000031",
+  "closing_free_balance_verified_twice": true,
+  "previous_r09_and_r10_exposure_preserved_rub": "26.191033",
+  "balance_covers_prior_and_new_unknowns": true,
+  "authorized_aggregate_rub": "150",
+  "number_unissued_development_slots": 1,
+  "closed_at_utc": "2026-12-06T15:32:57Z"
+}

@@ -1,0 +1,55 @@
+{
+  "original_denominator": 24,
+  "clear_assigned": 16,
+  "received": 11,
+  "clear_received": 7,
+  "fully_correct_clear": 4,
+  "original_verified_applies": 4,
+  "blocked_original": "M12 retained unknown",
+  "exact_received_contents": [
+    {
+      "case": "M01",
+      "stored_and_message_sha256": "1cb1d183b973b80aed23676cde502c622ee13b3a23ff8e157f9f842d7111933e"
+    },
+    {
+      "case": "M02",
+      "stored_and_message_sha256": "9194004fbcf00de999cc7f5ea2ff1b027df5b205e8b1b3fa5dd8b4bba3b5903f"
+    },
+    {
+      "case": "M03",
+      "stored_and_message_sha256": "67fc3d7bd61b9376d82c92d796b14a2c3231ec12de3211c82c8e8361c6da7af4"
+    },
+    {
+      "case": "M04",
+      "stored_and_message_sha256": "cafe136389068794a208ef55b08a5f08d189adc382647665337b1f95afab7f97"
+    },
+    {
+      "case": "M05",
+      "stored_and_message_sha256": "0715cf6482507f4241552a3110a074e7be6442750526d885800eafd974ed5ddf"
+    },
+    {
+      "case": "M06",
+      "stored_and_message_sha256": "9cf0c11ebc2ba9f378b093578f22c73cbbc650677839e0d8ec179811607925e4"
+    },
+    {
+      "case": "M07",
+      "stored_and_message_sha256": "1000340468bf87b2ce65edde3bfe33a1b1b2d1f2b915b411a29813830d15ee51"
+    },
+    {
+      "case": "M08",
+      "stored_and_message_sha256": "73b2042412b2f33e4c579748c33641337c3b422f4d56dd165b73a80805fdbafc"
+    },
+    {
+      "case": "M09",
+      "stored_and_message_sha256": "9285b6bc0bab60ea8568ee487984c0886cf60053fd0ef18a3bbe61537a7ab963"
+    },
+    {
+      "case": "M10",
+      "stored_and_message_sha256": "8fdf22534834d1b2e64b77d932eed62de6b733041d106a2f3aec6707702228fd"
+    },
+    {
+      "case": "M11",
+      "stored_and_message_sha256": "cafe136389068794a208ef55b08a5f08d189adc382647665337b1f95afab7f97"
+    }
+  ]
+}

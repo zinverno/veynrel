@@ -1,0 +1,37 @@
+{
+  "missing-file": {
+    "expected": [
+      "Lost compass",
+      "Missing bridge",
+      "Missing-map.png"
+    ],
+    "observed": [
+      "Lost compass",
+      "Missing bridge",
+      "Missing-map.png"
+    ],
+    "true_positive": 3,
+    "false_positive": 0,
+    "false_negative": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "empty-note": {
+    "expected": [
+      "Empty.md",
+      "OnlyProperties.md"
+    ],
+    "observed": [
+      "Empty.md",
+      "OnlyProperties.md"
+    ],
+    "true_positive": 2,
+    "false_positive": 0,
+    "false_negative": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "notes": "The file-target oracle accepts Found.md even in a reference to a heading absent from that file. Missing headings and unlinked notes are separate categories. Orphan counts change after report files create backlinks."
+}

@@ -1,0 +1,16 @@
+corpus_split,tool,unique_assigned,observed_actions_or_decisions,returned_attempt_records,correct_explicit_folder,known_action_categories,correct_action_categories,observed_native_writes,moved_bytes_preserved,unrelated_files_byte_identical_on_writes
+eval,note-companion,36,36,36,15,0,0,0,0,0
+eval,inbox-curator,36,33,36,0,33,14,0,0,0
+eval,clip-tidy,36,7,36,5,0,0,7,0,7
+eval,opdoc,36,30,36,7,0,0,30,0,2
+eval,ai-organizer,36,22,36,0,0,0,0,0,0
+pilot,note-companion,3,3,3,2,0,0,0,0,0
+pilot,inbox-curator,3,2,3,0,2,1,0,0,0
+pilot,clip-tidy,3,1,3,1,0,0,1,0,1
+pilot,opdoc,3,3,3,0,0,0,3,0,0
+pilot,ai-organizer,3,1,3,0,0,0,0,0,0
+all,note-companion,39,39,39,17,0,0,0,0,0
+all,inbox-curator,39,35,39,0,35,15,0,0,0
+all,clip-tidy,39,8,39,6,0,0,8,0,8
+all,opdoc,39,33,39,7,0,0,33,0,2
+all,ai-organizer,39,23,39,0,0,0,0,0,0

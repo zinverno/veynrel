@@ -1,0 +1,31 @@
+{
+  "commit": "86719a6b1b20b1d0564feea3bc8e6e94570de0cd",
+  "assets": {
+    "main.js": "a2cee17492a060e6d44a7cafc6d75028181d065de0ccfa3ecffd446117a86574",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+  },
+  "observations": {
+    "86719a6-48-classifications": {
+      "total": 48,
+      "same_native_requests": 48,
+      "same_observations": 48
+    },
+    "86719a6-37-common": {
+      "total": 37,
+      "same_native_requests": 37,
+      "same_observations": 37
+    },
+    "86719a6-24-recall": {
+      "total": 24,
+      "same_native_requests": 24,
+      "same_observations": 24
+    },
+    "embedding": {
+      "total": 1,
+      "same_native_requests": 1,
+      "same_observations": 1
+    }
+  },
+  "additional_paid_posts": 0
+}

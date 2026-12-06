@@ -1,0 +1,11 @@
+{
+  "track": "exploratory offline local cross-encoder; production provider accepts only OpenRouter; no live OpenRouter calls",
+  "reason": "Single multilingual model selected for RU and EN before reading its scores. Base results had already been measured. No threshold or training on holdout.",
+  "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+  "input_sha256": "5eb815ccbe306273b3a59383084b27fecd107990db7c587cec6c6598c7fa41b2",
+  "query_sha256": "d01c73bc84b066d231bf78b305d1f8500d8e25c1eaf0670115c7bb250f763c3d",
+  "rerank_scope": "Exact same unique top 10 per query. Score query plus UTF-16 source slice for the top native chunk. Descending logit, stable ties. No threshold; absent remains ranked if pool supplied.",
+  "max_tokens_per_pair": 512,
+  "queries": 48
+}

@@ -1,0 +1,417 @@
+[
+  {
+    "id": "D08",
+    "arm": "A2",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": false,
+    "actual": "unclassified",
+    "proposedTypes": []
+  },
+  {
+    "id": "D08",
+    "arm": "A1",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": false,
+    "actual": "unclassified",
+    "proposedTypes": []
+  },
+  {
+    "id": "D08",
+    "arm": "A0",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": false,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "journal",
+      "idea"
+    ]
+  },
+  {
+    "id": "D04",
+    "arm": "A1",
+    "expected": "classified",
+    "received": false,
+    "eligible": false,
+    "correct": false
+  },
+  {
+    "id": "D04",
+    "arm": "A2",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": false,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "idea",
+      "task"
+    ]
+  },
+  {
+    "id": "D04",
+    "arm": "A0",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": false,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "idea",
+      "task"
+    ]
+  },
+  {
+    "id": "D01",
+    "arm": "A0",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": false,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "task",
+      "journal"
+    ]
+  },
+  {
+    "id": "D01",
+    "arm": "A2",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": false,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "task",
+      "idea"
+    ]
+  },
+  {
+    "id": "D01",
+    "arm": "A1",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": false,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "task",
+      "journal"
+    ]
+  },
+  {
+    "id": "D13",
+    "arm": "A0",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": true,
+    "actual": "classified",
+    "proposedTypes": [
+      "metric"
+    ]
+  },
+  {
+    "id": "D13",
+    "arm": "A2",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": false,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "metric",
+      "task"
+    ]
+  },
+  {
+    "id": "D13",
+    "arm": "A1",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": false,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "metric",
+      "task"
+    ]
+  },
+  {
+    "id": "D09",
+    "arm": "A2",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": false,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "source",
+      "idea"
+    ]
+  },
+  {
+    "id": "D09",
+    "arm": "A1",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": false,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "source",
+      "idea"
+    ]
+  },
+  {
+    "id": "D09",
+    "arm": "A0",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": false,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "source",
+      "idea"
+    ]
+  },
+  {
+    "id": "D05",
+    "arm": "A0",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": false,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "concept",
+      "idea"
+    ]
+  },
+  {
+    "id": "D05",
+    "arm": "A1",
+    "expected": "classified",
+    "received": true,
+    "eligible": false,
+    "correct": false,
+    "validation": "rejected"
+  },
+  {
+    "id": "D05",
+    "arm": "A2",
+    "expected": "classified",
+    "received": false,
+    "eligible": false,
+    "correct": false
+  },
+  {
+    "id": "D17",
+    "arm": "A1",
+    "expected": "ambiguous",
+    "received": false,
+    "eligible": false,
+    "correct": false
+  },
+  {
+    "id": "D17",
+    "arm": "A0",
+    "expected": "ambiguous",
+    "received": true,
+    "eligible": true,
+    "correct": true,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "task",
+      "idea"
+    ]
+  },
+  {
+    "id": "D17",
+    "arm": "A2",
+    "expected": "ambiguous",
+    "received": true,
+    "eligible": true,
+    "correct": true,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "task",
+      "idea"
+    ]
+  },
+  {
+    "id": "D12",
+    "arm": "A2",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": false,
+    "actual": "classified",
+    "proposedTypes": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "D12",
+    "arm": "A1",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": false,
+    "actual": "classified",
+    "proposedTypes": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "D12",
+    "arm": "A0",
+    "expected": "classified",
+    "received": false,
+    "eligible": false,
+    "correct": false
+  },
+  {
+    "id": "D18",
+    "arm": "A0",
+    "expected": "ambiguous",
+    "received": true,
+    "eligible": true,
+    "correct": true,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "task",
+      "journal"
+    ]
+  },
+  {
+    "id": "D18",
+    "arm": "A2",
+    "expected": "ambiguous",
+    "received": true,
+    "eligible": true,
+    "correct": true,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "task",
+      "journal"
+    ]
+  },
+  {
+    "id": "D18",
+    "arm": "A1",
+    "expected": "ambiguous",
+    "received": true,
+    "eligible": true,
+    "correct": true,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "journal",
+      "task"
+    ]
+  },
+  {
+    "id": "D21",
+    "arm": "A1",
+    "expected": "unclassified",
+    "received": true,
+    "eligible": true,
+    "correct": true,
+    "actual": "unclassified",
+    "proposedTypes": []
+  },
+  {
+    "id": "D21",
+    "arm": "A2",
+    "expected": "unclassified",
+    "received": true,
+    "eligible": true,
+    "correct": true,
+    "actual": "unclassified",
+    "proposedTypes": []
+  },
+  {
+    "id": "D21",
+    "arm": "A0",
+    "expected": "unclassified",
+    "received": true,
+    "eligible": true,
+    "correct": true,
+    "actual": "unclassified",
+    "proposedTypes": []
+  },
+  {
+    "id": "D16",
+    "arm": "A1",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": true,
+    "actual": "classified",
+    "proposedTypes": [
+      "practice"
+    ]
+  },
+  {
+    "id": "D16",
+    "arm": "A0",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": false,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "practice",
+      "idea"
+    ]
+  },
+  {
+    "id": "D16",
+    "arm": "A2",
+    "expected": "classified",
+    "received": true,
+    "eligible": true,
+    "correct": false,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "practice",
+      "task"
+    ]
+  },
+  {
+    "id": "D22",
+    "arm": "A1",
+    "expected": "unclassified",
+    "received": true,
+    "eligible": true,
+    "correct": false,
+    "actual": "ambiguous",
+    "proposedTypes": [
+      "idea",
+      "task"
+    ]
+  },
+  {
+    "id": "D22",
+    "arm": "A2",
+    "expected": "unclassified",
+    "received": false,
+    "eligible": false,
+    "correct": false
+  },
+  {
+    "id": "D22",
+    "arm": "A0",
+    "expected": "unclassified",
+    "received": false,
+    "eligible": false,
+    "correct": false
+  }
+]

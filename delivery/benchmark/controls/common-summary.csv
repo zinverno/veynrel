@@ -1,0 +1,11 @@
+stage,tool,assigned,attempted,complete,explicit_folder_correct,action_category_known,action_category_correct,native_writes_claimed,moved_bytes_preserved,unrelated_hashes_preserved,p50_measured_seconds,p95_measured_seconds
+pilot,note-companion,12,12,12,6,0,0,0,0,0,13.73,
+pilot,inbox-curator,12,12,10,0,10,3,0,0,0,4.63,
+pilot,clip-tidy,12,12,2,2,0,0,2,0,2,8.14,
+pilot,opdoc,12,12,8,2,0,0,8,0,1,18.82,
+pilot,ai-organizer,12,12,7,0,0,0,0,0,0,16.87,
+remaining,note-companion,27,27,27,11,0,0,0,0,0,10.97,31.25
+remaining,inbox-curator,27,27,25,0,25,12,0,0,0,3.25,12.68
+remaining,clip-tidy,27,27,6,4,0,0,6,0,6,15.1,35.83
+remaining,opdoc,27,27,25,5,0,0,25,0,1,9.3,18.51
+remaining,ai-organizer,27,27,16,0,0,0,0,0,0,19.16,67.98

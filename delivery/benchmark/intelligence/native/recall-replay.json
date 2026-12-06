@@ -1,0 +1,234 @@
+{
+  "status": "PASS",
+  "assets": {
+    "main.js": "a87512a9fa524109e4b5cc5b8ffc4b808183d2da4588bad0df2aa481d433636f",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+  },
+  "host": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.4.0"
+  },
+  "fixture_requests": 24,
+  "cases": [
+    {
+      "id": "F001",
+      "sha256": "8955fe1241862edbba86d8d80afc7df2b93808ae82622060fff97b174b895f09",
+      "data": {
+        "status": "success",
+        "cardCount": 2
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nЧто значит фраза «сначала третий»::Это указание на необходимость выполнить третий шаг в какой-то последовательности действий.\nПочему нет других деталей о процедуре::Обрывок не содержит информации о шагах или названии процедуры, что затрудняет понимание контекста.\n"
+    },
+    {
+      "id": "F002",
+      "sha256": "c7748447200dd2d3c3ee36572e86e30715860562fdc836c8e59569ec17335d5f",
+      "data": {
+        "status": "success",
+        "cardCount": 2
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nЧто означает красный флажок на верхней станции тросового лифта::Он предупреждает о натянутом тросе.\nЧто обозначает белый флажок на верхней станции тросового лифта::Он указывает на снятие натяжения, но не разрешает запуск лифта.\n"
+    },
+    {
+      "id": "F003",
+      "sha256": "0be51539155c8ae3f9560c0df1380899a7eb915d41aeebf436146b423e772f89",
+      "data": {
+        "status": "success",
+        "cardCount": 3
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nWho suggested lowering the display height::Ren suggested lowering the display height.\nWhat was Jo's stance on the display height suggestion::Jo voted against the suggestion to lower the display height.\nWhat was the outcome of the meeting regarding the display height::The meeting adjourned without adopting either height.\n"
+    },
+    {
+      "id": "F004",
+      "sha256": "f18361bc3a40e63f750fb4abc2d49e2a5fc3fb20c3ad0f88124235996d098304",
+      "data": {
+        "status": "success",
+        "cardCount": 2
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nЧто проверяет сухая нагрузка::Сухая нагрузка проверяет разрыв нити.\nЧто проверяет мокрое выдерживание::Мокрое выдерживание проверяет линьку красителя.\n"
+    },
+    {
+      "id": "F005",
+      "sha256": "6927e90d8e842980998219dc722a90567a83a4c5224d8f2d59b35825df9f913d",
+      "data": {
+        "status": "success",
+        "cardCount": 2
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nWhat is the recorded immersion time for the small cotton strip in the dye notebook?::The recorded immersion time is 12 minutes.\nIs there a recommended immersion time for wool in the dye notebook?::No, there is no trial recorded for wool, so no recommended time is provided.\n"
+    },
+    {
+      "id": "F006",
+      "sha256": "5a51d1bc52de884f93d1db489f8dd06d6823ecc5e61ec53eebd651ea3e4f4d7e",
+      "data": {
+        "status": "success",
+        "cardCount": 2
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nWhat does the wetland crew do before filling each sample jar::They weigh each sample jar.\nWhat happens if the empty mass of a sample jar is missing::The row is excluded from comparisons of sediment mass.\n"
+    },
+    {
+      "id": "F007",
+      "sha256": "eed428cb5db5534eda7b89820b18a8ff6dc27e7159665aeaacdff763663c93d2",
+      "data": {
+        "status": "success",
+        "cardCount": 3
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nWhat does the rehearsal bell signal when it rings once?::It signals that the stage door has closed.\nWhat does the rehearsal bell signal when it rings twice?::It signals that the curtain is ready.\nWho are the signals intended for?::The signals are for volunteers in this theatre only.\n"
+    },
+    {
+      "id": "F008",
+      "sha256": "9558a71665e085c93af9b6861b2758896b5ce7724b8e013ea5bc165823fd7cd7",
+      "data": {
+        "status": "success",
+        "cardCount": 2
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nЧто означает гладкая синяя кнопка на доске керамистов::Изделие остыло.\nЧто означает рифлёная синяя кнопка на доске керамистов::Цвет ещё сверяют при дневном свете.\n"
+    },
+    {
+      "id": "F009",
+      "sha256": "dc63f323b8fa6ec5bbb381c827e8827c4d9dd25f76a3e90b7f82afe00c88da6b",
+      "data": {
+        "status": "success",
+        "cardCount": 1
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nWhat does the dock code W7 represent in the parcel ledger?::W denotes the west quay and 7 denotes the seventh gate, not the seventh sailing.\n"
+    },
+    {
+      "id": "F010",
+      "sha256": "5fda6be2f69c026eed5df76308a501c1c99c7d93d1a9bb10c6f9136e9fc48c9e",
+      "data": {
+        "status": "success",
+        "cardCount": 2
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nКакой эффект наблюдался при сушке ткани на сетке по сравнению со стеклом::Сетка дала меньшую складку ткани, чем стекло.\nПочему не стоит обобщать наблюдение на другие ткани::Не проводили повторов эксперимента.\n"
+    },
+    {
+      "id": "F011",
+      "sha256": "9d301a7842bd4f58c9f87c5dabbdbd00379856e882558d7a01f429e3608bc070",
+      "data": {
+        "status": "success",
+        "cardCount": 2
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nЧто учитывается на опытном участке::Только растения, укоренившиеся внутри верёвочного квадрата.\nЧто не включается в подсчёт на опытном участке::Побеги, свесившиеся в квадрат снаружи.\n"
+    },
+    {
+      "id": "F012",
+      "sha256": "70ab289d23ad752c19e7739582e2eb091617d2704a08e502add6f735d2b04ebd",
+      "data": {
+        "status": "success",
+        "cardCount": 2
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nЧто означает помета «дубль» в каталоге томов::Вторая физическая копия издания.\nЧто происходит с похожим названием без совпадающих выходных данных::Оно считается лишь кандидатом на сверку.\n"
+    },
+    {
+      "id": "F013",
+      "sha256": "40f76f8b16fb902c831eb2a3e05472684ae02b9f556c9398e8d3e50bd50cc97a",
+      "data": {
+        "status": "success",
+        "cardCount": 3
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nWhat does the display label identify the object as?::A bronze brooch.\nWhat does the collection record specify about the object's material?::It is a copper alloy with an undetermined exact composition.\nWhy do staff use the collection wording?::Pending analysis of the object's material.\n"
+    },
+    {
+      "id": "F014",
+      "sha256": "26369c10f37f8d89996761be6099a0c46f3d676aa61e17fa862d8bccf6e70771",
+      "data": {
+        "status": "success",
+        "cardCount": 2
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nWhat does the canopy counter measure::It increments when a walker crosses the inner line, indicating crossings rather than approaches.\nHow does a walker affect the canopy counter::Walkers who turn back before crossing the inner line do not trigger the counter.\n"
+    },
+    {
+      "id": "F015",
+      "sha256": "e2a6d0dc2bfd26d8d581babb6b7b2c2eb23c888505236a16c0e52aa32debe116",
+      "data": {
+        "status": "success",
+        "cardCount": 2
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nКогда кассету микрофильма отмечают как занятую::Только после подписи читателя.\nЧто делает предварительный звонок::Резервирует место у аппарата, но не саму кассету.\n"
+    },
+    {
+      "id": "F016",
+      "sha256": "ca575ea93a77d975b99bea962a59632ce2c96e4eaf634a6abf068cc88f0b8e55",
+      "data": {
+        "status": "success",
+        "cardCount": 2
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nWhat does a white thread indicate on a brass weight::It means the weight has been cleaned.\nWhat does a red thread signify on a brass weight::It indicates that the mass is still awaiting comparison against the reference weight.\n"
+    },
+    {
+      "id": "F017",
+      "sha256": "f44923ad35ce6058a03d18db7127b5d305177390330d5c395c1b0f270f3e8741",
+      "data": {
+        "status": "success",
+        "cardCount": 2
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nHow does the archivist number folded sheets::The archivist numbers folded sheets in pencil at the top right of the front face.\nWhat is the purpose of a letter suffix on a folded flap::The letter suffix is used to keep the sheet number stable.\n"
+    },
+    {
+      "id": "F018",
+      "sha256": "a38555aeb00a9f97a323e4b116a43bd74de48a4cff359ecd85823d07115d49f6",
+      "data": {
+        "status": "success",
+        "cardCount": 3
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nWhat does LH mean in the boat log's steering notes::It means \"left hand.\"\nWhat does LH signify in the fittings appendix::It stands for \"long hinge.\"\nHow do you determine the meaning of LH in different contexts::The section specifies which reading applies.\n"
+    },
+    {
+      "id": "F019",
+      "sha256": "16611033a81f38a8c316fa0bb7f7a8160825c1f5c9b742df14fbee2c7ae9179e",
+      "data": {
+        "status": "error",
+        "reason": "generation-failed"
+      },
+      "persistedAdditions": ""
+    },
+    {
+      "id": "F020",
+      "sha256": "e9c60a880a0e0bbe4b8a0b378c3bd061d31bef74fbb1836b9d3c496f9899758b",
+      "data": {
+        "status": "success",
+        "cardCount": 3
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nWhat marks the kiln-facing side of a tile in the school's clay catalogue?::A shallow carved line marks the kiln-facing side.\nWhen is the line cut on the tile?::The line is cut before glazing.\nWhat purpose does the glaze serve in relation to the carved line?::The glaze seals the edges of the carved line.\n"
+    },
+    {
+      "id": "F021",
+      "sha256": "9c6da146fd29f76d062116c27256c38df1a2df638c4744aad17989a48a96f2d1",
+      "data": {
+        "status": "success",
+        "cardCount": 2
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nЧто проверяют при сверке копии гравюры::Подпись резчика и контур дальнего окна.\nЧто обнаружили в учебной копии гравюры::Подпись есть, но у окна пропущена перемычка.\n"
+    },
+    {
+      "id": "F022",
+      "sha256": "7c553f48e5ab2c4d5358f1c62c70c650645be363de0c56bf1bd1e6b4ed042f13",
+      "data": {
+        "status": "success",
+        "cardCount": 2
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nКак читают старый барометр::На уровне верхушки ртутного столбика.\nЧто записывают в местной тетради рядом со значением барометра::Время и температуру комнаты.\n"
+    },
+    {
+      "id": "F023",
+      "sha256": "53d674319c2e54681572b567279610031fc61499a28f15b89aa8dea66180f549",
+      "data": {
+        "status": "success",
+        "cardCount": 1
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nПочему снегомер ставят с северной стороны забора::Чтобы избежать заниженного остатка снега из-за нагрева южной стороны на солнце.\n"
+    },
+    {
+      "id": "F024",
+      "sha256": "38ce4e4b670b0e6752ea1a89e5aa3b400d46ecff8f519a87a2c42d658a3e7aed",
+      "data": {
+        "status": "success",
+        "cardCount": 2
+      },
+      "persistedAdditions": "\n## Flashcards\n#flashcards\n\nКак получают массу образца при взвешивании тарой::Массу образца получают вычитанием массы пустой тары из общей массы.\nПочему объём не нужен в расчёте массы образца::Объём не нужен, так как масса вычисляется только на основе весов.\n"
+    }
+  ],
+  "failure": null
+}

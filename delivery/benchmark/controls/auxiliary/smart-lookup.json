@@ -1,0 +1,10 @@
+{
+  "repo": "brianpetro/smart-lookup-obsidian",
+  "release": "https://github.com/brianpetro/smart-lookup-obsidian/releases/tag/0.3.4",
+  "tag": "0.3.4",
+  "hashes": {
+    "main.js": "1cabdeb055835322fa7a8fd4a9a1c2dfd43262433dd22f74098d15c9ba3756c7",
+    "manifest.json": "8c78973561b99bfac97b0b921b23d6a4876d3d4c989e4b4c584a040d444ddc9e",
+    "styles.css": "c57deb6da0a64aa15c9ea8ca12347688a2aceaba854c603fe9ebaea752b86a48"
+  }
+}

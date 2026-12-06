@@ -1,0 +1,19 @@
+{
+  "obsidian": "1.13.7",
+  "plugin": "obsidian-spaced-repetition",
+  "plugin_version": "1.15.4",
+  "forms": "30 single-line cards in Flashcards section with #flashcards deck tag",
+  "initial_count": 30,
+  "after_restart": "flashcards\n0/29\nCards > Flashcards\n\nWhich term pairs with book?\n\nShow Answer",
+  "schedule_marker_added": 1,
+  "retained_all_question_answer_pairs": true,
+  "uncommitted_or_first_boot_attempts": [
+    "First run ended before the review modal was ready; source had no rating marker.",
+    "One follow-up matched a hidden button; no rating recorded."
+  ],
+  "successful_path": "Open deck in note, reveal, rate Good, check on disk, close and reopen profile, open same deck.",
+  "user_action_counts_measured": false,
+  "external_routes": 0,
+  "before_sha256": "802b814abc482558466e4a376b7a7ed526100d5868c99d0715c545c7e29fc594",
+  "after_sha256": "3b41bd930a2e29a62e5959f80dc3b83a7d25bab368448d09ccb8826b71f504af"
+}

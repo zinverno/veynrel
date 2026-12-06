@@ -1,0 +1,27 @@
+{
+  "track": "controlled 62-second native loopback HTTPS, single POST",
+  "events": [
+    {
+      "stage": "user_consented",
+      "relative_ms": 0
+    },
+    {
+      "stage": "native_https_request_received",
+      "relative_ms": 2456
+    },
+    {
+      "stage": "plugin_settled",
+      "relative_ms": 61185
+    },
+    {
+      "stage": "complete_response_sent",
+      "relative_ms": 64687
+    }
+  ],
+  "seen_requests": 1,
+  "source_request_sha256": "e2c3b241b5975ed1623d9c5d676995b4b0a835b3aba931b9b1310412ce79dff8",
+  "actual_error": "TimeoutError",
+  "derived_state": "unknown-dispatch",
+  "persisted_phase": "dispatch",
+  "persisted_input_sha256": "e2c3b241b5975ed1623d9c5d676995b4b0a835b3aba931b9b1310412ce79dff8"
+}
