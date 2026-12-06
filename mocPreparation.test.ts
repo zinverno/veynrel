@@ -34,12 +34,13 @@ const flush = async () => { for (let i = 0; i < 20; i++) await Promise.resolve()
 function fixture(clusters: ClusterRecord[] = [{ name: "Topic", description: "Saved description", filePaths: ["A/Note.md"] }]) {
   const files = new Map<string, InstanceType<typeof mocks.TFile> | InstanceType<typeof mocks.TFolder>>();
   const text = new Map<string, string>();
-  const vault = { getAbstractFileByPath: vi.fn((p: string) => files.get(p)), read: vi.fn(async (f: { path: string }) => text.get(f.path) ?? ""),
-    createFolder: vi.fn(async (p: string) => { if (!files.has(p)) files.set(p, new mocks.TFolder(p)); }),
+  for (const path of ["A/Note.md", "B/Note.md", "B.md"]) files.set(path, new mocks.TFile(path));
+  const vault = { configDir: ".obsidian", getFileByPath: (p: string) => files.get(p) ?? null, getAbstractFileByPath: vi.fn((p: string) => files.get(p)), read: vi.fn(async (f: { path: string }) => text.get(f.path) ?? ""),
+    createFolder: vi.fn(async (p: string) => { if (files.has(p)) throw Error("occupied"); const folder = new mocks.TFolder(p); files.set(p, folder); return folder; }),
     create: vi.fn(async (p: string, body: string) => { if (files.has(p)) throw Error("occupied"); const f = new mocks.TFile(p); files.set(p, f); text.set(p, body); (files.get(p.slice(0, p.lastIndexOf("/"))) as InstanceType<typeof mocks.TFolder>).children.push(f); return f; }),
     process: vi.fn(async (f: { path: string }, update: (before: string) => string) => { text.set(f.path, update(text.get(f.path)!)); }),
   };
-  const generated = new Set<string>(); const app = { vault, workspace: {getLeavesOfType: () => []}, metadataCache: { getFileCache: (f: { path: string }) => ({ frontmatter: { type: generated.has(f.path) ? "moc" : undefined } }) } } as unknown as App;
+  const generated = new Set<string>(); const app = { vault, workspace: { iterateAllLeaves: vi.fn() }, metadataCache: { getFileCache: (f: { path: string }) => ({ frontmatter: { type: generated.has(f.path) ? "moc" : undefined } }) } } as unknown as App;
   const plugin = new Plugin(app, {} as PluginManifest); plugin.settings = { ...structuredClone(DEFAULT_SETTINGS), mocFolder: "MOCs", provider: "ollama", baseUrl: "http://localhost:11434/v1", model: "synthetic" };
   const index = { getClusters: () => clusters }; Object.assign(plugin, { noteIndexPromise: Promise.resolve(index) });
   return { app, plugin, vault, clusters, generated, files, text, writes: () => vault.create.mock.calls.length + vault.process.mock.calls.length + vault.createFolder.mock.calls.length };
@@ -102,6 +103,29 @@ describe("MOC preparation protects all existing generator entry points", () => {
     expect(modal().contentEl.texts()).toContain("Update · MOCs/Topic.md");
     modal().contentEl.action("moc-confirm").click(); await pending;
     expect(f.text.get(path)).toBe("Concurrent owner edit");
+  });
+  it("keeps reading-mode and deferred editor destinations out of an update", async () => {
+    const f = fixture();
+    await f.vault.createFolder("MOCs");
+    const path = "MOCs/Topic.md";
+    const original = await sealMoc(path, "Previously generated\n");
+    await f.vault.create(path, original);
+    vi.mocked(f.app.workspace.iterateAllLeaves).mockImplementation(visit => {
+      visit({view: {}, getViewState: () => ({state: {file: path}})} as Parameters<typeof visit>[0]);
+    });
+    const planned = await prepareMocs(f.app, f.clusters, f.plugin.settings);
+    expect(planned.targets.map(target => target.path)).toEqual(["MOCs/Topic-2.md"]);
+    expect(f.text.get(path)).toBe(original);
+  });
+  it("refuses an unavailable cluster source and preserves maps after a late source move", async () => {
+    const f = fixture(); f.clusters[0].description = "";
+    const path = "A/Note.md";
+    mocks.call.mockImplementationOnce(async () => { f.files.delete(path); return "Description"; });
+    vi.stubGlobal("window", { setTimeout: (callback: () => void) => { callback(); return 0; } });
+    const pending = f.plugin.generateMOCsFromClusters(); await flush();
+    modal().contentEl.action("moc-confirm").click(); await pending;
+    expect(f.text.has("MOCs/Topic.md")).toBe(false);
+    expect((await prepareMocs(f.app, f.clusters, f.plugin.settings)).error).toContain("source");
   });
   it.each(["clusters", "folder", "model", "content", "classification"])("rejects stale %s before IO", async change => {
     const f = fixture(); f.clusters[0].description = "";

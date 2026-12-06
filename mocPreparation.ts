@@ -1,5 +1,5 @@
 import { instructionPath } from "./utils/knowledgeScope";
-import { App, MarkdownView, Modal, TFile, TFolder, normalizePath, setIcon } from "obsidian";
+import { App, type FileView, Modal, TFile, TFolder, normalizePath, setIcon } from "obsidian";
 import type { ClusterRecord } from "./noteIndex";
 import type { AIHubSettings } from "./settings";
 import { languageModelSettingsSnapshot } from "./deep/product/languageModelSettingsPort";
@@ -21,13 +21,19 @@ async function unchangedMoc(path: string, text: string): Promise<boolean> {
   return Boolean(marker && await sealMoc(path, text.slice(0, marker.index)) === text);
 }
 
-export function canWriteMoc(app: App, path: string, file?: TFile, before?: string): boolean {
+export function canWriteMoc(app: App, folder: TFolder, path: string, file?: TFile): boolean {
   const current = app.vault.getAbstractFileByPath(path) ?? undefined;
   if (instructionPath(app.vault, path) || current !== file) return false;
-  const folder = app.vault.getAbstractFileByPath(path.slice(0, path.lastIndexOf("/")));
-  if (!(folder instanceof TFolder) || folder.children.some(child => child !== file && pathKey(child.path) === pathKey(path))) return false;
-  return !file || !app.workspace.getLeavesOfType("markdown").some(({view}) =>
-    view instanceof MarkdownView && view.file === file && view.getMode() === "source" && view.editor.getValue() !== before);
+  if (app.vault.getAbstractFileByPath(folder.path) !== folder || !path.startsWith(folder.path + "/") ||
+    folder.children.some(child => child !== file && pathKey(child.path) === pathKey(path))) return false;
+  if (!file) return true;
+  let open = false;
+  // A leaf in Reading mode can also have a queued editor save.
+  app.workspace.iterateAllLeaves(leaf => {
+    const loaded = (leaf.view as Partial<FileView>).file;
+    if (loaded === file || loaded?.path === path || leaf.getViewState().state?.file === path) open = true;
+  });
+  return !open;
 }
 
 export async function prepareMocs(app: App, clusters: ClusterRecord[], settings: AIHubSettings) {
@@ -37,7 +43,7 @@ export async function prepareMocs(app: App, clusters: ClusterRecord[], settings:
   const model = languageModelSettingsSnapshot(settings);
   const requests = copied.filter(c => !(c.description ?? "").trim()).length;
   const language = currentLanguage();
-  const validFolder = validProposalPath(`${configuredFolder}/MOC.md`, app.vault.configDir ?? ".obsidian") && !instructionPath(app.vault, folder);
+  const validFolder = validProposalPath(`${configuredFolder}/MOC.md`, app.vault.configDir) && !instructionPath(app.vault, folder);
   const root = copied.length && validFolder ? app.vault.getAbstractFileByPath(folder) : null;
   let error = !validFolder ? t("@processing.destination-blocked") : root && !(root instanceof TFolder) ? t("@processing.folder-error") : requests ? validateSettings(model) : null;
   const occupied = new Map<string, TFile | null>();
@@ -45,7 +51,9 @@ export async function prepareMocs(app: App, clusters: ClusterRecord[], settings:
     const key = pathKey(child.path);
     occupied.set(key, !occupied.has(key) && child instanceof TFile ? child : null);
   }
-  const targets: {path:string; existing?:TFile; before?:string}[] = [];
+  const sources = copied.map(cluster => cluster.filePaths.map(path => ({ path, file: app.vault.getFileByPath(path) })));
+  if (sources.some(group => group.some(source => !source.file))) error = t("@processing.source-stale");
+  const targets: { path: string; existing?: TFile; before?: string }[] = [];
   const observed: { path: string; before: string; marked: boolean }[] = [];
   for (const cluster of copied) {
     if (error) break;
@@ -61,12 +69,12 @@ export async function prepareMocs(app: App, clusters: ClusterRecord[], settings:
       if (!existing || existing.path !== path) continue;
       const before = await app.vault.read(existing);
       observed.push({ path, before, marked: app.metadataCache.getFileCache(existing)?.frontmatter?.type === "moc" });
-      if (await unchangedMoc(path, before) && canWriteMoc(app, path, existing, before)) {
+      if (root instanceof TFolder && await unchangedMoc(path, before) && canWriteMoc(app, root, path, existing)) {
         targets.push({path, existing, before}); occupied.set(key, null); break;
       }
     }
   }
-  return { clusters: copied, folder, model, requests, error, language, targets,
+  return { clusters: copied, folder, model, requests, error, language, targets, sources, root: root instanceof TFolder ? root : null,
     signature: JSON.stringify({ clusters: copied, folder, model: requests ? model : undefined, language, exists: !!root,
       targets: targets.map(target => target.path), observed }) };
 }

@@ -43,7 +43,6 @@ import {
   App,
   MarkdownView,
   TFile,
-  TFolder,
   Setting,
   ButtonComponent,
   setIcon,
@@ -1710,20 +1709,6 @@ export default class AIHubPlugin extends Plugin {
     finally { notice.hide(); }
   }
 
-  // === Общие хелперы создания файлов (MOC, атомы) ===
-
-  /**
-   * Гарантирует существование папки. createFolder глотает и реальные
-   * ошибки (например, ФАЙЛ с таким именем) — проверяем результат явно,
-   * иначе упадёт первый же create.
-   */
-  private async ensureFolder(folder: string): Promise<boolean> {
-    await this.app.vault.createFolder(folder).catch(() => {
-      /* уже есть */
-    });
-    return this.app.vault.getAbstractFileByPath(folder) instanceof TFolder;
-  }
-
   // === MOC из кластеров аудита ===
   generateMOCsFromClusters(): Promise<void> {
     if (this.mocTask) return this.mocTask;
@@ -1760,11 +1745,14 @@ export default class AIHubPlugin extends Plugin {
   private async executePreparedMocs(prepared: MocPreparation, epoch: number, ticket?: PromptTicket): Promise<void> {
     const { clusters, folder, model } = prepared;
     const instruction=await ticket?.resolve();ticket?.assert();
-    if (epoch !== this.mocEpoch || instructionPath(this.app.vault, folder)) return;
-    if (!(await this.ensureFolder(folder))) {
-      notify("error", tr("Не удалось создать папку: {p}", { p: folder }));
-      return;
+    const vault = this.app.vault;
+    const sourcesCurrent = (index: number) => prepared.sources[index].every(({path, file}) =>
+      file && file.path === path && vault.getFileByPath(path) === file && !instructionPath(vault, path));
+    if (epoch !== this.mocEpoch || instructionPath(vault, folder) ||
+      (vault.getAbstractFileByPath(folder) ?? null) !== prepared.root || !clusters.every((_, index) => sourcesCurrent(index))) {
+      new Notice(tr("@processing.stale")); return;
     }
+    const targetFolder = prepared.root ?? await vault.createFolder(folder);
 
     const notice = notify("loading", tr("Генерирую MOC..."));
     let cancelled = false;
@@ -1787,7 +1775,7 @@ export default class AIHubPlugin extends Plugin {
       );
       // Ошибка одного кластера не обрывает остальные
       try {
-        if (paths.some(path => instructionPath(this.app.vault, path))) throw Error(tr("@processing.destination-blocked"));
+        if (!sourcesCurrent(ci)) throw Error(tr("@processing.source-stale"));
         let desc = (cluster.description ?? "").trim();
         if (!desc) {
           ticket?.assert();
@@ -1817,10 +1805,11 @@ export default class AIHubPlugin extends Plugin {
         const sealed = await sealMoc(path, content);
         if (cancelled || epoch !== this.mocEpoch) break;
         ticket?.assert();
-        if (!canWriteMoc(this.app, path, existing, before)) throw Error(tr("@processing.destination-blocked"));
+        if (!sourcesCurrent(ci)) throw Error(tr("@processing.source-stale"));
+        if (!canWriteMoc(this.app, targetFolder, path, existing)) throw Error(tr("@processing.destination-blocked"));
         if (existing) {
           await this.app.vault.process(existing, current => {
-            if (current !== before || cancelled || epoch !== this.mocEpoch || !canWriteMoc(this.app, path, existing, before)) {
+            if (current !== before || cancelled || epoch !== this.mocEpoch || !sourcesCurrent(ci) || !canWriteMoc(this.app, targetFolder, path, existing)) {
               throw Error(tr("@processing.destination-blocked"));
             }
             return sealed;
