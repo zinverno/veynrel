@@ -1,5 +1,5 @@
 import { embeddingApiKey } from "../embeddings/factory";
-import { buildEmbeddingEndpoint } from "../embeddings/shared";
+import { buildEmbeddingEndpoint, parseEmbeddingBaseUrl } from "../embeddings/shared";
 import { registryFor, instructionPath } from "../instructions/registry";
 import { createReviewFacts } from "../consolidation/obsidianReviewFacts";
 import type { SafeApplyService } from "../consolidation/safeApply";
@@ -785,10 +785,17 @@ export class ObsidianSemanticController {
     }
   }
 
-  private availableIndexedNote(path: string, indexed: ReadonlySet<string>): boolean {
-    if (!indexed.has(path) || instructionPath(this.plugin.app.vault, path)) return false;
-    const file = this.plugin.app.vault.getAbstractFileByPath(path);
-    return file instanceof TFile && isMarkdownTFile(file);
+  private indexedNoteFilter(indexed: ReadonlySet<string>): (path: string) => boolean {
+    let markdown: Set<string> | undefined;
+    return path => {
+      if (!indexed.has(path) || instructionPath(this.plugin.app.vault, path)) return false;
+      // Share one enumeration across synchronous candidate checks. Re-read after each async boundary.
+      if (!markdown) {
+        markdown = new Set(this.plugin.app.vault.getMarkdownFiles().map(file => file.path));
+        queueMicrotask(() => { markdown = undefined; });
+      }
+      return markdown.has(path);
+    };
   }
 
   createOverlapSession(pair: SemanticDuplicatePair): OverlapSession {
@@ -802,7 +809,7 @@ export class ObsidianSemanticController {
         if (!current()) throw new DecisionsError("stale");
         const runtime = await this.runtimeForDiscovery();
         const indexed = new Set(await runtime.listIndexedPaths());
-        const allowed = (path: string) => this.availableIndexedNote(path, indexed);
+        const allowed = this.indexedNoteFilter(indexed);
         if (!current() || !runtime.prepareOverlapPair) throw new DecisionsError("stale");
         return runtime.prepareOverlapPair(selected, current, allowed);
       }),
@@ -882,7 +889,7 @@ export class ObsidianSemanticController {
         generation = runtime.getStats().vectorGeneration;
       }, request.signal);
       indexed = new Set(original.map(item => item.path));
-      const allowed = (path: string) => this.availableIndexedNote(path, indexed);
+      const allowed = this.indexedNoteFilter(indexed);
       const baseline = (): RefinedSearchUpdate => ({
         results: original.filter(item => allowed(item.path)).slice(0, RERANK_LIMITS.results), stage: "semantic",
       });
@@ -1030,6 +1037,13 @@ export class ObsidianSemanticController {
     });
   }
 
+  private embeddingDestination(settings: EmbeddingSettings): string {
+    return tr("@semantic.embeddingDestination", {
+      provider: EMBEDDING_PROVIDER_PROFILES[settings.embeddingProvider].label,
+      origin: parseEmbeddingBaseUrl(settings.embeddingBaseUrl).origin,
+    });
+  }
+
   async indexVault(): Promise<void> {
     if (!this.ensureEnabled() || !this.acquireOperation()) return;
     let companionSnapshot: CompanionSnapshot | null = null;
@@ -1038,17 +1052,11 @@ export class ObsidianSemanticController {
     const current = () => !this.isDisposed() && this.snapshotIsCurrent(snapshot, epoch);
     try {
       const fileCount = this.plugin.app.vault.getMarkdownFiles().length;
-      const provider =
-        EMBEDDING_PROVIDER_PROFILES[snapshot.embeddingProvider].label;
       const confirmed = await this.confirm(this.plugin.app, {
         title: tr("Обновить семантический индекс Vault"),
         paragraphs: [
           tr("Markdown-файлов: {n}", { n: fileCount }),
-          snapshot.embeddingProvider === "ollama"
-            ? tr("Ollama обрабатывает фрагменты локально.")
-            : tr("Содержимое фрагментов будет отправлено провайдеру {provider}.", {
-                provider,
-              }),
+          this.embeddingDestination(snapshot),
           tr("Операция может занять некоторое время."),
           tr("Индекс хранится локально внутри каталога плагина."),
         ],
@@ -1115,9 +1123,9 @@ export class ObsidianSemanticController {
         this.notice(tr("@semantic.currentExcluded"));
         return;
       }
-      if (snapshot.embeddingProvider !== "ollama" && !await this.confirm(this.plugin.app, {
+      if (!await this.confirm(this.plugin.app, {
         title: tr("@semantic.currentConsent"),
-        paragraphs: [path, snapshot.embeddingModel, snapshot.embeddingBaseUrl, tr("@semantic.currentDisclosure")],
+        paragraphs: [path, snapshot.embeddingModel, this.embeddingDestination(snapshot), tr("@semantic.currentDisclosure")],
         confirmText: tr("@semantic.currentConsent"),
       })) return;
       await this.enqueueIndexMutation(() =>
@@ -1270,9 +1278,7 @@ export class ObsidianSemanticController {
           tr("После очистки будут заново обработаны Markdown-файлы: {n}.", {
             n: fileCount,
           }),
-          snapshot.embeddingProvider === "ollama"
-            ? tr("Ollama обрабатывает фрагменты локально.")
-            : tr("Содержимое фрагментов будет отправлено выбранному embedding-провайдеру."),
+          this.embeddingDestination(snapshot),
         ],
         warning: tr("Это необратимо для текущего локального semantic index."),
         confirmText: tr("Перестроить индекс"),

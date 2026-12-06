@@ -476,6 +476,16 @@ describe("ObsidianSemanticController commands and lazy behavior", () => {
     } finally { removeScope(); }
   });
 
+  it("shows the configured Ollama host and cancellation reads no source", async () => {
+    const h = createHarness(semantic({ embeddingProvider: "ollama", embeddingBaseUrl: "https://embeddings.example.test" }));
+    h.confirm.mockResolvedValue(false);
+    await h.controller.indexCurrentNote();
+    const confirmation = vi.mocked(h.confirm).mock.calls as unknown[][];
+    expect(JSON.stringify(confirmation[0][1])).toContain("https://embeddings.example.test");
+    expect(h.app.vault.cachedRead).not.toHaveBeenCalled();
+    expect(h.runtimeFactory).not.toHaveBeenCalled();
+  });
+
   it("reads and indexes only the active Markdown note", async () => {
     const harness = createHarness();
     await harness.controller.indexCurrentNote();

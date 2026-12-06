@@ -1,3 +1,4 @@
+import { parseEmbeddingBaseUrl } from "./shared";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("obsidian", () => ({ requestUrl: vi.fn(), getLanguage: () => "en" }));
 import { requestUrl } from "obsidian";
@@ -94,4 +95,13 @@ describe("caller-specific timeouts", () => {
     if (typeof input === "string") throw new Error("Expected structured request");
     expect((JSON.parse(input.body as string) as { input: string[] }).input).toEqual(["Vault Audit AI embedding test"]);
   });
+});
+
+
+it("rejects embedding endpoints with embedded credentials without echoing them", () => {
+  const credential = "fixture-password-for-url";
+  let error: unknown;
+  try { parseEmbeddingBaseUrl(`https://test:${credential}@example.test/v1`); } catch (caught) { error = caught; }
+  expect(error).toBeInstanceOf(Error);
+  expect(String(error)).not.toContain(credential);
 });

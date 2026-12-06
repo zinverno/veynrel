@@ -27,6 +27,7 @@ export function parseEmbeddingBaseUrl(value: string): URL {
       tr("Base URL embeddings должен быть корректным HTTP(S)-адресом."),
     );
   }
+  if (url.username || url.password) throw new Error(tr("@semantic.credentialsInUrl"));
   if (url.search) {
     throw new Error(
       tr("Base URL embeddings не должен содержать query parameters."),
