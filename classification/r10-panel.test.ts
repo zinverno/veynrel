@@ -1,9 +1,10 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { expect, it } from "vitest";
-import { catalogOf, material, userRole } from "./contract";
+import { assert, expect, it } from "vitest";
+import { catalogOf, groundClassification, material, userRole } from "./contract";
 import { requireOrganizationDefinitions } from "../consolidation/organizationProfile";
 import { resolveRoute } from "../consolidation/routing";
+import observations from "../tests/fixtures/r10/gpt-4o-mini-observations.json";
 import samples from "../tests/fixtures/r10/materials.json";
 import gold from "../tests/fixtures/r10/gold.json";
 import registry from "../tests/fixtures/r10/registry.json";
@@ -29,5 +30,37 @@ it("keeps the preregistered panel blinded and resolves all 16 clear reference ro
       typeId: ref.typeId!, projectId: ref.projectId ?? undefined, title: ref.id,
     }, { kind: p => p.endsWith(".md") ? "missing" : "folder" });
     expect(route).toMatchObject({ status: "resolved", folder: ref.folder });
+  }
+});
+
+it("replays the recorded RouterAI messages and verifies each scored destination offline", () => {
+  const definitions = requireOrganizationDefinitions(registry);
+  const catalog = catalogOf(definitions.routing);
+  expect(observations.map(row => row.id)).toEqual(samples.map(row => row.id));
+  for (const [index, row] of observations.entries()) {
+    if (row.outcome !== "received") {
+      expect(row.technical).toBe(false);
+      expect(row).not.toHaveProperty("content");
+      continue;
+    }
+    const source = samples[index].material;
+    const reference = gold[index];
+    expect(row.technical).toBe(true);
+    expect(row.finishReason).toBe("stop");
+    assert(typeof row.content === "string");
+    const result = groundClassification(row.content, source, catalog, []);
+    expect(result.status).toBe(row.status);
+    const primary = result.primary;
+    const route = result.status === "classified" && primary
+      ? resolveRoute(definitions, 1, 1, {
+        typeId: primary.typeId, projectId: primary.projectId ?? undefined, title: primary.title,
+      }, { kind: p => p.endsWith(".md") ? "missing" : "folder" })
+      : undefined;
+    expect(route?.folder ?? null).toBe(row.folder);
+    if (reference.group === "clear") {
+      const match = result.status === reference.status && primary?.typeId === reference.typeId
+        && primary?.projectId === reference.projectId && route?.status === "resolved" && route.folder === reference.folder;
+      expect(match && row.supported).toBe(row.fullyCorrect);
+    }
   }
 });
