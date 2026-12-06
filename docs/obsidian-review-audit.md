@@ -201,3 +201,7 @@ The [scoped follow-up](obsidian-review-safe-v1.md) resolves the two reported ass
 ### RouterAI transport advisories added in R11
 
 Obsidian 1.13.7 repeated a paid-shaped RouterAI request after the loopback server had read the full body and dropped the connection. The two Fetch references in `routerAiTransport.ts` check engine support and send a single streamed upload. Redirects fail closed. Native fixtures cover JSON, SSE, embeddings and loss of a response. Official RouterAI needs a web engine with streamed upload, HTTP/2 or HTTP/3, and CORS support.
+
+### Buffered provider transport in R11
+
+Sensitive non-RouterAI buffered calls use one desktop Node HTTP(S) request with TLS verification and no redirect handling. Mobile uses Fetch with redirect rejection. POST requires a genuine streamed body and the endpoint must accept browser CORS and streamed uploads. A capability failure stops the request locally. The two mobile Fetch advisories are tracked by the lint audit. Explicit Companion reconciliation compares the current snapshot and server generation after an interrupted transfer.

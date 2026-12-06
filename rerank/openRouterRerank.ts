@@ -1,4 +1,4 @@
-import { requestUrl } from "obsidian";
+import { privateRequest, PrivateTransportUnavailable } from "../privateRequest";
 import type { RequestUrlParam } from "obsidian";
 import { RERANK_LIMITS } from "./types";
 import type { RerankProvider, RerankScore, RerankSettings } from "./types";
@@ -14,7 +14,7 @@ export class RerankError extends Error {
   }
 }
 
-export type RerankTransport = (request: RequestUrlParam) => Promise<{ status: number; text: string }>;
+export type RerankTransport = (request: RequestUrlParam, signal?: AbortSignal) => Promise<{ status: number; text: string }>;
 
 export function rerankConfigured(settings: RerankSettings): boolean {
   return settings.provider === "openrouter" && /^[A-Za-z0-9._-]+\/[A-Za-z0-9._:/-]+$/.test(settings.model.trim()) &&
@@ -49,7 +49,7 @@ export function validateRerankResponse(payload: unknown, count: number): RerankS
 
 export class OpenRouterRerankProvider implements RerankProvider {
   private readonly settings: RerankSettings;
-  constructor(settings: RerankSettings, private readonly transport: RerankTransport = requestUrl) {
+  constructor(settings: RerankSettings, private readonly transport: RerankTransport = privateRequest) {
     this.settings = { ...settings };
   }
 
@@ -60,6 +60,7 @@ export class OpenRouterRerankProvider implements RerankProvider {
       documents.some(text => !text.trim() || Array.from(text).length > RERANK_LIMITS.fragmentCodePoints) ||
       !payloadFits(this.settings.model, query, documents)) throw new RerankError("request");
     if (signal.aborted) throw new RerankError("cancelled");
+    const controller = new AbortController();
     let timer: number | undefined;
     let cancel = () => {};
     const stopped = new Promise<never>((_resolve, reject) => {
@@ -68,13 +69,13 @@ export class OpenRouterRerankProvider implements RerankProvider {
       timer = window.setTimeout(() => reject(new RerankError("timeout")), RERANK_LIMITS.timeoutMs);
     });
     try {
-      // Obsidian requestUrl has no AbortSignal: cancellation/timeout stops waiting only.
+      // The provider may already have processed a request when the caller stops waiting.
       // The race retains handlers for late replies; no retries or metadata are added.
       const pending = Promise.resolve().then(() => {
         if (signal.aborted) throw new RerankError("cancelled");
         return this.transport({ url: "https://openrouter.ai/api/v1/rerank", method: "POST",
           contentType: "application/json", headers: { Authorization: `Bearer ${this.settings.apiKey.trim()}` },
-          body: rerankBody(this.settings.model, query, documents), throw: false });
+          body: rerankBody(this.settings.model, query, documents), throw: false }, controller.signal);
       });
       const response = await Promise.race([pending, stopped]);
       if (!response || !Number.isInteger(response.status) || response.status <= 0) throw new RerankError("network");
@@ -86,8 +87,10 @@ export class OpenRouterRerankProvider implements RerankProvider {
       try { payload = JSON.parse(response.text); } catch { throw new RerankError("invalid-response"); }
       return validateRerankResponse(payload, documents.length);
     } catch (error) {
+      if (error instanceof PrivateTransportUnavailable) throw error;
       throw error instanceof RerankError ? error : new RerankError("network");
     } finally {
+      controller.abort();
       window.clearTimeout(timer);
       signal.removeEventListener("abort", cancel);
     }

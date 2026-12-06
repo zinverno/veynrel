@@ -1,3 +1,4 @@
+import { privateRequest, PrivateTransportUnavailable } from "./privateRequest";
 import { isRouterAiGenerationId, type CallOptions } from "./apiOptions";
 export type { CallOptions } from "./apiOptions";
 import { postToRouterAi, RouterAiTransportError } from "./routerAiTransport";
@@ -229,8 +230,7 @@ function namedError(name: "AbortError" | "TimeoutError", message: string): Error
   return error;
 }
 
-/** RouterAI uses an abortable, one-shot upload. Obsidian's requestUrl may
- * finish in the background after other providers' callers time out. */
+/** Sensitive requests support cancellation. Public discovery through requestUrl may settle after the caller times out. */
 async function requestBuffered(
   request: RequestUrlParam,
   timeoutMs: number,
@@ -266,6 +266,9 @@ async function requestBuffered(
       if (id) headers["x-generation-id"] = id;
       return { status: response.status, text: await response.text(), headers };
     }
+    if (request.method === "POST" || Object.keys(request.headers ?? {}).some(key => key.toLowerCase() === "authorization")) {
+      return privateRequest(request, controller.signal, onDispatch);
+    }
     onDispatch?.();
     return requestUrl({ ...request, throw: false });
   });
@@ -283,7 +286,7 @@ async function requestBuffered(
     ) {
       throw error;
     }
-    throw new ApiRequestError("network", error instanceof RouterAiTransportError ? error.message : tr("Не удалось подключиться к API."));
+    throw new ApiRequestError("network", error instanceof RouterAiTransportError || error instanceof PrivateTransportUnavailable ? error.message : tr("Не удалось подключиться к API."));
   } finally {
     if (timeoutId !== undefined) window.clearTimeout(timeoutId);
     if (onAbort) signal?.removeEventListener("abort", onAbort);

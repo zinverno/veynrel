@@ -1,5 +1,5 @@
 import { postToRouterAi, RouterAiTransportError } from "../routerAiTransport";
-import { requestUrl } from "obsidian";
+import { privateRequest, PrivateTransportUnavailable } from "../privateRequest";
 import type { RequestUrlResponse } from "obsidian";
 import { EmbeddingError } from "./errors";
 import type { EmbeddingRequestOptions } from "./types";
@@ -68,8 +68,7 @@ function httpError(status: number): EmbeddingError {
   return new EmbeddingError(code, status);
 }
 
-/** Stop waiting at the deadline. The RouterAI upload is also aborted.
- * Other providers use Obsidian's requestUrl, which may settle later. */
+/** Abort the active upload when the deadline expires. Remote processing may already have started. */
 export async function requestEmbeddingJson(
   url: string,
   headers: Record<string, string>,
@@ -93,13 +92,14 @@ export async function requestEmbeddingJson(
       const received = await postToRouterAi(url, text, headers, controller.signal);
       return { status: received.status, text: await received.text() };
     }
-    return requestUrl({ url, method: "POST", contentType: "application/json", headers, body: text, throw: false });
+    return privateRequest({ url, method: "POST", contentType: "application/json", headers, body: text }, controller.signal);
   });
 
   let response: Pick<RequestUrlResponse, "status" | "text">;
   try {
     response = await Promise.race([requestPromise, timeoutPromise]);
   } catch (error) {
+    if (error instanceof PrivateTransportUnavailable) throw error;
     if (error instanceof EmbeddingError) {
       throw error;
     }

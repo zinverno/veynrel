@@ -1,6 +1,5 @@
 import { beforeAll, afterAll, afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("obsidian", () => ({ requestUrl: vi.fn() }));
-import { requestUrl } from "obsidian";
 import type { RequestUrlParam } from "obsidian";
 import type { RerankTransport } from "./openRouterRerank";
 import { OpenRouterRerankProvider, RerankError, payloadFits, rerankBody, testRerankConnection, validateRerankResponse } from "./openRouterRerank";
@@ -125,10 +124,12 @@ describe("OpenRouter rerank boundary", () => {
     expect(transport).toHaveBeenCalledOnce();
   });
   it("tests only synthetic data, explicitly, even with rerank disabled", async () => {
-    vi.mocked(requestUrl).mockResolvedValue(response() as never);
-    expect(requestUrl).not.toHaveBeenCalled();
-    await testRerankConnection({ ...settings, enabled: false }, signal());
-    const body = JSON.parse((vi.mocked(requestUrl).mock.calls[0][0] as RequestUrlParam).body as string) as { query: string; documents: string[] };
+    const transport = vi.fn<RerankTransport>().mockResolvedValue(response());
+    const disabled = { ...settings, enabled: false };
+    const provider = new OpenRouterRerankProvider(disabled, transport);
+    expect(transport).not.toHaveBeenCalled();
+    await testRerankConnection(disabled, signal(), provider);
+    const body = JSON.parse((transport.mock.calls[0][0] as RequestUrlParam).body as string) as { query: string; documents: string[] };
     expect(body.query).toBe("Which fruit is yellow?");
     expect(body.documents).toEqual(["A banana is yellow.", "A bicycle has two wheels."]);
   });

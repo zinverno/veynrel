@@ -43,7 +43,7 @@ export async function productionAdapters() {
   bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent',
   plugins: [{ name: 'offline-obsidian', setup(b) {
     b.onResolve({ filter: /^obsidian$/ }, () => ({ path: 'obsidian', namespace: 'offline' }));
-    b.onLoad({ filter: /.*/, namespace: 'offline' }, () => ({ contents: 'export function requestUrl(){throw Error("offline-tripwire")}' }));
+    b.onLoad({ filter: /.*/, namespace: 'offline' }, () => ({ contents: 'export const getLanguage=()=>"en"; export const Platform={get isDesktopApp(){throw Error("Use injected fixture transport")}}; export function requestUrl(){throw Error("offline-tripwire")}' }));
   } }] });
   return import('data:text/javascript;base64,' + Buffer.from(result.outputFiles[0].contents).toString('base64'));
 }

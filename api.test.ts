@@ -15,6 +15,11 @@ vi.mock("obsidian", () => ({
   requestUrl: obsidianMocks.requestUrl,
 }));
 
+const protectedRequest = vi.hoisted(() => vi.fn<(request: RequestUrlParam) => Promise<RequestUrlResponse>>());
+vi.mock("./privateRequest", async original => ({
+  ...await original<typeof import("./privateRequest")>(), privateRequest: protectedRequest,
+}));
+
 import {
   callOpenRouter,
   fetchOllamaModels,
@@ -126,6 +131,7 @@ function sseToken(content: string): Uint8Array {
 describe("API request boundaries", () => {
   beforeEach(() => {
     obsidianMocks.requestUrl.mockReset();
+    protectedRequest.mockReset();
     vi.stubGlobal("window", {
       setTimeout: (callback: () => void, delayMs: number) =>
         setTimeout(callback, delayMs) as unknown as number,
@@ -192,8 +198,8 @@ describe("API request boundaries", () => {
     expect(obsidianMocks.requestUrl).not.toHaveBeenCalled();
   });
 
-  it("uses requestUrl for buffered chat completions", async () => {
-    obsidianMocks.requestUrl.mockResolvedValueOnce(
+  it("uses the protected transport for buffered chat completions", async () => {
+    protectedRequest.mockResolvedValueOnce(
       response(200, JSON.stringify({
         choices: [{ message: { content: "safe answer" } }],
       })),
@@ -201,28 +207,27 @@ describe("API request boundaries", () => {
 
     await expect(callOpenRouter(settings(), "system", "user"))
       .resolves.toBe("safe answer");
-    expect(obsidianMocks.requestUrl).toHaveBeenCalledOnce();
-    const request = obsidianMocks.requestUrl.mock.calls[0][0];
+    expect(protectedRequest).toHaveBeenCalledOnce();
+    const request = protectedRequest.mock.calls[0][0];
     expect(request).toMatchObject({
       url: "https://example.test/v1/chat/completions",
       method: "POST",
       contentType: "application/json",
-      throw: false,
     });
   });
 
   // Synthetic chat/completions envelopes, not a captured user HTTP response.
   it.each([null, "", undefined, '{"relation":', '{"relation":"same_information"}'])("rejects length before accepting final content: %s", async content => {
-    obsidianMocks.requestUrl.mockResolvedValueOnce(response(200, JSON.stringify({
+    protectedRequest.mockResolvedValueOnce(response(200, JSON.stringify({
       choices: [{ finish_reason: "length", message: { content, reasoning: "synthetic-private-reasoning" } }],
       usage: { completion_tokens: 4000, completion_tokens_details: { reasoning_tokens: 4000 } },
     })));
     await expect(callOpenRouter(settings(), "system", "user")).rejects.toMatchObject({ reason: "outputLimit" });
-    expect(obsidianMocks.requestUrl).toHaveBeenCalledOnce();
+    expect(protectedRequest).toHaveBeenCalledOnce();
   });
 
   it("rejects malformed buffered JSON at the trust boundary", async () => {
-    obsidianMocks.requestUrl.mockResolvedValueOnce(
+    protectedRequest.mockResolvedValueOnce(
       response(200, "provider-secret-invalid-json"),
     );
 
@@ -247,7 +252,7 @@ describe("API request boundaries", () => {
       JSON.stringify({ choices: [{ message: { content: 123 } }] }),
     ],
   ])("rejects structurally invalid buffered JSON: %s", async (_name, payload) => {
-    obsidianMocks.requestUrl.mockResolvedValueOnce(response(200, payload));
+    protectedRequest.mockResolvedValueOnce(response(200, payload));
 
     const error = await rejection(
       callOpenRouter(settings(), "system", "user"),
@@ -258,14 +263,14 @@ describe("API request boundaries", () => {
   });
 
   it.each(["", " \n\t"])("rejects empty buffered AI output before callers can write it", async (content) => {
-    obsidianMocks.requestUrl.mockResolvedValueOnce(response(200, JSON.stringify({
+    protectedRequest.mockResolvedValueOnce(response(200, JSON.stringify({
       choices: [{ message: { content } }],
     })));
     await expect(callOpenRouter(settings(), "system", "user")).rejects.toThrow();
   });
 
   it("redacts provider bodies from buffered HTTP errors", async () => {
-    obsidianMocks.requestUrl.mockResolvedValueOnce(
+    protectedRequest.mockResolvedValueOnce(
       response(401, "api-key=sk-private provider-body"),
     );
 
@@ -278,7 +283,7 @@ describe("API request boundaries", () => {
   });
 
   it("honors an external abort while requestUrl settles in background", async () => {
-    obsidianMocks.requestUrl.mockImplementation(
+    protectedRequest.mockImplementation(
       () => new Promise<RequestUrlResponse>(() => undefined),
     );
     const controller = new AbortController();
@@ -294,7 +299,7 @@ describe("API request boundaries", () => {
 
   it("limits how long the caller waits for requestUrl", async () => {
     vi.useFakeTimers();
-    obsidianMocks.requestUrl.mockImplementation(
+    protectedRequest.mockImplementation(
       () => new Promise<RequestUrlResponse>(() => undefined),
     );
     const errorPromise = rejection(
@@ -309,7 +314,7 @@ describe("API request boundaries", () => {
   it("ignores a late requestUrl rejection without an unhandled rejection", async () => {
     vi.useFakeTimers();
     let rejectRequest!: (reason: unknown) => void;
-    obsidianMocks.requestUrl.mockReturnValueOnce(
+    protectedRequest.mockReturnValueOnce(
       new Promise<RequestUrlResponse>((_resolve, reject) => {
         rejectRequest = reject;
       }),
@@ -335,7 +340,7 @@ describe("API request boundaries", () => {
   it("ignores a late requestUrl fulfillment after timeout", async () => {
     vi.useFakeTimers();
     let resolveRequest!: (value: RequestUrlResponse) => void;
-    obsidianMocks.requestUrl.mockReturnValueOnce(
+    protectedRequest.mockReturnValueOnce(
       new Promise<RequestUrlResponse>((resolve) => {
         resolveRequest = resolve;
       }),
@@ -369,7 +374,7 @@ describe("API request boundaries", () => {
 
   it("ignores a late requestUrl rejection after external abort", async () => {
     let rejectRequest!: (reason: unknown) => void;
-    obsidianMocks.requestUrl.mockReturnValueOnce(
+    protectedRequest.mockReturnValueOnce(
       new Promise<RequestUrlResponse>((_resolve, reject) => {
         rejectRequest = reject;
       }),
@@ -392,7 +397,7 @@ describe("API request boundaries", () => {
     const error = rejection(callOpenRouter(settings(), "system", "user", controller.signal));
     controller.abort();
     expect((await error).name).toBe("AbortError");
-    expect(obsidianMocks.requestUrl).not.toHaveBeenCalled();
+    expect(protectedRequest).not.toHaveBeenCalled();
   });
 
   it("validates Ollama model names instead of trusting response.json", async () => {
@@ -470,14 +475,14 @@ describe("API request boundaries", () => {
   });
   it("keeps ordinary client defaults and limits OpenRouter options to OpenRouter", async () => {
     for (const provider of ["openrouter", "custom", "ollama", "openai", "groq"] as const) {
-      obsidianMocks.requestUrl.mockResolvedValueOnce(response(200, JSON.stringify({ choices: [{ finish_reason: "stop", message: { content: "answer" } }] })));
+      protectedRequest.mockResolvedValueOnce(response(200, JSON.stringify({ choices: [{ finish_reason: "stop", message: { content: "answer" } }] })));
       await callOpenRouter(settings({ provider }), "system", "user");
-      const body = JSON.parse(obsidianMocks.requestUrl.mock.calls.at(-1)![0].body as string) as Record<string, unknown>;
+      const body = JSON.parse(protectedRequest.mock.calls.at(-1)![0].body as string) as Record<string, unknown>;
       expect(body).toMatchObject({ max_tokens: 2000, temperature: 0.5 }); expect(body.reasoning).toBeUndefined();
       if (provider === "openrouter") continue;
-      obsidianMocks.requestUrl.mockResolvedValueOnce(response(200, JSON.stringify({ choices: [{ message: { content: "answer" } }] })));
+      protectedRequest.mockResolvedValueOnce(response(200, JSON.stringify({ choices: [{ message: { content: "answer" } }] })));
       await callOpenRouter(settings({ provider }), "system", "user", { reasoning: { effort: "low" } });
-      expect((JSON.parse(obsidianMocks.requestUrl.mock.calls.at(-1)![0].body as string) as Record<string, unknown>).reasoning).toBeUndefined();
+      expect((JSON.parse(protectedRequest.mock.calls.at(-1)![0].body as string) as Record<string, unknown>).reasoning).toBeUndefined();
     }
   });
 

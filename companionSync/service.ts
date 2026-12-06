@@ -10,12 +10,9 @@ import type {
 import { COMPANION_PROTOCOL_VERSION } from "./types";
 
 const BATCH_SIZE = 50;
-const MAX_ATTEMPTS = 2;
-const CONFIGURATION_INVALIDATED = Symbol("configuration-invalidated");
 
 export interface CompanionSyncServiceOptions {
   clientFactory?: (settings: CompanionSettings) => CompanionClientPort;
-  delay?: (milliseconds: number) => Promise<void>;
 }
 
 export interface CompanionClientPort {
@@ -36,7 +33,6 @@ export interface CompanionSyncPort {
 
 export class CompanionSyncService implements CompanionSyncPort {
   private readonly clientFactory: (settings: CompanionSettings) => CompanionClientPort;
-  private readonly delay: (milliseconds: number) => Promise<void>;
   private tail: Promise<void> = Promise.resolve();
   private cachedStatus: CompanionConnectionStatus = { kind: "idle" };
   private readonly listeners = new Set<() => void>();
@@ -58,7 +54,6 @@ export class CompanionSyncService implements CompanionSyncPort {
 
   constructor(options: CompanionSyncServiceOptions = {}) {
     this.clientFactory = options.clientFactory ?? ((settings) => new CompanionClient(settings));
-    this.delay = options.delay ?? ((milliseconds) => new Promise((resolve) => window.setTimeout(resolve, milliseconds)));
   }
 
   getStatus(enabled: boolean): CompanionConnectionStatus {
@@ -99,8 +94,8 @@ export class CompanionSyncService implements CompanionSyncPort {
       this.status = { kind: "syncing", operation: "sync", mirrorKnownReady: false };
       try {
         const client = this.clientFactory(frozenSettings);
-        const plan = await this.withRetry(epoch, () => client.plan(frozenSettings.vaultId, snapshot, signal));
-        if (plan === CONFIGURATION_INVALIDATED || !this.isCurrent(epoch)) return;
+        const plan = await client.plan(frozenSettings.vaultId, snapshot, signal);
+        if (!this.isCurrent(epoch)) return;
         const notes = new Map(snapshot.notes.map((note) => [note.path, note]));
         const operations: CompanionSyncOperation[] = [];
         if (!plan.replaceVault) {
@@ -211,36 +206,9 @@ export class CompanionSyncService implements CompanionSyncPort {
         operations: [...(batches[index] ?? [])],
       };
       if (replaceVault && index === 0) batch.replaceVault = true;
-      const result = await this.withRetry(
-        epoch,
-        () => client.applyBatch(settings.vaultId, batch, signal),
-      );
-      if (result === CONFIGURATION_INVALIDATED) return false;
+      await client.applyBatch(settings.vaultId, batch, signal);
     }
     return this.isCurrent(epoch);
-  }
-
-  private async withRetry<T>(
-    epoch: number,
-    operation: () => Promise<T>,
-  ): Promise<T | typeof CONFIGURATION_INVALIDATED> {
-    let lastError: unknown;
-    for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
-      if (!this.isCurrent(epoch)) return CONFIGURATION_INVALIDATED;
-      try {
-        const result = await operation();
-        return this.isCurrent(epoch) ? result : CONFIGURATION_INVALIDATED;
-      } catch (error) {
-        if (!this.isCurrent(epoch)) return CONFIGURATION_INVALIDATED;
-        lastError = error;
-        const retryable = error instanceof CompanionClientError &&
-          (error.code === "TIMEOUT" || error.code === "UNREACHABLE" || error.code === "SERVER_ERROR");
-        if (!retryable || attempt + 1 >= MAX_ATTEMPTS) throw error;
-        await this.delay(250 * (attempt + 1));
-        if (!this.isCurrent(epoch)) return CONFIGURATION_INVALIDATED;
-      }
-    }
-    throw lastError;
   }
 
   private isCurrent(epoch: number): boolean {
