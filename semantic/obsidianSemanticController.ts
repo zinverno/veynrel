@@ -1527,11 +1527,11 @@ export class ObsidianSemanticController {
       return;
     }
     this.captureErrorStatus(error);
-    if (this.plugin.settings.semantic.embeddingProvider === "routerai") {
+    if (error instanceof IndexingProviderError || this.plugin.settings.semantic.embeddingProvider === "routerai") {
       this.autoSyncPolicy = "suspended";
       this.autoSync.reconfigure({ paused: true, preservePending: true });
       void this.persistAutomaticSyncSuspended(true).catch(error => this.showError(error));
-      this.notice(tr("Автосинхронизация RouterAI приостановлена после ошибки. Чтобы продолжить, подтвердите обновление индекса."), 8000);
+      this.notice(tr("Автосинхронизация приостановлена после ошибки провайдера. Чтобы продолжить, подтвердите обновление индекса."), 8000);
     }
     if (this.autoSyncFailureNoticed) return;
     this.autoSyncFailureNoticed = true;

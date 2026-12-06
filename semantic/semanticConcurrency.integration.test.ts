@@ -2112,7 +2112,13 @@ describe("automatic semantic index synchronization", () => {
     expect(harness.controller.getSemanticStatus().kind).toBe("incompatible");
   });
 
-  it("pauses RouterAI after a failed automatic batch until a confirmed update", async () => {
+  it("pauses RouterAI after a failed automatic batch until a confirmed update", async ({ onTestFinished }) => {
+    const transport = vi.spyOn(globalThis, "fetch").mockImplementation(async (request) => {
+      if (!(request instanceof Request)) throw new Error("Expected an official RouterAI request.");
+      const result = await obsidianMocks.requestUrl({ url: request.url, body: await request.text() });
+      return new Response(result.text, { status: result.status });
+    });
+    onTestFinished(() => transport.mockRestore());
     const harness = createHarness(semantic({ embeddingProvider: "routerai", routerAiApiKey: "fixture",
       embeddingBaseUrl: "https://routerai.ru/api/v1" }));
     harness.registerAutomaticSync();
@@ -2131,7 +2137,7 @@ describe("automatic semantic index synchronization", () => {
     await harness.controller.dispose();
   });
 
-  it("recovers a failed batch on the next event without notice spam", async () => {
+  it("keeps a failed compatible-provider batch paused until an explicit update", async () => {
     const harness = createHarness();
     harness.registerAutomaticSync();
     await harness.controller.indexVault();
@@ -2144,13 +2150,18 @@ describe("automatic semantic index synchronization", () => {
       harness.registry.peek(BASE_PATH)?.store.listMetadata()[0].preview,
     ).toContain("alpha old committed");
     const noticesAfterFailure = harness.notices.length;
-
+    expect(harness.plugin.settings.semanticAutoSyncSuspended).toBe(true);
+    obsidianMocks.requestUrl.mockClear();
     harness.modifyFile("Alpha.md", "# Alpha\n\ngamma recovered event");
     await drainAutomaticSync();
+    expect(obsidianMocks.requestUrl).not.toHaveBeenCalled();
+    expect(harness.notices).toHaveLength(noticesAfterFailure);
+    await harness.controller.indexVault();
+    expect(obsidianMocks.requestUrl).toHaveBeenCalled();
     expect(
       harness.registry.peek(BASE_PATH)?.store.listMetadata()[0].preview,
     ).toContain("gamma recovered event");
-    expect(harness.notices.length).toBe(noticesAfterFailure);
+    await harness.controller.dispose();
   });
 
   it("dispose invalidates an in-flight provider result before mutation", async () => {
