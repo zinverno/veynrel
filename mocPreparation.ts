@@ -1,3 +1,4 @@
+import { protectedMarkdownContent } from "./utils/protectedMarkdown";
 import { instructionPath } from "./utils/knowledgeScope";
 import { App, type FileView, Modal, TFile, TFolder, normalizePath, setIcon } from "obsidian";
 import type { ClusterRecord } from "./noteIndex";
@@ -37,7 +38,16 @@ export function canWriteMoc(app: App, folder: TFolder, path: string, file?: TFil
 }
 
 export async function prepareMocs(app: App, clusters: ClusterRecord[], settings: AIHubSettings) {
-  const copied = clusters.filter(c=>!(c.filePaths??[]).some(path=>instructionPath(app.vault,path))).map(c => ({ ...c, filePaths: [...(c.filePaths ?? [])] }));
+  const candidates = clusters.map(cluster => ({ ...cluster, filePaths: [...(cluster.filePaths ?? [])] }));
+  const files = new Map<string, { path: string; file: TFile | null; mtime?: number; size?: number }>();
+  const excluded = new Set<string>();
+  for (const path of new Set(candidates.flatMap(cluster => cluster.filePaths))) {
+    if (instructionPath(app.vault, path)) { excluded.add(path); continue; }
+    const file = app.vault.getFileByPath(path);
+    files.set(path, { path, file, mtime: file?.stat?.mtime, size: file?.stat?.size });
+    if (file && protectedMarkdownContent(await app.vault.read(file))) excluded.add(path);
+  }
+  const copied = candidates.filter(cluster => !cluster.filePaths.some(path => excluded.has(path)));
   const configuredFolder = settings.mocFolder.replace(/\/+$/, "") || "MOCs";
   const folder = normalizePath(configuredFolder);
   const model = languageModelSettingsSnapshot(settings);
@@ -51,7 +61,7 @@ export async function prepareMocs(app: App, clusters: ClusterRecord[], settings:
     const key = pathKey(child.path);
     occupied.set(key, !occupied.has(key) && child instanceof TFile ? child : null);
   }
-  const sources = copied.map(cluster => cluster.filePaths.map(path => ({ path, file: app.vault.getFileByPath(path) })));
+  const sources = copied.map(cluster => cluster.filePaths.map(path => files.get(path)!));
   if (sources.some(group => group.some(source => !source.file))) error = t("@processing.source-stale");
   const targets: { path: string; existing?: TFile; before?: string }[] = [];
   const observed: { path: string; before: string; marked: boolean }[] = [];

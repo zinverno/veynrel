@@ -1747,8 +1747,9 @@ export default class AIHubPlugin extends Plugin {
     const { clusters, folder, model } = prepared;
     const instruction=await ticket?.resolve();ticket?.assert();
     const vault = this.app.vault;
-    const sourcesCurrent = (index: number) => prepared.sources[index].every(({path, file}) =>
-      file && file.path === path && vault.getFileByPath(path) === file && !instructionPath(vault, path));
+    const sourcesCurrent = (index: number) => prepared.sources[index].every(({path, file, mtime, size}) =>
+      file && file.path === path && vault.getFileByPath(path) === file &&
+      file.stat?.mtime === mtime && file.stat?.size === size && !instructionPath(vault, path));
     if (epoch !== this.mocEpoch || instructionPath(vault, folder) ||
       (vault.getAbstractFileByPath(folder) ?? null) !== prepared.root || !clusters.every((_, index) => sourcesCurrent(index))) {
       new Notice(tr("@processing.stale")); return;

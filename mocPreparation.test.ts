@@ -49,6 +49,13 @@ beforeEach(async () => { Plugin = (await vi.importActual<typeof import("./main")
 afterEach(() => { vi.unstubAllGlobals(); });
 const modal = () => mocks.Modal.opened.at(-1)!;
 describe("MOC preparation protects all existing generator entry points", () => {
+  it("omits a marked cluster source even when its host cache shows no service marker", async () => {
+    const f = fixture();
+    f.text.set(f.clusters[0].filePaths[0], "---\nveynrel-service: organization-report\n---\nProtected fixture");
+    const prepared = await prepareMocs(f.app, f.clusters, f.plugin.settings);
+    expect(prepared.clusters).not.toContainEqual(f.clusters[0]);
+    expect(prepared.sources.flat().map(source => source.path)).not.toContain(f.clusters[0].filePaths[0]);
+  });
   it.each(["cancel", "close"])("%s performs no folder/file writes or requests", async action => {
     const f = fixture(); f.clusters[0].description = "";
     const pending = f.plugin.generateMOCsFromClusters(); await flush();
