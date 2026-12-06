@@ -69,7 +69,7 @@ describe("private buffered transport", () => {
     const send = vi.fn(); vi.stubGlobal("fetch", send);
     const Native = Request;
     vi.stubGlobal("Request", class extends Native {
-      constructor(url: URL, init: RequestInit & { duplex: string }) { void init.duplex; super(url, { ...init, body: String(init.body), method: "POST" }); }
+      constructor(url: URL, init: RequestInit & { duplex: string }) { void init.duplex; super(url, { ...init, body: "[object ReadableStream]", method: "POST" }); }
     });
     const dispatch = vi.fn();
     await expect(privateRequest({ url: "https://example.test/", method: "POST", contentType: "application/json", body: "{}" }, undefined, dispatch)).rejects.toBeInstanceOf(PrivateTransportUnavailable);

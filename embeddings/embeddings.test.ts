@@ -76,7 +76,7 @@ describe("caller-specific timeouts", () => {
   it.each([undefined, 90_000])("times out at %s and never retries a pending request", async (timeout) => {
     vi.useFakeTimers();
     let reject!: (error: Error) => void;
-    request.mockImplementation(() => new Promise((_resolve, rejectRequest) => { reject = rejectRequest; }) as ReturnType<typeof privateRequest>);
+    request.mockImplementation(() => new Promise((_resolve, rejectRequest) => { reject = rejectRequest; }));
     const settled = call(timeout).catch((error: unknown) => error);
     await vi.advanceTimersByTimeAsync((timeout ?? 30_000) - 1);
     const marker = vi.fn(); void settled.then(marker);
@@ -87,7 +87,7 @@ describe("caller-specific timeouts", () => {
     reject(new Error("late private-response")); await Promise.resolve();
   });
   it.each(["openai", "ollama"])("%s forwards the explicit batch timeout", async (kind) => {
-    vi.useFakeTimers(); request.mockImplementation(() => new Promise(() => {}) as ReturnType<typeof privateRequest>);
+    vi.useFakeTimers(); request.mockImplementation(() => new Promise(() => {}));
     const provider = kind === "ollama" ? new OllamaEmbeddingProvider({ model: "test", baseUrl: "http://localhost" })
       : new OpenAICompatibleEmbeddingProvider({ provider: "openrouter", model: "test", baseUrl: "https://example.test", apiKey: "" });
     const pending = provider.embed(["test"], { timeoutMs: 90_000 }).catch((error: unknown) => error);
@@ -95,7 +95,7 @@ describe("caller-specific timeouts", () => {
     await vi.advanceTimersByTimeAsync(60_000); expect(await pending).toMatchObject({ code: "timeout" });
   });
   it("connection test retains the 30 second default and fixed phrase", async () => {
-    vi.useFakeTimers(); request.mockImplementation(() => new Promise(() => {}) as ReturnType<typeof privateRequest>);
+    vi.useFakeTimers(); request.mockImplementation(() => new Promise(() => {}));
     const pending = testEmbeddingConnection({ ...DEFAULT_EMBEDDING_SETTINGS, embeddingProvider: "ollama" }).catch((error: unknown) => error);
     await vi.advanceTimersByTimeAsync(30_000);
     expect(await pending).toMatchObject({ code: "timeout" });

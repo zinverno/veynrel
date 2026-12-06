@@ -129,7 +129,7 @@ describe("OpenRouter rerank boundary", () => {
     const provider = new OpenRouterRerankProvider(disabled, transport);
     expect(transport).not.toHaveBeenCalled();
     await testRerankConnection(disabled, signal(), provider);
-    const body = JSON.parse((transport.mock.calls[0][0] as RequestUrlParam).body as string) as { query: string; documents: string[] };
+    const body = JSON.parse(transport.mock.calls[0][0].body as string) as { query: string; documents: string[] };
     expect(body.query).toBe("Which fruit is yellow?");
     expect(body.documents).toEqual(["A banana is yellow.", "A bicycle has two wheels."]);
   });
