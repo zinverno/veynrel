@@ -111,7 +111,7 @@ describe("MOC preparation protects all existing generator entry points", () => {
     const original = await sealMoc(path, "Previously generated\n");
     await f.vault.create(path, original);
     vi.mocked(f.app.workspace.iterateAllLeaves).mockImplementation(visit => {
-      visit({view: {}, getViewState: () => ({state: {file: path}})} as Parameters<typeof visit>[0]);
+      visit({view: {}, getViewState: () => ({state: {file: path}})} as unknown as Parameters<typeof visit>[0]);
     });
     const planned = await prepareMocs(f.app, f.clusters, f.plugin.settings);
     expect(planned.targets.map(target => target.path)).toEqual(["MOCs/Topic-2.md"]);
