@@ -2113,12 +2113,12 @@ describe("automatic semantic index synchronization", () => {
   });
 
   it("pauses RouterAI after a failed automatic batch until a confirmed update", async ({ onTestFinished }) => {
-    const transport = vi.spyOn(globalThis, "fetch").mockImplementation(async (request) => {
+    vi.stubGlobal("fetch", async (request: Request) => {
       if (!(request instanceof Request)) throw new Error("Expected an official RouterAI request.");
       const result = await obsidianMocks.requestUrl({ url: request.url, body: await request.text() });
       return new Response(result.text, { status: result.status });
     });
-    onTestFinished(() => transport.mockRestore());
+    onTestFinished(() => { vi.unstubAllGlobals(); vi.stubGlobal("window", testWindow); });
     const harness = createHarness(semantic({ embeddingProvider: "routerai", routerAiApiKey: "fixture",
       embeddingBaseUrl: "https://routerai.ru/api/v1" }));
     harness.registerAutomaticSync();
