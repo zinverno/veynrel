@@ -1,0 +1,1147 @@
+{
+  "DEV-architecture": {
+    "stats": {
+      "A0/openai/gpt-4o-mini": {
+        "assigned": 12,
+        "received": 11,
+        "accepted": 11,
+        "correct": 8,
+        "strata": {
+          "classified": [
+            4,
+            8
+          ],
+          "ambiguous": [
+            2,
+            2
+          ],
+          "unclassified": [
+            2,
+            2
+          ]
+        },
+        "statuses": {
+          "classified": 4,
+          "ambiguous": 5,
+          "unclassified": 2
+        }
+      },
+      "A1/openai/gpt-4o-mini": {
+        "assigned": 12,
+        "received": 10,
+        "accepted": 10,
+        "correct": 7,
+        "strata": {
+          "classified": [
+            4,
+            8
+          ],
+          "ambiguous": [
+            1,
+            2
+          ],
+          "unclassified": [
+            2,
+            2
+          ]
+        },
+        "statuses": {
+          "classified": 5,
+          "ambiguous": 3,
+          "unclassified": 2
+        }
+      },
+      "A2/openai/gpt-4o-mini": {
+        "assigned": 12,
+        "received": 12,
+        "accepted": 10,
+        "correct": 1,
+        "strata": {
+          "classified": [
+            0,
+            8
+          ],
+          "ambiguous": [
+            1,
+            2
+          ],
+          "unclassified": [
+            0,
+            2
+          ]
+        },
+        "statuses": {
+          "classified": 0,
+          "ambiguous": 10,
+          "unclassified": 0
+        }
+      },
+      "A3/openai/gpt-4o-mini": {
+        "assigned": 12,
+        "received": 12,
+        "accepted": 8,
+        "correct": 3,
+        "strata": {
+          "classified": [
+            2,
+            8
+          ],
+          "ambiguous": [
+            1,
+            2
+          ],
+          "unclassified": [
+            0,
+            2
+          ]
+        },
+        "statuses": {
+          "classified": 6,
+          "ambiguous": 2,
+          "unclassified": 0
+        }
+      }
+    },
+    "observations": [
+      {
+        "slot": "DEV-architecture-D02-A0-mini",
+        "id": "D02",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A0",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Projects/beacon/Tasks",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-architecture-D02-A1-mini",
+        "id": "D02",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A1",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Projects/beacon/Tasks",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-architecture-D02-A2-mini",
+        "id": "D02",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A2",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-architecture-D02-A3-mini",
+        "id": "D02",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A3",
+        "expected": "classified",
+        "received": true,
+        "accepted": false,
+        "correct": false,
+        "rejected": true,
+        "status": null
+      },
+      {
+        "slot": "DEV-architecture-D14-A1-mini",
+        "id": "D14",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A1",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": "Projects/beacon/Tasks",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-architecture-D14-A2-mini",
+        "id": "D14",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A2",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-architecture-D14-A3-mini",
+        "id": "D14",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A3",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": "Metrics",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-architecture-D14-A0-mini",
+        "id": "D14",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A0",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Projects/beacon/Metrics",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-architecture-D15-A2-mini",
+        "id": "D15",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A2",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-architecture-D15-A3-mini",
+        "id": "D15",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A3",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": "Practice",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-architecture-D15-A0-mini",
+        "id": "D15",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A0",
+        "expected": "classified",
+        "received": false,
+        "accepted": false,
+        "correct": false,
+        "status": null
+      },
+      {
+        "slot": "DEV-architecture-D15-A1-mini",
+        "id": "D15",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A1",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Projects/atlas/Practice",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-architecture-D08-A3-mini",
+        "id": "D08",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A3",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Journal",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-architecture-D08-A0-mini",
+        "id": "D08",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A0",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-architecture-D08-A1-mini",
+        "id": "D08",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A1",
+        "expected": "classified",
+        "received": false,
+        "accepted": false,
+        "correct": false,
+        "status": null
+      },
+      {
+        "slot": "DEV-architecture-D08-A2-mini",
+        "id": "D08",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A2",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-architecture-D03-A0-mini",
+        "id": "D03",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A0",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-architecture-D03-A1-mini",
+        "id": "D03",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A1",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-architecture-D03-A2-mini",
+        "id": "D03",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A2",
+        "expected": "classified",
+        "received": true,
+        "accepted": false,
+        "correct": false,
+        "rejected": true,
+        "status": null
+      },
+      {
+        "slot": "DEV-architecture-D03-A3-mini",
+        "id": "D03",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A3",
+        "expected": "classified",
+        "received": true,
+        "accepted": false,
+        "correct": false,
+        "rejected": true,
+        "status": null
+      },
+      {
+        "slot": "DEV-architecture-D11-A1-mini",
+        "id": "D11",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A1",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Projects/atlas/Meetings",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-architecture-D11-A2-mini",
+        "id": "D11",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A2",
+        "expected": "classified",
+        "received": true,
+        "accepted": false,
+        "correct": false,
+        "rejected": true,
+        "status": null
+      },
+      {
+        "slot": "DEV-architecture-D11-A3-mini",
+        "id": "D11",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A3",
+        "expected": "classified",
+        "received": true,
+        "accepted": false,
+        "correct": false,
+        "rejected": true,
+        "status": null
+      },
+      {
+        "slot": "DEV-architecture-D11-A0-mini",
+        "id": "D11",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A0",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Projects/atlas/Meetings",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-architecture-D09-A2-mini",
+        "id": "D09",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A2",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-architecture-D09-A3-mini",
+        "id": "D09",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A3",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Projects/atlas/Sources",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-architecture-D09-A0-mini",
+        "id": "D09",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A0",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-architecture-D09-A1-mini",
+        "id": "D09",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A1",
+        "expected": "classified",
+        "received": false,
+        "accepted": false,
+        "correct": false,
+        "status": null
+      },
+      {
+        "slot": "DEV-architecture-D16-A3-mini",
+        "id": "D16",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A3",
+        "expected": "classified",
+        "received": true,
+        "accepted": false,
+        "correct": false,
+        "rejected": true,
+        "status": null
+      },
+      {
+        "slot": "DEV-architecture-D16-A0-mini",
+        "id": "D16",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A0",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Projects/beacon/Practice",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-architecture-D16-A1-mini",
+        "id": "D16",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A1",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Projects/beacon/Practice",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-architecture-D16-A2-mini",
+        "id": "D16",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A2",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-architecture-D18-A0-mini",
+        "id": "D18",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A0",
+        "expected": "ambiguous",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-architecture-D18-A1-mini",
+        "id": "D18",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A1",
+        "expected": "ambiguous",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-architecture-D18-A2-mini",
+        "id": "D18",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A2",
+        "expected": "ambiguous",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-architecture-D18-A3-mini",
+        "id": "D18",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A3",
+        "expected": "ambiguous",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-architecture-D20-A1-mini",
+        "id": "D20",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A1",
+        "expected": "ambiguous",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-architecture-D20-A2-mini",
+        "id": "D20",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A2",
+        "expected": "ambiguous",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-architecture-D20-A3-mini",
+        "id": "D20",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A3",
+        "expected": "ambiguous",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-architecture-D20-A0-mini",
+        "id": "D20",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A0",
+        "expected": "ambiguous",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-architecture-D21-A2-mini",
+        "id": "D21",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A2",
+        "expected": "unclassified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-architecture-D21-A3-mini",
+        "id": "D21",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A3",
+        "expected": "unclassified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": "Ideas",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-architecture-D21-A0-mini",
+        "id": "D21",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A0",
+        "expected": "unclassified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": null,
+        "status": "unclassified"
+      },
+      {
+        "slot": "DEV-architecture-D21-A1-mini",
+        "id": "D21",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A1",
+        "expected": "unclassified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": null,
+        "status": "unclassified"
+      },
+      {
+        "slot": "DEV-architecture-D24-A3-mini",
+        "id": "D24",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A3",
+        "expected": "unclassified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": "Tasks",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-architecture-D24-A0-mini",
+        "id": "D24",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A0",
+        "expected": "unclassified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": null,
+        "status": "unclassified"
+      },
+      {
+        "slot": "DEV-architecture-D24-A1-mini",
+        "id": "D24",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A1",
+        "expected": "unclassified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": null,
+        "status": "unclassified"
+      },
+      {
+        "slot": "DEV-architecture-D24-A2-mini",
+        "id": "D24",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A2",
+        "expected": "unclassified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      }
+    ]
+  },
+  "DEV-fragments": {
+    "stats": {
+      "A4/openai/gpt-4o-mini": {
+        "assigned": 12,
+        "received": 12,
+        "accepted": 9,
+        "correct": 1,
+        "strata": {
+          "classified": [
+            0,
+            8
+          ],
+          "ambiguous": [
+            1,
+            2
+          ],
+          "unclassified": [
+            0,
+            2
+          ]
+        },
+        "statuses": {
+          "classified": 0,
+          "ambiguous": 9,
+          "unclassified": 0
+        }
+      }
+    },
+    "observations": [
+      {
+        "slot": "DEV-fragments-D02-A4-mini",
+        "id": "D02",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A4",
+        "expected": "classified",
+        "received": true,
+        "accepted": false,
+        "correct": false,
+        "rejected": true,
+        "status": null
+      },
+      {
+        "slot": "DEV-fragments-D14-A4-mini",
+        "id": "D14",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A4",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-fragments-D15-A4-mini",
+        "id": "D15",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A4",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-fragments-D08-A4-mini",
+        "id": "D08",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A4",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-fragments-D03-A4-mini",
+        "id": "D03",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A4",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-fragments-D11-A4-mini",
+        "id": "D11",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A4",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-fragments-D09-A4-mini",
+        "id": "D09",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A4",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-fragments-D16-A4-mini",
+        "id": "D16",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A4",
+        "expected": "classified",
+        "received": true,
+        "accepted": false,
+        "correct": false,
+        "rejected": true,
+        "status": null
+      },
+      {
+        "slot": "DEV-fragments-D18-A4-mini",
+        "id": "D18",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A4",
+        "expected": "ambiguous",
+        "received": true,
+        "accepted": false,
+        "correct": false,
+        "rejected": true,
+        "status": null
+      },
+      {
+        "slot": "DEV-fragments-D20-A4-mini",
+        "id": "D20",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A4",
+        "expected": "ambiguous",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-fragments-D21-A4-mini",
+        "id": "D21",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A4",
+        "expected": "unclassified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-fragments-D24-A4-mini",
+        "id": "D24",
+        "model": "openai/gpt-4o-mini",
+        "arm": "A4",
+        "expected": "unclassified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": null,
+        "status": "ambiguous"
+      }
+    ]
+  },
+  "DEV-models": {
+    "stats": {
+      "A0/openai/gpt-5.4-mini": {
+        "assigned": 9,
+        "received": 9,
+        "accepted": 9,
+        "correct": 6,
+        "strata": {
+          "classified": [
+            5,
+            5
+          ],
+          "ambiguous": [
+            0,
+            2
+          ],
+          "unclassified": [
+            1,
+            2
+          ]
+        },
+        "statuses": {
+          "classified": 7,
+          "ambiguous": 1,
+          "unclassified": 1
+        }
+      },
+      "A0/deepseek/deepseek-v4-pro-0813": {
+        "assigned": 9,
+        "received": 9,
+        "accepted": 9,
+        "correct": 9,
+        "strata": {
+          "classified": [
+            5,
+            5
+          ],
+          "ambiguous": [
+            2,
+            2
+          ],
+          "unclassified": [
+            2,
+            2
+          ]
+        },
+        "statuses": {
+          "classified": 5,
+          "ambiguous": 2,
+          "unclassified": 2
+        }
+      }
+    },
+    "observations": [
+      {
+        "slot": "DEV-models-D02-A0-gpt",
+        "id": "D02",
+        "model": "openai/gpt-5.4-mini",
+        "arm": "A0",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Projects/beacon/Tasks",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-models-D02-A0-deep",
+        "id": "D02",
+        "model": "deepseek/deepseek-v4-pro-0813",
+        "arm": "A0",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Projects/beacon/Tasks",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-models-D14-A0-deep",
+        "id": "D14",
+        "model": "deepseek/deepseek-v4-pro-0813",
+        "arm": "A0",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Projects/beacon/Metrics",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-models-D14-A0-gpt",
+        "id": "D14",
+        "model": "openai/gpt-5.4-mini",
+        "arm": "A0",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Projects/beacon/Metrics",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-models-D15-A0-gpt",
+        "id": "D15",
+        "model": "openai/gpt-5.4-mini",
+        "arm": "A0",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Projects/atlas/Practice",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-models-D15-A0-deep",
+        "id": "D15",
+        "model": "deepseek/deepseek-v4-pro-0813",
+        "arm": "A0",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Projects/atlas/Practice",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-models-D08-A0-deep",
+        "id": "D08",
+        "model": "deepseek/deepseek-v4-pro-0813",
+        "arm": "A0",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Journal",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-models-D08-A0-gpt",
+        "id": "D08",
+        "model": "openai/gpt-5.4-mini",
+        "arm": "A0",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Journal",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-models-D03-A0-gpt",
+        "id": "D03",
+        "model": "openai/gpt-5.4-mini",
+        "arm": "A0",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Projects/atlas/Ideas",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-models-D03-A0-deep",
+        "id": "D03",
+        "model": "deepseek/deepseek-v4-pro-0813",
+        "arm": "A0",
+        "expected": "classified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": "Projects/atlas/Ideas",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-models-D18-A0-deep",
+        "id": "D18",
+        "model": "deepseek/deepseek-v4-pro-0813",
+        "arm": "A0",
+        "expected": "ambiguous",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-models-D18-A0-gpt",
+        "id": "D18",
+        "model": "openai/gpt-5.4-mini",
+        "arm": "A0",
+        "expected": "ambiguous",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": "Projects/beacon/Journal",
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-models-D20-A0-gpt",
+        "id": "D20",
+        "model": "openai/gpt-5.4-mini",
+        "arm": "A0",
+        "expected": "ambiguous",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": "Projects/beacon/Meetings",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-models-D20-A0-deep",
+        "id": "D20",
+        "model": "deepseek/deepseek-v4-pro-0813",
+        "arm": "A0",
+        "expected": "ambiguous",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": null,
+        "status": "ambiguous"
+      },
+      {
+        "slot": "DEV-models-D21-A0-deep",
+        "id": "D21",
+        "model": "deepseek/deepseek-v4-pro-0813",
+        "arm": "A0",
+        "expected": "unclassified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": null,
+        "status": "unclassified"
+      },
+      {
+        "slot": "DEV-models-D21-A0-gpt",
+        "id": "D21",
+        "model": "openai/gpt-5.4-mini",
+        "arm": "A0",
+        "expected": "unclassified",
+        "received": true,
+        "accepted": true,
+        "correct": false,
+        "folder": "Journal",
+        "status": "classified"
+      },
+      {
+        "slot": "DEV-models-D24-A0-gpt",
+        "id": "D24",
+        "model": "openai/gpt-5.4-mini",
+        "arm": "A0",
+        "expected": "unclassified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": null,
+        "status": "unclassified"
+      },
+      {
+        "slot": "DEV-models-D24-A0-deep",
+        "id": "D24",
+        "model": "deepseek/deepseek-v4-pro-0813",
+        "arm": "A0",
+        "expected": "unclassified",
+        "received": true,
+        "accepted": true,
+        "correct": true,
+        "folder": null,
+        "status": "unclassified"
+      }
+    ]
+  },
+  "modelPanelExistingA0Mini": {
+    "assigned": 9,
+    "accepted": 8,
+    "correct": 6,
+    "strata": {
+      "classified": [
+        2,
+        5
+      ],
+      "ambiguous": [
+        2,
+        2
+      ],
+      "unclassified": [
+        2,
+        2
+      ]
+    }
+  }
+}
