@@ -31,7 +31,9 @@ export function prepareRouterAiPost(url: string, text: string, headers: Record<s
   } catch {
     throw new RouterAiTransportError("unsupported");
   }
-  if (!duplexRead || !request.body || request.headers.has("content-type")) throw new RouterAiTransportError("unsupported");
+  if (!duplexRead || !request.body || request.headers.has("content-type") || request.redirect !== "error") {
+    throw new RouterAiTransportError("unsupported");
+  }
   for (const [name, value] of Object.entries(headers)) request.headers.set(name, value);
   return request;
 }

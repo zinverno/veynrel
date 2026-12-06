@@ -43,6 +43,18 @@ it("rejects a webview that converts a stream to a string before dispatch", async
   expect(send).not.toHaveBeenCalled();
 });
 
+it("rejects a webview that ignores the redirect veto before dispatch", async () => {
+  const BrowserRequest = Request;
+  vi.stubGlobal("Request", class extends BrowserRequest {
+    get redirect(): RequestRedirect { return "follow"; }
+  });
+  const send = vi.fn(), dispatch = vi.fn();
+  vi.stubGlobal("fetch", send);
+  await expect(postToRouterAi(chat, "{}", {}, undefined, dispatch)).rejects.toMatchObject({reason:"unsupported"});
+  expect(dispatch).not.toHaveBeenCalled();
+  expect(send).not.toHaveBeenCalled();
+});
+
 it("skips a pre-aborted dispatch and never resends after a connection loss", async () => {
   const send = vi.fn().mockRejectedValueOnce(new TypeError("private diagnostic"));
   const dispatch = vi.fn();
