@@ -1,0 +1,376 @@
+{
+  "artifacts": {
+    "main.js": "30a5501c7b0e0f55928086e083720d5652a7e7d88660162cc3f80205d4df4fc1",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+  },
+  "runtime": "c1ea1f0f9485f2eb4ebad7eef476c53d0cc37fb1",
+  "scenarios": {
+    "veynrel-actions-native-r14-pair": {
+      "status": "PASS",
+      "checks": [
+        "Passive Workspace and Findings navigation does not scan, read Markdown or write",
+        "Check exposes bounded evidence-backed findings",
+        "Selected Workspace folder is one; the explicitly shown pair may include an external target",
+        "Real pair retains exact homonym paths and saved source context",
+        "No note writes before separate Apply confirmation",
+        "Explicit Apply adds only the full-path link; target, diary, YAML, CRLF, Unicode and unrelated notes preserved",
+        "Separate Undo restores every original Markdown byte",
+        "Returning retains originating finding and route",
+        "Native split buffer contains an unsaved test edit",
+        "Affected open split editor refuses write consent",
+        "en/dark/390px local plan uses native theme without horizontal overflow",
+        "en/dark: keyboard focus remains in local plan",
+        "en/light/390px local plan uses native theme without horizontal overflow",
+        "en/light: keyboard focus remains in local plan",
+        "ru/dark/390px local plan uses native theme without horizontal overflow",
+        "ru/dark: keyboard focus remains in local plan",
+        "ru/light/390px local plan uses native theme without horizontal overflow",
+        "ru/light: keyboard focus remains in local plan",
+        "Real popout owns local-plan document and focus",
+        "Focus returns to main after popout close",
+        "BOM stripped by native Vault.read refuses preparation before a new journal or Markdown write",
+        "Selected actual edit preserves both shown snapshots and disables stale decision",
+        "Cache events preserve pending reads; after closing, reopening reads both saved sources afresh",
+        "Finding dismissal survives a repeated local scan without Markdown changes",
+        "Zero model requests and unhandled exceptions; all original files byte-identical at finish"
+      ],
+      "reportSha256": "d1ce912f82c651785a9f882eb45eeabd19315c4ad96d2a6dd47b436bd365055d",
+      "processGroupClean": true,
+      "cdpClosed": true
+    },
+    "veynrel-inbox-native-r14-index-503": {
+      "status": "PASS",
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Cold descriptor probe received 200, every physical POST with note excerpts received HTTP/1.1 503, per-batch hashes compared",
+        "All Markdown byte-identical"
+      ],
+      "reportSha256": "8db7334b6343f933edc2f1f2d324c559ea7084d46bfbfd66f3d6a75abf79156c",
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "index503": {
+        "provider": "OpenAI-compatible, HTTP/1.1 fixture in the process network namespace",
+        "automaticRequestsBeforeConsent": 0,
+        "explicitIndexCommands": 1,
+        "confirmations": 1,
+        "physicalPosts": 2,
+        "dimensionProbePosts": 1,
+        "noteBatchPosts": 1,
+        "trace": [
+          {
+            "method": "POST",
+            "path": "/v1/embeddings",
+            "httpVersion": "1.1",
+            "status": 200,
+            "kind": "dimension-probe",
+            "authHeader": false,
+            "at": 1796595100879,
+            "model": "r11-compatible-embeddings-503",
+            "inputDigest": "8219c94cf0d11e1fdde801af19a95771aad93109d1e240f2b4332c1cdf7f9fea",
+            "chunks": 1
+          },
+          {
+            "method": "POST",
+            "path": "/v1/embeddings",
+            "httpVersion": "1.1",
+            "status": 503,
+            "kind": "note-batch",
+            "authHeader": false,
+            "at": 1796595100997,
+            "model": "r11-compatible-embeddings-503",
+            "inputDigest": "c139f2683522ec5f613046560d65607f63460eb86cdc2acaf3ba52ee7100edb3",
+            "chunks": 32
+          }
+        ],
+        "noteCount": 176,
+        "noteTreeBefore": "acb634ac3d380085e3fc2815597b629e8c156adce9075d4dff08532055e8118d",
+        "noteTreeAfter": "acb634ac3d380085e3fc2815597b629e8c156adce9075d4dff08532055e8118d",
+        "terminal": "Indexing complete.\nEmbedding provider is temporarily unavailable. Try again later."
+      }
+    },
+    "veynrel-inbox-native-r14-scope-ingress": {
+      "status": "PASS",
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Actual loopback HTTP request bodies inspected for independent ordinary and service note canaries",
+        "All Markdown byte-identical"
+      ],
+      "reportSha256": "d590045a97fc035991e450a739b0e6740e0182bbeb7d523a04074863c5e3f0d9",
+      "processGroupClean": true,
+      "cdpClosed": true
+    },
+    "veynrel-inbox-native-r14-scope-ingress-current": {
+      "status": "PASS",
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "All Markdown byte-identical"
+      ],
+      "reportSha256": "1573f915a6943b671bc906cde0c456ef2df930b23301e3f861ef13dbee454bfc",
+      "processGroupClean": true,
+      "cdpClosed": true
+    },
+    "veynrel-inbox-native-r14-upgrade": {
+      "status": "PASS",
+      "checks": [
+        "Previous build loaded before upgrade",
+        "Loading the upgrade preserves published synthetic settings bytes",
+        "Native frame applies only to the disposable host",
+        "Upgraded plugin opens the registered folder",
+        "Original binary attachment byte-identical; requests limited to synthetic loopback",
+        "All Markdown byte-identical"
+      ],
+      "reportSha256": "8fbb333b2ecf1cbef7c4db6a675e98e83578dbb8d6b83fb544dc6754e624ad55",
+      "processGroupClean": true,
+      "cdpClosed": true
+    },
+    "veynrel-pair-inspector-r13-moc-control": {
+      "status": "PASS",
+      "checks": [],
+      "reportSha256": "f2b2d5bc87f52b6279a2f3439dc7c55dffc4f3126fe7647c6d5b0907da5830ba",
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "moc": {
+        "moc-observations.json": {
+          "sha256": "445eca6de2877142a61cf062c53e95cf7eeff4ef4a4b641e9558f0918d9440dc",
+          "artifactHashesVerified": true
+        }
+      }
+    },
+    "veynrel-pair-inspector-r13-moc-late": {
+      "status": "PASS",
+      "checks": [],
+      "reportSha256": "28a2457125dfd85d1223f79d5e223067208db139db1ff242243687e2e825d149",
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "moc": {
+        "moc-late.json": {
+          "sha256": "b5705d2e1b650b152851ec97f1999d7b6cd961140e966faaaa537afbcd63c5aa",
+          "artifactHashesVerified": true
+        }
+      }
+    },
+    "veynrel-pair-inspector-r13-moc-private": {
+      "status": "PASS",
+      "checks": [],
+      "reportSha256": "01f2081272c6cd4e1a78bfd7f9243d34f89335469e813e6801d751196a47647c",
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "moc": {
+        "moc-privacy.json": {
+          "sha256": "9a6f593be5ba6580aeb56e6227916038d1ae6c16ec8bd293de1a02fd05e5106e",
+          "artifactHashesVerified": true
+        }
+      }
+    },
+    "veynrel-recall-native-r14-preview": {
+      "status": "PASS",
+      "checks": [
+        "Both exact generated cards visible while native editor and disk bytes remain unchanged",
+        "Cancel leaves source and Recall store byte-identical",
+        "User edit during review blocks applying a stale preview",
+        "New explicit approval appends each displayed card exactly once",
+        "Full native restart retains exact source, Recall store and two active card identities"
+      ],
+      "reportSha256": "3cf637e003be4d3bb89f05a6bcddf50310e791700c80dc63de6aea2fcf50430f",
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "generatedPreview": {
+        "source": "Study RU.md",
+        "visibleBody": "\n## Flashcards\n#flashcards\n\nЧто означает атомарность транзакции?::Транзакция выполняется целиком либо её изменения не сохраняются.\nЧто ограничивает изоляция транзакций?::Взаимное влияние параллельных транзакций.\n",
+        "sourceBefore": "915d8cbc84ac5d810c2453ee453c2115b27ca1274bfc2c691b358dd46b708cae",
+        "sourceAfterCancel": "915d8cbc84ac5d810c2453ee453c2115b27ca1274bfc2c691b358dd46b708cae",
+        "userEditBeforeRejectedApply": "daa65bc6c38f64371c794725c80df5e54a7b6b24b12584048ec6e3f6376a63f1",
+        "sourceAfterRejectedApply": "daa65bc6c38f64371c794725c80df5e54a7b6b24b12584048ec6e3f6376a63f1",
+        "sourceBeforeConfirmedApply": "daa65bc6c38f64371c794725c80df5e54a7b6b24b12584048ec6e3f6376a63f1",
+        "sourceAfterConfirmedApply": "ef68fead1a2ceba7d27d65a2f6a11080f058ff6ebdbde40ec9e11c28da5316cc",
+        "sourceAfterRestart": "ef68fead1a2ceba7d27d65a2f6a11080f058ff6ebdbde40ec9e11c28da5316cc",
+        "storeBefore": "0bb6110e879e9cfbda342bc642cb6fd6133c8116d77efa25ce7f8314b21d6c8e",
+        "storeAfterCancel": "0bb6110e879e9cfbda342bc642cb6fd6133c8116d77efa25ce7f8314b21d6c8e",
+        "storeAfter": "12996f54931cdba9a8ad50cf9dbe2ba7e4c556f95d513ae6c08aa16aa2cb94e4",
+        "storeAfterRestart": "12996f54931cdba9a8ad50cf9dbe2ba7e4c556f95d513ae6c08aa16aa2cb94e4",
+        "reopenedCardIds": [
+          "recall-2d86afea75e758be",
+          "recall-6887b2e0c19d1a2c"
+        ],
+        "explicitGenerationCommands": 3,
+        "loopbackRequests": 3
+      }
+    },
+    "veynrel-recall-native-r14-upgrade": {
+      "status": "PASS",
+      "checks": [
+        "Published 2.3.1 creates real v3 data with reviewed and retired cards",
+        "Restored Studio leaves have no view, command or runtime owner",
+        "Upgrade loads legacy cards without writing settings/store or losing preferences",
+        "Migration backup failure blocks the store and preserves stable bytes",
+        "First successful mutation verifies an exact stable backup before v4 persistence",
+        "Migrated schedules and identities survive observed move and retag",
+        "RU generation uses the captured editor and admits two questions",
+        "One native Ctrl+Z removes generation and preserves earlier manual typing",
+        "Native Ctrl+Shift+Z restores the identical block and active cards",
+        "A later manual edit has its own Undo step",
+        "Existing command appends EN questions through the same generator",
+        "Reading-view generation activates the editor, saves the actual file and admits the queue",
+        "Reading-view Undo invalidates the active queue and preserves adjacent typing",
+        "Reading-view Redo restores the exact saved block and queue",
+        "Typing after Reading-view generation remains a separate Undo step",
+        "Metadata failure reports a partial result while keeping the saved questions",
+        "Retry-load and Refresh recover saved questions and exact schedules without regenerating",
+        "Vocabulary imports locally with two independent directions",
+        "An unrecognized vocabulary heading reports the note and preserves existing cards",
+        "Malformed vocabulary entry reports the exact line without a model request",
+        "Parent scope excludes db2 from counters and question",
+        "Native rating key 3 commits one review in the selected topic",
+        "Vocabulary hides translation until reveal and shows language direction",
+        "Rename, reorder and retag preserve IDs and schedules",
+        "Disabling reverse direction retires its cards without deleting progress",
+        "Re-enabling reverse restores exact histories",
+        "A new dictionary on the renamed source path imports independent cards",
+        "Reviewing the reused path leaves the moved dictionary history unchanged",
+        "Full refresh and repeated moves retain both independent dictionaries",
+        "Three saved prose edits issue zero cards.json writes in native Obsidian",
+        "Length completion makes no insertion",
+        "Malformed output makes no insertion and no repair request",
+        "Source edits while the model waits are preserved and block generation apply",
+        "Long input is rejected before transport",
+        "Explicit selection bounds long-note generation",
+        "Owner restart preserves prompt and exact vocabulary schedules",
+        "Full Obsidian process restart preserves vocabulary history and prompt",
+        "Reused-path dictionary history survives full process restart independently",
+        "en/light/320: localized Recall without horizontal overflow",
+        "en/light/390: localized Recall without horizontal overflow",
+        "en/light/1280: localized Recall without horizontal overflow",
+        "en/dark/320: localized Recall without horizontal overflow",
+        "en/dark/390: localized Recall without horizontal overflow",
+        "en/dark/1280: localized Recall without horizontal overflow",
+        "ru/light/320: localized Recall without horizontal overflow",
+        "ru/light/390: localized Recall without horizontal overflow",
+        "ru/light/1280: localized Recall without horizontal overflow",
+        "ru/dark/320: localized Recall without horizontal overflow",
+        "ru/dark/390: localized Recall without horizontal overflow",
+        "ru/dark/1280: localized Recall without horizontal overflow",
+        "Old stable runtime refuses the newer Recall schema without overwriting it",
+        "Restoring the complete stable snapshot recovers reviewed and retired histories"
+      ],
+      "reportSha256": "d6099fd71d8f4f5774d7aa7f0a76da83a0c859220f7e968431488fed80e11f0c",
+      "processGroupClean": true,
+      "cdpClosed": true
+    },
+    "veynrel-resume-batch-native-r14-full": {
+      "status": "PASS",
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Cold history does not create recovery storage",
+        "Consent gates first dispatch",
+        "Durable stop after one response; two pending, detached view did not dispatch",
+        "Cancelling generated Recall output preserves the Markdown and prepared payload",
+        "Saved payload apply and Recall import produce zero network calls; Markdown is byte-identical across import",
+        "Two separate supplement jobs; exact duplicates filtered, all duplicate response writes zero bytes",
+        "No detail overflow at 390 px",
+        "All Markdown byte-identical"
+      ],
+      "reportSha256": "82442225e08bf961edc408e11881e0ad4c53794ce30b649365394dd3fda6189b",
+      "processGroupClean": true,
+      "cdpClosed": true
+    },
+    "veynrel-inbox-native-r14-provider-transports": {
+      "status": "PASS",
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "All Markdown byte-identical"
+      ],
+      "reportSha256": "698a3fc4223d024783fde7e42a2abe027d06a3b9806fe29cdacf3817c398304e",
+      "processGroupClean": true,
+      "cdpClosed": true
+    },
+    "veynrel-inbox-native-r14-protected-scope": {
+      "status": "PASS",
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "All Markdown byte-identical"
+      ],
+      "reportSha256": "ba2c7aad5c1e28f41528bd04f0d3a37247440796f923db2ae35c317b5b1e443a",
+      "processGroupClean": true,
+      "cdpClosed": true
+    }
+  },
+  "tlsControls": {
+    "postCount": 15,
+    "uniquePostCount": 15,
+    "chat": 10,
+    "embedding": 5,
+    "outsideOrigin": 0
+  },
+  "scopeChecks": [
+    {
+      "operation": "deep-only-protected",
+      "scheduled": 7,
+      "observed": {
+        "total": 7,
+        "analyzed": 0,
+        "complete": false
+      },
+      "posts": 0
+    },
+    {
+      "operation": "deep-mixed",
+      "scheduled": 8,
+      "observed": {
+        "total": 8,
+        "analyzed": 1,
+        "complete": false
+      },
+      "posts": 1
+    },
+    {
+      "operation": "recall-GUARD1",
+      "status": "error",
+      "reason": "source-unavailable",
+      "posts": 0
+    },
+    {
+      "operation": "recall-GUARD2",
+      "status": "error",
+      "reason": "source-unavailable",
+      "posts": 0
+    },
+    {
+      "operation": "recall-GUARD3",
+      "status": "error",
+      "reason": "source-unavailable",
+      "posts": 0
+    },
+    {
+      "operation": "recall-GUARD4",
+      "status": "error",
+      "reason": "source-unavailable",
+      "posts": 0
+    },
+    {
+      "operation": "recall-GUARD5",
+      "status": "error",
+      "reason": "source-unavailable",
+      "posts": 0
+    },
+    {
+      "operation": "recall-GUARD6",
+      "status": "error",
+      "reason": "source-unavailable",
+      "posts": 0
+    },
+    {
+      "operation": "recall-GUARD7",
+      "status": "error",
+      "reason": "source-unavailable",
+      "posts": 0
+    },
+    {
+      "operation": "recall-ALLOW",
+      "status": "error",
+      "reason": "invalid-output",
+      "posts": 1
+    }
+  ],
+  "nativePaidRequests": 0
+}
