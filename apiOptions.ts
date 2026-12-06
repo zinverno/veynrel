@@ -18,6 +18,8 @@ export interface CallOptions {
   timeoutMs?: number;
   /** OpenRouter only. Call-specific; never inferred for other API clients. */
   reasoning?: Readonly<{ enabled: false } | { effort: "low" }>;
+  /** Applies the verified RouterAI response format only to the material classifier. */
+  routerAiClassification?: "v1";
   /** Structured analysis must receive an explicit normal completion. */
   requireFinishReason?: boolean;
   /** Optional UTF-8 envelope budget before parsing buffered JSON. */

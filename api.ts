@@ -2,6 +2,7 @@ import { privateRequest, PrivateTransportUnavailable } from "./privateRequest";
 import { isRouterAiGenerationId, type CallOptions } from "./apiOptions";
 export type { CallOptions } from "./apiOptions";
 import { postToRouterAi, RouterAiTransportError } from "./routerAiTransport";
+import { routerAiClassificationFields, usesRouterAiClassificationProfile } from "./classification/routerAiProfile";
 import { t as tr } from "./i18n";
 import { requestUrl } from "obsidian";
 import type { RequestUrlParam, RequestUrlResponse } from "obsidian";
@@ -63,6 +64,10 @@ export function buildChatBody(
     temperature: opts.temperature ?? settings.temperature,
     max_tokens: opts.maxTokens ?? 2000,
   };
+
+  if (!stream && opts.routerAiClassification === "v1" && usesRouterAiClassificationProfile(settings)) {
+    return { ...body, ...routerAiClassificationFields };
+  }
 
   if (stream) body["stream"] = true;
 

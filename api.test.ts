@@ -21,6 +21,7 @@ vi.mock("./privateRequest", async original => ({
 }));
 
 import {
+  buildChatBody,
   callOpenRouter,
   fetchOllamaModels,
   fetchOpenRouterFreeModels,
@@ -129,6 +130,36 @@ function sseToken(content: string): Uint8Array {
 }
 
 describe("API request boundaries", () => {
+  it("uses the frozen strict classification profile only for its RouterAI model and buffered call", () => {
+    const connection = settings({ provider: "routerai", model: "deepseek/deepseek-v4-pro-0813" });
+    const options = { routerAiClassification: "v1", maxTokens: 2048, temperature: 0 } as const;
+    const body = buildChatBody(connection, "System", "Material", options);
+    expect(body).toMatchObject({
+      model: connection.model,
+      provider: { only: ["baidu"], order: ["baidu"], allow_fallbacks: false },
+      reasoning: { enabled: false, exclude: true },
+      response_format: { type: "json_schema", json_schema: {
+        strict: true, schema: { properties: {
+          primary: { anyOf: [{ properties: { evidence: { items: { properties: {
+            start: { type: "integer" }, end: { type: "integer" },
+          } } } } }, { type: "null" }] },
+        } },
+      } },
+      temperature: 0, max_tokens: 2048,
+    });
+    expect(body).not.toHaveProperty("frequency_penalty");
+    for (const legacy of [
+      buildChatBody(connection, "System", "Material", {}),
+      buildChatBody(connection, "System", "Material", options, true),
+      buildChatBody({ ...connection, model: "openai/gpt-4o-mini" }, "System", "Material", options),
+      buildChatBody({ ...connection, provider: "openrouter" }, "System", "Material", options),
+    ]) {
+      expect(legacy).toHaveProperty("frequency_penalty", 0.1);
+      expect(legacy).not.toHaveProperty("response_format");
+      expect(legacy).not.toHaveProperty("provider");
+    }
+  });
+
   beforeEach(() => {
     obsidianMocks.requestUrl.mockReset();
     protectedRequest.mockReset();
