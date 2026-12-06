@@ -1868,7 +1868,7 @@ export class ObsidianSemanticController {
       isCurrent: current,
       allowPath: this.indexPathAllowed,
       embeddingTimeoutMs: INDEXING_EMBEDDING_TIMEOUT_MS,
-      retryTransient: this.plugin.settings.semantic.embeddingProvider !== "routerai",
+      retryTransient: false,
       onProgress: (progress) => {
         if (current()) this.status = { ...this.status, kind: "indexing", failure: undefined, rejectedBatch: undefined, progress: { ...progress } };
       },

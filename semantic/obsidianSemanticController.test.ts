@@ -712,10 +712,19 @@ describe("ObsidianSemanticController commands and lazy behavior", () => {
 describe("safe explicit indexing status", () => {
   beforeEach(() => vi.stubGlobal("window", { setTimeout, clearTimeout }));
   afterEach(() => vi.unstubAllGlobals());
+  it.each(["routerai", "openrouter", "openai-compatible", "ollama"] as const)("never automatically repeats a sent embedding batch for %s", async (embeddingProvider) => {
+    const h = createHarness(semantic({ embeddingProvider }));
+    const runtime = fakeRuntime();
+    h.runtimeFactory.mockReturnValue(runtime);
+    await h.controller.indexVault();
+    expect(runtime.indexVault).toHaveBeenCalledOnce();
+    expect(vi.mocked(runtime.indexVault).mock.calls[0][0]?.retryTransient).toBe(false);
+  });
+
   it.each(["indexVault", "rebuildIndex"] as const)("%s forwards policy, copies progress, then clears it on failure/check/success", async (method) => {
     const h = createHarness(); const gate = deferred<void>();
     const runtime = fakeRuntime({ indexVault: vi.fn(async (options?: IndexingExecutionOptions) => {
-      expect(options?.embeddingTimeoutMs).toBe(90_000); expect(options?.retryTransient).toBe(true);
+      expect(options?.embeddingTimeoutMs).toBe(90_000); expect(options?.retryTransient).toBe(false);
       expect(options?.shouldCommit?.()).toBe(true);
       await runtime.initialize();
       options?.onProgress?.({ phase: "embedding", documentsTotal: 159, chunksTotal: 347, chunksCompleted: 96, batchCurrent: 3, batchTotal: 11 });
