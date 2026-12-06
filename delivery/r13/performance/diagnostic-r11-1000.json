@@ -1,0 +1,208 @@
+{
+  "mode": "scale",
+  "buildSha256": "3e116d2d1ac2d1db984329026780323ad0e564987815b4c094fec74c888a0b0b",
+  "started": "2026-12-06T19:55:43.979Z",
+  "host": {
+    "title": "Veynrel - vault - Obsidian 1.13.7",
+    "electron": "43.6.0",
+    "commands": [
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-floating-actions",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-review-vault"
+    ],
+    "files": 1012
+  },
+  "startReady": 1796586946235,
+  "openDiagnostics": {
+    "state": "loading",
+    "registry": {
+      "version": 2,
+      "registryPath": "Служебное/Правила.md",
+      "decisions": [],
+      "dismissed": []
+    },
+    "folder": "",
+    "rows": 0,
+    "text": "← Overview\nInbox\nRefresh\nLoading inbox…"
+  },
+  "firstOpen": {
+    "ms": 131,
+    "reads": 1,
+    "readPaths": {
+      "Служебное/Правила.md": 1
+    },
+    "rows": 1000,
+    "rendered": 32
+  },
+  "samples": [
+    {
+      "refreshMs": 13.299999997019768,
+      "renderMs": 8.399999991059303,
+      "bodyReads": 0,
+      "visible": 32,
+      "rows": 1000,
+      "heap": 52088817,
+      "listeners": 1
+    },
+    {
+      "refreshMs": 18.200000002980232,
+      "renderMs": 13.5,
+      "bodyReads": 0,
+      "visible": 32,
+      "rows": 1000,
+      "heap": 52088817,
+      "listeners": 1
+    },
+    {
+      "refreshMs": 14.900000005960464,
+      "renderMs": 13.099999994039536,
+      "bodyReads": 0,
+      "visible": 32,
+      "rows": 1000,
+      "heap": 55915497,
+      "listeners": 1
+    },
+    {
+      "refreshMs": 25.900000005960464,
+      "renderMs": 13.200000002980232,
+      "bodyReads": 0,
+      "visible": 32,
+      "rows": 1000,
+      "heap": 55915497,
+      "listeners": 1
+    },
+    {
+      "refreshMs": 14.799999997019768,
+      "renderMs": 14.099999994039536,
+      "bodyReads": 0,
+      "visible": 32,
+      "rows": 1000,
+      "heap": 48037492,
+      "listeners": 1
+    }
+  ],
+  "openClose": [
+    {
+      "closed": 0,
+      "opened": 1,
+      "rows": 32,
+      "heap": 48037492
+    },
+    {
+      "closed": 0,
+      "opened": 1,
+      "rows": 32,
+      "heap": 49250366
+    },
+    {
+      "closed": 0,
+      "opened": 1,
+      "rows": 32,
+      "heap": 49250366
+    },
+    {
+      "closed": 0,
+      "opened": 1,
+      "rows": 32,
+      "heap": 50077030
+    },
+    {
+      "closed": 0,
+      "opened": 1,
+      "rows": 32,
+      "heap": 50077030
+    },
+    {
+      "closed": 0,
+      "opened": 1,
+      "rows": 32,
+      "heap": 50864770
+    }
+  ],
+  "matchedReloads": [
+    {
+      "build": "r11",
+      "sha256": "3e116d2d1ac2d1db984329026780323ad0e564987815b4c094fec74c888a0b0b",
+      "samples": [
+        {
+          "refreshMs": 14,
+          "renderMs": 9.5,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 1000,
+          "listeners": 1,
+          "heap": 68697566
+        },
+        {
+          "refreshMs": 13.099999994039536,
+          "renderMs": 10.400000005960464,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 1000,
+          "listeners": 1,
+          "heap": 68697566
+        },
+        {
+          "refreshMs": 16.100000008940697,
+          "renderMs": 10.799999997019768,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 1000,
+          "listeners": 1,
+          "heap": 72948422
+        },
+        {
+          "refreshMs": 16.700000002980232,
+          "renderMs": 11.799999997019768,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 1000,
+          "listeners": 1,
+          "heap": 72948422
+        },
+        {
+          "refreshMs": 34,
+          "renderMs": 11.200000002980232,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 1000,
+          "listeners": 1,
+          "heap": 50072060
+        }
+      ]
+    }
+  ],
+  "work": {
+    "rows": 1000,
+    "rowMs": 8.299999982118607,
+    "zeroTimers": 7,
+    "notifications": 2,
+    "elapsedMs": 14.5
+  }
+}
