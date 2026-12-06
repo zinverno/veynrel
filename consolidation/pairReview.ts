@@ -181,15 +181,14 @@ export class PairReview {
     limits.createEl("summary", { text: tr("@ux.pairDetails") });
     limits.createEl("p", { text: tr("@consolidation.scope") });
     limits.createEl("p", { text: tr("@consolidation.sourceScope") });
-    let loading = false;
     const invalidate = (affectsSelectedFile: boolean) => {
       if (!this.openState) return;
       this.planner?.invalidate();
       this.preflight?.invalidate();
-      // Cache resolution and unrelated changes may alter derived metadata. They do not revoke pending source reads.
-      if (loading && !affectsSelectedFile) return;
-      loading = false;
+      // Derived metadata can change independently of the saved source bytes.
+      if (!affectsSelectedFile) return;
       this.generation++;
+      shownPair = undefined; keep.disabled = true;
       notes.setAttribute("aria-busy", "false");
       status.setAttribute("data-state", "stale");
       status.setText(tr("@consolidation.stale"));
@@ -205,7 +204,7 @@ export class PairReview {
       this.cleanup.push(() => this.app.vault.offref(ref));
     }
     if (this.app.metadataCache) {
-      for (const ref of [this.app.metadataCache.on("changed", file => { pendingMetadata.delete(file.path); invalidate(this.paths.includes(file.path)); checkAvailability(); }),
+      for (const ref of [this.app.metadataCache.on("changed", file => { pendingMetadata.delete(file.path); invalidate(false); checkAvailability(); }),
         this.app.metadataCache.on("resolved", () => { invalidate(false); checkAvailability(); })]) {
         this.cleanup.push(() => this.app.metadataCache.offref(ref));
       }
@@ -214,20 +213,18 @@ export class PairReview {
       if (!this.openState) return;
       this.relationship?.invalidate();
       const generation = ++this.generation;
-      loading = true;
       shownPair = undefined; keep.disabled = true; decisionStatus.setText("");
-      notes.empty();
       notes.setAttribute("aria-busy", "true");
       status.setAttribute("data-state", "loading");
       status.setText(tr("@consolidation.loading"));
       const snapshots = await Promise.all(this.paths.map(path => readPairNote(this.app, path)));
       if (!this.openState || generation !== this.generation) return;
-      loading = false;
       if (snapshots[0].saved && snapshots[1].saved) shownPair = [snapshots[0].saved, snapshots[1].saved];
       keep.disabled = !shownPair || savingDecision;
       notes.setAttribute("aria-busy", "false");
       status.setAttribute("data-state", "ready");
       status.setText(tr("@consolidation.loaded"));
+      notes.empty();
       for (const [index, snapshot] of snapshots.entries()) this.renderNote(notes, snapshot, index === 0 ? "A" : "B");
     };
     refresh.addEventListener("click", () => { void load(); });
