@@ -785,6 +785,12 @@ export class ObsidianSemanticController {
     }
   }
 
+  private availableIndexedNote(path: string, indexed: ReadonlySet<string>): boolean {
+    if (!indexed.has(path) || instructionPath(this.plugin.app.vault, path)) return false;
+    const file = this.plugin.app.vault.getAbstractFileByPath(path);
+    return file instanceof TFile && isMarkdownTFile(file);
+  }
+
   createOverlapSession(pair: SemanticDuplicatePair): OverlapSession {
     const selected = structuredClone(pair);
     const session: OverlapSession = new OverlapSession([selected.leftPath, selected.rightPath], {
@@ -796,7 +802,7 @@ export class ObsidianSemanticController {
         if (!current()) throw new DecisionsError("stale");
         const runtime = await this.runtimeForDiscovery();
         const indexed = new Set(await runtime.listIndexedPaths());
-        const allowed = (path: string) => !instructionPath(this.plugin.app.vault,path) && indexed.has(path) && this.plugin.app.vault.getMarkdownFiles().some(file => file.path === path);
+        const allowed = (path: string) => this.availableIndexedNote(path, indexed);
         if (!current() || !runtime.prepareOverlapPair) throw new DecisionsError("stale");
         return runtime.prepareOverlapPair(selected, current, allowed);
       }),
@@ -847,7 +853,7 @@ export class ObsidianSemanticController {
     signal: AbortSignal): Promise<RefinedSearchUpdate> {
     const settings = mergeRerankSettings(this.plugin.settings.rerank);
     // Disabled keeps the old path, including its errors, limits and zero source reads.
-    if (!settings.enabled) return { results: await this.search(query), stage: "skipped", reason: "disabled" };
+    if (!settings.enabled) return { results: await this.searchCandidates(query, 10, undefined, signal), stage: "skipped", reason: "disabled" };
     const revision = this.rerankRevision;
     const sources = this.sourceRevision;
     const semantic = settingsSignature(this.plugin.settings.semantic);
@@ -874,10 +880,9 @@ export class ObsidianSemanticController {
       original = await this.searchCandidates(query.trim(), RERANK_LIMITS.candidates, snapshot => {
         runtime = snapshot;
         generation = runtime.getStats().vectorGeneration;
-      });
+      }, request.signal);
       indexed = new Set(original.map(item => item.path));
-      const allowed = (path: string) => !instructionPath(this.plugin.app.vault, path) && indexed.has(path) &&
-        this.plugin.app.vault.getMarkdownFiles().some(file => file.path === path);
+      const allowed = (path: string) => this.availableIndexedNote(path, indexed);
       const baseline = (): RefinedSearchUpdate => ({
         results: original.filter(item => allowed(item.path)).slice(0, RERANK_LIMITS.results), stage: "semantic",
       });
@@ -922,8 +927,11 @@ export class ObsidianSemanticController {
     }
   }
 
-  private async searchCandidates(query: string, limit: number, capture?: (runtime: SemanticRuntime) => void): Promise<SemanticDocumentResult[]> {
+  private async searchCandidates(query: string, limit: number, capture?: (runtime: SemanticRuntime) => void, signal?: AbortSignal): Promise<SemanticDocumentResult[]> {
+    const epoch = this.settingsEpoch;
+    const current = () => !signal?.aborted && !this.isDisposed() && epoch === this.settingsEpoch;
     return this.barrier.withShared(async () => {
+      if (!current()) throw new IndexingObsoleteError();
       if (!this.plugin.settings.semantic.enabled) {
         throw new SemanticNotReadyError(
           tr("Включите semantic-функции в настройках"),
@@ -946,7 +954,7 @@ export class ObsidianSemanticController {
         );
       }
       capture?.(runtime);
-      return (await runtime.search(query, { limit, matchesPerDocument: 3 })).filter(hit=>!instructionPath(this.plugin.app.vault,hit.path));
+      return (await runtime.search(query, { limit, matchesPerDocument: 3, isCurrent: current })).filter(hit=>!instructionPath(this.plugin.app.vault,hit.path));
     });
   }
 
@@ -1098,8 +1106,23 @@ export class ObsidianSemanticController {
         this.notice(tr("Откройте Markdown-заметку для индексации."));
         return;
       }
+      const path = file.path;
+      const modified = file.stat?.mtime;
+      const current = () => !this.isDisposed() && this.snapshotIsCurrent(snapshot, epoch) &&
+        this.plugin.app.workspace.getActiveFile() === file && file.path === path && file.stat?.mtime === modified &&
+        !instructionPath(this.plugin.app.vault, path);
+      if (!current()) {
+        this.notice(tr("@semantic.currentExcluded"));
+        return;
+      }
+      if (snapshot.embeddingProvider !== "ollama" && !await this.confirm(this.plugin.app, {
+        title: tr("@semantic.currentConsent"),
+        paragraphs: [path, snapshot.embeddingModel, snapshot.embeddingBaseUrl, tr("@semantic.currentDisclosure")],
+        confirmText: tr("@semantic.currentConsent"),
+      })) return;
       await this.enqueueIndexMutation(() =>
         this.barrier.withShared(async () => {
+          if (!current()) return;
           let document: IndexDocumentInput;
           try {
             document = {
@@ -1111,6 +1134,7 @@ export class ObsidianSemanticController {
             this.notice(tr("Не удалось прочитать текущую заметку."));
             return;
           }
+          if (!current()) return;
           const preflight = await this.probeRuntimeDescriptor(this.basePath());
           if (preflight.state === "absent") {
             this.status = this.defaultStatus("not-initialized", snapshot);
@@ -1119,13 +1143,16 @@ export class ObsidianSemanticController {
             );
             return;
           }
+          if (!current()) return;
           const runtime = await this.runtimeForSnapshot(
             snapshot,
             epoch,
             "index",
           );
           if (!runtime) throw new SemanticNotReadyError();
-          const result = await runtime.indexDocument(document);
+          if (!current()) return;
+          const result = await runtime.indexDocument(document, { isCurrent: current, shouldCommit: current });
+          if (!current()) return;
           this.updateReadyStatus(runtime);
           await this.activateAutomaticSync();
           this.autoSyncFailureNoticed = false;
@@ -1437,14 +1464,14 @@ export class ObsidianSemanticController {
           this.snapshotIsCurrent(snapshot, settingsEpoch);
         this.status = this.defaultStatus("indexing", snapshot);
         if (batch.reconcileAll) {
-          await runtime.indexVault({ shouldCommit });
+          await runtime.indexVault({ shouldCommit, isCurrent: shouldCommit, allowPath: this.indexPathAllowed });
         } else {
           await runtime.syncPaths(
             {
               upsertPaths: batch.upsertPaths,
               deletePaths: batch.deletePaths,
             },
-            { shouldCommit },
+            { shouldCommit, isCurrent: shouldCommit, allowPath: this.indexPathAllowed },
           );
         }
         if (!shouldCommit()) return;
@@ -1827,10 +1854,13 @@ export class ObsidianSemanticController {
     };
   }
 
+  private readonly indexPathAllowed = (path: string) => !instructionPath(this.plugin.app.vault, path);
+
   private fullBuildOptions(current: () => boolean): IndexingExecutionOptions {
     return {
       shouldCommit: current,
       isCurrent: current,
+      allowPath: this.indexPathAllowed,
       embeddingTimeoutMs: INDEXING_EMBEDDING_TIMEOUT_MS,
       retryTransient: this.plugin.settings.semantic.embeddingProvider !== "routerai",
       onProgress: (progress) => {

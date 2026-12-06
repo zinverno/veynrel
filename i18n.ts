@@ -61,6 +61,9 @@ export function t(key: string, vars?: Record<string, string | number>, language 
 }
 
 const RU: Record<string, string> = {
+  "@semantic.currentExcluded": "Эта заметка исключена из семантического индекса.",
+  "@semantic.currentConsent": "Индексировать текущую заметку",
+  "@semantic.currentDisclosure": "Фрагменты этой заметки будут отправлены указанному провайдеру эмбеддингов. Возможна плата за запрос.",
   "@embedding.error.balance": "Недостаточно средств.",
   "@embedding.error.model": "Модель или адрес embeddings недоступны.",
   "@semantic.mode.routerai": "Облако RouterAI",
@@ -5715,6 +5718,9 @@ const EN: Record<string, string> = {
   "Высокая semantic similarity указывает на потенциальное пересечение, но не доказывает, что заметки идентичны.": "High semantic similarity indicates potential overlap, but does not prove that the notes are identical.",
   "Откройте Markdown-заметку для поиска похожих заметок.": "Open a Markdown note to find similar notes.",
   "Текущая заметка отсутствует в семантическом индексе.": "The current note is not present in the semantic index.",
+  "@semantic.currentExcluded": "This note is excluded from the semantic index.",
+  "@semantic.currentConsent": "Index the current note",
+  "@semantic.currentDisclosure": "Excerpts from this note will be sent to the embedding provider shown above. The request may incur a charge.",
   "Обновить семантический индекс Vault": "Update the Vault semantic index",
   "Обновить текущую заметку в семантическом индексе": "Update the current note in the semantic index",
   "Очистить семантический индекс": "Clear the semantic index",

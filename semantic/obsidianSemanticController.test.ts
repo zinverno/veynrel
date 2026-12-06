@@ -1,3 +1,4 @@
+import { setInstructionScope } from "../utils/knowledgeScope";
 import { EmbeddingError } from "../embeddings/errors";
 import { IndexingProviderError } from "../indexing/errors";
 import type { IndexingExecutionOptions } from "../indexing/types";
@@ -454,6 +455,27 @@ describe("ObsidianSemanticController commands and lazy behavior", () => {
     expect(harness.runtimes[0].indexVault).toHaveBeenCalledOnce();
   });
 
+  it("excludes a managed note from the current-note command before reading its body", async () => {
+    const h = createHarness();
+    const removeScope = setInstructionScope(h.app.vault, path => path === "Alpha.md");
+    try {
+      await h.controller.indexCurrentNote();
+      expect(h.app.vault.cachedRead).not.toHaveBeenCalled();
+      expect(h.runtimeFactory).not.toHaveBeenCalled();
+    } finally { removeScope(); }
+  });
+
+  it("rechecks the selected source after an asynchronous read", async () => {
+    const h = createHarness();
+    const blocked = new Set<string>();
+    const removeScope = setInstructionScope(h.app.vault, path => blocked.has(path));
+    try {
+      h.app.vault.cachedRead.mockImplementationOnce(async () => { blocked.add("Alpha.md"); return "fixture"; });
+      await h.controller.indexCurrentNote();
+      expect(h.runtimeFactory).not.toHaveBeenCalled();
+    } finally { removeScope(); }
+  });
+
   it("reads and indexes only the active Markdown note", async () => {
     const harness = createHarness();
     await harness.controller.indexCurrentNote();
@@ -463,7 +485,7 @@ describe("ObsidianSemanticController commands and lazy behavior", () => {
       path: "Alpha.md",
       content: "alpha body",
       cache: null,
-    });
+    }, { isCurrent: expect.any(Function), shouldCommit: expect.any(Function) });
     expect(harness.runtimes[0].indexVault).not.toHaveBeenCalled();
   });
 

@@ -130,12 +130,13 @@ export class LazySemanticRuntime implements SemanticRuntime {
 
   async indexDocument(
     document: IndexDocumentInput,
+    options: IndexingExecutionOptions = {},
   ): Promise<IndexingRunResult> {
     await this.initialize();
     const components = this.requireComponents();
     this.indexing = true;
     try {
-      return await components.indexingService.indexDocument(document);
+      return await components.indexingService.indexDocument(document, options);
     } finally {
       this.indexing = false;
     }

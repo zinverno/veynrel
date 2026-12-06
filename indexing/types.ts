@@ -34,6 +34,8 @@ export interface IndexingDocumentChanges {
 export interface IndexingExecutionOptions {
   /** Checked after every required embedding has been validated, before commit. */
   shouldCommit?: () => boolean;
+  /** Recheck each source immediately before transfer and commit. */
+  allowPath?: (path: string) => boolean;
   /** Optional early ownership guard for explicit builds, including delayed retries. */
   isCurrent?: () => boolean;
   onProgress?: (progress: SemanticIndexProgress) => void;

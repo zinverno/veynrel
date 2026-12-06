@@ -2049,6 +2049,24 @@ describe("bounded full-build reliability", () => {
     h.chunker.resolver = (input) => [noteChunk(input.path, input.path, 0, input.content, input.content)];
     return { ...h, sleep };
   }
+  it("rechecks source permission after progress callbacks and before committing an active batch", async () => {
+    for (const phase of ["before-dispatch", "before-commit"] as const) {
+      const h = reliabilityHarness();
+      await h.service.initialize();
+      let allowed = true;
+      const run = h.service.reconcileAll(documents, {
+        allowPath: path => allowed || path !== documents[0].path,
+        onProgress: progress => {
+          if (phase === "before-dispatch" && progress.phase === "embedding" && progress.batchCurrent === 1 ||
+              phase === "before-commit" && progress.phase === "committing") allowed = false;
+        },
+      });
+      await expect(run).rejects.toBeInstanceOf(IndexingObsoleteError);
+      expect(h.provider.embedCalls.length).toBe(phase === "before-dispatch" ? 0 : 3);
+      expect(h.service.getStats().vectorCount).toBe(0);
+    }
+  });
+
   it.each([
     [[429], [1000]], [[500, 503], [1000, 3000]],
   ])("retries the same batch after %j and commits once", async (statuses, delays) => {

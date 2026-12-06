@@ -108,6 +108,26 @@ describe("Discover rerank with the real semantic runtime", () => {
     return { ...h, transport, run: () => h.controller.searchDiscover("alpha query", vi.fn(), new AbortController().signal) };
   }
 
+  it.each([false, true])("a closed search never dispatches a queued query embedding (rerank %s)", async enabled => {
+    const h = await setup(enabled);
+    const before = embeddingCalls.length;
+    const controller = new AbortController();
+    const search = h.controller.searchDiscover("cancelled query", vi.fn(), controller.signal);
+    controller.abort();
+    await Promise.allSettled([search]);
+    expect(embeddingCalls).toHaveLength(before);
+    expect(h.transport).not.toHaveBeenCalled();
+    await h.controller.dispose();
+  });
+
+  it("refines against current note identities without enumerating the vault for each candidate", async () => {
+    const h = await setup();
+    h.plugin.app.vault.getMarkdownFiles.mockClear();
+    expect((await h.run()).stage).toBe("reranked");
+    expect(h.plugin.app.vault.getMarkdownFiles).not.toHaveBeenCalled();
+    await h.controller.dispose();
+  });
+
   it("manual search saves 30 candidates, shows 10, and refines once without a second embedding", async () => {
     const h = await setup(true, "manual");
     for (let i = 0; i < 34; i++) h.createFile(`Neutral-${i}.md`, `Body ${i} without a filename-derived heading.`);
