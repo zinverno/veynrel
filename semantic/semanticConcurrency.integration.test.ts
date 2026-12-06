@@ -2092,6 +2092,25 @@ describe("automatic semantic index synchronization", () => {
     expect(harness.controller.getSemanticStatus().kind).toBe("incompatible");
   });
 
+  it("pauses RouterAI after a failed automatic batch until a confirmed update", async () => {
+    const harness = createHarness(semantic({ embeddingProvider: "routerai", routerAiApiKey: "fixture",
+      embeddingBaseUrl: "https://routerai.ru/api/v1" }));
+    harness.registerAutomaticSync();
+    await harness.controller.indexVault();
+    obsidianMocks.requestUrl.mockRejectedValueOnce(new Error("fixture timeout"));
+    harness.modifyFile("Alpha.md", "# Alpha\n\nupdated after the initial build");
+    await drainAutomaticSync();
+    expect(harness.plugin.settings.semanticAutoSyncSuspended).toBe(true);
+    obsidianMocks.requestUrl.mockClear();
+    harness.createFile("Next.md", "An unrelated change");
+    await drainAutomaticSync();
+    expect(obsidianMocks.requestUrl).not.toHaveBeenCalled();
+    await harness.controller.indexVault();
+    expect(obsidianMocks.requestUrl).toHaveBeenCalled();
+    expect(harness.plugin.settings.semanticAutoSyncSuspended).toBe(false);
+    await harness.controller.dispose();
+  });
+
   it("recovers a failed batch on the next event without notice spam", async () => {
     const harness = createHarness();
     harness.registerAutomaticSync();

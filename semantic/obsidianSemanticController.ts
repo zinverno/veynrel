@@ -178,8 +178,8 @@ type SemanticRuntimeIntent =
 type AutomaticSyncPolicy =
   | "active"
   | "disabled"
-  | "cleared"
-  | "cleared-disabled"
+  | "suspended"
+  | "suspended-disabled"
   | "clearing"
   | "disposed";
 
@@ -390,10 +390,10 @@ export class ObsidianSemanticController {
       this.plugin.settings.semanticAutoSyncSuspended === true;
     this.autoSyncPolicy = this.plugin.settings.semantic.enabled
       ? automaticSyncSuspended
-        ? "cleared"
+        ? "suspended"
         : "active"
       : automaticSyncSuspended
-        ? "cleared-disabled"
+        ? "suspended-disabled"
         : "disabled";
     this.autoSync = new SemanticAutoSync({
       debounceMs: dependencies.autoSyncDebounceMs,
@@ -593,16 +593,16 @@ export class ObsidianSemanticController {
     this.settingsEpoch++;
     this.runtimeSlot = null;
     if (this.autoSyncPolicy !== "disposed") {
-      const suppressedByClear =
-        this.autoSyncPolicy === "cleared" ||
-        this.autoSyncPolicy === "cleared-disabled";
+      const syncSuspended =
+        this.autoSyncPolicy === "suspended" ||
+        this.autoSyncPolicy === "suspended-disabled";
       if (!this.plugin.settings.semantic.enabled) {
-        this.autoSyncPolicy = suppressedByClear
-          ? "cleared-disabled"
+        this.autoSyncPolicy = syncSuspended
+          ? "suspended-disabled"
           : "disabled";
         this.autoSync.reconfigure({ paused: true, preservePending: true });
-      } else if (suppressedByClear) {
-        this.autoSyncPolicy = "cleared";
+      } else if (syncSuspended) {
+        this.autoSyncPolicy = "suspended";
         this.autoSync.reconfigure({ paused: true, preservePending: true });
       } else {
         this.autoSyncPolicy = "active";
@@ -1214,8 +1214,8 @@ export class ObsidianSemanticController {
         } finally {
           if (!this.isDisposed()) {
             this.autoSyncPolicy = this.plugin.settings.semantic.enabled
-              ? "cleared"
-              : "cleared-disabled";
+              ? "suspended"
+              : "suspended-disabled";
           }
         }
       });
@@ -1494,6 +1494,12 @@ export class ObsidianSemanticController {
       return;
     }
     this.captureErrorStatus(error);
+    if (this.plugin.settings.semantic.embeddingProvider === "routerai") {
+      this.autoSyncPolicy = "suspended";
+      this.autoSync.reconfigure({ paused: true, preservePending: true });
+      void this.persistAutomaticSyncSuspended(true).catch(error => this.showError(error));
+      this.notice(tr("Автосинхронизация RouterAI приостановлена после ошибки. Чтобы продолжить, подтвердите обновление индекса."), 8000);
+    }
     if (this.autoSyncFailureNoticed) return;
     this.autoSyncFailureNoticed = true;
     this.showError(error);

@@ -2689,6 +2689,7 @@ const EN: Record<string, string> = {
   "Ключ RouterAI": "RouterAI API key",
   "Не удалось сохранить настройки провайдера.": "Could not save provider settings.",
   "Облачные модели через RouterAI": "Cloud models through RouterAI",
+  "Автосинхронизация RouterAI приостановлена после ошибки. Чтобы продолжить, подтвердите обновление индекса.": "RouterAI automatic sync paused after an error. Confirm an index update to resume.",
   "Используйте официальный адрес RouterAI.": "Use the official RouterAI base URL.",
   "Официальный адрес RouterAI": "Official RouterAI endpoint",
   "Отдельный ключ RouterAI для embeddings.": "Separate RouterAI key for embeddings.",
