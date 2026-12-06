@@ -57,6 +57,7 @@ import {
   DEFAULT_SETTINGS,
   InsertionType,
 } from "./settings";
+import { PROVIDER_PROFILES } from "./constants";
 import { validateSettings, callOpenRouter, streamOpenRouter, testConnection } from "./api";
 import { LocalLinkModal } from "./consolidation/localLinkModal";
 import { studioFeatures } from "./studio/features";
@@ -578,6 +579,11 @@ export default class AIHubPlugin extends Plugin {
   getLanguageModelSettingsPort(): LanguageModelSettingsPort {
     return {
       get: () => languageModelSettingsSnapshot(this.settings),
+      savedProfile: provider => {
+        const profile = PROVIDER_PROFILES[provider];
+        return { ...(this.settings.inactiveProviderProfiles?.[provider] ??
+          { model: profile.defaultModel, baseUrl: profile.defaultBaseUrl, apiKey: "" }) };
+      },
       update: async (next, expected) => {
         try { await this.saveSettings(undefined, undefined, undefined, { next, expected }); }
         catch { throw new Error("Could not save language model settings."); }
@@ -733,6 +739,12 @@ export default class AIHubPlugin extends Plugin {
       // Simple setup owns only connection fields. Never roll back newer Advanced tuning.
       const connection = nextLanguageModel ? { provider: nextLanguageModel.provider, apiKey: nextLanguageModel.apiKey,
         model: nextLanguageModel.model, baseUrl: nextLanguageModel.baseUrl } : undefined;
+      if (connection && connection.provider !== this.settings.provider) {
+        const { provider, model, baseUrl, apiKey } = this.settings;
+        const profiles = { ...this.settings.inactiveProviderProfiles, [provider]: { model, baseUrl, apiKey } };
+        delete profiles[connection.provider];
+        Object.assign(connection, { inactiveProviderProfiles: profiles });
+      }
       const savedSettings = { ...this.settings, deepAudit: { ...this.settings.deepAudit }, ...(nextHealth ? { health: nextHealth } : {}),
         ...(nextSemantic ? { semantic: nextSemantic } : {}), ...(nextTaxonomy ? { tagTaxonomyProfile: nextTaxonomy } : {}), ...(nextOrganization ? { organizationAudit: nextOrganization } : {}),
         ...connection, companion: companionConnection ?? { ...this.settings.companion } };

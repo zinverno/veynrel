@@ -19,6 +19,8 @@ import {
   callOpenRouter,
   fetchOllamaModels,
   fetchOpenRouterFreeModels,
+  fetchRouterAiModels,
+  testConnection,
   streamOpenRouter,
 } from "./api";
 import { STREAM_TIMEOUT_MS } from "./constants";
@@ -135,6 +137,34 @@ describe("API request boundaries", () => {
     vi.useRealTimers();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+  });
+
+  const router = () => settings({ provider: "routerai", model: "openai/gpt-4o-mini", baseUrl: "https://routerai.ru/api/v1" });
+  it("discovers text and embedding capabilities without a credential", async () => {
+    const data = [["clear", ["text"], ["text"]], ["embed", ["text"], ["embeddings"]], ["image", ["image"], ["text"]], ["unknown", [], []]]
+      .map(([id, input, output]) => ({ id, architecture: { input_modalities: input, output_modalities: output } }));
+    obsidianMocks.requestUrl.mockResolvedValue(response(200, JSON.stringify({ data })));
+    expect(await fetchRouterAiModels("text")).toEqual(["clear"]);
+    expect(await fetchRouterAiModels("embeddings")).toEqual(["embed"]);
+    for (const [request] of obsidianMocks.requestUrl.mock.calls) {
+      expect(request.url).toBe("https://routerai.ru/api/v1/models");
+      expect(request.headers).toBeUndefined();
+      expect(request.body).toBeUndefined();
+    }
+  });
+  it.each([401, 402, 403, 404, 429, 503])("surfaces RouterAI HTTP %i with one dispatch", async status => {
+    obsidianMocks.requestUrl.mockResolvedValue(response(status, "private response"));
+    await expect(testConnection(router())).rejects.toMatchObject({ status });
+    expect(obsidianMocks.requestUrl).toHaveBeenCalledTimes(1);
+    expect(obsidianMocks.requestUrl.mock.calls[0][0].headers).toEqual({
+      "Content-Type": "application/json", Authorization: "Bearer sk-test",
+    });
+  });
+  it("checks a completed response and refuses to send the RouterAI key elsewhere", async () => {
+    obsidianMocks.requestUrl.mockResolvedValue(response(200, '{"choices":[{"message":{"content":"OK"}}]}'));
+    await expect(testConnection(router())).rejects.toThrow();
+    await expect(testConnection({ ...router(), baseUrl: "https://different.example/api/v1" })).rejects.toThrow();
+    expect(obsidianMocks.requestUrl).toHaveBeenCalledTimes(1);
   });
 
   it("uses requestUrl for buffered chat completions", async () => {

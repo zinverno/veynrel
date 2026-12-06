@@ -22,7 +22,7 @@ const exposedKeys = [
   "decisions.enabled", "decisions.model", "decisions.apiKey",
   "rerank.enabled", "rerank.triggerMode", "rerank.model", "rerank.apiKey",
   "semantic.enabled", "semantic.embeddingProvider", "semantic.embeddingModel", "semantic.embeddingBaseUrl",
-  "semantic.openRouterApiKey", "semantic.openAICompatibleApiKey", "companion.enabled", "companion.endpoint", "companion.token", "companion.timeoutMs",
+  "semantic.routerAiApiKey", "semantic.openRouterApiKey", "semantic.openAICompatibleApiKey", "companion.enabled", "companion.endpoint", "companion.token", "companion.timeoutMs",
 ].sort();
 
 function fixture() {
@@ -38,8 +38,8 @@ describe("declarative settings inventory", () => {
   it("covers every existing durable UI binding without registration-time side effects", () => {
     const f = fixture(); const snapshot = structuredClone(f.settings);
     const rows = f.tab.getSettingDefinitions().flatMap((section) => section.items);
-    expect(rows).toHaveLength(baseline.rowCount + 13);
-    expect(rows.flatMap((row) => row.keys).filter(key => !key.startsWith("rerank.") && !key.startsWith("decisions.") && !key.startsWith("floatingActions.")).sort()).toEqual(baseline.keys);
+    expect(rows).toHaveLength(baseline.rowCount + 14);
+    expect(rows.flatMap((row) => row.keys).filter(key => key !== "semantic.routerAiApiKey" && !key.startsWith("rerank.") && !key.startsWith("decisions.") && !key.startsWith("floatingActions.")).sort()).toEqual(baseline.keys);
     expect(rows.flatMap((row) => row.keys).sort()).toEqual(exposedKeys);
     expect(f.settings).toEqual(snapshot);
     expect(f.saveSettings).not.toHaveBeenCalled(); expect(f.getSemanticController).not.toHaveBeenCalled();
@@ -50,7 +50,7 @@ describe("declarative settings inventory", () => {
     expect(rows.filter((row) => row.control).map((row) => row.control?.type).sort()).toEqual(["text", "toggle"]);
   });
 
-  it.each(["openrouter", "openai", "groq", "ollama", "custom"] as const)("retains conditional credentials and searchable choices for %s", (provider) => {
+  it.each(["openrouter", "routerai", "openai", "groq", "ollama", "custom"] as const)("retains conditional credentials and searchable choices for %s", (provider) => {
     setLanguage("en");
     const f = fixture(); f.settings.provider = provider;
     const rows = f.tab.getSettingDefinitions().flatMap((section) => section.items);
@@ -65,7 +65,7 @@ describe("declarative settings inventory", () => {
     expect(rows.find((row) => row.keys.includes("provider"))?.aliases).toEqual(expect.arrayContaining(["OpenAI", "OpenRouter", "Groq", "Ollama"]));
   });
 
-  it.each(["openrouter", "openai-compatible", "ollama"] as const)("retains independent embedding credentials for %s", (provider) => {
+  it.each(["openrouter", "routerai", "openai-compatible", "ollama"] as const)("retains independent embedding credentials for %s", (provider) => {
     const f = fixture(); f.settings.semantic.embeddingProvider = provider;
     const row = f.tab.getSettingDefinitions().flatMap((section) => section.items)
       .find((row) => row.keys.includes("semantic.openRouterApiKey"))!;
@@ -94,6 +94,12 @@ describe("declarative settings inventory", () => {
         const left = node.left.getText(file);
         if (left.startsWith("this.plugin.settings.")) writes.add(left.slice("this.plugin.settings.".length));
         else if (left.startsWith("semantic.") || left.startsWith("companion.") || left.startsWith("rerank.") || left.startsWith("decisions.")) writes.add(left);
+      }
+      if (ts.isCallExpression(node) && node.expression.getText(file) === "port.update") {
+        const profile = node.arguments[0];
+        if (profile && ts.isObjectLiteralExpression(profile)) {
+          for (const field of profile.properties) if (ts.isPropertyAssignment(field)) writes.add(field.name.getText(file));
+        }
       }
       ts.forEachChild(node, visitWrites);
     };
@@ -165,9 +171,24 @@ it("preserves baseline controls except the verified release and native markup fi
   const sharedCallbacks: Record<string, string> = { ...baseline.controlCallbacks };
   delete sharedCallbacks["method:addHeading"];
   delete sharedCallbacks["method:display"];
-  expect(Object.fromEntries(Object.entries(callbacks).filter(([key]) => !key.startsWith("rerank.") && !key.startsWith("decisions.") && !key.startsWith("floatingActions.") && !["method:hide", "method:rerankSettingsChanged", "method:decisionsSettingsChanged"].includes(key)))).toEqual({ ...sharedCallbacks, ...releaseSafety,
-    // Optional confirmed taxonomy profile and R04 registry selection/decisions; defaults and controls stay frozen.
-    AIHubSettings: "b37cdf428054c4dce130be547d1123def1037d737358417abfed9eb7eb4eb5c8",
+  const safetyCallbacks = { ...releaseSafety };
+  delete (safetyCallbacks as Record<string, string>)["semantic.openRouterApiKey,semantic.openAICompatibleApiKey"];
+  delete sharedCallbacks["semantic.openRouterApiKey,semantic.openAICompatibleApiKey"];
+  expect(Object.fromEntries(Object.entries(callbacks).filter(([key]) => !key.startsWith("rerank.") && !key.startsWith("decisions.") && !key.startsWith("floatingActions.") && !["method:hide", "method:rerankSettingsChanged", "method:decisionsSettingsChanged"].includes(key)))).toEqual({ ...sharedCallbacks, ...safetyCallbacks,
+    // R10 adds isolated profiles, fixed RouterAI endpoints and capability-filtered catalog controls.
+    "AIHubSettings": "738d53437ebd9009225fe5908c4d860cc0b8151b475382f1bd6dc86b907ee771",
+    "apiKey": "ed5e1ae47e67120536a39b3c25e52d715845dd8e3e4c6799364d5baf0fe2c910",
+    "baseUrl": "3471d77543119a5eb9acfd86f4d4422ab528d3dd5b1bc39ac44d905c48e7e90f",
+    "method:getItemText": "e546a84e849f799a8f9af1653616d5e3a6a83d6453180d7eff457b6c3f87bc09",
+    "method:getItems": "127851af10a167a837b4a83dbce45f954a99ca38b42befd4a5d88f0f44594696",
+    "method:onChooseItem": "a05e7410352d89047c48797795d2e6c3f57760d88a19adbc333b905832c9dbcd",
+    "method:renderModelOptions": "601c17470f2c48c433189500512c63a2858415a2374f8702a6cb5d81cc98b4a0",
+    "method:renderProviderCards": "b6ba959a9fd2b95688c0cad63656cba409a07ad3e26ec1b0b8cff8be0d4f123b",
+    "method:renderProviderInfo": "d6ae201875f7572e01e74ef7c13f0331798760be36880a4ffbbaa391ef0d3368",
+    "method:routerAiPicker": "367d2fb733e9100474e4bcb8a48919eb923e7450f0282f38f49d8917f5453230",
+    "provider": "a7214da9e81d265d4a36c51c41c8a71cbcba4d12d09e70158ff45bf17d5007c9",
+    "semantic.embeddingBaseUrl": "352ea7daabda13df3ff2b0fbb38873126e63cf1a2761072fc23d6d4d5f0398b3",
+    "semantic.routerAiApiKey,semantic.openRouterApiKey,semantic.openAICompatibleApiKey": "c62dce7847dc219b39fe0481b0c6928ce67e9ecb3531239a99ef6f9a560490e1",
     // UI consolidation: native headings/buttons and the existing free-model translation; durable callbacks stay frozen.
     // Obsidian 1.13 displays slider values inline and uses setDestructive for the existing index actions.
     "temperature": "f216296bbba91c0b894ab03bfd0f57af817a48a4b0823ff941604855f44b02a7",
@@ -176,8 +197,6 @@ it("preserves baseline controls except the verified release and native markup fi
     "deepAudit.maxConcurrent": "ca8cb2edcb1110b25dc147c6567e2664b0e47d7f0ad8a5b5f61142a64b22013f",
     "method:renderSemanticIndexControls": "2657e9ccd98a864e350811e7826fa7ac5ad65b4f42e779d18b7838ed1afadc4d",
     "method:refreshSettings": "9747ef5c49468581535ae0437255dbdd9e96a6f113709a602713bd52fba496eb",
-    "method:renderModelOptions": "f40d324dcb6ecf783cec2013b750afae4acb38adade1a9a7cffd46ffa1379466",
-    "method:renderProviderCards": "3b19426d826726e3317259123552832846115a9e20c38e61418cf8e7a059a0e5",
   });
 });
 

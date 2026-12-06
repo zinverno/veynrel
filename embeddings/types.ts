@@ -1,4 +1,7 @@
+import { ROUTERAI_BASE_URL } from "../constants";
+
 export type EmbeddingProviderId =
+  | "routerai"
   | "openrouter"
   | "openai-compatible"
   | "ollama";
@@ -8,6 +11,7 @@ export interface EmbeddingSettings {
   embeddingProvider: EmbeddingProviderId;
   embeddingModel: string;
   embeddingBaseUrl: string;
+  routerAiApiKey?: string;
   openRouterApiKey: string;
   openAICompatibleApiKey: string;
 }
@@ -50,6 +54,10 @@ export const EMBEDDING_PROVIDER_PROFILES: Record<
     defaultModel: "openai/text-embedding-3-small",
     requiresApiKey: true,
   },
+  routerai: {
+    id: "routerai", label: "RouterAI", defaultBaseUrl: ROUTERAI_BASE_URL,
+    defaultModel: "openai/text-embedding-3-small", requiresApiKey: true,
+  },
   "openai-compatible": {
     id: "openai-compatible",
     label: "OpenAI-compatible",
@@ -84,6 +92,7 @@ export function isEmbeddingProviderId(
   value: unknown,
 ): value is EmbeddingProviderId {
   return (
+    value === "routerai" ||
     value === "openrouter" ||
     value === "openai-compatible" ||
     value === "ollama"
@@ -135,11 +144,12 @@ export function mergeEmbeddingSettings(
     embeddingModel:
       typeof stored?.embeddingModel === "string"
         ? stored.embeddingModel
-        : DEFAULT_EMBEDDING_SETTINGS.embeddingModel,
+        : EMBEDDING_PROVIDER_PROFILES[provider].defaultModel,
     embeddingBaseUrl:
       typeof stored?.embeddingBaseUrl === "string"
         ? stored.embeddingBaseUrl
-        : DEFAULT_EMBEDDING_SETTINGS.embeddingBaseUrl,
+        : EMBEDDING_PROVIDER_PROFILES[provider].defaultBaseUrl,
+    ...(typeof stored?.routerAiApiKey === "string" ? { routerAiApiKey: stored.routerAiApiKey } : {}),
     openRouterApiKey,
     openAICompatibleApiKey,
   };

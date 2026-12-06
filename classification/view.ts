@@ -1,3 +1,4 @@
+import { ApiRequestError } from "../api";
 import { OrganizationModal, preferenceHint } from "../organizationApply/view";
 import { sessionInput } from "../organizationApply/plan";
 import type { OrganizationApply } from "../organizationApply/service";
@@ -370,7 +371,10 @@ export class MaterialView {
     } catch (e) {
       if (id === this.attempt) {
         const key = e instanceof Error ? e.message : "";
-        this.message = l(
+        this.message = e instanceof ApiRequestError ? e.message
+          : e instanceof Error && e.name === "TimeoutError"
+            ? l("Время ожидания истекло. Проверьте состояние или выберите вручную.", "Request timed out. Check the status or choose manually.")
+            : l(
           ...(messages[key] ??
             (this.session.registry.definitions
               ? messages.transport
@@ -776,6 +780,7 @@ export class MaterialView {
                 "Evidence for the original proposal",
               ),
         });
+        p.createEl("p", { text: l("Сверьте назначение с цитатой перед выбором маршрута.", "Check that the quote supports the classification before choosing a route.") });
         p.createEl("p", { text: basis.reason });
         for (const e of basis.evidence)
           p.createEl("blockquote", { text: e.quote });

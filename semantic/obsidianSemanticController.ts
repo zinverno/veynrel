@@ -1,3 +1,4 @@
+import { embeddingApiKey } from "../embeddings/factory";
 import { buildEmbeddingEndpoint } from "../embeddings/shared";
 import { registryFor, instructionPath } from "../instructions/registry";
 import { createReviewFacts } from "../consolidation/obsidianReviewFacts";
@@ -188,6 +189,7 @@ function safeSettingsSnapshot(settings: EmbeddingSettings): EmbeddingSettings {
     embeddingProvider: settings.embeddingProvider,
     embeddingModel: settings.embeddingModel,
     embeddingBaseUrl: settings.embeddingBaseUrl,
+    routerAiApiKey: settings.routerAiApiKey,
     openRouterApiKey: settings.openRouterApiKey,
     openAICompatibleApiKey: settings.openAICompatibleApiKey,
   };
@@ -201,23 +203,13 @@ function languageModelSettingsSnapshot(settings: AIHubSettings): AIHubSettings {
   };
 }
 
-function selectedApiKey(settings: EmbeddingSettings): string {
-  if (settings.embeddingProvider === "openrouter") {
-    return settings.openRouterApiKey;
-  }
-  if (settings.embeddingProvider === "openai-compatible") {
-    return settings.openAICompatibleApiKey;
-  }
-  return "";
-}
-
 function settingsSignature(settings: EmbeddingSettings): string {
   return JSON.stringify([
     settings.enabled,
     settings.embeddingProvider,
     settings.embeddingModel,
     settings.embeddingBaseUrl,
-    selectedApiKey(settings),
+    embeddingApiKey(settings),
   ]);
 }
 
@@ -1834,7 +1826,7 @@ export class ObsidianSemanticController {
       shouldCommit: current,
       isCurrent: current,
       embeddingTimeoutMs: INDEXING_EMBEDDING_TIMEOUT_MS,
-      retryTransient: true,
+      retryTransient: this.plugin.settings.semantic.embeddingProvider !== "routerai",
       onProgress: (progress) => {
         if (current()) this.status = { ...this.status, kind: "indexing", failure: undefined, rejectedBatch: undefined, progress: { ...progress } };
       },

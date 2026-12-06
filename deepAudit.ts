@@ -218,6 +218,7 @@ export class DeepAuditEngine {
     private index?: NoteIndexManager, // ← необязательный параметр
   ) {
     this.config = { ...DEFAULT_DEEP_AUDIT_CONFIG, ...config };
+    if (settings.provider === "routerai") this.config.maxRetries = 0;
     this.abortController = new AbortController();
   }
 
@@ -940,6 +941,7 @@ export class SingleAuditEngine {
     config: Partial<SingleAuditConfig> = {},
   ) {
     this.config = { ...DEFAULT_SINGLE_AUDIT_CONFIG, ...config };
+    if (settings.provider === "routerai") this.config.maxRetries = 0;
     this.abortController = new AbortController();
   }
 

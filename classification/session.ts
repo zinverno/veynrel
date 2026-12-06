@@ -29,6 +29,7 @@ import {
   material,
   userRole,
   validFields,
+  groundClassification,
   validateClassification,
   type Catalog,
   type Classification,
@@ -481,7 +482,8 @@ export class MaterialSession {
         defaultSystem(CLASSIFY_ID),
         await ticket.resolve(),
       ),
-      user = userRole(this.text, catalog, selected);
+      source = this.text,
+      user = userRole(source, catalog, selected);
     const payload = JSON.stringify(
       buildChatBody(settings, system, user, options),
     );
@@ -509,10 +511,11 @@ export class MaterialSession {
           signal: this.abort.signal,
         });
         await verify();
+        check(this.text === source, "stale");
         try {
-          this.result = validateClassification(
+          this.result = groundClassification(
             raw,
-            this.text,
+            source,
             catalog,
             selected,
           );

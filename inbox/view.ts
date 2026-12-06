@@ -1,3 +1,4 @@
+import { ApiRequestError } from "../api";
 import { OrganizationModal, preferenceHint } from "../organizationApply/view";
 import { inboxInput } from "../organizationApply/plan";
 import type { OrganizationApply } from "../organizationApply/service";
@@ -131,6 +132,7 @@ export class InboxView {
             "Модель не настроена. Доступен ручной выбор.",
             "No model configured. Choose manually.",
           ],
+          invalid: ["Ответ не прошёл проверку. Выберите назначение вручную.", "Validation failed. Choose the classification manually."],
           metadata: ["Метаданные ещё не готовы.", "Metadata is not ready yet."],
           index: [
             "Совместимый индекс ещё не готов.",
@@ -155,7 +157,10 @@ export class InboxView {
             "Choose a listed type and project.",
           ],
         };
-        this.message = l(
+        this.message = e instanceof ApiRequestError ? e.message
+          : e instanceof Error && e.name === "TimeoutError"
+            ? l("Время ожидания истекло. Проверьте состояние или выберите вручную.", "Request timed out. Check the status or choose manually.")
+            : l(
           ...(errors[code] ?? [
             "Операция остановлена. Проверьте статус записи.",
             "Operation stopped. Check the item status.",
@@ -797,11 +802,15 @@ export class InboxView {
         lab.appendText(c.path + " · " + c.quote);
       }
       if (s.result) {
+        el.createEl("p", { text: s.result.status === "unclassified"
+          ? l("Выберите тип, проект и название вручную.", "Choose the type, project and title manually.")
+          : l("Сверьте предложенный тип и проект с цитатами.", "Check the proposed type and project against the quotes.") });
         for (const [i, o] of [
           s.result.primary,
           ...s.result.alternatives,
         ].entries())
-          if (o)
+          if (o) {
+            for (const e of o.evidence) el.createEl("blockquote", { text: e.quote });
             this.runButton(
               el,
               "alternative",
@@ -817,6 +826,7 @@ export class InboxView {
                 this.proposal = await s.resolveProposal(this.fields, o);
               },
             );
+          }
         s.result.limitations.forEach((v) => el.createEl("small", { text: v }));
       }
       if (this.fields) {

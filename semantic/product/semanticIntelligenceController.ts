@@ -19,7 +19,7 @@ interface SemanticEngine {
 }
 
 const PROVIDERS: Record<SemanticSetupMode, EmbeddingProviderId> = {
-  local: "ollama", cloud: "openrouter", custom: "openai-compatible",
+  local: "ollama", cloud: "openrouter", routerai: "routerai", custom: "openai-compatible",
 };
 
 /** Only explicit actions perform I/O. No vault, index, Companion or settings cache here. */
@@ -51,8 +51,8 @@ export class SemanticIntelligenceController implements SemanticIntelligencePort 
     const profile = EMBEDDING_PROVIDER_PROFILES[provider];
     const custom = mode === "custom" && settings.embeddingProvider === provider;
     return { mode, baseUrl: custom ? settings.embeddingBaseUrl : profile.defaultBaseUrl,
-      model: custom ? settings.embeddingModel : profile.defaultModel,
-      apiKey: mode === "cloud" ? settings.openRouterApiKey : mode === "custom" ? settings.openAICompatibleApiKey : "" };
+      model: custom || (mode === "routerai" && settings.embeddingProvider === provider) ? settings.embeddingModel : profile.defaultModel,
+      apiKey: mode === "routerai" ? settings.routerAiApiKey ?? "" : mode === "cloud" ? settings.openRouterApiKey : mode === "custom" ? settings.openAICompatibleApiKey : "" };
   }
 
   async connect(draft: SemanticSetupDraft): Promise<SemanticSetupResult> {
@@ -66,7 +66,8 @@ export class SemanticIntelligenceController implements SemanticIntelligencePort 
       const previous = this.settings.get();
       const candidate: EmbeddingSettings = { ...previous, enabled: true, embeddingProvider: provider,
         embeddingBaseUrl: input.mode === "custom" ? input.baseUrl.trim() : profile.defaultBaseUrl,
-        embeddingModel: input.mode === "custom" ? input.model.trim() : profile.defaultModel };
+        embeddingModel: input.mode === "custom" || input.mode === "routerai" ? input.model.trim() : profile.defaultModel };
+      if (input.mode === "routerai") candidate.routerAiApiKey = input.apiKey.trim();
       if (input.mode === "cloud") candidate.openRouterApiKey = input.apiKey.trim();
       if (input.mode === "custom") candidate.openAICompatibleApiKey = input.apiKey.trim();
       if (validateEmbeddingSettings(candidate)) return { ok: false, reason: "invalid" };

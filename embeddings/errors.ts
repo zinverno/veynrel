@@ -6,7 +6,7 @@ export type EmbeddingErrorCode =
 /** Only fixed copy, a code and an optional HTTP status cross the transport boundary. */
 export class EmbeddingError extends Error {
   constructor(readonly code: EmbeddingErrorCode, readonly status?: number) {
-    super(t(`@embedding.error.${code}`));
+    super(t(`@embedding.error.${status === 402 ? "balance" : status === 404 ? "model" : code}`));
     this.name = "EmbeddingError";
   }
 }

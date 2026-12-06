@@ -1,0 +1,353 @@
+{
+  "version": 2,
+  "profile": {
+    "version": 1,
+    "categories": []
+  },
+  "tags": [],
+  "conventions": [],
+  "routing": {
+    "version": 1,
+    "inbox": "Inbox",
+    "types": [
+      {
+        "id": "task",
+        "label": "Task"
+      },
+      {
+        "id": "idea",
+        "label": "Idea"
+      },
+      {
+        "id": "concept",
+        "label": "Definition or concept"
+      },
+      {
+        "id": "source",
+        "label": "Reference source"
+      },
+      {
+        "id": "practice",
+        "label": "Repeatable procedure"
+      },
+      {
+        "id": "journal",
+        "label": "Personal reflection"
+      },
+      {
+        "id": "meeting",
+        "label": "Meeting record"
+      },
+      {
+        "id": "metric",
+        "label": "Measured indicator"
+      }
+    ],
+    "rules": [
+      {
+        "id": "base-task",
+        "enabled": true,
+        "match": {
+          "typeId": "task"
+        },
+        "destination": {
+          "folder": "Tasks"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "kelp-task",
+        "enabled": true,
+        "match": {
+          "typeId": "task",
+          "projectId": "kelp"
+        },
+        "destination": {
+          "folder": "Projects/kelp/Tasks"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "lumen-task",
+        "enabled": true,
+        "match": {
+          "typeId": "task",
+          "projectId": "lumen"
+        },
+        "destination": {
+          "folder": "Projects/lumen/Tasks"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "base-idea",
+        "enabled": true,
+        "match": {
+          "typeId": "idea"
+        },
+        "destination": {
+          "folder": "Ideas"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "kelp-idea",
+        "enabled": true,
+        "match": {
+          "typeId": "idea",
+          "projectId": "kelp"
+        },
+        "destination": {
+          "folder": "Projects/kelp/Ideas"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "lumen-idea",
+        "enabled": true,
+        "match": {
+          "typeId": "idea",
+          "projectId": "lumen"
+        },
+        "destination": {
+          "folder": "Projects/lumen/Ideas"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "base-concept",
+        "enabled": true,
+        "match": {
+          "typeId": "concept"
+        },
+        "destination": {
+          "folder": "Concepts"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "kelp-concept",
+        "enabled": true,
+        "match": {
+          "typeId": "concept",
+          "projectId": "kelp"
+        },
+        "destination": {
+          "folder": "Projects/kelp/Concepts"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "lumen-concept",
+        "enabled": true,
+        "match": {
+          "typeId": "concept",
+          "projectId": "lumen"
+        },
+        "destination": {
+          "folder": "Projects/lumen/Concepts"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "base-source",
+        "enabled": true,
+        "match": {
+          "typeId": "source"
+        },
+        "destination": {
+          "folder": "Sources"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "kelp-source",
+        "enabled": true,
+        "match": {
+          "typeId": "source",
+          "projectId": "kelp"
+        },
+        "destination": {
+          "folder": "Projects/kelp/Sources"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "lumen-source",
+        "enabled": true,
+        "match": {
+          "typeId": "source",
+          "projectId": "lumen"
+        },
+        "destination": {
+          "folder": "Projects/lumen/Sources"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "base-practice",
+        "enabled": true,
+        "match": {
+          "typeId": "practice"
+        },
+        "destination": {
+          "folder": "Practice"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "kelp-practice",
+        "enabled": true,
+        "match": {
+          "typeId": "practice",
+          "projectId": "kelp"
+        },
+        "destination": {
+          "folder": "Projects/kelp/Practice"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "lumen-practice",
+        "enabled": true,
+        "match": {
+          "typeId": "practice",
+          "projectId": "lumen"
+        },
+        "destination": {
+          "folder": "Projects/lumen/Practice"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "base-journal",
+        "enabled": true,
+        "match": {
+          "typeId": "journal"
+        },
+        "destination": {
+          "folder": "Journal"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "kelp-journal",
+        "enabled": true,
+        "match": {
+          "typeId": "journal",
+          "projectId": "kelp"
+        },
+        "destination": {
+          "folder": "Projects/kelp/Journal"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "lumen-journal",
+        "enabled": true,
+        "match": {
+          "typeId": "journal",
+          "projectId": "lumen"
+        },
+        "destination": {
+          "folder": "Projects/lumen/Journal"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "base-meeting",
+        "enabled": true,
+        "match": {
+          "typeId": "meeting"
+        },
+        "destination": {
+          "folder": "Meetings"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "kelp-meeting",
+        "enabled": true,
+        "match": {
+          "typeId": "meeting",
+          "projectId": "kelp"
+        },
+        "destination": {
+          "folder": "Projects/kelp/Meetings"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "lumen-meeting",
+        "enabled": true,
+        "match": {
+          "typeId": "meeting",
+          "projectId": "lumen"
+        },
+        "destination": {
+          "folder": "Projects/lumen/Meetings"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "base-metric",
+        "enabled": true,
+        "match": {
+          "typeId": "metric"
+        },
+        "destination": {
+          "folder": "Metrics"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "kelp-metric",
+        "enabled": true,
+        "match": {
+          "typeId": "metric",
+          "projectId": "kelp"
+        },
+        "destination": {
+          "folder": "Projects/kelp/Metrics"
+        },
+        "properties": {},
+        "tags": []
+      },
+      {
+        "id": "lumen-metric",
+        "enabled": true,
+        "match": {
+          "typeId": "metric",
+          "projectId": "lumen"
+        },
+        "destination": {
+          "folder": "Projects/lumen/Metrics"
+        },
+        "properties": {},
+        "tags": []
+      }
+    ]
+  }
+}

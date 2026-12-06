@@ -10,6 +10,7 @@ export function validateLanguageModelSettings(settings: Pick<LanguageModelSettin
     return tr("⚠️ Temperature должен быть 0.0–1.0");
   }
   const profile = PROVIDER_PROFILES[settings.provider ?? "openrouter"];
+  if (settings.provider === "routerai" && settings.baseUrl !== profile.defaultBaseUrl) return tr("Используйте официальный адрес RouterAI.");
   if (profile.requiresApiKey && !settings.apiKey.trim()) {
     return tr("⚠️ Введите API Key для {p}!", { p: profile.label });
   }

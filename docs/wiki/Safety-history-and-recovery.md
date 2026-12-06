@@ -1,6 +1,6 @@
 # Safety, history and recovery
 
-> **2.4.0 release candidate.** Check the [published releases](https://github.com/zinverno/veynrel/releases/latest) for the stable download. The [2.3.1 guide](https://github.com/zinverno/veynrel/tree/2.3.1/docs/wiki) covers the earlier interface.
+> **2.5.0 candidate branch.** Check the [published releases](https://github.com/zinverno/veynrel/releases/latest) for the stable download. The [2.3.1 guide](https://github.com/zinverno/veynrel/tree/2.3.1/docs/wiki) covers the earlier interface.
 
 ## Choose the correct contract
 
@@ -10,6 +10,7 @@
 | 2.3.1 Studio separate Markdown result | New file; no automatic delete/Undo |
 | Studio diagram (public 2.3.1 only) | New file; no automatic delete/Undo; development preserves it and the archived journal |
 | 2.4.0 floating Style | Preview, separate Apply, native editor Undo/Redo in the originating note |
+| Inbox organization | Exact route and file diff, separate confirmation, local history and an inverse preview before Undo |
 | Supported consolidation | Operation-specific Apply/Undo and dependencies |
 | Batch, MOC, generative atomization | Separate contracts; no universal rollback |
 
@@ -18,6 +19,12 @@ In 2.3.1, Studio preparation and generation do not write notes. Review is immuta
 ![Native review of a source-preserving result](../../assets/showcase/2.3.0/studio-review.png)
 
 Synthetic workflow, not an assurance that a model preserved every fact.
+
+## Organize an incoming note
+
+Open Vault rules and choose the Inbox folder, material types and destination rules. Open Inbox, select a saved material and use **Choose manually**, or inspect and approve the classification request. Review the type, project, title and proposed folder. Resolve conflicting rules explicitly. For ambiguous material, pick a supported option, edit it yourself, or defer the item.
+
+Select **Prepare changes**, inspect the diff and affected paths, then confirm. Formatting is optional. Undo in operation history rechecks the current files, links and stored inverse before allowing a change. If a link is ambiguous, a destination exists, or the source changed after review, inspect the material and prepare a fresh preview.
 
 ## History and interruption
 

@@ -15,7 +15,8 @@ export function isOfficialOpenAIEmbeddingBaseUrl(baseUrl: string): boolean {
   return parseEmbeddingBaseUrl(baseUrl).hostname === "api.openai.com";
 }
 
-function embeddingApiKey(settings: EmbeddingSettings): string {
+export function embeddingApiKey(settings: EmbeddingSettings): string {
+  if (settings.embeddingProvider === "routerai") return settings.routerAiApiKey?.trim() ?? "";
   if (settings.embeddingProvider === "openrouter") {
     return settings.openRouterApiKey.trim();
   }
@@ -45,6 +46,8 @@ export function validateEmbeddingSettings(
 
   const profile = EMBEDDING_PROVIDER_PROFILES[settings.embeddingProvider];
   if (!profile) return tr("Выбран неизвестный embedding-провайдер.");
+  if (settings.embeddingProvider === "routerai" && settings.embeddingBaseUrl !== profile.defaultBaseUrl)
+    return tr("Используйте официальный адрес RouterAI.");
   const isOpenAI =
     settings.embeddingProvider === "openai-compatible" &&
     baseUrl.hostname === "api.openai.com";

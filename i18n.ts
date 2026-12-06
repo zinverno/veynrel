@@ -61,6 +61,12 @@ export function t(key: string, vars?: Record<string, string | number>, language 
 }
 
 const RU: Record<string, string> = {
+  "@embedding.error.balance": "Недостаточно средств.",
+  "@embedding.error.model": "Модель или адрес embeddings недоступны.",
+  "@semantic.mode.routerai": "Облако RouterAI",
+  "@semantic.provider.routerai": "RouterAI",
+  "@semantic.setup.routerai": "Подключить RouterAI",
+  "@semantic.privacy.routerai": "При индексации RouterAI получает фрагменты заметок. Поиск по тексту отправляет запрос. Индекс хранится в хранилище.",
   "@floating.title": "Плавающие действия",
   "@floating.command": "Показать/скрыть плавающую панель",
   "@floating.enable": "Включить плавающую панель",
@@ -2680,6 +2686,28 @@ const RU: Record<string, string> = {
 };
 
 const EN: Record<string, string> = {
+  "Ключ RouterAI": "RouterAI API key",
+  "Не удалось сохранить настройки провайдера.": "Could not save provider settings.",
+  "Облачные модели через RouterAI": "Cloud models through RouterAI",
+  "Используйте официальный адрес RouterAI.": "Use the official RouterAI base URL.",
+  "Официальный адрес RouterAI": "Official RouterAI endpoint",
+  "Отдельный ключ RouterAI для embeddings.": "Separate RouterAI key for embeddings.",
+  "Каталог моделей RouterAI": "RouterAI model catalog",
+  "RouterAI получает текст выбранного материала, инструкции и включённый контекст. Проверка соединения отправляет короткое платное сообщение.": "RouterAI receives the selected material, instructions and included context. Testing the connection sends a short billable message.",
+  "Руководство RouterAI": "RouterAI guide",
+  "Найти модель в каталоге": "Search model catalog",
+  "Подходящих моделей нет. Введите точный ID вручную.": "No matching models. Enter the exact model ID manually.",
+  "Проверьте API-ключ.": "Check the API key.",
+  "Доступ запрещён.": "Access denied.",
+  "Недостаточно средств.": "Insufficient balance.",
+  "Модель или endpoint недоступны.": "Model or endpoint unavailable.",
+  "Превышен лимит запросов.": "Request rate limit reached.",
+  "@embedding.error.balance": "Insufficient balance.",
+  "@embedding.error.model": "Embedding model or endpoint unavailable.",
+  "@semantic.mode.routerai": "RouterAI cloud",
+  "@semantic.provider.routerai": "RouterAI",
+  "@semantic.setup.routerai": "Connect RouterAI",
+  "@semantic.privacy.routerai": "Indexing sends note chunks to RouterAI. Text search sends the query. The index is stored in the vault.",
   "@floating.title": "Floating actions",
   "@floating.command": "Show/hide floating actions",
   "@floating.enable": "Enable floating actions",

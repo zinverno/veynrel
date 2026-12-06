@@ -3,6 +3,7 @@ import { t as tr, setLanguage, AIHubLang } from "./i18n";
 import {
   App,
   ButtonComponent,
+  FuzzySuggestModal,
   Notice,
   PluginSettingTab,
   Setting,
@@ -16,6 +17,7 @@ import {
   testConnection,
   fetchOllamaModels,
   fetchOpenRouterFreeModels,
+  fetchRouterAiModels,
 } from "./api";
 import { testEmbeddingConnection } from "./embeddings/factory";
 import {
@@ -53,6 +55,7 @@ export interface AIHubSettings {
   // ── Провайдер ─────────────────────────────────────────────────────
   provider: LLMProvider;
   apiKey: string;
+  inactiveProviderProfiles?: Partial<Record<LLMProvider, Pick<AIHubSettings, "apiKey" | "model" | "baseUrl">>>;
   model: string;
   baseUrl: string;
   temperature: number;
@@ -210,10 +213,10 @@ export class AIHubSettingTab extends PluginSettingTab {
       },
       {
         type: "group", heading: tr("@settings.group.deep"), icon: "cpu", items: [
-          row(["provider"], tr("Языковая модель"), undefined, (setting) => this.renderProviderCards(this.customContainer(setting), save)),
+          row(["provider"], tr("Языковая модель"), undefined, (setting) => this.renderProviderCards(this.customContainer(setting))),
           row([], tr(profile.label), tr(profile.description), (setting) => this.renderProviderInfo(this.customContainer(setting))),
           {
-            ...row(["apiKey"], "API key", profile.requiresApiKey
+            ...row(["apiKey"], tr("@deep.api-key"), profile.requiresApiKey
               ? tr("Хранится локально")
               : tr("Если требуется провайдером"), (setting) => {
                 const el = setting.settingEl;
@@ -224,6 +227,7 @@ export class AIHubSettingTab extends PluginSettingTab {
                     t.setPlaceholder(tr(profile.apiKeyPlaceholder))
                       .setValue(this.plugin.settings.apiKey)
                       .onChange(async (v) => {
+                        if (this.plugin.settings.provider !== provider) return;
                         this.plugin.settings.apiKey = v.trim();
                         await save();
                         updateKeyHint(v.trim());
@@ -288,14 +292,15 @@ export class AIHubSettingTab extends PluginSettingTab {
             }),
           {
             ...row([], `${tr("Модель")} — ${tr(profile.label)}`, tr("ID модели провайдера"), (setting) => this.renderModelOptions(this.customContainer(setting), save)),
-            visible: profile.popularModels.length > 0 || provider === "ollama" || provider === "openrouter"
+            visible: profile.popularModels.length > 0 || provider === "ollama" || provider === "openrouter" || provider === "routerai"
           },
           row(["baseUrl"], "Base URL", provider === "custom"
             ? tr("URL вашего OpenAI-совместимого API")
-            : tr("Автозаполнен, можно изменить"), (setting) => {
+            : provider === "routerai" ? tr("Официальный адрес RouterAI") : tr("Автозаполнен, можно изменить"), (setting) => {
               const urlSetting = setting
                 .addText((t) => {
                   t.inputEl.setAttribute("aria-label", tr("Базовый URL API"));
+                  t.setDisabled(provider === "routerai");
                   t.setPlaceholder(profile.defaultBaseUrl || "https://your-api/v1")
                     .setValue(this.plugin.settings.baseUrl)
                     .onChange(async (v) => {
@@ -389,6 +394,15 @@ export class AIHubSettingTab extends PluginSettingTab {
                 "scan-search",
               );
             }),
+          { ...row([], tr("Каталог моделей RouterAI"), undefined, setting =>
+            this.routerAiPicker(setting, "embeddings", async id => {
+              if (semantic.embeddingProvider !== "routerai") return;
+              semantic.embeddingModel = id;
+              this.plugin.getSemanticController().notifySettingsChanged({ reconcile: false });
+              await save();
+              this.plugin.reconcileSemanticSettings();
+              this.refreshSettings();
+            })), visible: semantic.embeddingProvider === "routerai" },
           row(["semantic.embeddingBaseUrl"], tr("Base URL embeddings"), tr("Базовый HTTP(S) URL без query и fragment. Endpoint будет добавлен автоматически."), (setting) => {
             this.addIcon(
               setting
@@ -398,6 +412,7 @@ export class AIHubSettingTab extends PluginSettingTab {
                       EMBEDDING_PROVIDER_PROFILES[semantic.embeddingProvider]
                         .defaultBaseUrl,
                     )
+                    .setDisabled(semantic.embeddingProvider === "routerai")
                     .setValue(semantic.embeddingBaseUrl)
                     .onChange(async (value) => {
                       semantic.embeddingBaseUrl = value.trim();
@@ -410,12 +425,14 @@ export class AIHubSettingTab extends PluginSettingTab {
             );
           }),
           {
-            ...row(["semantic.openRouterApiKey", "semantic.openAICompatibleApiKey"], tr("API-ключ embeddings"), semantic.embeddingProvider === "openrouter"
+            ...row(["semantic.routerAiApiKey", "semantic.openRouterApiKey", "semantic.openAICompatibleApiKey"], tr("API-ключ embeddings"), semantic.embeddingProvider === "routerai" ? tr("Отдельный ключ RouterAI для embeddings.") : semantic.embeddingProvider === "openrouter"
               ? tr("Обязателен для OpenRouter. Хранится локально.")
               : tr("Обязателен для OpenAI; у custom API может не требоваться."), (setting) => {
                 let apiInput: HTMLInputElement | null = null;
                 let visible = false;
-                const apiKey = semantic.embeddingProvider === "openrouter" ? semantic.openRouterApiKey : semantic.openAICompatibleApiKey;
+                const keyProvider = semantic.embeddingProvider;
+                const keyField = semantic.embeddingProvider === "routerai" ? "routerAiApiKey"
+                  : semantic.embeddingProvider === "openrouter" ? "openRouterApiKey" : "openAICompatibleApiKey";
                 const apiKeySetting = setting
                   .addText((text) => {
                     apiInput = text.inputEl;
@@ -423,13 +440,12 @@ export class AIHubSettingTab extends PluginSettingTab {
                     text.inputEl.setAttribute("autocomplete", "off");
                     return text
                       .setPlaceholder("sk-...")
-                      .setValue(apiKey)
+                      .setValue(semantic[keyField] ?? "")
                       .onChange(async (value) => {
-                        if (semantic.embeddingProvider === "openrouter") {
-                          semantic.openRouterApiKey = value.trim();
-                        } else {
-                          semantic.openAICompatibleApiKey = value.trim();
-                        }
+                        if (semantic.embeddingProvider !== keyProvider) return;
+                        if (keyField === "routerAiApiKey") semantic.routerAiApiKey = value.trim();
+                        else if (keyField === "openRouterApiKey") semantic.openRouterApiKey = value.trim();
+                        else semantic.openAICompatibleApiKey = value.trim();
                         this.plugin.getSemanticController().notifySettingsChanged({ reconcile: false });
                         await save();
                         this.plugin.reconcileSemanticSettings();
@@ -801,9 +817,9 @@ export class AIHubSettingTab extends PluginSettingTab {
     for (const section of sections) for (const item of section.items) {
       item.aliases = [...item.keys, section.heading, ...(legacyAliases[section.icon] ?? [])];
       if (item.keys.includes("provider")) {
-        item.aliases.push("OpenAI", "OpenRouter", "Groq", "Ollama", "Custom");
+        item.aliases.push("OpenAI", "OpenRouter", "RouterAI", "Groq", "Ollama", "Custom");
       } else if (item.keys.includes("semantic.embeddingProvider")) {
-        item.aliases.push("OpenAI", "OpenRouter", "Ollama", "Custom");
+        item.aliases.push("OpenAI", "OpenRouter", "RouterAI", "Ollama", "Custom");
       }
     }
     return studioFeatures.enabled ? sections : sections.filter(section => section.heading !== "Veynrel Studio");
@@ -863,14 +879,12 @@ export class AIHubSettingTab extends PluginSettingTab {
   }
 
   // ── Карточки провайдеров ─────────────────────────────────────────────
-  private renderProviderCards(
-    container: HTMLElement,
-    save: () => Promise<void>,
-  ) {
+  private renderProviderCards(container: HTMLElement) {
     const grid = container.createDiv({ cls: "ai-hub-provider-grid" });
 
     const providers: LLMProvider[] = [
       "openrouter",
+      "routerai",
       "ollama",
       "openai",
       "groq",
@@ -901,12 +915,12 @@ export class AIHubSettingTab extends PluginSettingTab {
       });
 
       const onClick = async () => {
-        this.plugin.settings.provider = p;
-        this.plugin.settings.baseUrl = profile.defaultBaseUrl;
-        if (profile.defaultModel) {
-          this.plugin.settings.model = profile.defaultModel;
-        }
-        await save();
+        const port = this.plugin.getLanguageModelSettingsPort();
+        const previous = port.get();
+        if (previous.provider === p) return;
+        try {
+          await port.update({ ...previous, ...(port.savedProfile?.(p) ?? { apiKey: "", model: profile.defaultModel, baseUrl: profile.defaultBaseUrl }), provider: p }, previous);
+        } catch { new Notice(tr("Не удалось сохранить настройки провайдера.")); return; }
         setActive(p);
         this.refreshSettings();
       };
@@ -933,6 +947,10 @@ export class AIHubSettingTab extends PluginSettingTab {
       infoCard.createEl("br");
       infoCard.appendText(tr("Загрузи модель: "));
       infoCard.createEl("code", { text: "ollama pull llama3.2" });
+    } else if (provider === "routerai") {
+      infoTitle("RouterAI");
+      infoCard.createEl("p", { text: tr("RouterAI получает текст выбранного материала, инструкции и включённый контекст. Проверка соединения отправляет короткое платное сообщение.") });
+      infoCard.createEl("a", { text: tr("Руководство RouterAI"), href: "https://routerai.ru/docs/guides" });
     } else if (provider === "openrouter") {
       infoTitle(tr("OpenRouter — единый шлюз к 100+ моделям"));
       infoCard.createEl("br");
@@ -971,6 +989,15 @@ export class AIHubSettingTab extends PluginSettingTab {
   private renderModelOptions(el: HTMLElement, save: () => Promise<void>): void {
     const provider = this.plugin.settings.provider;
     const profile = PROVIDER_PROFILES[provider];
+    if (provider === "routerai") {
+      this.routerAiPicker(new Setting(el), "text", async id => {
+        if (this.plugin.settings.provider !== provider) return;
+        this.plugin.settings.model = id;
+        await save();
+        this.refreshSettings();
+      });
+      return;
+    }
     // Популярные модели
     const pickerRow = el.createDiv({ cls: "ai-hub-chip-row" });
     const addChip = (id: string, label: string, tag?: string) => {
@@ -1080,6 +1107,23 @@ export class AIHubSettingTab extends PluginSettingTab {
       });
     }
 
+  }
+
+  private routerAiPicker(setting: Setting, output: "text" | "embeddings", choose: (id: string) => Promise<void>) {
+    setting.addButton(button => button.setButtonText(tr("Найти модель в каталоге")).onClick(async () => {
+      button.setDisabled(true);
+      try {
+        const models = await fetchRouterAiModels(output);
+        if (!button.buttonEl.isConnected) return;
+        if (!models.length) { new Notice(tr("Подходящих моделей нет. Введите точный ID вручную.")); return; }
+        new class extends FuzzySuggestModal<string> {
+          getItems() { return models; }
+          getItemText(id: string) { return id; }
+          onChooseItem(id: string) { void choose(id); }
+        }(this.app).open();
+      } catch (e) { new Notice(e instanceof Error ? e.message : tr("Не удалось подключиться к API.")); }
+      finally { button.setDisabled(false); }
+    }));
   }
 
   private renderProviderTest(el: HTMLElement): void {

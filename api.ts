@@ -279,7 +279,10 @@ async function requestBuffered(
 }
 
 function httpError(status: number): Error {
-  return new ApiRequestError("http", tr("API вернул HTTP {code}.", { code: status }), status);
+  const reason = ({ 401: "Проверьте API-ключ.", 403: "Доступ запрещён.", 402: "Недостаточно средств.",
+    404: "Модель или endpoint недоступны.", 429: "Превышен лимит запросов." } as Record<number, string>)[status];
+  const message = tr("API вернул HTTP {code}.", { code: status });
+  return new ApiRequestError("http", reason ? message + " " + tr(reason) : message, status);
 }
 
 function parseOllamaModelNames(text: string): string[] {
@@ -374,7 +377,7 @@ async function callBuffered(
 
   const choice = json.choices?.[0];
   if (!choice?.message) throw new ApiRequestError("invalidEnvelope", tr("API вернул ответ неверного формата."));
-  checkCompletion(choice, opts.requireFinishReason, markdownPreview);
+  checkCompletion(choice, opts.requireFinishReason || settings.provider === "routerai", markdownPreview);
   const content = choice.message.content;
   if (content === undefined) throw new ApiRequestError("invalidEnvelope", tr("API вернул ответ неверного формата."));
   if (content === null || !content.trim()) {
@@ -461,6 +464,7 @@ export async function streamOpenRouter(
     reader = response.body.getReader();
     const decoder = new TextDecoder();
     let buffer = "";
+    let completed = false;
     let generated = ""; // накопленный текст для проверки петель
 
     stream: while (true) {
@@ -488,7 +492,8 @@ export async function streamOpenRouter(
         let json: OpenRouterResponse;
         try {
           json = parseOpenRouterResponse(jsonStr);
-        } catch {
+        } catch (error) {
+          if (settings.provider === "routerai") throw error;
           // Неполный чанк — пропускаем
           continue;
         }
@@ -497,6 +502,7 @@ export async function streamOpenRouter(
         const choice = json.choices?.[0];
         if (choice) checkCompletion(choice);
         const finishReason = choice?.finish_reason;
+        if (finishReason === "stop") completed = true;
         const content = choice?.delta?.content;
         if (!content) {
           if (finishReason && finishReason !== "null") break stream;
@@ -506,6 +512,7 @@ export async function streamOpenRouter(
         // ── Детектор петли ──────────────────────────────
         generated += content;
         if (detectRepetitionLoop(generated)) {
+          if (settings.provider === "routerai") throw new ApiRequestError("unexpectedCompletion", tr("@relationship.error.unexpectedCompletion"));
           // Прерываем стрим — модель зациклилась
           console.warn(tr("[AI Hub] Обнаружена петля повторений, стрим прерван"));
           return;
@@ -516,6 +523,8 @@ export async function streamOpenRouter(
         if (finishReason && finishReason !== "null") break stream;
       }
     }
+    if (settings.provider === "routerai" && !completed)
+      throw new ApiRequestError("unexpectedCompletion", tr("@relationship.error.unexpectedCompletion"));
     if (!generated.trim()) throw new Error(tr("API вернул ответ неверного формата."));
   } catch (error) {
     if (termination !== "active") {
@@ -568,6 +577,11 @@ export async function testConnection(settings: AIHubSettings): Promise<string> {
     return tr("✓ Ollama доступен · {n} моделей{names}", { n: count, names: names ? ": " + names : "" });
   }
 
+  if (provider === "routerai") {
+    await callOpenRouter(settings, "Reply OK.", "Hi", { maxTokens: 16, timeoutMs: 10000, requireFinishReason: true });
+    return tr("✓ {p} отвечает · Модель: {m}", { p: "RouterAI", m: settings.model });
+  }
+
   // Для остальных — минимальный запрос к chat/completions
   const err = validateSettings(settings);
   if (err) throw new Error(err);
@@ -597,6 +611,21 @@ export async function testConnection(settings: AIHubSettings): Promise<string> {
 // ─────────────────────────────────────────────
 //  Загрузка списка моделей Ollama
 // ─────────────────────────────────────────────
+export async function fetchRouterAiModels(output: "text" | "embeddings"): Promise<string[]> {
+  const res = await requestBuffered({ url: PROVIDER_PROFILES.routerai.defaultBaseUrl + "/models", method: "GET" }, API_TIMEOUT_MS);
+  if (res.status < 200 || res.status >= 300) throw httpError(res.status);
+  const payload = parseJson(res.text);
+  if (!isObject(payload) || !Array.isArray(payload.data))
+    throw new Error(tr("API вернул ответ неверного формата."));
+  const ids = new Set<string>();
+  for (const item of payload.data) {
+    if (!isObject(item) || typeof item.id !== "string" || !item.id.trim() || !isObject(item.architecture)) continue;
+    const { input_modalities: input, output_modalities: outputs } = item.architecture;
+    if (Array.isArray(input) && input.includes("text") && Array.isArray(outputs) && outputs.includes(output)) ids.add(item.id);
+  }
+  return [...ids].sort();
+}
+
 export async function fetchOllamaModels(baseUrl: string): Promise<string[]> {
   const base = baseUrl.replace(/\/v1\/?$/, "");
   try {

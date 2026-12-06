@@ -1,0 +1,186 @@
+[
+  {
+    "id": "M01",
+    "group": "mixed",
+    "status": "ambiguous",
+    "types": [
+      "source",
+      "metric"
+    ]
+  },
+  {
+    "id": "M02",
+    "group": "clear",
+    "status": "classified",
+    "typeId": "task",
+    "projectId": "lumen",
+    "folder": "Projects/lumen/Tasks"
+  },
+  {
+    "id": "M03",
+    "group": "clear",
+    "status": "classified",
+    "typeId": "idea",
+    "projectId": null,
+    "folder": "Ideas"
+  },
+  {
+    "id": "M04",
+    "group": "clear",
+    "status": "classified",
+    "typeId": "journal",
+    "projectId": null,
+    "folder": "Journal"
+  },
+  {
+    "id": "M05",
+    "group": "mixed",
+    "status": "ambiguous",
+    "types": [
+      "idea",
+      "task"
+    ]
+  },
+  {
+    "id": "M06",
+    "group": "clear",
+    "status": "classified",
+    "typeId": "practice",
+    "projectId": "kelp",
+    "folder": "Projects/kelp/Practice"
+  },
+  {
+    "id": "M07",
+    "group": "clear",
+    "status": "classified",
+    "typeId": "meeting",
+    "projectId": "kelp",
+    "folder": "Projects/kelp/Meetings"
+  },
+  {
+    "id": "M08",
+    "group": "clear",
+    "status": "classified",
+    "typeId": "journal",
+    "projectId": null,
+    "folder": "Journal"
+  },
+  {
+    "id": "M09",
+    "group": "clear",
+    "status": "classified",
+    "typeId": "practice",
+    "projectId": null,
+    "folder": "Practice"
+  },
+  {
+    "id": "M10",
+    "group": "mixed",
+    "status": "ambiguous",
+    "types": [
+      "concept",
+      "practice"
+    ]
+  },
+  {
+    "id": "M11",
+    "group": "insufficient",
+    "status": "unclassified"
+  },
+  {
+    "id": "M12",
+    "group": "clear",
+    "status": "classified",
+    "typeId": "concept",
+    "projectId": null,
+    "folder": "Concepts"
+  },
+  {
+    "id": "M13",
+    "group": "clear",
+    "status": "classified",
+    "typeId": "source",
+    "projectId": "lumen",
+    "folder": "Projects/lumen/Sources"
+  },
+  {
+    "id": "M14",
+    "group": "clear",
+    "status": "classified",
+    "typeId": "metric",
+    "projectId": "kelp",
+    "folder": "Projects/kelp/Metrics"
+  },
+  {
+    "id": "M15",
+    "group": "clear",
+    "status": "classified",
+    "typeId": "metric",
+    "projectId": null,
+    "folder": "Metrics"
+  },
+  {
+    "id": "M16",
+    "group": "insufficient",
+    "status": "unclassified"
+  },
+  {
+    "id": "M17",
+    "group": "clear",
+    "status": "classified",
+    "typeId": "source",
+    "projectId": null,
+    "folder": "Sources"
+  },
+  {
+    "id": "M18",
+    "group": "insufficient",
+    "status": "unclassified"
+  },
+  {
+    "id": "M19",
+    "group": "clear",
+    "status": "classified",
+    "typeId": "task",
+    "projectId": null,
+    "folder": "Tasks"
+  },
+  {
+    "id": "M20",
+    "group": "clear",
+    "status": "classified",
+    "typeId": "idea",
+    "projectId": "kelp",
+    "folder": "Projects/kelp/Ideas"
+  },
+  {
+    "id": "M21",
+    "group": "mixed",
+    "status": "ambiguous",
+    "types": [
+      "journal",
+      "meeting"
+    ]
+  },
+  {
+    "id": "M22",
+    "group": "clear",
+    "status": "classified",
+    "typeId": "concept",
+    "projectId": null,
+    "folder": "Concepts"
+  },
+  {
+    "id": "M23",
+    "group": "insufficient",
+    "status": "unclassified"
+  },
+  {
+    "id": "M24",
+    "group": "clear",
+    "status": "classified",
+    "typeId": "meeting",
+    "projectId": "lumen",
+    "folder": "Projects/lumen/Meetings"
+  }
+]

@@ -4,7 +4,7 @@ import { requestUrl } from "obsidian";
 import { EmbeddingError } from "./errors";
 import { requestEmbeddingJson, parseOpenAIEmbeddingResponse, validateEmbeddingVectors } from "./shared";
 import { OpenAICompatibleEmbeddingProvider, OllamaEmbeddingProvider } from "./providers";
-import { testEmbeddingConnection } from "./factory";
+import { createEmbeddingProvider, testEmbeddingConnection } from "./factory";
 import { DEFAULT_EMBEDDING_SETTINGS } from "./types";
 
 const request = vi.mocked(requestUrl);
@@ -15,6 +15,19 @@ beforeEach(() => { vi.stubGlobal("window", {
   clearTimeout: (timer: ReturnType<typeof setTimeout>) => clearTimeout(timer),
 }); request.mockReset(); });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+it("keeps the RouterAI embedding identity and key independent of every other provider", async () => {
+  const settings = { ...DEFAULT_EMBEDDING_SETTINGS, embeddingProvider: "routerai" as const,
+    embeddingBaseUrl: "https://routerai.ru/api/v1", openRouterApiKey: "other", openAICompatibleApiKey: "other" };
+  expect(() => createEmbeddingProvider(settings)).toThrow();
+  const provider = createEmbeddingProvider({ ...settings, routerAiApiKey: "synthetic-embed" });
+  expect(provider.id).toBe("routerai");
+  request.mockResolvedValue(response(200, JSON.stringify({data: [{index: 0, embedding: [1, 0]}]})));
+  expect(await provider.embed(["one"])).toEqual([new Float32Array([1, 0])]);
+  expect(request.mock.calls[0][0]).toMatchObject({ url: "https://routerai.ru/api/v1/embeddings",
+    headers: { Authorization: "Bearer synthetic-embed" } });
+  expect(() => createEmbeddingProvider({ ...settings, routerAiApiKey: "secret", embeddingBaseUrl: "https://elsewhere.test" })).toThrow();
+});
 
 describe("safe embedding errors", () => {
   it.each([[401, "auth"], [403, "auth"], [429, "rate-limit"], [500, "server"], [503, "server"], [400, "request"], [404, "request"], [302, "request"]])("HTTP %s -> %s without retaining payloads", async (status, code) => {

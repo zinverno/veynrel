@@ -22,6 +22,7 @@ Open **Veynrel → Overview** to see your vault's current findings, semantic ind
 | --- | --- | --- |
 | **Overview** | A compact starting point for checks, search, tools and Recall | No |
 | **Vault Check** | Inspect broken wiki-links and supported structural findings; filter, open evidence and prepare fixes | No for local checks |
+| **Inbox and vault rules** | Classify a material, review its route and diff, confirm changes, or undo from history | Manual organization works offline. AI classification uses the selected language model |
 | **Semantic search** | Find passages by meaning, even when they use different words | Yes: a configured embedding model (local Ollama or a remote provider) |
 | **Semantic exploration** | Explore the map, overlapping families, note pairs, neighborhoods, possible connections, global focus and similar notes | Requires an existing semantic index for semantic results |
 | **Tools & Bulk Audit** | Choose supported note actions, Deep Audit, atomization and MOC preparation | Depends on the action |
@@ -49,6 +50,10 @@ The ring-shaped **Tools** selector shows an explanation before opening an operat
 4. To search by meaning, configure an embedding provider in **Settings → Veynrel** and explicitly build the first index. Search queries use the configured provider; indexing may send note chunks to that provider.
 5. To use the floating toolbar, invoke its show/hide command while a Markdown note is active. No shortcut is assigned automatically.
 
+### Connect RouterAI
+
+In **Settings → Veynrel → Language model**, choose **RouterAI**, enter your own API key and choose **Search model catalog** or enter the exact ID. The initial text model is `openai/gpt-4o-mini`. Connection testing sends a short billable message. To use RouterAI for semantic search, select it separately in the embeddings settings and supply the embedding key and model. Catalog discovery sends no note content. [Configuration and privacy](docs/wiki/Providers-and-privacy.md)
+
 ### Recall without AI
 
 Put manually authored cards in a Markdown note under a `Flashcards` heading:
@@ -73,7 +78,7 @@ Then open **Recall** from Overview to practice. The generated-card workflow is o
 
 ## Install
 
-This guide describes the 2.4.0 release candidate. Check the [published releases](https://github.com/zinverno/veynrel/releases/latest) for the version currently distributed.
+This branch prepares 2.5.0. Read the [release notes in English and Russian](docs/releases/2.5.0.md). Check the [published releases](https://github.com/zinverno/veynrel/releases/latest) for the version currently distributed.
 
 ### Obsidian Community directory
 
@@ -89,7 +94,7 @@ Download `main.js`, `manifest.json` and `styles.css` **from the same GitHub rele
 
 Keep the existing `data.json`, semantic indexes, Recall data and operation journals. Back up the plugin data and vault before upgrading; do not delete the folder or rename it to `veynrel`. The plugin ID remains `ai-knowledge-hub`.
 
-**Compatibility:** The 2.4.0 candidate requires Obsidian 1.13.7 or newer. The compatibility index retains 2.3.1 for older hosts down to 1.8.7. Mobile remains eligible under the manifest. Current native evidence focuses on Obsidian 1.13.7 on Linux desktop; it does not establish physical mobile, every theme, screen reader or operating system support.
+**Compatibility:** Veynrel requires Obsidian 1.13.7 or newer. The compatibility index retains 2.3.1 for older hosts down to 1.8.7. Mobile remains eligible under the manifest. Current native evidence focuses on Obsidian 1.13.7 on Linux desktop; it does not establish physical mobile, every theme, screen reader or operating system support.
 
 ## What's temporarily unavailable
 

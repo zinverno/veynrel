@@ -8,7 +8,7 @@ import {
 import type { EmbeddingProviderId, EmbeddingRequestOptions } from "./types";
 
 export interface OpenAICompatibleEmbeddingConfig {
-  provider: "openrouter" | "openai-compatible";
+  provider: "routerai" | "openrouter" | "openai-compatible";
   model: string;
   baseUrl: string;
   apiKey: string;

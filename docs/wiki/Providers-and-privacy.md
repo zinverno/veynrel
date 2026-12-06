@@ -1,6 +1,12 @@
 # Providers and privacy
 
-> **2.4.0 release candidate.** Check the [published releases](https://github.com/zinverno/veynrel/releases/latest) for the stable download. The [2.3.1 guide](https://github.com/zinverno/veynrel/tree/2.3.1/docs/wiki) covers the earlier interface.
+> **2.5.0 candidate branch.** Check the [published releases](https://github.com/zinverno/veynrel/releases/latest) for the stable download. The [2.3.1 guide](https://github.com/zinverno/veynrel/tree/2.3.1/docs/wiki) covers the earlier interface.
+
+## RouterAI
+
+Select RouterAI in the language-model settings and use your own ordinary API key. Model discovery reads the public catalog without credentials. Search results require text input and the selected output capability. You can also paste an exact model ID. Connection testing sends a small billable chat message. Separate embedding settings accept a different RouterAI key and filter the catalog to embedding outputs. The embedding test sends a probe. The base URL is fixed at `https://routerai.ru/api/v1`. Stored keys are local plaintext. [Official guide](https://routerai.ru/docs/guides) · [Model catalog](https://routerai.ru/models)
+
+In Inbox, inspect the disclosed source, catalog, instructions and any selected excerpts before sending. The result can suggest a type and project. Only confirmed vault rules determine the destination. If a response abstains, fails validation or does not justify the suggestion, choose the fields manually, inspect the diff and confirm. A timeout can leave the billed outcome unknown. A new classification request requires fresh consent. Apply, history and Undo work locally.
 
 | Feature | What leaves the device |
 | --- | --- |

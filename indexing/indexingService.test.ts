@@ -48,6 +48,13 @@ import type {
   IndexingServiceOptions,
 } from "./types";
 
+it("separates RouterAI vectors from another provider or model at the same dimension", () => {
+  const descriptor = { providerId: "routerai", model: "openai/text-embedding-3-small", baseUrl: "https://routerai.ru/api/v1", dimensions: 1536 };
+  const id = buildEmbeddingSpaceId(descriptor);
+  expect(buildEmbeddingSpaceId({ ...descriptor, providerId: "openrouter" })).not.toBe(id);
+  expect(buildEmbeddingSpaceId({ ...descriptor, model: "openai/text-embedding-3-large" })).not.toBe(id);
+});
+
 const BASE = ".config/plugins/ai-knowledge-hub/semantic-index";
 
 type StoredValue =
