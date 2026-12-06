@@ -1,0 +1,77 @@
+{
+  "1000": {
+    "variants": {
+      "r13": {
+        "refreshP50": 9.450000002980232,
+        "renderP50": 8.149999991059303,
+        "combinedP50": 17.69999999552965,
+        "notes": 1000,
+        "samples": 10,
+        "artifacts": "bee1eeea00fdd336ef726eb47319e249ae0bdba03c14cc77b96752be01d6cdd2"
+      },
+      "assets-product": {
+        "refreshP50": 10.799999997019768,
+        "renderP50": 7.700000002980232,
+        "combinedP50": 18.399999998509884,
+        "notes": 1000,
+        "samples": 10,
+        "artifacts": "30a5501c7b0e0f55928086e083720d5652a7e7d88660162cc3f80205d4df4fc1"
+      }
+    },
+    "reportSha256": "db4d0d7e005efe094427084cfa44b5a016cac1f5f040ca74611f8ae3d1601f78",
+    "r14ChangeVsR13": {
+      "refreshP50": 0.14285714218135315,
+      "combinedP50": 0.03954802277723313
+    }
+  },
+  "5000": {
+    "variants": {
+      "assets-product": {
+        "refreshP50": 31.350000001490116,
+        "renderP50": 11.399999998509884,
+        "combinedP50": 43.95000000298023,
+        "notes": 5000,
+        "samples": 10,
+        "artifacts": "30a5501c7b0e0f55928086e083720d5652a7e7d88660162cc3f80205d4df4fc1"
+      },
+      "r13": {
+        "refreshP50": 28.149999998509884,
+        "renderP50": 11.049999997019768,
+        "combinedP50": 39.05000000447035,
+        "notes": 5000,
+        "samples": 10,
+        "artifacts": "bee1eeea00fdd336ef726eb47319e249ae0bdba03c14cc77b96752be01d6cdd2"
+      }
+    },
+    "reportSha256": "75c5aba9e4110d0fe641567afc84d2008a418769ab2931aceac7cd42c0a86932",
+    "r14ChangeVsR13": {
+      "refreshP50": 0.11367673190584804,
+      "combinedP50": 0.12548015359664388
+    }
+  },
+  "10000": {
+    "variants": {
+      "r13": {
+        "refreshP50": 86.29999999701977,
+        "renderP50": 19.69999999552965,
+        "combinedP50": 105.04999999701977,
+        "notes": 10000,
+        "samples": 10,
+        "artifacts": "bee1eeea00fdd336ef726eb47319e249ae0bdba03c14cc77b96752be01d6cdd2"
+      },
+      "assets-product": {
+        "refreshP50": 88.80000000447035,
+        "renderP50": 20.450000002980232,
+        "combinedP50": 110.45000000298023,
+        "notes": 10000,
+        "samples": 10,
+        "artifacts": "30a5501c7b0e0f55928086e083720d5652a7e7d88660162cc3f80205d4df4fc1"
+      }
+    },
+    "reportSha256": "156f37f343838bcd4cbd7ed1a5da3e9aa63abe67c9759676ad28d00898fcc439",
+    "r14ChangeVsR13": {
+      "refreshP50": 0.02896871387644162,
+      "combinedP50": 0.051404093347107604
+    }
+  }
+}
