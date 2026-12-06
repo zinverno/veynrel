@@ -174,6 +174,12 @@ export async function runBatchJourney({
   );
   await box();
   const release = await pendingReply();
+  const review = async (choice = "apply") => {
+    const selector = `[data-recall-preview=${choice}]`;
+    await w(`!!document.querySelector('${selector}')`);
+    await ev(`document.querySelector('${selector}').click();void 0`);
+    await w("!document.querySelector('[data-recall-preview=content]')");
+  };
   await w("!!" + textButton("Stop after current note"));
   await picture("running");
   await close();
@@ -181,6 +187,7 @@ export async function runBatchJourney({
   await click("Stop after current note");
   await picture("stopping");
   await release();
+  await review();
   await w("!plugin.batch.active");
   assert.equal(report.providerRequests.length, 1);
   const stopped = await first();
@@ -219,15 +226,18 @@ export async function runBatchJourney({
   await picture("resume-plan");
   await click("Review and confirm");
   await picture("resume-consent");
-  await ev(
-    "window.originalBackup=plugin.batch.source.backup.bind(plugin.batch.source);plugin.batch.source.backup=async()=>{throw Error('backup')};void 0",
-  );
   await box();
+  await w("!!document.querySelector('[data-recall-preview=content]')");
+  assert.equal(sha(fs.readFileSync(vault + "/" + paths[1])), beforeRestart[paths[1]]);
+  await picture("generated-preview");
+  await review("cancel");
   await w("!plugin.batch.active");
   assert.equal(report.providerRequests.length, 2);
   assert.equal((await first()).events[1][0].at(-1), "prepared");
+  assert.equal(sha(fs.readFileSync(vault + "/" + paths[1])), beforeRestart[paths[1]]);
+  report.checks.push("Cancelling generated Recall output preserves the Markdown and prepared payload");
   await ev(
-    "plugin.batch.source.backup=originalBackup;window.rc=plugin.batch.recall();window.refresh=rc.refreshNote.bind(rc);rc.refreshNote=async()=>'blocked';void 0",
+    "window.rc=plugin.batch.recall();window.refresh=rc.refreshNote.bind(rc);rc.refreshNote=async()=>'blocked';void 0",
   );
   await close();
   await latest();
@@ -242,6 +252,7 @@ export async function runBatchJourney({
   await picture("saved-preview");
   await click("Apply saved result");
   await box();
+  await review();
   await w("!plugin.batch.active");
   assert.equal((await first()).events[1][0].at(-1), "saved");
   assert.equal(report.providerRequests.length, 2);
@@ -265,6 +276,7 @@ export async function runBatchJourney({
   await click("Continue");
   await click("Review and confirm");
   await box();
+  await review();
   await w("!plugin.batch.active");
   assert.equal(report.providerRequests.length, 3);
   assert.equal((await first()).head.done, 3);
@@ -283,6 +295,7 @@ export async function runBatchJourney({
   await startPicker(true);
   await picture("supplement-consent");
   await box();
+  for (const _ of paths) await review();
   await w("!plugin.batch.active");
   assert.equal((await first(1)).head.done, 3);
   assert.equal(report.providerRequests.length, 6);

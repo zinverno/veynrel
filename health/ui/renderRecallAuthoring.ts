@@ -4,7 +4,8 @@ import type { RecallAuthoringSnapshot } from "../../recall/product/recallAuthori
 import { healthButton } from "./renderHealthHome";
 
 export function recallAuthoringStatus(snapshot: RecallAuthoringSnapshot): string | undefined {
-  if (snapshot.state === "generating" || snapshot.state === "ingesting") return t(`@recall.authoring.${snapshot.state}`);
+  if (snapshot.state === "generating" || snapshot.state === "reviewing" || snapshot.state === "ingesting") return t(`@recall.authoring.${snapshot.state}`);
+  if (snapshot.state === "cancelled") return t("@recall.authoring.cancelled");
   const result = snapshot.result;
   if (!result) return undefined;
   if (result.status === "error") return t(`@recall.authoring.${result.reason}`);
@@ -14,7 +15,7 @@ export function recallAuthoringStatus(snapshot: RecallAuthoringSnapshot): string
 
 export function renderRecallAuthoring(parent: HTMLElement, snapshot: RecallAuthoringSnapshot,
   actions: { openEditor?:()=>void; configureOptions?: (options: Partial<RecallGenerationOptions>) => void; savePrompt?: (prompt?: string) => void; request: () => void; generate: () => void; cancel: () => void; configure: () => void }): void {
-  const busy = snapshot.state === "generating" || snapshot.state === "ingesting";
+  const busy = snapshot.state === "generating" || snapshot.state === "reviewing" || snapshot.state === "ingesting";
   const section = parent.createEl("section", { cls: "veynrel-health-home veynrel-recall-authoring",
     attr: { "aria-label": t("@recall.authoring.title"), "aria-busy": String(busy) } });
   section.createEl("h2", { text: t("@recall.authoring.title"), attr: snapshot.state === "confirming"

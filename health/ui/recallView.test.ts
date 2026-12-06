@@ -106,7 +106,7 @@ function fixture(raw?: string, onboarded = true, withAuthoring = false) {
     Object.assign(f.workspace, { getActiveFile: () => f.note, getLeavesOfType: () => [{ view: Object.assign(new mocks.MarkdownView(), { file: f.note }) }], on: vi.fn(), offref: vi.fn() });
     Object.assign(f.vault, { process: processNote });
   }
-  const authoring = withAuthoring ? new RecallAuthoringAdapter(f.app, { get: () => settings, update: vi.fn(), subscribe: () => vi.fn() }, f.product, build) : undefined;
+  const authoring = withAuthoring ? new RecallAuthoringAdapter(f.app, { get: () => settings, update: vi.fn(), subscribe: () => vi.fn() }, f.product, build, undefined, async () => true) : undefined;
   const view = new VeynrelHealthView({ app: f.app } as never, health, toolsFixture(), undefined, f.product, undefined, authoring);
   const content = view.contentEl as unknown as InstanceType<typeof mocks.Element>;
   return { ...f, view, content, health, authoring, build, settings, processNote, action: (key: string) => content.action(key)! };
@@ -137,7 +137,7 @@ describe("Recall authoring presentation", () => {
     f.action("recall-authoring-create").click();
     expect(f.content.ownerDocument.activeElement?.attrs["data-recall-authoring-confirmation"]).toBe("true");
     expect(f.content.texts()).toContain("A.md"); expect(f.content.texts()).toContain("32000");
-    expect(f.content.texts()).toContain("configured Ollama endpoint"); expect(f.content.texts()).toContain("This note will be modified");
+    expect(f.content.texts()).toContain("configured Ollama endpoint"); expect(f.content.texts()).toContain("review the generated cards");
     expect(f.content.texts()).not.toContain("PRIVATE ANSWER");
     if (action === "cancel") f.action("recall-authoring-cancel").click();
     if (action === "navigate") go(f.content, "health");

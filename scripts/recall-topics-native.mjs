@@ -85,6 +85,16 @@ async function click(action) { await wait(`!!document.querySelector('[data-healt
 function retainedBytes() {
   return Object.fromEntries(['Native.excalidraw.md', '.obsidian/hotkeys.json', ...['semantic-index/vector-index.bin', 'semantic-index/vector-manifest.json', 'studio/recipes.json', 'studio/diagrams/synthetic/intent.json', 'studio/diagrams/synthetic/receipt.json'].map(p => '.obsidian/plugins/ai-knowledge-hub/' + p)].map(p => [p, createHash('sha256').update(fs.readFileSync(vault + '/' + p)).digest('hex')]));
 }
+async function acceptPreview() {
+  await wait("!!document.querySelector('[data-recall-preview=apply]')");
+  assert((await ev("document.querySelector('[data-recall-preview=content]').textContent")).includes('::'));
+  await ev("document.querySelector('[data-recall-preview=apply]').click();void 0");
+}
+async function generateAndInsert(call) {
+  await ev('window.generation=' + call + ';void 0');
+  await acceptPreview();
+  await ev('generation');
+}
 async function shot(name) { fs.writeFileSync(`${root}/${name}.png`, Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64')); report.screenshots.push(`${name}.png`); }
 try {
   child = start(); await connect();
@@ -161,7 +171,7 @@ try {
   await ev("editor.setCursor({line:editor.lastLine(),ch:editor.getLine(editor.lastLine()).length});void 0");
   await cdp('Input.insertText', { text: '\nManual before generation.  ' }); await ev('md.save()');
   await ev("window.before=editor.getValue();author.requestGeneration();author.configure({tag:'flashcards/db/transactions'});void 0");
-  await ev('author.generate()');
+  await generateAndInsert('author.generate()');
   await pass('RU generation uses the captured editor and admits two questions', "author.getSnapshot().result?.status==='success' && recall.getSnapshot().summary.active===2 && editor.getValue().includes('#flashcards/db/transactions Что')");
   assert.equal(fs.readFileSync(`${vault}/Study RU.md`,'utf8'),await ev('editor.getValue()'));
   await ev('window.generated=editor.getValue();void 0'); await shot('ru-generated');
@@ -171,13 +181,13 @@ try {
   assert.equal(fs.readFileSync(`${vault}/Study RU.md`,'utf8'),await ev('generated'));
   await ev("editor.setCursor({line:editor.lastLine(),ch:editor.getLine(editor.lastLine()).length});void 0"); await cdp('Input.insertText', { text: 'Manual after generation.' }); await ev('md.save()');
   await key('z'); await pass('A later manual edit has its own Undo step', 'editor.getValue()===generated');
-  await openNote('Study EN.md'); await ev("app.commands.executeCommandById('ai-knowledge-hub:ai-flashcards-note');void 0"); await wait("author.getSnapshot().result?.status==='success'");
+  await openNote('Study EN.md'); await ev("app.commands.executeCommandById('ai-knowledge-hub:ai-flashcards-note');void 0"); await acceptPreview(); await wait("author.getSnapshot().result?.status==='success'");
   await pass('Existing command appends EN questions through the same generator', "editor.getValue().includes('Why can an index slow down writes?::')");
   await ev("app.vault.create('Reading.md','# Indexes\\nAn index speeds up matching lookups but writes must update the index too.\\n').then(()=>undefined)");
   await openNote('Reading.md'); await ev("editor.setCursor({line:editor.lastLine(),ch:0});void 0");
   await cdp('Input.insertText',{text:'Manual neighbor before.\n'}); await ev('md.save()');
   await ev("window.readingBefore=editor.getValue();md.setState({...md.getState(),mode:'preview'},{history:false})");
-  await ev('author.generateForNote(md.file)');
+  await generateAndInsert('author.generateForNote(md.file)');
   await pass('Reading-view generation activates the editor, saves the actual file and admits the queue', "author.getSnapshot().result?.status==='success' && md.getMode()==='source' && recall.service.listCards({path:'Reading.md',state:'active'}).length===1");
   assert.equal(fs.readFileSync(`${vault}/Reading.md`,'utf8'),await ev('editor.getValue()'));
   await ev("window.readingGenerated=editor.getValue();recall.setScope({path:'Reading.md'});recall.startSession()");
@@ -189,7 +199,7 @@ try {
   await ev('recall.setScope({});void 0');
   await ev("app.vault.create('Partial.md','# Index cost\\nWrites must maintain indexes too.\\n').then(()=>undefined)"); await openNote('Partial.md');
   await ev("window.beforePartial=recall.service.listCards();window.originalWrite=app.vault.adapter.write;app.vault.adapter.write=async function(path,...args){if(path.endsWith('/recall/cards.json'))throw Error('synthetic store failure');return originalWrite.call(this,path,...args)};void 0");
-  const beforePartialRequests=requests.length; await ev('author.generateForNote(md.file)');
+  const beforePartialRequests=requests.length; await generateAndInsert('author.generateForNote(md.file)');
   await pass('Metadata failure reports a partial result while keeping the saved questions', "author.getSnapshot().result?.status==='partial' && author.getSnapshot().result?.reason==='recall-update-failed' && recall.getSnapshot().loadState==='unavailable'");
   assert(fs.readFileSync(`${vault}/Partial.md`,'utf8').includes('Why can an index slow down writes?::'));
   await openRecall('unavailable'); await shot('partial-metadata-failure');
@@ -258,7 +268,7 @@ try {
   await ev("app.vault.create('Long.md','Selected fact.\\n'+'x'.repeat(32001)).then(()=>undefined)"); await openNote('Long.md');
   const beforeLong = requests.length; await ev('author.generateForNote(md.file)');
   await pass('Long input is rejected before transport', "author.getSnapshot().result?.reason==='source-too-long'"); assert.equal(requests.length, beforeLong);
-  await ev("editor.setSelection({line:0,ch:0},{line:0,ch:14});author.requestGeneration();void 0"); await ev('author.generate()');
+  await ev("editor.setSelection({line:0,ch:0},{line:0,ch:14});author.requestGeneration();void 0"); await generateAndInsert('author.generate()');
   assert.equal(requests.at(-1).messages[1].content, 'Selected fact.'); await pass('Explicit selection bounds long-note generation', "author.getSnapshot().result?.status==='success'");
   // Persist the override through an actual plugin reload; no inference is made by these checks.
   await ev("author.savePrompt('CUSTOM RECALL INSTRUCTION')");

@@ -51,11 +51,12 @@ function fixture(raw?: string, body = "# Source\nPRIVATE_SELECTED_BODY") {
     { compilerOptions: { target: ts.ScriptTarget.ES2020 } }).outputText, { callOpenRouter: provider, DEFAULT_GENERATION_OPTIONS, generateRecall, MAX_FLASHCARD_INPUT_LENGTH, tr: t }) as {
     buildFlashcardsContent(content: string, prompt: string, settings: LanguageModelSettingsSnapshot, options?: import("./authoring").RecallGenerationOptions): Promise<{ newContent: string; cardCount: number }>;
   };
+  const review = vi.fn(async (_app: unknown, _path: string, _before: string, _after: string, _signal: AbortSignal) => true);
   const author = new RecallAuthoringAdapter(f.app, settingsPort, f.product,
-    (content, config, options) => producer.buildFlashcardsContent(content, t("@flashcards_prompt"), config, options));
+    (content, config, options) => producer.buildFlashcardsContent(content, t("@flashcards_prompt"), config, options), undefined, review);
   const health = new HealthPluginController(f.app, "ai-knowledge-hub", preferencesFixture({ onboardingCompleted: true }).preferences,
     undefined, new RecallHealthAdapter(f.product));
-  return { ...f, author, provider, settings, health, processNote, view, changed: () => changed(),
+  return { ...f, author, review, provider, settings, health, processNote, view, changed: () => changed(),
     clearCurrent: () => { current = null; }, closeNote: () => { open = false; events.get("layout-change")?.(); },
     switchNote: () => {
       const other = Object.assign(new host.TFile(), { ...f.note, path: "B.md" });
@@ -69,6 +70,30 @@ function fixture(raw?: string, body = "# Source\nPRIVATE_SELECTED_BODY") {
 beforeEach(() => { setLanguage("en"); editorWrite.mockReset(); });
 
 describe("native Recall authoring bridge", () => {
+  it.each(["cancel", "apply", "disk edit", "editor edit"])("requires an explicit generated-card review before writing after %s", async change => {
+    const f = fixture(), before = f.files.get("A.md")!, hold = gate();
+    f.review.mockImplementationOnce(async () => { await hold.promise; return change !== "cancel"; });
+    const pending = f.generate();
+    await vi.waitFor(() => expect(f.review).toHaveBeenCalledOnce(), {timeout: 350});
+    expect(f.review.mock.calls[0].slice(1, 4)).toEqual(["A.md", before, expect.stringContaining("Question::Answer")]);
+    expect(f.author.getSnapshot().state).toBe("reviewing");
+    expect(f.files.get("A.md")).toBe(before);
+    expect(f.processNote).not.toHaveBeenCalled();
+    if (change === "disk edit") f.files.set("A.md", before + "late");
+    if (change === "editor edit") Object.assign(f.view, { editor: {getValue: () => before + "late", getSelection: () => ""} });
+    hold.release();
+    const result = await pending;
+    if (change === "apply") {
+      expect(result?.status).toBe("success");
+      expect(f.files.get("A.md")).toBe(f.review.mock.calls[0][3]);
+    } else {
+      expect(f.files.get("A.md")).toBe(change === "disk edit" ? before + "late" : before);
+      expect(f.processNote).not.toHaveBeenCalled();
+      expect(f.author.getSnapshot().state).toBe(change === "cancel" ? "cancelled" : "error");
+    }
+    expect(f.provider).toHaveBeenCalledOnce();
+  });
+
   it("keeps protected and malformed sources out of confirmed, selected and direct generation with cold metadata", async () => {
     const headers = ["organization-registry", "instructions", "prompt", "report", "organization-report"]
       .map(value => JSON.stringify({"veynrel-service":value}));

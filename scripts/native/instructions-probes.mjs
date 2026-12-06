@@ -127,7 +127,7 @@ export async function runProbes({
     receipt("taxonomy");
     await ev("tax.close()");
     await exec(
-      "await app.vault.createFolder('Scope control');window.priorRule=await app.vault.create('Scope control/Style.md','---\\nveynrel_prompt: 1\\nworkflow: style\\n---\\n\\nR08_SCOPE_CONTROL_EXCLUDE');",
+      "await app.vault.createFolder('Scope control');window.priorRule=await app.vault.create('Scope control/Style.md','Ordinary source before it became a prompt. R08_SCOPE_CONTROL_EXCLUDE');",
     );
     await ev(
       "plugin.getSemanticSettingsPort().update({...plugin.settings.semantic,enabled:true,embeddingProvider:'ollama',embeddingModel:'overview-synthetic',embeddingBaseUrl:" +
@@ -140,9 +140,10 @@ export async function runProbes({
     await click(".modal button.mod-cta");
     await ev("indexRun");
     await pass(
-      "Control file belonged to the existing index before linking",
+      "Ordinary control belonged to the index before promotion to a prompt",
       "plugin.getSemanticController().listIndexedPaths().then(paths=>paths.includes(priorRule.path))",
     );
+    await exec("await app.vault.modify(priorRule,"+JSON.stringify("---\nveynrel_prompt: 1\nworkflow: style\n---\n\nR08_SCOPE_CONTROL_EXCLUDE")+");");
     await ev(
       "reg.set(reg.ticket('style',false),{kind:'file',folder:'Scope control',path:priorRule.path})",
     );
@@ -331,15 +332,19 @@ export async function runProbes({
   await ev(
     "window.author=plugin.recallAuthoring;author.requestGeneration();void 0",
   );
-  await ev("author.generate()");
+  await ev("window.generatingCards=author.generate();void 0");
+  await click("[data-recall-preview=apply]");
+  await ev("generatingCards");
   receipt("recall");
   await pass(
     "Recall inserts validated cards",
     "ed.getValue().includes('What connects notes?::Shared ideas')",
   );
   await exec(
-    "await reg.create(reg.ticket('recall',false),'R08 Instructions','R08 Instructions/Recall.md','R08_PROBE_recall-file R08_RECALL_VALID_23');window.recallTarget=await app.vault.create('Recall probe.md','Two synthetic facts about learning and memory.');await scratchLeaf.openFile(recallTarget,{state:{mode:'source'}});window.ed=scratchLeaf.view.editor;app.workspace.setActiveLeaf(scratchLeaf,{focus:true});ed.focus();ed.setSelection({line:0,ch:0},{line:0,ch:19});author.requestGeneration();await author.generate();",
+    "await reg.create(reg.ticket('recall',false),'R08 Instructions','R08 Instructions/Recall.md','R08_PROBE_recall-file R08_RECALL_VALID_23');window.recallTarget=await app.vault.create('Recall probe.md','Two synthetic facts about learning and memory.');await scratchLeaf.openFile(recallTarget,{state:{mode:'source'}});window.ed=scratchLeaf.view.editor;app.workspace.setActiveLeaf(scratchLeaf,{focus:true});ed.focus();ed.setSelection({line:0,ch:0},{line:0,ch:19});author.requestGeneration();window.generatingCards=author.generate();",
   );
+  await click("[data-recall-preview=apply]");
+  await ev("generatingCards");
   receipt("recall-file");
   await pass(
     "File-backed Recall inserts cards in editor",
