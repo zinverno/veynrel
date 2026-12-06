@@ -11,6 +11,7 @@ export async function preparePair(pair: SemanticDuplicatePair, source: MarkdownD
   chunker: ChunkingStrategy, isCurrent: () => boolean, allowed: (path: string) => boolean): Promise<PreparedPair> {
   const sides = [[pair.leftPath, pair.leftMatches], [pair.rightPath, pair.rightMatches]] as const;
   const fragments: PreparedFragment[] = [];
+  const revisions: Array<() => boolean> = [];
   try {
     if (pair.leftPath === pair.rightPath) throw new DecisionsError("stale");
     for (const [index, [path, matches]] of sides.entries()) {
@@ -19,6 +20,7 @@ export async function preparePair(pair: SemanticDuplicatePair, source: MarkdownD
       if (!isCurrent() || !allowed(path)) throw new DecisionsError("stale");
       const document = selection.documents.find(item => item.path === path);
       if (!document) throw new DecisionsError("stale");
+      if (document.isCurrent) revisions.push(document.isCurrent);
       const chunks = reconstructChunks(document, chunker);
       for (const match of [...matches].sort((a, b) => b.score - a.score || a.ordinal - b.ordinal)) {
         const chunk = chunks.get(match.id);
@@ -33,7 +35,7 @@ export async function preparePair(pair: SemanticDuplicatePair, source: MarkdownD
       }
       if (fragments.length !== index + 1) throw new DecisionsError("stale");
     }
-    if (!isCurrent()) throw new DecisionsError("stale");
+    if (!isCurrent() || revisions.some(current => !current())) throw new DecisionsError("stale");
     return { a: fragments[0], b: fragments[1] };
   } catch { throw new DecisionsError("stale"); }
 }

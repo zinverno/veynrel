@@ -1,3 +1,4 @@
+import "../tests/protectedMarkdownFixture";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { App, TFile } from "obsidian";
 import { ApiRequestError, callOpenRouter } from "../api";
@@ -139,6 +140,11 @@ beforeEach(() => {
   api.mockResolvedValue("Transformed note.");
 });
 describe("Durable Batch execution", () => {
+  it("rejects an untracked service source before a batch can be confirmed or sent", async () => {
+    const f = fixture(1, "---\nveynrel-service: organization-report\n---\nPrivate report");
+    await expect(f.prepare()).rejects.toThrow("source");
+    expect(api).not.toHaveBeenCalled();
+  });
   it.each([...batchIds, "batch-custom"] as Operation[])(
     "single dispatch, verified local effects, frozen inventory for %s",
     async (op) => {

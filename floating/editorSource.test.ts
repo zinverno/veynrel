@@ -1,3 +1,4 @@
+import "../tests/protectedMarkdownFixture";
 import { describe, expect, it, vi } from "vitest";
 vi.mock("obsidian", () => ({ MarkdownView: class {}, setIcon: vi.fn(), getLanguage: () => "en" }));
 import { MarkdownView, type App, type WorkspaceLeaf } from "obsidian";
@@ -22,6 +23,11 @@ describe("document-owned captured source", () => {
     else if(change === "closed") f.close(); else if(change === "disable") f.disable(); else if(change === "window") Object.assign(f.doc.defaultView!, { closed: true });
     else Object.assign(f.leaf, { view: {} });
     expect(f.source.current()).toBe(false);
+  });
+  it("refuses the whole editor source even when the selection omits the service marker", () => {
+    const f = fixture();
+    f.text('---\nveynrel-service: organization-report\n---\nOnly the public-looking selection.');
+    expect(captureEditorSource(f.app, f.leaf, f.doc, () => true)).toBeUndefined();
   });
   it("does not accept an editor from another document or a non-Markdown view", () => {
     const f = fixture(); expect(captureEditorSource(f.app, f.leaf, {} as Document, () => true)).toBeUndefined();

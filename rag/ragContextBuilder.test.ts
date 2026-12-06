@@ -1,4 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
+import "../tests/protectedMarkdownFixture";
+import { TFile } from "obsidian";
+import { ObsidianMarkdownDocumentSource } from "../indexing/obsidianDocumentSource";
+import { prepareRerankCandidates } from "../rerank/prepareCandidates";
+import { preparePair } from "../decisions/preparePair";
+vi.mock("obsidian", () => ({ TFile: class {}, getLanguage: () => "en" }));
 import { MarkdownChunker } from "../chunking/markdownChunker";
 import type {
   ChunkingStrategy,
@@ -146,6 +152,34 @@ function harness(
 }
 
 describe("RagContextBuilder", () => {
+  it.each(["already protected", "changed during reconstruction"])("revalidates legacy vector hits before RAG, rerank and Decisions (%s)", async condition => {
+    const chunker = new MarkdownChunker();
+    const privateText = "---\nveynrel-service: organization-report\n---\nPrivate report material.";
+    function setup() {
+      const bodies = new Map([["A.md", condition === "already protected" ? privateText : "Previously public A."], ["B.md", "Current public B."]]);
+      const files = [...bodies.keys()].map(path => Object.assign(new TFile(), { path, extension: "md", stat: { ctime: 1, mtime: 1, size: bodies.get(path)!.length } }));
+      const source = new ObsidianMarkdownDocumentSource({
+        vault: { getMarkdownFiles: () => files, getFileByPath: path => files.find(file => file.path === path) ?? null,
+          cachedRead: async file => {
+            if (condition === "changed during reconstruction" && file.path === "B.md") {
+              bodies.set("A.md", privateText); files[0].stat.mtime++;
+            }
+            return bodies.get(file.path)!;
+          } }, metadataCache: { getFileCache: () => null },
+      });
+      const hits = files.map(file => document(file.path, 0.9, chunker.chunk({ path: file.path, content: bodies.get(file.path)! }).map(c => match(c, 0.9))));
+      return { hits, source };
+    }
+    const rag = setup();
+    const context = await new RagContextBuilder({ search: async () => rag.hits }, rag.source, chunker).build("report");
+    expect(context.sources.map(s => s.path)).toEqual(["B.md"]);
+    const rerank = setup();
+    expect((await prepareRerankCandidates(rerank.hits, rerank.source, chunker, () => true)).map(c => c.document.path)).toEqual(["B.md"]);
+    const decisions = setup();
+    const [left, right] = decisions.hits;
+    await expect(preparePair({ leftPath: left.path, rightPath: right.path, score: 0.9, leftMatches: left.matches, rightMatches: right.matches },
+      decisions.source, chunker, () => true, () => true)).rejects.toMatchObject({ code: "stale" });
+  });
   it("retrieves once with a broad bounded candidate set and uses full chunk text", async () => {
     const value = chunk("A.md", "a1", "the complete reconstructed chunk");
     const { builder, search } = harness([

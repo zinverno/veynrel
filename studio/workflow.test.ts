@@ -1,3 +1,4 @@
+import "../tests/protectedMarkdownFixture";
 import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 vi.mock("obsidian", async () => {

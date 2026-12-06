@@ -1,3 +1,4 @@
+import "../tests/protectedMarkdownFixture";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { App, RequestUrlParam } from "obsidian";
 const native = vi.hoisted(() => {

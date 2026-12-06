@@ -1,3 +1,4 @@
+import { protectedMarkdownContent } from "../utils/protectedMarkdown";
 import { instructionPath } from "../utils/knowledgeScope";
 import { MarkdownView, type App, type Editor, type EditorSelection, type TFile, type WorkspaceLeaf } from "obsidian";
 
@@ -15,6 +16,7 @@ export function captureEditorSource(app: App, leaf: WorkspaceLeaf | undefined, d
   if (!(view instanceof MarkdownView) || !view.file || !view.editor || view.containerEl.ownerDocument !== doc || !doc.defaultView) return;
   if(view.file && instructionPath(app.vault,view.file.path))return undefined;
   const editor = view.editor, file = view.file, path = file.path, mode = view.getMode(), original = editor.getValue(), mtime = file.stat.mtime;
+  if (protectedMarkdownContent(original)) return;
   const ranges = editor.listSelections().map(r => ({ anchor: { ...r.anchor }, head: { ...r.head } }));
   const range = ranges[0], start = range ? editor.posToOffset(range.anchor) : 0, end = range ? editor.posToOffset(range.head) : 0;
   const selected = mode === "source" && start !== end;
@@ -26,7 +28,7 @@ export function captureEditorSource(app: App, leaf: WorkspaceLeaf | undefined, d
       const saved = await app.vault.read(file);
       return !saved.includes("\r") && (!saved.startsWith("\uFEFF") || original.startsWith("\uFEFF"));
     },
-    current: () => alive() && !doc.defaultView?.closed && view.containerEl.isConnected &&
+    current: () => alive() && !instructionPath(app.vault, path) && !doc.defaultView?.closed && view.containerEl.isConnected &&
       view.containerEl.ownerDocument === doc && app.workspace.getLeavesOfType("markdown").includes(leaf!) && leaf!.view === view &&
       view.file === file && file.path === path && app.vault.getFileByPath(path) === file && file.stat.mtime === mtime &&
       view.editor === editor && view.getMode() === mode && editor.getValue() === original,

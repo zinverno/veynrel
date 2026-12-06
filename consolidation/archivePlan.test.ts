@@ -1,3 +1,4 @@
+import "../tests/protectedMarkdownFixture";
 import { describe, expect, it, vi } from "vitest";
 vi.mock("obsidian", async () => {
   // eslint-disable-next-line import/no-extraneous-dependencies -- Existing lint dependency is only a test double; native acceptance uses Obsidian's parser.

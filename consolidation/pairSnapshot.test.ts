@@ -1,3 +1,4 @@
+import "../tests/protectedMarkdownFixture";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { App, CachedMetadata } from "obsidian";
 
@@ -60,6 +61,13 @@ describe("read-only pair snapshots", () => {
       f.app.vault.modify, f.app.vault.create, f.app.vault.delete, f.app.vault.adapter.read, f.app.vault.adapter.write]) expect(spy).not.toHaveBeenCalled();
   });
 
+  it("keeps protected source bytes out of pair preparation when cached properties look ordinary", async () => {
+    const f = fixture();
+    f.bodies.set(f.a.path, '\uFEFF---\n"veynrel-service": organization-report\n---\nPrivate report');
+    expect(await f.read(f.a.path)).toEqual({ path: f.a.path, state: "missing" });
+    f.bodies.set(f.a.path, '---\ntitle: normal\n---\nMention veynrel-service: organization-report as prose');
+    expect(await f.read(f.a.path)).toMatchObject({ state: "ready" });
+  });
   it.each(["../secret.md", "/absolute.md", "C:/outside.md", "folder/../note.md", "folder\\note.md", "bad\0.md", "image.png"])("rejects unsafe or non-Markdown path %s before IO", async path => {
     const f = fixture(); expect(await f.read(path)).toEqual({ path, state: "missing" });
     expect(f.app.vault.getFileByPath).not.toHaveBeenCalled(); expect(f.app.vault.read).not.toHaveBeenCalled();

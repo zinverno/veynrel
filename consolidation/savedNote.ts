@@ -1,3 +1,4 @@
+import { protectedMarkdownContent } from "../utils/protectedMarkdown";
 import { instructionPath, promptPath } from "../utils/knowledgeScope";
 import { TFile } from "obsidian";
 import type { App } from "obsidian";
@@ -24,6 +25,7 @@ export async function readSavedNote(app: App, path: string, purpose: "knowledge"
     if (app.vault.getFileByPath(path) !== file || file.path !== path || file.stat.mtime !== mtime || file.stat.size !== size) {
       return { path, state: "changed" };
     }
+    if (purpose === "knowledge" && protectedMarkdownContent(content)) return { path, state: "missing" };
     return { state: "ready", path, file, content, bytes: size, modified: mtime };
   } catch { return { path, state: "error" }; }
 }

@@ -10,6 +10,7 @@ export async function prepareRerankCandidates(
   chunker: ChunkingStrategy, isCurrent: () => boolean,
 ): Promise<PreparedRerankCandidate[]> {
   const prepared: PreparedRerankCandidate[] = [];
+  const revisions = new Map<string, () => boolean>();
   for (const [originalOrder, document] of results.slice(0, RERANK_LIMITS.candidates).entries()) {
     if (!isCurrent()) break;
     if (!isCanonicalMarkdownPath(document.path)) continue;
@@ -18,6 +19,7 @@ export async function prepareRerankCandidates(
       if (!isCurrent()) break;
       const current = selection.documents.find(item => item.path === document.path);
       if (!current) continue;
+      if (current.isCurrent) revisions.set(document.path, current.isCurrent);
       const chunks = reconstructChunks(current, chunker);
       const matches = [...document.matches].sort((a, b) => b.score - a.score || a.ordinal - b.ordinal);
       for (const match of matches) {
@@ -32,5 +34,5 @@ export async function prepareRerankCandidates(
       }
     } catch { /* Unreadable/stale text remains unscored, never replaced by the whole note. */ }
   }
-  return prepared;
+  return prepared.filter(candidate => revisions.get(candidate.document.path)?.() !== false);
 }
