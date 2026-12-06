@@ -1,0 +1,76 @@
+{
+  "observationNotices": [
+    "✅ MOCs created: 1",
+    "Generating MOC 3/3... (click to cancel)",
+    "✅ MOCs created: 3"
+  ],
+  "host": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0"
+  },
+  "assets": {
+    "main.js": "a87512a9fa524109e4b5cc5b8ffc4b808183d2da4588bad0df2aa481d433636f",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+  },
+  "ruled": {
+    "manualPlainKept": true,
+    "manualTypedKept": false,
+    "generatedAnnotationKept": false,
+    "neighborKept": true,
+    "sourceATextKept": true,
+    "sourceBTextKept": true
+  },
+  "ownerMarker": "Private synthetic owner paragraph under personal heading.",
+  "cancelConsent": "Saved clusters: 2Destination folderReview MOCsOne MOC will be created per cluster. Existing files marked type: moc may be updated. A name matching a handwritten note gets a suffix.All descriptions are saved. No model requests or charges.CancelCreate / update MOCs",
+  "createConsent": "Saved clusters: 1Destination folderReview MOCsOne MOC will be created per cluster. Existing files marked type: moc may be updated. A name matching a handwritten note gets a suffix.All descriptions are saved. No model requests or charges.CancelCreate / update MOCs",
+  "confirmConsent": "Saved clusters: 3Destination folderReview MOCsOne MOC will be created per cluster. Existing files marked type: moc may be updated. A name matching a handwritten note gets a suffix.All descriptions are saved. No model requests or charges.CancelCreate / update MOCs",
+  "fixtures": {
+    "Review MOCs/Handwritten.md": "# Personal contents\n\nPrivate synthetic owner paragraph under personal heading.\n",
+    "Review MOCs/Conventional.md": "---\ntype: moc\nowner: human\n---\n\n# Personal outline\n\nPrivate synthetic owner paragraph under personal heading.\n",
+    "Review MOCs/Unrelated.md": "# Adjacent synthetic note\r\n\r\nUntouched note\r\n"
+  },
+  "initialGenerated": "---\ntype: moc\ndate: 2026-12-06T15:31:48.161Z\n---\n\n# Generated\n\nControlled known cluster description.\n\n## Notes (2)\n\n- [[Architecture/Query Planning|Query Planning]]\n- [[Databases/Hash Join|Hash Join]]\n",
+  "affected": [
+    "Review MOCs/Conventional.md",
+    "Review MOCs/Generated.md",
+    "Review MOCs/Handwritten-2.md"
+  ],
+  "beforeSHA256": {
+    "Architecture/Query Planning.md": "9319346932abe22e25b032ca9e3da484fe30d9fc2465ed219cf6ee363fb45377",
+    "Databases/Hash Join.md": "0ff0f13f7eb827f22071533f6b59b4dc923b8c4e476ab2b93fefbad00db943d7",
+    "Review MOCs/Conventional.md": "3d9b13067cecdfa8b9f31d759df038a20f22f522ebf21838b854116e24d22cf9",
+    "Review MOCs/Generated.md": "a08cd94e4d6f4b7c5ff762b91c5bf9e17417bcd5d428bfdf5d9b1356394bc6fe",
+    "Review MOCs/Handwritten.md": "d458d1848eb2be162fc9bfa722992624ac1d95d5e90b2bdb59f4464f3838d2a6",
+    "Review MOCs/Unrelated.md": "6e2cce1e6ad22127fc992ec2c96204414b26d1dd8b26e256d4aee7ebd965f8a0"
+  },
+  "afterSHA256": {
+    "Architecture/Query Planning.md": "9319346932abe22e25b032ca9e3da484fe30d9fc2465ed219cf6ee363fb45377",
+    "Databases/Hash Join.md": "0ff0f13f7eb827f22071533f6b59b4dc923b8c4e476ab2b93fefbad00db943d7",
+    "Review MOCs/Conventional.md": "2927a03aac01dad35fe89035572545cd102020c12ae63ba9c114e870a5982532",
+    "Review MOCs/Generated.md": "ae6d02676f338ff1a47b18450f456272504bf173ee9dca72c38757c554f2d688",
+    "Review MOCs/Handwritten-2.md": "666322cbd06bfc7b58ed0c0437d52c48213c4908bbc768014f9659872c69c179",
+    "Review MOCs/Handwritten.md": "d458d1848eb2be162fc9bfa722992624ac1d95d5e90b2bdb59f4464f3838d2a6",
+    "Review MOCs/Unrelated.md": "6e2cce1e6ad22127fc992ec2c96204414b26d1dd8b26e256d4aee7ebd965f8a0"
+  },
+  "samples": {
+    "Review MOCs/Handwritten.md": {
+      "before": "# Personal contents\n\nPrivate synthetic owner paragraph under personal heading.\n",
+      "after": "# Personal contents\n\nPrivate synthetic owner paragraph under personal heading.\n"
+    },
+    "Review MOCs/Conventional.md": {
+      "before": "---\ntype: moc\nowner: human\n---\n\n# Personal outline\n\nPrivate synthetic owner paragraph under personal heading.\n",
+      "after": "---\ntype: moc\ndate: 2026-12-06T15:31:50.416Z\n---\n\n# Conventional\n\nIndependent revised scientific description after confirmation.\n\n## Notes (2)\n\n- [[Architecture/Query Planning|Query Planning]]\n- [[Databases/Hash Join|Hash Join]]\n"
+    },
+    "Review MOCs/Generated.md": {
+      "before": "---\ntype: moc\ndate: 2026-12-06T15:31:48.161Z\n---\n\n# Generated\n\nControlled known cluster description.\n\n## Notes (2)\n\n- [[Architecture/Query Planning|Query Planning]]\n- [[Databases/Hash Join|Hash Join]]\n\n## Personal annotation\n\nPrivate synthetic owner paragraph under personal heading.\n",
+      "after": "---\ntype: moc\ndate: 2026-12-06T15:31:50.418Z\n---\n\n# Generated\n\nIndependent revised scientific description after confirmation.\n\n## Notes (2)\n\n- [[Architecture/Query Planning|Query Planning]]\n- [[Databases/Hash Join|Hash Join]]\n"
+    },
+    "Review MOCs/Unrelated.md": {
+      "before": "# Adjacent synthetic note\r\n\r\nUntouched note\r\n",
+      "after": "# Adjacent synthetic note\r\n\r\nUntouched note\r\n"
+    }
+  },
+  "transport": 0,
+  "scope": "Synthetic host and saved cluster descriptions; no model, full native UI confirmation."
+}

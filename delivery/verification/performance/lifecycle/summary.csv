@@ -1,0 +1,12 @@
+phase,operation,processes_per_version,observations_per_version,r10_median_ms,r11_median_ms,r11_minus_r10_ms,relative_change_pct,over_20pct,r10_warm_p95_ms,r11_warm_p95_ms
+cold process,layoutMs,5,5,11821.5,8895.67,-2925.83,-24.75,False,,
+cold process,pluginReadyMs,5,5,12472.76,9721.12,-2751.64,-22.06,False,,
+cold process,metadataReadyMs,5,5,12826.65,10127.82,-2698.83,-21.04,False,,
+cold first operation,inboxFirstPageMs,5,5,185,161.4,-23.6,-12.76,False,,
+cold first operation,healthScanMs,5,5,167.6,189.3,21.7,12.95,False,,
+cold first operation,recallInventoryMs,5,5,94.3,42.1,-52.2,-55.36,False,,
+cold first operation,recallReviewMs,5,5,28.5,19.7,-8.8,-30.88,False,,
+warm operation,inboxFirstPageMs,5,25,66.6,50.6,-16.0,-24.02,False,122.89999999850988,100.90000000596046
+warm operation,healthScanMs,5,25,167.3,137.3,-30.0,-17.93,False,783,576.7000000029802
+warm operation,recallInventoryMs,5,25,72.3,47.2,-25.1,-34.72,False,625.5,250.20000000298023
+warm operation,recallReviewMs,5,25,21.5,18.3,-3.2,-14.88,False,51,40.5

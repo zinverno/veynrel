@@ -1,0 +1,430 @@
+{
+  "source": "86719a6b1b20b1d0564feea3bc8e6e94570de0cd",
+  "assets": {
+    "main.js": "a2cee17492a060e6d44a7cafc6d75028181d065de0ccfa3ecffd446117a86574",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+  },
+  "runtime": "Obsidian 1.13.7 / Electron 43.6.0 on Linux",
+  "moc": {
+    "baselineRuntime": {
+      "main.js": "a87512a9fa524109e4b5cc5b8ffc4b808183d2da4588bad0df2aa481d433636f",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+      "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+    },
+    "baselineRawSha256": "3564fae7f4a4a84845bd342ddaeeaefedcfcf7eaeb4b67df4d40f2d57036622e",
+    "finalRawSha256": "f3e85801f931d3cc331178ce22bbba6d664af66cd63e44ee968f05cb05660e66",
+    "positive": {
+      "manualPlainKept": true,
+      "manualTypedKept": true,
+      "generatedAnnotationKept": true,
+      "neighborKept": true,
+      "sourceATextKept": true,
+      "sourceBTextKept": true,
+      "suffixes": 4,
+      "pristineUpdated": true,
+      "pathsInConsent": 5
+    },
+    "raceEvidenceSHA256": "2cd0258f6508fd45a912edbb477631c5b59c160d383c17cad28e85937618a541"
+  },
+  "mergeAndArchive": {
+    "controlledResponse": "The existing test helper selected current evidence IDs. It did not issue a model request. The product validated those IDs before enabling its planner.",
+    "fixture": "tests/fixtures/consolidation-realistic-v1.json",
+    "fixtureSha256": "dc7cfdf692791552abd9b06c128f6a2c78f666882b159412b647ef747ef0cda8",
+    "rawSha256": "cf4ccb256f953479120e43df985f1f95b89de2f0b767d745e699ae95a228433d",
+    "checks": [
+      "03: analyzer/planner leave all Markdown and journals unchanged",
+      "03: exact full Archive before/after and diff",
+      "en theme-light 1200: full consent fits",
+      "en theme-light 390: full consent fits",
+      "en theme-dark 1200: full consent fits",
+      "en theme-dark 390: full consent fits",
+      "03: before restart network tripwire is zero",
+      "03: active archive blocks Merge Undo",
+      "03: Undo network tripwire is zero",
+      "03: restarted Archive Undo → Merge Undo restores every original",
+      "04: analyzer/planner leave all Markdown and journals unchanged",
+      "04: exact full Archive before/after and diff",
+      "04: before restart network tripwire is zero",
+      "04: active archive blocks Merge Undo",
+      "04: Undo network tripwire is zero",
+      "04: restarted Archive Undo → Merge Undo restores every original",
+      "21: analyzer/planner leave all Markdown and journals unchanged",
+      "21: exact full Archive before/after and diff",
+      "ru theme-light 1200: full consent fits",
+      "ru theme-light 390: full consent fits",
+      "ru theme-dark 1200: full consent fits",
+      "ru theme-dark 390: full consent fits",
+      "21: before restart network tripwire is zero",
+      "21: active archive blocks Merge Undo",
+      "21: Undo network tripwire is zero",
+      "21: restarted Archive Undo → Merge Undo restores every original",
+      "24: analyzer/planner leave all Markdown and journals unchanged",
+      "24: exact full Archive before/after and diff",
+      "24: before restart network tripwire is zero",
+      "24: active archive blocks Merge Undo",
+      "24: Undo network tripwire is zero",
+      "24: restarted Archive Undo → Merge Undo restores every original",
+      "All realistic notes and consumers restored byte-for-byte; no network"
+    ],
+    "actualWritePaths": [
+      "Realistic/03/A/Note.md",
+      "Realistic/03/B/Note.md",
+      "Realistic/03/B/Note.md",
+      "Realistic/03/A/Note.md",
+      "Realistic/04/B/Note.md",
+      "Realistic/04/A/Note.md",
+      "Realistic/04/A/Note.md",
+      "Realistic/04/B/Note.md",
+      "Realistic/21/B/Note.md",
+      "Realistic/21/A/Note.md",
+      "Realistic/21/A/Note.md",
+      "Realistic/21/B/Note.md",
+      "Realistic/24/A/Note.md",
+      "Realistic/24/B/Note.md",
+      "Realistic/24/B/Note.md",
+      "Realistic/24/A/Note.md"
+    ],
+    "cycles": [
+      {
+        "id": "03",
+        "confirmations": 10,
+        "originalSha256": [
+          "dd8e3f6c1461dc8202cd48759bd050aad02a787328c57bad6c99b3c499884b90",
+          "ffdecbe2569ababf5e3bb08eff30c688c136f85c110513bbe5876a74f470415f"
+        ],
+        "restoredSha256": [
+          "dd8e3f6c1461dc8202cd48759bd050aad02a787328c57bad6c99b3c499884b90",
+          "ffdecbe2569ababf5e3bb08eff30c688c136f85c110513bbe5876a74f470415f"
+        ],
+        "restarts": 2,
+        "canonical": "Realistic/03/A/Note.md",
+        "secondary": "Realistic/03/B/Note.md",
+        "byteExact": true,
+        "reviewedOutputSHA256": "daa7a2191054876b9329805fc4419f01e8424cf6c94f0b6908f371b4c47cacf3",
+        "archiveOutputSHA256": "7b559522502138e6852869bca5e8f9d74e3a37965c3c84bd2f3784660a25d4f7",
+        "preservationChecks": [
+          {
+            "start": 0,
+            "end": 87,
+            "fragmentSHA256": "d6228ce2bb7492db83acbab5c26f6b225d15efae0b7ef8f3d28fef0ba383b4cf",
+            "verdict": "retained"
+          }
+        ]
+      },
+      {
+        "id": "04",
+        "confirmations": 10,
+        "originalSha256": [
+          "136ff22361a8a079b6e83a519668f4dfa93b36cb0b686db9b83562d5f0bc6dcc",
+          "01630804048ade26a7fead18b49ddea39ddaf9844a5b7c4adc06ef4fd7eaa49a"
+        ],
+        "restoredSha256": [
+          "136ff22361a8a079b6e83a519668f4dfa93b36cb0b686db9b83562d5f0bc6dcc",
+          "01630804048ade26a7fead18b49ddea39ddaf9844a5b7c4adc06ef4fd7eaa49a"
+        ],
+        "restarts": 2,
+        "canonical": "Realistic/04/B/Note.md",
+        "secondary": "Realistic/04/A/Note.md",
+        "byteExact": true,
+        "reviewedOutputSHA256": "e46a25dc8a0ad84a88f7fb6b695b0c758ab589a1a0644afe6edd9653f5d6ec76",
+        "archiveOutputSHA256": "b716e6d59a46404ae1d3f35c7a2933f797002e12843ba01f8abdfb6ad2a1a19b",
+        "preservationChecks": [
+          {
+            "start": 0,
+            "end": 77,
+            "fragmentSHA256": "f152f653da61b1a6205a58b2d23bcd572852ddccf88cdc5169fe0ab1cd2920a1",
+            "verdict": "retained"
+          },
+          {
+            "start": 211,
+            "end": 277,
+            "fragmentSHA256": "6c46fec8263717369b6f0d32abf72c010188d6a0dd7f7e5708077e6b5b76e4fb",
+            "verdict": "retained"
+          }
+        ]
+      },
+      {
+        "id": "21",
+        "confirmations": 12,
+        "originalSha256": [
+          "df0e4c2f6fda536449b20a4aeff10e793bc7f0bed93bb16b9ed41a64c037ea31",
+          "d9f0ff22189719a038158ac73c423088e5f68d8d29774584cf26b6ce74aa8bfb"
+        ],
+        "restoredSha256": [
+          "df0e4c2f6fda536449b20a4aeff10e793bc7f0bed93bb16b9ed41a64c037ea31",
+          "d9f0ff22189719a038158ac73c423088e5f68d8d29774584cf26b6ce74aa8bfb"
+        ],
+        "restarts": 2,
+        "canonical": "Realistic/21/B/Note.md",
+        "secondary": "Realistic/21/A/Note.md",
+        "byteExact": true,
+        "reviewedOutputSHA256": "6cb3dfcdf9c0ec2d40abdfcb9ba75e2e9965e091e268082860edd7e163f2a692",
+        "archiveOutputSHA256": "bb60db23daedc62c9f8098f91f8e815a54102dbee3024ae65a060f78c114d07b",
+        "preservationChecks": [
+          {
+            "start": 0,
+            "end": 107,
+            "fragmentSHA256": "b5d8089d138ec51a45448cea728265762b039e8a72a1b8ff676285448832629c",
+            "verdict": "retained"
+          },
+          {
+            "start": 111,
+            "end": 192,
+            "fragmentSHA256": "257231e83d56e7a9112b1a3aca8086a7fdea6a9be2a5f50d146620ca4eda052a",
+            "verdict": "retained"
+          },
+          {
+            "start": 196,
+            "end": 237,
+            "fragmentSHA256": "44ec0495b210491996ca07cde5b1163750258053149c0563d4fe738b250e5588",
+            "verdict": "retained"
+          },
+          {
+            "start": 369,
+            "end": 423,
+            "fragmentSHA256": "a44201fd36554c90b932f51d6dd0889e0f7d6036503bd5f728671469c96e6b5e",
+            "verdict": "retained"
+          }
+        ]
+      },
+      {
+        "id": "24",
+        "confirmations": 10,
+        "originalSha256": [
+          "516d5d828c67490855d9331b1e87dfda5ab0a9443ccbab648dff6e99fe70af3d",
+          "d658388d0b213324f35c43216d340bacad2eb23f3474a6e8cdf55035751348a0"
+        ],
+        "restoredSha256": [
+          "516d5d828c67490855d9331b1e87dfda5ab0a9443ccbab648dff6e99fe70af3d",
+          "d658388d0b213324f35c43216d340bacad2eb23f3474a6e8cdf55035751348a0"
+        ],
+        "restarts": 2,
+        "canonical": "Realistic/24/A/Note.md",
+        "secondary": "Realistic/24/B/Note.md",
+        "byteExact": true,
+        "reviewedOutputSHA256": "1168bc1b65982528fe5f1fdba103d3b0515c2cebfdf4bbc71b99681c5e8e31c6",
+        "archiveOutputSHA256": "e2918223585dc82681b3e403f83c072766a81871daf02902683e19c34b1194bc",
+        "preservationChecks": [
+          {
+            "start": 0,
+            "end": 87,
+            "fragmentSHA256": "61935d8b6387b01ae8d8b874cebd46e743d0a3d3fe0baaf68405237c47aed606",
+            "verdict": "retained"
+          }
+        ]
+      }
+    ]
+  },
+  "contextBundle": {
+    "control": "Deterministic local completion containing references from the actual disclosed catalogue; production parser, plan, vault writer and journals.",
+    "rawSha256": "7f23a7473b2cbf74b37b9be68075fb394bd2807e319cc95e72bf1743d7de628c",
+    "checks": [
+      "en: full before/after, copied ranges, secondary and literal diff precede consent",
+      "en theme-light 1200: localized consent, full sources and diff fit",
+      "en theme-light 390: localized consent, full sources and diff fit",
+      "en theme-dark 1200: localized consent, full sources and diff fit",
+      "en theme-dark 390: localized consent, full sources and diff fit",
+      "Only canonical is sent to real Vault.process, no extra completion",
+      "en: applied journal survives restart, no automatic Undo",
+      "Undo preview reverses only canonical; secondary remains literal",
+      "Explicit Undo restores canonical exactly; no repeated Undo",
+      "en: full before/after, copied ranges, secondary and literal diff precede consent",
+      "en theme-light 1200: localized consent, full sources and diff fit",
+      "en theme-light 390: localized consent, full sources and diff fit",
+      "en theme-dark 1200: localized consent, full sources and diff fit",
+      "en theme-dark 390: localized consent, full sources and diff fit",
+      "Only canonical is sent to real Vault.process, no extra completion",
+      "en: applied journal survives restart, no automatic Undo",
+      "Undo preview reverses only canonical; secondary remains literal",
+      "Explicit Undo restores canonical exactly; no repeated Undo",
+      "en: full before/after, copied ranges, secondary and literal diff precede consent",
+      "en theme-light 1200: localized consent, full sources and diff fit",
+      "en theme-light 390: localized consent, full sources and diff fit",
+      "en theme-dark 1200: localized consent, full sources and diff fit",
+      "en theme-dark 390: localized consent, full sources and diff fit",
+      "Only canonical is sent to real Vault.process, no extra completion",
+      "en: applied journal survives restart, no automatic Undo",
+      "Undo preview reverses only canonical; secondary remains literal",
+      "Explicit Undo restores canonical exactly; no repeated Undo",
+      "ru: full before/after, copied ranges, secondary and literal diff precede consent",
+      "ru theme-light 1200: localized consent, full sources and diff fit",
+      "ru theme-light 390: localized consent, full sources and diff fit",
+      "ru theme-dark 1200: localized consent, full sources and diff fit",
+      "ru theme-dark 390: localized consent, full sources and diff fit",
+      "Only canonical is sent to real Vault.process, no extra completion",
+      "ru: applied journal survives restart, no automatic Undo",
+      "Undo preview reverses only canonical; secondary remains literal",
+      "Explicit Undo restores canonical exactly; no repeated Undo",
+      "ru: full before/after, copied ranges, secondary and literal diff precede consent",
+      "ru theme-light 1200: localized consent, full sources and diff fit",
+      "ru theme-light 390: localized consent, full sources and diff fit",
+      "ru theme-dark 1200: localized consent, full sources and diff fit",
+      "ru theme-dark 390: localized consent, full sources and diff fit",
+      "Only canonical is sent to real Vault.process, no extra completion",
+      "ru: applied journal survives restart, no automatic Undo",
+      "Undo preview reverses only canonical; secondary remains literal",
+      "Explicit Undo restores canonical exactly; no repeated Undo",
+      "ru: full before/after, copied ranges, secondary and literal diff precede consent",
+      "ru theme-light 1200: localized consent, full sources and diff fit",
+      "ru theme-light 390: localized consent, full sources and diff fit",
+      "ru theme-dark 1200: localized consent, full sources and diff fit",
+      "ru theme-dark 390: localized consent, full sources and diff fit",
+      "Only canonical is sent to real Vault.process, no extra completion",
+      "ru: applied journal survives restart, no automatic Undo",
+      "Undo preview reverses only canonical; secondary remains literal",
+      "Explicit Undo restores canonical exactly; no repeated Undo"
+    ],
+    "cases": [
+      {
+        "case": "success-en-07-plan",
+        "kind": "code_explanation",
+        "canonical": "BundleApply/success-en-07/Теория/Same name.md",
+        "secondary": "BundleApply/success-en-07/Practice/Same name.md",
+        "canonicalBefore": "be09671e6564802426a6a0db73a5d70cc3011858a72a3f81bdef7a4df66aa84c",
+        "canonicalReviewedAfter": "3f9869e870c0840badfeb3a99cfe2073eedef5bb4ee935a6e42db68fbca96075",
+        "secondarySHA256": "7f05ee7b5c9c22b5b74a55ffd4d7b330eefca99b1faf955cd728c76727dcac1b",
+        "planSHA256": "1350717ecd93a61b39ea7fa6c7a1d72c7a754e3e30fc0a806f59194ac845633b"
+      },
+      {
+        "case": "success-en-08-plan",
+        "kind": "list_context",
+        "canonical": "BundleApply/success-en-08/Теория/Same name.md",
+        "secondary": "BundleApply/success-en-08/Practice/Same name.md",
+        "canonicalBefore": "5b3be0f02bdc77b88e4d731e239fb37e13d0459fc2d359bccd16f0b86ca857ad",
+        "canonicalReviewedAfter": "177f3ef33c11a39de60e47a00a19990f9f7300c6ccbef699b3dc1d7b8b9284ba",
+        "secondarySHA256": "d4ee0fb49b0c0933f6dd7d9f71c536e07952952dded4e7936cc7b8bdae6d88a2",
+        "planSHA256": "694d2dd7965a3b8664b370bb5454e91aaaa6668a5bf6f0e29ec023d2863b91fe"
+      },
+      {
+        "case": "success-en-09-plan",
+        "kind": "quotation_attribution",
+        "canonical": "BundleApply/success-en-09/Теория/Same name.md",
+        "secondary": "BundleApply/success-en-09/Practice/Same name.md",
+        "canonicalBefore": "e739f12045e8477e933da98b424d4e022dd9f339158bca7057c6b7884198e74a",
+        "canonicalReviewedAfter": "24a9fedd17807794b63f8d4da65bbad3662696802f29eb6e36229cdfd74331d8",
+        "secondarySHA256": "73b9ee65b8324b397c17f9d9bbd6b5b6740ab21490302fbc3320838c25cbc947",
+        "planSHA256": "86fb3b85c466ab34a2a994eecc5adbe79339ffa333c276e1ebf253a499f38403"
+      },
+      {
+        "case": "success-ru-07-plan",
+        "kind": "code_explanation",
+        "canonical": "BundleApply/success-ru-07/Practice/Same name.md",
+        "secondary": "BundleApply/success-ru-07/Теория/Same name.md",
+        "canonicalBefore": "0e46e61381b8fd6130eb6b495391755329941f898ea1a66d7b07c4c6e2e9f025",
+        "canonicalReviewedAfter": "8b5ac111ecb7ab39dc2bd83b5bfaf4e3ce2ceecba63674f693bae507750e5677",
+        "secondarySHA256": "049aacccb8814166b6ea7841659b6b6a047658c47e22b7eb17f162f1a890a3c1",
+        "planSHA256": "74656d7954ab0ffd2c0c782ef3c0486525b3afa17b7e2fba0b51b56f06686566"
+      },
+      {
+        "case": "success-ru-08-plan",
+        "kind": "list_context",
+        "canonical": "BundleApply/success-ru-08/Practice/Same name.md",
+        "secondary": "BundleApply/success-ru-08/Теория/Same name.md",
+        "canonicalBefore": "3bc1f901bc81829d1f8b4d4ab4121cf3b43381bbe596bb9cfe5c91ed3dd9396b",
+        "canonicalReviewedAfter": "870cd91afe6f6ce26244fb9cc5b36ea4fb9129880578f6ae7fdb4714246569fb",
+        "secondarySHA256": "753cc587e5310db42c9dbc1a93210757656dad0ee6cda9af98dd99a49870f9fd",
+        "planSHA256": "ea5f63fdb701e81a190e03b6ba067bfef48cbc42d4e56fe4f9c1e04988837c04"
+      },
+      {
+        "case": "success-ru-09-plan",
+        "kind": "quotation_attribution",
+        "canonical": "BundleApply/success-ru-09/Practice/Same name.md",
+        "secondary": "BundleApply/success-ru-09/Теория/Same name.md",
+        "canonicalBefore": "86d708019fa83f5a42c53cd58fe8ee6a19b34f62750396b2bad52422ff69faa8",
+        "canonicalReviewedAfter": "a1554891156afd59bce805c78fd2d262f3afe346a3764504802d0af4ccd899c2",
+        "secondarySHA256": "0c0870b6a7d13bbdff4e5fdb9b263082dee9a4eaa8dc64f8e93ebd19aa9701f9",
+        "planSHA256": "ae2e5d0c8660a5fd2d8e60f03123ca0152ccf7318458add36d420a6ac6b27429"
+      }
+    ],
+    "network": 0
+  },
+  "atomization": {
+    "rawSha256": "d2238c91a599255d415ac38e1e7c213f35c95d837177db96fa204ae84d2520d2",
+    "checks": [
+      "Active processing page offers an explicit atomization action",
+      "Native Tab reaches the explicit AI consent button",
+      "Native editor command and Escape before AI: zero requests and writes",
+      "Consent saved text equals real HTTP request 1",
+      "Proposal exclusion, review, back and cancellation preserve every Markdown byte",
+      "Consent saved text equals real HTTP request 2",
+      "Stale source refuses before folder creation",
+      "Consent saved text equals real HTTP request 3",
+      "Destination appeared after review: existing contents preserved",
+      "Consent saved text equals real HTTP request 4",
+      "Partial result names one created file and leaves source untouched",
+      "Explicit retry completes without a second model request",
+      "Consent saved text equals real HTTP request 5",
+      "First-write refusal is not success and reports zero created files",
+      "Source retains every original byte plus exactly two disclosed backlinks, and both generated notes contain the corresponding original facts",
+      "All unrelated Markdown retained byte-for-byte. The stale-source edit and disclosed source backlinks are recorded separately. No Undo is advertised for created atom files."
+    ],
+    "beforeSHA256": {
+      "Atomization/Appearance.md": "74ae9a454eac5a576373776416659dea9a71a94bbb5fdcc0cf856125bd98fe59",
+      "Atomization/Cancel.md": "74ae9a454eac5a576373776416659dea9a71a94bbb5fdcc0cf856125bd98fe59",
+      "Atomization/Collision.md": "74ae9a454eac5a576373776416659dea9a71a94bbb5fdcc0cf856125bd98fe59",
+      "Atomization/Editor.md": "74ae9a454eac5a576373776416659dea9a71a94bbb5fdcc0cf856125bd98fe59",
+      "Atomization/Menu.md": "74ae9a454eac5a576373776416659dea9a71a94bbb5fdcc0cf856125bd98fe59",
+      "Atomization/Partial.md": "74ae9a454eac5a576373776416659dea9a71a94bbb5fdcc0cf856125bd98fe59",
+      "Atomization/Preview.md": "74ae9a454eac5a576373776416659dea9a71a94bbb5fdcc0cf856125bd98fe59",
+      "Atomization/Stale.md": "74ae9a454eac5a576373776416659dea9a71a94bbb5fdcc0cf856125bd98fe59",
+      "Atomization/Write refusal.md": "74ae9a454eac5a576373776416659dea9a71a94bbb5fdcc0cf856125bd98fe59",
+      "Combine/A/MergeCase.md": "8ea108ab2e9936b44bf0f160545b02c05c90518e44f936f5bbac78635bd22872",
+      "Combine/B/MergeCase.md": "3ea843885d8aab77bebb79555086ebaf96e16a7ed14653363f742c894cc0a3b8",
+      "Unsupported/A/Table.md": "34484a93a208379927637829b97dfc6d09e87c490cd52ee98522e1192f2cba0b",
+      "Unsupported/B/Table.md": "3b3db362744f35a90e974d4ed237c9dc80e759a18b2294bc4bb36c99ade393e2",
+      "Workbench/A/Cache.md": "6c108688d85b459746facc02427ea8684a0d20bdb593366ffe6d436cde2e8d77",
+      "Workbench/B/Cache.md": "1bddef005616bc1602418d0a79d976a33860badd45b0a32118318804753d9571"
+    },
+    "afterSHA256": {
+      "Atomization/Appearance.md": "74ae9a454eac5a576373776416659dea9a71a94bbb5fdcc0cf856125bd98fe59",
+      "Atomization/Cancel.md": "74ae9a454eac5a576373776416659dea9a71a94bbb5fdcc0cf856125bd98fe59",
+      "Atomization/Collision.md": "74ae9a454eac5a576373776416659dea9a71a94bbb5fdcc0cf856125bd98fe59",
+      "Atomization/Editor.md": "74ae9a454eac5a576373776416659dea9a71a94bbb5fdcc0cf856125bd98fe59",
+      "Atomization/Menu.md": "74ae9a454eac5a576373776416659dea9a71a94bbb5fdcc0cf856125bd98fe59",
+      "Atomization/Partial.md": "add227c9d7018e498ec28104e8279f4c4807d718ff3316b5e58bf704c6af16f5",
+      "Atomization/Preview.md": "74ae9a454eac5a576373776416659dea9a71a94bbb5fdcc0cf856125bd98fe59",
+      "Atomization/Stale.md": "7fad07772ee66cfa7c680df509a230fef400fb8928309db5ef43328b49c8b8b3",
+      "Atomization/Write refusal.md": "74ae9a454eac5a576373776416659dea9a71a94bbb5fdcc0cf856125bd98fe59",
+      "Combine/A/MergeCase.md": "8ea108ab2e9936b44bf0f160545b02c05c90518e44f936f5bbac78635bd22872",
+      "Combine/B/MergeCase.md": "3ea843885d8aab77bebb79555086ebaf96e16a7ed14653363f742c894cc0a3b8",
+      "Generated/Collision/Atomic concept Alpha.md": "13bd4f3760bd249eee727b54f840b6c911ef56376184f77a08eff591982ad426",
+      "Generated/Partial/Atomic concept Alpha.md": "29589a333ca700c3f817449d234b75550389e2646d5d417e35a29ecad5deb74c",
+      "Generated/Partial/Atomic concept Beta.md": "0010ba67af30c786c0f16404a073a73984e0759e85570bd704e06148a68bc9ae",
+      "Unsupported/A/Table.md": "34484a93a208379927637829b97dfc6d09e87c490cd52ee98522e1192f2cba0b",
+      "Unsupported/B/Table.md": "3b3db362744f35a90e974d4ed237c9dc80e759a18b2294bc4bb36c99ade393e2",
+      "Workbench/A/Cache.md": "6c108688d85b459746facc02427ea8684a0d20bdb593366ffe6d436cde2e8d77",
+      "Workbench/B/Cache.md": "1bddef005616bc1602418d0a79d976a33860badd45b0a32118318804753d9571"
+    },
+    "pluginCreatedPaths": [
+      "Generated/Partial/Atomic concept Alpha.md",
+      "Generated/Partial/Atomic concept Beta.md"
+    ],
+    "fixtureCreatedCollision": [
+      "Generated/Collision/Atomic concept Alpha.md"
+    ],
+    "loopbackCalls": 5,
+    "sourceEffect": "All initial source bytes are preserved; the successful operation appends two disclosed backlinks to the source. Unrelated Markdown remains byte-identical.",
+    "undo": "The generative tool creates new files and links; it advertises no journal-based Undo."
+  },
+  "format": {
+    "rawSha256": "e09814594a86edfea3d8340fcd336f16b5cfe2cc825fb50f2035bf202ceec1f7",
+    "checks": [
+      "Native frame applies only to the disposable host",
+      "Exactly one original path removed and one reviewed formatted destination created",
+      "Late edit preserved, inverse made zero Markdown changes",
+      "Independent filesystem oracle and zero transport calls",
+      "All Markdown byte-identical"
+    ],
+    "hashes": {
+      "source": "df1a0a58c33c001396732ddd59cb5fd9b75c255c3f06c6c525cd22a2d3f9c579",
+      "after": "201b2252904590faa75e1c76e32994a8901ae7364a9a8cc85bcaf531e69f49da"
+    },
+    "confirmations": [
+      "Move and format · 00_Входящие/Telegram/Идея для Atlas.md → 03_Проекты/Atlas/Verified organization decision.md\n\nOnly listed files will change. Undo requires a matching result.\n\nBack to plan\nApply · 1",
+      "Move and format · 03_Проекты/Atlas/Verified organization decision.md → 00_Входящие/Telegram/Идея для Atlas.md\n\nOnly listed files will change. Undo requires a matching result.\n\nBack to plan\nUndo · 1"
+    ],
+    "localCalls": 0,
+    "unchangedFiles": 176
+  }
+}
