@@ -1,3 +1,4 @@
+import { prepareRouterAiPost } from "../routerAiTransport";
 import { getFrontMatterInfo, parseYaml, type App, type TFile } from "obsidian";
 import type { BufferedAttemptObserver } from "../apiOptions";
 import { buildChatBody, callOpenRouter } from "../api";
@@ -475,6 +476,7 @@ export class MaterialSession {
     );
     const settings = this.model.get();
     check(validAnalysisSettings(settings), "model");
+    if (settings.provider === "routerai") prepareRouterAiPost(settings.baseUrl + "/chat/completions", "", {});
     const selected = this.selected().map((c, i) => ({
       id: "E" + (i + 1),
       quote: c.quote,

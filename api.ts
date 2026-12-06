@@ -1,5 +1,6 @@
 import { isRouterAiGenerationId, type CallOptions } from "./apiOptions";
 export type { CallOptions } from "./apiOptions";
+import { postToRouterAi, RouterAiTransportError } from "./routerAiTransport";
 import { t as tr } from "./i18n";
 import { requestUrl } from "obsidian";
 import type { RequestUrlParam, RequestUrlResponse } from "obsidian";
@@ -228,35 +229,43 @@ function namedError(name: "AbortError" | "TimeoutError", message: string): Error
   return error;
 }
 
-/**
- * requestUrl is the mobile-safe path for buffered requests. It cannot cancel
- * an in-flight request, so timeout/abort only stop the caller from waiting;
- * handlers remain attached to the background request to avoid late unhandled
- * rejections.
- */
+/** RouterAI uses an abortable, one-shot upload. Obsidian's requestUrl may
+ * finish in the background after other providers' callers time out. */
 async function requestBuffered(
   request: RequestUrlParam,
   timeoutMs: number,
   signal?: AbortSignal,
   onDispatch?: () => void,
-): Promise<RequestUrlResponse> {
+  officialRouterAi = false,
+): Promise<Pick<RequestUrlResponse, "status" | "text" | "headers">> {
+  const controller = new AbortController();
   let timeoutId: number | undefined;
   let onAbort: (() => void) | undefined;
 
   const timeoutPromise = new Promise<never>((_resolve, reject) => {
     timeoutId = window.setTimeout(() => {
       reject(namedError("TimeoutError", tr("Время ожидания API истекло.")));
+      controller.abort();
     }, timeoutMs);
   });
   const abortPromise = new Promise<never>((_resolve, reject) => {
     onAbort = () => {
       reject(namedError("AbortError", tr("API-запрос отменён.")));
+      controller.abort();
     };
     if (signal?.aborted) onAbort();
     else signal?.addEventListener("abort", onAbort, { once: true });
   });
-  const requestPromise: Promise<RequestUrlResponse> = Promise.resolve().then(() => {
+  const requestPromise = Promise.resolve().then(async () => {
     if (signal?.aborted) throw namedError("AbortError", tr("API-запрос отменён."));
+    if (officialRouterAi) {
+      if (typeof request.body !== "string") throw new RouterAiTransportError("unsupported");
+      const response = await postToRouterAi(request.url, request.body, request.headers ?? {}, controller.signal, onDispatch);
+      const id = response.headers.get("x-generation-id");
+      const headers: Record<string, string> = {};
+      if (id) headers["x-generation-id"] = id;
+      return { status: response.status, text: await response.text(), headers };
+    }
     onDispatch?.();
     return requestUrl({ ...request, throw: false });
   });
@@ -274,7 +283,7 @@ async function requestBuffered(
     ) {
       throw error;
     }
-    throw new ApiRequestError("network", tr("Не удалось подключиться к API."));
+    throw new ApiRequestError("network", error instanceof RouterAiTransportError ? error.message : tr("Не удалось подключиться к API."));
   } finally {
     if (timeoutId !== undefined) window.clearTimeout(timeoutId);
     if (onAbort) signal?.removeEventListener("abort", onAbort);
@@ -361,6 +370,7 @@ async function callBuffered(
     Number.isFinite(opts.timeoutMs) && opts.timeoutMs! > 0 ? opts.timeoutMs! : API_TIMEOUT_MS,
     opts.signal,
     opts.observer?.onDispatch,
+    settings.provider === "routerai",
   );
 
   const reportId = (id: unknown) => {
@@ -463,12 +473,16 @@ export async function streamOpenRouter(
   let reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
   let reachedEof = false;
   try {
-    response = await fetch(`${settings.baseUrl}/chat/completions`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(body),
-      signal: controller.signal,
-    });
+    const url = `${settings.baseUrl}/chat/completions`;
+    response = settings.provider === "routerai"
+      ? await postToRouterAi(url, JSON.stringify(body), headers, controller.signal)
+      : await fetch(url, {
+        method: "POST",
+        redirect: "error",
+        headers,
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
     if (!response.ok) throw httpError(response.status);
     if (!response.body) throw new Error(tr("Нет тела ответа"));
 

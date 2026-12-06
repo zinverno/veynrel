@@ -142,14 +142,15 @@ describe("API request boundaries", () => {
   it("witnesses a buffered dispatch once and exposes only a bounded RouterAI generation identifier", async () => {
     const observer = { onDispatch: vi.fn(), onGenerationId: vi.fn() };
     const connection = settings({ provider: "routerai", baseUrl: "https://routerai.ru/api/v1" });
-    const result = (id: string) => response(200, JSON.stringify({
+    const result = (id: string) => new Response(JSON.stringify({
       id, choices: [{ finish_reason: "stop", message: { content: "ok" } }],
     }));
-    obsidianMocks.requestUrl.mockResolvedValue(result("rai-1234-example"));
+    const send = vi.fn<(request: Request) => Promise<Response>>().mockResolvedValueOnce(result("rai-1234-example"));
+    vi.stubGlobal("fetch", send);
     await callOpenRouter(connection, "System", "Sample", {observer});
     expect(observer.onDispatch).toHaveBeenCalledTimes(1);
     expect(observer.onGenerationId).toHaveBeenCalledWith("rai-1234-example");
-    obsidianMocks.requestUrl.mockResolvedValue(result("rai-" + connection.apiKey));
+    send.mockResolvedValueOnce(result("rai-" + connection.apiKey));
     await callOpenRouter(connection, "System", "Sample", {observer});
     expect(observer.onGenerationId).toHaveBeenCalledTimes(1);
     await expect(callOpenRouter(connection, "System", "Sample",
@@ -171,18 +172,24 @@ describe("API request boundaries", () => {
     }
   });
   it.each([401, 402, 403, 404, 429, 503])("surfaces RouterAI HTTP %i with one dispatch", async status => {
-    obsidianMocks.requestUrl.mockResolvedValue(response(status, "private response"));
+    const send = vi.fn<(request: Request) => Promise<Response>>().mockResolvedValueOnce(new Response("private response", {status}));
+    vi.stubGlobal("fetch", send);
     await expect(testConnection(router())).rejects.toMatchObject({ status });
-    expect(obsidianMocks.requestUrl).toHaveBeenCalledTimes(1);
-    expect(obsidianMocks.requestUrl.mock.calls[0][0].headers).toEqual({
-      "Content-Type": "application/json", Authorization: "Bearer sk-test",
-    });
+    expect(send).toHaveBeenCalledTimes(1);
+    const request = send.mock.calls[0][0];
+    expect(request.url).toBe("https://routerai.ru/api/v1/chat/completions");
+    expect(request.headers.get("content-type")).toBe("application/json");
+    expect(request.headers.get("authorization")).toBe("Bearer sk-test");
+    expect(request.redirect).toBe("error");
+    expect(obsidianMocks.requestUrl).not.toHaveBeenCalled();
   });
   it("checks a completed response and refuses to send the RouterAI key elsewhere", async () => {
-    obsidianMocks.requestUrl.mockResolvedValue(response(200, '{"choices":[{"message":{"content":"OK"}}]}'));
+    const send = vi.fn().mockResolvedValueOnce(new Response('{"choices":[{"message":{"content":"OK"}}]}'));
+    vi.stubGlobal("fetch", send);
     await expect(testConnection(router())).rejects.toThrow();
     await expect(testConnection({ ...router(), baseUrl: "https://different.example/api/v1" })).rejects.toThrow();
-    expect(obsidianMocks.requestUrl).toHaveBeenCalledTimes(1);
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(obsidianMocks.requestUrl).not.toHaveBeenCalled();
   });
 
   it("uses requestUrl for buffered chat completions", async () => {
@@ -434,6 +441,7 @@ describe("API request boundaries", () => {
 
     expect(tokens).toEqual(["one ", "two"]);
     expect(fetchMock).toHaveBeenCalledOnce();
+    expect(fetchMock).toHaveBeenCalledWith("https://example.test/v1/chat/completions", expect.objectContaining({redirect: "error"}));
     expect(obsidianMocks.requestUrl).not.toHaveBeenCalled();
   });
 

@@ -196,3 +196,8 @@ Before the next Vault Audit AI release: review and merge this PR separately if d
 ## 2026-10-30: Studio warning follow-up after PR #129
 
 The [scoped follow-up](obsidian-review-safe-v1.md) resolves the two reported assertion locations and two Studio CSS `:has()` selectors. It retains both reviewed fetch advisories with explicit SSE/cancellation/redirect/body-bound rationale. The lint allowlist and transport files are unchanged. Local official-tool comparisons, exact-source native evidence and the hosted Preview limitation are recorded separately from this historical audit; no zero-warning public scorecard is claimed.
+
+
+### RouterAI transport advisories added in R11
+
+Obsidian 1.13.7 repeated a paid-shaped RouterAI request after the loopback server had read the full body and dropped the connection. The two Fetch references in `routerAiTransport.ts` check engine support and send a single streamed upload. Redirects fail closed. Native fixtures cover JSON, SSE, embeddings and loss of a response. Official RouterAI needs a web engine with streamed upload, HTTP/2 or HTTP/3, and CORS support.

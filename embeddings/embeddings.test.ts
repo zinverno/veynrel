@@ -23,10 +23,15 @@ it("keeps the RouterAI embedding identity and key independent of every other pro
   expect(() => createEmbeddingProvider(settings)).toThrow();
   const provider = createEmbeddingProvider({ ...settings, routerAiApiKey: "synthetic-embed" });
   expect(provider.id).toBe("routerai");
-  request.mockResolvedValue(response(200, JSON.stringify({data: [{index: 0, embedding: [1, 0]}]})));
+  const send = vi.fn<(request: Request) => Promise<Response>>().mockResolvedValueOnce(Response.json({data: [{index: 0, embedding: [1, 0]}]}));
+  vi.stubGlobal("fetch", send);
   expect(await provider.embed(["one"])).toEqual([new Float32Array([1, 0])]);
-  expect(request.mock.calls[0][0]).toMatchObject({ url: "https://routerai.ru/api/v1/embeddings",
-    headers: { Authorization: "Bearer synthetic-embed" } });
+  expect(send).toHaveBeenCalledOnce();
+  const received = send.mock.calls[0][0];
+  expect(received.url).toBe("https://routerai.ru/api/v1/embeddings");
+  expect(received.headers.get("authorization")).toBe("Bearer synthetic-embed");
+  expect(await received.json()).toMatchObject({input: ["one"], encoding_format: "float"});
+  expect(request).not.toHaveBeenCalled();
   expect(() => createEmbeddingProvider({ ...settings, routerAiApiKey: "secret", embeddingBaseUrl: "https://elsewhere.test" })).toThrow();
 });
 

@@ -1,3 +1,4 @@
+import { RouterAiTransportError } from "../routerAiTransport";
 import { ApiRequestError } from "../api";
 import { OrganizationModal, preferenceHint } from "../organizationApply/view";
 import { inboxInput } from "../organizationApply/plan";
@@ -158,7 +159,7 @@ export class InboxView {
             "Choose a listed type and project.",
           ],
         };
-        this.message = e instanceof ApiRequestError ? e.message
+        this.message = e instanceof ApiRequestError || e instanceof RouterAiTransportError ? e.message
           : e instanceof Error && e.name === "TimeoutError"
             ? l("Время ожидания истекло. Проверьте состояние или выберите вручную.", "Request timed out. Check the status or choose manually.")
             : l(
