@@ -410,7 +410,7 @@ export async function runInbox({
       "iv.element.scrollWidth<=iv.element.clientWidth+1",
     );
   } else if (
-    ["edges", "semantic", "gates", "rules", "lifecycle"].includes(phase)
+    ["edges", "semantic", "gates", "rules", "lifecycle", "keyboard"].includes(phase)
   ) {
     await (
       await import("./inbox-probes.mjs")

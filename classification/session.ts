@@ -1,4 +1,5 @@
 import { getFrontMatterInfo, parseYaml, type App, type TFile } from "obsidian";
+import type { BufferedAttemptObserver } from "../apiOptions";
 import { buildChatBody, callOpenRouter } from "../api";
 import { validAnalysisSettings } from "../deep/product/validateLanguageModelSettings";
 import type { LanguageModelSettingsPort } from "../deep/product/languageModelSettingsPort";
@@ -123,7 +124,7 @@ export class MaterialSession {
   private releases: (() => void)[] = [];
   private pending?: {
     consent: Consent;
-    run: (beforeSend?: () => Promise<void>) => Promise<void>;
+    run: (beforeSend?: () => Promise<void>, observer?: BufferedAttemptObserver) => Promise<void>;
   };
   private resultGuard?: () => Promise<void>;
   private routeGuard?: () => Promise<void>;
@@ -500,7 +501,7 @@ export class MaterialSession {
     await verify();
     this.pending = {
       consent,
-      run: async (beforeSend) => {
+      run: async (beforeSend, observer) => {
         await verify();
         if (beforeSend) {
           await beforeSend();
@@ -508,6 +509,7 @@ export class MaterialSession {
         }
         const raw = await this.send(settings, system, user, {
           ...options,
+          observer,
           signal: this.abort.signal,
         });
         await verify();
@@ -531,11 +533,12 @@ export class MaterialSession {
   async classifyAfterConsent(
     consent: Consent,
     beforeSend?: () => Promise<void>,
+    observer?: BufferedAttemptObserver,
   ) {
     const p = this.pending;
     check(p && p.consent === consent, "stale");
     this.pending = undefined;
-    await p.run(beforeSend);
+    await p.run(beforeSend, observer);
   }
   async prepareRelated(): Promise<Consent | undefined> {
     this.cancel();

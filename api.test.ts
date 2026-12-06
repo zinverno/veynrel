@@ -139,6 +139,24 @@ describe("API request boundaries", () => {
     vi.unstubAllGlobals();
   });
 
+  it("witnesses a buffered dispatch once and exposes only a bounded RouterAI generation identifier", async () => {
+    const observer = { onDispatch: vi.fn(), onGenerationId: vi.fn() };
+    const connection = settings({ provider: "routerai", baseUrl: "https://routerai.ru/api/v1" });
+    const result = (id: string) => response(200, JSON.stringify({
+      id, choices: [{ finish_reason: "stop", message: { content: "ok" } }],
+    }));
+    obsidianMocks.requestUrl.mockResolvedValue(result("rai-1234-example"));
+    await callOpenRouter(connection, "System", "Sample", {observer});
+    expect(observer.onDispatch).toHaveBeenCalledTimes(1);
+    expect(observer.onGenerationId).toHaveBeenCalledWith("rai-1234-example");
+    obsidianMocks.requestUrl.mockResolvedValue(result("rai-" + connection.apiKey));
+    await callOpenRouter(connection, "System", "Sample", {observer});
+    expect(observer.onGenerationId).toHaveBeenCalledTimes(1);
+    await expect(callOpenRouter(connection, "System", "Sample",
+      {observer, signal: AbortSignal.abort()})).rejects.toMatchObject({name: "AbortError"});
+    expect(observer.onDispatch).toHaveBeenCalledTimes(2);
+  });
+
   const router = () => settings({ provider: "routerai", model: "openai/gpt-4o-mini", baseUrl: "https://routerai.ru/api/v1" });
   it("discovers text and embedding capabilities without a credential", async () => {
     const data = [["clear", ["text"], ["text"]], ["embed", ["text"], ["embeddings"]], ["image", ["image"], ["text"]], ["unknown", [], []]]

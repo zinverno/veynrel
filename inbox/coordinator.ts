@@ -17,7 +17,7 @@ import {
   quota,
   type RecordEntry,
   type ContextRef,
-  type Phase,
+  type Attempt,
 } from "./store";
 import { InboxInventory, onlyAttachment, under } from "./inventory";
 
@@ -33,6 +33,7 @@ export type Status =
   | "blocked"
   | "failed"
   | "incomplete"
+  | "not-sent"
   | "unknown-dispatch"
   | "stale"
   | "unsupported"
@@ -266,7 +267,7 @@ export class InboxCoordinator {
       return v?.revision === r.revision ? v.status : "stale";
     }
     if (last === "dispatch") return "unknown-dispatch";
-    if (last === "failed" || last === "incomplete") return last;
+    if (last === "failed" || last === "incomplete" || last === "not-sent") return last;
     return "new";
   }
   remaining() {
@@ -380,7 +381,7 @@ export class InboxCoordinator {
                 end: c.end,
               })),
           );
-          const retry = r.attempts.length > 0;
+          const retry = r.attempts.some(a => a.phase !== "not-sent");
           Object.assign(r, await this.identity(s), await this.proof(), {
             provenance: await s.instructionFingerprint(),
             result: null,
@@ -450,13 +451,14 @@ export class InboxCoordinator {
           (this.store.records.get(path)?.revision ?? 0) === item.revision,
           "stale",
         );
-        const attempt = {
+        const attempt: Attempt = {
           id: crypto.randomUUID(),
           run,
           at: Date.now(),
-          phase: "dispatch" as Phase,
+          phase: "dispatch",
+          requestSha256: await digest(consent.payload),
         };
-        let recorded = false;
+        let recorded = false, dispatched = false;
         try {
           await s.classifyAfterConsent(consent, async () => {
             this.assertPath(path);
@@ -468,10 +470,14 @@ export class InboxCoordinator {
             );
             recorded = true;
             this.assertPath(path);
+          }, {
+            onDispatch: () => { dispatched = true; },
+            onGenerationId: id => { attempt.generationId = id; },
           });
         } catch (e) {
           if (!recorded || this.disposed || this.store.failed) throw e;
-          if (
+          if (!dispatched) attempt.phase = "not-sent";
+          else if (
             e instanceof ApiRequestError &&
             ["outputLimit", "unexpectedCompletion"].includes(e.reason)
           )
@@ -481,7 +487,7 @@ export class InboxCoordinator {
             (e instanceof Error && e.message === "invalid")
           )
             attempt.phase = "failed";
-          if (attempt.phase !== "dispatch") await this.put(r);
+          if (attempt.phase !== "dispatch" || attempt.generationId) await this.put(r);
           throw e;
         }
         this.assertPath(path);

@@ -1,4 +1,14 @@
+export function isRouterAiGenerationId(value: unknown): value is string {
+  return typeof value === "string" && /^rai-[a-zA-Z0-9_-]{1,120}$/u.test(value);
+}
+
+export interface BufferedAttemptObserver {
+  onDispatch(): void;
+  onGenerationId(id: string): void;
+}
+
 export interface CallOptions {
+  observer?: BufferedAttemptObserver;
   maxTokens?: number;
   temperature?: number;
   repetitionPenalty?: number;

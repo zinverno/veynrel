@@ -1,4 +1,4 @@
-import type { CallOptions } from "./apiOptions";
+import { isRouterAiGenerationId, type CallOptions } from "./apiOptions";
 export type { CallOptions } from "./apiOptions";
 import { t as tr } from "./i18n";
 import { requestUrl } from "obsidian";
@@ -127,6 +127,7 @@ interface OpenRouterChoice {
 }
 
 interface OpenRouterResponse {
+  id?: string;
   choices?: OpenRouterChoice[];
   error?: { code?: number };
 }
@@ -204,7 +205,7 @@ function parseOpenRouterResponse(text: string): OpenRouterResponse {
       return choice;
     });
   }
-  return { choices, error };
+  return { choices, error, id: isRouterAiGenerationId(payload.id) ? payload.id : undefined };
 }
 
 /** Completion status is authoritative even when content looks like valid JSON. */
@@ -237,6 +238,7 @@ async function requestBuffered(
   request: RequestUrlParam,
   timeoutMs: number,
   signal?: AbortSignal,
+  onDispatch?: () => void,
 ): Promise<RequestUrlResponse> {
   let timeoutId: number | undefined;
   let onAbort: (() => void) | undefined;
@@ -255,6 +257,7 @@ async function requestBuffered(
   });
   const requestPromise: Promise<RequestUrlResponse> = Promise.resolve().then(() => {
     if (signal?.aborted) throw namedError("AbortError", tr("API-запрос отменён."));
+    onDispatch?.();
     return requestUrl({ ...request, throw: false });
   });
 
@@ -357,13 +360,21 @@ async function callBuffered(
     },
     Number.isFinite(opts.timeoutMs) && opts.timeoutMs! > 0 ? opts.timeoutMs! : API_TIMEOUT_MS,
     opts.signal,
+    opts.observer?.onDispatch,
   );
 
+  const reportId = (id: unknown) => {
+    if (settings.provider === "routerai" && isRouterAiGenerationId(id) &&
+      (!settings.apiKey || !id.includes(settings.apiKey))) opts.observer?.onGenerationId(id);
+  };
+  const headerId = res.headers?.["x-generation-id"];
+  reportId(headerId);
   if (res.status < 200 || res.status >= 300) throw httpError(res.status);
 
   if(opts.maxResponseBytes!==undefined && (res.text.length>opts.maxResponseBytes || new TextEncoder().encode(res.text).length>opts.maxResponseBytes))
     throw new ApiRequestError("outputLimit",tr("@relationship.error.outputLimit"));
   const json = parseOpenRouterResponse(res.text);
+  if (!isRouterAiGenerationId(headerId)) reportId(json.id);
 
   if (json.error) {
     throw new ApiRequestError("provider",
