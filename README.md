@@ -8,6 +8,10 @@ Veynrel is an Obsidian plugin for local vault checks, semantic search and explor
 
 [**Install in Obsidian**](#install) · [Get started](#get-started) · [Explore the tools](#what-you-can-do) · [Privacy](#privacy-and-control) · [Releases](https://github.com/zinverno/veynrel/releases) · [Report an issue](https://github.com/zinverno/veynrel/issues)
 
+The R11 review build still identifies as 2.4.0. In Inbox you can edit a proposed title with the keyboard before confirming its destination. If a cloud classification times out, check the attempt in Inbox before deciding whether to send another request. Local Recall reviews and manual Inbox organization work offline. [Review notes](docs/releases/2.5.0.md)
+
+В сборке R11 идентификатор версии остаётся 2.4.0. Во входящих можно отредактировать предложенный заголовок с клавиатуры до подтверждения пути. Если облачный запрос прервался, проверьте состояние попытки во входящих перед новой отправкой. Ручная организация и повторение карточек работают локально. [Примечания к сборке](docs/releases/2.5.0.md)
+
 ## At a glance
 
 Open **Veynrel → Overview** to see your vault's current findings, semantic index status, Recall queue and the main tools. The figures are observations from your own vault; missing data is shown as missing, not scored as healthy.
