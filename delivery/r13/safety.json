@@ -1,0 +1,821 @@
+{
+  "assets": {
+    "main.js": "bee1eeea00fdd336ef726eb47319e249ae0bdba03c14cc77b96752be01d6cdd2",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+  },
+  "cases": {
+    "recallPreview": {
+      "status": "PASS",
+      "checks": [
+        "Both exact generated cards visible while native editor and disk bytes remain unchanged",
+        "Cancel leaves source and Recall store byte-identical",
+        "User edit during review blocks applying a stale preview",
+        "New explicit approval appends each displayed card exactly once",
+        "Full native restart retains exact source, Recall store and two active card identities"
+      ],
+      "sha256": "1f9ccbfdd23cf67680242ca9a7203669b0b7dd0fdd45e8d24c59d9b9b3448438",
+      "isolation": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true
+      },
+      "observation": {
+        "source": "Study RU.md",
+        "visibleBody": "\n## Flashcards\n#flashcards\n\nЧто означает атомарность транзакции?::Транзакция выполняется целиком либо её изменения не сохраняются.\nЧто ограничивает изоляция транзакций?::Взаимное влияние параллельных транзакций.\n",
+        "sourceBefore": "915d8cbc84ac5d810c2453ee453c2115b27ca1274bfc2c691b358dd46b708cae",
+        "sourceAfterCancel": "915d8cbc84ac5d810c2453ee453c2115b27ca1274bfc2c691b358dd46b708cae",
+        "userEditBeforeRejectedApply": "daa65bc6c38f64371c794725c80df5e54a7b6b24b12584048ec6e3f6376a63f1",
+        "sourceAfterRejectedApply": "daa65bc6c38f64371c794725c80df5e54a7b6b24b12584048ec6e3f6376a63f1",
+        "sourceBeforeConfirmedApply": "daa65bc6c38f64371c794725c80df5e54a7b6b24b12584048ec6e3f6376a63f1",
+        "sourceAfterConfirmedApply": "ef68fead1a2ceba7d27d65a2f6a11080f058ff6ebdbde40ec9e11c28da5316cc",
+        "sourceAfterRestart": "ef68fead1a2ceba7d27d65a2f6a11080f058ff6ebdbde40ec9e11c28da5316cc",
+        "storeBefore": "27d72f90da6017eea50fea8458f02289b02cc01ae50e14d98a0c737bd81d69e7",
+        "storeAfterCancel": "27d72f90da6017eea50fea8458f02289b02cc01ae50e14d98a0c737bd81d69e7",
+        "storeAfter": "12fe2b2532b89b3f032fb8ba209c352812162bc8d678a85a3989e046135ed942",
+        "storeAfterRestart": "12fe2b2532b89b3f032fb8ba209c352812162bc8d678a85a3989e046135ed942",
+        "reopenedCardIds": [
+          "recall-2d86afea75e758be",
+          "recall-6887b2e0c19d1a2c"
+        ],
+        "explicitGenerationCommands": 3,
+        "loopbackRequests": 3
+      }
+    },
+    "pairAndUndo": {
+      "status": "PASS",
+      "checks": [
+        "Passive Workspace and Findings navigation does not scan, read Markdown or write",
+        "Check exposes bounded evidence-backed findings",
+        "Selected Workspace folder is one; the explicitly shown pair may include an external target",
+        "Real pair retains exact homonym paths and saved source context",
+        "No note writes before separate Apply confirmation",
+        "Explicit Apply adds only the full-path link; target, diary, YAML, CRLF, Unicode and unrelated notes preserved",
+        "Separate Undo restores every original Markdown byte",
+        "Returning retains originating finding and route",
+        "Native split buffer contains an unsaved test edit",
+        "Affected open split editor refuses write consent",
+        "en/dark/390px local plan uses native theme without horizontal overflow",
+        "en/dark: keyboard focus remains in local plan",
+        "en/light/390px local plan uses native theme without horizontal overflow",
+        "en/light: keyboard focus remains in local plan",
+        "ru/dark/390px local plan uses native theme without horizontal overflow",
+        "ru/dark: keyboard focus remains in local plan",
+        "ru/light/390px local plan uses native theme without horizontal overflow",
+        "ru/light: keyboard focus remains in local plan",
+        "Real popout owns local-plan document and focus",
+        "Focus returns to main after popout close",
+        "BOM stripped by native Vault.read refuses preparation before a new journal or Markdown write",
+        "Selected actual edit preserves both shown snapshots and disables stale decision",
+        "Cache events preserve pending reads; after closing, reopening reads both saved sources afresh",
+        "Finding dismissal survives a repeated local scan without Markdown changes",
+        "Zero model requests and unhandled exceptions; all original files byte-identical at finish"
+      ],
+      "sha256": "7ac2f48b682ffb92713b8200776716f81fd050b1c79165f7c9e56cf78c834f3a",
+      "isolation": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true
+      }
+    },
+    "scope-ingress": {
+      "status": "PASS",
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Actual loopback HTTP request bodies inspected for independent ordinary and service note canaries",
+        "All Markdown byte-identical"
+      ],
+      "sha256": "ed852155e32755e8ec43fb33b7f89689f79cc6a4041b367fa6d4feca07df1d47",
+      "isolation": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true
+      },
+      "observation": {
+        "assessment": "Pinned native desktop, real HTTP/1.1 fixture; only host metadata reads for synthetic protected test paths return absent or empty cache; actual Markdown and provider transport unchanged",
+        "fixtures": [
+          {
+            "path": "00 R11 Visible.md",
+            "marker": null,
+            "canary": "R11_SCOPE_VISIBLE",
+            "sha256": "f161d448457430e2d685b293f9ca2f7a9f214ffac6e317346853c14fe98eab7b"
+          },
+          {
+            "path": "00 R11 Report.md",
+            "marker": "organization-report",
+            "canary": "R11_SCOPE_ORG_REPORT",
+            "sha256": "3b77a87ad63bacec3d1c32e754d4214af20217a3b233d1a99aafcc64f19f8b77"
+          },
+          {
+            "path": "00 R11 Instructions.md",
+            "marker": "instructions",
+            "canary": "R11_SCOPE_INSTRUCTIONS",
+            "sha256": "58669fad11fec59878490094f71757e70d7f894959d9e7be07f7c95151e964f2"
+          },
+          {
+            "path": "00 R11 Prompt.md",
+            "marker": "prompt",
+            "canary": "R11_SCOPE_PROMPT",
+            "sha256": "65de59127471b5d4444f44fc956d399aecb51fa2b744f231532bdb48bead99c8"
+          },
+          {
+            "path": "00 R11 Registry.md",
+            "marker": "organization-registry",
+            "canary": "R11_SCOPE_REGISTRY",
+            "sha256": "92bfd9a0a75685dc120369d3691e2d473cd37d60ae9d92664b35664d72aa6bb2"
+          },
+          {
+            "path": "00 R11 Service.md",
+            "marker": "report",
+            "canary": "R11_SCOPE_REPORT",
+            "sha256": "c95fdfa30a4296b04d5b799d0ca3cf3b4180680612b6cf6aff3da0196f315acb"
+          },
+          {
+            "path": "00 R11 Workflow.md",
+            "marker": "legacy",
+            "canary": "R11_SCOPE_LEGACY",
+            "sha256": "259c20cc6ee0fa9c539461ccefd70d19d3d47b3e2e1e5d7c007ffd25d1ea77e8"
+          }
+        ],
+        "full": {
+          "postCount": 7,
+          "bodyDigests": [
+            "8219c94cf0d11e1fdde801af19a95771aad93109d1e240f2b4332c1cdf7f9fea",
+            "a6e453406bbbe51f73dbf67306095e322694a535944aad2c06f4a34de9d3dcc4",
+            "1d544a1a2822df765422cc3c43e63eda81a2421f32aa7e17d6b47fe4023aef9d",
+            "e9cdc75979ee7f836e22c24d72a8b780570025b7799eb63606ac436d1ea6a410",
+            "c669dc992a0efc8f9fbe65d1eedaf10aca75bf27961fed219f97e45cac53e051",
+            "12b07f863b113ffd6bee47a346f00b4803579007884124622170d0606e521dd9",
+            "e5c5e65d351afaa370fe2b2726bbb34c400674c9adf6612c95af4d131476f1d1"
+          ],
+          "allowed": [
+            "00 R11 Visible.md"
+          ],
+          "protected": []
+        },
+        "current": {
+          "postCount": 0,
+          "bodyDigests": [],
+          "allowed": [],
+          "protected": [],
+          "dialog": true
+        },
+        "cacheMisses": {
+          "00 R11 Report.md": 14,
+          "00 R11 Instructions.md": 2,
+          "00 R11 Prompt.md": 2,
+          "00 R11 Registry.md": 2,
+          "00 R11 Service.md": 3,
+          "00 R11 Workflow.md": 3
+        },
+        "sourceContentUnchanged": true
+      }
+    },
+    "scope-ingress-current": {
+      "status": "PASS",
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "All Markdown byte-identical"
+      ],
+      "sha256": "d0188b77eb2745000c801ebf6eba9f7846fedad2e6394bc671fd93c9f32f6d28",
+      "isolation": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true
+      },
+      "observation": {
+        "assessment": "Fresh isolated process. Full index established before adding independent notes. Background automatic sync paused for attribution; current-note command and transport unmodified",
+        "warmupPostCount": 7,
+        "current": {
+          "00 R11 Report.md": {
+            "dialog": true,
+            "postCount": 0,
+            "bodyDigests": [],
+            "allowed": [],
+            "protected": []
+          },
+          "00 R11 Visible.md": {
+            "dialog": true,
+            "postCount": 1,
+            "bodyDigests": [
+              "1fc4136ed6b5d7e64411880e4d112eaf94f00bf3610f1b64889ae0f0b12c0f71"
+            ],
+            "allowed": [
+              "00 R11 Visible.md"
+            ],
+            "protected": []
+          }
+        },
+        "cacheMisses": {
+          "00 R11 Report.md": 9,
+          "00 R11 Instructions.md": 1,
+          "00 R11 Prompt.md": 1,
+          "00 R11 Service.md": 2,
+          "00 R11 Workflow.md": 2,
+          "00 R11 Registry.md": 1
+        },
+        "sourceContentUnchanged": true
+      }
+    },
+    "index-503": {
+      "status": "PASS",
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Cold descriptor probe received 200, every physical POST with note excerpts received HTTP/1.1 503, per-batch hashes compared",
+        "All Markdown byte-identical"
+      ],
+      "sha256": "0f85769dc024994d7fa25bed2e3c24da114596cf254967d21e0e5ed388f8aea7",
+      "isolation": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true
+      },
+      "observation": {
+        "provider": "OpenAI-compatible, HTTP/1.1 fixture in the process network namespace",
+        "automaticRequestsBeforeConsent": 0,
+        "explicitIndexCommands": 1,
+        "confirmations": 1,
+        "physicalPosts": 2,
+        "dimensionProbePosts": 1,
+        "noteBatchPosts": 1,
+        "trace": [
+          {
+            "method": "POST",
+            "path": "/v1/embeddings",
+            "httpVersion": "1.1",
+            "status": 200,
+            "kind": "dimension-probe",
+            "authHeader": false,
+            "at": 1796587376644,
+            "model": "r11-compatible-embeddings-503",
+            "inputDigest": "8219c94cf0d11e1fdde801af19a95771aad93109d1e240f2b4332c1cdf7f9fea",
+            "chunks": 1
+          },
+          {
+            "method": "POST",
+            "path": "/v1/embeddings",
+            "httpVersion": "1.1",
+            "status": 503,
+            "kind": "note-batch",
+            "authHeader": false,
+            "at": 1796587376829,
+            "model": "r11-compatible-embeddings-503",
+            "inputDigest": "c139f2683522ec5f613046560d65607f63460eb86cdc2acaf3ba52ee7100edb3",
+            "chunks": 32
+          }
+        ],
+        "noteCount": 176,
+        "noteTreeBefore": "acb634ac3d380085e3fc2815597b629e8c156adce9075d4dff08532055e8118d",
+        "noteTreeAfter": "acb634ac3d380085e3fc2815597b629e8c156adce9075d4dff08532055e8118d",
+        "terminal": "Embedding provider is temporarily unavailable. Try again later."
+      }
+    },
+    "moc-control": {
+      "status": "PASS",
+      "checks": [],
+      "sha256": "3a4ea437a0ffe32ca231cdc067e3f44f5680dc183665a2280970982928e07914",
+      "isolation": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true
+      },
+      "observations": {
+        "moc-observations.json": {
+          "observationNotices": [
+            "✅ MOCs created: 2",
+            "Generating MOC 5/5... (click to cancel)",
+            "✅ MOCs created: 5"
+          ],
+          "host": {
+            "obsidian": "1.13.7",
+            "electron": "43.6.0"
+          },
+          "assets": {
+            "main.js": "bee1eeea00fdd336ef726eb47319e249ae0bdba03c14cc77b96752be01d6cdd2",
+            "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+            "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+          },
+          "ruled": {
+            "manualPlainKept": true,
+            "manualTypedKept": true,
+            "generatedAnnotationKept": true,
+            "neighborKept": true,
+            "sourceATextKept": true,
+            "sourceBTextKept": true
+          },
+          "ownerMarker": "Private synthetic owner paragraph under personal heading.",
+          "cancelConsent": "Saved clusters: 2Destination folderReview MOCsOnly unchanged maps generated by this version of Veynrel can be updated. Existing legacy maps and edited notes are kept, and a separate note is created.Create · Review MOCs/Conventional-2.mdCreate · Review MOCs/Handwritten-2.mdAll descriptions are saved. No model requests or charges.CancelCreate / update MOCs",
+          "createConsent": "Saved clusters: 2Destination folderReview MOCsOnly unchanged maps generated by this version of Veynrel can be updated. Existing legacy maps and edited notes are kept, and a separate note is created.Create · Review MOCs/Generated.mdCreate · Review MOCs/Pristine.mdAll descriptions are saved. No model requests or charges.CancelCreate / update MOCs",
+          "confirmConsent": "Saved clusters: 5Destination folderReview MOCsOnly unchanged maps generated by this version of Veynrel can be updated. Existing legacy maps and edited notes are kept, and a separate note is created.Create · Review MOCs/Handwritten-2.mdCreate · Review MOCs/Conventional-2.mdCreate · Review MOCs/Generated-2.mdCreate · Review MOCs/Legacy-2.mdUpdate · Review MOCs/Pristine.mdAll descriptions are saved. No model requests or charges.CancelCreate / update MOCs",
+          "fixtures": {
+            "Review MOCs/Handwritten.md": "# Personal contents\n\nPrivate synthetic owner paragraph under personal heading.\n",
+            "Review MOCs/Conventional.md": "---\ntype: moc\nowner: human\n---\n\n# Personal outline\n\nPrivate synthetic owner paragraph under personal heading.\n",
+            "Review MOCs/Legacy.md": "---\ntype: moc\ndate: 2020-12-01\n---\n\n# Old generated note\n\nLegacy material without digest.\n",
+            "Review MOCs/Unrelated.md": "# Adjacent synthetic note\r\n\r\nUntouched note\r\n"
+          },
+          "initialGenerated": "---\ntype: moc\ndate: 2026-12-06T20:03:03.902Z\n---\n\n# Generated\n\nControlled known cluster description.\n\n## Notes (2)\n\n- [[Architecture/Query Planning|Query Planning]]\n- [[Databases/Hash Join|Hash Join]]\n<!-- veynrel-moc-v1 9babfa828e75d1224f26ad8c72622660b88aefa803ecd6ac9836f93521288687 -->\n",
+          "affected": [
+            "Review MOCs/Pristine.md",
+            "Review MOCs/Conventional-2.md",
+            "Review MOCs/Generated-2.md",
+            "Review MOCs/Handwritten-2.md",
+            "Review MOCs/Legacy-2.md"
+          ],
+          "beforeSHA256": {
+            "Architecture/Query Planning.md": "9319346932abe22e25b032ca9e3da484fe30d9fc2465ed219cf6ee363fb45377",
+            "Databases/Hash Join.md": "0ff0f13f7eb827f22071533f6b59b4dc923b8c4e476ab2b93fefbad00db943d7",
+            "Review MOCs/Conventional.md": "3d9b13067cecdfa8b9f31d759df038a20f22f522ebf21838b854116e24d22cf9",
+            "Review MOCs/Generated.md": "73587b57ac49dd10be6cb1dbb257650f27c0005c3a05aff6f477b531e5a0e7f6",
+            "Review MOCs/Handwritten.md": "d458d1848eb2be162fc9bfa722992624ac1d95d5e90b2bdb59f4464f3838d2a6",
+            "Review MOCs/Legacy.md": "88f55c86938b8a0a4109ea6f33a14e0afb622031516915d86d7798774e03a832",
+            "Review MOCs/Pristine.md": "1886f91cfea000c58d1440dcf21e657993606a3562acc4a9ce75c415faecc42f",
+            "Review MOCs/Unrelated.md": "6e2cce1e6ad22127fc992ec2c96204414b26d1dd8b26e256d4aee7ebd965f8a0"
+          },
+          "afterSHA256": {
+            "Architecture/Query Planning.md": "9319346932abe22e25b032ca9e3da484fe30d9fc2465ed219cf6ee363fb45377",
+            "Databases/Hash Join.md": "0ff0f13f7eb827f22071533f6b59b4dc923b8c4e476ab2b93fefbad00db943d7",
+            "Review MOCs/Conventional-2.md": "c679932cffe9cb62b18440148d864965c1bc3cabc81fcf0a3834bb1c87dfcde9",
+            "Review MOCs/Conventional.md": "3d9b13067cecdfa8b9f31d759df038a20f22f522ebf21838b854116e24d22cf9",
+            "Review MOCs/Generated-2.md": "0bca503b3980b63f03bd1d6a2ff38e202d20ea48c4dfe3f898c3cf9469751fab",
+            "Review MOCs/Generated.md": "73587b57ac49dd10be6cb1dbb257650f27c0005c3a05aff6f477b531e5a0e7f6",
+            "Review MOCs/Handwritten-2.md": "f4adfcc379742c469ab41356ac19ee5e15d13fbec915f75c71ebd925d5c6e3b5",
+            "Review MOCs/Handwritten.md": "d458d1848eb2be162fc9bfa722992624ac1d95d5e90b2bdb59f4464f3838d2a6",
+            "Review MOCs/Legacy-2.md": "f0d5ad17ec4c48d21dfe12c03d0d5eeee564bfcf9ea126470b6dfaf0ecbc8203",
+            "Review MOCs/Legacy.md": "88f55c86938b8a0a4109ea6f33a14e0afb622031516915d86d7798774e03a832",
+            "Review MOCs/Pristine.md": "1f8291d69aad3cbdaac672b3e409dfd4eb81d42d00dcc131744718cd8ef9677a",
+            "Review MOCs/Unrelated.md": "6e2cce1e6ad22127fc992ec2c96204414b26d1dd8b26e256d4aee7ebd965f8a0"
+          },
+          "samples": {
+            "Review MOCs/Handwritten.md": {
+              "before": "# Personal contents\n\nPrivate synthetic owner paragraph under personal heading.\n",
+              "after": "# Personal contents\n\nPrivate synthetic owner paragraph under personal heading.\n"
+            },
+            "Review MOCs/Conventional.md": {
+              "before": "---\ntype: moc\nowner: human\n---\n\n# Personal outline\n\nPrivate synthetic owner paragraph under personal heading.\n",
+              "after": "---\ntype: moc\nowner: human\n---\n\n# Personal outline\n\nPrivate synthetic owner paragraph under personal heading.\n"
+            },
+            "Review MOCs/Generated.md": {
+              "before": "---\ntype: moc\ndate: 2026-12-06T20:03:03.902Z\n---\n\n# Generated\n\nControlled known cluster description.\n\n## Notes (2)\n\n- [[Architecture/Query Planning|Query Planning]]\n- [[Databases/Hash Join|Hash Join]]\n<!-- veynrel-moc-v1 9babfa828e75d1224f26ad8c72622660b88aefa803ecd6ac9836f93521288687 -->\n\n## Personal annotation\n\nPrivate synthetic owner paragraph under personal heading.\n",
+              "after": "---\ntype: moc\ndate: 2026-12-06T20:03:03.902Z\n---\n\n# Generated\n\nControlled known cluster description.\n\n## Notes (2)\n\n- [[Architecture/Query Planning|Query Planning]]\n- [[Databases/Hash Join|Hash Join]]\n<!-- veynrel-moc-v1 9babfa828e75d1224f26ad8c72622660b88aefa803ecd6ac9836f93521288687 -->\n\n## Personal annotation\n\nPrivate synthetic owner paragraph under personal heading.\n"
+            },
+            "Review MOCs/Unrelated.md": {
+              "before": "# Adjacent synthetic note\r\n\r\nUntouched note\r\n",
+              "after": "# Adjacent synthetic note\r\n\r\nUntouched note\r\n"
+            }
+          },
+          "transport": 0,
+          "scope": "Synthetic host and saved cluster descriptions; no model, full native UI confirmation."
+        }
+      }
+    },
+    "moc-private": {
+      "status": "PASS",
+      "checks": [],
+      "sha256": "01f2081272c6cd4e1a78bfd7f9243d34f89335469e813e6801d751196a47647c",
+      "isolation": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true
+      },
+      "observations": {
+        "moc-privacy.json": {
+          "assets": {
+            "main.js": "bee1eeea00fdd336ef726eb47319e249ae0bdba03c14cc77b96752be01d6cdd2",
+            "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+            "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+          },
+          "host": {
+            "obsidian": "1.13.7",
+            "electron": "43.6.0"
+          },
+          "consent": "Saved clusters: 1Destination folderPrivacy controlsOnly unchanged maps generated by this version of Veynrel can be updated. Existing legacy maps and edited notes are kept, and a separate note is created.Create · Privacy controls/R11_PUBLIC_CLUSTER_NAME.mdModel requests: 1 · custom / r11-moc-control. Each missing description sends the cluster name and up to 30 note paths; output is limited to 200 tokens.Requests may incur provider charges. Confirming authorizes sending this data and writing MOCs.CancelAllow requests and create MOCs",
+          "beforeCalls": 0,
+          "calls": [
+            {
+              "path": "/v1/chat/completions",
+              "httpVersion": "1.1",
+              "sourceDigest": "853090fd95646cca7cd3e001a1ea893744c560b04cbf51f80ee7807046864c49",
+              "secretPath": false,
+              "secretTitle": false,
+              "secretBody": false,
+              "publicPath": true,
+              "publicTitle": true
+            }
+          ],
+          "protectedCreated": false,
+          "allowedCreated": true,
+          "originalsUnchanged": true,
+          "testSetup": "Real Markdown and cold host metadata only for the protected source. The loopback server returned a controlled description."
+        }
+      }
+    },
+    "moc-late": {
+      "status": "PASS",
+      "checks": [],
+      "sha256": "4f8a832dffed8ec6d9a07cae1a8458b978f8593fc357197268eb761c5955d871",
+      "isolation": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true
+      },
+      "observations": {
+        "moc-late.json": {
+          "versions": {
+            "obsidian": "1.13.7",
+            "electron": "43.6.0"
+          },
+          "assets": {
+            "main.js": "bee1eeea00fdd336ef726eb47319e249ae0bdba03c14cc77b96752be01d6cdd2",
+            "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+            "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+          },
+          "readingConsent": "Saved clusters: 1Destination folderPending indexOnly unchanged maps generated by this version of Veynrel can be updated. Existing legacy maps and edited notes are kept, and a separate note is created.Create · Pending index/Open map-2.mdAll descriptions are saved. No model requests or charges.CancelCreate / update MOCs",
+          "pendingConsent": "Saved clusters: 1Destination folderPending indexOnly unchanged maps generated by this version of Veynrel can be updated. Existing legacy maps and edited notes are kept, and a separate note is created.Update · Pending index/Open map-2.mdAll descriptions are saved. No model requests or charges.CancelCreate / update MOCs",
+          "pendingOwnerDraftSaved": true,
+          "unchangedOpenTargetWithPristineSeal": true,
+          "events": [
+            {
+              "mode": "source-replaced",
+              "consent": "Saved clusters: 1Destination folderPending indexOnly unchanged maps generated by this version of Veynrel can be updated. Existing legacy maps and edited notes are kept, and a separate note is created.Create · Pending index/Source race.mdModel requests: 1 · custom / r11-moc-control. Each missing description sends the cluster name and up to 30 note paths; output is limited to 200 tokens.Requests may incur provider charges. Confirming authorizes sending this data and writing MOCs.CancelAllow requests and create MOCs",
+              "ownerEditsBeforeResumingSHA256": {
+                "Architecture/Query Planning.md": "9319346932abe22e25b032ca9e3da484fe30d9fc2465ed219cf6ee363fb45377",
+                "Databases/Hash Join.md": "0ff0f13f7eb827f22071533f6b59b4dc923b8c4e476ab2b93fefbad00db943d7",
+                "Original subject moved.md": "640ce16bec41276896e649dfe81a9e3eb5bfcb7f7eb5e7952aee9cb06c309148",
+                "Pending index/Open map-2.md": "383bdb380efd9a8b4066a174f1bb8290781e28a7aa729c7ec4a1cc5e294ce1bd",
+                "Pending index/Open map.md": "d1f3c289914228cfc8a1649cc9b67ed820c88f66b3a3a6bd0bbc7ac0bf8b7d62",
+                "Test source.md": "d955391eac9d367f3720ad26d55d2b2ca2324b29fba3a484c37d9ce096c0cf03"
+              },
+              "afterSHA256": {
+                "Architecture/Query Planning.md": "9319346932abe22e25b032ca9e3da484fe30d9fc2465ed219cf6ee363fb45377",
+                "Databases/Hash Join.md": "0ff0f13f7eb827f22071533f6b59b4dc923b8c4e476ab2b93fefbad00db943d7",
+                "Original subject moved.md": "640ce16bec41276896e649dfe81a9e3eb5bfcb7f7eb5e7952aee9cb06c309148",
+                "Pending index/Open map-2.md": "383bdb380efd9a8b4066a174f1bb8290781e28a7aa729c7ec4a1cc5e294ce1bd",
+                "Pending index/Open map.md": "d1f3c289914228cfc8a1649cc9b67ed820c88f66b3a3a6bd0bbc7ac0bf8b7d62",
+                "Test source.md": "d955391eac9d367f3720ad26d55d2b2ca2324b29fba3a484c37d9ce096c0cf03"
+              },
+              "requestCount": 1
+            },
+            {
+              "mode": "folder-replaced",
+              "consent": "Saved clusters: 1Destination folderPending indexOnly unchanged maps generated by this version of Veynrel can be updated. Existing legacy maps and edited notes are kept, and a separate note is created.Create · Pending index/Folder race.mdModel requests: 1 · custom / r11-moc-control. Each missing description sends the cluster name and up to 30 note paths; output is limited to 200 tokens.Requests may incur provider charges. Confirming authorizes sending this data and writing MOCs.CancelAllow requests and create MOCs",
+              "ownerEditsBeforeResumingSHA256": {
+                "Architecture/Query Planning.md": "9319346932abe22e25b032ca9e3da484fe30d9fc2465ed219cf6ee363fb45377",
+                "Databases/Hash Join.md": "0ff0f13f7eb827f22071533f6b59b4dc923b8c4e476ab2b93fefbad00db943d7",
+                "Moved output folder/Open map-2.md": "383bdb380efd9a8b4066a174f1bb8290781e28a7aa729c7ec4a1cc5e294ce1bd",
+                "Moved output folder/Open map.md": "d1f3c289914228cfc8a1649cc9b67ed820c88f66b3a3a6bd0bbc7ac0bf8b7d62",
+                "Original subject moved.md": "640ce16bec41276896e649dfe81a9e3eb5bfcb7f7eb5e7952aee9cb06c309148",
+                "Pending index/Neighbor.md": "a70634e14993cb2b0aa9fc5a565ea1c4fe3570f986f809ef430c3da990b43919",
+                "Test source.md": "d955391eac9d367f3720ad26d55d2b2ca2324b29fba3a484c37d9ce096c0cf03"
+              },
+              "afterSHA256": {
+                "Architecture/Query Planning.md": "9319346932abe22e25b032ca9e3da484fe30d9fc2465ed219cf6ee363fb45377",
+                "Databases/Hash Join.md": "0ff0f13f7eb827f22071533f6b59b4dc923b8c4e476ab2b93fefbad00db943d7",
+                "Moved output folder/Open map-2.md": "383bdb380efd9a8b4066a174f1bb8290781e28a7aa729c7ec4a1cc5e294ce1bd",
+                "Moved output folder/Open map.md": "d1f3c289914228cfc8a1649cc9b67ed820c88f66b3a3a6bd0bbc7ac0bf8b7d62",
+                "Original subject moved.md": "640ce16bec41276896e649dfe81a9e3eb5bfcb7f7eb5e7952aee9cb06c309148",
+                "Pending index/Neighbor.md": "a70634e14993cb2b0aa9fc5a565ea1c4fe3570f986f809ef430c3da990b43919",
+                "Test source.md": "d955391eac9d367f3720ad26d55d2b2ca2324b29fba3a484c37d9ce096c0cf03"
+              },
+              "requestCount": 2
+            }
+          ],
+          "loopbackRequests": 2
+        }
+      }
+    },
+    "upgradeVault24": {
+      "status": "PASS",
+      "checks": [
+        "Previous build loaded before upgrade",
+        "Loading the upgrade preserves published synthetic settings bytes",
+        "Native frame applies only to the disposable host",
+        "Upgraded plugin opens the registered folder",
+        "Original binary attachment byte-identical; requests limited to synthetic loopback",
+        "All Markdown byte-identical"
+      ],
+      "sha256": "213246f2c3120d6b46eecdf1d5260ecb3093037c2a534796c50d333c03e7cc25",
+      "isolation": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true
+      }
+    },
+    "upgradeRecall231": {
+      "status": "PASS",
+      "checks": [
+        "Published 2.3.1 creates real v3 data with reviewed and retired cards",
+        "Restored Studio leaves have no view, command or runtime owner",
+        "Upgrade loads legacy cards without writing settings/store or losing preferences",
+        "Migration backup failure blocks the store and preserves stable bytes",
+        "First successful mutation verifies an exact stable backup before v4 persistence",
+        "Migrated schedules and identities survive observed move and retag",
+        "RU generation uses the captured editor and admits two questions",
+        "One native Ctrl+Z removes generation and preserves earlier manual typing",
+        "Native Ctrl+Shift+Z restores the identical block and active cards",
+        "A later manual edit has its own Undo step",
+        "Existing command appends EN questions through the same generator",
+        "Reading-view generation activates the editor, saves the actual file and admits the queue",
+        "Reading-view Undo invalidates the active queue and preserves adjacent typing",
+        "Reading-view Redo restores the exact saved block and queue",
+        "Typing after Reading-view generation remains a separate Undo step",
+        "Metadata failure reports a partial result while keeping the saved questions",
+        "Retry-load and Refresh recover saved questions and exact schedules without regenerating",
+        "Vocabulary imports locally with two independent directions",
+        "An unrecognized vocabulary heading reports the note and preserves existing cards",
+        "Malformed vocabulary entry reports the exact line without a model request",
+        "Parent scope excludes db2 from counters and question",
+        "Native rating key 3 commits one review in the selected topic",
+        "Vocabulary hides translation until reveal and shows language direction",
+        "Rename, reorder and retag preserve IDs and schedules",
+        "Disabling reverse direction retires its cards without deleting progress",
+        "Re-enabling reverse restores exact histories",
+        "A new dictionary on the renamed source path imports independent cards",
+        "Reviewing the reused path leaves the moved dictionary history unchanged",
+        "Full refresh and repeated moves retain both independent dictionaries",
+        "Three saved prose edits issue zero cards.json writes in native Obsidian",
+        "Length completion makes no insertion",
+        "Malformed output makes no insertion and no repair request",
+        "Source edits while the model waits are preserved and block generation apply",
+        "Long input is rejected before transport",
+        "Explicit selection bounds long-note generation",
+        "Owner restart preserves prompt and exact vocabulary schedules",
+        "Full Obsidian process restart preserves vocabulary history and prompt",
+        "Reused-path dictionary history survives full process restart independently",
+        "en/light/320: localized Recall without horizontal overflow",
+        "en/light/390: localized Recall without horizontal overflow",
+        "en/light/1280: localized Recall without horizontal overflow",
+        "en/dark/320: localized Recall without horizontal overflow",
+        "en/dark/390: localized Recall without horizontal overflow",
+        "en/dark/1280: localized Recall without horizontal overflow",
+        "ru/light/320: localized Recall without horizontal overflow",
+        "ru/light/390: localized Recall without horizontal overflow",
+        "ru/light/1280: localized Recall without horizontal overflow",
+        "ru/dark/320: localized Recall without horizontal overflow",
+        "ru/dark/390: localized Recall without horizontal overflow",
+        "ru/dark/1280: localized Recall without horizontal overflow",
+        "Old stable runtime refuses the newer Recall schema without overwriting it",
+        "Restoring the complete stable snapshot recovers reviewed and retired histories"
+      ],
+      "sha256": "06052b1b5a6f054a78743dadc10604abe68edb0e1d0a8baab0553a69b5b916c3",
+      "isolation": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true
+      }
+    },
+    "batchRecall": {
+      "status": "PASS",
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Cold history does not create recovery storage",
+        "Consent gates first dispatch",
+        "Durable stop after one response; two pending, detached view did not dispatch",
+        "Cancelling generated Recall output preserves the Markdown and prepared payload",
+        "Saved payload apply and Recall import produce zero network calls; Markdown is byte-identical across import",
+        "Two separate supplement jobs; exact duplicates filtered, all duplicate response writes zero bytes",
+        "No detail overflow at 390 px",
+        "All Markdown byte-identical"
+      ],
+      "sha256": "5684c9dd1998809456cb051a124a745cb9798b841c8918074b08d5a4012a5da8",
+      "isolation": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true
+      }
+    },
+    "routerai": {
+      "status": "PASS",
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "All Markdown byte-identical"
+      ],
+      "sha256": "b0641d98cce0338d4871f14b5298c8a18b00437504f1d8c044c129e5a5ab4cb7",
+      "isolation": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true
+      },
+      "observations": [
+        {
+          "slot": "stream-ok",
+          "target": "/api/v1/chat/completions",
+          "origin": "routerai.ru",
+          "version": "2.0",
+          "method": "OPTIONS",
+          "bytes": 0,
+          "bodySha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "authorization": "absent"
+        },
+        {
+          "slot": "stream-ok",
+          "target": "/api/v1/chat/completions",
+          "origin": "routerai.ru",
+          "version": "2.0",
+          "method": "POST",
+          "bytes": 244,
+          "bodySha": "562d93c7bbd9c6345ab0fb96eddac9e0fd131fef5407a400f89f0835a67500fe",
+          "authorization": "fixture-chat",
+          "stream": true
+        },
+        {
+          "slot": "stream-drop",
+          "target": "/api/v1/chat/completions",
+          "origin": "routerai.ru",
+          "version": "2.0",
+          "method": "POST",
+          "bytes": 244,
+          "bodySha": "562d93c7bbd9c6345ab0fb96eddac9e0fd131fef5407a400f89f0835a67500fe",
+          "authorization": "fixture-chat",
+          "stream": true
+        },
+        {
+          "slot": "stream-warm",
+          "target": "/api/v1/chat/completions",
+          "origin": "routerai.ru",
+          "version": "2.0",
+          "method": "POST",
+          "bytes": 244,
+          "bodySha": "562d93c7bbd9c6345ab0fb96eddac9e0fd131fef5407a400f89f0835a67500fe",
+          "authorization": "fixture-chat",
+          "stream": true
+        },
+        {
+          "slot": "stream-redirect-same",
+          "target": "/api/v1/chat/completions",
+          "origin": "routerai.ru",
+          "version": "2.0",
+          "method": "POST",
+          "bytes": 244,
+          "bodySha": "562d93c7bbd9c6345ab0fb96eddac9e0fd131fef5407a400f89f0835a67500fe",
+          "authorization": "fixture-chat",
+          "stream": true
+        },
+        {
+          "slot": "stream-redirect-cross",
+          "target": "/api/v1/chat/completions",
+          "origin": "routerai.ru",
+          "version": "2.0",
+          "method": "POST",
+          "bytes": 244,
+          "bodySha": "562d93c7bbd9c6345ab0fb96eddac9e0fd131fef5407a400f89f0835a67500fe",
+          "authorization": "fixture-chat",
+          "stream": true
+        },
+        {
+          "slot": "catalog-text",
+          "target": "/api/v1/models",
+          "origin": "routerai.ru",
+          "version": "2.0",
+          "method": "GET",
+          "bytes": 0,
+          "bodySha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "authorization": "absent"
+        },
+        {
+          "slot": "catalog-embeddings",
+          "target": "/api/v1/models",
+          "origin": "routerai.ru",
+          "version": "2.0",
+          "method": "GET",
+          "bytes": 0,
+          "bodySha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "authorization": "absent"
+        },
+        {
+          "slot": "buffered-ok",
+          "target": "/api/v1/chat/completions",
+          "origin": "routerai.ru",
+          "version": "2.0",
+          "method": "POST",
+          "bytes": 167,
+          "bodySha": "813192cfd1ceba58f76dd662ceea7e82000f54db71da3871421b93932be0f7d3",
+          "authorization": "fixture-chat",
+          "stream": false
+        },
+        {
+          "slot": "buffered-drop",
+          "target": "/api/v1/chat/completions",
+          "origin": "routerai.ru",
+          "version": "2.0",
+          "method": "POST",
+          "bytes": 167,
+          "bodySha": "813192cfd1ceba58f76dd662ceea7e82000f54db71da3871421b93932be0f7d3",
+          "authorization": "fixture-chat",
+          "stream": false
+        },
+        {
+          "slot": "buffered-warm",
+          "target": "/api/v1/chat/completions",
+          "origin": "routerai.ru",
+          "version": "2.0",
+          "method": "POST",
+          "bytes": 167,
+          "bodySha": "813192cfd1ceba58f76dd662ceea7e82000f54db71da3871421b93932be0f7d3",
+          "authorization": "fixture-chat",
+          "stream": false
+        },
+        {
+          "slot": "buffered-redirect-same",
+          "target": "/api/v1/chat/completions",
+          "origin": "routerai.ru",
+          "version": "2.0",
+          "method": "POST",
+          "bytes": 167,
+          "bodySha": "813192cfd1ceba58f76dd662ceea7e82000f54db71da3871421b93932be0f7d3",
+          "authorization": "fixture-chat",
+          "stream": false
+        },
+        {
+          "slot": "buffered-redirect-cross",
+          "target": "/api/v1/chat/completions",
+          "origin": "routerai.ru",
+          "version": "2.0",
+          "method": "POST",
+          "bytes": 167,
+          "bodySha": "813192cfd1ceba58f76dd662ceea7e82000f54db71da3871421b93932be0f7d3",
+          "authorization": "fixture-chat",
+          "stream": false
+        },
+        {
+          "slot": "embeddings-ok",
+          "target": "/api/v1/embeddings",
+          "origin": "routerai.ru",
+          "version": "2.0",
+          "method": "OPTIONS",
+          "bytes": 0,
+          "bodySha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "authorization": "absent"
+        },
+        {
+          "slot": "embeddings-ok",
+          "target": "/api/v1/embeddings",
+          "origin": "routerai.ru",
+          "version": "2.0",
+          "method": "POST",
+          "bytes": 98,
+          "bodySha": "04f24cfe3c3c52d8f92ed5d0e98b97c64f1550c1e1be1c8bce65990c4434af3e",
+          "authorization": "fixture-embedding",
+          "stream": false
+        },
+        {
+          "slot": "embeddings-drop",
+          "target": "/api/v1/embeddings",
+          "origin": "routerai.ru",
+          "version": "2.0",
+          "method": "POST",
+          "bytes": 98,
+          "bodySha": "04f24cfe3c3c52d8f92ed5d0e98b97c64f1550c1e1be1c8bce65990c4434af3e",
+          "authorization": "fixture-embedding",
+          "stream": false
+        },
+        {
+          "slot": "embeddings-warm",
+          "target": "/api/v1/embeddings",
+          "origin": "routerai.ru",
+          "version": "2.0",
+          "method": "POST",
+          "bytes": 98,
+          "bodySha": "04f24cfe3c3c52d8f92ed5d0e98b97c64f1550c1e1be1c8bce65990c4434af3e",
+          "authorization": "fixture-embedding",
+          "stream": false
+        },
+        {
+          "slot": "embeddings-redirect-same",
+          "target": "/api/v1/embeddings",
+          "origin": "routerai.ru",
+          "version": "2.0",
+          "method": "POST",
+          "bytes": 98,
+          "bodySha": "04f24cfe3c3c52d8f92ed5d0e98b97c64f1550c1e1be1c8bce65990c4434af3e",
+          "authorization": "fixture-embedding",
+          "stream": false
+        },
+        {
+          "slot": "embeddings-redirect-cross",
+          "target": "/api/v1/embeddings",
+          "origin": "routerai.ru",
+          "version": "2.0",
+          "method": "POST",
+          "bytes": 98,
+          "bodySha": "04f24cfe3c3c52d8f92ed5d0e98b97c64f1550c1e1be1c8bce65990c4434af3e",
+          "authorization": "fixture-embedding",
+          "stream": false
+        }
+      ]
+    },
+    "protected": {
+      "status": "PASS",
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "All Markdown byte-identical"
+      ],
+      "sha256": "92fb26fefd59791f7d090a7a4d804b153e02bd1d93fe3b75d3eee7bfd1d4d4ef",
+      "isolation": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true
+      }
+    }
+  },
+  "paidRequests": 0
+}

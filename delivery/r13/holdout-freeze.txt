@@ -1,0 +1,2 @@
+6472d51bcbea31f4d55a69c6d4c59483e1b5ee2ff17e03c610ae690c4c87d686  inputs.json
+7fca6dcb694ce962c5e6595c576d2ff93b41ca492966ee13d1a08e49b0fc617e  gold.private.json
