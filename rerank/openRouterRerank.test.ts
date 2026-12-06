@@ -1,6 +1,5 @@
 import { beforeAll, afterAll, afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("obsidian", () => ({ requestUrl: vi.fn() }));
-import type { RequestUrlParam } from "obsidian";
 import type { RerankTransport } from "./openRouterRerank";
 import { OpenRouterRerankProvider, RerankError, payloadFits, rerankBody, testRerankConnection, validateRerankResponse } from "./openRouterRerank";
 import { DEFAULT_RERANK_SETTINGS, mergeRerankSettings, RERANK_LIMITS } from "./types";
