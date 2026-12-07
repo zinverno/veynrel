@@ -1,48 +1,45 @@
-import { beforeAll, afterAll, afterEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("obsidian", () => ({ requestUrl: vi.fn() }));
 import type { RerankTransport } from "./openRouterRerank";
 import { createRerankProvider, OpenRouterRerankProvider, RerankError, payloadFits, rerankBody, testRerankConnection, validateRerankResponse } from "./openRouterRerank";
 import { DEFAULT_RERANK_SETTINGS, mergeRerankSettings, RERANK_LIMITS, ROUTERAI_RERANK_MODEL } from "./types";
 
-beforeAll(() => vi.stubGlobal("window", {
+beforeEach(() => vi.stubGlobal("window", {
   setTimeout: (callback: () => void, ms: number) => setTimeout(callback, ms),
   clearTimeout: (timer: ReturnType<typeof setTimeout>) => clearTimeout(timer),
 }));
-afterAll(() => vi.unstubAllGlobals());
 
 const settings = { ...DEFAULT_RERANK_SETTINGS, enabled: true, apiKey: "synthetic-private-key" };
 const signal = () => new AbortController().signal;
 const payload = (results: unknown = [{ index: 1, relevance_score: 12 }, { index: 0, relevance_score: -3 }]) => ({ model: settings.model, results });
 const response = (body: unknown = payload()) => ({ status: 200, text: JSON.stringify(body) });
-afterEach(() => { vi.useRealTimers(); vi.clearAllMocks(); });
+afterEach(() => { vi.useRealTimers(); vi.clearAllMocks(); vi.unstubAllGlobals(); });
 
 describe("OpenRouter rerank boundary", () => {
   it("only sends the dedicated RouterAI key and the verified model to the pinned rerank endpoint", async () => {
     const chosen = mergeRerankSettings({ ...settings, provider: "routerai", routerAiApiKey: "fixture-rerank-key" });
-    const fetcher = vi.spyOn(globalThis, "fetch").mockImplementation(async input => {
+    const fetcher = vi.fn(async (input: Request) => {
       expect(input).toBeInstanceOf(Request);
-      const request = input as Request;
-      expect(request.url).toBe("https://routerai.ru/api/v1/rerank");
-      expect(request.redirect).toBe("error");
-      expect(request.headers.get("authorization")).toBe("Bearer fixture-rerank-key");
-      expect(await request.json()).toEqual({ model: ROUTERAI_RERANK_MODEL, query: "Synthetics",
+      expect(input.url).toBe("https://routerai.ru/api/v1/rerank");
+      expect(input.redirect).toBe("error");
+      expect(input.headers.get("authorization")).toBe("Bearer fixture-rerank-key");
+      expect(await input.json()).toEqual({ model: ROUTERAI_RERANK_MODEL, query: "Synthetics",
         documents: ["One", "Two"], top_n: 2, provider: { only: ["cohere"], order: ["cohere"], allow_fallbacks: false } });
       return Response.json({ model: "rerank-v5.0-fast", results: [
         { index: 1, relevance_score: 0.8 }, { index: 0, relevance_score: 0.2 },
       ] });
     });
-    try {
-      await expect(new OpenRouterRerankProvider(chosen).rank("Synthetics", ["One", "Two"], signal()))
-        .rejects.toMatchObject({ code: "configuration" });
-      await expect(createRerankProvider({ ...chosen, routerAiApiKey: "" }).rank("Synthetics", ["One", "Two"], signal()))
-        .rejects.toMatchObject({ code: "configuration" });
-      await expect(createRerankProvider(chosen).rank("Synthetics", Array(11).fill("a"), signal()))
-        .rejects.toMatchObject({ code: "request" });
-      expect(fetcher).not.toHaveBeenCalled();
-      await expect(createRerankProvider(chosen).rank("Synthetics", ["One", "Two"], signal()))
-        .resolves.toEqual([{ index: 1, relevanceScore: 0.8 }, { index: 0, relevanceScore: 0.2 }]);
-      expect(fetcher).toHaveBeenCalledOnce();
-    } finally { fetcher.mockRestore(); }
+    vi.stubGlobal("fetch", fetcher);
+    await expect(new OpenRouterRerankProvider(chosen).rank("Synthetics", ["One", "Two"], signal()))
+      .rejects.toMatchObject({ code: "configuration" });
+    await expect(createRerankProvider({ ...chosen, routerAiApiKey: "" }).rank("Synthetics", ["One", "Two"], signal()))
+      .rejects.toMatchObject({ code: "configuration" });
+    await expect(createRerankProvider(chosen).rank("Synthetics", Array(11).fill("a"), signal()))
+      .rejects.toMatchObject({ code: "request" });
+    expect(fetcher).not.toHaveBeenCalled();
+    await expect(createRerankProvider(chosen).rank("Synthetics", ["One", "Two"], signal()))
+      .resolves.toEqual([{ index: 1, relevanceScore: 0.8 }, { index: 0, relevanceScore: 0.2 }]);
+    expect(fetcher).toHaveBeenCalledOnce();
   });
 
   it("keeps upgrades disabled and keys independent", () => {

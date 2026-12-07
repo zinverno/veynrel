@@ -486,8 +486,8 @@ export class AIHubSettingTab extends PluginSettingTab {
           }), visible: () => rerank.provider === "openrouter" },
           row(["rerank.provider"], tr("@rerank.settings.providerTitle"), tr("@rerank.settings.provider"), setting => {
             setting.addDropdown(dropdown => dropdown
-              .addOption("openrouter", "OpenRouter")
-              .addOption("routerai", "RouterAI")
+              .addOption("openrouter", PROVIDER_PROFILES.openrouter.label)
+              .addOption("routerai", PROVIDER_PROFILES.routerai.label)
               .setValue(rerank.provider).onChange(async value => {
                 if ((value !== "openrouter" && value !== "routerai") || value === rerank.provider) return;
                 rerank.provider = value;
