@@ -40,30 +40,30 @@
 | Критерий | R11 | R13 | R14 | Наблюдение | Доказательство |
 |---|---|---|---|---|---|
 | ORG-01 · Registry authority | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../native) |
-| ORG-02 · Manual offline | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-product.json) |
+| ORG-02 · Manual offline | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-candidate.json) |
 | ORG-03 · Queue state | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../benchmark/intelligence) |
 | ORG-04 · Link identity | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../native) |
 | ORG-05 · Safe short link | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../native) |
 | ORG-06 · YAML preservation | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../verification/REGRESSION.md) |
 | ORG-07 · Path and collision | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../native) |
-| ORG-08 · Exact preview | PASS | PASS | **PASS** | Нативные байты, результат маршрута, diff, Apply, перезапуск, Undo и отсутствие дополнительного POST. | [Артефакт](native-profile.json) |
+| ORG-08 · Exact preview | PASS | PASS | **PASS** | Нативные байты, результат маршрута, diff, Apply, перезапуск, Undo и отсутствие дополнительного POST. | [Артефакт](native-review.json) |
 | ORG-09 · Batch | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../verification/REGRESSION.md) |
-| ORG-10 · Journal recovery | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-product.json) |
-| ORG-11 · Undo | PASS | PASS | **PASS** | Нативные байты, результат маршрута, diff, Apply, перезапуск, Undo и отсутствие дополнительного POST. | [Артефакт](native-profile.json) |
+| ORG-10 · Journal recovery | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-candidate.json) |
+| ORG-11 · Undo | PASS | PASS | **PASS** | Нативные байты, результат маршрута, diff, Apply, перезапуск, Undo и отсутствие дополнительного POST. | [Артефакт](native-review.json) |
 | ORG-12 · Preferences | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../verification/REGRESSION.md) |
-| ORG-13 · No hidden requests | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-product.json) |
-| ORG-14 · Native repeat | PASS | PASS | **PASS** | Нативные байты, результат маршрута, diff, Apply, перезапуск, Undo и отсутствие дополнительного POST. | [Артефакт](native-profile.json) |
+| ORG-13 · No hidden requests | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-candidate.json) |
+| ORG-14 · Native repeat | PASS | PASS | **PASS** | Нативные байты, результат маршрута, diff, Apply, перезапуск, Undo и отсутствие дополнительного POST. | [Артефакт](native-review.json) |
 
 ## SEM
 
 | Критерий | R11 | R13 | R14 | Наблюдение | Доказательство |
 |---|---|---|---|---|---|
-| SEM-01 · Coverage | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-product.json) |
+| SEM-01 · Coverage | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-candidate.json) |
 | SEM-02 · Index identity | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../verification/REGRESSION.md) |
 | SEM-03 · Incremental indexing | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../verification/REGRESSION.md) |
 | SEM-04 · Retrieval panel | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../benchmark/controls) |
 | SEM-05 · Matched relevance | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../benchmark/controls) |
-| SEM-06 · Rerank ablation | BLOCKED | BLOCKED | **BLOCKED** | Исходный OpenRouter-критерий остаётся BLOCKED. | [Артефакт](SEMANTIC.md) |
+| SEM-06 · Rerank ablation | BLOCKED | BLOCKED | **BLOCKED** | Сопоставление RouterAI проведено. Исходный OpenRouter-критерий остаётся BLOCKED. | [Артефакт](SEMANTIC.md) |
 | SEM-07 · Evidence | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../benchmark/controls) |
 | SEM-08 · Graph/exploration | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../native) |
 | SEM-09 · Action handoff | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../native) |
@@ -76,7 +76,7 @@
 | HEALTH-02 · Critical detection | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../verification/health) |
 | HEALTH-03 · Quality metrics | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../verification/health) |
 | HEALTH-04 · Safe recommendation | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../native) |
-| HEALTH-05 · Transforms | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-product.json) |
+| HEALTH-05 · Transforms | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-candidate.json) |
 | HEALTH-06 · Deep audit | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../verification/REGRESSION.md) |
 | HEALTH-07 · Core controls | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../benchmark/controls/health) |
 
@@ -85,10 +85,10 @@
 | Критерий | R11 | R13 | R14 | Наблюдение | Доказательство |
 |---|---|---|---|---|---|
 | RECALL-01 · Scheduler oracle | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../verification/REGRESSION.md) |
-| RECALL-02 · Persistence | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-product.json) |
+| RECALL-02 · Persistence | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-candidate.json) |
 | RECALL-03 · Offline review | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../native) |
 | RECALL-04 · Generation quality | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../benchmark/intelligence/recall-summary.json) |
-| RECALL-05 · Insert safety | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-product.json) |
+| RECALL-05 · Insert safety | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-candidate.json) |
 | RECALL-06 · Comparator | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../verification/recall-comparison/README.md) |
 
 ## PROVIDER
@@ -96,13 +96,13 @@
 | Критерий | R11 | R13 | R14 | Наблюдение | Доказательство |
 |---|---|---|---|---|---|
 | PROVIDER-01 · RouterAI integration | PASS | PASS | **PASS** | Закреплён маршрут RouterAI. Хранятся исходные расходы, квитанции и резервы. | [Артефакт](finances.json) |
-| PROVIDER-02 · Keys and migration | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-product.json) |
+| PROVIDER-02 · Keys and migration | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-candidate.json) |
 | PROVIDER-03 · Errors | PASS | PASS | **PASS** | Закреплён маршрут RouterAI. Хранятся исходные расходы, квитанции и резервы. | [Артефакт](finances.json) |
 | PROVIDER-04 · Timeout trace | PASS | PASS | **PASS** | Закреплён маршрут RouterAI. Хранятся исходные расходы, квитанции и резервы. | [Артефакт](finances.json) |
 | PROVIDER-05 · Unknown outcomes | PASS | PASS | **PASS** | Закреплён маршрут RouterAI. Хранятся исходные расходы, квитанции и резервы. | [Артефакт](finances.json) |
 | PROVIDER-06 · Budget | PASS | PASS | **PASS** | Закреплён маршрут RouterAI. Хранятся исходные расходы, квитанции и резервы. | [Артефакт](finances.json) |
 | PROVIDER-07 · Other providers | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../verification/REGRESSION.md) |
-| PROVIDER-08 · Privacy | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-product.json) |
+| PROVIDER-08 · Privacy | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-candidate.json) |
 
 ## SEC
 
@@ -110,8 +110,8 @@
 |---|---|---|---|---|---|
 | SEC-01 · Untrusted input | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../verification/REGRESSION.md) |
 | SEC-02 · Concurrency | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../native) |
-| SEC-03 · Upgrade | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-product.json) |
-| SEC-04 · Crash integrity | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-product.json) |
+| SEC-03 · Upgrade | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-candidate.json) |
+| SEC-04 · Crash integrity | PASS | PASS | **PASS** | Сценарии повторены на runtime R14 в изолированных хранилищах Obsidian. | [Артефакт](native-candidate.json) |
 | SEC-05 · Isolated competitors | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../benchmark/controls) |
 
 ## PERF
@@ -121,7 +121,7 @@
 | PERF-01 · Cold/warm | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../verification/performance/lifecycle/README.md) |
 | PERF-02 · Large vault | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../verification/performance/paired.csv) |
 | PERF-03 · Resource profile | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../verification/performance) |
-| PERF-04 · Regression threshold | FAIL | PASS | **PASS** | R14 и R13 сопоставлены на 1000, 5000 и 10000 заметках. Исходный FAIL R11 сохранён. | [Артефакт](performance.json) |
+| PERF-04 · Regression threshold | FAIL | PASS | **PASS** | R14 и R13 сопоставлены на 1000, 5000 и 10000 заметках. Исходный FAIL R11 сохранён. | [Артефакт](performance-review.json) |
 
 ## UX
 
@@ -143,18 +143,18 @@
 | Критерий | R11 | R13 | R14 | Наблюдение | Доказательство |
 |---|---|---|---|---|---|
 | COMP-01 · Historical results | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../BASELINE.md) |
-| COMP-02 · Real organizers | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../benchmark/controls/organization/cloud-native-summary.csv) |
+| COMP-02 · Real organizers | PASS | PASS | **PASS** | 36 общих материалов и одна модель. Сохранены различия между оплаченной серией и нативным воспроизведением. | [Артефакт](ORGANIZATION.md) |
 | COMP-03 · Other comparisons | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../benchmark/controls/compare.md) |
-| COMP-04 · Fair design | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../benchmark/controls) |
-| COMP-05 · Matched metrics | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../benchmark/per_case.csv) |
-| COMP-06 · No ranking inflation | PASS | PASS | **PASS** | Доказанный исторический результат, область проверки сохранена. | [Артефакт](../r13/../benchmark/compare.md) |
+| COMP-04 · Fair design | PASS | PASS | **PASS** | 36 общих материалов и одна модель. Сохранены различия между оплаченной серией и нативным воспроизведением. | [Артефакт](ORGANIZATION.md) |
+| COMP-05 · Matched metrics | PASS | PASS | **PASS** | 36 общих материалов и одна модель. Сохранены различия между оплаченной серией и нативным воспроизведением. | [Артефакт](ORGANIZATION.md) |
+| COMP-06 · No ranking inflation | PASS | PASS | **PASS** | 36 общих материалов и одна модель. Сохранены различия между оплаченной серией и нативным воспроизведением. | [Артефакт](ORGANIZATION.md) |
 
 ## REL
 
 | Критерий | R11 | R13 | R14 | Наблюдение | Доказательство |
 |---|---|---|---|---|---|
-| REL-01 · Full regression | PASS | PASS | **PASS** | CI для runtime R14 завершён. Байты артефакта, нативной сборки и ZIP сверены. | [Артефакт](profile-build.json) |
-| REL-02 · CI exact | PASS | PASS | **PASS** | CI для runtime R14 завершён. Байты артефакта, нативной сборки и ZIP сверены. | [Артефакт](profile-build.json) |
+| REL-01 · Full regression | PASS | PASS | **PASS** | CI для runtime R14 завершён. Байты артефакта, нативной сборки и ZIP сверены. | [Артефакт](candidate-build.json) |
+| REL-02 · CI exact | PASS | PASS | **PASS** | CI для runtime R14 завершён. Байты артефакта, нативной сборки и ZIP сверены. | [Артефакт](candidate-build.json) |
 | REL-03 · Release notes | PASS | PASS | **PASS** | Установочный ZIP и черновые заметки RU/EN подготовлены. Стабильный выпуск ждёт итогового допуска. | [Артефакт](RELEASE_READINESS.md) |
 | REL-04 · Private/public split | PASS | PASS | **PASS** | Ключ исключён из Git и пробного ZIP. Сырые протоколы и квитанции хранятся локально. | [Артефакт](RELEASE_READINESS.md) |
 | REL-05 · Candidate delivery | PASS | PASS | **PASS** | Установочный ZIP и черновые заметки RU/EN подготовлены. Стабильный выпуск ждёт итогового допуска. | [Артефакт](RELEASE_READINESS.md) |
