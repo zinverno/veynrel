@@ -918,7 +918,8 @@ export class ObsidianSemanticController {
         deliver(update);
       }, { once: true });
       return { ...baseline(), session: {
-        id: ++this.rerankSessionId, configured: rerankConfigured(settings), provider: settings.provider,
+        id: ++this.rerankSessionId, configured: rerankConfigured(settings),
+        ...(settings.provider === "routerai" ? { provider: settings.provider } : {}),
         refine: () => {
           if (!current()) { const update = obsolete(); request.abort(); return Promise.resolve(update); }
           if (completed) return Promise.resolve(completed);
