@@ -1,0 +1,32 @@
+{
+  "assigned": 24,
+  "responded": 24,
+  "sufficient_sources": 22,
+  "insufficient_sources": 2,
+  "source_with_accepted": 21,
+  "insufficient_correctly_empty": 1,
+  "proposed": 49,
+  "fully_accepted": 45,
+  "criterion_counts": {
+    "faithfulness": {
+      "Y": 47,
+      "N": 2
+    },
+    "atomicity": {
+      "Y": 48,
+      "N": 1
+    },
+    "answerability": {
+      "Y": 46,
+      "N": 3
+    },
+    "usefulness": {
+      "Y": 47,
+      "N": 2
+    },
+    "nonduplication": {
+      "Y": 49
+    }
+  },
+  "annotation": "Single model-based source-aware blinded reviewer; no human verification or educational trial."
+}

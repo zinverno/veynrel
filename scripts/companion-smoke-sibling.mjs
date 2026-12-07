@@ -72,7 +72,7 @@ export { validProposalDetail } from './companionSync/proposalTypes';`, resolveDi
     bundle: true, platform: 'node', format: 'esm', outfile: join(scratch, 'client.mjs'),
     plugins: [{ name: 'obsidian-transport-adapter', setup(builder) {
       builder.onResolve({ filter: /^obsidian$/ }, () => ({ path: 'obsidian', namespace: 'wire' }));
-      builder.onLoad({ filter: /.*/, namespace: 'wire' }, () => ({ contents: 'export function requestUrl() { throw Error("Use injected wire transport"); }' }));
+      builder.onLoad({ filter: /.*/, namespace: 'wire' }, () => ({ contents: 'export const getLanguage=()=>"en"; export const Platform={get isDesktopApp(){throw Error("Use injected fixture transport")}}; export function requestUrl() { throw Error("Use injected wire transport"); }' }));
     } }],
   });
   const { CompanionClient, ProposalApplication, validProposalDetail } = await import(pathToFileURL(join(scratch, 'client.mjs')));

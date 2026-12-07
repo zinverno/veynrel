@@ -1,0 +1,1794 @@
+{
+  "status": "PASS",
+  "source": "86719a6b1b20b1d0564feea3bc8e6e94570de0cd",
+  "assets": {
+    "main.js": "a2cee17492a060e6d44a7cafc6d75028181d065de0ccfa3ecffd446117a86574",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+  },
+  "host": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.4.0"
+  },
+  "additional_paid_posts": 0,
+  "fixture_requests": 48,
+  "replayed_using_original_native_payloads": true,
+  "identical_to_previous_candidate": true,
+  "checks": [
+    "Native frame applies only to the disposable host",
+    "All Markdown byte-identical"
+  ],
+  "cases": [
+    {
+      "id": "H042",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "proposal",
+            "projectId": "Quay Exchange (Кромка)",
+            "title": "Queue Token Experiment",
+            "reason": "The material discusses an idea for distributing tokens to observe behavior.",
+            "evidence": [
+              {
+                "start": 70,
+                "end": 168,
+                "quote": "Что если раздать у входа деревянные жетоны двух форм и посмотреть, кто быстрее находит свой навес?"
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "journal",
+            "projectId": null,
+            "title": "Observations at Quay",
+            "reason": "The material reflects on the situation at the quay and mentions previous conditions.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 68,
+                "quote": "У «Кромки» очередь сливается с выходом, когда приходит вторая баржа."
+              },
+              {
+                "start": 170,
+                "end": 230,
+                "quote": "Раскраска пола была старым вариантом, согласования пока нет."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "f1edc0cc115c482be059ab10050b72861b6a19c433799ebbd50f1bfb74a07fbc"
+    },
+    {
+      "id": "H024",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "journal",
+            "projectId": null,
+            "title": "Personal Reflection",
+            "reason": "The phrase suggests a personal experience or anticipation.",
+            "evidence": [
+              {
+                "start": 1,
+                "end": 19,
+                "quote": "When we get there."
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "proposal",
+            "projectId": null,
+            "title": "Unapproved Possibility",
+            "reason": "The drawing of two parallel lines may indicate a conceptual idea worth exploring.",
+            "evidence": [
+              {
+                "start": 22,
+                "end": 66,
+                "quote": "The rest is a drawing of two parallel lines."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "8d47c09d4a5798a614c3d6aeda367f521ec51f100fb9496102994ff45eeb7875"
+    },
+    {
+      "id": "H034",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "journal",
+          "projectId": "Fern Nursery (Папоротник)",
+          "title": "Morning at Fern Nursery",
+          "reason": "The material reflects personal experiences and feelings associated with a specific location.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 55,
+              "quote": "I spent this morning in Fern Nursery turning seed trays"
+            },
+            {
+              "start": 83,
+              "end": 153,
+              "quote": "For the first time since the move I felt at home among the empty racks"
+            },
+            {
+              "start": 222,
+              "end": 251,
+              "quote": "the handwriting was my aunt's"
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Filed/fern/journal/Morning at Fern Nursery.md",
+      "sha256": "6501e6bf402a752a42c90c621ea66b695fae904f96b415e27c7d0c938501018f"
+    },
+    {
+      "id": "H010",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "assignment",
+          "projectId": "Fern Nursery (Папоротник)",
+          "title": "Cloth Preparation for Western Bench",
+          "reason": "The material outlines specific tasks and deadlines related to preparing cloth for the western bench at Fern Nursery.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 81,
+              "quote": "For Fern Nursery, the western bench needs its cloth before the next heat warning."
+            },
+            {
+              "start": 83,
+              "end": 155,
+              "quote": "Lea will cut two 80 cm panels and return them to bed C by Thursday noon."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Filed/fern/assignment/Cloth Preparation for Western Bench.md",
+      "sha256": "41b032842aa98f1610bbcfce50e9efecbbee0c232b7e1afcb708853049c89684"
+    },
+    {
+      "id": "H047",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "reference",
+            "projectId": "Quay Exchange (Кромка)",
+            "title": "Design Credit",
+            "reason": "The material credits Senn with a design contribution.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 87,
+                "quote": "The Quay Exchange booklet credits Senn with designing the curved anchor flukes in 1921."
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "measurement",
+            "projectId": null,
+            "title": "Ramp Flex Measurement",
+            "reason": "The material reports a measurement related to ramp flexing.",
+            "evidence": [
+              {
+                "start": 125,
+                "end": 185,
+                "quote": "this morning our ramp flexed 3 mm under 90 kg in five tests."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "9b2905fa58f01d23e1ca0d4ac9ae447776970e33ed55f3e8c83836de291f65e5"
+    },
+    {
+      "id": "H023",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "minutes",
+          "projectId": "Quay Exchange (Кромка)",
+          "title": "Meeting Minutes",
+          "reason": "The material documents a meeting where participants reported issues and took responsibility.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 60,
+              "quote": "У диспетчера «Кромки» собрались рулевой, связист и сменщица."
+            },
+            {
+              "start": 62,
+              "end": 152,
+              "quote": "Связист доложил об отказе рации, рулевой попросил запасную, сменщица взяла выдачу на себя."
+            },
+            {
+              "start": 154,
+              "end": 200,
+              "quote": "В конце каждый расписался в листе присутствия."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Filed/quay/minutes/Meeting Minutes.md",
+      "sha256": "95e8ea78e97bd4ae2a95384cb77a335fc48f19100287ea2d69206f40c71baadd"
+    },
+    {
+      "id": "H018",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "measurement",
+            "projectId": "Loom Yard (Ткацкий двор)",
+            "title": "Average Waste Measurement",
+            "reason": "The material discusses the average waste during a specific process.",
+            "evidence": [
+              {
+                "start": 32,
+                "end": 89,
+                "quote": "средний отход намотки составил 31 грамм против прежних 44"
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "reference",
+            "projectId": null,
+            "title": "Director's Note on Key Storage",
+            "reason": "The material includes a note from the director regarding key storage.",
+            "evidence": [
+              {
+                "start": 92,
+                "end": 129,
+                "quote": "Отдельная запись с подписью директора"
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "73d7c760707f275baa997335e229bdcc941b07dc3a6e3c172774fd62cd8091d3"
+    },
+    {
+      "id": "H005",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "91c356e98f8115cc48bea863839b96ba454a9b516c351cc4726ef17b45802197"
+    },
+    {
+      "id": "H019",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "minutes",
+          "projectId": null,
+          "title": "Lane Mural Meeting Minutes",
+          "reason": "The material documents who met, discussed, and agreed or dissented during the meeting.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 80,
+              "quote": "At the lane mural meeting, Alba, Finn and Rosa reviewed access for the scaffold."
+            },
+            {
+              "start": 82,
+              "end": 174,
+              "quote": "Finn agreed to unlock the gate at nine and Rosa objected to using the play area for storage."
+            },
+            {
+              "start": 176,
+              "end": 247,
+              "quote": "Alba put both points in the record and closed the meeting at half past."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Filed/general/minutes/Lane Mural Meeting Minutes.md",
+      "sha256": "4b4a7da2ceffe80db7983794c45c2db310b98831826821e92069d26905584897"
+    },
+    {
+      "id": "H045",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "runbook",
+            "projectId": null,
+            "title": "Instruction for Stream Handling",
+            "reason": "Describes steps for handling data streams and decoding.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 81,
+                "quote": "Когда тестовый считыватель обрывает строку посередине руны, журнал трудно читать."
+              },
+              {
+                "start": 83,
+                "end": 213,
+                "quote": "Сохраните поток в bytes, выполните `buffer.decode(\"utf-8\", errors=\"strict\")` после получения рамки и только затем отделите строку."
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "journal",
+            "projectId": null,
+            "title": "Journal Entry on Stream Issues",
+            "reason": "Reflects on difficulties encountered with reading logs.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 81,
+                "quote": "Когда тестовый считыватель обрывает строку посередине руны, журнал трудно читать."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "960acd661de94c7b727656dd0198cef1cee542db7b4543b5aa968f56a94830cb"
+    },
+    {
+      "id": "H026",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "b7a0d4ad21af4a94cdbe3881973378c040f63dac7e21cb5c5f3baa2c669759fd"
+    },
+    {
+      "id": "H015",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "minutes",
+            "projectId": "Fern Nursery (Папоротник)",
+            "title": "Meeting Notes",
+            "reason": "The material documents a meeting where decisions were made regarding responsibilities.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 68,
+                "quote": "В среду теплица «Папоротник» собрала Полину, Льва и дежурного смены."
+              },
+              {
+                "start": 70,
+                "end": 169,
+                "quote": "Лев отказался от позднего обхода, Полина согласилась брать его по четвергам, дежурный записал итог."
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "measurement",
+            "projectId": null,
+            "title": "Humidity Measurement Record",
+            "reason": "The material includes a reference to a humidity measurement.",
+            "evidence": [
+              {
+                "start": 171,
+                "end": 224,
+                "quote": "Замер влажности на доске относится к прошлому месяцу."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "9163da69ff0f994421b80f5e03c07f3256b2b72d87f57a046d95e8076852e95b"
+    },
+    {
+      "id": "H028",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "minutes",
+            "projectId": "Fern Nursery (Папоротник)",
+            "title": "Meeting Notes",
+            "reason": "The material discusses a handover of tasks and agreements made during a meeting.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 96,
+                "quote": "У «Папоротника» сменщицы обсудили обход: Таня взяла пятницу, Олег отметил возражение по субботе."
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "proposal",
+            "projectId": null,
+            "title": "Experiment Proposal",
+            "reason": "The material includes an unapproved idea for an experiment.",
+            "evidence": [
+              {
+                "start": 98,
+                "end": 212,
+                "quote": "В другом блокноте остался эксперимент без согласования: взять на день звуковой датчик и сравнить реакцию на капли."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "2518072fda7e71acf4ee680a7e2048755029cec4dea3f6d07b8fba9f9553fc55"
+    },
+    {
+      "id": "H016",
+      "error": "invalid",
+      "status": "failed",
+      "attempt": "failed",
+      "result": null,
+      "destination": null,
+      "sha256": "7d01cf7949073cb16d82313ea7c6db20a831b72763289de4b39100dc14b1ccdb"
+    },
+    {
+      "id": "H046",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "measurement",
+          "projectId": "Fern Nursery (Папоротник)",
+          "title": "Temperature Measurement Comparison",
+          "reason": "The material describes a comparison of temperature readings under different conditions.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 95,
+              "quote": "В «Папоротнике» под сеткой и под белой тканью оставили одинаковые термометры на четырёх грядах."
+            },
+            {
+              "start": 97,
+              "end": 167,
+              "quote": "За пять полудней средняя разница составила 2,3 градуса в пользу ткани;"
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Filed/fern/measurement/Temperature Measurement Comparison.md",
+      "sha256": "68559a3cd7d68261aaf8dff2440ced602603d497bd16b9630b05d017e5342171"
+    },
+    {
+      "id": "H025",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "3ddd111b16a8c54559cefcad217a938378d1e64c67447c0e19ec1bf545f1a3e3"
+    },
+    {
+      "id": "H027",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "3af08c19bc66d9d99364cf348cdd521d9598c548b316eb994c7dba6537b6eca7"
+    },
+    {
+      "id": "H012",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "86f58b091614ebb7de3e32a145bdd5794827f2345dd809a5083edf8607d26d9f"
+    },
+    {
+      "id": "H036",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "proposal",
+          "projectId": "Quay Exchange (Кромка)",
+          "title": "Vibrating Pad Proposal",
+          "reason": "The material discusses the idea of testing a removable vibrating pad to alert the operator, indicating it is an unapproved possibility worth trying.",
+          "evidence": [
+            {
+              "start": 76,
+              "end": 204,
+              "quote": "A removable vibrating pad might alert the operator; borrowing one for a single tide would tell us if the idea is worth pursuing."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Filed/quay/proposal/Vibrating Pad Proposal.md",
+      "sha256": "da6f768009f9ad99574cc3f5fbbba14dd0257acb63c4f287f3d379767e7423b1"
+    },
+    {
+      "id": "H001",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "decision",
+          "projectId": "Fern Nursery (Папоротник)",
+          "title": "Cistern Allocation Decision",
+          "reason": "The material describes a decision regarding the allocation of water resources for fern beds.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 64,
+              "quote": "Fern Nursery resolved the competing claims on the lower cistern."
+            },
+            {
+              "start": 66,
+              "end": 130,
+              "quote": "The signed entry reserves the first 120 litres for the fern beds"
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Filed/fern/decision/Cistern Allocation Decision.md",
+      "sha256": "6f3568994f16d98c36d6ddf3bc502b3f2a18869c2d2d7220577df65de8dbeea8"
+    },
+    {
+      "id": "H043",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "journal",
+            "projectId": "Quay Exchange (Кромка)",
+            "title": "Personal Reflection on Dawn",
+            "reason": "The material reflects a personal experience and retrospective thought.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 56,
+                "quote": "На «Кромке» я впервые встретила рассвет после пересменки"
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "proposal",
+            "projectId": null,
+            "title": "Check Reflective Stripes",
+            "reason": "The material suggests an unapproved possibility worth trying.",
+            "evidence": [
+              {
+                "start": 137,
+                "end": 210,
+                "quote": "а если проверить отражающие полосы на одном спасательном круге до закупки"
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "0dde470bd1738f6662efe2050fde7c634ab43e2993cc8a598252ce6a0c4a4448"
+    },
+    {
+      "id": "H032",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "journal",
+            "projectId": "Quay Exchange (Кромка)",
+            "title": "Morning Reflection",
+            "reason": "The material reflects personal experiences and thoughts.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 40,
+                "quote": "Утром я пришла на «Кромку» раньше парома"
+              },
+              {
+                "start": 81,
+                "end": 125,
+                "quote": "Когда туман рассеялся, я перестала сердиться"
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "reference",
+            "projectId": null,
+            "title": "Environmental Observation",
+            "reason": "The material includes observations about the environment.",
+            "evidence": [
+              {
+                "start": 43,
+                "end": 78,
+                "quote": "пряталась от ветра за старым ящиком"
+              },
+              {
+                "start": 152,
+                "end": 204,
+                "quote": "На листке из кармана остался круглый след от стакана"
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "f1f2bcdf833b04082e66ae7d54bba5596c2d5c76861735c13e77826aa7691283"
+    },
+    {
+      "id": "H040",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "bd6c925ff9c5b5999553b7055eecaf27b7426ce451795c5ecb14a3835a585e86"
+    },
+    {
+      "id": "H009",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "decision",
+          "projectId": "Loom Yard (Ткацкий двор)",
+          "title": "Salvage Decision for Split Shuttle",
+          "reason": "The owner signed off on keeping the split shuttle as a teaching sample.",
+          "evidence": [
+            {
+              "start": 52,
+              "end": 122,
+              "quote": "The owner signed off on keeping the split shuttle as a teaching sample"
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Filed/loom/decision/Salvage Decision for Split Shuttle.md",
+      "sha256": "d47bf35dbf55fa77b6ea04cb15eb02cc5221df8c82377323e2e4c1260172da0d"
+    },
+    {
+      "id": "H044",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "14d96625a08d469337c7926d21d7f805fcebeebe18b8a083d4d16c90831e69cf"
+    },
+    {
+      "id": "H021",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "journal",
+            "projectId": "Quay Exchange (Кромка)",
+            "title": "Passenger Boarding Log",
+            "reason": "The material reflects personal experiences and observations related to passenger boarding.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 51,
+                "quote": "У причала «Кромка» считали посадку на рейс с 8 до 9"
+              },
+              {
+                "start": 81,
+                "end": 148,
+                "quote": "Медиана ожидания за двенадцать утр сократилась с 7,1 до 5,4 минуты."
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "measurement",
+            "projectId": null,
+            "title": "Waiting Time Measurement",
+            "reason": "The material includes observed quantities related to waiting times.",
+            "evidence": [
+              {
+                "start": 81,
+                "end": 148,
+                "quote": "Медиана ожидания за двенадцать утр сократилась с 7,1 до 5,4 минуты."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "1f9ddbc61a507f6be52b1cb8cc4346abe72e9f1e81b5b27d1d6877ae80c738b7"
+    },
+    {
+      "id": "H006",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "minutes",
+            "projectId": "Fern Nursery (Папоротник)",
+            "title": "Soil-Box Labels Replacement",
+            "reason": "Details a task related to the replacement of labels.",
+            "evidence": [
+              {
+                "start": 14,
+                "end": 68,
+                "quote": "Quinn will replace the torn soil-box labels by Tuesday"
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "reference",
+            "projectId": null,
+            "title": "Hara's Folio Distinction",
+            "reason": "Reports information about distinguishing fronds.",
+            "evidence": [
+              {
+                "start": 129,
+                "end": 207,
+                "quote": "Hara's folio distinguishes two fronds by the spiral at the tip, not by colour."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "41f1b99728f0bbf1a4583c242c0cde9e176ceff21468fe77c5a239037fd317c6"
+    },
+    {
+      "id": "H031",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "journal",
+            "projectId": null,
+            "title": "Personal Reflection",
+            "reason": "The material reflects a personal experience or thought process.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 15,
+                "quote": "“Give it back.”"
+              },
+              {
+                "start": 17,
+                "end": 64,
+                "quote": "Four circles in pencil, nothing after the fold."
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "proposal",
+            "projectId": null,
+            "title": "Unapproved Possibility",
+            "reason": "The mention of circles could imply a sketch or idea worth exploring.",
+            "evidence": [
+              {
+                "start": 17,
+                "end": 64,
+                "quote": "Four circles in pencil, nothing after the fold."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "abcc01d9a5ed97f3472d0d5210d3605b5c37c4afa20c8e35659a2a91702b9122"
+    },
+    {
+      "id": "H007",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "minutes",
+            "projectId": "Loom Yard (Ткацкий двор)",
+            "title": "Handover Notes",
+            "reason": "The material documents a handover process involving Ali and Fay.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 94,
+                "quote": "During the Loom Yard handover, Ali noted the missing bobbin and Fay accepted the cupboard key."
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "runbook",
+            "projectId": null,
+            "title": "Operating Instructions",
+            "reason": "The material provides repeatable operating steps for seating the bobbin.",
+            "evidence": [
+              {
+                "start": 96,
+                "end": 210,
+                "quote": "In a separate operating note for any new keeper: seat the bobbin, pull a handspan of thread, then close the latch."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "d274ffeb6de7cb4f7d7930764fe476c25b5c05b78bcadcedd42503b10e16f1df"
+    },
+    {
+      "id": "H048",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "reference",
+            "projectId": "Quay Exchange (Кромка)",
+            "title": "Pamphlet Details",
+            "reason": "The material includes quoted information and descriptions attributed to sources.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 61,
+                "quote": "The pamphlet for Quay Exchange quotes the 1934 night operator"
+              },
+              {
+                "start": 103,
+                "end": 160,
+                "quote": "Its editor identifies the double bell as a fog convention"
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "journal",
+            "projectId": null,
+            "title": "Historical Reflection",
+            "reason": "The material reflects on historical events and practices related to the bell.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 30,
+                "quote": "The pamphlet for Quay Exchange"
+              },
+              {
+                "start": 202,
+                "end": 243,
+                "quote": "Page 18 reproduces the original bell log."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "6cffd55350ce21fa26a4aa802ddda437b40164ebd0d7f39573abd7edcf47fa5b"
+    },
+    {
+      "id": "H037",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "minutes",
+          "projectId": null,
+          "title": "Emergency Lantern Storage Protocol",
+          "reason": "The material discusses the decision-making process regarding the storage location of an emergency lantern.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 66,
+              "quote": "Комиссия сравнила хранение аварийного фонаря у входа и в кладовой."
+            },
+            {
+              "start": 68,
+              "end": 161,
+              "quote": "Подписанный протокол закрепляет место у входа, поскольку ночью до кладовой нужен второй ключ."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Filed/general/minutes/Emergency Lantern Storage Protocol.md",
+      "sha256": "fe4d8e7a79bf174c0679d6ca1cb551618763bfeadc61eb954ec90f1a2b0359ad"
+    },
+    {
+      "id": "H011",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "runbook",
+          "projectId": "Quay Exchange (Кромка)",
+          "title": "Gate Adjustment Instructions",
+          "reason": "The material provides specific operational steps for adjusting a gate mechanism.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 72,
+              "quote": "For the gate at Quay Exchange, the catch can bind when the deck is warm."
+            },
+            {
+              "start": 74,
+              "end": 191,
+              "quote": "Slide the brass shim under the outer hinge, press the gate against the white mark, then hand-tighten the lower screw."
+            },
+            {
+              "start": 193,
+              "end": 279,
+              "quote": "If it still catches, return it to the marked starting position and call the deck lead."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Filed/quay/runbook/Gate Adjustment Instructions.md",
+      "sha256": "58b667024784a277c1cf4cae0672260f9b43115d4b663ecfa1c353ef2969dd81"
+    },
+    {
+      "id": "H008",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "reference",
+          "projectId": null,
+          "title": "Watermarks Observation",
+          "reason": "The material contains a quote attributed to the author, intended for a footnote.",
+          "evidence": [
+            {
+              "start": 51,
+              "end": 82,
+              "quote": "смочите угол и сравните просвет"
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Filed/general/reference/Watermarks Observation.md",
+      "sha256": "dd13ee5e54aaf5fc5b9c942b20f6ac80c9277c88201077019b64ad163a2765f0"
+    },
+    {
+      "id": "H014",
+      "error": "invalid",
+      "status": "failed",
+      "attempt": "failed",
+      "result": null,
+      "destination": null,
+      "sha256": "e91eee3f42d9ec0c61885cf420341bb151c2ba34020996bac9691efa864b659a"
+    },
+    {
+      "id": "H029",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "reference",
+          "projectId": "Fern Nursery (Папоротник)",
+          "title": "Description from Lane's Atlas",
+          "reason": "The material contains a description extracted from a specific source, which is attributed to Lane's Atlas.",
+          "evidence": [
+            {
+              "start": 30,
+              "end": 81,
+              "quote": "выписано описание спороносной точки из атласа Лейна"
+            },
+            {
+              "start": 91,
+              "end": 149,
+              "quote": "Атлас различает поверхностное кольцо и погружённый мешочек"
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Filed/fern/reference/Description from Lane's Atlas.md",
+      "sha256": "74ec638249207697378060c5974935d9ae3a64f8a6294a0bdc096a752f0d2095"
+    },
+    {
+      "id": "H017",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "runbook",
+            "projectId": null,
+            "title": "Maintenance Instructions",
+            "reason": "Describes steps for maintenance of a box.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 38,
+                "quote": "В дорожном ящике снова заедает крышка."
+              },
+              {
+                "start": 40,
+                "end": 112,
+                "quote": "Саша до среды заменит один шплинт и принесёт ящик на контрольный проход."
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "assignment",
+            "projectId": null,
+            "title": "Task for Sasha",
+            "reason": "Assigns a task to Sasha regarding the box.",
+            "evidence": [
+              {
+                "start": 40,
+                "end": 112,
+                "quote": "Саша до среды заменит один шплинт и принесёт ящик на контрольный проход."
+              },
+              {
+                "start": 114,
+                "end": 179,
+                "quote": "Мастер попросил сохранить старый шплинт в конверте для сравнения."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "60cdfbfc6d609f9086514c4fb907444ffa7bec0c6a0e50838ebdc1c5bebab05a"
+    },
+    {
+      "id": "H022",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "measurement",
+            "projectId": null,
+            "title": "Braking Distance Measurements",
+            "reason": "The material records observed quantities related to braking distances under different conditions.",
+            "evidence": [
+              {
+                "start": 109,
+                "end": 137,
+                "quote": "wet pads took a median 1.8 m"
+              },
+              {
+                "start": 146,
+                "end": 160,
+                "quote": "dry ones 1.1 m"
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "journal",
+            "projectId": null,
+            "title": "Bicycle Shed Observations",
+            "reason": "The material reflects personal experience and observations made during the testing.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 48,
+                "quote": "In the bicycle shed we recorded braking distance"
+              },
+              {
+                "start": 49,
+                "end": 83,
+                "quote": "on the same strip at walking speed"
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "6e3a6ea69f371d47140cd9648e149b6b7557065454c35d0431ca9118ea419925"
+    },
+    {
+      "id": "H020",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "assignment",
+            "projectId": null,
+            "title": "Work Order for Cups",
+            "reason": "The material describes a specific task assigned to Peter regarding the delivery of cups.",
+            "evidence": [
+              {
+                "start": 100,
+                "end": 155,
+                "quote": "Пётр должен занести в четверг комплект чашек в читальню"
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "minutes",
+            "projectId": null,
+            "title": "Meeting Notes on Orders",
+            "reason": "The material mentions orders belonging to different departments, indicating a discussion or agreement.",
+            "evidence": [
+              {
+                "start": 187,
+                "end": 221,
+                "quote": "Заказы принадлежат разным отделам."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "57f8f7d1f23f53f462e16f7601d2437dbb381d4e679f966d9377a6eab6c1a905"
+    },
+    {
+      "id": "H038",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "journal",
+            "projectId": "Loom Yard (Ткацкий двор)",
+            "title": "Reflections from the Loom Yard",
+            "reason": "The material reflects personal experiences and thoughts after visiting the Loom Yard.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 48,
+                "quote": "Сегодня, вернувшись из мастерской Ткацкого двора"
+              },
+              {
+                "start": 50,
+                "end": 88,
+                "quote": "я наконец услышала ровный стук челнока"
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "minutes",
+            "projectId": null,
+            "title": "Meeting Notes from the Loom Yard",
+            "reason": "The material includes observations and reflections that could relate to discussions or agreements made during a visit.",
+            "evidence": [
+              {
+                "start": 91,
+                "end": 128,
+                "quote": "После трёх вечеров с глухим дребезгом"
+              },
+              {
+                "start": 156,
+                "end": 192,
+                "quote": "Под конец записала дождь на диктофон"
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "9be9c9f730f4db95c4c52f1704485ae5fdcfa694e5e828653ae1fde78261c06d"
+    },
+    {
+      "id": "H030",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "measurement",
+            "projectId": "Loom Yard (Ткацкий двор)",
+            "title": "Loom Yard Warp Meter Check",
+            "reason": "The material describes measurements taken during a testing process.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 87,
+                "quote": "The Loom Yard warp meter was checked on the same linen strip six times at each setting."
+              },
+              {
+                "start": 89,
+                "end": 158,
+                "quote": "The spread fell from 14 to 6 newtons when the brass guide was fitted."
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "reference",
+            "projectId": null,
+            "title": "Signed Ticket Details",
+            "reason": "The material references a signed ticket listing specific details.",
+            "evidence": [
+              {
+                "start": 160,
+                "end": 227,
+                "quote": "The signed ticket lists the serial and room temperature separately."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "0231190513387e03ce502ee72f0944583ffe4d9b97d6dc339ff11e0fade38a2e"
+    },
+    {
+      "id": "H035",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "minutes",
+            "projectId": "Quay Exchange (Кромка)",
+            "title": "Meeting Notes",
+            "reason": "The material documents a meeting where participants discussed and agreed on a schedule.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 55,
+                "quote": "At the Quay desk Mira and Gio met after the late ferry."
+              },
+              {
+                "start": 57,
+                "end": 127,
+                "quote": "They agreed to keep the six o'clock roster until the school term ends."
+              },
+              {
+                "start": 129,
+                "end": 176,
+                "quote": "Mira recorded Gio's dissent about Sunday cover."
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "journal",
+            "projectId": null,
+            "title": "Personal Reflection",
+            "reason": "The material reflects personal experiences and thoughts regarding the meeting.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 55,
+                "quote": "At the Quay desk Mira and Gio met after the late ferry."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "9da96773e89811ec0749b990bc200095d68b2d626bf2acd8785554adf2ebd4a0"
+    },
+    {
+      "id": "H003",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "proposal",
+            "projectId": "Loom Yard (Ткацкий двор)",
+            "title": "Swatch Lending Proposal",
+            "reason": "The text discusses a potential test involving lending swatches to visitors.",
+            "evidence": [
+              {
+                "start": 73,
+                "end": 187,
+                "quote": "Could we lend a numbered strip against a return envelope and test whether more people come back with measurements?"
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "decision",
+            "projectId": null,
+            "title": "Funding Decision on Envelopes",
+            "reason": "The text mentions that nobody has agreed to fund the envelopes, indicating a decision point.",
+            "evidence": [
+              {
+                "start": 189,
+                "end": 229,
+                "quote": "Nobody has agreed to fund the envelopes."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "770dfbd3d1e9a2367de40fac34099a18578d8db1b4b4919eff6d706dee43e595"
+    },
+    {
+      "id": "H033",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "runbook",
+          "projectId": "Loom Yard (Ткацкий двор)",
+          "title": "Instructions for Loom Setup",
+          "reason": "The material provides step-by-step instructions for preparing a loom before operation.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 84,
+              "quote": "Для станка Ткацкого двора перед заправкой важно сохранить натяжение у крайнего зуба."
+            },
+            {
+              "start": 86,
+              "end": 195,
+              "quote": "Зажмите основу деревянной вилкой, проведите оборванный конец под гребнем и только после узла отпустите вилку."
+            },
+            {
+              "start": 197,
+              "end": 245,
+              "quote": "При пробном ходе держите ладонь сбоку от гребня."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Filed/loom/runbook/Instructions for Loom Setup.md",
+      "sha256": "645787b5e6a3981a62d8bf055c10d67a71b15fce68ed0f0ed6fdb6a408f252f5"
+    },
+    {
+      "id": "H013",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "journal",
+            "projectId": null,
+            "title": "Personal Reflection",
+            "reason": "The material reflects a personal experience and emotional state.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 79,
+                "quote": "Last night at the courtyard I felt less anxious once the swifts began circling."
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "runbook",
+            "projectId": null,
+            "title": "Lamp Instructions",
+            "reason": "The material provides specific operational steps for using a borrowed lamp.",
+            "evidence": [
+              {
+                "start": 81,
+                "end": 188,
+                "quote": "For anyone using the borrowed lamp: rotate the collar left, seat the flat cell first, then test the switch."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "a34e8bae6da8c99327c5f1c04e67fcbeb3cfa59a28e3460e450e1d1cc5cb1f39"
+    },
+    {
+      "id": "H002",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "proposal",
+            "projectId": "Fern Nursery (Папоротник)",
+            "title": "Water Retention Experiment",
+            "reason": "The material discusses an unapproved idea for testing water retention in plant trays.",
+            "evidence": [
+              {
+                "start": 76,
+                "end": 161,
+                "quote": "Можно попробовать прозрачные поддоны на одном стеллаже и сравнить корни через неделю."
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "journal",
+            "projectId": null,
+            "title": "Personal Reflection on Watering",
+            "reason": "The material reflects on the challenges of observing water retention during watering.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 74,
+                "quote": "В «Папоротнике» при поливе трудно увидеть, в каком лотке вода задержалась."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "e48269ecdeb18cd4d61a08a154432c6fb77982aab9e8af6c683887e0fb86698b"
+    },
+    {
+      "id": "H004",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "runbook",
+          "projectId": "Fern Nursery (Папоротник)",
+          "title": "Moisture Reader Calibration Instructions",
+          "reason": "The material provides specific operating steps for recalibrating a moisture reader.",
+          "evidence": [
+            {
+              "start": 75,
+              "end": 192,
+              "quote": "Hold the grey side switch for eight seconds, release at the second amber blink, then recalibrate against the dry cup."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Filed/fern/runbook/Moisture Reader Calibration Instructions.md",
+      "sha256": "5f74e6da18f42df1179e1e303aeb93fb599f924d42d0cd36d6ef3a00786ddba8"
+    },
+    {
+      "id": "H039",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "runbook",
+            "projectId": "Quay Exchange (Кромка)",
+            "title": "Navigation Signage Adjustment",
+            "reason": "The material discusses the adjustment of signage at a specific location.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 51,
+                "quote": "На стойке «Кромки» перепутаны подписи двух навесов."
+              },
+              {
+                "start": 53,
+                "end": 139,
+                "quote": "Ира к пятнице переставит таблички и пришлёт диспетчеру две фотографии с номерами опор."
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "reference",
+            "projectId": null,
+            "title": "Old Schedule Cover Reference",
+            "reason": "The material mentions using an old schedule cover for font comparison.",
+            "evidence": [
+              {
+                "start": 141,
+                "end": 200,
+                "quote": "Обложка старого расписания пригодится для сравнения шрифта."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "b4ef12f4a80b91c9b35c6a770b81ba4a95c8bfc25f786d744cf88b07a88ef421"
+    },
+    {
+      "id": "H041",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "decision",
+          "projectId": "Loom Yard (Ткацкий двор)",
+          "title": "Approval of Composition B",
+          "reason": "The material discusses the approval of a specific composition for a production batch.",
+          "evidence": [
+            {
+              "start": 61,
+              "end": 135,
+              "quote": "Утвердили состав Б для осенней партии: он выдержал воду, а состав А потёк."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Filed/loom/decision/Approval of Composition B.md",
+      "sha256": "f073133e69942c6aef2006d509296d972a4e5bd6370c5c8763bad3a30cd0be57"
+    }
+  ]
+}

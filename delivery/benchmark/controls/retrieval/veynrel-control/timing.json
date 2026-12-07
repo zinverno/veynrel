@@ -1,0 +1,8 @@
+{
+  "index_ms": 23468.40000000596,
+  "queries": 48,
+  "median_ms": 193.0,
+  "p95_ms": 481,
+  "raw_sha256": "49f48b0f7cf3dbb9b9cf27912580ea3c5e5b73ffb3f7b7177a9df349ce53e399",
+  "notes": "Measured machine elapsed time at captured settings; index and query separate. Concurrent other runs were possible."
+}

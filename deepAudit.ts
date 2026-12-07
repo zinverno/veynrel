@@ -1,3 +1,4 @@
+import { protectedMarkdownContent } from "./utils/protectedMarkdown";
 import { stageMessages } from "./instructions/stageMessages";
 import { registryFor } from "./instructions/registry";
 import { systemWith, type Workflow } from "./instructions/catalog";
@@ -5,6 +6,7 @@ import { SINGLE_NOTE_PROMPT } from "./instructions/singlePrompt";
 import { t as tr, currentLanguage } from "./i18n";
 import {
   App,
+  MarkdownView,
   TFile,
   Notice,
   Modal,
@@ -15,7 +17,7 @@ import { AIHubSettings } from "./settings";
 import { callOpenRouter } from "./api";
 import { NoteIndexManager, NoteRecord } from "./noteIndex";
 import { MAX_TOKENS_BATCH, MAX_TOKENS_AUDIT } from "./constants";
-import { collectDeepAuditFiles } from "./deep/deepScope";
+import { collectDeepAuditFiles, isDeepAuditFile } from "./deep/deepScope";
 import { validateDeepMapSummaries } from "./deep/mapValidation";
 import type { DeepQualitySummary } from "./deep/mapValidation";
 
@@ -193,6 +195,36 @@ export async function withRetry<T>(
   throw lastErr;
 }
 
+interface AuditSource {
+  file: TFile;
+  path: string;
+  mtime: number;
+  size: number;
+}
+
+interface AuditBatch {
+  index: number;
+  sources: AuditSource[];
+}
+
+function captureAuditSource(file: TFile): AuditSource {
+  return { file, path: file.path, mtime: file.stat.mtime, size: file.stat.size };
+}
+
+function auditSourceCurrent(app: App, source: AuditSource): boolean {
+  const { file, path } = source;
+  if (file.extension.toLowerCase() !== "md" || file.path !== path || file.stat.mtime !== source.mtime || file.stat.size !== source.size ||
+      app.vault.getFileByPath(path) !== file || !isDeepAuditFile(app, file)) return false;
+  return !app.workspace.getLeavesOfType("markdown").some(({view}) =>
+    view instanceof MarkdownView && view.file === file && view.editor && protectedMarkdownContent(view.editor.getValue()));
+}
+
+async function auditText(app: App, source: AuditSource): Promise<string | undefined> {
+  if (!auditSourceCurrent(app, source)) return;
+  const text = await app.vault.read(source.file);
+  return auditSourceCurrent(app, source) && !protectedMarkdownContent(text) ? text : undefined;
+}
+
 // === ОСНОВНОЙ КЛАСС ===
 export class DeepAuditEngine {
   private config: DeepAuditConfig;
@@ -203,6 +235,21 @@ export class DeepAuditEngine {
     total: number,
     detail?: string,
   ) => void;
+
+  private readonly mappedSources = new Set<AuditSource>();
+  private async checkDerivedScope() {
+    for (const source of this.mappedSources) {
+      if (this.signal.aborted || await auditText(this.app, source) === undefined) {
+        this.abort();
+        throw new DOMException(tr("Отменено пользователем"), "AbortError");
+      }
+    }
+    if ([...this.mappedSources].some(source => !auditSourceCurrent(this.app, source))) {
+      this.abort();
+      throw new DOMException(tr("Отменено пользователем"), "AbortError");
+    }
+    this.checkPrompts();
+  }
 
   private readonly prompts = (["deep-map", "deep-cluster", "deep-merge", "deep-final"] as Workflow[]).map(id => registryFor(this.app)?.ticket(id));
   private checkPrompts(): void {
@@ -243,6 +290,7 @@ export class DeepAuditEngine {
 
   // === ГЛАВНЫЙ МЕТОД ===
   async run(): Promise<FinalAuditReport> {
+    this.mappedSources.clear();
     const startTime = Date.now();
 
     // 1. Отбираем файлы
@@ -266,7 +314,7 @@ export class DeepAuditEngine {
 
     const allSummaries = mapResults.flatMap((b) => b.files);
     const failedCount =
-      batches.length * this.config.batchSize - allSummaries.length;
+      batches.reduce((count, batch) => count + batch.sources.length, 0) - allSummaries.length;
 
     if (allSummaries.length === 0) {
       throw new Error(tr("Не удалось проанализировать ни одного файла"));
@@ -314,25 +362,35 @@ export class DeepAuditEngine {
     return collectDeepAuditFiles(this.app);
   }
 
-  // === 2. Формирование батчей ===
-  private async buildBatches(
-    files: TFile[],
-  ): Promise<Array<{ index: number; payload: string; files: TFile[] }>> {
-    const batches: Array<{ index: number; payload: string; files: TFile[] }> =
-      [];
-    let currentBatch: TFile[] = [];
-    let currentPayload = "";
+  private fileBlock(file: TFile, content: string): string {
+    const tags = (this.app.metadataCache.getFileCache(file)?.tags ?? [])
+      .map(tag => tag.tag).filter(tag => content.includes(tag)).join(", ");
+    const truncated = smartTruncate(content, this.config.maxFileChars);
+    return `
+=== FILE ===
+PATH: ${file.path}
+BASENAME: ${file.basename}
+EXISTING_TAGS: ${tags}
+CONTENT:
+${truncated}
+=== END FILE ===
+`;
+  }
+
+  private async buildBatches(files: TFile[]): Promise<AuditBatch[]> {
+    const batches: AuditBatch[] = [];
+    let currentBatch: AuditSource[] = [];
+    let currentLength = 0;
     let batchIndex = 0;
 
     const flush = () => {
       if (currentBatch.length === 0) return;
       batches.push({
         index: batchIndex++,
-        payload: currentPayload,
-        files: currentBatch,
+        sources: currentBatch,
       });
       currentBatch = [];
-      currentPayload = "";
+      currentLength = 0;
     };
 
     for (let i = 0; i < files.length; i++) {
@@ -357,30 +415,22 @@ export class DeepAuditEngine {
         continue;
       }
 
-      let content: string;
-      try {
-        content = await this.app.vault.cachedRead(file);
-      } catch {
-        continue;
-      }
-
-      const cache = this.app.metadataCache.getFileCache(file);
-      const existingTags = (cache?.tags ?? []).map((t) => t.tag).join(", ");
-      const truncated = smartTruncate(content, this.config.maxFileChars);
-
-      const fileBlock = `\n=== FILE ===\nPATH: ${file.path}\nBASENAME: ${file.basename}\nEXISTING_TAGS: ${existingTags}\nCONTENT:\n${truncated}\n=== END FILE ===\n`;
+      const source = captureAuditSource(file);
+      const content = await auditText(this.app, source).catch(() => undefined);
+      if (content === undefined) continue;
+      const length = this.fileBlock(file, content).length;
 
       // Если добавление файла превысит лимит — сбрасываем батч
       if (
         currentBatch.length >= this.config.batchSize ||
-        (currentPayload.length + fileBlock.length > this.config.maxBatchChars &&
+        (currentLength + length > this.config.maxBatchChars &&
           currentBatch.length > 0)
       ) {
         flush();
       }
 
-      currentBatch.push(file);
-      currentPayload += fileBlock;
+      currentBatch.push(source);
+      currentLength += length;
 
       // Каждые N файлов уступаем UI-треду
       if (i % 20 === 0) await new Promise((r) => window.setTimeout(r, 1));
@@ -393,7 +443,7 @@ export class DeepAuditEngine {
 
   // === 3. MAP-фаза с параллелизмом ===
   private async runMapPhase(
-    batches: Array<{ index: number; payload: string; files: TFile[] }>,
+    batches: AuditBatch[],
     strict?: { language: "en" | "ru" },
   ): Promise<BatchSummary[]> {
     const results: BatchSummary[] = new Array<BatchSummary>(batches.length);
@@ -458,16 +508,27 @@ export class DeepAuditEngine {
     return results.filter((r): r is BatchSummary => !!r);
   }
 
-  private async analyzeBatch(batch: {
-    index: number;
-    payload: string;
-    files: TFile[];
-  }, strict?: { language: "en" | "ru" }): Promise<BatchSummary> {
-    const user = stageMessages.map(batch.payload,batch.files.length,strict?.language);
-
+  private async analyzeBatch(batch: AuditBatch, strict?: { language: "en" | "ru" }): Promise<BatchSummary> {
     this.checkPrompts();
     const ticket=this.prompts.find(p=>p?.id==="deep-map");
-    const instruction=await ticket?.resolve();this.checkPrompts();
+    const instruction=await ticket?.resolve();
+    // Read after any queued batch or custom prompt wait. Never send a prebuilt body from a prior snapshot.
+    const prepared: { source: AuditSource; block: string; wordCount: number }[] = [];
+    let length = 0;
+    for (const source of batch.sources) {
+      const current = await auditText(this.app, source).catch(() => undefined);
+      if (current === undefined) continue;
+      const block = this.fileBlock(source.file, current);
+      if (prepared.length && length + block.length > this.config.maxBatchChars) continue;
+      prepared.push({ source, block, wordCount: this.index ? current.split(/\s+/u).filter(Boolean).length : 0 });
+      length += block.length;
+    }
+    const current = prepared.filter(({source}) => auditSourceCurrent(this.app, source));
+    const sources = current.map(row => row.source);
+    if (!sources.length) return { files: [], batchIndex: batch.index, complete: false };
+    const files = sources.map(source => source.file);
+    const user = stageMessages.map(current.map(row => row.block).join(""), files.length, strict?.language);
+    this.checkPrompts();
     const response = await callOpenRouter(
       this.settings,
       systemWith("deep-map",strict ? tr("@map_sys", undefined, strict.language) : MAP_SYSTEM_PROMPT(),instruction),
@@ -476,6 +537,11 @@ export class DeepAuditEngine {
     );
     this.checkPrompts();
 
+    // A summary may contain information from more than one file in the same model input.
+    for (const source of sources) {
+      if (await auditText(this.app, source) === undefined) return { files: [], batchIndex: batch.index, complete: false };
+    }
+    for (const source of sources) this.mappedSources.add(source);
     let parsed: FileSummary[];
     try {
       parsed = extractJSON<FileSummary[]>(response);
@@ -487,17 +553,18 @@ export class DeepAuditEngine {
     }
 
     if (strict) {
-      const result = validateDeepMapSummaries(parsed, batch.files.map((file) => file.path));
+      const result = validateDeepMapSummaries(parsed, files.map((file) => file.path));
       // Only classification is needed. Discard every generated summary field at this boundary.
       return { batchIndex: batch.index, complete: result.complete, files: result.summaries.map((summary) => ({
         ...summary, basename: "", topics: [], keyIdeas: "", entities: [], suggestedTags: [], suggestedLinks: [], orphan: false,
       })) };
     }
 
+    parsed = parsed.filter(summary => sources.some(source => source.path === summary.path));
     // Дополняем информацией о сиротах
     const resolvedLinks = this.app.metadataCache.resolvedLinks;
     for (const s of parsed) {
-      const f = batch.files.find((x) => x.path === s.path);
+      const f = files.find((x) => x.path === s.path);
       if (!f) continue;
       const cache = this.app.metadataCache.getFileCache(f);
       const outLinks = cache?.links?.length ?? 0;
@@ -509,21 +576,18 @@ export class DeepAuditEngine {
     // Сохраняем результаты в индекс
     if (this.index) {
       for (const s of parsed) {
-        const f = batch.files.find((x) => x.path === s.path);
-        if (!f) continue;
-        const wc = (await this.app.vault.cachedRead(f).catch(() => ""))
-          .split(/\s+/)
-          .filter(Boolean).length;
+        const row = current.find(({source}) => source.path === s.path);
+        if (!row) continue;
         this.checkPrompts();
         this.index.set(s.path, {
-          mtime: f.stat.mtime,
+          mtime: row.source.mtime,
           analyzedAt: Date.now(),
           mainIdea: s.keyIdeas ?? "",
           keyPoints: s.topics ?? [],
           entities: s.entities ?? [],
           quality: s.quality ?? "draft",
           suggestedTags: s.suggestedTags ?? [],
-          wordCount: wc,
+          wordCount: row.wordCount,
           topics: s.topics,
           suggestedLinks: s.suggestedLinks,
           orphan: s.orphan,
@@ -652,6 +716,7 @@ export class DeepAuditEngine {
     this.checkPrompts();
     const ticket=this.prompts.find(p=>p?.id==="deep-cluster");
     const instruction=await ticket?.resolve();this.checkPrompts();
+    await this.checkDerivedScope();
     const response = await callOpenRouter(
       this.settings,
       systemWith("deep-cluster",REDUCE_CLUSTER_PROMPT(),instruction),
@@ -686,6 +751,7 @@ export class DeepAuditEngine {
     this.checkPrompts();
     const ticket=this.prompts.find(p=>p?.id==="deep-merge");
     const instruction=await ticket?.resolve();this.checkPrompts();
+    await this.checkDerivedScope();
     const response = await callOpenRouter(
       this.settings,
       systemWith("deep-merge",REDUCE_CLUSTER_PROMPT(),instruction),
@@ -730,6 +796,7 @@ export class DeepAuditEngine {
     this.checkPrompts();
     const ticket=this.prompts.find(p=>p?.id==="deep-final");
     const instruction=await ticket?.resolve();this.checkPrompts();
+    await this.checkDerivedScope();
     const response = await callOpenRouter(
       this.settings,
       systemWith("deep-final",FINAL_INSIGHTS_PROMPT(),instruction),
@@ -981,6 +1048,11 @@ export class SingleAuditEngine {
           this.signal,
         );
         this.checkPrompts();
+        if (!record) {
+          skipped++;
+          this.onProgress?.(i + 1, files.length, file.basename, "skipped");
+          continue;
+        }
         this.index.set(file.path, record);
         this.checkPrompts();
       await this.index.save();
@@ -1023,15 +1095,21 @@ export class SingleAuditEngine {
     };
   }
 
-  private async analyzeFile(file: TFile): Promise<NoteRecord> {
-    let content = await this.app.vault.read(file);
-    const wordCount = content.trim().split(/\s+/).filter(Boolean).length;
+  private async analyzeFile(file: TFile): Promise<NoteRecord | undefined> {
+    const source = captureAuditSource(file);
+    this.checkPrompts();
+    const ticket=this.prompts.find(p=>p?.id==="deep-single");
+    const instruction=await ticket?.resolve();
+    const fullContent = await auditText(this.app, source);
+    if (fullContent === undefined) return;
+    this.checkPrompts();
+    const wordCount = fullContent.trim().split(/\s+/).filter(Boolean).length;
 
     // Умная обрезка с бо́льшим лимитом чем в batch
-    content = smartTruncate(content, this.config.maxFileChars);
+    const content = smartTruncate(fullContent, this.config.maxFileChars);
 
     const cache = this.app.metadataCache.getFileCache(file);
-    const existingTags = (cache?.tags ?? []).map((t) => t.tag).join(", ");
+    const existingTags = (cache?.tags ?? []).map((t) => t.tag).filter(tag => fullContent.includes(tag)).join(", ");
     const outLinks = cache?.links?.length ?? 0;
     const resolvedLinks = this.app.metadataCache.resolvedLinks;
     const inLinks = Object.values(resolvedLinks).filter(
@@ -1041,8 +1119,6 @@ export class SingleAuditEngine {
     const user = stageMessages.single(file.path,existingTags || tr(tr("нет")),outLinks,inLinks,content);
 
     this.checkPrompts();
-    const ticket=this.prompts.find(p=>p?.id==="deep-single");
-    const instruction=await ticket?.resolve();this.checkPrompts();
     const response = await callOpenRouter(
       this.settings,
       systemWith("deep-single",SINGLE_NOTE_PROMPT,instruction),
@@ -1051,6 +1127,7 @@ export class SingleAuditEngine {
     );
     this.checkPrompts();
 
+    if (await auditText(this.app, source) === undefined) return;
     let parsed: Partial<NoteRecord> = {};
     try {
       parsed = extractJSON<Partial<NoteRecord>>(response);

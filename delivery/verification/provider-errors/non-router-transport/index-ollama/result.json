@@ -1,0 +1,29 @@
+{
+  "sha256": "fea4818e7bd82dba53ab5df1ef3217d1868d1ccd5de0207a3e8f69b697ec7324",
+  "cold": {
+    "layoutMs": 19758.938706999998,
+    "pluginReadyMs": 20440.907718
+  },
+  "warm": [],
+  "httpRequests": [],
+  "trustPrompt": true,
+  "arms": [
+    {
+      "provider": "ollama",
+      "path": "native indexVault on one synthetic source",
+      "received": true,
+      "status": {
+        "kind": "ready",
+        "vectorCount": 1,
+        "vectorGeneration": 1,
+        "dimensions": 3,
+        "providerLabel": "Ollama",
+        "model": "test/fixture",
+        "provider": "ollama",
+        "configurationRevision": 0,
+        "runtimeRevision": 1
+      }
+    }
+  ],
+  "complete": true
+}

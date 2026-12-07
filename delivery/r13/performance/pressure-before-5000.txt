@@ -1,0 +1,3 @@
+some avg10=1.04 avg60=0.42 avg300=0.20 total=1573843492
+some avg10=0.62 avg60=0.61 avg300=0.58 total=1224179988
+some avg10=0.91 avg60=0.69 avg300=0.57 total=2009404556

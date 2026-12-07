@@ -1,0 +1,27 @@
+{
+  "previousDescribedReserve": "37.262590719040",
+  "confirmedR14": "7.0617091196817297634",
+  "openR14Reserve": "6.8560413063168",
+  "intents": 422,
+  "settled": 418,
+  "unknown": 4,
+  "stage": {
+    "calibration": {
+      "confirmed": "0.016199133587",
+      "openReserve": "0.2131066748928"
+    },
+    "development": {
+      "confirmed": "3.13661336490050640",
+      "openReserve": "6.642934631424"
+    },
+    "acceptance": {
+      "confirmed": "3.719685971665023361",
+      "openReserve": "0"
+    },
+    "rerank": {
+      "confirmed": "0.1892106495292000024",
+      "openReserve": "0"
+    }
+  },
+  "retriedPaidSlots": 0
+}

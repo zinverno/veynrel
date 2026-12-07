@@ -1,3 +1,4 @@
+import "../tests/protectedMarkdownFixture";
 import {afterEach,describe,expect,it,vi} from "vitest";
 vi.mock("obsidian",()=>({TFile:class {},TFolder:class {},MarkdownView:class {},getLanguage:()=>"en",parseLinktext:(s:string)=>({path:s}),requestUrl:vi.fn(),parseYaml:vi.fn()}));
 import {emptyAtomFixture as setup} from "../tests/emptyAtomFixture";

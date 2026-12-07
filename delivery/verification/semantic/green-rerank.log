@@ -1,0 +1,9 @@
+
+ RUN  v4.1.10 <checkout>
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 122 skipped (123)
+   Start at  17:56:41
+   Duration  12.10s (transform 9.80s, setup 0ms, import 11.44s, tests 39ms, environment 0ms)
+

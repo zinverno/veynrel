@@ -1,0 +1,456 @@
+{
+  "mode": "scale",
+  "buildSha256": "3e116d2d1ac2d1db984329026780323ad0e564987815b4c094fec74c888a0b0b",
+  "started": "2026-12-06T19:57:33.264Z",
+  "host": {
+    "title": "New tab - vault - Obsidian 1.13.7",
+    "electron": "43.6.0",
+    "commands": [
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-floating-actions",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-review-vault"
+    ],
+    "files": 10012
+  },
+  "startReady": 1796587055404,
+  "openDiagnostics": {
+    "state": "loading",
+    "registry": {
+      "version": 2,
+      "registryPath": "Служебное/Правила.md",
+      "decisions": [],
+      "dismissed": []
+    },
+    "folder": "",
+    "rows": 0,
+    "text": "← Overview\nInbox\nRefresh\nLoading inbox…"
+  },
+  "firstOpen": {
+    "ms": 600.6000000089407,
+    "reads": 1,
+    "readPaths": {
+      "Служебное/Правила.md": 1
+    },
+    "rows": 10000,
+    "rendered": 32
+  },
+  "samples": [
+    {
+      "refreshMs": 400.3999999910593,
+      "renderMs": 17.600000008940697,
+      "bodyReads": 0,
+      "visible": 32,
+      "rows": 10000,
+      "heap": 66487057,
+      "listeners": 1
+    },
+    {
+      "refreshMs": 393.90000000596046,
+      "renderMs": 20.19999998807907,
+      "bodyReads": 0,
+      "visible": 32,
+      "rows": 10000,
+      "heap": 81343616,
+      "listeners": 1
+    },
+    {
+      "refreshMs": 389.8999999910593,
+      "renderMs": 17.200000002980232,
+      "bodyReads": 0,
+      "visible": 32,
+      "rows": 10000,
+      "heap": 69486232,
+      "listeners": 1
+    },
+    {
+      "refreshMs": 382.70000000298023,
+      "renderMs": 18.200000002980232,
+      "bodyReads": 0,
+      "visible": 32,
+      "rows": 10000,
+      "heap": 84254344,
+      "listeners": 1
+    },
+    {
+      "refreshMs": 382.70000000298023,
+      "renderMs": 18.099999994039536,
+      "bodyReads": 0,
+      "visible": 32,
+      "rows": 10000,
+      "heap": 71395848,
+      "listeners": 1
+    }
+  ],
+  "openClose": [
+    {
+      "closed": 0,
+      "opened": 1,
+      "rows": 32,
+      "heap": 74925666
+    },
+    {
+      "closed": 0,
+      "opened": 1,
+      "rows": 32,
+      "heap": 74925666
+    },
+    {
+      "closed": 0,
+      "opened": 1,
+      "rows": 32,
+      "heap": 78435422
+    },
+    {
+      "closed": 0,
+      "opened": 1,
+      "rows": 32,
+      "heap": 78435422
+    },
+    {
+      "closed": 0,
+      "opened": 1,
+      "rows": 32,
+      "heap": 81938054
+    },
+    {
+      "closed": 0,
+      "opened": 1,
+      "rows": 32,
+      "heap": 81938054
+    }
+  ],
+  "matchedReloads": [
+    {
+      "build": "r13-readiness",
+      "sha256": "bee1eeea00fdd336ef726eb47319e249ae0bdba03c14cc77b96752be01d6cdd2",
+      "samples": [
+        {
+          "refreshMs": 94.20000000298023,
+          "renderMs": 20.299999997019768,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 95404817
+        },
+        {
+          "refreshMs": 89.5,
+          "renderMs": 18,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 82514025
+        },
+        {
+          "refreshMs": 77.09999999403954,
+          "renderMs": 17.700000002980232,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 98646665
+        },
+        {
+          "refreshMs": 86.59999999403954,
+          "renderMs": 18.299999997019768,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 84212330
+        },
+        {
+          "refreshMs": 76.79999999701977,
+          "renderMs": 18.100000008940697,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 100295106
+        }
+      ]
+    },
+    {
+      "build": "r10",
+      "sha256": "47645b92e6a22abac2e63e4097bbfeebcb2030a78399bfd7aec67603882c3b86",
+      "samples": [
+        {
+          "refreshMs": 390.69999998807907,
+          "renderMs": 21.80000001192093,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 101996246
+        },
+        {
+          "refreshMs": 391.20000000298023,
+          "renderMs": 19.5,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 118609190
+        },
+        {
+          "refreshMs": 383.70000000298023,
+          "renderMs": 18.299999997019768,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 106050850
+        },
+        {
+          "refreshMs": 382.90000000596046,
+          "renderMs": 19.5,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 120966382
+        },
+        {
+          "refreshMs": 383.6000000089407,
+          "renderMs": 17.299999997019768,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 108139986
+        }
+      ]
+    },
+    {
+      "build": "r11",
+      "sha256": "3e116d2d1ac2d1db984329026780323ad0e564987815b4c094fec74c888a0b0b",
+      "samples": [
+        {
+          "refreshMs": 386.3999999910593,
+          "renderMs": 20.200000002980232,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 128279494
+        },
+        {
+          "refreshMs": 382.3999999910593,
+          "renderMs": 19.299999997019768,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 118245892
+        },
+        {
+          "refreshMs": 385,
+          "renderMs": 17.600000008940697,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 132786960
+        },
+        {
+          "refreshMs": 380.20000000298023,
+          "renderMs": 18.19999998807907,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 120288496
+        },
+        {
+          "refreshMs": 380.40000000596046,
+          "renderMs": 18.899999991059303,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 134847596
+        }
+      ]
+    },
+    {
+      "build": "r11",
+      "sha256": "3e116d2d1ac2d1db984329026780323ad0e564987815b4c094fec74c888a0b0b",
+      "samples": [
+        {
+          "refreshMs": 383.90000000596046,
+          "renderMs": 20,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 149041648
+        },
+        {
+          "refreshMs": 383.40000000596046,
+          "renderMs": 23.19999998807907,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 138012264
+        },
+        {
+          "refreshMs": 395.29999999701977,
+          "renderMs": 19.200000002980232,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 154149504
+        },
+        {
+          "refreshMs": 380.5,
+          "renderMs": 19.099999994039536,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 142253464
+        },
+        {
+          "refreshMs": 375.59999999403954,
+          "renderMs": 18.5,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 156836644
+        }
+      ]
+    },
+    {
+      "build": "r10",
+      "sha256": "47645b92e6a22abac2e63e4097bbfeebcb2030a78399bfd7aec67603882c3b86",
+      "samples": [
+        {
+          "refreshMs": 386.79999999701977,
+          "renderMs": 19.5,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 143896882
+        },
+        {
+          "refreshMs": 386,
+          "renderMs": 18.700000002980232,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 159282972
+        },
+        {
+          "refreshMs": 380.1000000089407,
+          "renderMs": 18.799999997019768,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 148363556
+        },
+        {
+          "refreshMs": 380.80000001192093,
+          "renderMs": 18.69999998807907,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 162902400
+        },
+        {
+          "refreshMs": 380.3999999910593,
+          "renderMs": 19.100000008940697,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 151425632
+        }
+      ]
+    },
+    {
+      "build": "r13-readiness",
+      "sha256": "bee1eeea00fdd336ef726eb47319e249ae0bdba03c14cc77b96752be01d6cdd2",
+      "samples": [
+        {
+          "refreshMs": 75.70000000298023,
+          "renderMs": 20.700000002980232,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 170160410
+        },
+        {
+          "refreshMs": 75.70000000298023,
+          "renderMs": 18.599999994039536,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 159842210
+        },
+        {
+          "refreshMs": 62.900000005960464,
+          "renderMs": 16.700000002980232,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 176063294
+        },
+        {
+          "refreshMs": 72.5,
+          "renderMs": 18,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 162639730
+        },
+        {
+          "refreshMs": 112.5,
+          "renderMs": 18.30000001192093,
+          "bodyReads": 0,
+          "visible": 32,
+          "rows": 10000,
+          "listeners": 1,
+          "heap": 115368982
+        }
+      ]
+    }
+  ]
+}

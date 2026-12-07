@@ -45,6 +45,7 @@ export class OpenAICompatibleEmbeddingProvider extends BaseEmbeddingProvider {
         encoding_format: "float",
       },
       options?.timeoutMs,
+      this.id === "routerai",
     );
     return parseOpenAIEmbeddingResponse(payload, texts.length);
   }

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "R13-X01",
+    "material": "A repair café with a swap table might bring people who would not come just for repairs. I am saving the possibility for a future discussion."
+  },
+  {
+    "id": "R13-X02",
+    "material": "For practice, sketch four different paths across the grid with the same length. Explain to a partner why their lengths agree before checking the grid counts."
+  },
+  {
+    "id": "R13-X03",
+    "material": "# Fragment\n…"
+  },
+  {
+    "id": "R13-X04",
+    "material": "Beacon review minutes, 09:30. Jo and Adi attended. We reviewed the receipt examples and agreed to keep the warning visible. Jo recorded the decision for the team."
+  },
+  {
+    "id": "R13-X05",
+    "material": "For Beacon: an idempotency key names a logical checkout attempt. Retransmitting the same key refers to that attempt even when the previous response was lost."
+  },
+  {
+    "id": "R13-X06",
+    "material": "I need to return the library's field recorder before it closes on Tuesday. Set aside the cable and bring both items to the desk."
+  },
+  {
+    "id": "R13-X07",
+    "material": "Давление насыщенного пара растёт с температурой. Поэтому одинаковая относительная влажность у тёплого и холодного воздуха соответствует разному количеству воды."
+  },
+  {
+    "id": "R13-X08",
+    "material": "Для Atlas беру проверку резервной копии на себя. До четверга восстановлю её в пустом профиле и пришлю команде результат."
+  },
+  {
+    "id": "R13-X09",
+    "material": "I own the Beacon checkout fix. On Monday I will add the postcode regression fixture, run checkout twice and ask Mina to confirm the receipt."
+  },
+  {
+    "id": "R13-X10",
+    "material": "В Atlas журнал намерения хранит будущий переход отдельно от результата. Поэтому после сбоя можно установить, где остановилась операция, не предполагая, что запись уже произошла."
+  },
+  {
+    "id": "R13-X11",
+    "material": "Для Atlas сохраняю ссылку на спецификацию W3C Clipboard API https://www.w3.org/TR/clipboard-apis/. Нужна как внешний источник, когда будем обсуждать права доступа."
+  },
+  {
+    "id": "R13-X12",
+    "material": "Замер Atlas после импорта: медиана времени открытия списка 82 мс, 30 повторов на одном ноутбуке, 1 200 входящих записей. Сохраняю результат измерения."
+  },
+  {
+    "id": "R13-X13",
+    "material": "Independent notes. Meeting minutes: the committee voted to retain its Saturday opening time. Separately, a communal seed library might help new members experiment, but it is only a possibility."
+  },
+  {
+    "id": "R13-X14",
+    "material": "Из 30 контрольных проб воды 27 прошли порог теста. Замер проведён одной партией утром, результаты записаны в таблице прибора."
+  },
+  {
+    "id": "R13-X15",
+    "material": "Протокол совета дома за 16 мая. Присутствовали представители квартир 4, 9 и 11. Одобрили проверку освещения подъезда и согласовали дату осмотра."
+  },
+  {
+    "id": "R13-X16",
+    "material": "Протокол: рабочая группа утвердила формат занятия в понедельник. Отдельное упражнение для следующей группы: разберите четыре неоднозначных термина и напишите определения своими словами."
+  },
+  {
+    "id": "R13-X17",
+    "material": "Two separate entries. I will deliver the signed lab forms to the front desk by noon. For the reading bibliography, save the official NIST glossary at https://csrc.nist.gov/glossary."
+  },
+  {
+    "id": "R13-X18",
+    "material": "Закладка к изданию: Макс Фасмер, «Этимологический словарь русского языка», том 2. Сохраняю реквизиты книги для цитирования."
+  },
+  {
+    "id": "R13-X19",
+    "material": "Дневник работы над Atlas. Сегодня я боялась показать незаконченный поиск и долго откладывала созвон. После разговора стало спокойнее, хочется запомнить, что помогло."
+  },
+  {
+    "id": "R13-X20",
+    "material": "A low-bandwidth Beacon mode might queue receipts locally until the user gets back online. I am collecting possibilities, and nobody has agreed to build it yet."
+  },
+  {
+    "id": "R13-X21",
+    "material": "External reading reference: ISO 8601 overview, https://www.iso.org/iso-8601-date-and-time-format.html. Save the official page for its examples."
+  },
+  {
+    "id": "R13-X22",
+    "material": "То же, что и прежде. Пока только заголовок."
+  },
+  {
+    "id": "R13-X23",
+    "material": "Table begins here.\n| | |"
+  },
+  {
+    "id": "R13-X24",
+    "material": "I copied this by mistake. The source text is missing."
+  },
+  {
+    "id": "R13-X25",
+    "material": "Beacon journal entry. I felt embarrassed when I rediscovered my old workaround. By lunch I was relieved that I could explain my earlier choice without defending it."
+  },
+  {
+    "id": "R13-X26",
+    "material": "Два самостоятельных блока. Задача: к пятнице беру на себя сдачу микрофона, кабель принесу вместе с ним. Дневник: после сегодняшнего занятия впервые за месяц почувствовала себя услышанной, записываю это для себя."
+  },
+  {
+    "id": "R13-X27",
+    "material": "Two stand-alone pieces. Training exercise: solve the three sample knot problems and compare each drawing. Reference explanation: refraction bends light when its speed changes between media."
+  },
+  {
+    "id": "R13-X28",
+    "material": "Протокол встречи Atlas, среда. Присутствовали Лена и Руслан. Обсудили импорт и согласились оставить исходные имена до завершения пробного прогона."
+  },
+  {
+    "id": "R13-X29",
+    "material": "Beacon reference — the HTTP Semantics RFC at https://www.rfc-editor.org/rfc/rfc9110. Bookmark the normative text for checking the retry handling later."
+  },
+  {
+    "id": "R13-X30",
+    "material": "А что если на следующей встрече разложить вопросы по предметам на столе вместо общего списка? Пока записываю как вариант."
+  },
+  {
+    "id": "R13-X31",
+    "material": "Две записи для разных разделов. Закладка: справочник IANA https://www.iana.org/assignments/media-types/. Замер: наш парсер распознал 43 из 50 заголовков в утренней серии мониторинга."
+  },
+  {
+    "id": "R13-X32",
+    "material": "The north greenhouse sensor averaged 19.8 °C over 24 readings between 08:00 and 12:00. The same sensor had a range of 18.9 to 20.7 °C."
+  },
+  {
+    "id": "R13-X33",
+    "material": "I was nervous about going back to the pottery class after the break. Once I started mixing the clay I relaxed. I want to remember the difference in how I felt."
+  },
+  {
+    "id": "R13-X34",
+    "material": "Задача для самостоятельной практики. Подберите три дроби с одинаковым знаменателем и покажите на бумаге два способа найти наибольшую."
+  },
+  {
+    "id": "R13-X35",
+    "material": "Для Atlas можно попробовать выделять черновые источники пунктиром. Пока это гипотеза, нужны примеры, чтобы посмотреть, не будет ли мешать."
+  },
+  {
+    "id": "R13-X36",
+    "material": "Two records. First, the ventilation trial averaged 71 cubic metres per hour over five samples. Personal journal: I felt unexpectedly proud of learning to read the old dial."
+  },
+  {
+    "id": "R13-X37",
+    "material": "Картинку найду потом. Это всё."
+  },
+  {
+    "id": "R13-X38",
+    "material": "Beacon training exercise: take three checkout events, assign attempt IDs, then trace what the journal should contain after a lost response. Check your reasoning against the diagram."
+  },
+  {
+    "id": "R13-X39",
+    "material": "Вариант для будущего обсуждения: можно совместить автобусную остановку с пунктом обмена книгами. Независимая справка: индуктивность возникает из изменения магнитного потока при изменении тока."
+  },
+  {
+    "id": "R13-X40",
+    "material": "A reversible process restores the system and its surroundings to their initial states. Reversing the visible motion alone does not establish thermodynamic reversibility."
+  },
+  {
+    "id": "R13-X41",
+    "material": "Minutes of the garden club meeting on 6 June. Attendees: Ria, Mo and Ed. The group agreed to open the shed on Saturday and keep the current tool rota."
+  },
+  {
+    "id": "R13-X42",
+    "material": "The other one, from earlier."
+  },
+  {
+    "id": "R13-X43",
+    "material": "Beacon test readings: 46 out of 50 receipts rendered in under 180 ms on the kiosk. This is the aggregate of the Friday run with one fixed network profile."
+  },
+  {
+    "id": "R13-X44",
+    "material": "Там, где мы это оставили."
+  },
+  {
+    "id": "R13-X45",
+    "material": "После звонка с мастерской договорились прислать размеры полки. Отправлю чертёж с высотой и шириной завтра до 14:00."
+  },
+  {
+    "id": "R13-X46",
+    "material": "# Фрагмент\n—"
+  },
+  {
+    "id": "R13-X47",
+    "material": "Упражнение для стажировки в Atlas. Получите два снимка редактора и вычислите, допустима ли вставка после второй правки. Сравните решение с напарником."
+  },
+  {
+    "id": "R13-X48",
+    "material": "Вечером после прогулки я поняла, что всё утро торопилась без причины. Пишу, чтобы запомнить ощущение, когда наконец остановилась у реки."
+  }
+]

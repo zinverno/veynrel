@@ -1,3 +1,4 @@
+import { protectedMarkdownContent } from "./utils/protectedMarkdown";
 import { BatchCoordinator } from "./batch/coordinator";
 import { BatchRunModal, mountBatchHistory } from "./batch/view";
 import { safeNote, type Operation } from "./batch/ledger";
@@ -22,8 +23,8 @@ import type { TaxonomyInventory } from "./consolidation/taxonomyScan";
 import { DEFAULT_GENERATION_OPTIONS, generateRecall } from "./recallAuthoring";
 import type { RecallGenerationOptions } from "./recallAuthoring";
 import { AtomizationPicker, GenerativeAtomizationModal } from "./atomization/generativeModal";
-import { sanitizeFileName, noteToWikiLink, pathKey } from "./utils/noteNames";
-import { MocPreparationModal, prepareMocs, type MocPreparation } from "./mocPreparation";
+import { sanitizeFileName, noteToWikiLink } from "./utils/noteNames";
+import { MocPreparationModal, prepareMocs, canWriteMoc, sealMoc, type MocPreparation } from "./mocPreparation";
 import { registerReviewDecisions, reviewDecisions } from "./consolidation/reviewDecisions";
 import { createSafeApplyService } from "./consolidation/obsidianSafeApply";
 import type { SafeApplyService } from "./consolidation/safeApply";
@@ -43,7 +44,6 @@ import {
   App,
   MarkdownView,
   TFile,
-  TFolder,
   Setting,
   ButtonComponent,
   setIcon,
@@ -299,7 +299,8 @@ export default class AIHubPlugin extends Plugin {
         if(this.organizationRegistry?.isManaged(path))return true;
         if(path && (path===prefs?.registryPath || Array.isArray(prefs?.retiredPaths) && prefs.retiredPaths.includes(path)))return true;
         const f=this.app.vault.getFileByPath?.(path);
-        return !!f && serviceMarker(this.app.metadataCache?.getFileCache?.(f)?.frontmatter?.["veynrel-service"]);
+        const fm = f && this.app.metadataCache?.getFileCache?.(f)?.frontmatter;
+        return serviceMarker(fm?.["veynrel-service"]) || fm?.veynrel_prompt === 1;
       }));
       if(this.settings.organizationAudit?.registryPath || this.settings.organizationAudit?.retiredPaths?.length)this.getOrganizationRegistry().watch();
       new PromptRegistry(this.app, () => this.settings, (edit,guard) => {
@@ -1093,8 +1094,9 @@ export default class AIHubPlugin extends Plugin {
     if (!source) return;
     if (instructionPath(this.app.vault,source.path)) return;
     const ticket=registryFor(this.app)?.ticket(mode==="selection" && editor.getSelection()?.trim() ? "editor-selection" : mode==="vault" ? "editor-vault" : "editor-write");
-    const current = () => ticket?.current()!==false && this.isStreamTarget(editor, source);
+    const current = () => ticket?.current()!==false && !instructionPath(this.app.vault,source.path) && this.isStreamTarget(editor, source);
     const original=editor.getValue(), selection=editor.getSelection();
+    if (protectedMarkdownContent(original)) return;
     const sourceCurrent=()=>current() && editor.getValue()===original && (mode!=="selection" || editor.getSelection()===selection);
     if (!current()) return;
     const selPreview =
@@ -1357,6 +1359,7 @@ export default class AIHubPlugin extends Plugin {
   // === Контекстное меню ===
   addContextMenuItems(menu: Menu, editor: Editor, sourceFile?: TFile | null) {
     const sel = editor.getSelection() || "";
+    const file = sourceFile ?? this.app.workspace.activeEditor?.file;
 
     menu.addSeparator();
     menu.addItem((sub) =>
@@ -1364,21 +1367,21 @@ export default class AIHubPlugin extends Plugin {
         .setSection("ai-hub")
         .setTitle(tr("Улучшить стиль"))
         .setIcon("sparkles")
-        .onClick(() => this.quickAction(editor, sel, tr("Улучши стиль"), "quick-style")),
+        .onClick(() => this.quickAction(editor, sel, tr("Улучши стиль"), "quick-style", file)),
     );
     menu.addItem((sub) =>
       sub
         .setSection("ai-hub")
         .setTitle(tr("Сократить"))
         .setIcon("minimize-2")
-        .onClick(() => this.quickAction(editor, sel, tr("Сократи"), "quick-shorten")),
+        .onClick(() => this.quickAction(editor, sel, tr("Сократи"), "quick-shorten", file)),
     );
     menu.addItem((sub) =>
       sub
         .setSection("ai-hub")
         .setTitle(tr("Перефразировать"))
         .setIcon("refresh-cw")
-        .onClick(() => this.quickAction(editor, sel, tr("Перефразируй"), "quick-rephrase")),
+        .onClick(() => this.quickAction(editor, sel, tr("Перефразируй"), "quick-rephrase", file)),
     );
     menu.addItem((sub) =>
       sub
@@ -1408,8 +1411,11 @@ export default class AIHubPlugin extends Plugin {
     );
   }
 
-  async quickAction(editor: Editor, sel: string, action: string, id: Workflow="quick-style") {
-    if(instructionPath(this.app.vault,this.app.workspace.activeEditor?.file?.path??""))return;
+  async quickAction(editor: Editor, sel: string, action: string, id: Workflow="quick-style", file = this.app.workspace.activeEditor?.file) {
+    if (!file || !this.isStreamTarget(editor, file) || instructionPath(this.app.vault,file.path)) return;
+    const original = editor.getValue();
+    if (protectedMarkdownContent(original)) return;
+    const current = () => this.isStreamTarget(editor, file) && !instructionPath(this.app.vault,file.path) && editor.getValue() === original && editor.getSelection() === sel;
     if (!sel.trim()) {
       new Notice(tr("Сначала выделите текст"));
       return;
@@ -1418,6 +1424,7 @@ export default class AIHubPlugin extends Plugin {
     try {
       const ticket=registryFor(this.app)?.ticket(id);
       const roles=editRoles(id,sel,action,await ticket?.resolve());ticket?.assert();
+      if (!current()) return;
       const r = await callOpenRouter(
         this.settings, roles.system, roles.user,
         { maxTokens: MAX_TOKENS_BATCH },
@@ -1427,13 +1434,14 @@ export default class AIHubPlugin extends Plugin {
         .replace(/```/g, "")
         .trim();
       ticket?.assert();
+      if (!current()) return;
       editor.replaceSelection(cleaned);
-      notice.hide();
       new Notice(tr("✅ Готово"));
     } catch (err) {
-      notice.hide();
       const msg = err instanceof Error ? err.message : String(err);
       new Notice(`❌ Ошибка: ${msg}`);
+    } finally {
+      notice.hide();
     }
   }
 
@@ -1455,7 +1463,7 @@ export default class AIHubPlugin extends Plugin {
     });
 
     const stats: VaultAuditStats = {
-      total: allFiles.length,
+      total: 0,
       withTags: 0,
       orphaned: 0,
       folderDistribution: {},
@@ -1464,11 +1472,17 @@ export default class AIHubPlugin extends Plugin {
 
     const resolvedLinks = this.app.metadataCache.resolvedLinks;
     let snapshot = "NAME | PATH | TAGS | LINKS\n";
+    const admitted: Array<{ file: TFile; path: string; mtime: number; size: number }> = [];
 
     for (let i = 0; i < allFiles.length; i++) {
       const file = allFiles[i];
       progressModal.update(i, allFiles.length);
 
+      // Only metadata is sent. The saved source determines whether that metadata may leave the vault.
+      const verified = await readSavedNote(this.app, file.path);
+      if (verified.state !== "ready" || verified.file !== file) continue;
+      admitted.push({ file, path: file.path, mtime: verified.modified, size: verified.bytes });
+      stats.total++;
       const cache = this.app.metadataCache.getFileCache(file);
       const tags = this.extractAllTags(cache);
       const linksCount = cache?.links?.length ?? 0;
@@ -1489,6 +1503,7 @@ export default class AIHubPlugin extends Plugin {
     }
 
     progressModal.close();
+    if (!stats.total) { new Notice(tr("@knowledge.empty")); return; }
 
     if (snapshot.length > VAULT_SNAPSHOT_MAX_CHARS) {
       new Notice(tr("Хранилище большое — данные для API обрезаны."));
@@ -1504,7 +1519,9 @@ export default class AIHubPlugin extends Plugin {
       .slice(0, 20);
 
     const auditPrompt = stageMessages.audit(stats.total, stats.withTags, stats.orphaned, snapshot);
-    await this.generateFinalReport(auditPrompt, stats, topFolders, topTags, ticket);
+    const current = () => admitted.every(({ file, path, mtime, size }) => file.path === path &&
+      this.app.vault.getFileByPath(path) === file && file.stat.mtime === mtime && file.stat.size === size && !instructionPath(this.app.vault, path));
+    await this.generateFinalReport(auditPrompt, stats, topFolders, topTags, current, ticket);
   }
 
   private async generateFinalReport(
@@ -1512,13 +1529,17 @@ export default class AIHubPlugin extends Plugin {
     stats: VaultAuditStats,
     folders: Array<[string, number]>,
     tags: Array<[string, number]>,
+    current: () => boolean,
     ticket?: PromptTicket,
   ) {
     const notice = new Notice(tr("ИИ формирует дашборд..."), 0);
     try {
+      const system = systemWith("audit", tr("Ты эксперт по визуализации знаний в Obsidian."), await ticket?.resolve());
+      ticket?.assert();
+      if (!current()) throw new Error(tr("@floating.error.source"));
       const aiAdvice = await callOpenRouter(
         { ...this.settings, temperature: 0.3 },
-        systemWith("audit", tr("Ты эксперт по визуализации знаний в Obsidian."),await ticket?.resolve()),
+        system,
         prompt,
         { maxTokens: MAX_TOKENS_AUDIT },
       );
@@ -1710,49 +1731,6 @@ export default class AIHubPlugin extends Plugin {
     finally { notice.hide(); }
   }
 
-  // === Общие хелперы создания файлов (MOC, атомы) ===
-
-  /**
-   * Гарантирует существование папки. createFolder глотает и реальные
-   * ошибки (например, ФАЙЛ с таким именем) — проверяем результат явно,
-   * иначе упадёт первый же create.
-   */
-  private async ensureFolder(folder: string): Promise<boolean> {
-    await this.app.vault.createFolder(folder).catch(() => {
-      /* уже есть */
-    });
-    return this.app.vault.getAbstractFileByPath(folder) instanceof TFolder;
-  }
-
-  /** md-файлы папки (прямые дети) по нормализованному ключу пути */
-  private mdFilesIn(folder: string): Map<string, TFile> {
-    const map = new Map<string, TFile>();
-    const root = folder
-      ? this.app.vault.getAbstractFileByPath(folder)
-      : this.app.vault.getRoot();
-    if (root instanceof TFolder) {
-      for (const child of root.children) {
-        if (child instanceof TFile && child.extension === "md") {
-          map.set(pathKey(child.path), child);
-        }
-      }
-    }
-    return map;
-  }
-
-  /** Свободный путь в папке: base.md, base-2.md, base-3.md... */
-  private findFreePath(
-    base: string,
-    folder: string,
-    isTaken: (key: string) => boolean,
-  ): string {
-    let path = normalizePath(`${folder}/${base}.md`);
-    for (let i = 2; isTaken(pathKey(path)); i++) {
-      path = normalizePath(`${folder}/${base}-${i}.md`);
-    }
-    return path;
-  }
-
   // === MOC из кластеров аудита ===
   generateMOCsFromClusters(): Promise<void> {
     if (this.mocTask) return this.mocTask;
@@ -1780,26 +1758,24 @@ export default class AIHubPlugin extends Plugin {
       if (current.error || current.signature !== prepared.signature) {
         new Notice(tr("@processing.stale")); return;
       }
-      await this.executePreparedMocs(prepared,ticket);
+      await this.executePreparedMocs(prepared, epoch, ticket);
     } catch {
       if (epoch === this.mocEpoch) new Notice(tr("@processing.failed"));
     }
   }
 
-  private async executePreparedMocs(prepared: MocPreparation,ticket?: PromptTicket): Promise<void> {
+  private async executePreparedMocs(prepared: MocPreparation, epoch: number, ticket?: PromptTicket): Promise<void> {
     const { clusters, folder, model } = prepared;
     const instruction=await ticket?.resolve();ticket?.assert();
-    if (!(await this.ensureFolder(folder))) {
-      notify("error", tr("Не удалось создать папку: {p}", { p: folder }));
-      return;
+    const vault = this.app.vault;
+    const sourcesCurrent = (index: number) => prepared.sources[index].every(({path, file, mtime, size}) =>
+      file && file.path === path && vault.getFileByPath(path) === file &&
+      file.stat?.mtime === mtime && file.stat?.size === size && !instructionPath(vault, path));
+    if (epoch !== this.mocEpoch || instructionPath(vault, folder) ||
+      (vault.getAbstractFileByPath(folder) ?? null) !== prepared.root || !clusters.every((_, index) => sourcesCurrent(index))) {
+      new Notice(tr("@processing.stale")); return;
     }
-
-    const existingByKey = this.mdFilesIn(folder);
-    // Перезаписываем только свои сгенерированные MOC — рукописные заметки
-    // пользователя с совпавшим именем получают суффикс, а не затираются
-    const isGeneratedMoc = (f: TFile) =>
-      this.app.metadataCache.getFileCache(f)?.frontmatter?.["type"] === "moc";
-    const usedKeys = new Set<string>();
+    const targetFolder = prepared.root ?? await vault.createFolder(folder);
 
     const notice = notify("loading", tr("Генерирую MOC..."));
     let cancelled = false;
@@ -1810,7 +1786,7 @@ export default class AIHubPlugin extends Plugin {
     let created = 0;
     const errors: string[] = [];
     for (let ci = 0; ci < clusters.length; ci++) {
-      if (cancelled) break;
+      if (cancelled || epoch !== this.mocEpoch) break;
       const cluster = clusters[ci];
       const name = (cluster.name ?? "").trim();
       const paths = cluster.filePaths ?? [];
@@ -1822,6 +1798,7 @@ export default class AIHubPlugin extends Plugin {
       );
       // Ошибка одного кластера не обрывает остальные
       try {
+        if (!sourcesCurrent(ci)) throw Error(tr("@processing.source-stale"));
         let desc = (cluster.description ?? "").trim();
         if (!desc) {
           ticket?.assert();
@@ -1839,31 +1816,29 @@ export default class AIHubPlugin extends Plugin {
 
         const links = paths.map((p) => `- ${noteToWikiLink(p)}`).join("\n");
 
-        // Свободное имя: занято в этом прогоне или чужой (не-MOC) файл
-        // на диске → суффикс -2, -3...
-        const base = sanitizeFileName(name) || "MOC";
-        const path = this.findFreePath(base, folder, (key) => {
-          if (usedKeys.has(key)) return true;
-          const onDisk = existingByKey.get(key);
-          return onDisk !== undefined && !isGeneratedMoc(onDisk);
-        });
-        usedKeys.add(pathKey(path));
-
+        const { path, existing, before } = prepared.targets[ci];
         const content = tr("@moc_note", {
           iso: new Date().toISOString(),
-          title: name || base,
+          title: name || "MOC",
           desc,
           n: paths.length,
           links,
         });
 
+        const sealed = await sealMoc(path, content);
+        if (cancelled || epoch !== this.mocEpoch) break;
         ticket?.assert();
-        const existing = existingByKey.get(pathKey(path));
+        if (!sourcesCurrent(ci)) throw Error(tr("@processing.source-stale"));
+        if (!canWriteMoc(this.app, targetFolder, path, existing)) throw Error(tr("@processing.destination-blocked"));
         if (existing) {
-          await this.app.vault.modify(existing, content);
+          await this.app.vault.process(existing, current => {
+            if (current !== before || cancelled || epoch !== this.mocEpoch || !sourcesCurrent(ci) || !canWriteMoc(this.app, targetFolder, path, existing)) {
+              throw Error(tr("@processing.destination-blocked"));
+            }
+            return sealed;
+          });
         } else {
-          const nf = await this.app.vault.create(path, content);
-          existingByKey.set(pathKey(path), nf);
+          await this.app.vault.create(path, sealed);
         }
         created++;
       } catch (err) {

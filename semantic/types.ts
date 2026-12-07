@@ -83,7 +83,7 @@ export interface SemanticRuntime {
   listIndexedPaths: () => Promise<readonly string[]>;
   initialize: () => Promise<void>;
   indexVault: (options?: IndexingExecutionOptions) => Promise<IndexingRunResult>;
-  indexDocument: (document: IndexDocumentInput) => Promise<IndexingRunResult>;
+  indexDocument: (document: IndexDocumentInput, options?: IndexingExecutionOptions) => Promise<IndexingRunResult>;
   syncPaths: (
     changes: SemanticPathChanges,
     options?: IndexingExecutionOptions,

@@ -1,6 +1,6 @@
 import type { SemanticDocumentResult } from "../semantic/types";
 import { payloadFits, rerankConfigured } from "./openRouterRerank";
-import { RERANK_LIMITS } from "./types";
+import { rerankCandidateLimit, rerankModel, RERANK_LIMITS } from "./types";
 import type { PreparedRerankCandidate, RefinedSearchUpdate, RerankProvider, RerankSettings } from "./types";
 
 export interface RefinedSearchOptions {
@@ -19,7 +19,7 @@ export interface RefinedSearchOptions {
 /** One semantic search; no provider failure can swallow a base-search failure. */
 export async function refinedSearch(options: RefinedSearchOptions): Promise<RefinedSearchUpdate> {
   const { settings } = options;
-  const original = await options.search(settings.enabled ? RERANK_LIMITS.candidates : RERANK_LIMITS.results);
+  const original = await options.search(settings.enabled ? rerankCandidateLimit(settings) : RERANK_LIMITS.results);
   return refineCandidates({ ...options, original, allowed: path => options.allowed(path) });
 }
 
@@ -42,9 +42,9 @@ export async function refineCandidates(options: Omit<RefinedSearchOptions, "sear
     const sent: PreparedRerankCandidate[] = [];
     const texts: string[] = [];
     for (const candidate of prepared) {
-      if (sent.length >= RERANK_LIMITS.candidates) break;
+      if (sent.length >= rerankCandidateLimit(settings)) break;
       if (!options.allowed(candidate.document.path)) continue;
-      if (!payloadFits(settings.model, query, [...texts, candidate.text])) continue;
+      if (!payloadFits(rerankModel(settings), query, [...texts, candidate.text], settings.provider)) continue;
       sent.push(candidate); texts.push(candidate.text);
     }
     if (sent.length < 2) return fallback("skipped", "insufficient");

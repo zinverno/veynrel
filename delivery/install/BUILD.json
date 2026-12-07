@@ -1,0 +1,11 @@
+{
+  "sourceCommit": "fa578fd0327e408ff196c45dc00dfe2ef808266a",
+  "nativeHost": "Obsidian 1.13.7 / Electron 43.6.0",
+  "manifestVersion": "2.4.0",
+  "installerSha256": "9796a6ef628ac1983a35b528e1ddf2524f5ccb2aa11b6e1ab5276af4fa7db3b9",
+  "runtime": {
+    "main.js": "3e116d2d1ac2d1db984329026780323ad0e564987815b4c094fec74c888a0b0b",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+  }
+}

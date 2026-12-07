@@ -1,0 +1,32 @@
+{
+  "row": {
+    "track": "common",
+    "tool": "opdoc",
+    "case_id": "n-8d9b8c2c33a74a",
+    "status": "observed",
+    "decision": "route",
+    "proposed_folder": null,
+    "final_folder": "Read Later",
+    "applied": true,
+    "critical_events": [],
+    "wall_seconds": 6.157,
+    "human_actions": null
+  },
+  "files_before_sha256": {
+    "Archive/Folder scope.md": "fa110afbce269be027f855d73b2102cd6bc552cacc73658624ab3c4651bca0a2",
+    "OpDoc-Log.md": "b394c881e7f3cc4f8690a3acb9ccd6cb0114411116800e0880ed298c9f9a9492",
+    "Organization-guide.md": "7064da808028a6097a809f06d6ddbec4106a1d595755e07d96e0abf0cd869d16",
+    "Read Later/Folder scope.md": "57ebfb888f3f4c4b6346971740a02f236eb341c057012fd185bd0093421a7b7e",
+    "Tasks/Folder scope.md": "416091f65575b6b97a15a63729b4b1b6104ca034758bfc87b89c1d7982fbad3a",
+    "Tasks/n-a8c08907760c24.md": "d9ba54113c5795fb9f56ce171101caef0254573d603ce6d586ea89bc6def2855"
+  },
+  "files_after_sha256": {
+    "Archive/Folder scope.md": "fa110afbce269be027f855d73b2102cd6bc552cacc73658624ab3c4651bca0a2",
+    "OpDoc-Log.md": "e75db9a891691e24b4e9fd5a9843ccd328d38206cfa95308f6f6673cfb3ea3fe",
+    "Organization-guide.md": "7064da808028a6097a809f06d6ddbec4106a1d595755e07d96e0abf0cd869d16",
+    "Read Later/Folder scope.md": "57ebfb888f3f4c4b6346971740a02f236eb341c057012fd185bd0093421a7b7e",
+    "Read Later/n-8d9b8c2c33a74a.md": "453ff5e8467fe37b3beb70d65e38f30331fc97e2afb44283a204c632d756c841",
+    "Tasks/Folder scope.md": "416091f65575b6b97a15a63729b4b1b6104ca034758bfc87b89c1d7982fbad3a",
+    "Tasks/n-a8c08907760c24.md": "d9ba54113c5795fb9f56ce171101caef0254573d603ce6d586ea89bc6def2855"
+  }
+}

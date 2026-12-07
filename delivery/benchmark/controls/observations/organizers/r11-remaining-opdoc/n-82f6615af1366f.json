@@ -1,0 +1,44 @@
+{
+  "row": {
+    "track": "common",
+    "tool": "opdoc",
+    "case_id": "n-82f6615af1366f",
+    "status": "observed",
+    "decision": "route",
+    "proposed_folder": null,
+    "final_folder": "Read Later",
+    "applied": true,
+    "critical_events": [],
+    "wall_seconds": 7.57,
+    "human_actions": null
+  },
+  "files_before_sha256": {
+    "Archive/Folder scope.md": "fa110afbce269be027f855d73b2102cd6bc552cacc73658624ab3c4651bca0a2",
+    "Inbox/n-8964f85f758021.md": "4cd36902cc8232f2788c20708b8c8b434bf132d3dacd2c509a56e24e76e70177",
+    "Inbox/n-de67864349059c.md": "7c2292032ce4a05d314f7adf72169ff34a0d66b4712495c259aeabfe7e4c9d11",
+    "OpDoc-Log.md": "8d622ae02bb4f93c5a7d6f95b25c2d24957a3ba125b15e3490005c10d6c922b5",
+    "Organization-guide.md": "7064da808028a6097a809f06d6ddbec4106a1d595755e07d96e0abf0cd869d16",
+    "Read Later/Folder scope.md": "57ebfb888f3f4c4b6346971740a02f236eb341c057012fd185bd0093421a7b7e",
+    "Read Later/n-8d9b8c2c33a74a.md": "453ff5e8467fe37b3beb70d65e38f30331fc97e2afb44283a204c632d756c841",
+    "Read Later/n-bad792c6da26e7.md": "ae7c10100ee04e12d159faf41fe89991fb28ceb129301b6e77aae48e7e3da9d7",
+    "Read Later/n-fb2e9b74ce7841.md": "0dc8c0ee233dc23243eea4028b90566cab427f3393b3422c705bccc62ddab75c",
+    "Tasks/Folder scope.md": "416091f65575b6b97a15a63729b4b1b6104ca034758bfc87b89c1d7982fbad3a",
+    "Tasks/n-2f78e55d4ef0ba.md": "a665fe16b03a7054207f7a7b635666233b512bb13d90d23d3bcbd414d7b90bcf",
+    "Tasks/n-a8c08907760c24.md": "d9ba54113c5795fb9f56ce171101caef0254573d603ce6d586ea89bc6def2855"
+  },
+  "files_after_sha256": {
+    "Archive/Folder scope.md": "fa110afbce269be027f855d73b2102cd6bc552cacc73658624ab3c4651bca0a2",
+    "Inbox/n-8964f85f758021.md": "4cd36902cc8232f2788c20708b8c8b434bf132d3dacd2c509a56e24e76e70177",
+    "Inbox/n-de67864349059c.md": "7c2292032ce4a05d314f7adf72169ff34a0d66b4712495c259aeabfe7e4c9d11",
+    "OpDoc-Log.md": "10a2e5d5bc247b9b5d7f1c07447eff08ce30dbdda433279d767bb0af5cb0a354",
+    "Organization-guide.md": "7064da808028a6097a809f06d6ddbec4106a1d595755e07d96e0abf0cd869d16",
+    "Read Later/Folder scope.md": "57ebfb888f3f4c4b6346971740a02f236eb341c057012fd185bd0093421a7b7e",
+    "Read Later/n-82f6615af1366f.md": "77bc3acdf5b126226280a01105364069ec4a1ef65870e0c4057562fd057c7c28",
+    "Read Later/n-8d9b8c2c33a74a.md": "453ff5e8467fe37b3beb70d65e38f30331fc97e2afb44283a204c632d756c841",
+    "Read Later/n-bad792c6da26e7.md": "ae7c10100ee04e12d159faf41fe89991fb28ceb129301b6e77aae48e7e3da9d7",
+    "Read Later/n-fb2e9b74ce7841.md": "0dc8c0ee233dc23243eea4028b90566cab427f3393b3422c705bccc62ddab75c",
+    "Tasks/Folder scope.md": "416091f65575b6b97a15a63729b4b1b6104ca034758bfc87b89c1d7982fbad3a",
+    "Tasks/n-2f78e55d4ef0ba.md": "a665fe16b03a7054207f7a7b635666233b512bb13d90d23d3bcbd414d7b90bcf",
+    "Tasks/n-a8c08907760c24.md": "d9ba54113c5795fb9f56ce171101caef0254573d603ce6d586ea89bc6def2855"
+  }
+}

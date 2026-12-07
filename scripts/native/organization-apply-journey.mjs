@@ -630,9 +630,15 @@ export async function runOrganizationApply({
     verifyNoTransport();
     return;
   }
-  if (phase === "apply-links") {
-    const target = "03_Проекты/Atlas/README.md",
-      outgoing = "![[" + target.slice(0, -3) + "#Atlas|Example]]",
+  if (phase === "apply-links" || phase === "apply-short-links") {
+    const short = phase === "apply-short-links";
+    const target = short ? "03_Проекты/Atlas/R11 guide.md" : "03_Проекты/Atlas/README.md";
+    const link = short ? "R11 guide" : target.slice(0, -3);
+    if (short) {
+      await ev("app.vault.create(" + q(target) + ", '# Atlas').then(()=>true)");
+      await waitFor("!!app.metadataCache.getFileCache(app.vault.getFileByPath(" + q(target) + "))");
+    }
+    const outgoing = "![[" + link + "#Atlas|Example]]",
       newer = before.toString() + "\n" + outgoing;
     await ev(
       "app.vault.modify(app.vault.getFileByPath(" +
@@ -654,7 +660,7 @@ export async function runOrganizationApply({
     assert.equal(
       await ev(
         "app.metadataCache.getFirstLinkpathDest(" +
-          q(target.slice(0, -3)) +
+          q(link) +
           "," +
           q(dst) +
           ")?.path",
@@ -676,6 +682,10 @@ export async function runOrganizationApply({
         q(before.toString()) +
         ")",
     );
+    if (short) {
+      assert.equal(await ev("app.metadataCache.getFirstLinkpathDest(" + q(link) + "," + q(source) + ")?.path"), target);
+      await ev("app.vault.delete(app.vault.getFileByPath(" + q(target) + "))");
+    }
     oracle(origin);
     verifyNoTransport();
     return;

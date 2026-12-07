@@ -1,0 +1,16 @@
+{
+  "native_result": {
+    "text": "Connection successful\nProvider: RouterAI\nModel: openai/text-embedding-3-small\nDimensions: 1536",
+    "model": "openai/text-embedding-3-small",
+    "dimensions": 1536,
+    "requestHash": "d4d5ea5aae43e33281a64a3856ba7b4a541fe847faafcea031a2b1dbb1713d18"
+  },
+  "candidate": "88ed3ed2",
+  "input": "Vault Audit AI embedding test",
+  "complete_http": true,
+  "paid_intents": 1,
+  "confirmed_rub": "0.000010839166",
+  "served_model": "openai/text-embedding-3-small",
+  "maximum_rub": "0.0177588895744",
+  "socket_and_balance_checked": true
+}

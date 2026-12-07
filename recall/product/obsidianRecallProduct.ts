@@ -1,4 +1,5 @@
 import type { App, MarkdownView } from "obsidian";
+import { isRecallPath } from "../domain/identity";
 import { RecallService } from "../services/recallService";
 import { ObsidianRecallSource } from "../source/obsidianRecallSource";
 import { ObsidianRecallStorage } from "../store/obsidianRecallStorage";
@@ -19,11 +20,27 @@ export function createObsidianRecallProduct(app: App, pluginId: string, openNote
     window.clearTimeout(timers.get(path));
     timers.set(path, window.setTimeout(() => { timers.delete(path); void product.refreshNote(path); }, 350));
   };
-  const refs = [app.vault.on("create", file => { if (file.path.endsWith(".md")) changed(file.path); }), app.vault.on("modify", file => { if (file.path.endsWith(".md")) changed(file.path); }),
-    app.vault.on("delete", file => { if (file.path.endsWith(".md")) changed(file.path); }),
-    app.vault.on("rename", (file, oldPath) => { if (file.path.endsWith(".md") && oldPath.endsWith(".md")) {
-      window.clearTimeout(timers.get(oldPath)); timers.delete(oldPath); void product.renameNote(oldPath, file.path).then(() => changed(file.path));
-    } })];
+  const markdownChanged = (file: { path: string }) => {
+    if (isRecallPath(file.path)) changed(file.path);
+  };
+  const refs = [
+    app.vault.on("create", markdownChanged),
+    app.vault.on("modify", markdownChanged),
+    app.vault.on("delete", markdownChanged),
+    app.vault.on("rename", (file, oldPath) => {
+      const wasMarkdown = isRecallPath(oldPath);
+      if (wasMarkdown && isRecallPath(file.path)) {
+        const path = file.path;
+        window.clearTimeout(timers.get(oldPath));
+        timers.delete(oldPath);
+        void product.renameNote(oldPath, path).then(() => changed(path));
+      } else if (wasMarkdown) {
+        changed(oldPath);
+      } else {
+        markdownChanged(file);
+      }
+    }),
+  ];
   const editor = app.workspace.on("editor-change", (_editor, info) => { if (info.file) product.sourceChanged(info.file.path); });
   product.addCleanup(() => { refs.forEach(ref => app.vault.offref(ref)); app.workspace.offref(editor); timers.forEach(timer => window.clearTimeout(timer)); });
   return product;

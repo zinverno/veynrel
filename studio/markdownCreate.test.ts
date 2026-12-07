@@ -1,3 +1,4 @@
+import "../tests/protectedMarkdownFixture";
 import { describe, expect, it, vi } from "vitest";
 vi.mock("obsidian", async () => {
   const yaml = await vi.importActual<{ load(s: string): unknown }>("js-yaml");

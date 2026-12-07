@@ -1,0 +1,53 @@
+{
+  "R10": {
+    "classified": {
+      "assigned": 32,
+      "correct": 12,
+      "received": 32
+    },
+    "ambiguous": {
+      "assigned": 8,
+      "correct": 3,
+      "received": 8
+    },
+    "unclassified": {
+      "assigned": 8,
+      "correct": 6,
+      "received": 8
+    }
+  },
+  "R11": {
+    "classified": {
+      "assigned": 32,
+      "correct": 12,
+      "received": 32
+    },
+    "ambiguous": {
+      "assigned": 8,
+      "correct": 5,
+      "received": 8
+    },
+    "unclassified": {
+      "assigned": 8,
+      "correct": 6,
+      "received": 8
+    }
+  },
+  "direct": {
+    "classified": {
+      "assigned": 32,
+      "correct": 9,
+      "received": 32
+    },
+    "ambiguous": {
+      "assigned": 8,
+      "correct": 0,
+      "received": 8
+    },
+    "unclassified": {
+      "assigned": 8,
+      "correct": 6,
+      "received": 8
+    }
+  }
+}

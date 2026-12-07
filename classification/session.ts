@@ -1,7 +1,9 @@
+import { prepareRouterAiPost } from "../routerAiTransport";
 import { getFrontMatterInfo, parseYaml, type App, type TFile } from "obsidian";
+import type { BufferedAttemptObserver, CallOptions } from "../apiOptions";
 import { buildChatBody, callOpenRouter } from "../api";
 import { validAnalysisSettings } from "../deep/product/validateLanguageModelSettings";
-import type { LanguageModelSettingsPort } from "../deep/product/languageModelSettingsPort";
+import type { LanguageModelSettingsPort, LanguageModelSettingsSnapshot } from "../deep/product/languageModelSettingsPort";
 import type { OrganizationRegistry } from "../consolidation/organizationRegistry";
 import {
   organizationTemplateFolder,
@@ -20,6 +22,7 @@ import type { PromptRegistry } from "../instructions/registry";
 import type { EditorSource } from "../floating/editorSource";
 import type { ObsidianSemanticController } from "../semantic/obsidianSemanticController";
 import { observeInstructionScope } from "../utils/knowledgeScope";
+import { usesRouterAiClassificationProfile } from "./routerAiProfile";
 import {
   CLASSIFY_ID,
   bytes,
@@ -85,6 +88,9 @@ const options = {
   maxResponseBytes: limits.response,
   timeoutMs: 60000,
 };
+function classificationOptions(settings: LanguageModelSettingsSnapshot): CallOptions {
+  return usesRouterAiClassificationProfile(settings) ? { ...options, routerAiClassification: "v1" } : options;
+}
 function metadata(text: string): Record<string, unknown> {
   const info = getFrontMatterInfo(text);
   check(info.exists || !/^---(?:\s*\r?\n|$)/u.test(text), "metadata");
@@ -123,7 +129,7 @@ export class MaterialSession {
   private releases: (() => void)[] = [];
   private pending?: {
     consent: Consent;
-    run: (beforeSend?: () => Promise<void>) => Promise<void>;
+    run: (beforeSend?: () => Promise<void>, observer?: BufferedAttemptObserver) => Promise<void>;
   };
   private resultGuard?: () => Promise<void>;
   private routeGuard?: () => Promise<void>;
@@ -446,7 +452,7 @@ export class MaterialSession {
         settings.model,
         system,
         sourceLabel(ticket.binding),
-        options,
+        classificationOptions(settings),
       ]),
     );
   }
@@ -474,6 +480,7 @@ export class MaterialSession {
     );
     const settings = this.model.get();
     check(validAnalysisSettings(settings), "model");
+    if (settings.provider === "routerai") prepareRouterAiPost(settings.baseUrl + "/chat/completions", "", {});
     const selected = this.selected().map((c, i) => ({
       id: "E" + (i + 1),
       quote: c.quote,
@@ -483,9 +490,10 @@ export class MaterialSession {
         await ticket.resolve(),
       ),
       source = this.text,
-      user = userRole(source, catalog, selected);
+      user = userRole(source, catalog, selected),
+      requestOptions = classificationOptions(settings);
     const payload = JSON.stringify(
-      buildChatBody(settings, system, user, options),
+      buildChatBody(settings, system, user, requestOptions),
     );
     check(bytes(payload) <= limits.request, "limit");
     const consent: Consent = Object.freeze({
@@ -500,14 +508,15 @@ export class MaterialSession {
     await verify();
     this.pending = {
       consent,
-      run: async (beforeSend) => {
+      run: async (beforeSend, observer) => {
         await verify();
         if (beforeSend) {
           await beforeSend();
           await verify();
         }
         const raw = await this.send(settings, system, user, {
-          ...options,
+          ...requestOptions,
+          observer,
           signal: this.abort.signal,
         });
         await verify();
@@ -531,11 +540,12 @@ export class MaterialSession {
   async classifyAfterConsent(
     consent: Consent,
     beforeSend?: () => Promise<void>,
+    observer?: BufferedAttemptObserver,
   ) {
     const p = this.pending;
     check(p && p.consent === consent, "stale");
     this.pending = undefined;
-    await p.run(beforeSend);
+    await p.run(beforeSend, observer);
   }
   async prepareRelated(): Promise<Consent | undefined> {
     this.cancel();

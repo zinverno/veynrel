@@ -108,6 +108,26 @@ describe("Discover rerank with the real semantic runtime", () => {
     return { ...h, transport, run: () => h.controller.searchDiscover("alpha query", vi.fn(), new AbortController().signal) };
   }
 
+  it.each([false, true])("a closed search never dispatches a queued query embedding (rerank %s)", async enabled => {
+    const h = await setup(enabled);
+    const before = embeddingCalls.length;
+    const controller = new AbortController();
+    const search = h.controller.searchDiscover("cancelled query", vi.fn(), controller.signal);
+    controller.abort();
+    await Promise.allSettled([search]);
+    expect(embeddingCalls).toHaveLength(before);
+    expect(h.transport).not.toHaveBeenCalled();
+    await h.controller.dispose();
+  });
+
+  it("refines against current note identities without enumerating the vault for each candidate", async () => {
+    const h = await setup();
+    h.plugin.app.vault.getMarkdownFiles.mockClear();
+    expect((await h.run()).stage).toBe("reranked");
+    expect(h.plugin.app.vault.getMarkdownFiles.mock.calls.length).toBeLessThanOrEqual(7);
+    await h.controller.dispose();
+  });
+
   it("manual search saves 30 candidates, shows 10, and refines once without a second embedding", async () => {
     const h = await setup(true, "manual");
     for (let i = 0; i < 34; i++) h.createFile(`Neutral-${i}.md`, `Body ${i} without a filename-derived heading.`);
@@ -2092,7 +2112,13 @@ describe("automatic semantic index synchronization", () => {
     expect(harness.controller.getSemanticStatus().kind).toBe("incompatible");
   });
 
-  it("pauses RouterAI after a failed automatic batch until a confirmed update", async () => {
+  it("pauses RouterAI after a failed automatic batch until a confirmed update", async ({ onTestFinished }) => {
+    vi.stubGlobal("fetch", async (request: Request) => {
+      if (!(request instanceof Request)) throw new Error("Expected an official RouterAI request.");
+      const result = await obsidianMocks.requestUrl({ url: request.url, body: await request.text() });
+      return new Response(result.text, { status: result.status });
+    });
+    onTestFinished(() => { vi.unstubAllGlobals(); vi.stubGlobal("window", testWindow); });
     const harness = createHarness(semantic({ embeddingProvider: "routerai", routerAiApiKey: "fixture",
       embeddingBaseUrl: "https://routerai.ru/api/v1" }));
     harness.registerAutomaticSync();
@@ -2111,7 +2137,7 @@ describe("automatic semantic index synchronization", () => {
     await harness.controller.dispose();
   });
 
-  it("recovers a failed batch on the next event without notice spam", async () => {
+  it("keeps a failed compatible-provider batch paused until an explicit update", async () => {
     const harness = createHarness();
     harness.registerAutomaticSync();
     await harness.controller.indexVault();
@@ -2124,13 +2150,18 @@ describe("automatic semantic index synchronization", () => {
       harness.registry.peek(BASE_PATH)?.store.listMetadata()[0].preview,
     ).toContain("alpha old committed");
     const noticesAfterFailure = harness.notices.length;
-
+    expect(harness.plugin.settings.semanticAutoSyncSuspended).toBe(true);
+    obsidianMocks.requestUrl.mockClear();
     harness.modifyFile("Alpha.md", "# Alpha\n\ngamma recovered event");
     await drainAutomaticSync();
+    expect(obsidianMocks.requestUrl).not.toHaveBeenCalled();
+    expect(harness.notices).toHaveLength(noticesAfterFailure);
+    await harness.controller.indexVault();
+    expect(obsidianMocks.requestUrl).toHaveBeenCalled();
     expect(
       harness.registry.peek(BASE_PATH)?.store.listMetadata()[0].preview,
     ).toContain("gamma recovered event");
-    expect(harness.notices.length).toBe(noticesAfterFailure);
+    await harness.controller.dispose();
   });
 
   it("dispose invalidates an in-flight provider result before mutation", async () => {

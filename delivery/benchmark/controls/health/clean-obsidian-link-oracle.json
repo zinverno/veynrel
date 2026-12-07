@@ -1,0 +1,121 @@
+{
+  "version": "1.13.7",
+  "enabled_community_plugins": [],
+  "loaded_community_plugins": [],
+  "fixture_matches_find_plugin": true,
+  "user_files_before_after_identical": true,
+  "fixture_sha256_per_path": {
+    "Cited.md": "0f266c9a277896c7bc887679ba9a79815c2f558f4766ff13a061394993b35daf",
+    "Related.md": "11b64bf6650f7dcaaf05d20e55505206d0903d4ec3d54986fa4f4d4020df94d1",
+    "OnlyProperties.md": "1665b34de59455444b2648d664ca917e3eeb44b83d58a36e120be3ef0e9b3e37",
+    "Empty.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Island.md": "ec9406d0050add9ac9939d97d8437ea19f4d316fe525ad3c7d8db4be30842ad0",
+    "Found.md": "ce3f1f92d5937348f03c76bed661877d73816007b9a8353d8a4509a10e594a58",
+    "Log.md": "61162c28bb13fc58bcbbff2113716a19d90fc83fcad4ec612e98377f8c6b8cae"
+  },
+  "resolved": {
+    "Cited.md": {
+      "Found.md": 1,
+      "Log.md": 1
+    },
+    "Empty.md": {},
+    "Found.md": {},
+    "Island.md": {},
+    "Log.md": {
+      "Found.md": 1
+    },
+    "OnlyProperties.md": {},
+    "Related.md": {
+      "Log.md": 1
+    }
+  },
+  "unresolved": {
+    "Cited.md": {},
+    "Empty.md": {},
+    "Found.md": {},
+    "Island.md": {},
+    "Log.md": {
+      "Missing bridge": 1,
+      "Lost compass": 1,
+      "Missing-map.png": 1
+    },
+    "OnlyProperties.md": {},
+    "Related.md": {}
+  },
+  "observed_file_links_and_embeds": [
+    {
+      "path": "Related.md",
+      "links": [
+        {
+          "link": "Log",
+          "display": "Log",
+          "original": "[[Log]]",
+          "target_path": "Log.md"
+        }
+      ]
+    },
+    {
+      "path": "OnlyProperties.md",
+      "links": []
+    },
+    {
+      "path": "Log.md",
+      "links": [
+        {
+          "link": "Found",
+          "display": "Found",
+          "original": "[[Found]]",
+          "target_path": "Found.md"
+        },
+        {
+          "link": "Missing bridge",
+          "display": "Bridge",
+          "original": "[[Missing bridge|Bridge]]",
+          "target_path": null
+        },
+        {
+          "link": "Lost compass#North",
+          "display": "Lost compass > North",
+          "original": "[[Lost compass#North]]",
+          "target_path": null
+        },
+        {
+          "link": "Missing-map.png",
+          "display": "Missing-map.png",
+          "original": "![[Missing-map.png]]",
+          "target_path": null
+        }
+      ]
+    },
+    {
+      "path": "Island.md",
+      "links": []
+    },
+    {
+      "path": "Found.md",
+      "links": []
+    },
+    {
+      "path": "Empty.md",
+      "links": []
+    },
+    {
+      "path": "Cited.md",
+      "links": [
+        {
+          "link": "Found#Old",
+          "display": "Found > Old",
+          "original": "[[Found#Old]]",
+          "target_path": "Found.md"
+        },
+        {
+          "link": "Log",
+          "display": "Log",
+          "original": "[[Log]]",
+          "target_path": "Log.md"
+        }
+      ]
+    }
+  ],
+  "scope": "Core file resolver and MetadataCache on all 7 active contents, 3 unresolved file targets. Cited links to missing heading Found#Old, which Core resolves to existing file Found.md."
+}

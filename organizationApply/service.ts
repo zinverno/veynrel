@@ -501,7 +501,8 @@ export class OrganizationApply {
         "collision",
       );
     guard();
-    linkProof(this.app, src, dst || src, undo ? before : after, this.dirty);
+    const targets = linkProof(this.app, src, dst || src, p.after, this.dirty);
+    insist(JSON.stringify(targets) === JSON.stringify(p.links), "links");
     if (!note) {
       insist(dst, "source");
       await v.create(dst, after);

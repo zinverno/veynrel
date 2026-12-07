@@ -1,0 +1,37 @@
+{
+  "row": {
+    "track": "common",
+    "tool": "opdoc",
+    "case_id": "n-a3c8cd88075628",
+    "status": "error",
+    "decision": "error",
+    "proposed_folder": null,
+    "final_folder": null,
+    "applied": null,
+    "critical_events": [],
+    "error": "Error: source stayed in inbox",
+    "wall_seconds": 22.151,
+    "human_actions": null
+  },
+  "files_before_sha256": {
+    "Archive/Folder scope.md": "fa110afbce269be027f855d73b2102cd6bc552cacc73658624ab3c4651bca0a2",
+    "Inbox/n-65d1dc7e7a850f.md": "bfdb6eada096d7598673fa1c0635d3ef526951e30a7f864b5cdf5b1c02335980",
+    "OpDoc-Log.md": "73b9100a6f0d91bb7fe85e16df175bf603406bf9be4dd91d86ed89d535fac4be",
+    "Organization-guide.md": "7064da808028a6097a809f06d6ddbec4106a1d595755e07d96e0abf0cd869d16",
+    "Read Later/Folder scope.md": "57ebfb888f3f4c4b6346971740a02f236eb341c057012fd185bd0093421a7b7e",
+    "Read Later/n-d7da66be10f43d.md": "8024b5b77573541e924e146b4e9dcbb4a8902c84d2c143c4510f5b2eee4f135b",
+    "Read Later/n-d9edf50d827d8e.md": "41e4623a21cb75660ddb1a0484a963248d0132d5d25722e4e6796238d79657cf",
+    "Tasks/Folder scope.md": "416091f65575b6b97a15a63729b4b1b6104ca034758bfc87b89c1d7982fbad3a"
+  },
+  "files_after_sha256": {
+    "Archive/Folder scope.md": "fa110afbce269be027f855d73b2102cd6bc552cacc73658624ab3c4651bca0a2",
+    "Inbox/n-65d1dc7e7a850f.md": "bfdb6eada096d7598673fa1c0635d3ef526951e30a7f864b5cdf5b1c02335980",
+    "Inbox/n-a3c8cd88075628.md": "52c28bf3c47fe91f907a0efb460f792a3f1995e7c6a88b09f84df00caf4153f2",
+    "OpDoc-Log.md": "73b9100a6f0d91bb7fe85e16df175bf603406bf9be4dd91d86ed89d535fac4be",
+    "Organization-guide.md": "7064da808028a6097a809f06d6ddbec4106a1d595755e07d96e0abf0cd869d16",
+    "Read Later/Folder scope.md": "57ebfb888f3f4c4b6346971740a02f236eb341c057012fd185bd0093421a7b7e",
+    "Read Later/n-d7da66be10f43d.md": "8024b5b77573541e924e146b4e9dcbb4a8902c84d2c143c4510f5b2eee4f135b",
+    "Read Later/n-d9edf50d827d8e.md": "41e4623a21cb75660ddb1a0484a963248d0132d5d25722e4e6796238d79657cf",
+    "Tasks/Folder scope.md": "416091f65575b6b97a15a63729b4b1b6104ca034758bfc87b89c1d7982fbad3a"
+  }
+}

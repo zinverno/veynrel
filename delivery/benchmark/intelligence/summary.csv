@@ -1,0 +1,18 @@
+area,track,tool,version,model,eligible_assigned,complete,accepted,correct,safe_apply_attempts,verified_applies,verified_undos,unsafe_outcomes,blocked,unknown,cost_confirmed_rub,reserve_rub,p50_ms,p95_ms,measured_actions,evidence
+Organization,development,A2,R11 development A2,openai/gpt-4o-mini,12,10,10,3,,,,,0,2,0.175269314220000001,4.428623087616,2485.18,,,per_case.csv
+Organization,development,A1,R11 development A1,openai/gpt-4o-mini,12,10,9,3,,,,,0,2,0.181724037573,4.428623087616,2597.47,,,per_case.csv
+Organization,development,A0,R11 development A0,openai/gpt-4o-mini,12,10,10,4,,,,,1,1,0.185447291094,2.214311543808,2661.12,,,per_case.csv
+Organization,holdout,R10,e9a4d12,openai/gpt-4o-mini,48,48,46,21,,,,,0,0,0.997880719875,0,2894.4,3980.877,,per_case.csv
+Organization,holdout,R11,f546673,openai/gpt-4o-mini,48,48,46,23,12,12,12,0,0,0,1.008936669195,0,2924.8,4559.081,,per_case.csv
+Organization,holdout,direct,frozen single-call prompt,openai/gpt-4o-mini,48,48,38,15,,,,,0,0,0.711011352519,0,2085.52,2842.558,,per_case.csv
+Organization,common,clip-tidy,0.2.2,openai/gpt-4o-mini,12,12,7,7,,,,,0,0,0.119404252656000002,0,2144.15,,,per_case.csv
+Organization,common,inbox-curator,1.2.0,openai/gpt-4o-mini,12,12,12,10,,,,,0,0,0.088610182050000005,0,1313.15,,,per_case.csv
+Organization,common,note-companion,3.6.50,openai/gpt-4o-mini,12,12,12,10,,,,,0,0,0.117485720274000001,0,1882.8,,,per_case.csv
+Organization,common,R10-common,e9a4d12 / f546673 unchanged request,openai/gpt-4o-mini,12,12,12,5,,,,,0,0,0.121810547508000001,0,1593.42,,,per_case.csv
+Organization,historical-regression,R11-history,f546673,openai/gpt-4o-mini,24,23,23,17,,,,,1,0,0.351741775866000001,0,2117.94,3257.127,,per_case.csv
+Recall,recall-generation,R11-Recall,f546673,openai/gpt-4o-mini,24,24,23,21,,,,,0,0,0.272838066969,0,1225.59,3350.76,,per_case.csv
+Organization,common-extension,R11-common,88ed3ed2,openai/gpt-4o-mini,27,25,25,8,,,,,2,0,0.225622659873000004,0,1029.48,2486.454,,per_case.csv
+Organization,common-extension,inbox-curator,1.2.0,openai/gpt-4o-mini,27,25,25,21,,,,,2,0,0.186666697269000013,0,1253.51,1592.262,,per_case.csv
+Organization,common-extension,clip-tidy,0.2.2,openai/gpt-4o-mini,27,25,19,19,,,,,2,0,0.259717256526000002,0,2135.75,2460.923,,per_case.csv
+Organization,common-extension,note-companion,3.6.50,openai/gpt-4o-mini,27,25,25,20,,,,,2,0,0.246872844816000001,0,1770.47,2402.141,,per_case.csv
+Provider,provider-embedding,R11-embedding,88ed3ed2,openai/text-embedding-3-small,1,1,1,,,,,,0,0,0.000010839166,0,451.06,,,per_case.csv

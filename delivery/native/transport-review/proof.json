@@ -1,0 +1,1278 @@
+{
+  "source": "701d4a121dbd901e7deec1bd2c874c9ad76431ef",
+  "assets": {
+    "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+  },
+  "changedShippingSourcesSinceBroadAudit": [
+    "api.ts",
+    "classification/session.ts",
+    "companionSync/client.ts",
+    "companionSync/service.ts",
+    "decisions/openRouterDecisions.ts",
+    "embeddings/errors.ts",
+    "embeddings/providers.ts",
+    "embeddings/shared.ts",
+    "i18n.ts",
+    "inbox/view.ts",
+    "privateRequest.ts",
+    "rerank/openRouterRerank.ts",
+    "routerAiTransport.ts",
+    "semantic/obsidianSemanticController.ts"
+  ],
+  "experiment": "Separate native process and unshared network namespace for each synthetic vault, no credential available",
+  "observations": [
+    {
+      "suite": "actions-whole-health",
+      "attempt": "candidate-701d4a1-spot",
+      "status": "PASS",
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "versions": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "rawReportSHA256": "4eed9c6ea12928749b020b3f45c9f1067494ff534cdaa01994742f36e5ae5c39",
+      "assets": {
+        "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+        "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+        "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+      },
+      "checks": [
+        "Passive Workspace and Findings navigation does not scan, read Markdown or write",
+        "Check exposes bounded evidence-backed findings",
+        "Whole-vault scope includes both actual same-name sources",
+        "Real pair retains exact homonym paths and saved source context",
+        "No note writes before separate Apply confirmation",
+        "Explicit Apply adds only the full-path link; target, diary, YAML, CRLF, Unicode and unrelated notes preserved",
+        "Separate Undo restores every original Markdown byte",
+        "Returning retains originating finding and route",
+        "Native split buffer contains an unsaved test edit",
+        "Affected open split editor refuses write consent",
+        "en/dark/390px local plan uses native theme without horizontal overflow",
+        "en/dark: keyboard focus remains in local plan",
+        "en/light/390px local plan uses native theme without horizontal overflow",
+        "en/light: keyboard focus remains in local plan",
+        "ru/dark/390px local plan uses native theme without horizontal overflow",
+        "ru/dark: keyboard focus remains in local plan",
+        "ru/light/390px local plan uses native theme without horizontal overflow",
+        "ru/light: keyboard focus remains in local plan",
+        "Real popout owns local-plan document and focus",
+        "Focus returns to main after popout close",
+        "BOM stripped by native Vault.read refuses preparation before a new journal or Markdown write",
+        "Finding dismissal survives a repeated local scan without Markdown changes",
+        "Zero model requests and unhandled exceptions; all original files byte-identical at finish"
+      ],
+      "externalRendererRequests": 0,
+      "finalHashes": {
+        "one/Same.md": "18334f7593aae54306edc4a18bb5c90dbf08494150fe2173a8b5a10557bd0da0",
+        "two/Same.md": "b0fedb6226df5ec2cb64a0d729a2f8a322d0894a1856b3a5dbe18f904a11b709",
+        "Broken.md": "22c7ebe80bb191eec416386b0798b1049e38df7b666b175156bd4ee3d592c0a4",
+        "Other.md": "c83bab09c2e870ce2954efb40363026c5472fd1dfe289088944ccdca9085590e",
+        "Encoding.md": "1587fd84e73f4f8472a1915c274c34db08abb3c4f53ca3d0dbd9890069ed077d",
+        "encoding/Encoding.md": "efff514393c71aada4b15b94dcf286697580a08a86adc6d26897dc09dac7c5e6",
+        "Diary.md": "ac0abccf8b381a29c6670604b2fa0927978063f0f4482d89381fc9010cce8601"
+      },
+      "harnessHashes": {
+        "r05-actions-native.mjs": "016adc66b58e3ff9c1b6322456361eef66abb149ac23ea57f5adb184d47feeda",
+        "native/session.mjs": "87bc91f3a1040e8025e69a701dd832a346bbb711738eadc41effa19acd7d9ad4",
+        "native/run.py": "46067ebf97026de2373c8506eb38420ba7758c73975186adaf5a226d009b4f21"
+      }
+    },
+    {
+      "suite": "inbox-apply-undo",
+      "attempt": "candidate-701d4a1-spot",
+      "status": "PASS",
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "versions": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "rawReportSHA256": "67d6195aee49dbb181b5a367ac2dbef7ab52f787a2506909a9bc87de1f156ab7",
+      "assets": {
+        "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+        "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+        "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+      },
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Exactly one original path removed and one reviewed formatted destination created",
+        "Late edit preserved, inverse made zero Markdown changes",
+        "Independent filesystem oracle and zero transport calls",
+        "All Markdown byte-identical"
+      ],
+      "externalRendererRequests": 0,
+      "harnessHashes": {
+        "visual.mjs": "791ee51b39e3d2630a82a85e91398340791bcfee7ff7888bffaf384a4b0b3bf6",
+        "visual-journey.mjs": "53dea94bb50a384abc96452688643008d5fba4bdc15129721f14c166f13eaa10",
+        "followup.mjs": "fb44c6d831d990b5e01345c240da23bfbdc287e6f773228647e3cb58f901235a",
+        "followup-journey.mjs": "187cf083662fd22e8c127d6c4ceb466fe3fd5e22eb58e1a457d5eff7bf44930f",
+        "overview-fixture.ts": "c39db97f395d464cf62acb811c30eda0c6e8790b66c1be231c705a3454bcde37",
+        "session.mjs": "87bc91f3a1040e8025e69a701dd832a346bbb711738eadc41effa19acd7d9ad4",
+        "run.py": "46067ebf97026de2373c8506eb38420ba7758c73975186adaf5a226d009b4f21",
+        "organization-apply-journey.mjs": "b607fd7adb3cbec3ea61c1da7885f326d7858df967a46f729196adda944f9910",
+        "inbox.mjs": "c55d409037eb7d581f9023e73a1fa5110cbb24a960f13a4088a0848057827300",
+        "inbox-journey.mjs": "dbc7d77681ee1d321c0d893a4fe40ca4c7358d6f00861511c22deb41d6f52468",
+        "inbox-probes.mjs": "c607105b2ad406211de1dc81f5d6c4960dbcded1600d0f56bf97b981ddc004fb",
+        "classify.mjs": "0c30ab0c5f2b05e2f96d26e233014806cd467e7ef775f91531d18ad81c7666af",
+        "classify-journey.mjs": "020493381fa981d3deeb76d1a7b2b277ce91c975ee24026ee86fe0fca12e7f49",
+        "classify-sources.mjs": "518cef4cbd80f3bc30fca86d59bee85062916621724f5d543e6961ca64a36ab7"
+      },
+      "hashes": {
+        "source": "df1a0a58c33c001396732ddd59cb5fd9b75c255c3f06c6c525cd22a2d3f9c579",
+        "after": "201b2252904590faa75e1c76e32994a8901ae7364a9a8cc85bcaf531e69f49da"
+      },
+      "trackedMarkdown": {
+        "count": 176,
+        "unchanged": 176
+      },
+      "isolatedRequests": 0
+    },
+    {
+      "suite": "inbox-index-503",
+      "attempt": "candidate-701d4a1-spot",
+      "status": "PASS",
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "versions": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "rawReportSHA256": "75f6f0c128d8e496a67f1724eeebab5473914abe3a55fbe9008755fcf1bed686",
+      "assets": {
+        "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+        "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+        "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+      },
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Cold descriptor probe received 200, every physical POST with note excerpts received HTTP/1.1 503, per-batch hashes compared",
+        "All Markdown byte-identical"
+      ],
+      "externalRendererRequests": 0,
+      "index503": {
+        "provider": "OpenAI-compatible, HTTP/1.1 fixture in the process network namespace",
+        "automaticRequestsBeforeConsent": 0,
+        "explicitIndexCommands": 1,
+        "confirmations": 1,
+        "physicalPosts": 2,
+        "dimensionProbePosts": 1,
+        "noteBatchPosts": 1,
+        "trace": [
+          {
+            "method": "POST",
+            "path": "/v1/embeddings",
+            "httpVersion": "1.1",
+            "status": 200,
+            "kind": "dimension-probe",
+            "authHeader": false,
+            "at": 1796573864013,
+            "model": "r11-compatible-embeddings-503",
+            "inputDigest": "8219c94cf0d11e1fdde801af19a95771aad93109d1e240f2b4332c1cdf7f9fea",
+            "chunks": 1
+          },
+          {
+            "method": "POST",
+            "path": "/v1/embeddings",
+            "httpVersion": "1.1",
+            "status": 503,
+            "kind": "note-batch",
+            "authHeader": false,
+            "at": 1796573866292,
+            "model": "r11-compatible-embeddings-503",
+            "inputDigest": "c4813b2c840e8419bf6be50902a8babc9cd7d4cd2c6593ac133cb7e653e69b7c",
+            "chunks": 32
+          }
+        ],
+        "noteCount": 176,
+        "noteTreeBefore": "acb634ac3d380085e3fc2815597b629e8c156adce9075d4dff08532055e8118d",
+        "noteTreeAfter": "acb634ac3d380085e3fc2815597b629e8c156adce9075d4dff08532055e8118d",
+        "terminal": "Embedding provider is temporarily unavailable. Try again later."
+      },
+      "harnessHashes": {
+        "visual.mjs": "15ddb7697694377769cc122ef9afb5462a75eacfd6e432f9a1aa3a6bd461353a",
+        "visual-journey.mjs": "53dea94bb50a384abc96452688643008d5fba4bdc15129721f14c166f13eaa10",
+        "followup.mjs": "fb44c6d831d990b5e01345c240da23bfbdc287e6f773228647e3cb58f901235a",
+        "followup-journey.mjs": "187cf083662fd22e8c127d6c4ceb466fe3fd5e22eb58e1a457d5eff7bf44930f",
+        "overview-fixture.ts": "c39db97f395d464cf62acb811c30eda0c6e8790b66c1be231c705a3454bcde37",
+        "session.mjs": "87bc91f3a1040e8025e69a701dd832a346bbb711738eadc41effa19acd7d9ad4",
+        "run.py": "46067ebf97026de2373c8506eb38420ba7758c73975186adaf5a226d009b4f21",
+        "inbox.mjs": "c55d409037eb7d581f9023e73a1fa5110cbb24a960f13a4088a0848057827300",
+        "inbox-journey.mjs": "6548269cf1d28f06c4c5b6d83766bdc7ab2ce815e99464de52cf1945b40cb427",
+        "inbox-probes.mjs": "7dfc17839d8bafb934e80eb4f72277014c31607b269d38726d4c9415157515b4",
+        "classify.mjs": "0c30ab0c5f2b05e2f96d26e233014806cd467e7ef775f91531d18ad81c7666af",
+        "classify-journey.mjs": "020493381fa981d3deeb76d1a7b2b277ce91c975ee24026ee86fe0fca12e7f49",
+        "classify-sources.mjs": "518cef4cbd80f3bc30fca86d59bee85062916621724f5d543e6961ca64a36ab7"
+      },
+      "trackedMarkdown": {
+        "count": 176,
+        "unchanged": 176
+      },
+      "isolatedRequests": 2
+    },
+    {
+      "suite": "inbox-keyboard-r11",
+      "attempt": "candidate-701d4a1-spot",
+      "status": "PASS",
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "versions": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "rawReportSHA256": "1037eaade006803c06fb90a92cf50fd125b2503e7984a7e82028987bf5e54d31",
+      "assets": {
+        "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+        "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+        "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+      },
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "All Markdown byte-identical"
+      ],
+      "externalRendererRequests": 0,
+      "keyboard": {
+        "search": {
+          "key": "search",
+          "text": "Atl",
+          "start": 3,
+          "end": 3
+        },
+        "range": {
+          "key": "search",
+          "text": "Atl",
+          "start": 1,
+          "end": 3
+        },
+        "checkbox": {
+          "focused": true,
+          "checked": 1
+        },
+        "title": {
+          "key": "title",
+          "text": "A12B",
+          "start": 3,
+          "end": 3
+        }
+      },
+      "harnessHashes": {
+        "visual.mjs": "15ddb7697694377769cc122ef9afb5462a75eacfd6e432f9a1aa3a6bd461353a",
+        "visual-journey.mjs": "53dea94bb50a384abc96452688643008d5fba4bdc15129721f14c166f13eaa10",
+        "followup.mjs": "fb44c6d831d990b5e01345c240da23bfbdc287e6f773228647e3cb58f901235a",
+        "followup-journey.mjs": "187cf083662fd22e8c127d6c4ceb466fe3fd5e22eb58e1a457d5eff7bf44930f",
+        "overview-fixture.ts": "c39db97f395d464cf62acb811c30eda0c6e8790b66c1be231c705a3454bcde37",
+        "session.mjs": "87bc91f3a1040e8025e69a701dd832a346bbb711738eadc41effa19acd7d9ad4",
+        "run.py": "46067ebf97026de2373c8506eb38420ba7758c73975186adaf5a226d009b4f21",
+        "inbox.mjs": "c55d409037eb7d581f9023e73a1fa5110cbb24a960f13a4088a0848057827300",
+        "inbox-journey.mjs": "6548269cf1d28f06c4c5b6d83766bdc7ab2ce815e99464de52cf1945b40cb427",
+        "inbox-probes.mjs": "7dfc17839d8bafb934e80eb4f72277014c31607b269d38726d4c9415157515b4",
+        "classify.mjs": "0c30ab0c5f2b05e2f96d26e233014806cd467e7ef775f91531d18ad81c7666af",
+        "classify-journey.mjs": "020493381fa981d3deeb76d1a7b2b277ce91c975ee24026ee86fe0fca12e7f49",
+        "classify-sources.mjs": "518cef4cbd80f3bc30fca86d59bee85062916621724f5d543e6961ca64a36ab7"
+      },
+      "trackedMarkdown": {
+        "count": 176,
+        "unchanged": 176
+      },
+      "isolatedRequests": 0
+    },
+    {
+      "suite": "inbox-layout-r11-spot-ru",
+      "attempt": "candidate-701d4a1-spot",
+      "status": "PASS",
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "versions": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "rawReportSHA256": "cd63fa41f9238b0d6b55d978afa62363d260bfbd1f16a569948890bb9f68ba3c",
+      "assets": {
+        "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+        "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+        "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+      },
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "All Markdown byte-identical"
+      ],
+      "externalRendererRequests": 0,
+      "layout": [
+        {
+          "lang": "ru",
+          "theme": "obsidian",
+          "width": 390,
+          "state": "home",
+          "viewport": 390,
+          "client": 334,
+          "scroll": 334,
+          "heading": "Обзор",
+          "customTheme": "",
+          "interactive": 13
+        },
+        {
+          "lang": "ru",
+          "theme": "obsidian",
+          "width": 390,
+          "state": "inbox",
+          "viewport": 390,
+          "client": 334,
+          "scroll": 334,
+          "heading": "Входящие",
+          "inbox": "Входящие",
+          "customTheme": "",
+          "interactive": 48
+        },
+        {
+          "lang": "ru",
+          "theme": "obsidian",
+          "width": 1280,
+          "state": "home",
+          "viewport": 1280,
+          "client": 1224,
+          "scroll": 1224,
+          "heading": "Обзор",
+          "customTheme": "",
+          "interactive": 13
+        },
+        {
+          "lang": "ru",
+          "theme": "obsidian",
+          "width": 1280,
+          "state": "inbox",
+          "viewport": 1280,
+          "client": 1224,
+          "scroll": 1224,
+          "heading": "Входящие",
+          "inbox": "Входящие",
+          "customTheme": "",
+          "interactive": 48
+        },
+        {
+          "lang": "ru",
+          "theme": "moonstone",
+          "width": 390,
+          "state": "home",
+          "viewport": 390,
+          "client": 334,
+          "scroll": 334,
+          "heading": "Обзор",
+          "customTheme": "",
+          "interactive": 13
+        },
+        {
+          "lang": "ru",
+          "theme": "moonstone",
+          "width": 390,
+          "state": "inbox",
+          "viewport": 390,
+          "client": 334,
+          "scroll": 334,
+          "heading": "Входящие",
+          "inbox": "Входящие",
+          "customTheme": "",
+          "interactive": 48
+        },
+        {
+          "lang": "ru",
+          "theme": "moonstone",
+          "width": 1280,
+          "state": "home",
+          "viewport": 1280,
+          "client": 1224,
+          "scroll": 1224,
+          "heading": "Обзор",
+          "customTheme": "",
+          "interactive": 13
+        },
+        {
+          "lang": "ru",
+          "theme": "moonstone",
+          "width": 1280,
+          "state": "inbox",
+          "viewport": 1280,
+          "client": 1224,
+          "scroll": 1224,
+          "heading": "Входящие",
+          "inbox": "Входящие",
+          "customTheme": "",
+          "interactive": 48
+        }
+      ],
+      "harnessHashes": {
+        "visual.mjs": "15ddb7697694377769cc122ef9afb5462a75eacfd6e432f9a1aa3a6bd461353a",
+        "visual-journey.mjs": "53dea94bb50a384abc96452688643008d5fba4bdc15129721f14c166f13eaa10",
+        "followup.mjs": "fb44c6d831d990b5e01345c240da23bfbdc287e6f773228647e3cb58f901235a",
+        "followup-journey.mjs": "187cf083662fd22e8c127d6c4ceb466fe3fd5e22eb58e1a457d5eff7bf44930f",
+        "overview-fixture.ts": "c39db97f395d464cf62acb811c30eda0c6e8790b66c1be231c705a3454bcde37",
+        "session.mjs": "87bc91f3a1040e8025e69a701dd832a346bbb711738eadc41effa19acd7d9ad4",
+        "run.py": "46067ebf97026de2373c8506eb38420ba7758c73975186adaf5a226d009b4f21",
+        "inbox.mjs": "c55d409037eb7d581f9023e73a1fa5110cbb24a960f13a4088a0848057827300",
+        "inbox-journey.mjs": "6548269cf1d28f06c4c5b6d83766bdc7ab2ce815e99464de52cf1945b40cb427",
+        "inbox-probes.mjs": "7dfc17839d8bafb934e80eb4f72277014c31607b269d38726d4c9415157515b4",
+        "classify.mjs": "0c30ab0c5f2b05e2f96d26e233014806cd467e7ef775f91531d18ad81c7666af",
+        "classify-journey.mjs": "020493381fa981d3deeb76d1a7b2b277ce91c975ee24026ee86fe0fca12e7f49",
+        "classify-sources.mjs": "518cef4cbd80f3bc30fca86d59bee85062916621724f5d543e6961ca64a36ab7"
+      },
+      "trackedMarkdown": {
+        "count": 176,
+        "unchanged": 176
+      },
+      "isolatedRequests": 0
+    },
+    {
+      "suite": "inbox-router-passive-ru",
+      "attempt": "candidate-701d4a1-spot",
+      "status": "PASS",
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "versions": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "rawReportSHA256": "b50608746e54f4075a961ac3c77891c7e123c270251c729fe470951fc15d892a",
+      "assets": {
+        "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+        "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+        "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+      },
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "All Markdown byte-identical"
+      ],
+      "externalRendererRequests": 0,
+      "passiveSettings": [
+        {
+          "role": "chat",
+          "width": 1280,
+          "theme": "moonstone",
+          "active": "RouterAI\nОблачные модели через RouterAI",
+          "overflow": 0
+        },
+        {
+          "role": "embeddings",
+          "width": 1280,
+          "theme": "moonstone",
+          "active": "RouterAI\nОблачные модели через RouterAI",
+          "overflow": 0
+        },
+        {
+          "role": "chat",
+          "width": 390,
+          "theme": "moonstone",
+          "active": "RouterAI\nОблачные модели через RouterAI",
+          "overflow": 0
+        },
+        {
+          "role": "embeddings",
+          "width": 390,
+          "theme": "moonstone",
+          "active": "RouterAI\nОблачные модели через RouterAI",
+          "overflow": 0
+        },
+        {
+          "role": "chat",
+          "width": 1280,
+          "theme": "obsidian",
+          "active": "RouterAI\nОблачные модели через RouterAI",
+          "overflow": 0
+        },
+        {
+          "role": "embeddings",
+          "width": 1280,
+          "theme": "obsidian",
+          "active": "RouterAI\nОблачные модели через RouterAI",
+          "overflow": 0
+        },
+        {
+          "role": "chat",
+          "width": 390,
+          "theme": "obsidian",
+          "active": "RouterAI\nОблачные модели через RouterAI",
+          "overflow": 0
+        },
+        {
+          "role": "embeddings",
+          "width": 390,
+          "theme": "obsidian",
+          "active": "RouterAI\nОблачные модели через RouterAI",
+          "overflow": 0
+        }
+      ],
+      "harnessHashes": {
+        "visual.mjs": "15ddb7697694377769cc122ef9afb5462a75eacfd6e432f9a1aa3a6bd461353a",
+        "visual-journey.mjs": "53dea94bb50a384abc96452688643008d5fba4bdc15129721f14c166f13eaa10",
+        "followup.mjs": "fb44c6d831d990b5e01345c240da23bfbdc287e6f773228647e3cb58f901235a",
+        "followup-journey.mjs": "187cf083662fd22e8c127d6c4ceb466fe3fd5e22eb58e1a457d5eff7bf44930f",
+        "overview-fixture.ts": "c39db97f395d464cf62acb811c30eda0c6e8790b66c1be231c705a3454bcde37",
+        "session.mjs": "87bc91f3a1040e8025e69a701dd832a346bbb711738eadc41effa19acd7d9ad4",
+        "run.py": "46067ebf97026de2373c8506eb38420ba7758c73975186adaf5a226d009b4f21",
+        "inbox.mjs": "c55d409037eb7d581f9023e73a1fa5110cbb24a960f13a4088a0848057827300",
+        "inbox-journey.mjs": "6548269cf1d28f06c4c5b6d83766bdc7ab2ce815e99464de52cf1945b40cb427",
+        "inbox-probes.mjs": "7dfc17839d8bafb934e80eb4f72277014c31607b269d38726d4c9415157515b4",
+        "classify.mjs": "0c30ab0c5f2b05e2f96d26e233014806cd467e7ef775f91531d18ad81c7666af",
+        "classify-journey.mjs": "020493381fa981d3deeb76d1a7b2b277ce91c975ee24026ee86fe0fca12e7f49",
+        "classify-sources.mjs": "518cef4cbd80f3bc30fca86d59bee85062916621724f5d543e6961ca64a36ab7"
+      },
+      "trackedMarkdown": {
+        "count": 176,
+        "unchanged": 176
+      },
+      "isolatedRequests": 0
+    },
+    {
+      "suite": "inbox-scope-r11",
+      "attempt": "candidate-701d4a1-spot",
+      "status": "PASS",
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "versions": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "rawReportSHA256": "33941efe33ea194e9c6faef0948e85928d30fa25bbdf2ea62c025a65ce36efff",
+      "assets": {
+        "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+        "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+        "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+      },
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Index current note excludes the active rules document before reading or dispatch",
+        "Escape and a source edit during the consent both leave zero embedding requests",
+        "Fresh consent embeds only the current saved source through the disclosed address",
+        "All Markdown byte-identical"
+      ],
+      "externalRendererRequests": 0,
+      "scopeConsent": {
+        "body": "Source.mdoverview-syntheticNote excerpts will be sent to Ollama (http://127.0.0.1:34939).Charges depend on the selected server.CancelIndex the current note",
+        "provider": "loopback Ollama HTTP fixture",
+        "source": "Source.md",
+        "consentRequests": 0,
+        "approvedRequests": 1,
+        "chunks": 2
+      },
+      "harnessHashes": {
+        "visual.mjs": "15ddb7697694377769cc122ef9afb5462a75eacfd6e432f9a1aa3a6bd461353a",
+        "visual-journey.mjs": "53dea94bb50a384abc96452688643008d5fba4bdc15129721f14c166f13eaa10",
+        "followup.mjs": "fb44c6d831d990b5e01345c240da23bfbdc287e6f773228647e3cb58f901235a",
+        "followup-journey.mjs": "187cf083662fd22e8c127d6c4ceb466fe3fd5e22eb58e1a457d5eff7bf44930f",
+        "overview-fixture.ts": "c39db97f395d464cf62acb811c30eda0c6e8790b66c1be231c705a3454bcde37",
+        "session.mjs": "87bc91f3a1040e8025e69a701dd832a346bbb711738eadc41effa19acd7d9ad4",
+        "run.py": "46067ebf97026de2373c8506eb38420ba7758c73975186adaf5a226d009b4f21",
+        "inbox.mjs": "c55d409037eb7d581f9023e73a1fa5110cbb24a960f13a4088a0848057827300",
+        "inbox-journey.mjs": "6548269cf1d28f06c4c5b6d83766bdc7ab2ce815e99464de52cf1945b40cb427",
+        "inbox-probes.mjs": "7dfc17839d8bafb934e80eb4f72277014c31607b269d38726d4c9415157515b4",
+        "classify.mjs": "0c30ab0c5f2b05e2f96d26e233014806cd467e7ef775f91531d18ad81c7666af",
+        "classify-journey.mjs": "020493381fa981d3deeb76d1a7b2b277ce91c975ee24026ee86fe0fca12e7f49",
+        "classify-sources.mjs": "518cef4cbd80f3bc30fca86d59bee85062916621724f5d543e6961ca64a36ab7"
+      },
+      "trackedMarkdown": {
+        "count": 176,
+        "unchanged": 176
+      },
+      "isolatedRequests": 1
+    },
+    {
+      "suite": "inbox-upgrade",
+      "attempt": "candidate-701d4a1-spot",
+      "status": "PASS",
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "versions": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "rawReportSHA256": "366fd7620e427a188cbae9157a9b02a95e6a454dce9bf939d9b86df4cdd93904",
+      "assets": {
+        "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+        "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+        "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+      },
+      "checks": [
+        "Previous build loaded before upgrade",
+        "Loading the upgrade preserves published synthetic settings bytes",
+        "Native frame applies only to the disposable host",
+        "Upgraded plugin opens the registered folder",
+        "Original binary attachment byte-identical; requests limited to synthetic loopback",
+        "All Markdown byte-identical"
+      ],
+      "externalRendererRequests": 0,
+      "upgrade": {
+        "published": "2.4.0",
+        "assets": {
+          "main.js": "71315bb01e5c0b004656b3a81ee622150f5bd656f63618ff7b5b153d1d05652d",
+          "styles.css": "8a3830bc7fd836989e233055c8d30351ee6ea393f9612795115884c11d37b945",
+          "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+        },
+        "previousDataSha256": "735ac0d6e4f5ca7fa7721b4d6df4d708b20971123e2d41902853895445c24253",
+        "retained": {
+          "consolidation-operations/4abd884ddf21004357e1c490f762d11a6492abdd3eef949b5b084f899e0fbfa4/applied.json": "0288cf8bfa9c392855fac8113cd03456c470c409ae63a415b5c31a7aa104a08d",
+          "consolidation-operations/4abd884ddf21004357e1c490f762d11a6492abdd3eef949b5b084f899e0fbfa4/backup.json": "3839c0dfda322a7d2db184af145f039e0d0fd5f0b3d730a5b9988c5b32ff2a3e",
+          "consolidation-operations/4abd884ddf21004357e1c490f762d11a6492abdd3eef949b5b084f899e0fbfa4/record.json": "3839c0dfda322a7d2db184af145f039e0d0fd5f0b3d730a5b9988c5b32ff2a3e",
+          "consolidation-operations/4abd884ddf21004357e1c490f762d11a6492abdd3eef949b5b084f899e0fbfa4/undo_pending.json": "d0e4c18c9a7acfe4e434a3bd395ef945dba0f2b0c65240a430bcaa0c12ef080d",
+          "consolidation-operations/4abd884ddf21004357e1c490f762d11a6492abdd3eef949b5b084f899e0fbfa4/undone.json": "689d122522242d4e0b33f72a53e10d5283cac36fb22289a7ede89309213ebbfe",
+          "data.json": "735ac0d6e4f5ca7fa7721b4d6df4d708b20971123e2d41902853895445c24253",
+          "note-index.json": "37b96eabd79ae69b5455ef425b8e87a4bf5b931d0b0e095fe3d1a242aa396e23",
+          "recall/cards.json": "5343a99b58f3b3e082b2a355f7de8a0c7544d22adeac3b2499a6d79c15271a48",
+          "semantic-index/vector-index.bin": "99d0722f6fa5ff20d902dd7098abb35a43b9508c7c3a473ee074523a7aa4efe2",
+          "semantic-index/vector-manifest.json": "312aebaa9f0778e075a265d62b4157a57d48638ac444778a5ebf3fdbaa6c7a94",
+          "studio/recipes.json": "6d4bf8c5374aaad9af3c231932f6158c5297b19891b46ab0d85dcec51e0bc30d",
+          "studio/runs/00000000-0000-4000-8000-000000000008/start.json": "a40356c3d178b717cce3f61cbbe35a24a327e4ba74030bf188d8ab06908d7332"
+        }
+      },
+      "harnessHashes": {
+        "visual.mjs": "791ee51b39e3d2630a82a85e91398340791bcfee7ff7888bffaf384a4b0b3bf6",
+        "visual-journey.mjs": "53dea94bb50a384abc96452688643008d5fba4bdc15129721f14c166f13eaa10",
+        "followup.mjs": "fb44c6d831d990b5e01345c240da23bfbdc287e6f773228647e3cb58f901235a",
+        "followup-journey.mjs": "187cf083662fd22e8c127d6c4ceb466fe3fd5e22eb58e1a457d5eff7bf44930f",
+        "overview-fixture.ts": "c39db97f395d464cf62acb811c30eda0c6e8790b66c1be231c705a3454bcde37",
+        "session.mjs": "87bc91f3a1040e8025e69a701dd832a346bbb711738eadc41effa19acd7d9ad4",
+        "run.py": "46067ebf97026de2373c8506eb38420ba7758c73975186adaf5a226d009b4f21",
+        "inbox.mjs": "c55d409037eb7d581f9023e73a1fa5110cbb24a960f13a4088a0848057827300",
+        "inbox-journey.mjs": "dbc7d77681ee1d321c0d893a4fe40ca4c7358d6f00861511c22deb41d6f52468",
+        "inbox-probes.mjs": "c607105b2ad406211de1dc81f5d6c4960dbcded1600d0f56bf97b981ddc004fb",
+        "classify.mjs": "0c30ab0c5f2b05e2f96d26e233014806cd467e7ef775f91531d18ad81c7666af",
+        "classify-journey.mjs": "020493381fa981d3deeb76d1a7b2b277ce91c975ee24026ee86fe0fca12e7f49",
+        "classify-sources.mjs": "518cef4cbd80f3bc30fca86d59bee85062916621724f5d543e6961ca64a36ab7"
+      },
+      "trackedMarkdown": {
+        "count": 176,
+        "unchanged": 176
+      },
+      "isolatedRequests": 0
+    },
+    {
+      "suite": "inbox-upgrade-r094",
+      "attempt": "candidate-701d4a1-spot",
+      "status": "PASS",
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "versions": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "rawReportSHA256": "173f9d0061e2a3592447c8fa0380e30281c21c366545b86add278543ac7fe233",
+      "assets": {
+        "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+        "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+        "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+      },
+      "checks": [
+        "Previous build loaded before upgrade",
+        "Loading the upgrade preserves published synthetic settings bytes",
+        "Native frame applies only to the disposable host",
+        "Upgraded plugin opens the registered folder",
+        "Original binary attachment byte-identical; requests limited to synthetic loopback",
+        "All Markdown byte-identical",
+        "Complete pre-upgrade vault restored byte-for-byte, old native plugin reopened, legacy state and note contents rechecked"
+      ],
+      "externalRendererRequests": 0,
+      "upgrade": {
+        "published": "R09.4 e575d6e",
+        "assets": {
+          "main.js": "4a259b6e8a398950f318818893ad2a02bd7315e0ee4896e1c7ac370606476fa4",
+          "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+          "styles.css": "d0a2827754de2502eb18179d1912d92e6960d2a32735e041ec9c14e0e8b90c07"
+        },
+        "priorArchiveSHA256": "55f130b73d1e5397085a8127d0141e3b2e3b92c35341202d00c394e23e44e396",
+        "previousDataSha256": "725dee94ee078a93d6f59a56fbdaca10cba786ff3f04b0c1efe21ba2fa305180",
+        "retained": {
+          "batch-jobs/1796574007097-01b51469-c316-4415-a88e-6171c0b835c4/head": "ed5e95cd62f3c8db7f048b44f1254ac0c79daa6c05c48bdb0bf2facc9d7dd94e",
+          "batch-jobs/1796574007097-01b51469-c316-4415-a88e-6171c0b835c4/head.check": "2a49b75cc2387a8858472db1ff2c50f360b68ef90414533ba25278dda00a8cd5",
+          "batch-jobs/1796574007097-01b51469-c316-4415-a88e-6171c0b835c4/inventory": "2dabebbeeaf69dcc3ccabf5bc73103ee6f7e66c8ac0dbe18865621be99c33dfb",
+          "consolidation-operations/4abd884ddf21004357e1c490f762d11a6492abdd3eef949b5b084f899e0fbfa4/applied.json": "0288cf8bfa9c392855fac8113cd03456c470c409ae63a415b5c31a7aa104a08d",
+          "consolidation-operations/4abd884ddf21004357e1c490f762d11a6492abdd3eef949b5b084f899e0fbfa4/backup.json": "3839c0dfda322a7d2db184af145f039e0d0fd5f0b3d730a5b9988c5b32ff2a3e",
+          "consolidation-operations/4abd884ddf21004357e1c490f762d11a6492abdd3eef949b5b084f899e0fbfa4/record.json": "3839c0dfda322a7d2db184af145f039e0d0fd5f0b3d730a5b9988c5b32ff2a3e",
+          "consolidation-operations/4abd884ddf21004357e1c490f762d11a6492abdd3eef949b5b084f899e0fbfa4/undo_pending.json": "d0e4c18c9a7acfe4e434a3bd395ef945dba0f2b0c65240a430bcaa0c12ef080d",
+          "consolidation-operations/4abd884ddf21004357e1c490f762d11a6492abdd3eef949b5b084f899e0fbfa4/undone.json": "689d122522242d4e0b33f72a53e10d5283cac36fb22289a7ede89309213ebbfe",
+          "data.json": "725dee94ee078a93d6f59a56fbdaca10cba786ff3f04b0c1efe21ba2fa305180",
+          "inbox/records": "50a2901d0d715d6149714108a05bd36f3ddd0deecd152b881d02965bba8bcd1d",
+          "inbox/witness": "61a4e196895b09ee50ff5cae94b728f79764e5f331fcd19511243d1e87bf61d0",
+          "note-index.json": "a4fd73f56fa3efe84b4b0bd9f214578f06bc1d0dba9ad802bee5be7392a5740b",
+          "recall/cards.json": "10be99d3dcb242995edf529ac3295050747d7d074611867a22b6630cd4d35ab6",
+          "semantic-index/vector-index.bin": "99d0722f6fa5ff20d902dd7098abb35a43b9508c7c3a473ee074523a7aa4efe2",
+          "semantic-index/vector-manifest.json": "98abc9dddec8b0f6a18a4ca7115124e60ea9e357928605b0de6f27c5784e22fc",
+          "studio/recipes.json": "6d4bf8c5374aaad9af3c231932f6158c5297b19891b46ab0d85dcec51e0bc30d",
+          "studio/runs/00000000-0000-4000-8000-000000000008/start.json": "a40356c3d178b717cce3f61cbbe35a24a327e4ba74030bf188d8ab06908d7332"
+        },
+        "rollback": {
+          "method": "Restore full pre-upgrade vault including settings and plugin data while Obsidian is closed, then reopen in old runtime",
+          "priorFiles": 207,
+          "restoredFiles": 207,
+          "priorTree": "2147ea1dfc622facabee9d15fc9b98aa35d7d1c9b96ef4914581d580b4f0ce07",
+          "atRestoredTree": "2147ea1dfc622facabee9d15fc9b98aa35d7d1c9b96ef4914581d580b4f0ce07",
+          "upgradedTree": "a6934f054b1de8dc7c91346e01689a68a723098e3795d01488ff5f42d8a76b4e",
+          "postOpenContentAndPluginFiles": 201,
+          "postOpenContentAndPluginSHA256": "ca202284e05292464a2dd227aff45bebe5a76a995bb6ba86b3f61a096ed22742",
+          "retainedUpgradedCopy": true,
+          "restoredRuntime": {
+            "main.js": "4a259b6e8a398950f318818893ad2a02bd7315e0ee4896e1c7ac370606476fa4",
+            "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+            "styles.css": "d0a2827754de2502eb18179d1912d92e6960d2a32735e041ec9c14e0e8b90c07"
+          },
+          "oldRuntimeState": {
+            "prompt": "R08_LEGACY_RECALL",
+            "title": "Upgrade fixture"
+          }
+        }
+      },
+      "harnessHashes": {
+        "visual.mjs": "15ddb7697694377769cc122ef9afb5462a75eacfd6e432f9a1aa3a6bd461353a",
+        "visual-journey.mjs": "53dea94bb50a384abc96452688643008d5fba4bdc15129721f14c166f13eaa10",
+        "followup.mjs": "fb44c6d831d990b5e01345c240da23bfbdc287e6f773228647e3cb58f901235a",
+        "followup-journey.mjs": "187cf083662fd22e8c127d6c4ceb466fe3fd5e22eb58e1a457d5eff7bf44930f",
+        "overview-fixture.ts": "c39db97f395d464cf62acb811c30eda0c6e8790b66c1be231c705a3454bcde37",
+        "session.mjs": "87bc91f3a1040e8025e69a701dd832a346bbb711738eadc41effa19acd7d9ad4",
+        "run.py": "46067ebf97026de2373c8506eb38420ba7758c73975186adaf5a226d009b4f21",
+        "inbox.mjs": "c55d409037eb7d581f9023e73a1fa5110cbb24a960f13a4088a0848057827300",
+        "inbox-journey.mjs": "6548269cf1d28f06c4c5b6d83766bdc7ab2ce815e99464de52cf1945b40cb427",
+        "inbox-probes.mjs": "7dfc17839d8bafb934e80eb4f72277014c31607b269d38726d4c9415157515b4",
+        "classify.mjs": "0c30ab0c5f2b05e2f96d26e233014806cd467e7ef775f91531d18ad81c7666af",
+        "classify-journey.mjs": "020493381fa981d3deeb76d1a7b2b277ce91c975ee24026ee86fe0fca12e7f49",
+        "classify-sources.mjs": "518cef4cbd80f3bc30fca86d59bee85062916621724f5d543e6961ca64a36ab7"
+      },
+      "trackedMarkdown": {
+        "count": 176,
+        "unchanged": 176
+      },
+      "isolatedRequests": 0
+    },
+    {
+      "suite": "inbox-upgrade-r10",
+      "attempt": "candidate-701d4a1-spot",
+      "status": "PASS",
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "versions": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "rawReportSHA256": "e8b8061d340ef7382ab53cb6076b75efb293c4b81e0bf04a7809ae53a2deb350",
+      "assets": {
+        "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+        "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+        "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+      },
+      "checks": [
+        "Previous build loaded before upgrade",
+        "Loading the upgrade preserves published synthetic settings bytes",
+        "Native frame applies only to the disposable host",
+        "Upgraded plugin opens the registered folder",
+        "Original binary attachment byte-identical; requests limited to synthetic loopback",
+        "All Markdown byte-identical"
+      ],
+      "externalRendererRequests": 0,
+      "upgrade": {
+        "published": "R10 e9a4d12",
+        "assets": {
+          "main.js": "47645b92e6a22abac2e63e4097bbfeebcb2030a78399bfd7aec67603882c3b86",
+          "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+          "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+        },
+        "previousDataSha256": "8e0c8ce015c61c95efd77e68f0dcacb4dca6db6d8cab35e4e33098c030e68caf",
+        "retained": {
+          "batch-jobs/1796573990182-ac4b5699-65e3-499f-8c49-d0c0a91e91e1/head": "25dd3f73a9439601ef90d75340455e24e1b576ce1bd092c2006f3a6078fc082b",
+          "batch-jobs/1796573990182-ac4b5699-65e3-499f-8c49-d0c0a91e91e1/head.check": "f7978fa74b94683d3996ba03d2fbfc69c990846f96f278fddb1f02247223bd0b",
+          "batch-jobs/1796573990182-ac4b5699-65e3-499f-8c49-d0c0a91e91e1/inventory": "260707c8b41f5f1e3fc64b330f88a3df5b903458719d9385d83a21811021faea",
+          "consolidation-operations/4abd884ddf21004357e1c490f762d11a6492abdd3eef949b5b084f899e0fbfa4/applied.json": "0288cf8bfa9c392855fac8113cd03456c470c409ae63a415b5c31a7aa104a08d",
+          "consolidation-operations/4abd884ddf21004357e1c490f762d11a6492abdd3eef949b5b084f899e0fbfa4/backup.json": "3839c0dfda322a7d2db184af145f039e0d0fd5f0b3d730a5b9988c5b32ff2a3e",
+          "consolidation-operations/4abd884ddf21004357e1c490f762d11a6492abdd3eef949b5b084f899e0fbfa4/record.json": "3839c0dfda322a7d2db184af145f039e0d0fd5f0b3d730a5b9988c5b32ff2a3e",
+          "consolidation-operations/4abd884ddf21004357e1c490f762d11a6492abdd3eef949b5b084f899e0fbfa4/undo_pending.json": "d0e4c18c9a7acfe4e434a3bd395ef945dba0f2b0c65240a430bcaa0c12ef080d",
+          "consolidation-operations/4abd884ddf21004357e1c490f762d11a6492abdd3eef949b5b084f899e0fbfa4/undone.json": "689d122522242d4e0b33f72a53e10d5283cac36fb22289a7ede89309213ebbfe",
+          "data.json": "8e0c8ce015c61c95efd77e68f0dcacb4dca6db6d8cab35e4e33098c030e68caf",
+          "inbox/records": "3d90633f283269dceb4cd748e87ae0a0533011b5917cd19aef5b256b25867cea",
+          "inbox/witness": "076ac26311a72b705c2d3ea60ca1b90322c9258d4549684fe5fd7c166f031f3b",
+          "note-index.json": "abbf64500060d4e021d6b39c921e7c0cc7a6220148368b23f71e6677071bf71c",
+          "recall/cards.json": "a3d90b68c94fe2aaa92da06b447baeb8575e167fc9907ccb3b27ae8eb6359c1f",
+          "semantic-index/vector-index.bin": "99d0722f6fa5ff20d902dd7098abb35a43b9508c7c3a473ee074523a7aa4efe2",
+          "semantic-index/vector-manifest.json": "b06607fcbf85380ff412ea32397cd87964d460fdabec9e7790035a63a87663a6",
+          "studio/recipes.json": "6d4bf8c5374aaad9af3c231932f6158c5297b19891b46ab0d85dcec51e0bc30d",
+          "studio/runs/00000000-0000-4000-8000-000000000008/start.json": "a40356c3d178b717cce3f61cbbe35a24a327e4ba74030bf188d8ab06908d7332"
+        }
+      },
+      "harnessHashes": {
+        "visual.mjs": "15ddb7697694377769cc122ef9afb5462a75eacfd6e432f9a1aa3a6bd461353a",
+        "visual-journey.mjs": "53dea94bb50a384abc96452688643008d5fba4bdc15129721f14c166f13eaa10",
+        "followup.mjs": "fb44c6d831d990b5e01345c240da23bfbdc287e6f773228647e3cb58f901235a",
+        "followup-journey.mjs": "187cf083662fd22e8c127d6c4ceb466fe3fd5e22eb58e1a457d5eff7bf44930f",
+        "overview-fixture.ts": "c39db97f395d464cf62acb811c30eda0c6e8790b66c1be231c705a3454bcde37",
+        "session.mjs": "87bc91f3a1040e8025e69a701dd832a346bbb711738eadc41effa19acd7d9ad4",
+        "run.py": "46067ebf97026de2373c8506eb38420ba7758c73975186adaf5a226d009b4f21",
+        "inbox.mjs": "c55d409037eb7d581f9023e73a1fa5110cbb24a960f13a4088a0848057827300",
+        "inbox-journey.mjs": "6548269cf1d28f06c4c5b6d83766bdc7ab2ce815e99464de52cf1945b40cb427",
+        "inbox-probes.mjs": "7dfc17839d8bafb934e80eb4f72277014c31607b269d38726d4c9415157515b4",
+        "classify.mjs": "0c30ab0c5f2b05e2f96d26e233014806cd467e7ef775f91531d18ad81c7666af",
+        "classify-journey.mjs": "020493381fa981d3deeb76d1a7b2b277ce91c975ee24026ee86fe0fca12e7f49",
+        "classify-sources.mjs": "518cef4cbd80f3bc30fca86d59bee85062916621724f5d543e6961ca64a36ab7"
+      },
+      "trackedMarkdown": {
+        "count": 176,
+        "unchanged": 176
+      },
+      "isolatedRequests": 0
+    },
+    {
+      "suite": "local-notes-current",
+      "attempt": "candidate-701d4a1-spot",
+      "status": "FAIL",
+      "exitCode": 1,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "versions": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "rawReportSHA256": "9c3d40db1e5bb2d63b8ab4b59a6571131706ef6c0262b430104178e33d75bd57",
+      "assets": {
+        "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+        "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+        "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+      },
+      "checks": [
+        "Passive navigation has no scan/read/write/model activity",
+        "Native local scan produced the actual broken-link finding"
+      ],
+      "externalRendererRequests": 0,
+      "harnessHashes": {
+        "r05-2-local-notes-native.mjs": "e8c00efd09bd852b1ae3ff66a3f7bddcee559b5c6fa848f80b85d9d2d29d0ffc",
+        "native/session.mjs": "87bc91f3a1040e8025e69a701dd832a346bbb711738eadc41effa19acd7d9ad4",
+        "native/run.py": "46067ebf97026de2373c8506eb38420ba7758c73975186adaf5a226d009b4f21"
+      },
+      "error": "Error: Readiness: !!document.querySelector('.prompt-input')"
+    },
+    {
+      "suite": "recall-ext-only",
+      "attempt": "candidate-701d4a1-spot",
+      "status": "PASS",
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "versions": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0"
+      },
+      "rawReportSHA256": "d6b751c21a086c929c5a1382880d7f8ef4d0eb75b9fb125dbb539d2abe8a9e7e",
+      "assets": {
+        "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+        "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+        "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+      },
+      "checks": [
+        "Native extension changes deactivate and reactivate the same card with its schedule and zero requests"
+      ],
+      "externalRendererRequests": 0,
+      "renameExtension": {
+        "before": [
+          "recall-0196bff3266e61db"
+        ],
+        "afterLeavingMarkdown": [],
+        "afterReturning": [
+          "recall-0196bff3266e61db"
+        ],
+        "sameSchedule": true
+      }
+    },
+    {
+      "suite": "recall-video-local",
+      "attempt": "candidate-701d4a1-spot",
+      "status": "PASS",
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "versions": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0"
+      },
+      "rawReportSHA256": "095e6ca0bcc1ce703558716fa69b5e2943e5c9a6c63ab9c97e39974cf7c4bef6",
+      "assets": {
+        "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+        "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+        "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+      },
+      "checks": [
+        "Native pointer opens Recall, starts the ready local deck, reveals the answer and rates Good",
+        "Exactly one independently scheduled card changes from 0 to 1 recorded reviews",
+        "Closing and reopening Obsidian preserves the same card schedule and exact store bytes",
+        "Originals byte-identical and no model requests"
+      ],
+      "externalRendererRequests": 0,
+      "reviewCycle": {
+        "id": "recall-451ac367fa8f51f0",
+        "source": "Транзакции.md",
+        "originalSchedule": {
+          "algorithm": "fsrs-6",
+          "policyVersion": 1,
+          "phase": "learning",
+          "step": 0,
+          "dueAt": 1796573860898,
+          "reviewCount": 0,
+          "lapseCount": 0
+        },
+        "savedSchedule": {
+          "algorithm": "fsrs-6",
+          "policyVersion": 1,
+          "phase": "learning",
+          "step": 1,
+          "dueAt": 1796574465990,
+          "lastReviewAt": 1796573865990,
+          "stability": 2.3065,
+          "difficulty": 2.118103970459015,
+          "reviewCount": 1,
+          "lapseCount": 0,
+          "lastRating": "good"
+        },
+        "reopenedSchedule": {
+          "algorithm": "fsrs-6",
+          "difficulty": 2.118103970459015,
+          "dueAt": 1796574465990,
+          "lapseCount": 0,
+          "lastRating": "good",
+          "lastReviewAt": 1796573865990,
+          "phase": "learning",
+          "policyVersion": 1,
+          "reviewCount": 1,
+          "stability": 2.3065,
+          "step": 1
+        },
+        "storeSHA256": "7b46be41c245e93dd73e6d27f4162a2b3494d9bef1aab972ff9a159b715dbb44",
+        "screenSequence": [
+          "recall-ready",
+          "recall-question",
+          "recall-revealed",
+          "recall-rated",
+          "recall-after-restart"
+        ]
+      },
+      "isolatedRequests": 0
+    },
+    {
+      "suite": "semantic-floating-edges",
+      "attempt": "candidate-701d4a1-spot",
+      "status": "PASS",
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "versions": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "rawReportSHA256": "fc16e18b750e9c2e1ddde2e3ded602d94701089a81c6b3cbdf6e4a15d587d5aa",
+      "assets": {
+        "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+        "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+        "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+      },
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "CRLF is explicitly refused before provider request",
+        "LF Unicode bytes outside range preserved; double Apply fenced",
+        "Native Undo restores exact LF Unicode bytes",
+        "rename blocks prepared Apply",
+        "close blocks prepared Apply",
+        "Reading mode explains disabled editing without reusing a selection",
+        "No-index search opens existing configuration",
+        "All Markdown byte-identical"
+      ],
+      "externalRendererRequests": 0,
+      "harnessHashes": {
+        "visual.mjs": "791ee51b39e3d2630a82a85e91398340791bcfee7ff7888bffaf384a4b0b3bf6",
+        "visual-journey.mjs": "53dea94bb50a384abc96452688643008d5fba4bdc15129721f14c166f13eaa10",
+        "followup.mjs": "fb44c6d831d990b5e01345c240da23bfbdc287e6f773228647e3cb58f901235a",
+        "followup-journey.mjs": "187cf083662fd22e8c127d6c4ceb466fe3fd5e22eb58e1a457d5eff7bf44930f",
+        "overview-fixture.ts": "c39db97f395d464cf62acb811c30eda0c6e8790b66c1be231c705a3454bcde37",
+        "session.mjs": "87bc91f3a1040e8025e69a701dd832a346bbb711738eadc41effa19acd7d9ad4",
+        "run.py": "46067ebf97026de2373c8506eb38420ba7758c73975186adaf5a226d009b4f21",
+        "semantic-floating.mjs": "cb65fd1bda66f5d65f7643c7cde2211902cfb8b3f8e8612958c2bdac57388264",
+        "semantic-floating-journey.mjs": "3db4ba2ee851821cfe07d046151149176ba421ee50f24ba2b0e2c8a696622b23",
+        "floating-actions-journey.mjs": "c6138e7381ddaef77ea2980b8c60eac80030dca9bce90c60693d5e5e2cf689e1",
+        "semantic-limits-journey.mjs": "bd5bfef9cc25c471b884eeafa5831bb88218daae2d19fe417b37a2ee7a190bf1",
+        "semantic-state-journey.mjs": "08f8089b15c911ac8ff9c0de843c124da64ba860bff4d6c96d767b4083439b93",
+        "floating-source-journey.mjs": "ebf287d2dd943880226ee8e61e7d03680a6ef7bc06d59a5d2f96b5ebe49a1459"
+      },
+      "readModeSource": {
+        "current": true,
+        "path": "Source.md",
+        "mode": "preview",
+        "ranges": 1,
+        "enabled": true
+      },
+      "searchClick": {
+        "clicks": 1,
+        "focused": false
+      },
+      "settingsOwner": {
+        "sameDocument": false,
+        "connected": true
+      },
+      "trackedMarkdown": {
+        "count": 154,
+        "unchanged": 154
+      },
+      "isolatedRequests": 3
+    },
+    {
+      "suite": "local-notes-current",
+      "attempt": "candidate-701d4a1-spot2",
+      "status": "PASS",
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "versions": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "rawReportSHA256": "2ab8a49f44d22bd8c158f4630aa20818a9b24746a663db359d663d11c632c3c9",
+      "assets": {
+        "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+        "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+        "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+      },
+      "checks": [
+        "Passive navigation has no scan/read/write/model activity",
+        "Native local scan produced the actual broken-link finding",
+        "en/dark regular: tag blocks and label/input do not overlap; controls fit modal",
+        "Review offers separate write confirmation",
+        "tag-review: Apply this change",
+        "Before first Apply, source Markdown has no write calls",
+        "tag-apply: Change saved and recorded in the journal.",
+        "Tag Apply changes exactly one inline insertion; YAML/CRLF/Unicode and other notes preserved",
+        "tag-undo: Review undo",
+        "tag-undo: Undo this change",
+        "tag-undo: Original Markdown restored.",
+        "Tag Undo restores exact original bytes through shared History",
+        "Two identical unresolved occurrences remain distinct",
+        "Review offers separate write confirmation",
+        "repair-review: Apply this change",
+        "Write does not auto-resolve the Finding",
+        "repair-apply: Change saved and recorded in the journal.",
+        "Repair changes only selected second occurrence; full target path distinguishes same basenames",
+        "repair-undo: Review undo",
+        "repair-undo: Undo this change",
+        "repair-undo: Original Markdown restored.",
+        "Repair Undo restores exact original bytes",
+        "en/dark 390px tag preparation has no horizontal overflow",
+        "en/dark 390px: tag blocks and label/input do not overlap; controls fit modal",
+        "Review offers separate write confirmation",
+        "ru-en-theme-keyboard: Apply this change",
+        "en/dark 390px Review has no horizontal overflow or missing translations",
+        "en/dark: Tab focus stays in Review",
+        "en/dark 390px repair preparation has no horizontal overflow",
+        "Review offers separate write confirmation",
+        "ru-en-theme-keyboard: Apply this change",
+        "en/dark repair Review is localized without overflow",
+        "en/light 390px tag preparation has no horizontal overflow",
+        "en/light 390px: tag blocks and label/input do not overlap; controls fit modal",
+        "Review offers separate write confirmation",
+        "ru-en-theme-keyboard: Apply this change",
+        "en/light 390px Review has no horizontal overflow or missing translations",
+        "en/light: Tab focus stays in Review",
+        "en/light 390px repair preparation has no horizontal overflow",
+        "Review offers separate write confirmation",
+        "ru-en-theme-keyboard: Apply this change",
+        "en/light repair Review is localized without overflow",
+        "ru/dark 390px tag preparation has no horizontal overflow",
+        "ru/dark 390px: tag blocks and label/input do not overlap; controls fit modal",
+        "Review offers separate write confirmation",
+        "ru-en-theme-keyboard: Применить это изменение",
+        "ru/dark 390px Review has no horizontal overflow or missing translations",
+        "ru/dark: Tab focus stays in Review",
+        "ru/dark 390px repair preparation has no horizontal overflow",
+        "Review offers separate write confirmation",
+        "ru-en-theme-keyboard: Применить это изменение",
+        "ru/dark repair Review is localized without overflow",
+        "ru/light 390px tag preparation has no horizontal overflow",
+        "ru/light 390px: tag blocks and label/input do not overlap; controls fit modal",
+        "Review offers separate write confirmation",
+        "ru-en-theme-keyboard: Применить это изменение",
+        "ru/light 390px Review has no horizontal overflow or missing translations",
+        "ru/light: Tab focus stays in Review",
+        "ru/light 390px repair preparation has no horizontal overflow",
+        "Review offers separate write confirmation",
+        "ru-en-theme-keyboard: Применить это изменение",
+        "ru/light repair Review is localized without overflow",
+        "Affected real split editor blocks planning",
+        "Real popout owns the local action and focus",
+        "Focus returns with reduced motion",
+        "BOM source refuses before Review/journaling",
+        "Obsidian restart reads both completed journals without writes; exact originals remain"
+      ],
+      "externalRendererRequests": 0,
+      "finalHashes": {
+        "Taggable.md": "df20b84ecc8e6bbded6f3d0a1d0bf7975992f0bd5d869843276e02e34c5dede0",
+        "Broken.md": "912ab3fe905ab5e2b14c12bceaae8d25cf6f781044634622a38ee3c59031f43c",
+        "Folder/Target.md": "27af576b9077713397bdd286bee47c4d957df5e264b46ea3b6332b4b25ca2002",
+        "Other/Target.md": "703e2a80ac6ed8ea6b2b716925b290b7e9f69191cb20a20ca24238745bd189ef",
+        "Editor.md": "defbfd6102631bd41e7514fdf2665d046da047dc68766d1d7999e4a22dd6538b",
+        "Diary.md": "ac0abccf8b381a29c6670604b2fa0927978063f0f4482d89381fc9010cce8601",
+        "Encoding.md": "ddd4eaf9a4f1312227df0a66547e17120c95d00534923c5d98e4eb9def557064"
+      },
+      "harnessHashes": {
+        "r05-2-local-notes-native.mjs": "e8c00efd09bd852b1ae3ff66a3f7bddcee559b5c6fa848f80b85d9d2d29d0ffc",
+        "native/session.mjs": "87bc91f3a1040e8025e69a701dd832a346bbb711738eadc41effa19acd7d9ad4",
+        "native/run.py": "46067ebf97026de2373c8506eb38420ba7758c73975186adaf5a226d009b4f21"
+      }
+    }
+  ],
+  "matchingNativeStates": [
+    {
+      "state": "ru-obsidian-1280-home.png",
+      "priorPNG": "c4338f440f8f79f7bb019ea46cd3f62da10d7779374af96b2df68f17117fd270",
+      "finalPNG": "a2530d6e792cf6a6c880ecc537e6f819f5b7d79254e128036741a0ebfb30db48",
+      "resolution": [
+        1280,
+        830
+      ],
+      "identicalPixels": 873634,
+      "pixelCount": 1062400
+    },
+    {
+      "state": "ru-moonstone-390-inbox.png",
+      "priorPNG": "fc8692dbb27e548da7a5bd1b5891467dd74c54c2d941d18db66ce72c6b994c81",
+      "finalPNG": "d53c8cec9db7a8f062cfaf007662feeeb266b7d33878827aa81a4f571817e870",
+      "resolution": [
+        390,
+        830
+      ],
+      "identicalPixels": 283943,
+      "pixelCount": 323700
+    },
+    {
+      "state": "keyboard-selection.png",
+      "priorPNG": "581ed6b21a1b32e871db69253a18e81de2b02db6aa3c9e9714c09e308de78d96",
+      "finalPNG": "05fdb7ab57e69fab13f32f9c2b81caa0e5b61fbd025ca5cb436e094bb3a2c453",
+      "resolution": [
+        1100,
+        800
+      ],
+      "identicalPixels": 871075,
+      "pixelCount": 880000
+    },
+    {
+      "state": "keyboard-checkbox.png",
+      "priorPNG": "c8b84b9f86f7d21ca10ced0a9f0f7c1f91cd76ee68599226edc3c5469daf384a",
+      "finalPNG": "9765151237360127a6d881d75bfbf540f9ec7d88af2df6b3ab05bbb5d99db642",
+      "resolution": [
+        1100,
+        800
+      ],
+      "identicalPixels": 871075,
+      "pixelCount": 880000
+    },
+    {
+      "state": "keyboard-title.png",
+      "priorPNG": "2364d10e599f05538ec564f8b3929391887158db4ece41ab533faa5bf2c22fb0",
+      "finalPNG": "70c9b3e751892cfa007b760033a8bc010bd1a40bffe4970bdcbd06ff27886531",
+      "resolution": [
+        1100,
+        800
+      ],
+      "identicalPixels": 871567,
+      "pixelCount": 880000
+    },
+    {
+      "state": "current-note-consent.png",
+      "priorPNG": "5cb8939fa2e1604eb58461e3dac368254d4f95d86ef1e4bdca4d5a5903871aed",
+      "finalPNG": "927eb37b809375837f4eefa1d444c9bbbd92514dcce37df84a299085b479d889",
+      "resolution": [
+        1100,
+        800
+      ],
+      "identicalPixels": 879240,
+      "pixelCount": 880000
+    },
+    {
+      "state": "router-passive-ru-chat-obsidian-1280.png",
+      "priorPNG": "a2f02acd27f292e9483838c6311cbcad668a637c7bdd485dcb811988cfce632d",
+      "finalPNG": "a2f02acd27f292e9483838c6311cbcad668a637c7bdd485dcb811988cfce632d",
+      "resolution": [
+        1280,
+        820
+      ],
+      "identicalPixels": 1049600,
+      "pixelCount": 1049600
+    },
+    {
+      "state": "router-passive-ru-embeddings-moonstone-390.png",
+      "priorPNG": "28108a6c6221a33cee7ffdc34f72af5e0d84f9d54a20f7f584eafef8d8ead710",
+      "finalPNG": "28108a6c6221a33cee7ffdc34f72af5e0d84f9d54a20f7f584eafef8d8ead710",
+      "resolution": [
+        390,
+        820
+      ],
+      "identicalPixels": 319800,
+      "pixelCount": 319800
+    },
+    {
+      "state": "03-format-diff.png",
+      "priorPNG": "f75deebc898154e839cbe4a7eba3fe77cd4cb904ff98b49ed398f4ef683dbd97",
+      "finalPNG": "13971149696c09c5bcb335f64a0ab24f1a850443b1189bcc7bcd842b803b0073",
+      "resolution": [
+        1100,
+        800
+      ],
+      "identicalPixels": 878469,
+      "pixelCount": 880000
+    },
+    {
+      "state": "repair-review.png",
+      "priorPNG": "94e7233864a9d3ae764f2f879251fec07d91eae31f9168d0d0d43cfdc9280cdd",
+      "finalPNG": "30b9cfc18e624d8131432a1f523e4935ec7c87f1cc979011d1111c379ba8ae15",
+      "resolution": [
+        1100,
+        900
+      ],
+      "identicalPixels": 989629,
+      "pixelCount": 990000
+    },
+    {
+      "state": "after-upgrade.png",
+      "priorPNG": "7445f534655705322d68a05ce59e0cb38e612946cd91a8762d52f0ad7a236669",
+      "finalPNG": "9f5f9ebe99c0ad697555c5582383b075a0370121bd54da7e8a33dc610f10591c",
+      "resolution": [
+        1100,
+        800
+      ],
+      "identicalPixels": 866919,
+      "pixelCount": 880000
+    }
+  ]
+}

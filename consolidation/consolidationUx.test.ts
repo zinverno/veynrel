@@ -1,3 +1,4 @@
+import "../tests/protectedMarkdownFixture";
 import { describe, expect, it, vi } from "vitest";
 
 const dom = vi.hoisted(() => {

@@ -1,3 +1,4 @@
+import { protectedMarkdownContent } from "../utils/protectedMarkdown";
 import { MarkdownView, type App, type TFile, type EventRef } from "obsidian";
 import { instructionPath } from "../instructions/registry";
 import {
@@ -99,6 +100,7 @@ export class BatchSource {
     check();
     const text = await this.app.vault.read(file);
     check(text);
+    ensure(!protectedMarkdownContent(text), "source");
     return { file, view, text, check };
   }
   async backup(folder: string, path: string, original: string) {

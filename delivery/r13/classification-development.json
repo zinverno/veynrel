@@ -1,0 +1,76 @@
+{
+  "Qwen2.5 0.5B": {
+    "freezeSha256": "626610090d84a67383dc06491ef4b07de035cf8fbd6c8dbb28b0118ff12d6917",
+    "observationsSha256": "810a4bc8e41b34ae6ba31f272deb8d3bcd7dce33da071620f7ae234e086fb981",
+    "arms": {
+      "r11": {
+        "assigned": 24,
+        "attempted": 24,
+        "received": 24,
+        "technical": 0,
+        "correct": 0,
+        "finishReasons": {
+          "stop": 24
+        }
+      },
+      "purpose-v1": {
+        "assigned": 24,
+        "attempted": 24,
+        "received": 24,
+        "technical": 0,
+        "correct": 0,
+        "finishReasons": {
+          "length": 3,
+          "stop": 21
+        }
+      },
+      "c2": {
+        "assigned": 24,
+        "attempted": 24,
+        "received": 24,
+        "technical": 0,
+        "correct": 0,
+        "finishReasons": {
+          "stop": 13,
+          "length": 11
+        }
+      }
+    }
+  },
+  "Qwen3-VL 2B JSON": {
+    "freezeSha256": "d6a7eefce1954b13f84b64ba10f040cd21cadcc07873d0059b6ca9b96e4685b8",
+    "observationsSha256": "78068d6eab3e34cb4d7ff77d49e47edf64fdee5fc5497e04f27b9d5f1de23ee9",
+    "arms": {
+      "r11": {
+        "assigned": 12,
+        "attempted": 1,
+        "received": 1,
+        "technical": 0,
+        "correct": 0,
+        "finishReasons": {
+          "stop": 1
+        }
+      },
+      "purpose-v1": {
+        "assigned": 12,
+        "attempted": 1,
+        "received": 0,
+        "technical": 0,
+        "correct": 0,
+        "finishReasons": {
+          "None": 1
+        }
+      },
+      "c2": {
+        "assigned": 12,
+        "attempted": 1,
+        "received": 0,
+        "technical": 0,
+        "correct": 0,
+        "finishReasons": {
+          "None": 1
+        }
+      }
+    }
+  }
+}

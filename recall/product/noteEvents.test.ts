@@ -28,10 +28,34 @@ function fixture(raw?: string) {
     await vi.advanceTimersByTimeAsync(351);
     expect(product.getSnapshot().ingesting).toBe(false);
   };
-  return { ...f, product, edit };
+  return { ...f, product, edit, handlers };
 }
 
 describe("saved-note events and Recall no-op persistence", () => {
+  it("retires cards when their source leaves Markdown and restores its schedule on return", async () => {
+    const f = fixture();
+    await f.product.initialize();
+    await f.edit("## Flashcards\nWhere?::Here.");
+    await f.product.startSession();
+    f.product.revealAnswer();
+    await f.product.rate("easy");
+    f.product.endSession();
+    const prior = Object.values(decodeRecall(f.files.get(cardsPath)!).data!.cards)[0];
+    const rename = async (path: string) => {
+      const old = f.note.path;
+      f.note.path = path;
+      const notify = f.handlers.get("rename") as (file: typeof f.note, oldPath: string) => void;
+      notify(f.note, old);
+      await vi.advanceTimersByTimeAsync(351);
+    };
+    await rename("A.txt");
+    expect(f.product.getSnapshot().totalActive).toBe(0);
+    await rename("A.md");
+    expect(f.product.getSnapshot().totalActive).toBe(1);
+    expect(decodeRecall(f.files.get(cardsPath)!).data!.cards[prior.id].schedule).toEqual(prior.schedule);
+    f.product.dispose();
+  });
+
   it.each([0, 1000])("does not rewrite metadata for three prose edits with %i existing cards", async size => {
     const seed = memoryStorage(), store = new RecallStore(seed); await store.load();
     if (size) await store.reconcile(request(Array.from({ length: size }, (_,i) => candidate(`Question ${i}`, "Study.md"))));

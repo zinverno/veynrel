@@ -1,3 +1,4 @@
+import { RouterAiTransportError } from "../routerAiTransport";
 import { ApiRequestError } from "../api";
 import { OrganizationModal, preferenceHint } from "../organizationApply/view";
 import { inboxInput } from "../organizationApply/plan";
@@ -30,6 +31,7 @@ const labels: Record<Status, [string, string]> = {
   blocked: ["Маршрут заблокирован", "Route blocked"],
   failed: ["Запрос завершился ошибкой", "Request failed"],
   incomplete: ["Ответ неполный", "Incomplete response"],
+  "not-sent": ["Запрос не отправлен", "Request not sent"],
   "unknown-dispatch": ["Исход неизвестен", "Outcome unknown"],
   stale: ["Требуется перепроверка", "Recheck required"],
   unsupported: ["Нужен текст", "Text needed"],
@@ -157,7 +159,7 @@ export class InboxView {
             "Choose a listed type and project.",
           ],
         };
-        this.message = e instanceof ApiRequestError ? e.message
+        this.message = e instanceof ApiRequestError || e instanceof RouterAiTransportError ? e.message
           : e instanceof Error && e.name === "TimeoutError"
             ? l("Время ожидания истекло. Проверьте состояние или выберите вручную.", "Request timed out. Check the status or choose manually.")
             : l(
@@ -366,7 +368,9 @@ export class InboxView {
     const focusKey =
       focus && root.contains(focus) ? focus.dataset.inbox : undefined;
     const focusPath = focus?.dataset.path;
-    const cursor = focusKey === "search" ? focus?.selectionStart : null;
+    const selection = focus && (focusKey === "search" || focusKey === "title")
+      ? { start: focus.selectionStart, end: focus.selectionEnd, direction: focus.selectionDirection }
+      : null;
     this.listScroll =
       root.querySelector(".inbox-rows")?.scrollTop ?? this.listScroll;
     root.empty();
@@ -570,7 +574,7 @@ export class InboxView {
         this.owner.inventory.rows.get(p)?.metadata,
     );
     const pick = l("Выбрать новые на странице", "Select new on page");
-    const { lab } = checkbox(
+    const { lab, b: selectPage } = checkbox(
       left,
       pick,
       !!news.length && news.every((p) => this.checked.has(p)),
@@ -582,6 +586,7 @@ export class InboxView {
         this.render();
       },
     );
+    selectPage.dataset.inbox = "select-page";
     lab.appendText(pick + " · " + this.checked.size + " / 20");
     const list = left.createDiv({ cls: "inbox-rows" });
     for (const path of page) {
@@ -594,6 +599,7 @@ export class InboxView {
         else this.checked.delete(path);
         this.render();
       });
+      b.dataset.inbox = "select-row:" + path;
       b.disabled =
         !row?.metadata ||
         ["unsupported", "orphan", "deferred"].includes(state) ||
@@ -650,11 +656,11 @@ export class InboxView {
             root.querySelectorAll<HTMLInputElement>("[data-path]"),
           ).find((b) => b.dataset.path === focusPath)
         : root.querySelector<HTMLInputElement>(
-            '[data-inbox="' + focusKey + '"]',
+            '[data-inbox="' + CSS.escape(focusKey) + '"]',
           );
       el?.focus({ preventScroll: true });
-      if (cursor != null && focusKey === "search")
-        el?.setSelectionRange(cursor, cursor);
+      if (selection?.start != null && selection.end != null)
+        el?.setSelectionRange(selection.start, selection.end, selection.direction ?? undefined);
     }
   }
   private detail(el: HTMLElement, ids: Map<string, number>) {
@@ -795,10 +801,11 @@ export class InboxView {
         },
       );
       for (const [i, c] of s.candidates.entries()) {
-        const { lab } = checkbox(el, c.path, c.selected, (v) => {
+        const { lab, b } = checkbox(el, c.path, c.selected, (v) => {
           s.chooseContext(i, v);
           this.render();
         });
+        b.dataset.inbox = "select-context:" + c.path;
         lab.appendText(c.path + " · " + c.quote);
       }
       if (s.result) {

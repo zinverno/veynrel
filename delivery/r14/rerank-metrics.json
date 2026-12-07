@@ -1,0 +1,195 @@
+{
+  "MiniLM": {
+    "assigned": 48,
+    "observed": 48,
+    "unpaired": {
+      "answerableCompleted": 36,
+      "negativeCompleted": 12,
+      "nDCG10": 0.6591137056742871,
+      "MRR": 0.6634589947089947,
+      "Recall10": 0.7361111111111112,
+      "negativeScoreRange": [
+        0.3616889239160921,
+        0.5268608747659189
+      ]
+    },
+    "paired": {
+      "answerableCompleted": 36,
+      "negativeCompleted": 12,
+      "nDCG10": 0.6591137056742871,
+      "MRR": 0.6634589947089947,
+      "Recall10": 0.7361111111111112,
+      "negativeScoreRange": [
+        0.3616889239160921,
+        0.5268608747659189
+      ]
+    },
+    "retrospectiveSeparation": {
+      "retainPositivesAfterRemovingAllNegatives": [
+        18,
+        36
+      ],
+      "negativesStillShownWhenKeepingAllPositives": [
+        7,
+        12
+      ]
+    }
+  },
+  "local cross-encoder": {
+    "assigned": 48,
+    "observed": 48,
+    "unpaired": {
+      "answerableCompleted": 36,
+      "negativeCompleted": 12,
+      "nDCG10": 0.7445461981762685,
+      "MRR": 0.7777777777777778,
+      "Recall10": 0.7361111111111112,
+      "negativeScoreRange": [
+        -7.420481204986572,
+        -1.461151123046875
+      ]
+    },
+    "paired": {
+      "answerableCompleted": 36,
+      "negativeCompleted": 12,
+      "nDCG10": 0.7445461981762685,
+      "MRR": 0.7777777777777778,
+      "Recall10": 0.7361111111111112,
+      "negativeScoreRange": [
+        -7.420481204986572,
+        -1.461151123046875
+      ]
+    },
+    "retrospectiveSeparation": {
+      "retainPositivesAfterRemovingAllNegatives": [
+        19,
+        36
+      ],
+      "negativesStillShownWhenKeepingAllPositives": [
+        8,
+        12
+      ]
+    }
+  },
+  "fast": {
+    "assigned": 48,
+    "observed": 48,
+    "unpaired": {
+      "answerableCompleted": 36,
+      "negativeCompleted": 12,
+      "nDCG10": 0.8073056715646446,
+      "MRR": 0.8611111111111112,
+      "Recall10": 0.7361111111111112,
+      "negativeScoreRange": [
+        0.0020561041,
+        0.07452666
+      ]
+    },
+    "paired": {
+      "answerableCompleted": 36,
+      "negativeCompleted": 12,
+      "nDCG10": 0.8073056715646446,
+      "MRR": 0.8611111111111112,
+      "Recall10": 0.7361111111111112,
+      "negativeScoreRange": [
+        0.0020561041,
+        0.07452666
+      ]
+    },
+    "retrospectiveSeparation": {
+      "retainPositivesAfterRemovingAllNegatives": [
+        29,
+        36
+      ],
+      "negativesStillShownWhenKeepingAllPositives": [
+        7,
+        12
+      ]
+    },
+    "receiptsOnObservedResults": 48,
+    "confirmedOnObservedResultsRub": "0.0579700276012000004",
+    "measuredLatency": 44,
+    "p50Seconds": 0.5134731824946357,
+    "p95Seconds": 7.11404547400889
+  },
+  "pro": {
+    "assigned": 48,
+    "observed": 48,
+    "unpaired": {
+      "answerableCompleted": 36,
+      "negativeCompleted": 12,
+      "nDCG10": 0.8094080931932428,
+      "MRR": 0.8611111111111112,
+      "Recall10": 0.7361111111111112,
+      "negativeScoreRange": [
+        0.0016366568,
+        0.11249628
+      ]
+    },
+    "paired": {
+      "answerableCompleted": 36,
+      "negativeCompleted": 12,
+      "nDCG10": 0.8094080931932428,
+      "MRR": 0.8611111111111112,
+      "Recall10": 0.7361111111111112,
+      "negativeScoreRange": [
+        0.0016366568,
+        0.11249628
+      ]
+    },
+    "retrospectiveSeparation": {
+      "retainPositivesAfterRemovingAllNegatives": [
+        30,
+        36
+      ],
+      "negativesStillShownWhenKeepingAllPositives": [
+        9,
+        12
+      ]
+    },
+    "receiptsOnObservedResults": 48,
+    "confirmedOnObservedResultsRub": "0.131240621928000002",
+    "measuredLatency": 44,
+    "p50Seconds": 0.553095958493941,
+    "p95Seconds": 6.88916439699824
+  },
+  "sameCaseCount": 48,
+  "pairedNdCgDelta": {
+    "fast versus MiniLM": {
+      "overlap": 48,
+      "positive": 36,
+      "difference": 0.14819196589035744,
+      "cluster_CI95": [
+        0.06385810228727418,
+        0.24752189308417277
+      ]
+    },
+    "fast versus local cross-encoder": {
+      "overlap": 48,
+      "positive": 36,
+      "difference": 0.0627594733883759,
+      "cluster_CI95": [
+        0.02207735309213999,
+        0.10624864837451306
+      ]
+    },
+    "pro versus MiniLM": {
+      "overlap": 48,
+      "positive": 36,
+      "difference": 0.1502943875189557,
+      "cluster_CI95": [
+        0.06799348598907845,
+        0.24693534949007148
+      ]
+    },
+    "pro versus local cross-encoder": {
+      "overlap": 48,
+      "positive": 36,
+      "difference": 0.06486189501697417,
+      "cluster_CI95": [
+        0.025968235077272847,
+        0.10643859229117482
+      ]
+    }
+  }
+}

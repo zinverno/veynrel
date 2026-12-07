@@ -365,6 +365,19 @@ describe("Organization journal and authority boundaries", () => {
     r.id = await checksum(JSON.stringify({ ...r, id: "" }));
     await expect(validateRecord(r, r.id)).rejects.toThrow("storage");
   });
+  it("moves a unique short wiki target only while both paths resolve the same physical note", async () => {
+    const f = await fixture();
+    const reference = f.put("Notes/Guide.md", "# Anchor");
+    const resolve = vi.fn(() => reference);
+    f.app.metadataCache.getFirstLinkpathDest = resolve;
+    const proof = () => linkProof(f.app, f.source, f.target, "[[Guide#Anchor|read]]", new Set());
+    expect(proof()).toEqual([reference.path]);
+    expect(resolve).toHaveBeenCalledWith("Guide", f.source);
+    expect(resolve).toHaveBeenCalledWith("Guide", f.target);
+    f.put("Other/Guide.md", "# Another");
+    expect(proof).toThrow("links");
+  });
+
   it("link proof refuses incomplete coverage, inbound references, unsafe relative links and embeds", async () => {
     const f = await fixture();
     const check = (s: string) =>

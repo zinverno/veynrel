@@ -1,0 +1,12 @@
+{
+  "rule": "consecutive-blank-lines",
+  "default_command_returned": true,
+  "default_source_identical": true,
+  "enabled_command_returned": true,
+  "input_sha256": "ab3fc5ee3f950f4d08cd4a5b50514715960e01e4c3d0997cc9b1ad01ec33c034",
+  "output_sha256": "01aa39c4d8c4d5d41cc1b07a1ec4f1112e21d3e32cafaaa4262ea4a62b18c9b3",
+  "input": "---\r\nname: \"Alba\"\r\n---\r\n\r\n# Sample\r\n\r\n\r\nBody with [[Anchor|alias]].   \r\n\r\n```text\r\nx  y\r\n```\r\n",
+  "output": "---\nname: \"Alba\"\n---\n\n# Sample\n\nBody with [[Anchor|alias]].   \n\n```text\nx  y\n```\n",
+  "crlf_to_lf": true,
+  "protected_spans_survived": true
+}

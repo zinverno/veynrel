@@ -109,7 +109,7 @@ export class FloatingRecallModal extends Modal {
     if (snapshot.state === "idle") this.contentEl.createEl("p", { text: t(this.source.current() ? "@floating.error.settings" : "@floating.error.source"), attr: { role: "status" } });
     if (snapshot.state === "generating" && ownsSource()) healthButton(this.contentEl, t("@health.cancel"), () => this.close(), "float-cancel");
     else if (snapshot.state !== "confirming" || !ownsSource()) healthButton(this.contentEl, t("@floating.close"), () => this.close(), "float-close");
-    const status = (ownsSource() || snapshot.state === "generating" || snapshot.state === "ingesting") && recallAuthoringStatus(snapshot);
+    const status = (ownsSource() || snapshot.state === "generating" || snapshot.state === "reviewing" || snapshot.state === "ingesting") && recallAuthoringStatus(snapshot);
     if (status) this.contentEl.createEl("p", { text: status, attr: { role: "status" } });
   }
   onClose(): void {

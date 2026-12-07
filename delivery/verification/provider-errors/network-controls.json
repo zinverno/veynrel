@@ -1,0 +1,458 @@
+{
+  "method": "Synthetic local controls on an Obsidian desktop host. Compare buffered Obsidian requestUrl, string Fetch and a one-shot streamed Fetch body.",
+  "private_keys_or_vault_content_used": false,
+  "fixture_runs": {
+    "network-lab2": {
+      "outcomes": [
+        {
+          "id": "native-warm",
+          "status": 200
+        },
+        {
+          "id": "native-drop",
+          "error": "Error",
+          "message": "net::ERR_EMPTY_RESPONSE"
+        },
+        {
+          "id": "native-warm2",
+          "status": 200
+        },
+        {
+          "id": "native-redirect",
+          "status": 200
+        },
+        {
+          "id": "native-close-warm",
+          "status": 200
+        },
+        {
+          "id": "native-close-drop",
+          "error": "Error",
+          "message": "net::ERR_EMPTY_RESPONSE"
+        },
+        {
+          "id": "native-close-warm2",
+          "status": 200
+        },
+        {
+          "id": "native-close-redirect",
+          "status": 200
+        },
+        {
+          "id": "native-emb-warm",
+          "status": 200
+        },
+        {
+          "id": "native-emb-drop",
+          "error": "Error",
+          "message": "net::ERR_EMPTY_RESPONSE"
+        },
+        {
+          "id": "native-emb-warm2",
+          "status": 200
+        },
+        {
+          "id": "native-emb-redirect",
+          "status": 200
+        },
+        {
+          "id": "stream-warm",
+          "error": "TypeError",
+          "message": "Failed to fetch"
+        },
+        {
+          "id": "stream-drop",
+          "error": "TypeError",
+          "message": "Failed to fetch"
+        },
+        {
+          "id": "stream-warm2",
+          "error": "TypeError",
+          "message": "Failed to fetch"
+        },
+        {
+          "id": "stream-redirect",
+          "error": "TypeError",
+          "message": "Failed to fetch"
+        },
+        {
+          "id": "stream-manual-warm",
+          "error": "TypeError",
+          "message": "Failed to fetch"
+        },
+        {
+          "id": "stream-manual-drop",
+          "error": "TypeError",
+          "message": "Failed to fetch"
+        },
+        {
+          "id": "stream-manual-warm2",
+          "error": "TypeError",
+          "message": "Failed to fetch"
+        },
+        {
+          "id": "stream-manual-redirect",
+          "error": "TypeError",
+          "message": "Failed to fetch"
+        }
+      ],
+      "received_post_counts": {
+        "native-warm": 1,
+        "native-drop": 2,
+        "native-warm2": 1,
+        "native-redirect": 2,
+        "native-close-warm": 1,
+        "native-close-drop": 2,
+        "native-close-warm2": 1,
+        "native-close-redirect": 2,
+        "native-emb-warm": 1,
+        "native-emb-drop": 2,
+        "native-emb-warm2": 1,
+        "native-emb-redirect": 2
+      }
+    },
+    "network-lab3": {
+      "outcomes": [
+        {
+          "id": "native-warm",
+          "status": 200
+        },
+        {
+          "id": "native-drop",
+          "error": "Error",
+          "message": "net::ERR_EMPTY_RESPONSE"
+        },
+        {
+          "id": "native-warm2",
+          "status": 200
+        },
+        {
+          "id": "native-redirect",
+          "status": 200
+        },
+        {
+          "id": "native-close-warm",
+          "status": 200
+        },
+        {
+          "id": "native-close-drop",
+          "error": "Error",
+          "message": "net::ERR_EMPTY_RESPONSE"
+        },
+        {
+          "id": "native-close-warm2",
+          "status": 200
+        },
+        {
+          "id": "native-close-redirect",
+          "status": 200
+        },
+        {
+          "id": "native-emb-warm",
+          "status": 200
+        },
+        {
+          "id": "native-emb-drop",
+          "error": "Error",
+          "message": "net::ERR_EMPTY_RESPONSE"
+        },
+        {
+          "id": "native-emb-warm2",
+          "status": 200
+        },
+        {
+          "id": "native-emb-redirect",
+          "status": 200
+        },
+        {
+          "id": "stream-warm",
+          "status": 200
+        },
+        {
+          "id": "stream-drop",
+          "error": "TypeError",
+          "message": "Failed to fetch"
+        },
+        {
+          "id": "stream-warm2",
+          "status": 200
+        },
+        {
+          "id": "stream-redirect",
+          "status": 200
+        },
+        {
+          "id": "stream-manual-warm",
+          "status": 200
+        },
+        {
+          "id": "stream-manual-drop",
+          "error": "TypeError",
+          "message": "Failed to fetch"
+        },
+        {
+          "id": "stream-manual-warm2",
+          "status": 200
+        },
+        {
+          "id": "stream-manual-redirect",
+          "error": "TypeError",
+          "message": "Failed to fetch"
+        }
+      ],
+      "received_post_counts": {
+        "native-warm": 1,
+        "native-drop": 2,
+        "native-warm2": 1,
+        "native-redirect": 2,
+        "native-close-warm": 1,
+        "native-close-drop": 2,
+        "native-close-warm2": 1,
+        "native-close-redirect": 2,
+        "native-emb-warm": 1,
+        "native-emb-drop": 2,
+        "native-emb-warm2": 1,
+        "native-emb-redirect": 2,
+        "stream-warm": 1,
+        "stream-drop": 2,
+        "stream-warm2": 1,
+        "stream-redirect": 2,
+        "stream-manual-warm": 1,
+        "stream-manual-drop": 2,
+        "stream-manual-warm2": 1,
+        "stream-manual-redirect": 1
+      }
+    },
+    "network-labh2b": {
+      "outcomes": [
+        {
+          "id": "native-warm",
+          "status": 200
+        },
+        {
+          "id": "native-drop",
+          "error": "Error",
+          "message": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "id": "native-warm2",
+          "status": 200
+        },
+        {
+          "id": "native-redirect",
+          "status": 200
+        },
+        {
+          "id": "native-close-warm",
+          "status": 200
+        },
+        {
+          "id": "native-close-drop",
+          "error": "Error",
+          "message": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "id": "native-close-warm2",
+          "status": 200
+        },
+        {
+          "id": "native-close-redirect",
+          "status": 200
+        },
+        {
+          "id": "native-emb-warm",
+          "status": 200
+        },
+        {
+          "id": "native-emb-drop",
+          "error": "Error",
+          "message": "net::ERR_CONNECTION_CLOSED"
+        },
+        {
+          "id": "native-emb-warm2",
+          "status": 200
+        },
+        {
+          "id": "native-emb-redirect",
+          "status": 200
+        },
+        {
+          "id": "stream-warm",
+          "status": 200
+        },
+        {
+          "id": "stream-drop",
+          "error": "TypeError",
+          "message": "Failed to fetch"
+        },
+        {
+          "id": "stream-warm2",
+          "status": 200
+        },
+        {
+          "id": "stream-redirect",
+          "status": 200
+        },
+        {
+          "id": "stream-manual-warm",
+          "status": 200
+        },
+        {
+          "id": "stream-manual-drop",
+          "error": "TypeError",
+          "message": "Failed to fetch"
+        },
+        {
+          "id": "stream-manual-warm2",
+          "status": 200
+        },
+        {
+          "id": "stream-manual-redirect",
+          "error": "TypeError",
+          "message": "Failed to fetch"
+        },
+        {
+          "id": "oneshot-web-warm",
+          "status": 200
+        },
+        {
+          "id": "oneshot-web-drop",
+          "error": "TypeError",
+          "message": "Failed to fetch"
+        },
+        {
+          "id": "oneshot-web-warm2",
+          "status": 200
+        },
+        {
+          "id": "oneshot-web-redirect",
+          "error": "TypeError",
+          "message": "Failed to fetch"
+        }
+      ],
+      "received_post_counts": {
+        "native-warm": 1,
+        "native-drop": 2,
+        "native-warm2": 1,
+        "native-redirect": 2,
+        "native-close-warm": 1,
+        "native-close-drop": 2,
+        "native-close-warm2": 1,
+        "native-close-redirect": 2,
+        "native-emb-warm": 1,
+        "native-emb-drop": 2,
+        "native-emb-warm2": 1,
+        "native-emb-redirect": 2,
+        "stream-warm": 1,
+        "stream-drop": 2,
+        "stream-warm2": 1,
+        "stream-redirect": 2,
+        "stream-manual-warm": 1,
+        "stream-manual-drop": 2,
+        "stream-manual-warm2": 1,
+        "stream-manual-redirect": 1,
+        "oneshot-web-warm": 1,
+        "oneshot-web-drop": 1,
+        "oneshot-web-warm2": 1,
+        "oneshot-web-redirect": 1
+      }
+    }
+  },
+  "official_unauthenticated_preflight": [
+    {
+      "origin": "app://obsidian.md",
+      "endpoint": "/api/v1/chat/completions",
+      "method": "OPTIONS",
+      "authorization_sent": false,
+      "body_bytes": 0,
+      "http": 204,
+      "allowed_origin": "*",
+      "allowed_methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+      "allowed_headers": "authorization,content-type"
+    },
+    {
+      "origin": "app://obsidian.md",
+      "endpoint": "/api/v1/embeddings",
+      "method": "OPTIONS",
+      "authorization_sent": false,
+      "body_bytes": 0,
+      "http": 204,
+      "allowed_origin": "*",
+      "allowed_methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+      "allowed_headers": "authorization,content-type"
+    },
+    {
+      "origin": "capacitor://localhost",
+      "endpoint": "/api/v1/chat/completions",
+      "method": "OPTIONS",
+      "authorization_sent": false,
+      "body_bytes": 0,
+      "http": 204,
+      "allowed_origin": "*",
+      "allowed_methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+      "allowed_headers": "authorization,content-type"
+    },
+    {
+      "origin": "capacitor://localhost",
+      "endpoint": "/api/v1/embeddings",
+      "method": "OPTIONS",
+      "authorization_sent": false,
+      "body_bytes": 0,
+      "http": 204,
+      "allowed_origin": "*",
+      "allowed_methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+      "allowed_headers": "authorization,content-type"
+    },
+    {
+      "origin": "http://localhost",
+      "endpoint": "/api/v1/chat/completions",
+      "method": "OPTIONS",
+      "authorization_sent": false,
+      "body_bytes": 0,
+      "http": 204,
+      "allowed_origin": "*",
+      "allowed_methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+      "allowed_headers": "authorization,content-type"
+    },
+    {
+      "origin": "http://localhost",
+      "endpoint": "/api/v1/embeddings",
+      "method": "OPTIONS",
+      "authorization_sent": false,
+      "body_bytes": 0,
+      "http": 204,
+      "allowed_origin": "*",
+      "allowed_methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+      "allowed_headers": "authorization,content-type"
+    },
+    {
+      "origin": "https://localhost",
+      "endpoint": "/api/v1/chat/completions",
+      "method": "OPTIONS",
+      "authorization_sent": false,
+      "body_bytes": 0,
+      "http": 204,
+      "allowed_origin": "*",
+      "allowed_methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+      "allowed_headers": "authorization,content-type"
+    },
+    {
+      "origin": "https://localhost",
+      "endpoint": "/api/v1/embeddings",
+      "method": "OPTIONS",
+      "authorization_sent": false,
+      "body_bytes": 0,
+      "http": 204,
+      "allowed_origin": "*",
+      "allowed_methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+      "allowed_headers": "authorization,content-type"
+    }
+  ],
+  "official_tls_handshake": {
+    "origin": "routerai.ru",
+    "protocol": "h2",
+    "version": "TLSv1.3",
+    "http_requests": 0
+  },
+  "official_generation_posts": 0
+}

@@ -1,0 +1,332 @@
+{
+  "cold process layoutMs": {
+    "r10": {
+      "samples": 5,
+      "process_medians": [
+        11821.503589,
+        14309.372849,
+        12456.389598,
+        8228.105392,
+        7372.134152
+      ],
+      "median_ms": 11821.503589,
+      "min": 7372.134152,
+      "max": 14309.372849,
+      "p95_within_pooled_observations": null
+    },
+    "r11": {
+      "samples": 5,
+      "process_medians": [
+        12441.775272,
+        12123.619037,
+        7805.076053,
+        6851.313161,
+        8895.669947
+      ],
+      "median_ms": 8895.669947,
+      "min": 6851.313161,
+      "max": 12441.775272,
+      "p95_within_pooled_observations": null
+    }
+  },
+  "cold process pluginReadyMs": {
+    "r10": {
+      "samples": 5,
+      "process_medians": [
+        12472.764368,
+        14809.012411,
+        13592.598452,
+        8707.118175,
+        8068.368873
+      ],
+      "median_ms": 12472.764368,
+      "min": 8068.368873,
+      "max": 14809.012411,
+      "p95_within_pooled_observations": null
+    },
+    "r11": {
+      "samples": 5,
+      "process_medians": [
+        13213.727341000002,
+        12626.508077999999,
+        8598.04948,
+        7655.6571109999995,
+        9721.119672
+      ],
+      "median_ms": 9721.119672,
+      "min": 7655.6571109999995,
+      "max": 13213.727341000002,
+      "p95_within_pooled_observations": null
+    }
+  },
+  "cold process metadataReadyMs": {
+    "r10": {
+      "samples": 5,
+      "process_medians": [
+        12826.649937,
+        17021.537079,
+        14485.127851,
+        9607.625023,
+        8475.586909
+      ],
+      "median_ms": 12826.649937,
+      "min": 8475.586909,
+      "max": 17021.537079,
+      "p95_within_pooled_observations": null
+    },
+    "r11": {
+      "samples": 5,
+      "process_medians": [
+        13625.488243000002,
+        14201.625145,
+        9124.096931,
+        8142.008812,
+        10127.822129
+      ],
+      "median_ms": 10127.822129,
+      "min": 8142.008812,
+      "max": 14201.625145,
+      "p95_within_pooled_observations": null
+    }
+  },
+  "cold first operation inboxFirstPageMs": {
+    "r10": {
+      "samples": 5,
+      "process_medians": [
+        177.69999999552965,
+        443.8999999985099,
+        185,
+        133.79999999701977,
+        214.40000000596046
+      ],
+      "median_ms": 185,
+      "min": 133.79999999701977,
+      "max": 443.8999999985099,
+      "p95_within_pooled_observations": null
+    },
+    "r11": {
+      "samples": 5,
+      "process_medians": [
+        161.39999999850988,
+        260,
+        135.39999999850988,
+        121.10000000149012,
+        161.5
+      ],
+      "median_ms": 161.39999999850988,
+      "min": 121.10000000149012,
+      "max": 260,
+      "p95_within_pooled_observations": null
+    }
+  },
+  "cold first operation healthScanMs": {
+    "r10": {
+      "samples": 5,
+      "process_medians": [
+        158.79999999701977,
+        916.9000000059605,
+        312.3999999985099,
+        153.10000000149012,
+        167.60000000149012
+      ],
+      "median_ms": 167.60000000149012,
+      "min": 153.10000000149012,
+      "max": 916.9000000059605,
+      "p95_within_pooled_observations": null
+    },
+    "r11": {
+      "samples": 5,
+      "process_medians": [
+        189.30000000447035,
+        587.5,
+        181.89999999850988,
+        199.60000000149012,
+        159.59999999403954
+      ],
+      "median_ms": 189.30000000447035,
+      "min": 159.59999999403954,
+      "max": 587.5,
+      "p95_within_pooled_observations": null
+    }
+  },
+  "cold first operation recallInventoryMs": {
+    "r10": {
+      "samples": 5,
+      "process_medians": [
+        63.70000000298023,
+        353.30000000447035,
+        223.70000000298023,
+        57.100000001490116,
+        94.30000000447035
+      ],
+      "median_ms": 94.30000000447035,
+      "min": 57.100000001490116,
+      "max": 353.30000000447035,
+      "p95_within_pooled_observations": null
+    },
+    "r11": {
+      "samples": 5,
+      "process_medians": [
+        76.70000000298023,
+        346.8999999985099,
+        38.600000001490116,
+        32.399999998509884,
+        42.100000001490116
+      ],
+      "median_ms": 42.100000001490116,
+      "min": 32.399999998509884,
+      "max": 346.8999999985099,
+      "p95_within_pooled_observations": null
+    }
+  },
+  "cold first operation recallReviewMs": {
+    "r10": {
+      "samples": 5,
+      "process_medians": [
+        26,
+        50.599999994039536,
+        34.099999994039536,
+        28.5,
+        23.200000002980232
+      ],
+      "median_ms": 28.5,
+      "min": 23.200000002980232,
+      "max": 50.599999994039536,
+      "p95_within_pooled_observations": null
+    },
+    "r11": {
+      "samples": 5,
+      "process_medians": [
+        58.79999999701977,
+        120.19999999552965,
+        17.600000001490116,
+        13.399999998509884,
+        19.69999999552965
+      ],
+      "median_ms": 19.69999999552965,
+      "min": 13.399999998509884,
+      "max": 120.19999999552965,
+      "p95_within_pooled_observations": null
+    }
+  },
+  "warm operation inboxFirstPageMs": {
+    "r10": {
+      "samples": 25,
+      "process_medians": [
+        63.899999998509884,
+        113.39999999850988,
+        83,
+        64.5,
+        66.60000000149012
+      ],
+      "median_ms": 66.60000000149012,
+      "min": 49.599999994039536,
+      "max": 165.5,
+      "p95_within_pooled_observations": 122.89999999850988
+    },
+    "r11": {
+      "samples": 25,
+      "process_medians": [
+        87.80000000447035,
+        93.59999999403954,
+        50.600000001490116,
+        50,
+        47.099999994039536
+      ],
+      "median_ms": 50.600000001490116,
+      "min": 34.80000000447035,
+      "max": 270.19999999552965,
+      "p95_within_pooled_observations": 100.90000000596046
+    }
+  },
+  "warm operation healthScanMs": {
+    "r10": {
+      "samples": 25,
+      "process_medians": [
+        162.10000000149012,
+        707.8999999985099,
+        303.8999999985099,
+        142.39999999850988,
+        167.29999999701977
+      ],
+      "median_ms": 167.29999999701977,
+      "min": 122.5,
+      "max": 840.5,
+      "p95_within_pooled_observations": 783
+    },
+    "r11": {
+      "samples": 25,
+      "process_medians": [
+        301.30000000447035,
+        376,
+        137.30000000447035,
+        116.60000000149012,
+        128.70000000298023
+      ],
+      "median_ms": 137.30000000447035,
+      "min": 106.20000000298023,
+      "max": 776.8999999985099,
+      "p95_within_pooled_observations": 576.7000000029802
+    }
+  },
+  "warm operation recallInventoryMs": {
+    "r10": {
+      "samples": 25,
+      "process_medians": [
+        72.29999999701977,
+        432.1000000014901,
+        219.5,
+        44.899999998509884,
+        55.29999999701977
+      ],
+      "median_ms": 72.29999999701977,
+      "min": 36,
+      "max": 690.5,
+      "p95_within_pooled_observations": 625.5
+    },
+    "r11": {
+      "samples": 25,
+      "process_medians": [
+        97,
+        176.20000000298023,
+        47.20000000298023,
+        38.5,
+        38.100000001490116
+      ],
+      "median_ms": 47.20000000298023,
+      "min": 23.899999998509884,
+      "max": 854.7999999970198,
+      "p95_within_pooled_observations": 250.20000000298023
+    }
+  },
+  "warm operation recallReviewMs": {
+    "r10": {
+      "samples": 25,
+      "process_medians": [
+        21.5,
+        50,
+        26.400000005960464,
+        15.799999997019768,
+        16.600000001490116
+      ],
+      "median_ms": 21.5,
+      "min": 11.399999998509884,
+      "max": 64.39999999850988,
+      "p95_within_pooled_observations": 51
+    },
+    "r11": {
+      "samples": 25,
+      "process_medians": [
+        25.799999997019768,
+        37,
+        16.5,
+        18.299999997019768,
+        15.399999998509884
+      ],
+      "median_ms": 18.299999997019768,
+      "min": 11.700000002980232,
+      "max": 50.30000000447035,
+      "p95_within_pooled_observations": 40.5
+    }
+  }
+}

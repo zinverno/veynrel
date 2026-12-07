@@ -1,0 +1,103 @@
+
+ RUN  v4.1.10 <checkout>
+
+ ❯ semantic/obsidianSemanticController.test.ts (37 tests | 2 failed | 35 skipped) 79ms
+     × excludes a managed note from the current-note command before reading its body 71ms
+     × rechecks the selected source after an asynchronous read 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  semantic/obsidianSemanticController.test.ts > ObsidianSemanticController commands and lazy behavior > excludes a managed note from the current-note command before reading its body
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      TFile {
+        "extension": "md",
+        "path": "Alpha.md",
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ semantic/obsidianSemanticController.test.ts:463:42
+    461|     try {
+    462|       await h.controller.indexCurrentNote();
+    463|       expect(h.app.vault.cachedRead).not.toHaveBeenCalled();
+       |                                          ^
+    464|       expect(h.runtimeFactory).not.toHaveBeenCalled();
+    465|     } finally { removeScope(); }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  semantic/obsidianSemanticController.test.ts > ObsidianSemanticController commands and lazy behavior > rechecks the selected source after an asynchronous read
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Object {
+        "app": Object {
+          "metadataCache": Object {
+            "getFileCache": [Function Mock],
+          },
+          "vault": Object {
+            "adapter": Object {
+              "exists": [Function Mock],
+              "remove": [Function Mock],
+            },
+            "cachedRead": [Function Mock],
+            "configDir": ".config",
+            "getMarkdownFiles": [Function Mock],
+          },
+          "workspace": Object {
+            "getActiveFile": [Function Mock],
+          },
+        },
+        "basePath": ".config/plugins/ai-knowledge-hub/semantic-index",
+        "existingDescriptor": Object {
+          "count": 1,
+          "dimensions": 3,
+          "embeddingSpaceId": "embedding-space:v1|provider=openai-compatible|model=model-a|endpoint=https%3A%2F%2Fexample.test%2Fv1|dimensions=3",
+          "generation": 1,
+        },
+        "settings": Object {
+          "embeddingBaseUrl": "https://example.test/v1",
+          "embeddingModel": "model-a",
+          "embeddingProvider": "openai-compatible",
+          "enabled": true,
+          "openAICompatibleApiKey": "sk-private",
+          "openRouterApiKey": "",
+          "routerAiApiKey": undefined,
+        },
+        "storeRegistry": SemanticStoreRegistry {
+          "entries": Map {},
+        },
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ semantic/obsidianSemanticController.test.ts:475:36
+    473|       h.app.vault.cachedRead.mockImplementationOnce(async () => { bloc…
+    474|       await h.controller.indexCurrentNote();
+    475|       expect(h.runtimeFactory).not.toHaveBeenCalled();
+       |                                    ^
+    476|     } finally { removeScope(); }
+    477|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 35 skipped (37)
+   Start at  17:47:05
+   Duration  6.47s (transform 5.20s, setup 0ms, import 6.07s, tests 79ms, environment 0ms)
+

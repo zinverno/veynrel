@@ -1,0 +1,11 @@
+{
+  "matched_current_install_zip": true,
+  "exact_binary_expected": "a2cee17492a060e6d44a7cafc6d75028181d065de0ccfa3ecffd446117a86574",
+  "installation_zip_sha256": "5d1dad945a0426ebaa904015bda430b30686cda02c17a140ec06928d1f608f81",
+  "three_file_manifest_sha256": "9999fcdefe7ca89cd6cc75a2c79751294057f9ed4a0205bcded8593fa937f5b5",
+  "fixture_files_verified": 94,
+  "native_harness_checksums_verified": true,
+  "deliberately_wrong_sha_rejected_before_launch": true,
+  "recorded_native_processes_validated": 10,
+  "transport": "offline"
+}

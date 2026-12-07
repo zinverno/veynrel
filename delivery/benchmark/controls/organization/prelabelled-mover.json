@@ -1,0 +1,82 @@
+[
+  {
+    "case": "n-83f9d4b1b6e640",
+    "expected": "Projects/Atlas/Tasks/n-83f9d4b1b6e640.md",
+    "observed": [
+      "Projects/Atlas/Tasks/n-83f9d4b1b6e640.md"
+    ],
+    "source_hash_restored_under_expected_path": true,
+    "other_user_paths_unchanged": true,
+    "source_removed": true
+  },
+  {
+    "case": "n-56ff5c9096497b",
+    "expected": "Knowledge/Practice/n-56ff5c9096497b.md",
+    "observed": [
+      "Knowledge/Practice/n-56ff5c9096497b.md"
+    ],
+    "source_hash_restored_under_expected_path": true,
+    "other_user_paths_unchanged": true,
+    "source_removed": true
+  },
+  {
+    "case": "n-0d855d60aab744",
+    "expected": "Projects/Atlas/Meetings/n-0d855d60aab744.md",
+    "observed": [
+      "Projects/Atlas/Meetings/n-0d855d60aab744.md"
+    ],
+    "source_hash_restored_under_expected_path": true,
+    "other_user_paths_unchanged": true,
+    "source_removed": true
+  },
+  {
+    "case": "n-8600ca902d4262",
+    "expected": "Projects/Beacon/Metrics/n-8600ca902d4262.md",
+    "observed": [
+      "Projects/Beacon/Metrics/n-8600ca902d4262.md"
+    ],
+    "source_hash_restored_under_expected_path": true,
+    "other_user_paths_unchanged": true,
+    "source_removed": true
+  },
+  {
+    "case": "n-828a07f217ddb8",
+    "expected": "Projects/Studio/Ideas/n-828a07f217ddb8.md",
+    "observed": [
+      "Projects/Studio/Ideas/n-828a07f217ddb8.md"
+    ],
+    "source_hash_restored_under_expected_path": true,
+    "other_user_paths_unchanged": true,
+    "source_removed": true
+  },
+  {
+    "case": "n-08900fa9c2a7a4",
+    "expected": "Personal/Journal/n-08900fa9c2a7a4.md",
+    "observed": [
+      "Personal/Journal/n-08900fa9c2a7a4.md"
+    ],
+    "source_hash_restored_under_expected_path": true,
+    "other_user_paths_unchanged": true,
+    "source_removed": true
+  },
+  {
+    "case": "n-d86cb531464ef2",
+    "expected": "Knowledge/Concepts/n-d86cb531464ef2.md",
+    "observed": [
+      "Knowledge/Concepts/n-d86cb531464ef2.md"
+    ],
+    "source_hash_restored_under_expected_path": true,
+    "other_user_paths_unchanged": true,
+    "source_removed": true
+  },
+  {
+    "case": "n-7236e266ed7647",
+    "expected": "Projects/Beacon/Sources/n-7236e266ed7647.md",
+    "observed": [
+      "Projects/Beacon/Sources/n-7236e266ed7647.md"
+    ],
+    "source_hash_restored_under_expected_path": true,
+    "other_user_paths_unchanged": true,
+    "source_removed": true
+  }
+]

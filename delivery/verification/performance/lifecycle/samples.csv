@@ -1,0 +1,271 @@
+process,build,phase,iteration,path,ms
+1,r10,cold process,0,layoutMs,11821.503589
+1,r10,cold process,0,pluginReadyMs,12472.764368
+1,r10,cold process,0,metadataReadyMs,12826.649937
+1,r10,cold first operation,0,inboxFirstPageMs,177.69999999552965
+1,r10,cold first operation,0,healthScanMs,158.79999999701977
+1,r10,cold first operation,0,recallInventoryMs,63.70000000298023
+1,r10,cold first operation,0,recallReviewMs,26
+1,r10,warm operation,1,inboxFirstPageMs,63.899999998509884
+1,r10,warm operation,1,healthScanMs,148.70000000298023
+1,r10,warm operation,1,recallInventoryMs,41.29999999701977
+1,r10,warm operation,1,recallReviewMs,11.399999998509884
+1,r10,warm operation,2,inboxFirstPageMs,61.70000000298023
+1,r10,warm operation,2,healthScanMs,132.60000000149012
+1,r10,warm operation,2,recallInventoryMs,62.600000001490116
+1,r10,warm operation,2,recallReviewMs,13.399999998509884
+1,r10,warm operation,3,inboxFirstPageMs,66
+1,r10,warm operation,3,healthScanMs,171
+1,r10,warm operation,3,recallInventoryMs,110.89999999850988
+1,r10,warm operation,3,recallReviewMs,21.5
+1,r10,warm operation,4,inboxFirstPageMs,122.89999999850988
+1,r10,warm operation,4,healthScanMs,245.39999999850988
+1,r10,warm operation,4,recallInventoryMs,82.69999999552965
+1,r10,warm operation,4,recallReviewMs,24.5
+1,r10,warm operation,5,inboxFirstPageMs,49.599999994039536
+1,r10,warm operation,5,healthScanMs,162.10000000149012
+1,r10,warm operation,5,recallInventoryMs,72.29999999701977
+1,r10,warm operation,5,recallReviewMs,28.600000001490116
+2,r11,cold process,0,layoutMs,12441.775272
+2,r11,cold process,0,pluginReadyMs,13213.727341000002
+2,r11,cold process,0,metadataReadyMs,13625.488243000002
+2,r11,cold first operation,0,inboxFirstPageMs,161.39999999850988
+2,r11,cold first operation,0,healthScanMs,189.30000000447035
+2,r11,cold first operation,0,recallInventoryMs,76.70000000298023
+2,r11,cold first operation,0,recallReviewMs,58.79999999701977
+2,r11,warm operation,1,inboxFirstPageMs,81.29999999701977
+2,r11,warm operation,1,healthScanMs,230.5
+2,r11,warm operation,1,recallInventoryMs,99.10000000149012
+2,r11,warm operation,1,recallReviewMs,35.30000000447035
+2,r11,warm operation,2,inboxFirstPageMs,85
+2,r11,warm operation,2,healthScanMs,224.09999999403954
+2,r11,warm operation,2,recallInventoryMs,97
+2,r11,warm operation,2,recallReviewMs,24.600000001490116
+2,r11,warm operation,3,inboxFirstPageMs,95.5
+2,r11,warm operation,3,healthScanMs,412.3999999985099
+2,r11,warm operation,3,recallInventoryMs,59.29999999701977
+2,r11,warm operation,3,recallReviewMs,20.69999999552965
+2,r11,warm operation,4,inboxFirstPageMs,89.79999999701977
+2,r11,warm operation,4,healthScanMs,776.8999999985099
+2,r11,warm operation,4,recallInventoryMs,94.5
+2,r11,warm operation,4,recallReviewMs,25.799999997019768
+2,r11,warm operation,5,inboxFirstPageMs,87.80000000447035
+2,r11,warm operation,5,healthScanMs,301.30000000447035
+2,r11,warm operation,5,recallInventoryMs,160.10000000149012
+2,r11,warm operation,5,recallReviewMs,37.69999999552965
+3,r11,cold process,0,layoutMs,12123.619037
+3,r11,cold process,0,pluginReadyMs,12626.508077999999
+3,r11,cold process,0,metadataReadyMs,14201.625145
+3,r11,cold first operation,0,inboxFirstPageMs,260
+3,r11,cold first operation,0,healthScanMs,587.5
+3,r11,cold first operation,0,recallInventoryMs,346.8999999985099
+3,r11,cold first operation,0,recallReviewMs,120.19999999552965
+3,r11,warm operation,1,inboxFirstPageMs,270.19999999552965
+3,r11,warm operation,1,healthScanMs,339.1000000014901
+3,r11,warm operation,1,recallInventoryMs,854.7999999970198
+3,r11,warm operation,1,recallReviewMs,50.30000000447035
+3,r11,warm operation,2,inboxFirstPageMs,93.59999999403954
+3,r11,warm operation,2,healthScanMs,499.20000000298023
+3,r11,warm operation,2,recallInventoryMs,96
+3,r11,warm operation,2,recallReviewMs,21.100000001490116
+3,r11,warm operation,3,inboxFirstPageMs,83.30000000447035
+3,r11,warm operation,3,healthScanMs,376
+3,r11,warm operation,3,recallInventoryMs,250.20000000298023
+3,r11,warm operation,3,recallReviewMs,40.5
+3,r11,warm operation,4,inboxFirstPageMs,71.30000000447035
+3,r11,warm operation,4,healthScanMs,576.7000000029802
+3,r11,warm operation,4,recallInventoryMs,23.899999998509884
+3,r11,warm operation,4,recallReviewMs,11.700000002980232
+3,r11,warm operation,5,inboxFirstPageMs,100.90000000596046
+3,r11,warm operation,5,healthScanMs,247.5
+3,r11,warm operation,5,recallInventoryMs,176.20000000298023
+3,r11,warm operation,5,recallReviewMs,37
+4,r10,cold process,0,layoutMs,14309.372849
+4,r10,cold process,0,pluginReadyMs,14809.012411
+4,r10,cold process,0,metadataReadyMs,17021.537079
+4,r10,cold first operation,0,inboxFirstPageMs,443.8999999985099
+4,r10,cold first operation,0,healthScanMs,916.9000000059605
+4,r10,cold first operation,0,recallInventoryMs,353.30000000447035
+4,r10,cold first operation,0,recallReviewMs,50.599999994039536
+4,r10,warm operation,1,inboxFirstPageMs,113.39999999850988
+4,r10,warm operation,1,healthScanMs,707.8999999985099
+4,r10,warm operation,1,recallInventoryMs,325.30000000447035
+4,r10,warm operation,1,recallReviewMs,50
+4,r10,warm operation,2,inboxFirstPageMs,77.5
+4,r10,warm operation,2,healthScanMs,580
+4,r10,warm operation,2,recallInventoryMs,690.5
+4,r10,warm operation,2,recallReviewMs,51
+4,r10,warm operation,3,inboxFirstPageMs,102.69999999552965
+4,r10,warm operation,3,healthScanMs,783
+4,r10,warm operation,3,recallInventoryMs,625.5
+4,r10,warm operation,3,recallReviewMs,42.599999994039536
+4,r10,warm operation,4,inboxFirstPageMs,165.5
+4,r10,warm operation,4,healthScanMs,840.5
+4,r10,warm operation,4,recallInventoryMs,202.70000000298023
+4,r10,warm operation,4,recallReviewMs,64.39999999850988
+4,r10,warm operation,5,inboxFirstPageMs,120.5
+4,r10,warm operation,5,healthScanMs,452.29999999701977
+4,r10,warm operation,5,recallInventoryMs,432.1000000014901
+4,r10,warm operation,5,recallReviewMs,49.20000000298023
+5,r10,cold process,0,layoutMs,12456.389598
+5,r10,cold process,0,pluginReadyMs,13592.598452
+5,r10,cold process,0,metadataReadyMs,14485.127851
+5,r10,cold first operation,0,inboxFirstPageMs,185
+5,r10,cold first operation,0,healthScanMs,312.3999999985099
+5,r10,cold first operation,0,recallInventoryMs,223.70000000298023
+5,r10,cold first operation,0,recallReviewMs,34.099999994039536
+5,r10,warm operation,1,inboxFirstPageMs,94.10000000149012
+5,r10,warm operation,1,healthScanMs,346.29999999701977
+5,r10,warm operation,1,recallInventoryMs,55.29999999701977
+5,r10,warm operation,1,recallReviewMs,24.600000001490116
+5,r10,warm operation,2,inboxFirstPageMs,70.5
+5,r10,warm operation,2,healthScanMs,290.09999999403954
+5,r10,warm operation,2,recallInventoryMs,219.5
+5,r10,warm operation,2,recallReviewMs,39.80000000447035
+5,r10,warm operation,3,inboxFirstPageMs,76.60000000149012
+5,r10,warm operation,3,healthScanMs,303.8999999985099
+5,r10,warm operation,3,recallInventoryMs,175.5
+5,r10,warm operation,3,recallReviewMs,20.799999997019768
+5,r10,warm operation,4,inboxFirstPageMs,83
+5,r10,warm operation,4,healthScanMs,272.79999999701977
+5,r10,warm operation,4,recallInventoryMs,228.70000000298023
+5,r10,warm operation,4,recallReviewMs,47.899999998509884
+5,r10,warm operation,5,inboxFirstPageMs,104.60000000149012
+5,r10,warm operation,5,healthScanMs,362.6000000014901
+5,r10,warm operation,5,recallInventoryMs,228.5
+5,r10,warm operation,5,recallReviewMs,26.400000005960464
+6,r11,cold process,0,layoutMs,7805.076053
+6,r11,cold process,0,pluginReadyMs,8598.04948
+6,r11,cold process,0,metadataReadyMs,9124.096931
+6,r11,cold first operation,0,inboxFirstPageMs,135.39999999850988
+6,r11,cold first operation,0,healthScanMs,181.89999999850988
+6,r11,cold first operation,0,recallInventoryMs,38.600000001490116
+6,r11,cold first operation,0,recallReviewMs,17.600000001490116
+6,r11,warm operation,1,inboxFirstPageMs,50.600000001490116
+6,r11,warm operation,1,healthScanMs,132.10000000149012
+6,r11,warm operation,1,recallInventoryMs,40.900000005960464
+6,r11,warm operation,1,recallReviewMs,14.699999995529652
+6,r11,warm operation,2,inboxFirstPageMs,49.79999999701977
+6,r11,warm operation,2,healthScanMs,114.29999999701977
+6,r11,warm operation,2,recallInventoryMs,47.20000000298023
+6,r11,warm operation,2,recallReviewMs,18.100000001490116
+6,r11,warm operation,3,inboxFirstPageMs,66.5
+6,r11,warm operation,3,healthScanMs,144.39999999850988
+6,r11,warm operation,3,recallInventoryMs,29.19999999552965
+6,r11,warm operation,3,recallReviewMs,12
+6,r11,warm operation,4,inboxFirstPageMs,34.80000000447035
+6,r11,warm operation,4,healthScanMs,137.30000000447035
+6,r11,warm operation,4,recallInventoryMs,74.20000000298023
+6,r11,warm operation,4,recallReviewMs,21.100000001490116
+6,r11,warm operation,5,inboxFirstPageMs,51.29999999701977
+6,r11,warm operation,5,healthScanMs,149.80000000447035
+6,r11,warm operation,5,recallInventoryMs,64.5
+6,r11,warm operation,5,recallReviewMs,16.5
+7,r11,cold process,0,layoutMs,6851.313161
+7,r11,cold process,0,pluginReadyMs,7655.6571109999995
+7,r11,cold process,0,metadataReadyMs,8142.008812
+7,r11,cold first operation,0,inboxFirstPageMs,121.10000000149012
+7,r11,cold first operation,0,healthScanMs,199.60000000149012
+7,r11,cold first operation,0,recallInventoryMs,32.399999998509884
+7,r11,cold first operation,0,recallReviewMs,13.399999998509884
+7,r11,warm operation,1,inboxFirstPageMs,60.30000000447035
+7,r11,warm operation,1,healthScanMs,161.5
+7,r11,warm operation,1,recallInventoryMs,213.60000000149012
+7,r11,warm operation,1,recallReviewMs,18.700000002980232
+7,r11,warm operation,2,inboxFirstPageMs,46.899999998509884
+7,r11,warm operation,2,healthScanMs,152.30000000447035
+7,r11,warm operation,2,recallInventoryMs,54.099999994039536
+7,r11,warm operation,2,recallReviewMs,15.200000002980232
+7,r11,warm operation,3,inboxFirstPageMs,50.70000000298023
+7,r11,warm operation,3,healthScanMs,116.60000000149012
+7,r11,warm operation,3,recallInventoryMs,38.5
+7,r11,warm operation,3,recallReviewMs,18.299999997019768
+7,r11,warm operation,4,inboxFirstPageMs,50
+7,r11,warm operation,4,healthScanMs,106.20000000298023
+7,r11,warm operation,4,recallInventoryMs,28.69999999552965
+7,r11,warm operation,4,recallReviewMs,17.900000005960464
+7,r11,warm operation,5,inboxFirstPageMs,49.899999998509884
+7,r11,warm operation,5,healthScanMs,109.59999999403954
+7,r11,warm operation,5,recallInventoryMs,37.20000000298023
+7,r11,warm operation,5,recallReviewMs,23.5
+8,r10,cold process,0,layoutMs,8228.105392
+8,r10,cold process,0,pluginReadyMs,8707.118175
+8,r10,cold process,0,metadataReadyMs,9607.625023
+8,r10,cold first operation,0,inboxFirstPageMs,133.79999999701977
+8,r10,cold first operation,0,healthScanMs,153.10000000149012
+8,r10,cold first operation,0,recallInventoryMs,57.100000001490116
+8,r10,cold first operation,0,recallReviewMs,28.5
+8,r10,warm operation,1,inboxFirstPageMs,65.30000000447035
+8,r10,warm operation,1,healthScanMs,177.70000000298023
+8,r10,warm operation,1,recallInventoryMs,42.20000000298023
+8,r10,warm operation,1,recallReviewMs,15.799999997019768
+8,r10,warm operation,2,inboxFirstPageMs,65.30000000447035
+8,r10,warm operation,2,healthScanMs,147.89999999850988
+8,r10,warm operation,2,recallInventoryMs,83.70000000298023
+8,r10,warm operation,2,recallReviewMs,15.299999997019768
+8,r10,warm operation,3,inboxFirstPageMs,64.5
+8,r10,warm operation,3,healthScanMs,138.39999999850988
+8,r10,warm operation,3,recallInventoryMs,49
+8,r10,warm operation,3,recallReviewMs,12.5
+8,r10,warm operation,4,inboxFirstPageMs,50.20000000298023
+8,r10,warm operation,4,healthScanMs,142.39999999850988
+8,r10,warm operation,4,recallInventoryMs,36
+8,r10,warm operation,4,recallReviewMs,15.899999998509884
+8,r10,warm operation,5,inboxFirstPageMs,59.100000001490116
+8,r10,warm operation,5,healthScanMs,122.5
+8,r10,warm operation,5,recallInventoryMs,44.899999998509884
+8,r10,warm operation,5,recallReviewMs,18.700000002980232
+9,r10,cold process,0,layoutMs,7372.134152
+9,r10,cold process,0,pluginReadyMs,8068.368873
+9,r10,cold process,0,metadataReadyMs,8475.586909
+9,r10,cold first operation,0,inboxFirstPageMs,214.40000000596046
+9,r10,cold first operation,0,healthScanMs,167.60000000149012
+9,r10,cold first operation,0,recallInventoryMs,94.30000000447035
+9,r10,cold first operation,0,recallReviewMs,23.200000002980232
+9,r10,warm operation,1,inboxFirstPageMs,77.5
+9,r10,warm operation,1,healthScanMs,220.29999999701977
+9,r10,warm operation,1,recallInventoryMs,72.19999999552965
+9,r10,warm operation,1,recallReviewMs,19.399999998509884
+9,r10,warm operation,2,inboxFirstPageMs,65.19999999552965
+9,r10,warm operation,2,healthScanMs,167.60000000149012
+9,r10,warm operation,2,recallInventoryMs,48.899999998509884
+9,r10,warm operation,2,recallReviewMs,13.899999998509884
+9,r10,warm operation,3,inboxFirstPageMs,81.69999999552965
+9,r10,warm operation,3,healthScanMs,167.29999999701977
+9,r10,warm operation,3,recallInventoryMs,56.100000001490116
+9,r10,warm operation,3,recallReviewMs,23.69999999552965
+9,r10,warm operation,4,inboxFirstPageMs,66.60000000149012
+9,r10,warm operation,4,healthScanMs,124.60000000149012
+9,r10,warm operation,4,recallInventoryMs,37.80000000447035
+9,r10,warm operation,4,recallReviewMs,15.5
+9,r10,warm operation,5,inboxFirstPageMs,50.5
+9,r10,warm operation,5,healthScanMs,122.60000000149012
+9,r10,warm operation,5,recallInventoryMs,55.29999999701977
+9,r10,warm operation,5,recallReviewMs,16.600000001490116
+10,r11,cold process,0,layoutMs,8895.669947
+10,r11,cold process,0,pluginReadyMs,9721.119672
+10,r11,cold process,0,metadataReadyMs,10127.822129
+10,r11,cold first operation,0,inboxFirstPageMs,161.5
+10,r11,cold first operation,0,healthScanMs,159.59999999403954
+10,r11,cold first operation,0,recallInventoryMs,42.100000001490116
+10,r11,cold first operation,0,recallReviewMs,19.69999999552965
+10,r11,warm operation,1,inboxFirstPageMs,47.099999994039536
+10,r11,warm operation,1,healthScanMs,116
+10,r11,warm operation,1,recallInventoryMs,47.399999998509884
+10,r11,warm operation,1,recallReviewMs,15.399999998509884
+10,r11,warm operation,2,inboxFirstPageMs,65.60000000149012
+10,r11,warm operation,2,healthScanMs,207.79999999701977
+10,r11,warm operation,2,recallInventoryMs,33.400000005960464
+10,r11,warm operation,2,recallReviewMs,13.099999994039536
+10,r11,warm operation,3,inboxFirstPageMs,63.899999998509884
+10,r11,warm operation,3,healthScanMs,128.70000000298023
+10,r11,warm operation,3,recallInventoryMs,38.100000001490116
+10,r11,warm operation,3,recallReviewMs,13.100000001490116
+10,r11,warm operation,4,inboxFirstPageMs,37.899999998509884
+10,r11,warm operation,4,healthScanMs,133
+10,r11,warm operation,4,recallInventoryMs,35.70000000298023
+10,r11,warm operation,4,recallReviewMs,16.299999997019768
+10,r11,warm operation,5,inboxFirstPageMs,36.399999998509884
+10,r11,warm operation,5,healthScanMs,112.69999999552965
+10,r11,warm operation,5,recallInventoryMs,45.19999999552965
+10,r11,warm operation,5,recallReviewMs,15.600000001490116

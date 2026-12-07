@@ -1088,12 +1088,32 @@ describe("read-only Pair Inspector UI", () => {
     f.modal.close();
   });
 
-  it("does not publish a pending load after a file/cache change", async () => {
+  it.each(["resolved", "unrelated change", "selected metadata"])("initial cold-cache pair previews should survive %s", async event => {
+    const f = await fixture(); let release!: () => void;
+    f.app.vault.read.mockImplementationOnce(() => new Promise(resolve => { release = () => resolve("unmodified first source"); }));
+    f.modal.open();
+    if (event === "resolved") f.app.metadataCache.emit("resolved");
+    else f.app.metadataCache.emit("changed", event === "unrelated change" ? "Unrelated.md" : "one/Same.md");
+    release(); await flush();
+    expect(f.app.vault.read).toHaveBeenCalledTimes(2);
+    expect(f.content.findByClass("ai-pair-source")).toHaveLength(2);
+    expect(f.complete).not.toHaveBeenCalled();
+    expect(f.status().attributes.get("data-state")).toBe("ready");
+    f.modal.close();
+  });
+  it("retains the shown sources when a selected edit invalidates a pending refresh", async () => {
     const f = await fixture(); let release!: (text: string) => void;
+    f.modal.open(); await flush();
+    const shown = f.content.findByClass("ai-pair-source").map(el => el.text);
     f.app.vault.read.mockImplementationOnce(() => new Promise(resolve => { release = resolve; }));
-    f.modal.open(); f.app.metadataCache.emit("changed"); release("outdated source"); await flush();
-    expect(f.status().attributes.get("data-state")).toBe("stale"); expect(f.content.findByClass("ai-pair-source")).toHaveLength(0);
-    f.refresh(); await flush(); expect(f.content.findByClass("ai-pair-source")).toHaveLength(2); f.modal.close();
+    f.refresh();
+    f.bodies.set("one/Same.md", "saved user edit");
+    f.app.vault.emit("modify"); release("outdated source"); await flush();
+    expect(f.status().attributes.get("data-state")).toBe("stale");
+    expect(f.content.findByClass("ai-pair-source").map(el => el.text)).toEqual(shown);
+    f.refresh(); await flush();
+    expect(f.content.findByClass("ai-pair-source").map(el => el.text)).toEqual(["saved user edit", "B own source"]);
+    f.modal.close();
   });
 
   it("labels a truncated preview and distinguishes an empty file", async () => {

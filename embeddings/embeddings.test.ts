@@ -1,13 +1,17 @@
+import { parseEmbeddingBaseUrl } from "./shared";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("obsidian", () => ({ requestUrl: vi.fn(), getLanguage: () => "en" }));
-import { requestUrl } from "obsidian";
+vi.mock("../privateRequest", async original => ({
+  ...await original<typeof import("../privateRequest")>(), privateRequest: vi.fn(),
+}));
+import { privateRequest } from "../privateRequest";
 import { EmbeddingError } from "./errors";
 import { requestEmbeddingJson, parseOpenAIEmbeddingResponse, validateEmbeddingVectors } from "./shared";
 import { OpenAICompatibleEmbeddingProvider, OllamaEmbeddingProvider } from "./providers";
 import { createEmbeddingProvider, testEmbeddingConnection } from "./factory";
 import { DEFAULT_EMBEDDING_SETTINGS } from "./types";
 
-const request = vi.mocked(requestUrl);
+const request = vi.mocked(privateRequest);
 const call = (timeout?: number) => requestEmbeddingJson("https://example.test", { Authorization: "private-key" }, { input: "private-note" }, timeout);
 const response = (status: number, text = "private-response") => ({ status, text, json: {}, headers: {}, arrayBuffer: new ArrayBuffer(0) });
 beforeEach(() => { vi.stubGlobal("window", {
@@ -22,10 +26,15 @@ it("keeps the RouterAI embedding identity and key independent of every other pro
   expect(() => createEmbeddingProvider(settings)).toThrow();
   const provider = createEmbeddingProvider({ ...settings, routerAiApiKey: "synthetic-embed" });
   expect(provider.id).toBe("routerai");
-  request.mockResolvedValue(response(200, JSON.stringify({data: [{index: 0, embedding: [1, 0]}]})));
+  const send = vi.fn<(request: Request) => Promise<Response>>().mockResolvedValueOnce(Response.json({data: [{index: 0, embedding: [1, 0]}]}));
+  vi.stubGlobal("fetch", send);
   expect(await provider.embed(["one"])).toEqual([new Float32Array([1, 0])]);
-  expect(request.mock.calls[0][0]).toMatchObject({ url: "https://routerai.ru/api/v1/embeddings",
-    headers: { Authorization: "Bearer synthetic-embed" } });
+  expect(send).toHaveBeenCalledOnce();
+  const received = send.mock.calls[0][0];
+  expect(received.url).toBe("https://routerai.ru/api/v1/embeddings");
+  expect(received.headers.get("authorization")).toBe("Bearer synthetic-embed");
+  expect(await received.json()).toMatchObject({input: ["one"], encoding_format: "float"});
+  expect(request).not.toHaveBeenCalled();
   expect(() => createEmbeddingProvider({ ...settings, routerAiApiKey: "secret", embeddingBaseUrl: "https://elsewhere.test" })).toThrow();
 });
 
@@ -67,7 +76,7 @@ describe("caller-specific timeouts", () => {
   it.each([undefined, 90_000])("times out at %s and never retries a pending request", async (timeout) => {
     vi.useFakeTimers();
     let reject!: (error: Error) => void;
-    request.mockImplementation(() => new Promise((_resolve, rejectRequest) => { reject = rejectRequest; }) as ReturnType<typeof requestUrl>);
+    request.mockImplementation(() => new Promise((_resolve, rejectRequest) => { reject = rejectRequest; }));
     const settled = call(timeout).catch((error: unknown) => error);
     await vi.advanceTimersByTimeAsync((timeout ?? 30_000) - 1);
     const marker = vi.fn(); void settled.then(marker);
@@ -78,7 +87,7 @@ describe("caller-specific timeouts", () => {
     reject(new Error("late private-response")); await Promise.resolve();
   });
   it.each(["openai", "ollama"])("%s forwards the explicit batch timeout", async (kind) => {
-    vi.useFakeTimers(); request.mockImplementation(() => new Promise(() => {}) as ReturnType<typeof requestUrl>);
+    vi.useFakeTimers(); request.mockImplementation(() => new Promise(() => {}));
     const provider = kind === "ollama" ? new OllamaEmbeddingProvider({ model: "test", baseUrl: "http://localhost" })
       : new OpenAICompatibleEmbeddingProvider({ provider: "openrouter", model: "test", baseUrl: "https://example.test", apiKey: "" });
     const pending = provider.embed(["test"], { timeoutMs: 90_000 }).catch((error: unknown) => error);
@@ -86,7 +95,7 @@ describe("caller-specific timeouts", () => {
     await vi.advanceTimersByTimeAsync(60_000); expect(await pending).toMatchObject({ code: "timeout" });
   });
   it("connection test retains the 30 second default and fixed phrase", async () => {
-    vi.useFakeTimers(); request.mockImplementation(() => new Promise(() => {}) as ReturnType<typeof requestUrl>);
+    vi.useFakeTimers(); request.mockImplementation(() => new Promise(() => {}));
     const pending = testEmbeddingConnection({ ...DEFAULT_EMBEDDING_SETTINGS, embeddingProvider: "ollama" }).catch((error: unknown) => error);
     await vi.advanceTimersByTimeAsync(30_000);
     expect(await pending).toMatchObject({ code: "timeout" });
@@ -94,4 +103,13 @@ describe("caller-specific timeouts", () => {
     if (typeof input === "string") throw new Error("Expected structured request");
     expect((JSON.parse(input.body as string) as { input: string[] }).input).toEqual(["Vault Audit AI embedding test"]);
   });
+});
+
+
+it("rejects embedding endpoints with embedded credentials without echoing them", () => {
+  const credential = "fixture-password-for-url";
+  let error: unknown;
+  try { parseEmbeddingBaseUrl(`https://test:${credential}@example.test/v1`); } catch (caught) { error = caught; }
+  expect(error).toBeInstanceOf(Error);
+  expect(String(error)).not.toContain(credential);
 });

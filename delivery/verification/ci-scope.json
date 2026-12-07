@@ -1,0 +1,34 @@
+{
+  "head": "d193d0a857dbddcff715d4b326fa3a57ddeb4318",
+  "run": 47673858925,
+  "sourceTreeCheckedOutByCi": "b7e43c25a458e828bd3e06a9e52e8920d37abb39",
+  "event": "pull_request",
+  "verifyJob": 146158994718,
+  "jobs": {
+    "verify": "success",
+    "Scanner install (npm 10.9.2)": "success",
+    "Scanner install (npm 11.11.0)": "success"
+  },
+  "artifactId": 15997548681,
+  "artifactSha256": "1c849a440814f6fa77092c57ef2c9482c6b8ef6818714f210a11c9ef3776d43b",
+  "runtime": {
+    "main.js": "fea4818e7bd82dba53ab5df1ef3217d1868d1ccd5de0207a3e8f69b697ec7324",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+  },
+  "installerSha256": "b292eb8050ac119839a4ead314b709750781df8a67f1c11586f2227f4c617434",
+  "vitest": {
+    "passed": 5772,
+    "files": 228
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 6
+  },
+  "mutationAudits": {
+    "Stage 11": "5/5",
+    "Organization": "5/5"
+  },
+  "localCiAndInstallerIdentical": true,
+  "includesUninstalledCiBuildMetadata": true
+}

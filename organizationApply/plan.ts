@@ -142,7 +142,7 @@ export async function settings(app: App) {
     config.useMarkdownLinks ?? null,
   ]);
 }
-/** Refuse dependencies needing a rewrite. Absolute wiki targets may travel unchanged. */
+/** Only unchanged links with a provable physical target can travel with the source. */
 export function linkProof(
   app: App,
   source: string,
@@ -171,7 +171,10 @@ export function linkProof(
   });
   const files = app.vault.getFiles();
   insist(files.length <= 50_000, "coverage");
+  const names = new Map<string, number>();
   for (const f of files) {
+    const name = stem(f.path);
+    names.set(name, (names.get(name) ?? 0) + 1);
     insist(!["canvas", "base"].includes(f.extension.toLowerCase()), "coverage");
     if (f.extension.toLowerCase() !== "md") continue;
     const c = cache.getFileCache(f);
@@ -201,21 +204,23 @@ export function linkProof(
       if (from !== source && from !== destination)
         for (const path of Object.keys(ls)) insist(!matches(path), "links");
   }
-  // Accept an explicit vault-relative target only when both contexts resolve to that exact file.
   const rest = text.replace(
     /!?\[\[([^[\]\n]+)\]\]/gu,
     (_s: string, link: string) => {
       const target = parseLinktext(link.split("|")[0]).path;
       insist(
-        target.includes("/") && routingPath(target) && !matches(target),
+        routingPath(target) && !matches(target),
         "links",
       );
       const a = cache.getFirstLinkpathDest(target, source || destination),
         b = cache.getFirstLinkpathDest(target, destination);
-      insist(
-        a && a === b && (a.path === target || a.path === target + ".md"),
-        "links",
-      );
+      insist(a && a === b && app.vault.getFileByPath(a.path) === a, "links");
+      if (target.includes("/")) {
+        insist(a.path === target || a.path === target + ".md", "links");
+      } else {
+        insist(a.extension === "md" && (a.name === target || a.name === target + ".md") &&
+          names.get(stem(target)) === 1, "links");
+      }
       out.add(a.path);
       return "";
     },

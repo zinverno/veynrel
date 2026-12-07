@@ -28,6 +28,7 @@ interface PreparedOptions {
 }
 
 interface ReconstructedCandidate {
+  isCurrent?: () => boolean;
   path: string;
   score: number;
   chunk: NoteChunk;
@@ -195,6 +196,7 @@ export class RagContextBuilder {
         if (seenContent.has(chunk.text)) continue;
         seenContent.add(chunk.text);
         documentCandidates.push({
+          isCurrent: sourceDocument.isCurrent,
           path: document.path,
           score: match.score,
           chunk,
@@ -218,7 +220,7 @@ export class RagContextBuilder {
     ) {
       for (const candidates of documents) {
         const candidate = candidates[round];
-        if (!candidate) continue;
+        if (!candidate || candidate.isCurrent?.() === false) continue;
         const alreadySelected = selectedDocuments.has(candidate.path);
         if (
           !alreadySelected &&

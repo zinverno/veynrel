@@ -1,0 +1,32 @@
+[
+  {
+    "name": "config.json",
+    "sha256": "cc2cfe51aa3fd759d21d21acf5dfd6994aa67a3c9210636d22e143699d336c77",
+    "bytes": 891
+  },
+  {
+    "name": "model.safetensors",
+    "sha256": "5daeca2481a76b5976a2bdc32f0a78532b6716da4f8cd3ff59460ef8d2f359b4",
+    "bytes": 470592698
+  },
+  {
+    "name": "sentencepiece.bpe.model",
+    "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+    "bytes": 5069051
+  },
+  {
+    "name": "special_tokens_map.json",
+    "sha256": "378eb3bf733eb16e65792d7e3fda5b8a4631387ca04d2015199c4d4f22ae554d",
+    "bytes": 239
+  },
+  {
+    "name": "tokenizer.json",
+    "sha256": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626",
+    "bytes": 17082660
+  },
+  {
+    "name": "tokenizer_config.json",
+    "sha256": "e7fbfbfa6347b4e414c1cee50d142e2c2f9a895dad68b068ae83a8b564c3837e",
+    "bytes": 435
+  }
+]

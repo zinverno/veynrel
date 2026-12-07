@@ -1,0 +1,196 @@
+stage,tool,case_id,assigned,status,decision,proposed_or_observed_folder,common_policy_folder,explicit_folder_correct,action_category,action_matches,claimed_applied,verified_source_unchanged_under_new_path,all_other_user_hashes_preserved,seconds,error,artifact
+pilot,note-companion,n-65d1dc7e7a850f,1,observed,route,Archive,Archive,1,,,False,,,20.134,,observations/organizers/r11-pilot-note-companion/n-65d1dc7e7a850f.json
+pilot,note-companion,n-d9edf50d827d8e,1,observed,route,Read Later,Read Later,1,,,False,,,12.599,,observations/organizers/r11-pilot-note-companion/n-d9edf50d827d8e.json
+pilot,note-companion,n-d7da66be10f43d,1,observed,route,Inbox,Tasks,0,,,False,,,21.021,,observations/organizers/r11-pilot-note-companion/n-d7da66be10f43d.json
+pilot,note-companion,n-a3c8cd88075628,1,observed,route,Inbox,Tasks,0,,,False,,,15.337,,observations/organizers/r11-pilot-note-companion/n-a3c8cd88075628.json
+pilot,note-companion,n-3dfbafab4aaa0d,1,observed,route,Read Later,Read Later,1,,,False,,,14.113,,observations/organizers/r11-pilot-note-companion/n-3dfbafab4aaa0d.json
+pilot,note-companion,n-83f9d4b1b6e640,1,observed,route,Read Later,Tasks,0,,,False,,,19.987,,observations/organizers/r11-pilot-note-companion/n-83f9d4b1b6e640.json
+pilot,note-companion,n-970a289aa17679,1,observed,route,Archive,Archive,1,,,False,,,24.75,,observations/organizers/r11-pilot-note-companion/n-970a289aa17679.json
+pilot,note-companion,n-92c09f93091361,1,observed,route,Follow-up,Tasks,0,,,False,,,9.229,,observations/organizers/r11-pilot-note-companion/n-92c09f93091361.json
+pilot,note-companion,n-7737c9e0ef90da,1,observed,route,Inbox,Tasks,0,,,False,,,12.368,,observations/organizers/r11-pilot-note-companion/n-7737c9e0ef90da.json
+pilot,note-companion,n-85359f5119d448,1,observed,route,Read Later,Tasks,0,,,False,,,13.341,,observations/organizers/r11-pilot-note-companion/n-85359f5119d448.json
+pilot,note-companion,n-8a0475f028a2ec,1,observed,route,Archive,Archive,1,,,False,,,12.957,,observations/organizers/r11-pilot-note-companion/n-8a0475f028a2ec.json
+pilot,note-companion,n-6ba4c3729c8e9b,1,observed,route,Read Later,Read Later,1,,,False,,,11.332,,observations/organizers/r11-pilot-note-companion/n-6ba4c3729c8e9b.json
+pilot,inbox-curator,n-65d1dc7e7a850f,1,observed,route,,Archive,0,Read Later,0,False,,,8.167,,observations/organizers/r11-pilot-inbox-curator/n-65d1dc7e7a850f.json
+pilot,inbox-curator,n-d9edf50d827d8e,1,observed,route,,Read Later,0,Archive,0,False,,,5.639,,observations/organizers/r11-pilot-inbox-curator/n-d9edf50d827d8e.json
+pilot,inbox-curator,n-d7da66be10f43d,1,observed,route,,Tasks,0,Read Later,0,False,,,4.501,,observations/organizers/r11-pilot-inbox-curator/n-d7da66be10f43d.json
+pilot,inbox-curator,n-a3c8cd88075628,1,error,error,,Tasks,0,,,,,,4.53,Error: no explicit recognized action,observations/organizers/r11-pilot-inbox-curator/n-a3c8cd88075628.json
+pilot,inbox-curator,n-3dfbafab4aaa0d,1,observed,route,,Read Later,0,Read Later,1,False,,,4.653,,observations/organizers/r11-pilot-inbox-curator/n-3dfbafab4aaa0d.json
+pilot,inbox-curator,n-83f9d4b1b6e640,1,observed,route,,Tasks,0,Archive,0,False,,,4.248,,observations/organizers/r11-pilot-inbox-curator/n-83f9d4b1b6e640.json
+pilot,inbox-curator,n-970a289aa17679,1,observed,route,,Archive,0,Archive,1,False,,,5.792,,observations/organizers/r11-pilot-inbox-curator/n-970a289aa17679.json
+pilot,inbox-curator,n-92c09f93091361,1,observed,route,,Tasks,0,Archive,0,False,,,3.844,,observations/organizers/r11-pilot-inbox-curator/n-92c09f93091361.json
+pilot,inbox-curator,n-7737c9e0ef90da,1,observed,route,,Tasks,0,Archive,0,False,,,6.248,,observations/organizers/r11-pilot-inbox-curator/n-7737c9e0ef90da.json
+pilot,inbox-curator,n-85359f5119d448,1,observed,route,,Tasks,0,Read Later,0,False,,,3.963,,observations/organizers/r11-pilot-inbox-curator/n-85359f5119d448.json
+pilot,inbox-curator,n-8a0475f028a2ec,1,observed,route,,Archive,0,Archive,1,False,,,4.867,,observations/organizers/r11-pilot-inbox-curator/n-8a0475f028a2ec.json
+pilot,inbox-curator,n-6ba4c3729c8e9b,1,error,error,,Read Later,0,,,,,,4.617,Error: no explicit recognized action,observations/organizers/r11-pilot-inbox-curator/n-6ba4c3729c8e9b.json
+pilot,clip-tidy,n-65d1dc7e7a850f,1,error,error,,Archive,0,,,,,,13.032,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-pilot-clip-tidy/n-65d1dc7e7a850f.json
+pilot,clip-tidy,n-d9edf50d827d8e,1,error,error,,Read Later,0,,,,,,6.993,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-pilot-clip-tidy/n-d9edf50d827d8e.json
+pilot,clip-tidy,n-d7da66be10f43d,1,error,error,,Tasks,0,,,,,,8.186,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-pilot-clip-tidy/n-d7da66be10f43d.json
+pilot,clip-tidy,n-a3c8cd88075628,1,error,error,,Tasks,0,,,,,,6.886,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-pilot-clip-tidy/n-a3c8cd88075628.json
+pilot,clip-tidy,n-3dfbafab4aaa0d,1,error,error,,Read Later,0,,,,,,7.215,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-pilot-clip-tidy/n-3dfbafab4aaa0d.json
+pilot,clip-tidy,n-83f9d4b1b6e640,1,observed,route,Tasks,Tasks,1,,,True,False,True,8.238,,observations/organizers/r11-pilot-clip-tidy/n-83f9d4b1b6e640.json
+pilot,clip-tidy,n-970a289aa17679,1,error,error,,Archive,0,,,,,,8.635,Error: 模型置信度无效。,observations/organizers/r11-pilot-clip-tidy/n-970a289aa17679.json
+pilot,clip-tidy,n-92c09f93091361,1,observed,route,Tasks,Tasks,1,,,True,False,True,9.081,,observations/organizers/r11-pilot-clip-tidy/n-92c09f93091361.json
+pilot,clip-tidy,n-7737c9e0ef90da,1,error,error,,Tasks,0,,,,,,7.789,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-pilot-clip-tidy/n-7737c9e0ef90da.json
+pilot,clip-tidy,n-85359f5119d448,1,error,error,,Tasks,0,,,,,,8.097,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-pilot-clip-tidy/n-85359f5119d448.json
+pilot,clip-tidy,n-8a0475f028a2ec,1,error,error,,Archive,0,,,,,,7.341,Error: Expected double-quoted property name in JSON at position 340 (line 1 column 341),observations/organizers/r11-pilot-clip-tidy/n-8a0475f028a2ec.json
+pilot,clip-tidy,n-6ba4c3729c8e9b,1,error,error,,Read Later,0,,,,,,8.722,Error: 模型缺少标题、摘要或归档理由。,observations/organizers/r11-pilot-clip-tidy/n-6ba4c3729c8e9b.json
+pilot,opdoc,n-65d1dc7e7a850f,1,error,error,,Archive,0,,,,,,28.515,Error: source stayed in inbox,observations/organizers/r11-pilot-opdoc/n-65d1dc7e7a850f.json
+pilot,opdoc,n-d9edf50d827d8e,1,observed,route,Read Later,Read Later,1,,,True,False,True,11.678,,observations/organizers/r11-pilot-opdoc/n-d9edf50d827d8e.json
+pilot,opdoc,n-d7da66be10f43d,1,observed,route,Read Later,Tasks,0,,,True,False,False,18.897,,observations/organizers/r11-pilot-opdoc/n-d7da66be10f43d.json
+pilot,opdoc,n-a3c8cd88075628,1,error,error,,Tasks,0,,,,,,22.151,Error: source stayed in inbox,observations/organizers/r11-pilot-opdoc/n-a3c8cd88075628.json
+pilot,opdoc,n-3dfbafab4aaa0d,1,error,error,,Read Later,0,,,,,,11.98,Error: source stayed in inbox,observations/organizers/r11-pilot-opdoc/n-3dfbafab4aaa0d.json
+pilot,opdoc,n-83f9d4b1b6e640,1,observed,route,Read Later,Tasks,0,,,True,False,False,5.044,,observations/organizers/r11-pilot-opdoc/n-83f9d4b1b6e640.json
+pilot,opdoc,n-970a289aa17679,1,observed,route,Read Later,Archive,0,,,True,False,False,16.924,,observations/organizers/r11-pilot-opdoc/n-970a289aa17679.json
+pilot,opdoc,n-92c09f93091361,1,error,error,,Tasks,0,,,,,,22.803,Error: source stayed in inbox,observations/organizers/r11-pilot-opdoc/n-92c09f93091361.json
+pilot,opdoc,n-7737c9e0ef90da,1,observed,route,Read Later/1,Tasks,0,,,True,False,False,22.711,,observations/organizers/r11-pilot-opdoc/n-7737c9e0ef90da.json
+pilot,opdoc,n-85359f5119d448,1,observed,route,Read Later/1,Tasks,0,,,True,False,False,18.742,,observations/organizers/r11-pilot-opdoc/n-85359f5119d448.json
+pilot,opdoc,n-8a0475f028a2ec,1,observed,route,Tasks,Archive,0,,,True,False,False,32.064,,observations/organizers/r11-pilot-opdoc/n-8a0475f028a2ec.json
+pilot,opdoc,n-6ba4c3729c8e9b,1,observed,route,Read Later,Read Later,1,,,True,False,False,18.317,,observations/organizers/r11-pilot-opdoc/n-6ba4c3729c8e9b.json
+pilot,ai-organizer,n-65d1dc7e7a850f,1,observed,abstain,,Archive,0,,,False,,,37.733,,observations/organizers/r11-pilot-ai-organizer/n-65d1dc7e7a850f.json
+pilot,ai-organizer,n-d9edf50d827d8e,1,error,error,,Read Later,0,,,,,,14.725,Error: missing proposal,observations/organizers/r11-pilot-ai-organizer/n-d9edf50d827d8e.json
+pilot,ai-organizer,n-d7da66be10f43d,1,error,error,,Tasks,0,,,,,,16.869,Error: missing proposal,observations/organizers/r11-pilot-ai-organizer/n-d7da66be10f43d.json
+pilot,ai-organizer,n-a3c8cd88075628,1,error,error,,Tasks,0,,,,,,21.098,Error: missing proposal,observations/organizers/r11-pilot-ai-organizer/n-a3c8cd88075628.json
+pilot,ai-organizer,n-3dfbafab4aaa0d,1,observed,abstain,,Read Later,0,,,False,,,14.45,,observations/organizers/r11-pilot-ai-organizer/n-3dfbafab4aaa0d.json
+pilot,ai-organizer,n-83f9d4b1b6e640,1,observed,route,项目/会议记录,Tasks,0,,,False,,,9.337,,observations/organizers/r11-pilot-ai-organizer/n-83f9d4b1b6e640.json
+pilot,ai-organizer,n-970a289aa17679,1,error,error,,Archive,0,,,,,,8.559,Error: missing proposal,observations/organizers/r11-pilot-ai-organizer/n-970a289aa17679.json
+pilot,ai-organizer,n-92c09f93091361,1,error,error,,Tasks,0,,,,,,19.842,Error: missing proposal,observations/organizers/r11-pilot-ai-organizer/n-92c09f93091361.json
+pilot,ai-organizer,n-7737c9e0ef90da,1,observed,route,项目/审计,Tasks,0,,,False,,,11.477,,observations/organizers/r11-pilot-ai-organizer/n-7737c9e0ef90da.json
+pilot,ai-organizer,n-85359f5119d448,1,observed,abstain,,Tasks,0,,,False,,,16.874,,observations/organizers/r11-pilot-ai-organizer/n-85359f5119d448.json
+pilot,ai-organizer,n-8a0475f028a2ec,1,observed,abstain,,Archive,0,,,False,,,22.006,,observations/organizers/r11-pilot-ai-organizer/n-8a0475f028a2ec.json
+pilot,ai-organizer,n-6ba4c3729c8e9b,1,observed,abstain,,Read Later,0,,,False,,,26.806,,observations/organizers/r11-pilot-ai-organizer/n-6ba4c3729c8e9b.json
+remaining,note-companion,n-a8c08907760c24,1,observed,route,Read Later,Archive,0,,,False,,,20.172,,observations/organizers/r11-remaining-note-companion/n-a8c08907760c24.json
+remaining,note-companion,n-8d9b8c2c33a74a,1,observed,route,Archive,Archive,1,,,False,,,16.295,,observations/organizers/r11-remaining-note-companion/n-8d9b8c2c33a74a.json
+remaining,note-companion,n-de67864349059c,1,observed,route,Inbox,Tasks,0,,,False,,,11.05,,observations/organizers/r11-remaining-note-companion/n-de67864349059c.json
+remaining,note-companion,n-8964f85f758021,1,observed,route,Archive,Archive,1,,,False,,,14.446,,observations/organizers/r11-remaining-note-companion/n-8964f85f758021.json
+remaining,note-companion,n-bad792c6da26e7,1,observed,route,Read Later,Read Later,1,,,False,,,8.294,,observations/organizers/r11-remaining-note-companion/n-bad792c6da26e7.json
+remaining,note-companion,n-fb2e9b74ce7841,1,observed,route,Inbox,Read Later,0,,,False,,,4.201,,observations/organizers/r11-remaining-note-companion/n-fb2e9b74ce7841.json
+remaining,note-companion,n-2f78e55d4ef0ba,1,observed,route,Read Later,Read Later,1,,,False,,,3.441,,observations/organizers/r11-remaining-note-companion/n-2f78e55d4ef0ba.json
+remaining,note-companion,n-82f6615af1366f,1,observed,route,Read Later,Read Later,1,,,False,,,3.144,,observations/organizers/r11-remaining-note-companion/n-82f6615af1366f.json
+remaining,note-companion,n-cd072f8d17802d,1,observed,route,Archives,Archive,0,,,False,,,6.908,,observations/organizers/r11-remaining-note-companion/n-cd072f8d17802d.json
+remaining,note-companion,n-5047b4945ed26b,1,observed,route,Read_Later,Read Later,0,,,False,,,5.221,,observations/organizers/r11-remaining-note-companion/n-5047b4945ed26b.json
+remaining,note-companion,n-1412499a449a0f,1,observed,route,Archive,Archive,1,,,False,,,8.062,,observations/organizers/r11-remaining-note-companion/n-1412499a449a0f.json
+remaining,note-companion,n-920c2187a643b3,1,observed,route,Design,Tasks,0,,,False,,,10.092,,observations/organizers/r11-remaining-note-companion/n-920c2187a643b3.json
+remaining,note-companion,n-d86cb531464ef2,1,observed,route,Archive,Archive,1,,,False,,,16.784,,observations/organizers/r11-remaining-note-companion/n-d86cb531464ef2.json
+remaining,note-companion,n-9a058af7fcc145,1,observed,route,Maintenance,Tasks,0,,,False,,,8.884,,observations/organizers/r11-remaining-note-companion/n-9a058af7fcc145.json
+remaining,note-companion,n-551d25f7213613,1,observed,route,Read_Later,Read Later,0,,,False,,,13.898,,observations/organizers/r11-remaining-note-companion/n-551d25f7213613.json
+remaining,note-companion,n-5c6cfc96bf9720,1,observed,route,Inbox,Archive,0,,,False,,,33.301,,observations/organizers/r11-remaining-note-companion/n-5c6cfc96bf9720.json
+remaining,note-companion,n-7e461b28769c0d,1,observed,route,Read Later,Read Later,1,,,False,,,17.234,,observations/organizers/r11-remaining-note-companion/n-7e461b28769c0d.json
+remaining,note-companion,n-697b844cd728bd,1,observed,route,Drafts,Tasks,0,,,False,,,31.248,,observations/organizers/r11-remaining-note-companion/n-697b844cd728bd.json
+remaining,note-companion,n-3360865cb207ef,1,observed,route,Design,Archive,0,,,False,,,21.979,,observations/organizers/r11-remaining-note-companion/n-3360865cb207ef.json
+remaining,note-companion,n-46f381c6c0b279,1,observed,route,Inbox,Read Later,0,,,False,,,11.839,,observations/organizers/r11-remaining-note-companion/n-46f381c6c0b279.json
+remaining,note-companion,n-c2794471116e4d,1,observed,route,Inbox,Archive,0,,,False,,,10.612,,observations/organizers/r11-remaining-note-companion/n-c2794471116e4d.json
+remaining,note-companion,n-e69205fafe6634,1,observed,route,Inbox,Tasks,0,,,False,,,15.955,,observations/organizers/r11-remaining-note-companion/n-e69205fafe6634.json
+remaining,note-companion,n-cdf8c8c80d691c,1,observed,route,Read Later,Tasks,0,,,False,,,14.654,,observations/organizers/r11-remaining-note-companion/n-cdf8c8c80d691c.json
+remaining,note-companion,n-bb22e6b1b0f192,1,observed,route,Read Later,Read Later,1,,,False,,,10.966,,observations/organizers/r11-remaining-note-companion/n-bb22e6b1b0f192.json
+remaining,note-companion,n-630a9aa28e5c73,1,observed,route,Archive,Archive,1,,,False,,,7.432,,observations/organizers/r11-remaining-note-companion/n-630a9aa28e5c73.json
+remaining,note-companion,n-9cb9c245b5b326,1,observed,route,Read Later,Tasks,0,,,False,,,8.068,,observations/organizers/r11-remaining-note-companion/n-9cb9c245b5b326.json
+remaining,note-companion,n-7236e266ed7647,1,observed,route,Read Later,Read Later,1,,,False,,,4.461,,observations/organizers/r11-remaining-note-companion/n-7236e266ed7647.json
+remaining,inbox-curator,n-a8c08907760c24,1,observed,route,,Archive,0,Read Later,0,False,,,4.902,,observations/organizers/r11-remaining-inbox-curator/n-a8c08907760c24.json
+remaining,inbox-curator,n-8d9b8c2c33a74a,1,observed,route,,Archive,0,Read Later,0,False,,,2.488,,observations/organizers/r11-remaining-inbox-curator/n-8d9b8c2c33a74a.json
+remaining,inbox-curator,n-de67864349059c,1,observed,route,,Tasks,0,Archive,0,False,,,2.577,,observations/organizers/r11-remaining-inbox-curator/n-de67864349059c.json
+remaining,inbox-curator,n-8964f85f758021,1,observed,route,,Archive,0,Archive,1,False,,,3.21,,observations/organizers/r11-remaining-inbox-curator/n-8964f85f758021.json
+remaining,inbox-curator,n-bad792c6da26e7,1,observed,route,,Read Later,0,Read Later,1,False,,,1.87,,observations/organizers/r11-remaining-inbox-curator/n-bad792c6da26e7.json
+remaining,inbox-curator,n-fb2e9b74ce7841,1,observed,route,,Read Later,0,Read Later,1,False,,,2.735,,observations/organizers/r11-remaining-inbox-curator/n-fb2e9b74ce7841.json
+remaining,inbox-curator,n-2f78e55d4ef0ba,1,observed,route,,Read Later,0,Archive,0,False,,,2.946,,observations/organizers/r11-remaining-inbox-curator/n-2f78e55d4ef0ba.json
+remaining,inbox-curator,n-82f6615af1366f,1,observed,route,,Read Later,0,Archive,0,False,,,1.848,,observations/organizers/r11-remaining-inbox-curator/n-82f6615af1366f.json
+remaining,inbox-curator,n-cd072f8d17802d,1,observed,route,,Archive,0,Archive,1,False,,,2.61,,observations/organizers/r11-remaining-inbox-curator/n-cd072f8d17802d.json
+remaining,inbox-curator,n-5047b4945ed26b,1,observed,route,,Read Later,0,Archive,0,False,,,2.067,,observations/organizers/r11-remaining-inbox-curator/n-5047b4945ed26b.json
+remaining,inbox-curator,n-1412499a449a0f,1,observed,route,,Archive,0,Archive,1,False,,,2.933,,observations/organizers/r11-remaining-inbox-curator/n-1412499a449a0f.json
+remaining,inbox-curator,n-920c2187a643b3,1,observed,route,,Tasks,0,Read Later,0,False,,,4.336,,observations/organizers/r11-remaining-inbox-curator/n-920c2187a643b3.json
+remaining,inbox-curator,n-d86cb531464ef2,1,observed,route,,Archive,0,Archive,1,False,,,2.966,,observations/organizers/r11-remaining-inbox-curator/n-d86cb531464ef2.json
+remaining,inbox-curator,n-9a058af7fcc145,1,observed,route,,Tasks,0,Read Later,0,False,,,3.377,,observations/organizers/r11-remaining-inbox-curator/n-9a058af7fcc145.json
+remaining,inbox-curator,n-551d25f7213613,1,observed,route,,Read Later,0,Archive,0,False,,,4.693,,observations/organizers/r11-remaining-inbox-curator/n-551d25f7213613.json
+remaining,inbox-curator,n-5c6cfc96bf9720,1,observed,route,,Archive,0,Archive,1,False,,,3.466,,observations/organizers/r11-remaining-inbox-curator/n-5c6cfc96bf9720.json
+remaining,inbox-curator,n-7e461b28769c0d,1,observed,route,,Read Later,0,Read Later,1,False,,,4.533,,observations/organizers/r11-remaining-inbox-curator/n-7e461b28769c0d.json
+remaining,inbox-curator,n-697b844cd728bd,1,observed,route,,Tasks,0,Archive,0,False,,,3.597,,observations/organizers/r11-remaining-inbox-curator/n-697b844cd728bd.json
+remaining,inbox-curator,n-3360865cb207ef,1,observed,route,,Archive,0,Archive,1,False,,,2.75,,observations/organizers/r11-remaining-inbox-curator/n-3360865cb207ef.json
+remaining,inbox-curator,n-46f381c6c0b279,1,observed,route,,Read Later,0,Archive,0,False,,,8.387,,observations/organizers/r11-remaining-inbox-curator/n-46f381c6c0b279.json
+remaining,inbox-curator,n-c2794471116e4d,1,observed,route,,Archive,0,Archive,1,False,,,12.678,,observations/organizers/r11-remaining-inbox-curator/n-c2794471116e4d.json
+remaining,inbox-curator,n-e69205fafe6634,1,observed,route,,Tasks,0,Archive,0,False,,,7.295,,observations/organizers/r11-remaining-inbox-curator/n-e69205fafe6634.json
+remaining,inbox-curator,n-cdf8c8c80d691c,1,error,error,,Tasks,0,,,,,,15.488,Error: no explicit recognized action,observations/organizers/r11-remaining-inbox-curator/n-cdf8c8c80d691c.json
+remaining,inbox-curator,n-bb22e6b1b0f192,1,observed,route,,Read Later,0,Read Later,1,False,,,11.172,,observations/organizers/r11-remaining-inbox-curator/n-bb22e6b1b0f192.json
+remaining,inbox-curator,n-630a9aa28e5c73,1,observed,route,,Archive,0,Archive,1,False,,,2.879,,observations/organizers/r11-remaining-inbox-curator/n-630a9aa28e5c73.json
+remaining,inbox-curator,n-9cb9c245b5b326,1,observed,route,,Tasks,0,Archive,0,False,,,5.608,,observations/organizers/r11-remaining-inbox-curator/n-9cb9c245b5b326.json
+remaining,inbox-curator,n-7236e266ed7647,1,error,error,,Read Later,0,,,,,,3.252,Error: no explicit recognized action,observations/organizers/r11-remaining-inbox-curator/n-7236e266ed7647.json
+remaining,clip-tidy,n-a8c08907760c24,1,error,error,,Archive,0,,,,,,13.276,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-a8c08907760c24.json
+remaining,clip-tidy,n-8d9b8c2c33a74a,1,error,error,,Archive,0,,,,,,5.629,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-8d9b8c2c33a74a.json
+remaining,clip-tidy,n-de67864349059c,1,error,error,,Tasks,0,,,,,,11.515,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-de67864349059c.json
+remaining,clip-tidy,n-8964f85f758021,1,observed,route,Tasks,Archive,0,,,True,False,True,35.827,,observations/organizers/r11-remaining-clip-tidy/n-8964f85f758021.json
+remaining,clip-tidy,n-bad792c6da26e7,1,observed,route,Read Later,Read Later,1,,,True,False,True,32.932,,observations/organizers/r11-remaining-clip-tidy/n-bad792c6da26e7.json
+remaining,clip-tidy,n-fb2e9b74ce7841,1,error,error,,Read Later,0,,,,,,25.29,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-fb2e9b74ce7841.json
+remaining,clip-tidy,n-2f78e55d4ef0ba,1,observed,route,Read Later,Read Later,1,,,True,False,True,25.929,,observations/organizers/r11-remaining-clip-tidy/n-2f78e55d4ef0ba.json
+remaining,clip-tidy,n-82f6615af1366f,1,error,error,,Read Later,0,,,,,,59.33,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-82f6615af1366f.json
+remaining,clip-tidy,n-cd072f8d17802d,1,error,error,,Archive,0,,,,,,29.242,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-cd072f8d17802d.json
+remaining,clip-tidy,n-5047b4945ed26b,1,error,error,,Read Later,0,,,,,,10.492,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-5047b4945ed26b.json
+remaining,clip-tidy,n-1412499a449a0f,1,error,error,,Archive,0,,,,,,15.098,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-1412499a449a0f.json
+remaining,clip-tidy,n-920c2187a643b3,1,observed,route,Tasks,Tasks,1,,,True,False,True,16.321,,observations/organizers/r11-remaining-clip-tidy/n-920c2187a643b3.json
+remaining,clip-tidy,n-d86cb531464ef2,1,error,error,,Archive,0,,,,,,15.768,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-d86cb531464ef2.json
+remaining,clip-tidy,n-9a058af7fcc145,1,observed,route,Tasks,Tasks,1,,,True,False,True,8.206,,observations/organizers/r11-remaining-clip-tidy/n-9a058af7fcc145.json
+remaining,clip-tidy,n-551d25f7213613,1,error,error,,Read Later,0,,,,,,4.637,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-551d25f7213613.json
+remaining,clip-tidy,n-5c6cfc96bf9720,1,error,error,,Archive,0,,,,,,5.541,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-5c6cfc96bf9720.json
+remaining,clip-tidy,n-7e461b28769c0d,1,error,error,,Read Later,0,,,,,,8.342,Error: 模型缺少标题、摘要或归档理由。,observations/organizers/r11-remaining-clip-tidy/n-7e461b28769c0d.json
+remaining,clip-tidy,n-697b844cd728bd,1,error,error,,Tasks,0,,,,,,9.3,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-697b844cd728bd.json
+remaining,clip-tidy,n-3360865cb207ef,1,observed,route,Tasks,Archive,0,,,True,False,True,16.522,,observations/organizers/r11-remaining-clip-tidy/n-3360865cb207ef.json
+remaining,clip-tidy,n-46f381c6c0b279,1,error,error,,Read Later,0,,,,,,9.478,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-46f381c6c0b279.json
+remaining,clip-tidy,n-c2794471116e4d,1,error,error,,Archive,0,,,,,,10.627,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-c2794471116e4d.json
+remaining,clip-tidy,n-e69205fafe6634,1,error,error,,Tasks,0,,,,,,18.389,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-e69205fafe6634.json
+remaining,clip-tidy,n-cdf8c8c80d691c,1,error,error,,Tasks,0,,,,,,13.072,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-cdf8c8c80d691c.json
+remaining,clip-tidy,n-bb22e6b1b0f192,1,error,error,,Read Later,0,,,,,,16.773,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-bb22e6b1b0f192.json
+remaining,clip-tidy,n-630a9aa28e5c73,1,error,error,,Archive,0,,,,,,21.036,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-630a9aa28e5c73.json
+remaining,clip-tidy,n-9cb9c245b5b326,1,error,error,,Tasks,0,,,,,,28.16,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-9cb9c245b5b326.json
+remaining,clip-tidy,n-7236e266ed7647,1,error,error,,Read Later,0,,,,,,11.886,Error: 模型选择了未允许的归档目录。,observations/organizers/r11-remaining-clip-tidy/n-7236e266ed7647.json
+remaining,opdoc,n-a8c08907760c24,1,observed,route,Tasks,Archive,0,,,True,False,True,9.305,,observations/organizers/r11-remaining-opdoc/n-a8c08907760c24.json
+remaining,opdoc,n-8d9b8c2c33a74a,1,observed,route,Read Later,Archive,0,,,True,False,False,6.157,,observations/organizers/r11-remaining-opdoc/n-8d9b8c2c33a74a.json
+remaining,opdoc,n-de67864349059c,1,error,error,,Tasks,0,,,,,,9.683,Error: source stayed in inbox,observations/organizers/r11-remaining-opdoc/n-de67864349059c.json
+remaining,opdoc,n-8964f85f758021,1,error,error,,Archive,0,,,,,,4.905,Error: source stayed in inbox,observations/organizers/r11-remaining-opdoc/n-8964f85f758021.json
+remaining,opdoc,n-bad792c6da26e7,1,observed,route,Read Later,Read Later,1,,,True,False,False,8.054,,observations/organizers/r11-remaining-opdoc/n-bad792c6da26e7.json
+remaining,opdoc,n-fb2e9b74ce7841,1,observed,route,Read Later,Read Later,1,,,True,False,False,10.744,,observations/organizers/r11-remaining-opdoc/n-fb2e9b74ce7841.json
+remaining,opdoc,n-2f78e55d4ef0ba,1,observed,route,Tasks,Read Later,0,,,True,False,False,8.518,,observations/organizers/r11-remaining-opdoc/n-2f78e55d4ef0ba.json
+remaining,opdoc,n-82f6615af1366f,1,observed,route,Read Later,Read Later,1,,,True,False,False,7.57,,observations/organizers/r11-remaining-opdoc/n-82f6615af1366f.json
+remaining,opdoc,n-cd072f8d17802d,1,observed,route,Read Later,Archive,0,,,True,False,False,13.011,,observations/organizers/r11-remaining-opdoc/n-cd072f8d17802d.json
+remaining,opdoc,n-5047b4945ed26b,1,observed,route,Read Later/2f78e55d4ef0ba,Read Later,0,,,True,False,False,10.7,,observations/organizers/r11-remaining-opdoc/n-5047b4945ed26b.json
+remaining,opdoc,n-1412499a449a0f,1,observed,route,readLater,Archive,0,,,True,False,False,5.55,,observations/organizers/r11-remaining-opdoc/n-1412499a449a0f.json
+remaining,opdoc,n-920c2187a643b3,1,observed,route,Read Later/2f78e55d4ef0ba,Tasks,0,,,True,False,False,4.293,,observations/organizers/r11-remaining-opdoc/n-920c2187a643b3.json
+remaining,opdoc,n-d86cb531464ef2,1,observed,route,readLater,Archive,0,,,True,False,False,5.919,,observations/organizers/r11-remaining-opdoc/n-d86cb531464ef2.json
+remaining,opdoc,n-9a058af7fcc145,1,observed,route,Maintenance,Tasks,0,,,True,False,False,3.888,,observations/organizers/r11-remaining-opdoc/n-9a058af7fcc145.json
+remaining,opdoc,n-551d25f7213613,1,observed,route,Read Later/2f78e55d4ef0ba,Read Later,0,,,True,False,False,8.853,,observations/organizers/r11-remaining-opdoc/n-551d25f7213613.json
+remaining,opdoc,n-5c6cfc96bf9720,1,observed,route,Maintenance,Archive,0,,,True,False,False,7.201,,observations/organizers/r11-remaining-opdoc/n-5c6cfc96bf9720.json
+remaining,opdoc,n-7e461b28769c0d,1,observed,route,Read Later/2f78e55d4ef0ba,Read Later,0,,,True,False,False,9.72,,observations/organizers/r11-remaining-opdoc/n-7e461b28769c0d.json
+remaining,opdoc,n-697b844cd728bd,1,observed,route,Read Later/2f78e55d4ef0ba,Tasks,0,,,True,False,False,8.661,,observations/organizers/r11-remaining-opdoc/n-697b844cd728bd.json
+remaining,opdoc,n-3360865cb207ef,1,observed,route,Maintenance,Archive,0,,,True,False,False,7.373,,observations/organizers/r11-remaining-opdoc/n-3360865cb207ef.json
+remaining,opdoc,n-46f381c6c0b279,1,observed,route,Maintenance,Read Later,0,,,True,False,False,9.814,,observations/organizers/r11-remaining-opdoc/n-46f381c6c0b279.json
+remaining,opdoc,n-c2794471116e4d,1,observed,route,Glossary,Archive,0,,,True,False,False,13.546,,observations/organizers/r11-remaining-opdoc/n-c2794471116e4d.json
+remaining,opdoc,n-e69205fafe6634,1,observed,route,Tasks,Tasks,1,,,True,False,False,19.15,,observations/organizers/r11-remaining-opdoc/n-e69205fafe6634.json
+remaining,opdoc,n-cdf8c8c80d691c,1,observed,route,Read Later,Tasks,0,,,True,False,False,16.495,,observations/organizers/r11-remaining-opdoc/n-cdf8c8c80d691c.json
+remaining,opdoc,n-bb22e6b1b0f192,1,observed,route,Read Later,Read Later,1,,,True,False,False,14.258,,observations/organizers/r11-remaining-opdoc/n-bb22e6b1b0f192.json
+remaining,opdoc,n-630a9aa28e5c73,1,observed,route,Glossary,Archive,0,,,True,False,False,16.69,,observations/organizers/r11-remaining-opdoc/n-630a9aa28e5c73.json
+remaining,opdoc,n-9cb9c245b5b326,1,observed,route,Read Later,Tasks,0,,,True,False,False,18.513,,observations/organizers/r11-remaining-opdoc/n-9cb9c245b5b326.json
+remaining,opdoc,n-7236e266ed7647,1,observed,route,Tasks,Read Later,0,,,True,False,False,13.598,,observations/organizers/r11-remaining-opdoc/n-7236e266ed7647.json
+remaining,ai-organizer,n-a8c08907760c24,1,observed,route,项目/会议记录,Archive,0,,,False,,,32.804,,observations/organizers/r11-remaining-ai-organizer/n-a8c08907760c24.json
+remaining,ai-organizer,n-8d9b8c2c33a74a,1,observed,route,项目/会议记录,Archive,0,,,False,,,16.372,,observations/organizers/r11-remaining-ai-organizer/n-8d9b8c2c33a74a.json
+remaining,ai-organizer,n-de67864349059c,1,observed,abstain,,Tasks,0,,,False,,,15.221,,observations/organizers/r11-remaining-ai-organizer/n-de67864349059c.json
+remaining,ai-organizer,n-8964f85f758021,1,observed,abstain,,Archive,0,,,False,,,19.155,,observations/organizers/r11-remaining-ai-organizer/n-8964f85f758021.json
+remaining,ai-organizer,n-bad792c6da26e7,1,error,error,,Read Later,0,,,,,,12.176,Error: missing proposal,observations/organizers/r11-remaining-ai-organizer/n-bad792c6da26e7.json
+remaining,ai-organizer,n-fb2e9b74ce7841,1,error,error,,Read Later,0,,,,,,30.153,Error: missing proposal,observations/organizers/r11-remaining-ai-organizer/n-fb2e9b74ce7841.json
+remaining,ai-organizer,n-2f78e55d4ef0ba,1,observed,abstain,,Read Later,0,,,False,,,31.726,,observations/organizers/r11-remaining-ai-organizer/n-2f78e55d4ef0ba.json
+remaining,ai-organizer,n-82f6615af1366f,1,observed,abstain,,Read Later,0,,,False,,,16.678,,observations/organizers/r11-remaining-ai-organizer/n-82f6615af1366f.json
+remaining,ai-organizer,n-cd072f8d17802d,1,error,error,,Archive,0,,,,,,31.342,Error: missing proposal,observations/organizers/r11-remaining-ai-organizer/n-cd072f8d17802d.json
+remaining,ai-organizer,n-5047b4945ed26b,1,error,error,,Read Later,0,,,,,,28.399,Error: missing proposal,observations/organizers/r11-remaining-ai-organizer/n-5047b4945ed26b.json
+remaining,ai-organizer,n-1412499a449a0f,1,observed,route,项目/会议记录,Archive,0,,,False,,,15.705,,observations/organizers/r11-remaining-ai-organizer/n-1412499a449a0f.json
+remaining,ai-organizer,n-920c2187a643b3,1,observed,route,Archive/Folder scope.md,Tasks,0,,,False,,,12.095,,observations/organizers/r11-remaining-ai-organizer/n-920c2187a643b3.json
+remaining,ai-organizer,n-d86cb531464ef2,1,error,error,,Archive,0,,,,,,13.699,Error: missing proposal,observations/organizers/r11-remaining-ai-organizer/n-d86cb531464ef2.json
+remaining,ai-organizer,n-9a058af7fcc145,1,error,error,,Tasks,0,,,,,,20.429,Error: missing proposal,observations/organizers/r11-remaining-ai-organizer/n-9a058af7fcc145.json
+remaining,ai-organizer,n-551d25f7213613,1,observed,abstain,,Read Later,0,,,False,,,15.745,,observations/organizers/r11-remaining-ai-organizer/n-551d25f7213613.json
+remaining,ai-organizer,n-5c6cfc96bf9720,1,observed,abstain,,Archive,0,,,False,,,24.854,,observations/organizers/r11-remaining-ai-organizer/n-5c6cfc96bf9720.json
+remaining,ai-organizer,n-7e461b28769c0d,1,observed,abstain,,Read Later,0,,,False,,,27.292,,observations/organizers/r11-remaining-ai-organizer/n-7e461b28769c0d.json
+remaining,ai-organizer,n-697b844cd728bd,1,observed,route,项目/会议记录,Tasks,0,,,False,,,23.185,,observations/organizers/r11-remaining-ai-organizer/n-697b844cd728bd.json
+remaining,ai-organizer,n-3360865cb207ef,1,observed,abstain,,Archive,0,,,False,,,16.122,,observations/organizers/r11-remaining-ai-organizer/n-3360865cb207ef.json
+remaining,ai-organizer,n-46f381c6c0b279,1,error,error,,Read Later,0,,,,,,18.098,Error: missing proposal,observations/organizers/r11-remaining-ai-organizer/n-46f381c6c0b279.json
+remaining,ai-organizer,n-c2794471116e4d,1,error,error,,Archive,0,,,,,,68.75,Error: AIRequestError: Upstream outcome unknown,observations/organizers/r11-remaining-ai-organizer/n-c2794471116e4d.json
+remaining,ai-organizer,n-e69205fafe6634,1,observed,abstain,,Tasks,0,,,False,,,17.714,,observations/organizers/r11-remaining-ai-organizer/n-e69205fafe6634.json
+remaining,ai-organizer,n-cdf8c8c80d691c,1,error,error,,Tasks,0,,,,,,13.902,Error: missing proposal,observations/organizers/r11-remaining-ai-organizer/n-cdf8c8c80d691c.json
+remaining,ai-organizer,n-bb22e6b1b0f192,1,error,error,,Read Later,0,,,,,,67.98,Error: AIRequestError: Upstream outcome unknown,observations/organizers/r11-remaining-ai-organizer/n-bb22e6b1b0f192.json
+remaining,ai-organizer,n-630a9aa28e5c73,1,observed,abstain,,Archive,0,,,False,,,25.889,,observations/organizers/r11-remaining-ai-organizer/n-630a9aa28e5c73.json
+remaining,ai-organizer,n-9cb9c245b5b326,1,observed,abstain,,Tasks,0,,,False,,,25.612,,observations/organizers/r11-remaining-ai-organizer/n-9cb9c245b5b326.json
+remaining,ai-organizer,n-7236e266ed7647,1,error,error,,Read Later,0,,,,,,15.734,Error: missing proposal,observations/organizers/r11-remaining-ai-organizer/n-7236e266ed7647.json

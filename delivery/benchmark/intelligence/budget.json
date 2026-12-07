@@ -1,0 +1,20 @@
+{
+  "currency": "RUB",
+  "r11_cap": "150",
+  "r11_unique_intents": 375,
+  "r11_paid_repeats": 0,
+  "r11_settled": 370,
+  "r11_open_reservations": 5,
+  "confirmed_cost_rub": "5.251050227449000031",
+  "open_reserve_rub": "11.071557719040",
+  "r11_confirmed_plus_held": "16.322607946489000031",
+  "r09_prior_hold_preserved": "23.976721",
+  "r10_prior_hold_preserved": "2.214312",
+  "cost_basis": "authenticated provider generation settlement plus matching credit debit per operation; no account or generation identifiers in this export",
+  "per_receipt_tolerance_rub": "0.0000000001",
+  "aggregate_tolerance_rub": "0.000000001",
+  "confirmed_post_and_body": 370,
+  "chat_2048_worst": "2.214311543808",
+  "chat_stock_uncapped_worst": "3.146653246464",
+  "embeddings_max_rub": "0.0177588895744"
+}

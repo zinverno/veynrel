@@ -1,6 +1,6 @@
 # Veynrel user guide
 
-> **2.4.0 release candidate.** Check the [published releases](https://github.com/zinverno/veynrel/releases/latest) for the stable download. The [2.3.1 guide](https://github.com/zinverno/veynrel/tree/2.3.1/docs/wiki) covers the earlier interface.
+For Veynrel 2.5.0. [Published downloads](https://github.com/zinverno/veynrel/releases/latest) · [2.3.1 guide](https://github.com/zinverno/veynrel/tree/2.3.1/docs/wiki)
 
 Open **Veynrel → Overview** for Vault Check, semantic exploration, Tools, Bulk Audit and Recall. The floating toolbar operates on its original Markdown editor.
 
@@ -20,10 +20,10 @@ Open **Veynrel → Overview** for Vault Check, semantic exploration, Tools, Bulk
 
 Synthetic vault in real Obsidian; counts describe this fixture only. Model demonstrations elsewhere use controlled responses, not a quality benchmark.
 
-[Help](Troubleshooting.md) · [Contributing](Contributing.md) · [Release notes](../releases/2.4.0.md)
+[Help](Troubleshooting.md) · [Contributing](Contributing.md) · [Release notes](../releases/2.5.0.md)
 
-## R08 · Workflow instructions (development)
+## Workflow instructions
 
-In the development build, open **Tools → Instructions** to edit a workflow, compare it with its built-in instruction, preview System and User messages locally, or link a saved Markdown file. The public release is 2.4.0.
+Open **Tools → Instructions** to edit a workflow, compare it with its built-in instruction, preview System and User messages locally, or link a saved Markdown file.
 
 [Workflow coverage](../product-ux/prompts/workflows.md) · [Mobbin research](../product-ux/prompts/mobbin-research.md)

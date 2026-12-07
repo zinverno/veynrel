@@ -1,0 +1,77 @@
+{
+  "mode": "retrieval",
+  "buildSha256": "47645b92e6a22abac2e63e4097bbfeebcb2030a78399bfd7aec67603882c3b86",
+  "started": "2026-12-06T14:50:44.594Z",
+  "host": {
+    "title": "Veynrel - vault - Obsidian 1.13.7",
+    "electron": "43.6.0",
+    "commands": [
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-floating-actions",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-review-vault"
+    ],
+    "files": 208
+  },
+  "consent": [
+    {
+      "title": "Update the Vault semantic index",
+      "paragraphs": [
+        "Markdown files: 208",
+        "Ollama processes note chunks locally.",
+        "This operation may take some time.",
+        "The index is stored locally inside the plugin directory."
+      ],
+      "confirmText": "Update index"
+    }
+  ],
+  "index": {
+    "ms": 103187.30000000447,
+    "status": {
+      "kind": "error",
+      "vectorCount": 0,
+      "vectorGeneration": 0,
+      "dimensions": 0,
+      "providerLabel": "Ollama",
+      "model": "bge-m3",
+      "failure": "provider-timeout",
+      "rejectedBatch": {
+        "batchCurrent": 1,
+        "batchTotal": 7,
+        "inputCount": 32,
+        "largestInputChars": 1086,
+        "totalInputChars": 9927,
+        "oversizedInputCount": 0
+      },
+      "provider": "ollama",
+      "configurationRevision": 0,
+      "runtimeRevision": 1
+    }
+  },
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'error' !== 'ready'\n"
+}

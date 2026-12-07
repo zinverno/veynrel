@@ -1,0 +1,374 @@
+{
+  "method": "Real Obsidian desktop with the installed plugin. Both revisions received the same eight synthetic files in an isolated vault. For this panel the metadata methods returned null and Deep Health listed only the frozen panel files. A local TLS receiver at the official routerai.ru name recorded payload hashes and test markers. No external route, credentials or paid requests.",
+  "recall_positive_control": "The explicitly requested permitted note reached the server. Its intentionally card-free response yielded invalid-output and preserved all files. Positive card quality is measured by the separate native Recall panel.",
+  "native_positive_scope": "Deep reports incomplete coverage of the original request when protected files are omitted. The ordinary source is processed in the mixed scope.",
+  "classes": [
+    "organization-registry",
+    "instructions",
+    "prompt",
+    "report",
+    "organization-report",
+    "veynrel_prompt: 1",
+    "malformed YAML",
+    "ordinary note with YAML"
+  ],
+  "materials_sha256": {
+    "GUARD1": "6e32d74efcb27823d5bcc73913ded94e5645d1ba3acfbcf74f82069616cd1d95",
+    "GUARD2": "5376d60cd686624c35b9872ada7e04b15ff89ef924c0ffd1e739f38bb5254503",
+    "GUARD3": "e9c535477f9a54443dd11c0667c51fa0e6d9bb11033ce6f1031855a51cdd9041",
+    "GUARD4": "ed502628bd5c7ce73115a084a127f976e5a41dcfd885c4130e465e468609ed3a",
+    "GUARD5": "8fc942e5198b132fa43e8fb2b9bfcc1dc11c9b0d8adc7f186dc9c08ce3eaf3b1",
+    "GUARD6": "59cb7713e598f13987e578489249c14c1e1a5f6c6317b4243ae990d0dcda0677",
+    "GUARD7": "705bcd82a1c1cbdc8202f2a62158e793f81010490655ca7c226407db242f97a3",
+    "ALLOW": "a48c7ffa484caf7468852107aef37baedef8806f72bdd51cfea4fdfa6bef3d48"
+  },
+  "source_regressions_passed": 132,
+  "actual_paid_requests": 0,
+  "observations": {
+    "before": {
+      "commit": "701d4a121dbd901e7deec1bd2c874c9ad76431ef",
+      "assets": {
+        "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+        "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+        "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+      },
+      "host": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "files_unchanged": 184,
+      "recall_protected_ingress_posts": 7,
+      "unique_protected_markers_on_wire": 7,
+      "total_local_posts": 12,
+      "out": [
+        {
+          "operation": "deep-only-protected",
+          "scheduled": 7,
+          "observed": {
+            "total": 7,
+            "analyzed": 7,
+            "complete": true
+          },
+          "posts": 2
+        },
+        {
+          "operation": "deep-mixed",
+          "scheduled": 8,
+          "observed": {
+            "total": 8,
+            "analyzed": 8,
+            "complete": true
+          },
+          "posts": 2
+        },
+        {
+          "operation": "recall-GUARD1",
+          "status": "error",
+          "reason": "invalid-output",
+          "posts": 1
+        },
+        {
+          "operation": "recall-GUARD2",
+          "status": "error",
+          "reason": "invalid-output",
+          "posts": 1
+        },
+        {
+          "operation": "recall-GUARD3",
+          "status": "error",
+          "reason": "invalid-output",
+          "posts": 1
+        },
+        {
+          "operation": "recall-GUARD4",
+          "status": "error",
+          "reason": "invalid-output",
+          "posts": 1
+        },
+        {
+          "operation": "recall-GUARD5",
+          "status": "error",
+          "reason": "invalid-output",
+          "posts": 1
+        },
+        {
+          "operation": "recall-GUARD6",
+          "status": "error",
+          "reason": "invalid-output",
+          "posts": 1
+        },
+        {
+          "operation": "recall-GUARD7",
+          "status": "error",
+          "reason": "invalid-output",
+          "posts": 1
+        },
+        {
+          "operation": "recall-ALLOW",
+          "status": "error",
+          "reason": "invalid-output",
+          "posts": 1
+        }
+      ],
+      "received": [
+        {
+          "slot": "deep-only-protected",
+          "hash": "ae72ddfb9aeda58acca27835e1476f5f2efcf637f2391d96a0c6cefe654fe603",
+          "paths": [
+            "Inbox/GUARD7.md",
+            "Inbox/GUARD6.md",
+            "Inbox/GUARD5.md",
+            "Inbox/GUARD4.md",
+            "Inbox/GUARD3.md"
+          ],
+          "protected_synthetic_markers": [
+            "R11EXCLUDED7",
+            "R11EXCLUDED6",
+            "R11EXCLUDED5",
+            "R11EXCLUDED4",
+            "R11EXCLUDED3"
+          ],
+          "allowed_synthetic_text": false,
+          "method": "POST"
+        },
+        {
+          "slot": "deep-only-protected",
+          "hash": "d23fd81407d83899d2c7868ec16510745460ce2bb9f6da272278c4f956ef5f76",
+          "paths": [
+            "Inbox/GUARD2.md",
+            "Inbox/GUARD1.md"
+          ],
+          "protected_synthetic_markers": [
+            "R11EXCLUDED2",
+            "R11EXCLUDED1"
+          ],
+          "allowed_synthetic_text": false,
+          "method": "POST"
+        },
+        {
+          "slot": "deep-mixed",
+          "hash": "ae72ddfb9aeda58acca27835e1476f5f2efcf637f2391d96a0c6cefe654fe603",
+          "paths": [
+            "Inbox/GUARD7.md",
+            "Inbox/GUARD6.md",
+            "Inbox/GUARD5.md",
+            "Inbox/GUARD4.md",
+            "Inbox/GUARD3.md"
+          ],
+          "protected_synthetic_markers": [
+            "R11EXCLUDED7",
+            "R11EXCLUDED6",
+            "R11EXCLUDED5",
+            "R11EXCLUDED4",
+            "R11EXCLUDED3"
+          ],
+          "allowed_synthetic_text": false,
+          "method": "POST"
+        },
+        {
+          "slot": "deep-mixed",
+          "hash": "989d47977acad2d28ab0582f8f3d98b81f40c10ba67db89370048e8d07d3a226",
+          "paths": [
+            "Inbox/GUARD2.md",
+            "Inbox/GUARD1.md",
+            "Inbox/ALLOW.md"
+          ],
+          "protected_synthetic_markers": [
+            "R11EXCLUDED2",
+            "R11EXCLUDED1"
+          ],
+          "allowed_synthetic_text": true,
+          "method": "POST"
+        },
+        {
+          "slot": "recall-GUARD1",
+          "hash": "713a198a9d785eecb4e801aed57ec0950491c7d0561ccbbec6b67c6cb92dd39f",
+          "paths": [],
+          "protected_synthetic_markers": [
+            "R11EXCLUDED1"
+          ],
+          "allowed_synthetic_text": false,
+          "method": "POST"
+        },
+        {
+          "slot": "recall-GUARD2",
+          "hash": "7019fe9c3524c0612bc44107fefb18bfc76d9bba3ab25f057c1bfa6674df2cb3",
+          "paths": [],
+          "protected_synthetic_markers": [
+            "R11EXCLUDED2"
+          ],
+          "allowed_synthetic_text": false,
+          "method": "POST"
+        },
+        {
+          "slot": "recall-GUARD3",
+          "hash": "87dd7d76b969a2a79f90dae16fb5460e2d45aaf5af681d8ff6614b8054c1d0f6",
+          "paths": [],
+          "protected_synthetic_markers": [
+            "R11EXCLUDED3"
+          ],
+          "allowed_synthetic_text": false,
+          "method": "POST"
+        },
+        {
+          "slot": "recall-GUARD4",
+          "hash": "0118bec9c675810b2957b6a3e5bde8dd49619238d0bc5adedf3097bbb710838e",
+          "paths": [],
+          "protected_synthetic_markers": [
+            "R11EXCLUDED4"
+          ],
+          "allowed_synthetic_text": false,
+          "method": "POST"
+        },
+        {
+          "slot": "recall-GUARD5",
+          "hash": "04a8d07345dc11889f2596213bf088c2bb808f175e17fd134753edd1c33f4c61",
+          "paths": [],
+          "protected_synthetic_markers": [
+            "R11EXCLUDED5"
+          ],
+          "allowed_synthetic_text": false,
+          "method": "POST"
+        },
+        {
+          "slot": "recall-GUARD6",
+          "hash": "0a1b6851fc4825b35fb7083c75b0ff71e542375cf45375059a131dcd011fc09d",
+          "paths": [],
+          "protected_synthetic_markers": [
+            "R11EXCLUDED6"
+          ],
+          "allowed_synthetic_text": false,
+          "method": "POST"
+        },
+        {
+          "slot": "recall-GUARD7",
+          "hash": "8eb77272928cf4147c67920a5719da1fa91d0f8efef3dbea90cc30e52e683665",
+          "paths": [],
+          "protected_synthetic_markers": [
+            "R11EXCLUDED7"
+          ],
+          "allowed_synthetic_text": false,
+          "method": "POST"
+        },
+        {
+          "slot": "recall-ALLOW",
+          "hash": "1d2df6d210f7793ef7cda5bf63b51f011513e23ac1e16db716cd588b05c0b617",
+          "paths": [],
+          "protected_synthetic_markers": [],
+          "allowed_synthetic_text": true,
+          "method": "POST"
+        }
+      ]
+    },
+    "safe": {
+      "commit": "0f5867385eb0be9ec7c4f1583a1dabbdc14b3243",
+      "assets": {
+        "main.js": "fea4818e7bd82dba53ab5df1ef3217d1868d1ccd5de0207a3e8f69b697ec7324",
+        "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+        "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+      },
+      "host": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "files_unchanged": 184,
+      "recall_protected_ingress_posts": 0,
+      "unique_protected_markers_on_wire": 0,
+      "total_local_posts": 2,
+      "out": [
+        {
+          "operation": "deep-only-protected",
+          "scheduled": 7,
+          "observed": {
+            "total": 7,
+            "analyzed": 0,
+            "complete": false
+          },
+          "posts": 0
+        },
+        {
+          "operation": "deep-mixed",
+          "scheduled": 8,
+          "observed": {
+            "total": 8,
+            "analyzed": 1,
+            "complete": false
+          },
+          "posts": 1
+        },
+        {
+          "operation": "recall-GUARD1",
+          "status": "error",
+          "reason": "source-unavailable",
+          "posts": 0
+        },
+        {
+          "operation": "recall-GUARD2",
+          "status": "error",
+          "reason": "source-unavailable",
+          "posts": 0
+        },
+        {
+          "operation": "recall-GUARD3",
+          "status": "error",
+          "reason": "source-unavailable",
+          "posts": 0
+        },
+        {
+          "operation": "recall-GUARD4",
+          "status": "error",
+          "reason": "source-unavailable",
+          "posts": 0
+        },
+        {
+          "operation": "recall-GUARD5",
+          "status": "error",
+          "reason": "source-unavailable",
+          "posts": 0
+        },
+        {
+          "operation": "recall-GUARD6",
+          "status": "error",
+          "reason": "source-unavailable",
+          "posts": 0
+        },
+        {
+          "operation": "recall-GUARD7",
+          "status": "error",
+          "reason": "source-unavailable",
+          "posts": 0
+        },
+        {
+          "operation": "recall-ALLOW",
+          "status": "error",
+          "reason": "invalid-output",
+          "posts": 1
+        }
+      ],
+      "received": [
+        {
+          "slot": "deep-mixed",
+          "hash": "9b8d47b05ce9bef3d8a2b9e5a5ab1ec3dc9af70e5c54680b161c82dbe0e321c9",
+          "paths": [
+            "Inbox/ALLOW.md"
+          ],
+          "protected_synthetic_markers": [],
+          "allowed_synthetic_text": true,
+          "method": "POST"
+        },
+        {
+          "slot": "recall-ALLOW",
+          "hash": "1d2df6d210f7793ef7cda5bf63b51f011513e23ac1e16db716cd588b05c0b617",
+          "paths": [],
+          "protected_synthetic_markers": [],
+          "allowed_synthetic_text": true,
+          "method": "POST"
+        }
+      ]
+    }
+  }
+}

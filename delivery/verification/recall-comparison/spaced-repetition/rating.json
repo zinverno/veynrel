@@ -1,0 +1,5 @@
+{
+  "before": "#flashcards\n\n## Flashcards\n\nDue control?::Today<!--SR:!2001-01-01,3,250-->\n\nFuture control?::Later<!--SR:!2099-12-01,3,250-->\n\nNew control?::New answer\n",
+  "after": "#flashcards\n\n## Flashcards\n\nDue control?::Today\n<!--SR:!2026-12-14,8,250-->\n\nFuture control?::Later<!--SR:!2099-12-01,3,250-->\n\nNew control?::New answer\n",
+  "revealed": "flashcards\n0/2\nCards > Flashcards\n\nDue control?\n\nToday\n\nAgain - 1 min\nHard - 2 day(s)\nGood - 8 day(s)\nEasy - 11 day(s)"
+}

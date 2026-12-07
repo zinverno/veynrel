@@ -1,3 +1,4 @@
+import "../tests/protectedMarkdownFixture";
 import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("obsidian", () => ({ TFile: class {}, MarkdownView: class {}, getLanguage: () => "en", parseLinktext: (s: string) => ({ path: s.split("#")[0] }), requestUrl: vi.fn() }));
 import { MarkdownView, requestUrl, TFile } from "obsidian";

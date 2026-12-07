@@ -1,0 +1,13 @@
+{
+  "candidate_assets_sha256": {
+    "main.js": "fea4818e7bd82dba53ab5df1ef3217d1868d1ccd5de0207a3e8f69b697ec7324",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+  },
+  "matches_recorded_r11": false,
+  "fixture_files_verified": 94,
+  "harness_verified": true,
+  "runtimeRevision": "0f5867385eb0be9ec7c4f1583a1dabbdc14b3243",
+  "installZipSha256": "b292eb8050ac119839a4ead314b709750781df8a67f1c11586f2227f4c617434",
+  "historicalLifecycleRuntimeDiffers": true
+}

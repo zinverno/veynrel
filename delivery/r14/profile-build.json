@@ -1,0 +1,14 @@
+{
+  "head": "c1ea1f0f9485f2eb4ebad7eef476c53d0cc37fb1",
+  "version": "2.4.0",
+  "ciRun": "47707966426",
+  "runtime": {
+    "main.js": "30a5501c7b0e0f55928086e083720d5652a7e7d88660162cc3f80205d4df4fc1",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+  },
+  "zip": {
+    "Veynrel-2.4.0-R14-review.zip": "b65160754ba494e5c21ce39947dbecea2bb2fa2b34432cc00e5a18fac69fe3b6"
+  },
+  "pr": 170
+}

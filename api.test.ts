@@ -15,7 +15,13 @@ vi.mock("obsidian", () => ({
   requestUrl: obsidianMocks.requestUrl,
 }));
 
+const protectedRequest = vi.hoisted(() => vi.fn<(request: RequestUrlParam) => Promise<RequestUrlResponse>>());
+vi.mock("./privateRequest", async original => ({
+  ...await original<typeof import("./privateRequest")>(), privateRequest: protectedRequest,
+}));
+
 import {
+  buildChatBody,
   callOpenRouter,
   fetchOllamaModels,
   fetchOpenRouterFreeModels,
@@ -124,8 +130,39 @@ function sseToken(content: string): Uint8Array {
 }
 
 describe("API request boundaries", () => {
+  it("uses the frozen strict classification profile only for its RouterAI model and buffered call", () => {
+    const connection = settings({ provider: "routerai", model: "deepseek/deepseek-v4-pro-0813" });
+    const options = { routerAiClassification: "v1", maxTokens: 2048, temperature: 0 } as const;
+    const body = buildChatBody(connection, "System", "Material", options);
+    expect(body).toMatchObject({
+      model: connection.model,
+      provider: { only: ["baidu"], order: ["baidu"], allow_fallbacks: false },
+      reasoning: { enabled: false, exclude: true },
+      response_format: { type: "json_schema", json_schema: {
+        strict: true, schema: { properties: {
+          primary: { anyOf: [{ properties: { evidence: { items: { properties: {
+            start: { type: "integer" }, end: { type: "integer" },
+          } } } } }, { type: "null" }] },
+        } },
+      } },
+      temperature: 0, max_tokens: 2048,
+    });
+    expect(body).not.toHaveProperty("frequency_penalty");
+    for (const legacy of [
+      buildChatBody(connection, "System", "Material", {}),
+      buildChatBody(connection, "System", "Material", options, true),
+      buildChatBody({ ...connection, model: "openai/gpt-4o-mini" }, "System", "Material", options),
+      buildChatBody({ ...connection, provider: "openrouter" }, "System", "Material", options),
+    ]) {
+      expect(legacy).toHaveProperty("frequency_penalty", 0.1);
+      expect(legacy).not.toHaveProperty("response_format");
+      expect(legacy).not.toHaveProperty("provider");
+    }
+  });
+
   beforeEach(() => {
     obsidianMocks.requestUrl.mockReset();
+    protectedRequest.mockReset();
     vi.stubGlobal("window", {
       setTimeout: (callback: () => void, delayMs: number) =>
         setTimeout(callback, delayMs) as unknown as number,
@@ -137,6 +174,25 @@ describe("API request boundaries", () => {
     vi.useRealTimers();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+  });
+
+  it("witnesses a buffered dispatch once and exposes only a bounded RouterAI generation identifier", async () => {
+    const observer = { onDispatch: vi.fn(), onGenerationId: vi.fn() };
+    const connection = settings({ provider: "routerai", baseUrl: "https://routerai.ru/api/v1" });
+    const result = (id: string) => new Response(JSON.stringify({
+      id, choices: [{ finish_reason: "stop", message: { content: "ok" } }],
+    }));
+    const send = vi.fn<(request: Request) => Promise<Response>>().mockResolvedValueOnce(result("rai-1234-example"));
+    vi.stubGlobal("fetch", send);
+    await callOpenRouter(connection, "System", "Sample", {observer});
+    expect(observer.onDispatch).toHaveBeenCalledTimes(1);
+    expect(observer.onGenerationId).toHaveBeenCalledWith("rai-1234-example");
+    send.mockResolvedValueOnce(result("rai-" + connection.apiKey));
+    await callOpenRouter(connection, "System", "Sample", {observer});
+    expect(observer.onGenerationId).toHaveBeenCalledTimes(1);
+    await expect(callOpenRouter(connection, "System", "Sample",
+      {observer, signal: AbortSignal.abort()})).rejects.toMatchObject({name: "AbortError"});
+    expect(observer.onDispatch).toHaveBeenCalledTimes(2);
   });
 
   const router = () => settings({ provider: "routerai", model: "openai/gpt-4o-mini", baseUrl: "https://routerai.ru/api/v1" });
@@ -153,22 +209,28 @@ describe("API request boundaries", () => {
     }
   });
   it.each([401, 402, 403, 404, 429, 503])("surfaces RouterAI HTTP %i with one dispatch", async status => {
-    obsidianMocks.requestUrl.mockResolvedValue(response(status, "private response"));
+    const send = vi.fn<(request: Request) => Promise<Response>>().mockResolvedValueOnce(new Response("private response", {status}));
+    vi.stubGlobal("fetch", send);
     await expect(testConnection(router())).rejects.toMatchObject({ status });
-    expect(obsidianMocks.requestUrl).toHaveBeenCalledTimes(1);
-    expect(obsidianMocks.requestUrl.mock.calls[0][0].headers).toEqual({
-      "Content-Type": "application/json", Authorization: "Bearer sk-test",
-    });
+    expect(send).toHaveBeenCalledTimes(1);
+    const request = send.mock.calls[0][0];
+    expect(request.url).toBe("https://routerai.ru/api/v1/chat/completions");
+    expect(request.headers.get("content-type")).toBe("application/json");
+    expect(request.headers.get("authorization")).toBe("Bearer sk-test");
+    expect(request.redirect).toBe("error");
+    expect(obsidianMocks.requestUrl).not.toHaveBeenCalled();
   });
   it("checks a completed response and refuses to send the RouterAI key elsewhere", async () => {
-    obsidianMocks.requestUrl.mockResolvedValue(response(200, '{"choices":[{"message":{"content":"OK"}}]}'));
+    const send = vi.fn().mockResolvedValueOnce(new Response('{"choices":[{"message":{"content":"OK"}}]}'));
+    vi.stubGlobal("fetch", send);
     await expect(testConnection(router())).rejects.toThrow();
     await expect(testConnection({ ...router(), baseUrl: "https://different.example/api/v1" })).rejects.toThrow();
-    expect(obsidianMocks.requestUrl).toHaveBeenCalledTimes(1);
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(obsidianMocks.requestUrl).not.toHaveBeenCalled();
   });
 
-  it("uses requestUrl for buffered chat completions", async () => {
-    obsidianMocks.requestUrl.mockResolvedValueOnce(
+  it("uses the protected transport for buffered chat completions", async () => {
+    protectedRequest.mockResolvedValueOnce(
       response(200, JSON.stringify({
         choices: [{ message: { content: "safe answer" } }],
       })),
@@ -176,28 +238,27 @@ describe("API request boundaries", () => {
 
     await expect(callOpenRouter(settings(), "system", "user"))
       .resolves.toBe("safe answer");
-    expect(obsidianMocks.requestUrl).toHaveBeenCalledOnce();
-    const request = obsidianMocks.requestUrl.mock.calls[0][0];
+    expect(protectedRequest).toHaveBeenCalledOnce();
+    const request = protectedRequest.mock.calls[0][0];
     expect(request).toMatchObject({
       url: "https://example.test/v1/chat/completions",
       method: "POST",
       contentType: "application/json",
-      throw: false,
     });
   });
 
   // Synthetic chat/completions envelopes, not a captured user HTTP response.
   it.each([null, "", undefined, '{"relation":', '{"relation":"same_information"}'])("rejects length before accepting final content: %s", async content => {
-    obsidianMocks.requestUrl.mockResolvedValueOnce(response(200, JSON.stringify({
+    protectedRequest.mockResolvedValueOnce(response(200, JSON.stringify({
       choices: [{ finish_reason: "length", message: { content, reasoning: "synthetic-private-reasoning" } }],
       usage: { completion_tokens: 4000, completion_tokens_details: { reasoning_tokens: 4000 } },
     })));
     await expect(callOpenRouter(settings(), "system", "user")).rejects.toMatchObject({ reason: "outputLimit" });
-    expect(obsidianMocks.requestUrl).toHaveBeenCalledOnce();
+    expect(protectedRequest).toHaveBeenCalledOnce();
   });
 
   it("rejects malformed buffered JSON at the trust boundary", async () => {
-    obsidianMocks.requestUrl.mockResolvedValueOnce(
+    protectedRequest.mockResolvedValueOnce(
       response(200, "provider-secret-invalid-json"),
     );
 
@@ -222,7 +283,7 @@ describe("API request boundaries", () => {
       JSON.stringify({ choices: [{ message: { content: 123 } }] }),
     ],
   ])("rejects structurally invalid buffered JSON: %s", async (_name, payload) => {
-    obsidianMocks.requestUrl.mockResolvedValueOnce(response(200, payload));
+    protectedRequest.mockResolvedValueOnce(response(200, payload));
 
     const error = await rejection(
       callOpenRouter(settings(), "system", "user"),
@@ -233,14 +294,14 @@ describe("API request boundaries", () => {
   });
 
   it.each(["", " \n\t"])("rejects empty buffered AI output before callers can write it", async (content) => {
-    obsidianMocks.requestUrl.mockResolvedValueOnce(response(200, JSON.stringify({
+    protectedRequest.mockResolvedValueOnce(response(200, JSON.stringify({
       choices: [{ message: { content } }],
     })));
     await expect(callOpenRouter(settings(), "system", "user")).rejects.toThrow();
   });
 
   it("redacts provider bodies from buffered HTTP errors", async () => {
-    obsidianMocks.requestUrl.mockResolvedValueOnce(
+    protectedRequest.mockResolvedValueOnce(
       response(401, "api-key=sk-private provider-body"),
     );
 
@@ -253,7 +314,7 @@ describe("API request boundaries", () => {
   });
 
   it("honors an external abort while requestUrl settles in background", async () => {
-    obsidianMocks.requestUrl.mockImplementation(
+    protectedRequest.mockImplementation(
       () => new Promise<RequestUrlResponse>(() => undefined),
     );
     const controller = new AbortController();
@@ -269,7 +330,7 @@ describe("API request boundaries", () => {
 
   it("limits how long the caller waits for requestUrl", async () => {
     vi.useFakeTimers();
-    obsidianMocks.requestUrl.mockImplementation(
+    protectedRequest.mockImplementation(
       () => new Promise<RequestUrlResponse>(() => undefined),
     );
     const errorPromise = rejection(
@@ -284,7 +345,7 @@ describe("API request boundaries", () => {
   it("ignores a late requestUrl rejection without an unhandled rejection", async () => {
     vi.useFakeTimers();
     let rejectRequest!: (reason: unknown) => void;
-    obsidianMocks.requestUrl.mockReturnValueOnce(
+    protectedRequest.mockReturnValueOnce(
       new Promise<RequestUrlResponse>((_resolve, reject) => {
         rejectRequest = reject;
       }),
@@ -310,7 +371,7 @@ describe("API request boundaries", () => {
   it("ignores a late requestUrl fulfillment after timeout", async () => {
     vi.useFakeTimers();
     let resolveRequest!: (value: RequestUrlResponse) => void;
-    obsidianMocks.requestUrl.mockReturnValueOnce(
+    protectedRequest.mockReturnValueOnce(
       new Promise<RequestUrlResponse>((resolve) => {
         resolveRequest = resolve;
       }),
@@ -344,7 +405,7 @@ describe("API request boundaries", () => {
 
   it("ignores a late requestUrl rejection after external abort", async () => {
     let rejectRequest!: (reason: unknown) => void;
-    obsidianMocks.requestUrl.mockReturnValueOnce(
+    protectedRequest.mockReturnValueOnce(
       new Promise<RequestUrlResponse>((_resolve, reject) => {
         rejectRequest = reject;
       }),
@@ -367,7 +428,7 @@ describe("API request boundaries", () => {
     const error = rejection(callOpenRouter(settings(), "system", "user", controller.signal));
     controller.abort();
     expect((await error).name).toBe("AbortError");
-    expect(obsidianMocks.requestUrl).not.toHaveBeenCalled();
+    expect(protectedRequest).not.toHaveBeenCalled();
   });
 
   it("validates Ollama model names instead of trusting response.json", async () => {
@@ -416,6 +477,7 @@ describe("API request boundaries", () => {
 
     expect(tokens).toEqual(["one ", "two"]);
     expect(fetchMock).toHaveBeenCalledOnce();
+    expect(fetchMock).toHaveBeenCalledWith("https://example.test/v1/chat/completions", expect.objectContaining({redirect: "error"}));
     expect(obsidianMocks.requestUrl).not.toHaveBeenCalled();
   });
 
@@ -444,14 +506,14 @@ describe("API request boundaries", () => {
   });
   it("keeps ordinary client defaults and limits OpenRouter options to OpenRouter", async () => {
     for (const provider of ["openrouter", "custom", "ollama", "openai", "groq"] as const) {
-      obsidianMocks.requestUrl.mockResolvedValueOnce(response(200, JSON.stringify({ choices: [{ finish_reason: "stop", message: { content: "answer" } }] })));
+      protectedRequest.mockResolvedValueOnce(response(200, JSON.stringify({ choices: [{ finish_reason: "stop", message: { content: "answer" } }] })));
       await callOpenRouter(settings({ provider }), "system", "user");
-      const body = JSON.parse(obsidianMocks.requestUrl.mock.calls.at(-1)![0].body as string) as Record<string, unknown>;
+      const body = JSON.parse(protectedRequest.mock.calls.at(-1)![0].body as string) as Record<string, unknown>;
       expect(body).toMatchObject({ max_tokens: 2000, temperature: 0.5 }); expect(body.reasoning).toBeUndefined();
       if (provider === "openrouter") continue;
-      obsidianMocks.requestUrl.mockResolvedValueOnce(response(200, JSON.stringify({ choices: [{ message: { content: "answer" } }] })));
+      protectedRequest.mockResolvedValueOnce(response(200, JSON.stringify({ choices: [{ message: { content: "answer" } }] })));
       await callOpenRouter(settings({ provider }), "system", "user", { reasoning: { effort: "low" } });
-      expect((JSON.parse(obsidianMocks.requestUrl.mock.calls.at(-1)![0].body as string) as Record<string, unknown>).reasoning).toBeUndefined();
+      expect((JSON.parse(protectedRequest.mock.calls.at(-1)![0].body as string) as Record<string, unknown>).reasoning).toBeUndefined();
     }
   });
 

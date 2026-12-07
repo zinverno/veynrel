@@ -1,3 +1,4 @@
+import "../tests/protectedMarkdownFixture";
 import { DEFAULT_GENERATION_OPTIONS, generateRecall } from "./authoring";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
@@ -7,8 +8,9 @@ import type { TFile } from "obsidian";
 const editorWrite = vi.hoisted(() => vi.fn());
 vi.mock("../recallEditor", () => ({ insertRecallInEditor: editorWrite }));
 const host = vi.hoisted(() => ({ TFile: class {}, MarkdownView: class { getMode() { return "source"; } } }));
-vi.mock("obsidian", () => ({ ...host, getLanguage: () => "en", normalizePath: (path: string) => path }));
-import { MAX_FLASHCARD_INPUT_LENGTH, RecallAuthoringAdapter } from "../recallAuthoring";
+vi.mock("obsidian", () => ({ ...host, getLanguage: () => "en",
+  normalizePath: (path: string) => path }));
+import { generateRecall as generateFromHost, MAX_FLASHCARD_INPUT_LENGTH, RecallAuthoringAdapter } from "../recallAuthoring";
 import { setLanguage, t } from "../i18n";
 import { productFixture, cardsPath } from "./product/testSupport";
 import { gate } from "./testSupport";
@@ -49,11 +51,12 @@ function fixture(raw?: string, body = "# Source\nPRIVATE_SELECTED_BODY") {
     { compilerOptions: { target: ts.ScriptTarget.ES2020 } }).outputText, { callOpenRouter: provider, DEFAULT_GENERATION_OPTIONS, generateRecall, MAX_FLASHCARD_INPUT_LENGTH, tr: t }) as {
     buildFlashcardsContent(content: string, prompt: string, settings: LanguageModelSettingsSnapshot, options?: import("./authoring").RecallGenerationOptions): Promise<{ newContent: string; cardCount: number }>;
   };
+  const review = vi.fn(async (_app: unknown, _path: string, _before: string, _after: string, _signal: AbortSignal) => true);
   const author = new RecallAuthoringAdapter(f.app, settingsPort, f.product,
-    (content, config, options) => producer.buildFlashcardsContent(content, t("@flashcards_prompt"), config, options));
+    (content, config, options) => producer.buildFlashcardsContent(content, t("@flashcards_prompt"), config, options), undefined, review);
   const health = new HealthPluginController(f.app, "ai-knowledge-hub", preferencesFixture({ onboardingCompleted: true }).preferences,
     undefined, new RecallHealthAdapter(f.product));
-  return { ...f, author, provider, settings, health, processNote, view, changed: () => changed(),
+  return { ...f, author, review, provider, settings, health, processNote, view, changed: () => changed(),
     clearCurrent: () => { current = null; }, closeNote: () => { open = false; events.get("layout-change")?.(); },
     switchNote: () => {
       const other = Object.assign(new host.TFile(), { ...f.note, path: "B.md" });
@@ -67,6 +70,65 @@ function fixture(raw?: string, body = "# Source\nPRIVATE_SELECTED_BODY") {
 beforeEach(() => { setLanguage("en"); editorWrite.mockReset(); });
 
 describe("native Recall authoring bridge", () => {
+  it.each(["cancel", "apply", "disk edit", "editor edit"])("requires an explicit generated-card review before writing after %s", async change => {
+    const f = fixture(), before = f.files.get("A.md")!, hold = gate();
+    f.review.mockImplementationOnce(async () => { await hold.promise; return change !== "cancel"; });
+    const pending = f.generate();
+    await vi.waitFor(() => expect(f.review).toHaveBeenCalledOnce(), {timeout: 350});
+    expect(f.review.mock.calls[0].slice(1, 4)).toEqual(["A.md", before, expect.stringContaining("Question::Answer")]);
+    expect(f.author.getSnapshot().state).toBe("reviewing");
+    expect(f.files.get("A.md")).toBe(before);
+    expect(f.processNote).not.toHaveBeenCalled();
+    if (change === "disk edit") f.files.set("A.md", before + "late");
+    if (change === "editor edit") Object.assign(f.view, { editor: {getValue: () => before + "late", getSelection: () => ""} });
+    hold.release();
+    const result = await pending;
+    if (change === "apply") {
+      expect(result?.status).toBe("success");
+      expect(f.files.get("A.md")).toBe(f.review.mock.calls[0][3]);
+    } else {
+      expect(f.files.get("A.md")).toBe(change === "disk edit" ? before + "late" : before);
+      expect(f.processNote).not.toHaveBeenCalled();
+      expect(f.author.getSnapshot().state).toBe(change === "cancel" ? "cancelled" : "error");
+    }
+    expect(f.provider).toHaveBeenCalledOnce();
+  });
+
+  it("keeps protected and malformed sources out of confirmed, selected and direct generation with cold metadata", async () => {
+    const headers = ["organization-registry", "instructions", "prompt", "report", "organization-report"]
+      .map(value => JSON.stringify({"veynrel-service":value}));
+    for (const header of [...headers, '{"veynrel_prompt":1}', '{"broken":']) {
+      const body = "---\n" + header + "\n---\nSelected ordinary-looking text";
+      const f = fixture(undefined, body);
+      expect(await f.generate()).toMatchObject({status:"error",reason:"source-unavailable"});
+      expect(f.provider).not.toHaveBeenCalled();
+      expect(f.processNote).not.toHaveBeenCalled();
+      const send = vi.fn();
+      await expect(generateFromHost(body, "Recall", {...DEFAULT_GENERATION_OPTIONS,selection:"Selected"}, send)).rejects.toThrow();
+      expect(send).not.toHaveBeenCalled();
+    }
+  });
+
+  it("accepts an ordinary note with legitimate YAML when the cache is cold", async () => {
+    const f = fixture(undefined, "---\ntitle: Public course\n---\nNormal study text");
+    expect(await f.generate()).toMatchObject({status:"success"});
+    expect(f.provider).toHaveBeenCalledOnce();
+    expect(f.provider.mock.calls[0][2]).toBe("Normal study text");
+  });
+
+  it("reads the current note after resolving a workflow prompt", async () => {
+    const f = fixture(undefined, "old approved-looking content");
+    const entered = gate(), release = gate();
+    const ticket = {current:()=>true, assert:() => {}, resolve:async () => { entered.release(); await release.promise; return "Workflow"; }} as import("../instructions/registry").PromptTicket;
+    const generation = f.author.generateForNote(f.note as TFile, undefined, undefined, undefined, ticket);
+    await entered.promise;
+    f.files.set("A.md", '---\n{"veynrel_prompt":1}\n---\nPRIVATE_RECALL_BODY');
+    release.release();
+    await expect(generation).resolves.toMatchObject({status:"error",reason:"source-unavailable"});
+    expect(f.provider).not.toHaveBeenCalled();
+    expect(f.processNote).not.toHaveBeenCalled();
+  });
+
   it.each(["editor", "model", "unload", "rename"])("invalidates a closed-note write guard after %s changes", (change) => {
     const f = fixture();
     const guard = f.author.closedWriteGuard(f.note as TFile);

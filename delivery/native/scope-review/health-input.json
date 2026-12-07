@@ -1,0 +1,163 @@
+[
+  {
+    "capture": "parser",
+    "status": "FAIL",
+    "exitCode": 1,
+    "rawSHA256": "721454468fd990651ac68f53bfabba1685bd3ca950b66fd2fca83e4a75d96f20",
+    "assets": {
+      "main.js": "fea4818e7bd82dba53ab5df1ef3217d1868d1ccd5de0207a3e8f69b697ec7324",
+      "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "checks": [
+      "Passive Workspace and Findings navigation does not scan, read Markdown or write",
+      "Check exposes bounded evidence-backed findings",
+      "Whole-vault scope includes both actual same-name sources"
+    ],
+    "nativeParser": {
+      "raw": {
+        "info": {
+          "exists": true,
+          "frontmatter": "title: \"Юникод: 🐈\"\r\n",
+          "from": 5,
+          "to": 26,
+          "contentStart": 31
+        },
+        "parsed": {
+          "title": "Юникод: 🐈"
+        }
+      },
+      "lf": {
+        "info": {
+          "exists": true,
+          "frontmatter": "title: \"Юникод: 🐈\"\n",
+          "from": 4,
+          "to": 24,
+          "contentStart": 28
+        },
+        "parsed": {
+          "title": "Юникод: 🐈"
+        }
+      },
+      "cache": {
+        "title": "Юникод: 🐈"
+      }
+    },
+    "reason": "Error: Readiness: !!document.querySelector('[data-local-link=open]')"
+  },
+  {
+    "capture": "pointer",
+    "status": "FAIL",
+    "exitCode": 1,
+    "rawSHA256": "1378446fd547abd07439bb3d9d9a0fefb76e84ab41e90b9120a8e15a4db65937",
+    "assets": {
+      "main.js": "fea4818e7bd82dba53ab5df1ef3217d1868d1ccd5de0207a3e8f69b697ec7324",
+      "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "checks": [
+      "Passive Workspace and Findings navigation does not scan, read Markdown or write",
+      "Check exposes bounded evidence-backed findings",
+      "Whole-vault scope includes both actual same-name sources"
+    ],
+    "nativeParser": {
+      "raw": {
+        "info": {
+          "exists": true,
+          "frontmatter": "title: \"Юникод: 🐈\"\r\n",
+          "from": 5,
+          "to": 26,
+          "contentStart": 31
+        },
+        "parsed": {
+          "title": "Юникод: 🐈"
+        }
+      },
+      "lf": {
+        "info": {
+          "exists": true,
+          "frontmatter": "title: \"Юникод: 🐈\"\n",
+          "from": 4,
+          "to": 24,
+          "contentStart": 28
+        },
+        "parsed": {
+          "title": "Юникод: 🐈"
+        }
+      },
+      "cache": {
+        "title": "Юникод: 🐈"
+      }
+    },
+    "reason": "AssertionError [ERR_ASSERTION]: Real pair retains exact homonym paths and saved source context"
+  },
+  {
+    "capture": "system",
+    "status": "FAIL",
+    "exitCode": 1,
+    "rawSHA256": "0195a03385857291eb1a1629ee5d1b02c35660a96ee4c3bdbe2d7cbc1af56a2e",
+    "assets": {
+      "main.js": "fea4818e7bd82dba53ab5df1ef3217d1868d1ccd5de0207a3e8f69b697ec7324",
+      "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "checks": [
+      "Passive Workspace and Findings navigation does not scan, read Markdown or write",
+      "Check exposes bounded evidence-backed findings",
+      "Whole-vault scope includes both actual same-name sources",
+      "Real pair retains exact homonym paths and saved source context",
+      "No note writes before separate Apply confirmation",
+      "Explicit Apply adds only the full-path link; target, diary, YAML, CRLF, Unicode and unrelated notes preserved",
+      "Separate Undo restores every original Markdown byte",
+      "Returning retains originating finding and route",
+      "Native split buffer contains an unsaved test edit"
+    ],
+    "observedEvents": [
+      "click",
+      "keydown",
+      "keyup"
+    ],
+    "reason": "AssertionError [ERR_ASSERTION]: {\"exceptionId\":1,\"text\":\"Uncaught\",\"lineNumber\":0,\"columnNumber\":0,\"scriptId\":\"214\",\"exception\":{\"type\":\"obj"
+  },
+  {
+    "capture": "system-verified",
+    "status": "PASS",
+    "exitCode": 0,
+    "rawSHA256": "d6e971805a4e65588e11af4b1dba6789d91ca13b307d30d3819a048b57df11a6",
+    "assets": {
+      "main.js": "fea4818e7bd82dba53ab5df1ef3217d1868d1ccd5de0207a3e8f69b697ec7324",
+      "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "checks": [
+      "Passive Workspace and Findings navigation does not scan, read Markdown or write",
+      "Check exposes bounded evidence-backed findings",
+      "Whole-vault scope includes both actual same-name sources",
+      "Real pair retains exact homonym paths and saved source context",
+      "No note writes before separate Apply confirmation",
+      "Explicit Apply adds only the full-path link; target, diary, YAML, CRLF, Unicode and unrelated notes preserved",
+      "Separate Undo restores every original Markdown byte",
+      "Returning retains originating finding and route",
+      "Native split buffer contains an unsaved test edit",
+      "Affected open split editor refuses write consent",
+      "en/dark/390px local plan uses native theme without horizontal overflow",
+      "en/dark: keyboard focus remains in local plan",
+      "en/light/390px local plan uses native theme without horizontal overflow",
+      "en/light: keyboard focus remains in local plan",
+      "ru/dark/390px local plan uses native theme without horizontal overflow",
+      "ru/dark: keyboard focus remains in local plan",
+      "ru/light/390px local plan uses native theme without horizontal overflow",
+      "ru/light: keyboard focus remains in local plan",
+      "Real popout owns local-plan document and focus",
+      "Focus returns to main after popout close",
+      "BOM stripped by native Vault.read refuses preparation before a new journal or Markdown write",
+      "Finding dismissal survives a repeated local scan without Markdown changes",
+      "Zero model requests and unhandled exceptions; all original files byte-identical at finish"
+    ],
+    "observedEvents": [
+      "click",
+      "keydown",
+      "keyup"
+    ]
+  }
+]

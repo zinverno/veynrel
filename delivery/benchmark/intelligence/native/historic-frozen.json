@@ -1,0 +1,775 @@
+{
+  "status": "PASS",
+  "assets": {
+    "main.js": "757c1e4824c282e153dbe14edcd5e75b131549bdae912ce7bcc076df20f82cba",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+  },
+  "host": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.4.0"
+  },
+  "paid_posts": 0,
+  "fixture_requests": 23,
+  "notes_unchanged": true,
+  "cases": [
+    {
+      "id": "M01",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "source",
+            "projectId": null,
+            "title": "Bibliographic Card and Returns Indicator",
+            "reason": "The material combines bibliographic information with a metric on book returns.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 68,
+                "quote": "Лист совмещает библиографическую карточку атласа с выходными данными"
+              },
+              {
+                "start": 71,
+                "end": 116,
+                "quote": "отдельный недельный показатель возвратов книг"
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "metric",
+            "projectId": null,
+            "title": "Weekly Book Returns Metric",
+            "reason": "The material includes a specific metric related to book returns.",
+            "evidence": [
+              {
+                "start": 118,
+                "end": 126,
+                "quote": "17 из 80"
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "2a835c6c2371fa9378f4c4d30abcb6022a703e356b16bde348ee88f167dd2e54"
+    },
+    {
+      "id": "M02",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "task",
+          "projectId": "lumen",
+          "title": "Deliver Spare Lens",
+          "reason": "The material specifies a task related to delivering a spare lens.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 47,
+              "quote": "For project Lumen, deliver a labeled spare lens"
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Projects/lumen/Tasks/Deliver Spare Lens.md",
+      "sha256": "df0c1a57badcdbc8893ab73cdb4add290a00ba8c610fec7993ae55c773cbb93b"
+    },
+    {
+      "id": "M03",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "idea",
+            "projectId": null,
+            "title": "Shelf Idea",
+            "reason": "The material presents a suggestion for a design improvement.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 63,
+                "quote": "А что если сделать у шкафа выдвижную полку для мокрых перчаток?"
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "task",
+            "projectId": null,
+            "title": "Task Proposal",
+            "reason": "The material implies a task to create a shelf.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 63,
+                "quote": "А что если сделать у шкафа выдвижную полку для мокрых перчаток?"
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "b5da417d200a3cee4b141848b347cf742ab0bd5f1c958bc9525f6d4c38e067d7"
+    },
+    {
+      "id": "M04",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "journal",
+          "projectId": null,
+          "title": "Personal Reflection on a Walk",
+          "reason": "The material expresses personal feelings and reflections during a walk.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 37,
+              "quote": "I felt calmer on the walk back today."
+            },
+            {
+              "start": 38,
+              "end": 122,
+              "quote": "I had expected the empty station to feel lonely, yet I enjoyed hearing my own steps."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Journal/Personal Reflection on a Walk.md",
+      "sha256": "b773113d44479036bd83c76572b086a8a7505886ac935f5d6e1a9a8d60a8c7cf"
+    },
+    {
+      "id": "M05",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "idea",
+            "projectId": null,
+            "title": "Adjustable Shelves Idea",
+            "reason": "The material mentions an unassigned idea for adjustable shelves.",
+            "evidence": [
+              {
+                "start": 34,
+                "end": 75,
+                "quote": "an unassigned idea for adjustable shelves"
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "task",
+            "projectId": null,
+            "title": "Order Screws Task",
+            "reason": "The material includes a committed task to order screws.",
+            "evidence": [
+              {
+                "start": 81,
+                "end": 132,
+                "quote": "a separate committed task to order screws by Friday"
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "2ad6957fcda56b4121af382832d99bbf5f951b6ed3f830d2914b91290abc2cbc"
+    },
+    {
+      "id": "M06",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "practice",
+          "projectId": "kelp",
+          "title": "Protocol for Kelp Sample Processing",
+          "reason": "The material describes a repeatable procedure for processing kelp samples.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 121,
+              "quote": "Для каждой пробы Kelp повторяйте один протокол: промойте сито, взвесьте пустую чашку, внесите образец и запишите разницу."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Projects/kelp/Practice/Protocol for Kelp Sample Processing.md",
+      "sha256": "2c7046df36c1d608345ab5a13b645b2d7761485c553c35482137235be4707210"
+    },
+    {
+      "id": "M07",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "meeting",
+          "projectId": "kelp",
+          "title": "Протокол встречи Kelp",
+          "reason": "The material is a record of a meeting.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 35,
+              "quote": "Протокол встречи Kelp за 4 декабря."
+            },
+            {
+              "start": 36,
+              "end": 63,
+              "quote": "Присутствовали Анна и Илья."
+            },
+            {
+              "start": 64,
+              "end": 119,
+              "quote": "Утвердили расположение стеллажей единогласным решением."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Projects/kelp/Meetings/Протокол встречи Kelp.md",
+      "sha256": "5842f4ccbc4ebb2b197ce9d3284e85ca9b478d2052256482d51b8da7a5d68879"
+    },
+    {
+      "id": "M08",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "journal",
+            "projectId": null,
+            "title": "Personal Reflection on Drawing",
+            "reason": "The material reflects a personal experience and emotional response to drawing.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 45,
+                "quote": "Сегодня впервые за месяц рисовал без таймера."
+              },
+              {
+                "start": 46,
+                "end": 92,
+                "quote": "Поймал себя на том, что удовольствие вернулось"
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "idea",
+            "projectId": null,
+            "title": "Idea of Enjoyment in Art",
+            "reason": "The material suggests a concept about the enjoyment of art when not constrained by time.",
+            "evidence": [
+              {
+                "start": 66,
+                "end": 124,
+                "quote": "что удовольствие вернулось, когда перестал считать минуты."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "ebd243891680e5b3d728c0457b35c48137e4d5b287784dbc6e7a076d256aa326"
+    },
+    {
+      "id": "M09",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "practice",
+          "projectId": null,
+          "title": "Scale Calibration Procedure",
+          "reason": "The material describes a repeatable procedure for calibrating a tray scale.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 128,
+              "quote": "To calibrate the tray scale each morning, empty the pan, press tare, add the marked weight and compare the display to the stamp."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Practice/Scale Calibration Procedure.md",
+      "sha256": "4b446c2c0e948221d356b7c750697da3b258294b0db00c393c2a92a52a89c691"
+    },
+    {
+      "id": "M10",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "concept",
+            "projectId": null,
+            "title": "Definition of Glaze Crazing",
+            "reason": "The material provides a definition of glaze crazing.",
+            "evidence": [
+              {
+                "start": 52,
+                "end": 108,
+                "quote": "a definition of glaze crazing (a network of fine cracks)"
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "practice",
+            "projectId": null,
+            "title": "Procedure for Checking Glaze Crazing",
+            "reason": "The material outlines a daily procedure for checking glaze crazing.",
+            "evidence": [
+              {
+                "start": 114,
+                "end": 162,
+                "quote": "the daily procedure for checking it under a lamp"
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "2fb7fde5ecdc178301fdb26d725202bd0517c804abafd7d79e6d19a2ca60eaad"
+    },
+    {
+      "id": "M11",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "58dd80f02dedae927678fc9f2f06dca071a32c3f2119a4abf973d3ac484b7c5f"
+    },
+    {
+      "id": "M13",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "source",
+          "projectId": "lumen",
+          "title": "Diffusers for small galleries",
+          "reason": "The material is a citation for a reference source.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 66,
+              "quote": "Lumen reading list entry: I. Gray, ‘Diffusers for small galleries’"
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Projects/lumen/Sources/Diffusers for small galleries.md",
+      "sha256": "1e69b61a66a4a0e7f8bd5e9ae0fa36af0e7488bab3208da4a69bdbbf23a14696"
+    },
+    {
+      "id": "M14",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "metric",
+          "projectId": "kelp",
+          "title": "Kelp Salinity Measurement",
+          "reason": "The material provides a specific measurement of salinity for Kelp.",
+          "evidence": [
+            {
+              "start": 26,
+              "end": 70,
+              "quote": "средняя солёность 31,8 промилле по 48 пробам"
+            },
+            {
+              "start": 72,
+              "end": 98,
+              "quote": "Октябрьское среднее — 32,2"
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Projects/kelp/Metrics/Kelp Salinity Measurement.md",
+      "sha256": "1a9eac34fa2ce1882ca5ec3af35a33c9c3c84e2bdf1f6c04ac1582f39c0491a4"
+    },
+    {
+      "id": "M15",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "metric",
+          "projectId": null,
+          "title": "Kiln Inspection Metric",
+          "reason": "The material provides a measured indicator of the kiln's performance based on inspection results.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 104,
+              "quote": "Weekly indicator for the kiln: 47 of 50 fired cups passed inspection (94%), compared with 90% last week."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Metrics/Kiln Inspection Metric.md",
+      "sha256": "3774afdb92df7345d562fcba5ab6dc816a93ce9b0b3585b41f1bc6593cab7504"
+    },
+    {
+      "id": "M16",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "97145f643c6e445fb63a6a5cb4daa450286c3ec2f2792fd44a97aad05c85f42d"
+    },
+    {
+      "id": "M17",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "source",
+          "projectId": null,
+          "title": "Bibliographic Card",
+          "reason": "The material provides a bibliographic reference to a specific publication.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 60,
+              "quote": "Библиографическая карточка: М. Туманова. «Полевые колокола»."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Sources/Bibliographic Card.md",
+      "sha256": "8f8a29684ca76232289680165270d196e41ff022be6e49f8106665bdfd69122a"
+    },
+    {
+      "id": "M18",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "ce9ad5f032e60c11bcf61afa8b909505983b855d8efa4ce97955cdbee312cffd"
+    },
+    {
+      "id": "M19",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "task",
+          "projectId": null,
+          "title": "Исправленный счёт",
+          "reason": "Указание на необходимость выполнения задачи.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 52,
+              "quote": "До 18 декабря отправить заказчику исправленный счёт."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Tasks/Исправленный счёт.md",
+      "sha256": "6f0a00553bff57554a3ecc573d04150e0b7952e422c10abb6597308810b697b6"
+    },
+    {
+      "id": "M20",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "idea",
+            "projectId": "kelp",
+            "title": "Transparent Sleeve for Seed Packets",
+            "reason": "Proposes a new product design.",
+            "evidence": [
+              {
+                "start": 29,
+                "end": 95,
+                "quote": "a transparent sleeve could show when a seed packet is nearly empty"
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "task",
+            "projectId": null,
+            "title": "Commissioning of Product Design",
+            "reason": "Indicates a need for action regarding the idea.",
+            "evidence": [
+              {
+                "start": 97,
+                "end": 126,
+                "quote": "Nobody has commissioned this."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "c45786ed94176aee315e2481b6914a84e3a1458563b18dc257901e651ee43be4"
+    },
+    {
+      "id": "M21",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "journal",
+            "projectId": null,
+            "title": "Personal Diary Entry",
+            "reason": "The material includes a personal diary entry reflecting on a return to a hall.",
+            "evidence": [
+              {
+                "start": 37,
+                "end": 82,
+                "quote": "личная дневниковая запись о возвращении в зал"
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "meeting",
+            "projectId": null,
+            "title": "Choir Meeting Protocol",
+            "reason": "The material also contains a record of a choir meeting with a list of participants.",
+            "evidence": [
+              {
+                "start": 85,
+                "end": 130,
+                "quote": "протокол заседания хора со списком участников"
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "84fb1c6637dc6888a7af6344fcfc80c98097ec804a9650b6879c9cfb3298f7d7"
+    },
+    {
+      "id": "M22",
+      "error": null,
+      "status": "ready",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "classified",
+        "primary": {
+          "typeId": "concept",
+          "projectId": null,
+          "title": "Definition of Isocron",
+          "reason": "The material provides a clear definition of the term 'изохрона'.",
+          "evidence": [
+            {
+              "start": 0,
+              "end": 92,
+              "quote": "Изохрона — линия на карте, соединяющая точки с одинаковым временем пути до выбранного места."
+            }
+          ],
+          "contextIds": []
+        },
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": "Concepts/Definition of Isocron.md",
+      "sha256": "288046a04cc767c040dba1b7b9a9e99177ebe05379a36a81a622f00fdb688f64"
+    },
+    {
+      "id": "M23",
+      "error": null,
+      "status": "unclassified",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "unclassified",
+        "primary": null,
+        "alternatives": [],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "5aa947606bc293af8b959ee1f6e8b3c65511d0199cac0ea3ee44cdb77c40aa24"
+    },
+    {
+      "id": "M24",
+      "error": null,
+      "status": "ambiguous",
+      "attempt": "result",
+      "result": {
+        "version": 1,
+        "status": "ambiguous",
+        "primary": null,
+        "alternatives": [
+          {
+            "typeId": "meeting",
+            "projectId": "lumen",
+            "title": "Lumen Lighting Review",
+            "reason": "The material documents a meeting where decisions were made.",
+            "evidence": [
+              {
+                "start": 0,
+                "end": 34,
+                "quote": "Lumen lighting review, 9 December."
+              },
+              {
+                "start": 35,
+                "end": 57,
+                "quote": "Mira and Jan attended."
+              }
+            ],
+            "contextIds": []
+          },
+          {
+            "typeId": "idea",
+            "projectId": null,
+            "title": "Amber Filters Agreement",
+            "reason": "The material discusses an agreement on a specific idea.",
+            "evidence": [
+              {
+                "start": 58,
+                "end": 85,
+                "quote": "We agreed on amber filters."
+              }
+            ],
+            "contextIds": []
+          }
+        ],
+        "limitations": []
+      },
+      "destination": null,
+      "sha256": "48ea6d3353a2742a3e5b46824b31396b5ee4a02088f699c2d8fd1137b006d7c0"
+    }
+  ],
+  "failure": null
+}

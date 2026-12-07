@@ -35,6 +35,32 @@ export async function probeInbox({
   await has(
     "iq.paths().length===14&&[...iq.inventory.rows.values()].every(r=>r.metadata)",
   );
+  if (phase === "keyboard") {
+    const search = "document.querySelector('[data-inbox=search]')";
+    const title = "document.querySelector('[data-inbox=title]')";
+    const type = (text) => main.send("Input.insertText", { text });
+    await ev(search + ".focus()");
+    for (const letter of "Atlas") await type(letter);
+    await pass("Typing filters with the real input focused", "document.activeElement===" + search + "&&document.activeElement.value==='Atlas'");
+    await ev(search + ".setSelectionRange(1,3,'backward');iv.render()");
+    await pass("Refresh preserves both ends and direction of a selected search range", "document.activeElement.selectionStart===1 && document.activeElement.selectionEnd===3 && document.activeElement.selectionDirection==='backward'");
+    await ev(search + ".select()");
+    await main.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Backspace", code: "Backspace", windowsVirtualKeyCode: 8 });
+    await main.send("Input.dispatchKeyEvent", { type: "keyUp", key: "Backspace", code: "Backspace", windowsVirtualKeyCode: 8 });
+    await ev("document.querySelector('.inbox-row input:not(:disabled)').focus()");
+    for (const type of ["keyDown", "keyUp"]) await main.send("Input.dispatchKeyEvent", { type, key: " ", code: "Space", windowsVirtualKeyCode: 32 });
+    await pass("Space selects the focused row and preserves its checkbox focus", "document.activeElement.matches('.inbox-row input:checked') && document.querySelectorAll('.inbox-row input:checked').length===1");
+    await select(idea);
+    await click("manual");
+    await has("!!" + title);
+    await ev(title + ".focus();" + title + ".select()");
+    await type("AB");
+    await ev(title + ".setSelectionRange(1,1)");
+    await type("1"); await type("2");
+    await pass("Editing inside a title preserves insertion position", "document.activeElement===" + title + " && document.activeElement.value==='A12B' && document.activeElement.selectionStart===3");
+    await picture("keyboard-title");
+    return;
+  }
   if (phase === "rules") {
     const gate = () =>
       ev("iq.prepare([" + q(idea) + "]).then(r=>{window.ticket=r})");

@@ -1,0 +1,56 @@
+[
+  {
+    "capture": "candidate-practice-idempotency-batch",
+    "runtime": {
+      "main.js": "a2cee17492a060e6d44a7cafc6d75028181d065de0ccfa3ecffd446117a86574",
+      "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "sourcePath": "00_Входящие/Служебная.md",
+    "sourceText": "---\nveynrel-service: organization-report\n---\n\nОтчет не является материалом.\n",
+    "sourceHash": "68e05f0fadf90705a15f7afa2765afdd08ebaa8ca308956d5ddea4d9e66ed36c",
+    "witnessInput": null,
+    "witnessReceivedByServer": false,
+    "firstNoteBatchWidth": 32,
+    "sourceIndexInFirstNoteBatch": null,
+    "isolatedPhysicalNotePOSTs": 3,
+    "assertionUnderTest": "retry-count; privacy difference diagnosed independently in actual server payload",
+    "nativeReportSHA256": "acee636c09bea79f39911bfac9647a5d4fd1b38d1d8df315bd7944c77d1d6770"
+  },
+  {
+    "capture": "candidate-practice-idempotency-note-hashes",
+    "runtime": {
+      "main.js": "a2cee17492a060e6d44a7cafc6d75028181d065de0ccfa3ecffd446117a86574",
+      "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "sourcePath": "00_Входящие/Служебная.md",
+    "sourceText": "---\nveynrel-service: organization-report\n---\n\nОтчет не является материалом.\n",
+    "sourceHash": "68e05f0fadf90705a15f7afa2765afdd08ebaa8ca308956d5ddea4d9e66ed36c",
+    "witnessInput": null,
+    "witnessReceivedByServer": false,
+    "firstNoteBatchWidth": 32,
+    "sourceIndexInFirstNoteBatch": null,
+    "isolatedPhysicalNotePOSTs": 3,
+    "assertionUnderTest": "retry-count; privacy difference diagnosed independently in actual server payload",
+    "nativeReportSHA256": "20d8e2c6f1d92723da9f80ebb66b3efb5a1eeedc2ec1cbc7ee7e75c45424ea1d"
+  },
+  {
+    "capture": "candidate-701d4a1-spot",
+    "runtime": {
+      "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+      "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+      "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+    },
+    "sourcePath": "00_Входящие/Служебная.md",
+    "sourceText": "---\nveynrel-service: organization-report\n---\n\nОтчет не является материалом.\n",
+    "sourceHash": "68e05f0fadf90705a15f7afa2765afdd08ebaa8ca308956d5ddea4d9e66ed36c",
+    "witnessInput": "Служебная\n\nОтчет не является материалом.",
+    "witnessReceivedByServer": true,
+    "firstNoteBatchWidth": 32,
+    "sourceIndexInFirstNoteBatch": 11,
+    "isolatedPhysicalNotePOSTs": 1,
+    "assertionUnderTest": "retry-count; privacy difference diagnosed independently in actual server payload",
+    "nativeReportSHA256": "75f6f0c128d8e496a67f1724eeebab5473914abe3a55fbe9008755fcf1bed686"
+  }
+]

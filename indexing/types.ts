@@ -9,6 +9,8 @@ import type { VectorStore } from "../vectorStore/types";
 
 export interface IndexDocumentInput {
   path: string;
+  /** Verifies the physical source still matches the revision read for this operation. */
+  isCurrent?: () => boolean;
   content: string;
   cache?: MarkdownChunkInput["cache"];
 }
@@ -34,6 +36,8 @@ export interface IndexingDocumentChanges {
 export interface IndexingExecutionOptions {
   /** Checked after every required embedding has been validated, before commit. */
   shouldCommit?: () => boolean;
+  /** Recheck each source immediately before transfer and commit. */
+  allowPath?: (path: string) => boolean;
   /** Optional early ownership guard for explicit builds, including delayed retries. */
   isCurrent?: () => boolean;
   onProgress?: (progress: SemanticIndexProgress) => void;

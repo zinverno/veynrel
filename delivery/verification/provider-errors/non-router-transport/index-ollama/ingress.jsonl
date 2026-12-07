@@ -1,0 +1,2 @@
+{"host": "localhost:11434", "path": "/api/embed", "protocol": "HTTP/1.1", "has_authorization": false, "body_sha256": "aff4c545bafcb1bade0074c9f588aee8d5de522417846bd13c8eaca2ff27875d", "bytes": 66, "model": "test/fixture"}
+{"host": "localhost:11434", "path": "/api/embed", "protocol": "HTTP/1.1", "has_authorization": false, "body_sha256": "3c95a76e3cbdd29f2882b10841744abd3c8ecfcb703a024fd707c3955779cfac", "bytes": 75, "model": "test/fixture"}

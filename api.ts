@@ -1,5 +1,8 @@
-import type { CallOptions } from "./apiOptions";
+import { privateRequest, PrivateTransportUnavailable } from "./privateRequest";
+import { isRouterAiGenerationId, type CallOptions } from "./apiOptions";
 export type { CallOptions } from "./apiOptions";
+import { postToRouterAi, RouterAiTransportError } from "./routerAiTransport";
+import { routerAiClassificationFields, usesRouterAiClassificationProfile } from "./classification/routerAiProfile";
 import { t as tr } from "./i18n";
 import { requestUrl } from "obsidian";
 import type { RequestUrlParam, RequestUrlResponse } from "obsidian";
@@ -61,6 +64,10 @@ export function buildChatBody(
     temperature: opts.temperature ?? settings.temperature,
     max_tokens: opts.maxTokens ?? 2000,
   };
+
+  if (!stream && opts.routerAiClassification === "v1" && usesRouterAiClassificationProfile(settings)) {
+    return { ...body, ...routerAiClassificationFields };
+  }
 
   if (stream) body["stream"] = true;
 
@@ -127,6 +134,7 @@ interface OpenRouterChoice {
 }
 
 interface OpenRouterResponse {
+  id?: string;
   choices?: OpenRouterChoice[];
   error?: { code?: number };
 }
@@ -204,7 +212,7 @@ function parseOpenRouterResponse(text: string): OpenRouterResponse {
       return choice;
     });
   }
-  return { choices, error };
+  return { choices, error, id: isRouterAiGenerationId(payload.id) ? payload.id : undefined };
 }
 
 /** Completion status is authoritative even when content looks like valid JSON. */
@@ -227,34 +235,46 @@ function namedError(name: "AbortError" | "TimeoutError", message: string): Error
   return error;
 }
 
-/**
- * requestUrl is the mobile-safe path for buffered requests. It cannot cancel
- * an in-flight request, so timeout/abort only stop the caller from waiting;
- * handlers remain attached to the background request to avoid late unhandled
- * rejections.
- */
+/** Sensitive requests support cancellation. Public discovery through requestUrl may settle after the caller times out. */
 async function requestBuffered(
   request: RequestUrlParam,
   timeoutMs: number,
   signal?: AbortSignal,
-): Promise<RequestUrlResponse> {
+  onDispatch?: () => void,
+  officialRouterAi = false,
+): Promise<Pick<RequestUrlResponse, "status" | "text" | "headers">> {
+  const controller = new AbortController();
   let timeoutId: number | undefined;
   let onAbort: (() => void) | undefined;
 
   const timeoutPromise = new Promise<never>((_resolve, reject) => {
     timeoutId = window.setTimeout(() => {
       reject(namedError("TimeoutError", tr("Время ожидания API истекло.")));
+      controller.abort();
     }, timeoutMs);
   });
   const abortPromise = new Promise<never>((_resolve, reject) => {
     onAbort = () => {
       reject(namedError("AbortError", tr("API-запрос отменён.")));
+      controller.abort();
     };
     if (signal?.aborted) onAbort();
     else signal?.addEventListener("abort", onAbort, { once: true });
   });
-  const requestPromise: Promise<RequestUrlResponse> = Promise.resolve().then(() => {
+  const requestPromise = Promise.resolve().then(async () => {
     if (signal?.aborted) throw namedError("AbortError", tr("API-запрос отменён."));
+    if (officialRouterAi) {
+      if (typeof request.body !== "string") throw new RouterAiTransportError("unsupported");
+      const response = await postToRouterAi(request.url, request.body, request.headers ?? {}, controller.signal, onDispatch);
+      const id = response.headers.get("x-generation-id");
+      const headers: Record<string, string> = {};
+      if (id) headers["x-generation-id"] = id;
+      return { status: response.status, text: await response.text(), headers };
+    }
+    if (request.method === "POST" || Object.keys(request.headers ?? {}).some(key => key.toLowerCase() === "authorization")) {
+      return privateRequest(request, controller.signal, onDispatch);
+    }
+    onDispatch?.();
     return requestUrl({ ...request, throw: false });
   });
 
@@ -271,7 +291,7 @@ async function requestBuffered(
     ) {
       throw error;
     }
-    throw new ApiRequestError("network", tr("Не удалось подключиться к API."));
+    throw new ApiRequestError("network", error instanceof RouterAiTransportError || error instanceof PrivateTransportUnavailable ? error.message : tr("Не удалось подключиться к API."));
   } finally {
     if (timeoutId !== undefined) window.clearTimeout(timeoutId);
     if (onAbort) signal?.removeEventListener("abort", onAbort);
@@ -357,13 +377,22 @@ async function callBuffered(
     },
     Number.isFinite(opts.timeoutMs) && opts.timeoutMs! > 0 ? opts.timeoutMs! : API_TIMEOUT_MS,
     opts.signal,
+    opts.observer?.onDispatch,
+    settings.provider === "routerai",
   );
 
+  const reportId = (id: unknown) => {
+    if (settings.provider === "routerai" && isRouterAiGenerationId(id) &&
+      (!settings.apiKey || !id.includes(settings.apiKey))) opts.observer?.onGenerationId(id);
+  };
+  const headerId = res.headers?.["x-generation-id"];
+  reportId(headerId);
   if (res.status < 200 || res.status >= 300) throw httpError(res.status);
 
   if(opts.maxResponseBytes!==undefined && (res.text.length>opts.maxResponseBytes || new TextEncoder().encode(res.text).length>opts.maxResponseBytes))
     throw new ApiRequestError("outputLimit",tr("@relationship.error.outputLimit"));
   const json = parseOpenRouterResponse(res.text);
+  if (!isRouterAiGenerationId(headerId)) reportId(json.id);
 
   if (json.error) {
     throw new ApiRequestError("provider",
@@ -452,12 +481,16 @@ export async function streamOpenRouter(
   let reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
   let reachedEof = false;
   try {
-    response = await fetch(`${settings.baseUrl}/chat/completions`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(body),
-      signal: controller.signal,
-    });
+    const url = `${settings.baseUrl}/chat/completions`;
+    response = settings.provider === "routerai"
+      ? await postToRouterAi(url, JSON.stringify(body), headers, controller.signal)
+      : await fetch(url, {
+        method: "POST",
+        redirect: "error",
+        headers,
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
     if (!response.ok) throw httpError(response.status);
     if (!response.body) throw new Error(tr("Нет тела ответа"));
 

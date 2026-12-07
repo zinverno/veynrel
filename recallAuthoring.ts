@@ -1,8 +1,10 @@
+import { reviewRecallInsertion } from "./recallInsertPreview";
+import { protectedMarkdownContent } from "./utils/protectedMarkdown";
 import { t } from "./i18n";
 import { registryFor, instructionPath, type PromptTicket } from "./instructions/registry";
 import { sourceLabel, systemWith } from "./instructions/catalog";
 import { insertRecallInEditor } from "./recallEditor";
-import { DEFAULT_GENERATION_OPTIONS, MAX_FLASHCARD_INPUT_LENGTH, RecallGenerationError } from "./recall/authoring";
+import { DEFAULT_GENERATION_OPTIONS, MAX_FLASHCARD_INPUT_LENGTH, RecallGenerationError, generateRecall as generateCards } from "./recall/authoring";
 import type { RecallGenerationOptions } from "./recall/authoring";
 import { isStudyTag } from "./recall/domain/topics";
 import { MarkdownView, TFile } from "obsidian";
@@ -41,13 +43,15 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
   private operationPath?: string;
   private captured?: RecallSourceHandoff;
   private disposed = false;
+  private preview?: AbortController;
   private readonly listeners = new Set<() => void>();
   private readonly cleanup: (() => void)[];
 
   constructor(private readonly app: App, private readonly settings: LanguageModelSettingsPort,
     private readonly recall: RecallProductPort,
     private readonly build: (content: string, settings: LanguageModelSettingsSnapshot, options?: RecallGenerationOptions, prompt?: string) => Promise<{ newContent: string; cardCount: number }>,
-    private readonly prompts?: { get(): string; save(prompt?: string): Promise<void> }) {
+    private readonly prompts?: { get(): string; save(prompt?: string): Promise<void> },
+    private readonly review = reviewRecallInsertion) {
     this.cleanup = [settings.subscribe(() => {
       if (!this.captured || this.confirmation && !this.captured.current()) this.cancelConfirmation();
       this.notify();
@@ -60,7 +64,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
     this.cleanup.push(() => refs.forEach((ref) => app.workspace.offref(ref)));
   }
 
-  private get busy(): boolean { return this.state === "generating" || this.state === "ingesting"; }
+  private get busy(): boolean { return this.state === "generating" || this.state === "reviewing" || this.state === "ingesting"; }
 
   private configured(): boolean {
     try {
@@ -128,6 +132,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
   }
 
   cancelConfirmation(): void {
+    this.preview?.abort();
     this.captured = undefined;
     if (this.state !== "confirming") return;
     this.confirmation = undefined; this.state = "idle"; this.notify();
@@ -175,42 +180,68 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
     const view = capturedView?.editor ? capturedView : this.currentEditor(file)?.editor ? this.currentEditor(file) : undefined;
     if ((!view && views.some(view => view.editor)) || (view && !views.includes(view))) return this.finish({ status: "error", reason: "conflict" });
     if (handoff && (!handoff.current() || handoff.file !== file || handoff.view !== view || handoff.path !== path)) return this.finish({ status: "error", reason: "conflict" });
+    const capturedEditor = view?.editor;
     const selection = handoff ? handoff.selection : view?.editor.getSelection();
     const options = { ...this.options, ...(selection ? { selection } : {}) };
     this.state = "generating"; this.result = undefined; this.operationPath = path; this.notify();
+    try {
+      if (ticket) {
+        const text = await ticket.resolve();
+        prompt = ticket.legacyRecall ? text : systemWith("recall", t("@flashcards_prompt"), text);
+        ticket.assert();
+      }
+    } catch { return this.finish({ status: "error", reason: "generation-failed" }); }
+    const {mtime, size} = file.stat;
     let content: string;
     try { content = await this.app.vault.read(file); }
     catch { return this.finish({ status: "error", reason: "source-unavailable" }); }
-    if (this.disposed || this.resolve(path) !== file || content.length > MAX_NOTE_LENGTH) return this.finish({ status: "error", reason: "source-unavailable" });
-    if (views.some(view => view.editor && view.editor.getValue() !== content)) return this.finish({ status: "error", reason: "source-unsaved" });
+    if (this.disposed || this.resolve(path) !== file || file.stat.mtime !== mtime || file.stat.size !== size || content.length > MAX_NOTE_LENGTH || protectedMarkdownContent(content)) return this.finish({ status: "error", reason: "source-unavailable" });
+    if (ticket?.current() === false || !sameLanguageModelConnection(settings, this.settings.get()) || this.prompts?.get() !== promptSnapshot)
+      return this.finish({ status: "error", reason: "conflict" });
+    const currentViews = this.app.workspace.getLeavesOfType("markdown").map(leaf => leaf.view)
+      .filter((leaf): leaf is MarkdownView => leaf instanceof MarkdownView && leaf.file === file);
+    if (view && !currentViews.includes(view)) return this.finish({ status: "error", reason: "conflict" });
+    if (currentViews.some(view => view.editor && view.editor.getValue() !== content)) return this.finish({ status: "error", reason: "source-unsaved" });
     if (handoff && !handoff.current()) return this.finish({ status: "error", reason: "conflict" });
     let generated: { newContent: string; cardCount: number };
     try {
-      if (ticket) { const text=await ticket.resolve(); prompt = ticket.legacyRecall ? text : systemWith("recall", t("@flashcards_prompt"), text); ticket.assert(); }
       generated = await this.build(content, settings, options, prompt); }
     catch (error) { return this.finish({ status: "error", reason: error instanceof RecallGenerationError ? error.reason : "generation-failed" }); }
     if (this.disposed) return this.finish({ status: "error", reason: "source-unavailable" });
     let editorInserted = false;
     try {
-      if (ticket?.current() === false || handoff && !handoff.current() || !sameLanguageModelConnection(settings, this.settings.get()) || this.prompts?.get() !== promptSnapshot || this.resolve(path) !== file) throw new NoteWriteConflictError();
+      const checkContext = () => {
+        if (this.disposed || ticket?.current() === false || handoff && !handoff.current() ||
+            !sameLanguageModelConnection(settings, this.settings.get()) || this.prompts?.get() !== promptSnapshot ||
+            this.resolve(path) !== file || file.stat.mtime !== mtime || file.stat.size !== size) throw new NoteWriteConflictError();
+        const open = this.app.workspace.getLeavesOfType("markdown").map(leaf => leaf.view)
+          .filter((leaf): leaf is MarkdownView => leaf instanceof MarkdownView && leaf.file === file);
+        if (view && !open.includes(view) || open.some(leaf => leaf.editor && (!view || leaf.editor.getValue() !== content))) throw new NoteWriteConflictError();
+      };
+      checkContext();
+      this.preview = new AbortController();
+      this.state = "reviewing"; this.notify();
+      let approved: boolean;
+      try {
+        approved = await this.review(this.app, path, content, generated.newContent, this.preview.signal);
+      } finally {
+        this.preview = undefined;
+      }
+      if (!approved) { this.state = "cancelled"; this.notify(); return; }
+      checkContext();
+      if (view?.editor !== capturedEditor) throw new NoteWriteConflictError();
       if (view?.getMode() === "preview") {
-        if (view.file !== file || view.editor.getValue() !== content ||
-            !this.app.workspace.getLeavesOfType("markdown").some(leaf => leaf.view === view)) throw new NoteWriteConflictError();
         // Reading mode saves its rendered data, not the hidden editor buffer.
         await view.setState({ ...view.getState(), mode: "source" }, { history: false });
       }
       const current = await this.app.vault.read(file);
-      if (this.disposed || ticket?.current() === false || handoff && !handoff.current() || !sameLanguageModelConnection(settings, this.settings.get()) || this.prompts?.get() !== promptSnapshot || this.resolve(path) !== file) throw new NoteWriteConflictError();
-      const open = this.app.workspace.getLeavesOfType("markdown").map(leaf => leaf.view)
-        .filter((leaf): leaf is MarkdownView => leaf instanceof MarkdownView && leaf.file === file);
-      if (open.some(leaf => leaf.editor && leaf.editor.getValue() !== content) || current !== content) throw new NoteWriteConflictError();
+      checkContext();
+      if (current !== content) throw new NoteWriteConflictError();
       if (view) {
-        if (!open.includes(view) || view.file !== file) throw new NoteWriteConflictError();
         insertRecallInEditor(view.editor, content, generated.newContent); editorInserted = true;
         await view.save();
         if (await this.app.vault.read(file) !== generated.newContent) throw new Error("Editor save did not persist questions.");
-      } else if (open.some(leaf => leaf.editor)) throw new NoteWriteConflictError();
-      else await replaceNoteIfUnchanged(this.app.vault, file, path, content, generated.newContent, this.closedWriteGuard(file, ticket));
+      } else await replaceNoteIfUnchanged(this.app.vault, file, path, content, generated.newContent, this.closedWriteGuard(file, ticket));
     }
     catch (error) { return this.finish(editorInserted
       ? { status: "partial", cardCount: generated.cardCount, reason: "editor-save-failed", needsRecovery: false }
@@ -232,9 +263,15 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
     this.notify(); return { ...result };
   }
   subscribe(listener: () => void): () => void { this.listeners.add(listener); return () => { this.listeners.delete(listener); }; }
-  dispose(): void { this.disposed = true; this.confirmation = undefined; this.cleanup.forEach((cleanup) => cleanup()); this.listeners.clear(); }
+  dispose(): void { this.disposed = true; this.preview?.abort(); this.confirmation = undefined; this.cleanup.forEach((cleanup) => cleanup()); this.listeners.clear(); }
   private notify(): void { if (!this.disposed) for (const listener of [...this.listeners]) { try { listener(); } catch { /* Presentation cannot fail writes. */ } } }
 }
 
-export { DEFAULT_GENERATION_OPTIONS, generateRecall } from "./recall/authoring";
+/** Also protect programmatic generation before the domain parser strips frontmatter or selects a fragment. */
+export async function generateRecall(...args: Parameters<typeof generateCards>) {
+  if (protectedMarkdownContent(args[0])) throw new RecallGenerationError("insufficient-material");
+  return generateCards(...args);
+}
+
+export { DEFAULT_GENERATION_OPTIONS } from "./recall/authoring";
 export type { RecallGenerationOptions } from "./recall/authoring";

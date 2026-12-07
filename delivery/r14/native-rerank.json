@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Native frame applies only to the disposable host",
+    "RouterAI requires manual consent even with automatic state persisted",
+    "Dedicated key, pinned route and at most ten current fragments on the official endpoint",
+    "One POST per consent, ranking and original order toggle, network-drop fallback without retry",
+    "All Markdown byte-identical"
+  ],
+  "assets": {
+    "main.js": "76bbb15912c888bcec4c49c0fef6968230072a31078f551e43786d32b4165e01",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+  },
+  "versions": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.4.0"
+  },
+  "rerank": {
+    "method": "local TLS replay",
+    "posts": 2,
+    "paidRequests": 0,
+    "negativeProofClaimed": false
+  },
+  "reportSha256": "6efe14c1a840d5c59db9a9fda456043a8d509b31a542f33d156542f2a8fb85e8",
+  "screenshots": {
+    "r14-rerank-consent.png": "5c7b7a162a977150db3da1550c14feb95494201330a153c42aa514bc48b2ac30",
+    "r14-rerank-result.png": "bb5bc4251347b7308fc323c3ab50fc5b19ec293dbb9e58d96d773a5c703fb9ae"
+  }
+}

@@ -1,3 +1,4 @@
+import { reviewRecallInsertion } from "../recallInsertPreview";
 import { BATCH_DELAY_MS } from "../constants";
 import type { App, TFile } from "obsidian";
 import { ApiRequestError, buildChatBody, callOpenRouter } from "../api";
@@ -97,6 +98,7 @@ export class BatchCoordinator {
     return () => this.cleanups.delete(fn);
   }
   private readonly abort = new AbortController();
+  private preview?: AbortController;
   private used = new WeakSet<Plan>();
   private endDelay?: () => void;
   private listeners = new Set<() => void>();
@@ -106,6 +108,7 @@ export class BatchCoordinator {
     pluginId: string,
     private settings: () => LanguageModelSettingsSnapshot,
     private recall: () => RecallProductPort | undefined,
+    private readonly review = reviewRecallInsertion,
   ) {
     this.ledger = new BatchLedger(
       app.vault.adapter,
@@ -130,6 +133,7 @@ export class BatchCoordinator {
   dispose() {
     this.disposed = true;
     this.abort.abort();
+    this.preview?.abort();
     this.endDelay?.();
     this.source.dispose();
     this.listeners.clear();
@@ -680,6 +684,18 @@ export class BatchCoordinator {
     if (phase === "prepared" || (phase === "write" && snap.text !== after)) {
       ensure(action !== "import" && action !== "verify", "source");
       await checkOriginal();
+      if (recall) {
+        this.preview = new AbortController();
+        let approved: boolean;
+        try {
+          approved = await this.review(this.app, item.path, snap.text, after, this.preview.signal);
+        } finally {
+          this.preview = undefined;
+        }
+        guard();
+        if (!approved) { await this.stop(); return; }
+        await checkOriginal();
+      }
       const size = new TextEncoder().encode(snap.text).length;
       ensure(job.head.used + size + 2048 <= LIMIT.ledger, "capacity");
       await this.source.backup(backup, item.path, snap.text);
