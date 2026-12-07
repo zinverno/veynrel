@@ -1,0 +1,12 @@
+{
+  "before": {
+    "cpu": "some avg10=5.46 avg60=6.85 avg300=11.32 total=1499926474",
+    "memory": "some avg10=0.51 avg60=2.78 avg300=4.55 total=1166783669",
+    "io": "some avg10=1.74 avg60=2.45 avg300=3.66 total=1911799825"
+  },
+  "after": {
+    "cpu": "some avg10=1.73 avg60=5.40 avg300=10.47 total=1501645877",
+    "memory": "some avg10=0.53 avg60=2.00 avg300=4.15 total=1167329768",
+    "io": "some avg10=0.31 avg60=1.60 avg300=3.30 total=1912216692"
+  }
+}

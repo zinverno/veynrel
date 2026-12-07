@@ -1,0 +1,11 @@
+from pathlib import Path
+import hashlib,subprocess,sys,json,time,os
+R=Path(__file__).resolve().parent;base=R/'interleaved-restart';base.mkdir(exist_ok=True);start=[('r10',0),('r11',0)];series=['r10','r11','r11','r10','r10','r11','r11','r10','r10','r11'];counts={'r10':0,'r11':0}
+for a in series:counts[a]+=1;start.append((a,counts[a]))
+manifest={'schedule':start,'input_sha256':{k:hashlib.sha256((R/k).read_bytes()).hexdigest() for k in ('matched-restart.py','one-restart.py','restart-probe.mjs','code/session.py')},'policy':'Two independent persistent synthetic profiles conditioned once. Same Obsidian host, alternating pairs, new sandbox/process per launch, independent private tmp per arm. Five measurements per arm, no OS cache flush. Additional check after grouped startup flag.'};(base/'freeze.json').write_text(json.dumps(manifest,indent=2)+'\n')
+for ordinal,(arm,rep) in enumerate(start):
+ dest=base/(f'{ordinal:02d}-'+arm);dest.mkdir(exist_ok=True);tmp=base/(arm+'-state');tmp.mkdir(exist_ok=True);(tmp/'home').mkdir(exist_ok=True);(tmp/'xdg').mkdir(exist_ok=True)
+ args=['bwrap','--unshare-all','--die-with-parent','--new-session','--clearenv','--setenv','HOME','/tmp/home','--setenv','PATH','/usr/bin','--setenv','TZ','UTC','--setenv','LANG','C.UTF-8','--setenv','TMPDIR','/tmp','--setenv','XDG_RUNTIME_DIR','/tmp/xdg','--ro-bind','/usr','/usr','--symlink','usr/bin','/bin','--symlink','usr/lib','/lib','--symlink','usr/lib','/lib64','--proc','/proc','--dev','/dev','--bind',str(tmp),'/tmp','--ro-bind','/etc/fonts','/etc/fonts','--ro-bind','/etc/passwd','/etc/passwd','--ro-bind','/etc/group','/etc/group','--ro-bind',str(R/'code'),'/bench','--bind',str(dest),'/out','--ro-bind',str(R/arm),'/plugin','--ro-bind',str(R/'fixture'),'/data','--ro-bind',str(R/'one-restart.py'),'/one-restart.py','--ro-bind',str(R/'restart-probe.mjs'),'/restart-probe.mjs','--chdir','/tmp','python3','/one-restart.py',str(rep)]
+ with (dest/'runner.log').open('w')as f:res=subprocess.run(args,stdout=f,stderr=subprocess.STDOUT,timeout=140)
+ if res.returncode:raise RuntimeError('inspect '+dest.name)
+ print(dest.name,round(json.loads((dest/f'start-{rep}.json').read_text())['cold']['pluginReadyMs']),flush=True)

@@ -17,7 +17,7 @@ export function relationshipReport(view: RelationshipView, attempt?: Relationshi
   const reason = view.error && Object.prototype.hasOwnProperty.call(stages, view.error) ? view.error : undefined;
   return {
     version: manifest.version, build: "unknown", wireSchema: RELATIONSHIP_SINGLE_SCHEMA,
-    provider: attempt && ["openrouter", "openai", "custom", "ollama"].includes(attempt.provider) ? attempt.provider : "unknown",
+    provider: attempt && ["openrouter", "routerai", "openai", "custom", "ollama"].includes(attempt.provider) ? attempt.provider : "unknown",
     model: attempt && /^(?!sk-|Bearer)[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,127}$/.test(attempt.model) && !attempt.model.includes("://") ? attempt.model : "unknown",
     stage: reason ? stages[reason] : "unknown", code: reason ?? "unknown",
     dispatchAttempted: attempt?.dispatched ?? false,

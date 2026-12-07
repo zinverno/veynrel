@@ -1,0 +1,10 @@
+notes,operation,n_per_build,r10_p50_ms,r11_p50_ms,r13_p50_ms,r13_vs_r10_pct,limit_pass
+1000,refreshMs,10,15.5,15.2,10.4,-32.9,True
+1000,renderMs,10,9.25,8.8,9.8,5.95,True
+1000,refreshAndRenderMs,10,25.2,24.45,20.0,-20.63,True
+5000,refreshMs,10,179.7,181.45,34.25,-80.94,True
+5000,renderMs,10,16.05,17.25,15.95,-0.62,True
+5000,refreshAndRenderMs,10,195.5,199.45,49.8,-74.53,True
+10000,refreshMs,10,383.65,382.9,76.95,-79.94,True
+10000,renderMs,10,18.95,19.15,18.2,-3.96,True
+10000,refreshAndRenderMs,10,402.2,402.15,95.65,-76.22,True

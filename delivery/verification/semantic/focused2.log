@@ -1,0 +1,41 @@
+
+ RUN  v4.1.10 <checkout>
+
+ ❯ deepSettings.test.ts (24 tests | 2 failed) 14483ms
+     × failed cloud-to-local Advanced save restores durable settings and invalidates existing consent 5609ms
+     × Knowledge captures only committed settings, increments an opaque revision for relevant changes, and preserves copies 5134ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  deepSettings.test.ts > shared language-model settings transactions > failed cloud-to-local Advanced save restores durable settings and invalidates existing consent
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ deepSettings.test.ts:36:3
+     34|
+     35| describe("shared language-model settings transactions", () => {
+     36|   it("failed cloud-to-local Advanced save restores durable settings an…
+       |   ^
+     37|     const f = await fixture(); const getMarkdownFiles = vi.fn();
+     38|     const adapter = new DeepHealthAnalysisAdapter({ vault: { getMarkdo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  deepSettings.test.ts > shared language-model settings transactions > Knowledge captures only committed settings, increments an opaque revision for relevant changes, and preserves copies
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ deepSettings.test.ts:52:3
+     50|     expect(getMarkdownFiles).not.toHaveBeenCalled(); expect(requestUrl…
+     51|   });
+     52|   it("Knowledge captures only committed settings, increments an opaque…
+       |   ^
+     53|     const f = await fixture(); const initial = f.plugin.getDeepKnowled…
+     54|     const copy = f.plugin.getDeepKnowledgeConfiguration(); copy.settin…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 90 passed (92)
+   Start at  18:02:49
+   Duration  19.78s (transform 26.46s, setup 0ms, import 23.04s, tests 15.24s, environment 1ms)
+

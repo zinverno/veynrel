@@ -15,7 +15,7 @@ export function semanticSetupError(result: SemanticSetupResult | undefined, mode
 }
 
 export function semanticIntelligenceViewModel(snapshot: SemanticIntelligenceSnapshot, connected = false) {
-  const mode = snapshot.provider === "ollama" ? "local" : snapshot.provider === "openrouter" ? "cloud" : "custom";
+  const mode = snapshot.provider === "ollama" ? "local" : snapshot.provider === "routerai" ? "routerai" : snapshot.provider === "openrouter" ? "cloud" : "custom";
   const indexRequired = snapshot.state === "configured" && (snapshot.indexRequired || connected);
   const state = indexRequired ? "index-required" : snapshot.state;
   const actions: SemanticAction[] = snapshot.state === "disabled" ? ["enable"]

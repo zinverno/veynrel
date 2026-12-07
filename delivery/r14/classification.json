@@ -1,0 +1,93 @@
+{
+  "HOLD": {
+    "A0S": {
+      "strata": {
+        "classified": {
+          "assigned": 32,
+          "technical": 31,
+          "rawCorrect": 31,
+          "correctGrounded": 31
+        },
+        "ambiguous": {
+          "assigned": 8,
+          "technical": 7,
+          "rawCorrect": 7,
+          "correctGrounded": 7
+        },
+        "unclassified": {
+          "assigned": 8,
+          "technical": 8,
+          "rawCorrect": 8,
+          "correctGrounded": 8
+        }
+      },
+      "assigned": 48,
+      "received": 47,
+      "accepted": 46,
+      "falseAmbiguity": 0,
+      "falseAbstention": 0,
+      "unsupported": 0,
+      "previousUnknown": 0
+    },
+    "A0": {
+      "strata": {
+        "classified": {
+          "assigned": 32,
+          "technical": 31,
+          "rawCorrect": 31,
+          "correctGrounded": 31
+        },
+        "ambiguous": {
+          "assigned": 8,
+          "technical": 8,
+          "rawCorrect": 7,
+          "correctGrounded": 7
+        },
+        "unclassified": {
+          "assigned": 8,
+          "technical": 8,
+          "rawCorrect": 7,
+          "correctGrounded": 7
+        }
+      },
+      "assigned": 48,
+      "received": 48,
+      "accepted": 47,
+      "falseAmbiguity": 0,
+      "falseAbstention": 0,
+      "unsupported": 1,
+      "previousUnknown": 0
+    }
+  },
+  "HIST": {
+    "A0S": {
+      "strata": {
+        "classified": {
+          "assigned": 16,
+          "technical": 14,
+          "rawCorrect": 14,
+          "correctGrounded": 14
+        },
+        "ambiguous": {
+          "assigned": 4,
+          "technical": 3,
+          "rawCorrect": 3,
+          "correctGrounded": 3
+        },
+        "unclassified": {
+          "assigned": 4,
+          "technical": 4,
+          "rawCorrect": 4,
+          "correctGrounded": 4
+        }
+      },
+      "assigned": 24,
+      "received": 23,
+      "accepted": 21,
+      "falseAmbiguity": 0,
+      "falseAbstention": 0,
+      "unsupported": 0,
+      "previousUnknown": 1
+    }
+  }
+}

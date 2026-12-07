@@ -1,0 +1,12 @@
+{
+  "dev-freeze/slots.json": "c6b529c082e5a4ed9399e08adaa424d3984334cf286c760a450e12138e8f3d7a",
+  "acceptance-freeze/slots.json": "c1ba3293ea50da876cf4f6b8cf2a912fd0c111bfce57cd68d942d02905e66065",
+  "acceptance-freeze/extension.json": "14a6cfe02d83ac558dffeb3cd7809f125259583d31e4cfc50ef5fb9fa47e08fb",
+  "followup-freeze/slots.json": "c55478ecbb957cae1aaf8509c42efb54ed0e7d212e9f21e089ebf3fed506febf",
+  "acceptance-freeze/native.json": "1e90329f7bd3e76a13c795dd40e1554d9f74fdc509fcd797bca3c274292c6932",
+  "holdout-public/materials.json": "dfce46a560cb9ebb73741f1f04faac65312be5d6279fd7721746781d365f2a4b",
+  "holdout-public/registry.json": "9d3170cb02a510eefe15742f6b724936b136896a1d3ad3283eff122b397d91df",
+  "4o-mini-endpoints.json": "e1696600c6cbaeeaf2e16c55e127547c4f480e51df3e51d13a9cdf1a6c011711",
+  "embedding-endpoints.json": "da238aed8cd713844741fb7ed3c5937a7dd07db056a6bc538fdc1990e59c3dcd",
+  "wide-freeze/slots.json": "b1ba920afc1902f880be04999a7151f6cc1a8d4034f203921db572cebe6b930b"
+}

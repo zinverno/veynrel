@@ -29,7 +29,7 @@ export function renderSemanticIntelligence(parent: HTMLElement, snapshot: Semant
   if (setup && setup.step !== "connected") {
     section.createEl("p", { text: t("@semantic.choose") });
     const choices = section.createDiv({ cls: "veynrel-semantic-choices" });
-    for (const mode of ["local", "cloud", "custom"] as const) {
+    for (const mode of ["local", "cloud", "routerai", "custom"] as const) {
       const copy = semanticSetupCopy(mode); const selected = setup.step === "form" && setup.draft.mode === mode;
       const button = healthButton(choices, "", () => actions.choose(mode), `semantic-mode-${mode}`, snapshot.busy);
       button.addClass("veynrel-health-profile-option"); button.setAttribute("aria-pressed", String(selected));
@@ -50,8 +50,9 @@ export function renderSemanticIntelligence(parent: HTMLElement, snapshot: Semant
         input.addEventListener("input", () => actions.edit(name, input.value));
       };
       if (draft.mode === "custom") { field("baseUrl", t("@semantic.base-url")); field("model", t("@semantic.model")); }
+      else if (draft.mode === "routerai") field("model", t("@semantic.model"));
       else section.createEl("p", { text: t("@semantic.model-value", { model: draft.model }) });
-      if (draft.mode !== "local") field("apiKey", t(draft.mode === "cloud" ? "@semantic.api-key" : "@semantic.api-key-optional"), true);
+      if (draft.mode !== "local") field("apiKey", t(draft.mode === "routerai" ? "Ключ RouterAI" : draft.mode === "cloud" ? "@semantic.api-key" : "@semantic.api-key-optional"), true);
       else section.createEl("p", { text: t("@semantic.local-help") });
       const error = semanticSetupError(setup.result, draft.mode);
       if (error) section.createEl("p", { text: error, cls: "veynrel-health-status-error" });

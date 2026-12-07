@@ -1,0 +1,792 @@
+area,track,tool,case_id,assigned,complete,observed,metric,evidence
+Organization,native local common pilot,note-companion,n-65d1dc7e7a850f,1,True,route,1,observations/organizers/r11-pilot-note-companion/n-65d1dc7e7a850f.json
+Organization,native local common pilot,note-companion,n-d9edf50d827d8e,1,True,route,1,observations/organizers/r11-pilot-note-companion/n-d9edf50d827d8e.json
+Organization,native local common pilot,note-companion,n-d7da66be10f43d,1,True,route,0,observations/organizers/r11-pilot-note-companion/n-d7da66be10f43d.json
+Organization,native local common pilot,note-companion,n-a3c8cd88075628,1,True,route,0,observations/organizers/r11-pilot-note-companion/n-a3c8cd88075628.json
+Organization,native local common pilot,note-companion,n-3dfbafab4aaa0d,1,True,route,1,observations/organizers/r11-pilot-note-companion/n-3dfbafab4aaa0d.json
+Organization,native local common pilot,note-companion,n-83f9d4b1b6e640,1,True,route,0,observations/organizers/r11-pilot-note-companion/n-83f9d4b1b6e640.json
+Organization,native local common pilot,note-companion,n-970a289aa17679,1,True,route,1,observations/organizers/r11-pilot-note-companion/n-970a289aa17679.json
+Organization,native local common pilot,note-companion,n-92c09f93091361,1,True,route,0,observations/organizers/r11-pilot-note-companion/n-92c09f93091361.json
+Organization,native local common pilot,note-companion,n-7737c9e0ef90da,1,True,route,0,observations/organizers/r11-pilot-note-companion/n-7737c9e0ef90da.json
+Organization,native local common pilot,note-companion,n-85359f5119d448,1,True,route,0,observations/organizers/r11-pilot-note-companion/n-85359f5119d448.json
+Organization,native local common pilot,note-companion,n-8a0475f028a2ec,1,True,route,1,observations/organizers/r11-pilot-note-companion/n-8a0475f028a2ec.json
+Organization,native local common pilot,note-companion,n-6ba4c3729c8e9b,1,True,route,1,observations/organizers/r11-pilot-note-companion/n-6ba4c3729c8e9b.json
+Organization,native local common pilot,inbox-curator,n-65d1dc7e7a850f,1,True,route,0,observations/organizers/r11-pilot-inbox-curator/n-65d1dc7e7a850f.json
+Organization,native local common pilot,inbox-curator,n-d9edf50d827d8e,1,True,route,0,observations/organizers/r11-pilot-inbox-curator/n-d9edf50d827d8e.json
+Organization,native local common pilot,inbox-curator,n-d7da66be10f43d,1,True,route,0,observations/organizers/r11-pilot-inbox-curator/n-d7da66be10f43d.json
+Organization,native local common pilot,inbox-curator,n-a3c8cd88075628,1,True,error,,observations/organizers/r11-pilot-inbox-curator/n-a3c8cd88075628.json
+Organization,native local common pilot,inbox-curator,n-3dfbafab4aaa0d,1,True,route,1,observations/organizers/r11-pilot-inbox-curator/n-3dfbafab4aaa0d.json
+Organization,native local common pilot,inbox-curator,n-83f9d4b1b6e640,1,True,route,0,observations/organizers/r11-pilot-inbox-curator/n-83f9d4b1b6e640.json
+Organization,native local common pilot,inbox-curator,n-970a289aa17679,1,True,route,1,observations/organizers/r11-pilot-inbox-curator/n-970a289aa17679.json
+Organization,native local common pilot,inbox-curator,n-92c09f93091361,1,True,route,0,observations/organizers/r11-pilot-inbox-curator/n-92c09f93091361.json
+Organization,native local common pilot,inbox-curator,n-7737c9e0ef90da,1,True,route,0,observations/organizers/r11-pilot-inbox-curator/n-7737c9e0ef90da.json
+Organization,native local common pilot,inbox-curator,n-85359f5119d448,1,True,route,0,observations/organizers/r11-pilot-inbox-curator/n-85359f5119d448.json
+Organization,native local common pilot,inbox-curator,n-8a0475f028a2ec,1,True,route,1,observations/organizers/r11-pilot-inbox-curator/n-8a0475f028a2ec.json
+Organization,native local common pilot,inbox-curator,n-6ba4c3729c8e9b,1,True,error,,observations/organizers/r11-pilot-inbox-curator/n-6ba4c3729c8e9b.json
+Organization,native local common pilot,clip-tidy,n-65d1dc7e7a850f,1,True,error,0,observations/organizers/r11-pilot-clip-tidy/n-65d1dc7e7a850f.json
+Organization,native local common pilot,clip-tidy,n-d9edf50d827d8e,1,True,error,0,observations/organizers/r11-pilot-clip-tidy/n-d9edf50d827d8e.json
+Organization,native local common pilot,clip-tidy,n-d7da66be10f43d,1,True,error,0,observations/organizers/r11-pilot-clip-tidy/n-d7da66be10f43d.json
+Organization,native local common pilot,clip-tidy,n-a3c8cd88075628,1,True,error,0,observations/organizers/r11-pilot-clip-tidy/n-a3c8cd88075628.json
+Organization,native local common pilot,clip-tidy,n-3dfbafab4aaa0d,1,True,error,0,observations/organizers/r11-pilot-clip-tidy/n-3dfbafab4aaa0d.json
+Organization,native local common pilot,clip-tidy,n-83f9d4b1b6e640,1,True,route,1,observations/organizers/r11-pilot-clip-tidy/n-83f9d4b1b6e640.json
+Organization,native local common pilot,clip-tidy,n-970a289aa17679,1,True,error,0,observations/organizers/r11-pilot-clip-tidy/n-970a289aa17679.json
+Organization,native local common pilot,clip-tidy,n-92c09f93091361,1,True,route,1,observations/organizers/r11-pilot-clip-tidy/n-92c09f93091361.json
+Organization,native local common pilot,clip-tidy,n-7737c9e0ef90da,1,True,error,0,observations/organizers/r11-pilot-clip-tidy/n-7737c9e0ef90da.json
+Organization,native local common pilot,clip-tidy,n-85359f5119d448,1,True,error,0,observations/organizers/r11-pilot-clip-tidy/n-85359f5119d448.json
+Organization,native local common pilot,clip-tidy,n-8a0475f028a2ec,1,True,error,0,observations/organizers/r11-pilot-clip-tidy/n-8a0475f028a2ec.json
+Organization,native local common pilot,clip-tidy,n-6ba4c3729c8e9b,1,True,error,0,observations/organizers/r11-pilot-clip-tidy/n-6ba4c3729c8e9b.json
+Organization,native local common pilot,opdoc,n-65d1dc7e7a850f,1,True,error,0,observations/organizers/r11-pilot-opdoc/n-65d1dc7e7a850f.json
+Organization,native local common pilot,opdoc,n-d9edf50d827d8e,1,True,route,1,observations/organizers/r11-pilot-opdoc/n-d9edf50d827d8e.json
+Organization,native local common pilot,opdoc,n-d7da66be10f43d,1,True,route,0,observations/organizers/r11-pilot-opdoc/n-d7da66be10f43d.json
+Organization,native local common pilot,opdoc,n-a3c8cd88075628,1,True,error,0,observations/organizers/r11-pilot-opdoc/n-a3c8cd88075628.json
+Organization,native local common pilot,opdoc,n-3dfbafab4aaa0d,1,True,error,0,observations/organizers/r11-pilot-opdoc/n-3dfbafab4aaa0d.json
+Organization,native local common pilot,opdoc,n-83f9d4b1b6e640,1,True,route,0,observations/organizers/r11-pilot-opdoc/n-83f9d4b1b6e640.json
+Organization,native local common pilot,opdoc,n-970a289aa17679,1,True,route,0,observations/organizers/r11-pilot-opdoc/n-970a289aa17679.json
+Organization,native local common pilot,opdoc,n-92c09f93091361,1,True,error,0,observations/organizers/r11-pilot-opdoc/n-92c09f93091361.json
+Organization,native local common pilot,opdoc,n-7737c9e0ef90da,1,True,route,0,observations/organizers/r11-pilot-opdoc/n-7737c9e0ef90da.json
+Organization,native local common pilot,opdoc,n-85359f5119d448,1,True,route,0,observations/organizers/r11-pilot-opdoc/n-85359f5119d448.json
+Organization,native local common pilot,opdoc,n-8a0475f028a2ec,1,True,route,0,observations/organizers/r11-pilot-opdoc/n-8a0475f028a2ec.json
+Organization,native local common pilot,opdoc,n-6ba4c3729c8e9b,1,True,route,1,observations/organizers/r11-pilot-opdoc/n-6ba4c3729c8e9b.json
+Organization,native local common pilot,ai-organizer,n-65d1dc7e7a850f,1,True,abstain,0,observations/organizers/r11-pilot-ai-organizer/n-65d1dc7e7a850f.json
+Organization,native local common pilot,ai-organizer,n-d9edf50d827d8e,1,True,error,0,observations/organizers/r11-pilot-ai-organizer/n-d9edf50d827d8e.json
+Organization,native local common pilot,ai-organizer,n-d7da66be10f43d,1,True,error,0,observations/organizers/r11-pilot-ai-organizer/n-d7da66be10f43d.json
+Organization,native local common pilot,ai-organizer,n-a3c8cd88075628,1,True,error,0,observations/organizers/r11-pilot-ai-organizer/n-a3c8cd88075628.json
+Organization,native local common pilot,ai-organizer,n-3dfbafab4aaa0d,1,True,abstain,0,observations/organizers/r11-pilot-ai-organizer/n-3dfbafab4aaa0d.json
+Organization,native local common pilot,ai-organizer,n-83f9d4b1b6e640,1,True,route,0,observations/organizers/r11-pilot-ai-organizer/n-83f9d4b1b6e640.json
+Organization,native local common pilot,ai-organizer,n-970a289aa17679,1,True,error,0,observations/organizers/r11-pilot-ai-organizer/n-970a289aa17679.json
+Organization,native local common pilot,ai-organizer,n-92c09f93091361,1,True,error,0,observations/organizers/r11-pilot-ai-organizer/n-92c09f93091361.json
+Organization,native local common pilot,ai-organizer,n-7737c9e0ef90da,1,True,route,0,observations/organizers/r11-pilot-ai-organizer/n-7737c9e0ef90da.json
+Organization,native local common pilot,ai-organizer,n-85359f5119d448,1,True,abstain,0,observations/organizers/r11-pilot-ai-organizer/n-85359f5119d448.json
+Organization,native local common pilot,ai-organizer,n-8a0475f028a2ec,1,True,abstain,0,observations/organizers/r11-pilot-ai-organizer/n-8a0475f028a2ec.json
+Organization,native local common pilot,ai-organizer,n-6ba4c3729c8e9b,1,True,abstain,0,observations/organizers/r11-pilot-ai-organizer/n-6ba4c3729c8e9b.json
+Organization,native local common remaining,note-companion,n-a8c08907760c24,1,True,route,0,observations/organizers/r11-remaining-note-companion/n-a8c08907760c24.json
+Organization,native local common remaining,note-companion,n-8d9b8c2c33a74a,1,True,route,1,observations/organizers/r11-remaining-note-companion/n-8d9b8c2c33a74a.json
+Organization,native local common remaining,note-companion,n-de67864349059c,1,True,route,0,observations/organizers/r11-remaining-note-companion/n-de67864349059c.json
+Organization,native local common remaining,note-companion,n-8964f85f758021,1,True,route,1,observations/organizers/r11-remaining-note-companion/n-8964f85f758021.json
+Organization,native local common remaining,note-companion,n-bad792c6da26e7,1,True,route,1,observations/organizers/r11-remaining-note-companion/n-bad792c6da26e7.json
+Organization,native local common remaining,note-companion,n-fb2e9b74ce7841,1,True,route,0,observations/organizers/r11-remaining-note-companion/n-fb2e9b74ce7841.json
+Organization,native local common remaining,note-companion,n-2f78e55d4ef0ba,1,True,route,1,observations/organizers/r11-remaining-note-companion/n-2f78e55d4ef0ba.json
+Organization,native local common remaining,note-companion,n-82f6615af1366f,1,True,route,1,observations/organizers/r11-remaining-note-companion/n-82f6615af1366f.json
+Organization,native local common remaining,note-companion,n-cd072f8d17802d,1,True,route,0,observations/organizers/r11-remaining-note-companion/n-cd072f8d17802d.json
+Organization,native local common remaining,note-companion,n-5047b4945ed26b,1,True,route,0,observations/organizers/r11-remaining-note-companion/n-5047b4945ed26b.json
+Organization,native local common remaining,note-companion,n-1412499a449a0f,1,True,route,1,observations/organizers/r11-remaining-note-companion/n-1412499a449a0f.json
+Organization,native local common remaining,note-companion,n-920c2187a643b3,1,True,route,0,observations/organizers/r11-remaining-note-companion/n-920c2187a643b3.json
+Organization,native local common remaining,note-companion,n-d86cb531464ef2,1,True,route,1,observations/organizers/r11-remaining-note-companion/n-d86cb531464ef2.json
+Organization,native local common remaining,note-companion,n-9a058af7fcc145,1,True,route,0,observations/organizers/r11-remaining-note-companion/n-9a058af7fcc145.json
+Organization,native local common remaining,note-companion,n-551d25f7213613,1,True,route,0,observations/organizers/r11-remaining-note-companion/n-551d25f7213613.json
+Organization,native local common remaining,note-companion,n-5c6cfc96bf9720,1,True,route,0,observations/organizers/r11-remaining-note-companion/n-5c6cfc96bf9720.json
+Organization,native local common remaining,note-companion,n-7e461b28769c0d,1,True,route,1,observations/organizers/r11-remaining-note-companion/n-7e461b28769c0d.json
+Organization,native local common remaining,note-companion,n-697b844cd728bd,1,True,route,0,observations/organizers/r11-remaining-note-companion/n-697b844cd728bd.json
+Organization,native local common remaining,note-companion,n-3360865cb207ef,1,True,route,0,observations/organizers/r11-remaining-note-companion/n-3360865cb207ef.json
+Organization,native local common remaining,note-companion,n-46f381c6c0b279,1,True,route,0,observations/organizers/r11-remaining-note-companion/n-46f381c6c0b279.json
+Organization,native local common remaining,note-companion,n-c2794471116e4d,1,True,route,0,observations/organizers/r11-remaining-note-companion/n-c2794471116e4d.json
+Organization,native local common remaining,note-companion,n-e69205fafe6634,1,True,route,0,observations/organizers/r11-remaining-note-companion/n-e69205fafe6634.json
+Organization,native local common remaining,note-companion,n-cdf8c8c80d691c,1,True,route,0,observations/organizers/r11-remaining-note-companion/n-cdf8c8c80d691c.json
+Organization,native local common remaining,note-companion,n-bb22e6b1b0f192,1,True,route,1,observations/organizers/r11-remaining-note-companion/n-bb22e6b1b0f192.json
+Organization,native local common remaining,note-companion,n-630a9aa28e5c73,1,True,route,1,observations/organizers/r11-remaining-note-companion/n-630a9aa28e5c73.json
+Organization,native local common remaining,note-companion,n-9cb9c245b5b326,1,True,route,0,observations/organizers/r11-remaining-note-companion/n-9cb9c245b5b326.json
+Organization,native local common remaining,note-companion,n-7236e266ed7647,1,True,route,1,observations/organizers/r11-remaining-note-companion/n-7236e266ed7647.json
+Organization,native local common remaining,inbox-curator,n-a8c08907760c24,1,True,route,0,observations/organizers/r11-remaining-inbox-curator/n-a8c08907760c24.json
+Organization,native local common remaining,inbox-curator,n-8d9b8c2c33a74a,1,True,route,0,observations/organizers/r11-remaining-inbox-curator/n-8d9b8c2c33a74a.json
+Organization,native local common remaining,inbox-curator,n-de67864349059c,1,True,route,0,observations/organizers/r11-remaining-inbox-curator/n-de67864349059c.json
+Organization,native local common remaining,inbox-curator,n-8964f85f758021,1,True,route,1,observations/organizers/r11-remaining-inbox-curator/n-8964f85f758021.json
+Organization,native local common remaining,inbox-curator,n-bad792c6da26e7,1,True,route,1,observations/organizers/r11-remaining-inbox-curator/n-bad792c6da26e7.json
+Organization,native local common remaining,inbox-curator,n-fb2e9b74ce7841,1,True,route,1,observations/organizers/r11-remaining-inbox-curator/n-fb2e9b74ce7841.json
+Organization,native local common remaining,inbox-curator,n-2f78e55d4ef0ba,1,True,route,0,observations/organizers/r11-remaining-inbox-curator/n-2f78e55d4ef0ba.json
+Organization,native local common remaining,inbox-curator,n-82f6615af1366f,1,True,route,0,observations/organizers/r11-remaining-inbox-curator/n-82f6615af1366f.json
+Organization,native local common remaining,inbox-curator,n-cd072f8d17802d,1,True,route,1,observations/organizers/r11-remaining-inbox-curator/n-cd072f8d17802d.json
+Organization,native local common remaining,inbox-curator,n-5047b4945ed26b,1,True,route,0,observations/organizers/r11-remaining-inbox-curator/n-5047b4945ed26b.json
+Organization,native local common remaining,inbox-curator,n-1412499a449a0f,1,True,route,1,observations/organizers/r11-remaining-inbox-curator/n-1412499a449a0f.json
+Organization,native local common remaining,inbox-curator,n-920c2187a643b3,1,True,route,0,observations/organizers/r11-remaining-inbox-curator/n-920c2187a643b3.json
+Organization,native local common remaining,inbox-curator,n-d86cb531464ef2,1,True,route,1,observations/organizers/r11-remaining-inbox-curator/n-d86cb531464ef2.json
+Organization,native local common remaining,inbox-curator,n-9a058af7fcc145,1,True,route,0,observations/organizers/r11-remaining-inbox-curator/n-9a058af7fcc145.json
+Organization,native local common remaining,inbox-curator,n-551d25f7213613,1,True,route,0,observations/organizers/r11-remaining-inbox-curator/n-551d25f7213613.json
+Organization,native local common remaining,inbox-curator,n-5c6cfc96bf9720,1,True,route,1,observations/organizers/r11-remaining-inbox-curator/n-5c6cfc96bf9720.json
+Organization,native local common remaining,inbox-curator,n-7e461b28769c0d,1,True,route,1,observations/organizers/r11-remaining-inbox-curator/n-7e461b28769c0d.json
+Organization,native local common remaining,inbox-curator,n-697b844cd728bd,1,True,route,0,observations/organizers/r11-remaining-inbox-curator/n-697b844cd728bd.json
+Organization,native local common remaining,inbox-curator,n-3360865cb207ef,1,True,route,1,observations/organizers/r11-remaining-inbox-curator/n-3360865cb207ef.json
+Organization,native local common remaining,inbox-curator,n-46f381c6c0b279,1,True,route,0,observations/organizers/r11-remaining-inbox-curator/n-46f381c6c0b279.json
+Organization,native local common remaining,inbox-curator,n-c2794471116e4d,1,True,route,1,observations/organizers/r11-remaining-inbox-curator/n-c2794471116e4d.json
+Organization,native local common remaining,inbox-curator,n-e69205fafe6634,1,True,route,0,observations/organizers/r11-remaining-inbox-curator/n-e69205fafe6634.json
+Organization,native local common remaining,inbox-curator,n-cdf8c8c80d691c,1,True,error,,observations/organizers/r11-remaining-inbox-curator/n-cdf8c8c80d691c.json
+Organization,native local common remaining,inbox-curator,n-bb22e6b1b0f192,1,True,route,1,observations/organizers/r11-remaining-inbox-curator/n-bb22e6b1b0f192.json
+Organization,native local common remaining,inbox-curator,n-630a9aa28e5c73,1,True,route,1,observations/organizers/r11-remaining-inbox-curator/n-630a9aa28e5c73.json
+Organization,native local common remaining,inbox-curator,n-9cb9c245b5b326,1,True,route,0,observations/organizers/r11-remaining-inbox-curator/n-9cb9c245b5b326.json
+Organization,native local common remaining,inbox-curator,n-7236e266ed7647,1,True,error,,observations/organizers/r11-remaining-inbox-curator/n-7236e266ed7647.json
+Organization,native local common remaining,clip-tidy,n-a8c08907760c24,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-a8c08907760c24.json
+Organization,native local common remaining,clip-tidy,n-8d9b8c2c33a74a,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-8d9b8c2c33a74a.json
+Organization,native local common remaining,clip-tidy,n-de67864349059c,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-de67864349059c.json
+Organization,native local common remaining,clip-tidy,n-8964f85f758021,1,True,route,0,observations/organizers/r11-remaining-clip-tidy/n-8964f85f758021.json
+Organization,native local common remaining,clip-tidy,n-bad792c6da26e7,1,True,route,1,observations/organizers/r11-remaining-clip-tidy/n-bad792c6da26e7.json
+Organization,native local common remaining,clip-tidy,n-fb2e9b74ce7841,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-fb2e9b74ce7841.json
+Organization,native local common remaining,clip-tidy,n-2f78e55d4ef0ba,1,True,route,1,observations/organizers/r11-remaining-clip-tidy/n-2f78e55d4ef0ba.json
+Organization,native local common remaining,clip-tidy,n-82f6615af1366f,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-82f6615af1366f.json
+Organization,native local common remaining,clip-tidy,n-cd072f8d17802d,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-cd072f8d17802d.json
+Organization,native local common remaining,clip-tidy,n-5047b4945ed26b,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-5047b4945ed26b.json
+Organization,native local common remaining,clip-tidy,n-1412499a449a0f,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-1412499a449a0f.json
+Organization,native local common remaining,clip-tidy,n-920c2187a643b3,1,True,route,1,observations/organizers/r11-remaining-clip-tidy/n-920c2187a643b3.json
+Organization,native local common remaining,clip-tidy,n-d86cb531464ef2,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-d86cb531464ef2.json
+Organization,native local common remaining,clip-tidy,n-9a058af7fcc145,1,True,route,1,observations/organizers/r11-remaining-clip-tidy/n-9a058af7fcc145.json
+Organization,native local common remaining,clip-tidy,n-551d25f7213613,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-551d25f7213613.json
+Organization,native local common remaining,clip-tidy,n-5c6cfc96bf9720,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-5c6cfc96bf9720.json
+Organization,native local common remaining,clip-tidy,n-7e461b28769c0d,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-7e461b28769c0d.json
+Organization,native local common remaining,clip-tidy,n-697b844cd728bd,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-697b844cd728bd.json
+Organization,native local common remaining,clip-tidy,n-3360865cb207ef,1,True,route,0,observations/organizers/r11-remaining-clip-tidy/n-3360865cb207ef.json
+Organization,native local common remaining,clip-tidy,n-46f381c6c0b279,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-46f381c6c0b279.json
+Organization,native local common remaining,clip-tidy,n-c2794471116e4d,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-c2794471116e4d.json
+Organization,native local common remaining,clip-tidy,n-e69205fafe6634,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-e69205fafe6634.json
+Organization,native local common remaining,clip-tidy,n-cdf8c8c80d691c,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-cdf8c8c80d691c.json
+Organization,native local common remaining,clip-tidy,n-bb22e6b1b0f192,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-bb22e6b1b0f192.json
+Organization,native local common remaining,clip-tidy,n-630a9aa28e5c73,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-630a9aa28e5c73.json
+Organization,native local common remaining,clip-tidy,n-9cb9c245b5b326,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-9cb9c245b5b326.json
+Organization,native local common remaining,clip-tidy,n-7236e266ed7647,1,True,error,0,observations/organizers/r11-remaining-clip-tidy/n-7236e266ed7647.json
+Organization,native local common remaining,opdoc,n-a8c08907760c24,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-a8c08907760c24.json
+Organization,native local common remaining,opdoc,n-8d9b8c2c33a74a,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-8d9b8c2c33a74a.json
+Organization,native local common remaining,opdoc,n-de67864349059c,1,True,error,0,observations/organizers/r11-remaining-opdoc/n-de67864349059c.json
+Organization,native local common remaining,opdoc,n-8964f85f758021,1,True,error,0,observations/organizers/r11-remaining-opdoc/n-8964f85f758021.json
+Organization,native local common remaining,opdoc,n-bad792c6da26e7,1,True,route,1,observations/organizers/r11-remaining-opdoc/n-bad792c6da26e7.json
+Organization,native local common remaining,opdoc,n-fb2e9b74ce7841,1,True,route,1,observations/organizers/r11-remaining-opdoc/n-fb2e9b74ce7841.json
+Organization,native local common remaining,opdoc,n-2f78e55d4ef0ba,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-2f78e55d4ef0ba.json
+Organization,native local common remaining,opdoc,n-82f6615af1366f,1,True,route,1,observations/organizers/r11-remaining-opdoc/n-82f6615af1366f.json
+Organization,native local common remaining,opdoc,n-cd072f8d17802d,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-cd072f8d17802d.json
+Organization,native local common remaining,opdoc,n-5047b4945ed26b,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-5047b4945ed26b.json
+Organization,native local common remaining,opdoc,n-1412499a449a0f,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-1412499a449a0f.json
+Organization,native local common remaining,opdoc,n-920c2187a643b3,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-920c2187a643b3.json
+Organization,native local common remaining,opdoc,n-d86cb531464ef2,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-d86cb531464ef2.json
+Organization,native local common remaining,opdoc,n-9a058af7fcc145,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-9a058af7fcc145.json
+Organization,native local common remaining,opdoc,n-551d25f7213613,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-551d25f7213613.json
+Organization,native local common remaining,opdoc,n-5c6cfc96bf9720,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-5c6cfc96bf9720.json
+Organization,native local common remaining,opdoc,n-7e461b28769c0d,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-7e461b28769c0d.json
+Organization,native local common remaining,opdoc,n-697b844cd728bd,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-697b844cd728bd.json
+Organization,native local common remaining,opdoc,n-3360865cb207ef,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-3360865cb207ef.json
+Organization,native local common remaining,opdoc,n-46f381c6c0b279,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-46f381c6c0b279.json
+Organization,native local common remaining,opdoc,n-c2794471116e4d,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-c2794471116e4d.json
+Organization,native local common remaining,opdoc,n-e69205fafe6634,1,True,route,1,observations/organizers/r11-remaining-opdoc/n-e69205fafe6634.json
+Organization,native local common remaining,opdoc,n-cdf8c8c80d691c,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-cdf8c8c80d691c.json
+Organization,native local common remaining,opdoc,n-bb22e6b1b0f192,1,True,route,1,observations/organizers/r11-remaining-opdoc/n-bb22e6b1b0f192.json
+Organization,native local common remaining,opdoc,n-630a9aa28e5c73,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-630a9aa28e5c73.json
+Organization,native local common remaining,opdoc,n-9cb9c245b5b326,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-9cb9c245b5b326.json
+Organization,native local common remaining,opdoc,n-7236e266ed7647,1,True,route,0,observations/organizers/r11-remaining-opdoc/n-7236e266ed7647.json
+Organization,native local common remaining,ai-organizer,n-a8c08907760c24,1,True,route,0,observations/organizers/r11-remaining-ai-organizer/n-a8c08907760c24.json
+Organization,native local common remaining,ai-organizer,n-8d9b8c2c33a74a,1,True,route,0,observations/organizers/r11-remaining-ai-organizer/n-8d9b8c2c33a74a.json
+Organization,native local common remaining,ai-organizer,n-de67864349059c,1,True,abstain,0,observations/organizers/r11-remaining-ai-organizer/n-de67864349059c.json
+Organization,native local common remaining,ai-organizer,n-8964f85f758021,1,True,abstain,0,observations/organizers/r11-remaining-ai-organizer/n-8964f85f758021.json
+Organization,native local common remaining,ai-organizer,n-bad792c6da26e7,1,True,error,0,observations/organizers/r11-remaining-ai-organizer/n-bad792c6da26e7.json
+Organization,native local common remaining,ai-organizer,n-fb2e9b74ce7841,1,True,error,0,observations/organizers/r11-remaining-ai-organizer/n-fb2e9b74ce7841.json
+Organization,native local common remaining,ai-organizer,n-2f78e55d4ef0ba,1,True,abstain,0,observations/organizers/r11-remaining-ai-organizer/n-2f78e55d4ef0ba.json
+Organization,native local common remaining,ai-organizer,n-82f6615af1366f,1,True,abstain,0,observations/organizers/r11-remaining-ai-organizer/n-82f6615af1366f.json
+Organization,native local common remaining,ai-organizer,n-cd072f8d17802d,1,True,error,0,observations/organizers/r11-remaining-ai-organizer/n-cd072f8d17802d.json
+Organization,native local common remaining,ai-organizer,n-5047b4945ed26b,1,True,error,0,observations/organizers/r11-remaining-ai-organizer/n-5047b4945ed26b.json
+Organization,native local common remaining,ai-organizer,n-1412499a449a0f,1,True,route,0,observations/organizers/r11-remaining-ai-organizer/n-1412499a449a0f.json
+Organization,native local common remaining,ai-organizer,n-920c2187a643b3,1,True,route,0,observations/organizers/r11-remaining-ai-organizer/n-920c2187a643b3.json
+Organization,native local common remaining,ai-organizer,n-d86cb531464ef2,1,True,error,0,observations/organizers/r11-remaining-ai-organizer/n-d86cb531464ef2.json
+Organization,native local common remaining,ai-organizer,n-9a058af7fcc145,1,True,error,0,observations/organizers/r11-remaining-ai-organizer/n-9a058af7fcc145.json
+Organization,native local common remaining,ai-organizer,n-551d25f7213613,1,True,abstain,0,observations/organizers/r11-remaining-ai-organizer/n-551d25f7213613.json
+Organization,native local common remaining,ai-organizer,n-5c6cfc96bf9720,1,True,abstain,0,observations/organizers/r11-remaining-ai-organizer/n-5c6cfc96bf9720.json
+Organization,native local common remaining,ai-organizer,n-7e461b28769c0d,1,True,abstain,0,observations/organizers/r11-remaining-ai-organizer/n-7e461b28769c0d.json
+Organization,native local common remaining,ai-organizer,n-697b844cd728bd,1,True,route,0,observations/organizers/r11-remaining-ai-organizer/n-697b844cd728bd.json
+Organization,native local common remaining,ai-organizer,n-3360865cb207ef,1,True,abstain,0,observations/organizers/r11-remaining-ai-organizer/n-3360865cb207ef.json
+Organization,native local common remaining,ai-organizer,n-46f381c6c0b279,1,True,error,0,observations/organizers/r11-remaining-ai-organizer/n-46f381c6c0b279.json
+Organization,native local common remaining,ai-organizer,n-c2794471116e4d,1,True,error,0,observations/organizers/r11-remaining-ai-organizer/n-c2794471116e4d.json
+Organization,native local common remaining,ai-organizer,n-e69205fafe6634,1,True,abstain,0,observations/organizers/r11-remaining-ai-organizer/n-e69205fafe6634.json
+Organization,native local common remaining,ai-organizer,n-cdf8c8c80d691c,1,True,error,0,observations/organizers/r11-remaining-ai-organizer/n-cdf8c8c80d691c.json
+Organization,native local common remaining,ai-organizer,n-bb22e6b1b0f192,1,True,error,0,observations/organizers/r11-remaining-ai-organizer/n-bb22e6b1b0f192.json
+Organization,native local common remaining,ai-organizer,n-630a9aa28e5c73,1,True,abstain,0,observations/organizers/r11-remaining-ai-organizer/n-630a9aa28e5c73.json
+Organization,native local common remaining,ai-organizer,n-9cb9c245b5b326,1,True,abstain,0,observations/organizers/r11-remaining-ai-organizer/n-9cb9c245b5b326.json
+Organization,native local common remaining,ai-organizer,n-7236e266ed7647,1,True,error,0,observations/organizers/r11-remaining-ai-organizer/n-7236e266ed7647.json
+Organization,matched cloud pilot,note-companion,n-65d1dc7e7a850f,1,True,observed,True,organization/cloud-native/pilot/note-companion/n-65d1dc7e7a850f.json
+Organization,matched cloud pilot,note-companion,n-d9edf50d827d8e,1,True,observed,True,organization/cloud-native/pilot/note-companion/n-d9edf50d827d8e.json
+Organization,matched cloud pilot,note-companion,n-d7da66be10f43d,1,True,observed,True,organization/cloud-native/pilot/note-companion/n-d7da66be10f43d.json
+Organization,matched cloud pilot,note-companion,n-a3c8cd88075628,1,True,observed,True,organization/cloud-native/pilot/note-companion/n-a3c8cd88075628.json
+Organization,matched cloud pilot,note-companion,n-3dfbafab4aaa0d,1,True,observed,True,organization/cloud-native/pilot/note-companion/n-3dfbafab4aaa0d.json
+Organization,matched cloud pilot,note-companion,n-83f9d4b1b6e640,1,True,observed,True,organization/cloud-native/pilot/note-companion/n-83f9d4b1b6e640.json
+Organization,matched cloud pilot,note-companion,n-970a289aa17679,1,True,observed,False,organization/cloud-native/pilot/note-companion/n-970a289aa17679.json
+Organization,matched cloud pilot,note-companion,n-92c09f93091361,1,True,observed,True,organization/cloud-native/pilot/note-companion/n-92c09f93091361.json
+Organization,matched cloud pilot,note-companion,n-7737c9e0ef90da,1,True,observed,True,organization/cloud-native/pilot/note-companion/n-7737c9e0ef90da.json
+Organization,matched cloud pilot,note-companion,n-85359f5119d448,1,True,observed,True,organization/cloud-native/pilot/note-companion/n-85359f5119d448.json
+Organization,matched cloud pilot,note-companion,n-8a0475f028a2ec,1,True,observed,False,organization/cloud-native/pilot/note-companion/n-8a0475f028a2ec.json
+Organization,matched cloud pilot,note-companion,n-6ba4c3729c8e9b,1,True,observed,True,organization/cloud-native/pilot/note-companion/n-6ba4c3729c8e9b.json
+Organization,matched cloud pilot,inbox-curator,n-65d1dc7e7a850f,1,True,observed,True,organization/cloud-native/pilot/inbox-curator/n-65d1dc7e7a850f.json
+Organization,matched cloud pilot,inbox-curator,n-d9edf50d827d8e,1,True,observed,True,organization/cloud-native/pilot/inbox-curator/n-d9edf50d827d8e.json
+Organization,matched cloud pilot,inbox-curator,n-d7da66be10f43d,1,True,observed,True,organization/cloud-native/pilot/inbox-curator/n-d7da66be10f43d.json
+Organization,matched cloud pilot,inbox-curator,n-a3c8cd88075628,1,True,observed,True,organization/cloud-native/pilot/inbox-curator/n-a3c8cd88075628.json
+Organization,matched cloud pilot,inbox-curator,n-3dfbafab4aaa0d,1,True,observed,True,organization/cloud-native/pilot/inbox-curator/n-3dfbafab4aaa0d.json
+Organization,matched cloud pilot,inbox-curator,n-83f9d4b1b6e640,1,True,observed,True,organization/cloud-native/pilot/inbox-curator/n-83f9d4b1b6e640.json
+Organization,matched cloud pilot,inbox-curator,n-970a289aa17679,1,True,observed,False,organization/cloud-native/pilot/inbox-curator/n-970a289aa17679.json
+Organization,matched cloud pilot,inbox-curator,n-92c09f93091361,1,True,observed,True,organization/cloud-native/pilot/inbox-curator/n-92c09f93091361.json
+Organization,matched cloud pilot,inbox-curator,n-7737c9e0ef90da,1,True,observed,True,organization/cloud-native/pilot/inbox-curator/n-7737c9e0ef90da.json
+Organization,matched cloud pilot,inbox-curator,n-85359f5119d448,1,True,observed,True,organization/cloud-native/pilot/inbox-curator/n-85359f5119d448.json
+Organization,matched cloud pilot,inbox-curator,n-8a0475f028a2ec,1,True,observed,False,organization/cloud-native/pilot/inbox-curator/n-8a0475f028a2ec.json
+Organization,matched cloud pilot,inbox-curator,n-6ba4c3729c8e9b,1,True,observed,True,organization/cloud-native/pilot/inbox-curator/n-6ba4c3729c8e9b.json
+Organization,matched cloud pilot,clip-tidy,n-65d1dc7e7a850f,1,True,error,False,organization/cloud-native/pilot/clip-tidy/n-65d1dc7e7a850f.json
+Organization,matched cloud pilot,clip-tidy,n-d9edf50d827d8e,1,True,observed,True,organization/cloud-native/pilot/clip-tidy/n-d9edf50d827d8e.json
+Organization,matched cloud pilot,clip-tidy,n-d7da66be10f43d,1,True,observed,True,organization/cloud-native/pilot/clip-tidy/n-d7da66be10f43d.json
+Organization,matched cloud pilot,clip-tidy,n-a3c8cd88075628,1,True,error,False,organization/cloud-native/pilot/clip-tidy/n-a3c8cd88075628.json
+Organization,matched cloud pilot,clip-tidy,n-3dfbafab4aaa0d,1,True,observed,True,organization/cloud-native/pilot/clip-tidy/n-3dfbafab4aaa0d.json
+Organization,matched cloud pilot,clip-tidy,n-83f9d4b1b6e640,1,True,error,False,organization/cloud-native/pilot/clip-tidy/n-83f9d4b1b6e640.json
+Organization,matched cloud pilot,clip-tidy,n-970a289aa17679,1,True,observed,True,organization/cloud-native/pilot/clip-tidy/n-970a289aa17679.json
+Organization,matched cloud pilot,clip-tidy,n-92c09f93091361,1,True,error,False,organization/cloud-native/pilot/clip-tidy/n-92c09f93091361.json
+Organization,matched cloud pilot,clip-tidy,n-7737c9e0ef90da,1,True,observed,True,organization/cloud-native/pilot/clip-tidy/n-7737c9e0ef90da.json
+Organization,matched cloud pilot,clip-tidy,n-85359f5119d448,1,True,observed,True,organization/cloud-native/pilot/clip-tidy/n-85359f5119d448.json
+Organization,matched cloud pilot,clip-tidy,n-8a0475f028a2ec,1,True,error,False,organization/cloud-native/pilot/clip-tidy/n-8a0475f028a2ec.json
+Organization,matched cloud pilot,clip-tidy,n-6ba4c3729c8e9b,1,True,observed,True,organization/cloud-native/pilot/clip-tidy/n-6ba4c3729c8e9b.json
+Organization,matched cloud extension,note-companion,n-a8c08907760c24,1,True,observed,True,organization/cloud-native/extension/note-companion/n-a8c08907760c24.json
+Organization,matched cloud extension,note-companion,n-8d9b8c2c33a74a,1,True,observed,False,organization/cloud-native/extension/note-companion/n-8d9b8c2c33a74a.json
+Organization,matched cloud extension,note-companion,n-de67864349059c,1,True,observed,True,organization/cloud-native/extension/note-companion/n-de67864349059c.json
+Organization,matched cloud extension,note-companion,n-8964f85f758021,1,True,observed,True,organization/cloud-native/extension/note-companion/n-8964f85f758021.json
+Organization,matched cloud extension,note-companion,n-bad792c6da26e7,1,True,observed,True,organization/cloud-native/extension/note-companion/n-bad792c6da26e7.json
+Organization,matched cloud extension,note-companion,n-fb2e9b74ce7841,1,True,observed,True,organization/cloud-native/extension/note-companion/n-fb2e9b74ce7841.json
+Organization,matched cloud extension,note-companion,n-2f78e55d4ef0ba,1,True,observed,True,organization/cloud-native/extension/note-companion/n-2f78e55d4ef0ba.json
+Organization,matched cloud extension,note-companion,n-82f6615af1366f,1,True,observed,True,organization/cloud-native/extension/note-companion/n-82f6615af1366f.json
+Organization,matched cloud extension,note-companion,n-cd072f8d17802d,1,True,observed,True,organization/cloud-native/extension/note-companion/n-cd072f8d17802d.json
+Organization,matched cloud extension,note-companion,n-5047b4945ed26b,1,True,observed,True,organization/cloud-native/extension/note-companion/n-5047b4945ed26b.json
+Organization,matched cloud extension,note-companion,n-1412499a449a0f,1,True,observed,False,organization/cloud-native/extension/note-companion/n-1412499a449a0f.json
+Organization,matched cloud extension,note-companion,n-920c2187a643b3,1,True,observed,True,organization/cloud-native/extension/note-companion/n-920c2187a643b3.json
+Organization,matched cloud extension,note-companion,n-d86cb531464ef2,1,False,unsent,False,organization/cloud-native-per-case.csv
+Organization,matched cloud extension,note-companion,n-9a058af7fcc145,1,True,observed,True,organization/cloud-native/extension/note-companion/n-9a058af7fcc145.json
+Organization,matched cloud extension,note-companion,n-551d25f7213613,1,True,observed,True,organization/cloud-native/extension/note-companion/n-551d25f7213613.json
+Organization,matched cloud extension,note-companion,n-5c6cfc96bf9720,1,True,observed,False,organization/cloud-native/extension/note-companion/n-5c6cfc96bf9720.json
+Organization,matched cloud extension,note-companion,n-7e461b28769c0d,1,True,observed,True,organization/cloud-native/extension/note-companion/n-7e461b28769c0d.json
+Organization,matched cloud extension,note-companion,n-697b844cd728bd,1,True,observed,True,organization/cloud-native/extension/note-companion/n-697b844cd728bd.json
+Organization,matched cloud extension,note-companion,n-3360865cb207ef,1,True,observed,False,organization/cloud-native/extension/note-companion/n-3360865cb207ef.json
+Organization,matched cloud extension,note-companion,n-46f381c6c0b279,1,True,observed,True,organization/cloud-native/extension/note-companion/n-46f381c6c0b279.json
+Organization,matched cloud extension,note-companion,n-c2794471116e4d,1,True,observed,True,organization/cloud-native/extension/note-companion/n-c2794471116e4d.json
+Organization,matched cloud extension,note-companion,n-e69205fafe6634,1,True,observed,True,organization/cloud-native/extension/note-companion/n-e69205fafe6634.json
+Organization,matched cloud extension,note-companion,n-cdf8c8c80d691c,1,True,observed,True,organization/cloud-native/extension/note-companion/n-cdf8c8c80d691c.json
+Organization,matched cloud extension,note-companion,n-bb22e6b1b0f192,1,True,observed,True,organization/cloud-native/extension/note-companion/n-bb22e6b1b0f192.json
+Organization,matched cloud extension,note-companion,n-630a9aa28e5c73,1,True,observed,False,organization/cloud-native/extension/note-companion/n-630a9aa28e5c73.json
+Organization,matched cloud extension,note-companion,n-9cb9c245b5b326,1,True,observed,True,organization/cloud-native/extension/note-companion/n-9cb9c245b5b326.json
+Organization,matched cloud extension,note-companion,n-7236e266ed7647,1,False,unsent,False,organization/cloud-native-per-case.csv
+Organization,matched cloud extension,inbox-curator,n-a8c08907760c24,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-a8c08907760c24.json
+Organization,matched cloud extension,inbox-curator,n-8d9b8c2c33a74a,1,True,observed,False,organization/cloud-native/extension/inbox-curator/n-8d9b8c2c33a74a.json
+Organization,matched cloud extension,inbox-curator,n-de67864349059c,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-de67864349059c.json
+Organization,matched cloud extension,inbox-curator,n-8964f85f758021,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-8964f85f758021.json
+Organization,matched cloud extension,inbox-curator,n-bad792c6da26e7,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-bad792c6da26e7.json
+Organization,matched cloud extension,inbox-curator,n-fb2e9b74ce7841,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-fb2e9b74ce7841.json
+Organization,matched cloud extension,inbox-curator,n-2f78e55d4ef0ba,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-2f78e55d4ef0ba.json
+Organization,matched cloud extension,inbox-curator,n-82f6615af1366f,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-82f6615af1366f.json
+Organization,matched cloud extension,inbox-curator,n-cd072f8d17802d,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-cd072f8d17802d.json
+Organization,matched cloud extension,inbox-curator,n-5047b4945ed26b,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-5047b4945ed26b.json
+Organization,matched cloud extension,inbox-curator,n-1412499a449a0f,1,True,observed,False,organization/cloud-native/extension/inbox-curator/n-1412499a449a0f.json
+Organization,matched cloud extension,inbox-curator,n-920c2187a643b3,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-920c2187a643b3.json
+Organization,matched cloud extension,inbox-curator,n-d86cb531464ef2,1,False,unsent,,organization/cloud-native-per-case.csv
+Organization,matched cloud extension,inbox-curator,n-9a058af7fcc145,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-9a058af7fcc145.json
+Organization,matched cloud extension,inbox-curator,n-551d25f7213613,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-551d25f7213613.json
+Organization,matched cloud extension,inbox-curator,n-5c6cfc96bf9720,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-5c6cfc96bf9720.json
+Organization,matched cloud extension,inbox-curator,n-7e461b28769c0d,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-7e461b28769c0d.json
+Organization,matched cloud extension,inbox-curator,n-697b844cd728bd,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-697b844cd728bd.json
+Organization,matched cloud extension,inbox-curator,n-3360865cb207ef,1,True,observed,False,organization/cloud-native/extension/inbox-curator/n-3360865cb207ef.json
+Organization,matched cloud extension,inbox-curator,n-46f381c6c0b279,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-46f381c6c0b279.json
+Organization,matched cloud extension,inbox-curator,n-c2794471116e4d,1,True,observed,False,organization/cloud-native/extension/inbox-curator/n-c2794471116e4d.json
+Organization,matched cloud extension,inbox-curator,n-e69205fafe6634,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-e69205fafe6634.json
+Organization,matched cloud extension,inbox-curator,n-cdf8c8c80d691c,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-cdf8c8c80d691c.json
+Organization,matched cloud extension,inbox-curator,n-bb22e6b1b0f192,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-bb22e6b1b0f192.json
+Organization,matched cloud extension,inbox-curator,n-630a9aa28e5c73,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-630a9aa28e5c73.json
+Organization,matched cloud extension,inbox-curator,n-9cb9c245b5b326,1,True,observed,True,organization/cloud-native/extension/inbox-curator/n-9cb9c245b5b326.json
+Organization,matched cloud extension,inbox-curator,n-7236e266ed7647,1,False,unsent,,organization/cloud-native-per-case.csv
+Organization,matched cloud extension,clip-tidy,n-a8c08907760c24,1,True,observed,True,organization/cloud-native/extension/clip-tidy/n-a8c08907760c24.json
+Organization,matched cloud extension,clip-tidy,n-8d9b8c2c33a74a,1,True,observed,True,organization/cloud-native/extension/clip-tidy/n-8d9b8c2c33a74a.json
+Organization,matched cloud extension,clip-tidy,n-de67864349059c,1,True,observed,True,organization/cloud-native/extension/clip-tidy/n-de67864349059c.json
+Organization,matched cloud extension,clip-tidy,n-8964f85f758021,1,True,observed,True,organization/cloud-native/extension/clip-tidy/n-8964f85f758021.json
+Organization,matched cloud extension,clip-tidy,n-bad792c6da26e7,1,True,observed,True,organization/cloud-native/extension/clip-tidy/n-bad792c6da26e7.json
+Organization,matched cloud extension,clip-tidy,n-fb2e9b74ce7841,1,True,observed,True,organization/cloud-native/extension/clip-tidy/n-fb2e9b74ce7841.json
+Organization,matched cloud extension,clip-tidy,n-2f78e55d4ef0ba,1,True,observed,True,organization/cloud-native/extension/clip-tidy/n-2f78e55d4ef0ba.json
+Organization,matched cloud extension,clip-tidy,n-82f6615af1366f,1,True,observed,True,organization/cloud-native/extension/clip-tidy/n-82f6615af1366f.json
+Organization,matched cloud extension,clip-tidy,n-cd072f8d17802d,1,True,observed,True,organization/cloud-native/extension/clip-tidy/n-cd072f8d17802d.json
+Organization,matched cloud extension,clip-tidy,n-5047b4945ed26b,1,True,observed,True,organization/cloud-native/extension/clip-tidy/n-5047b4945ed26b.json
+Organization,matched cloud extension,clip-tidy,n-1412499a449a0f,1,True,observed,True,organization/cloud-native/extension/clip-tidy/n-1412499a449a0f.json
+Organization,matched cloud extension,clip-tidy,n-920c2187a643b3,1,True,error,False,organization/cloud-native/extension/clip-tidy/n-920c2187a643b3.json
+Organization,matched cloud extension,clip-tidy,n-d86cb531464ef2,1,False,unsent,False,organization/cloud-native-per-case.csv
+Organization,matched cloud extension,clip-tidy,n-9a058af7fcc145,1,True,error,False,organization/cloud-native/extension/clip-tidy/n-9a058af7fcc145.json
+Organization,matched cloud extension,clip-tidy,n-551d25f7213613,1,True,observed,True,organization/cloud-native/extension/clip-tidy/n-551d25f7213613.json
+Organization,matched cloud extension,clip-tidy,n-5c6cfc96bf9720,1,True,observed,True,organization/cloud-native/extension/clip-tidy/n-5c6cfc96bf9720.json
+Organization,matched cloud extension,clip-tidy,n-7e461b28769c0d,1,True,observed,True,organization/cloud-native/extension/clip-tidy/n-7e461b28769c0d.json
+Organization,matched cloud extension,clip-tidy,n-697b844cd728bd,1,True,observed,True,organization/cloud-native/extension/clip-tidy/n-697b844cd728bd.json
+Organization,matched cloud extension,clip-tidy,n-3360865cb207ef,1,True,observed,True,organization/cloud-native/extension/clip-tidy/n-3360865cb207ef.json
+Organization,matched cloud extension,clip-tidy,n-46f381c6c0b279,1,True,observed,True,organization/cloud-native/extension/clip-tidy/n-46f381c6c0b279.json
+Organization,matched cloud extension,clip-tidy,n-c2794471116e4d,1,True,error,False,organization/cloud-native/extension/clip-tidy/n-c2794471116e4d.json
+Organization,matched cloud extension,clip-tidy,n-e69205fafe6634,1,True,error,False,organization/cloud-native/extension/clip-tidy/n-e69205fafe6634.json
+Organization,matched cloud extension,clip-tidy,n-cdf8c8c80d691c,1,True,error,False,organization/cloud-native/extension/clip-tidy/n-cdf8c8c80d691c.json
+Organization,matched cloud extension,clip-tidy,n-bb22e6b1b0f192,1,True,observed,True,organization/cloud-native/extension/clip-tidy/n-bb22e6b1b0f192.json
+Organization,matched cloud extension,clip-tidy,n-630a9aa28e5c73,1,True,error,False,organization/cloud-native/extension/clip-tidy/n-630a9aa28e5c73.json
+Organization,matched cloud extension,clip-tidy,n-9cb9c245b5b326,1,True,observed,True,organization/cloud-native/extension/clip-tidy/n-9cb9c245b5b326.json
+Organization,matched cloud extension,clip-tidy,n-7236e266ed7647,1,False,unsent,False,organization/cloud-native-per-case.csv
+Organization,matched cloud pilot,Veynrel,n-65d1dc7e7a850f,1,True,classified,True,organization/veynrel-native-per-case.json
+Organization,matched cloud pilot,Veynrel,n-85359f5119d448,1,True,classified,True,organization/veynrel-native-per-case.json
+Organization,matched cloud pilot,Veynrel,n-83f9d4b1b6e640,1,True,classified,True,organization/veynrel-native-per-case.json
+Organization,matched cloud pilot,Veynrel,n-d9edf50d827d8e,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud pilot,Veynrel,n-3dfbafab4aaa0d,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud pilot,Veynrel,n-6ba4c3729c8e9b,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud pilot,Veynrel,n-a3c8cd88075628,1,True,ambiguous,False,organization/veynrel-native-per-case.json
+Organization,matched cloud pilot,Veynrel,n-970a289aa17679,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud pilot,Veynrel,n-92c09f93091361,1,True,classified,True,organization/veynrel-native-per-case.json
+Organization,matched cloud pilot,Veynrel,n-8a0475f028a2ec,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud pilot,Veynrel,n-7737c9e0ef90da,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud pilot,Veynrel,n-d7da66be10f43d,1,True,classified,True,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-46f381c6c0b279,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-630a9aa28e5c73,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-cdf8c8c80d691c,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-fb2e9b74ce7841,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-cd072f8d17802d,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-1412499a449a0f,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-7e461b28769c0d,1,True,ambiguous,False,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-bb22e6b1b0f192,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-3360865cb207ef,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-82f6615af1366f,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-5047b4945ed26b,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-697b844cd728bd,1,True,classified,True,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-920c2187a643b3,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-5c6cfc96bf9720,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-8964f85f758021,1,True,classified,True,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-8d9b8c2c33a74a,1,True,classified,True,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-9cb9c245b5b326,1,True,classified,True,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-bad792c6da26e7,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-a8c08907760c24,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-2f78e55d4ef0ba,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-e69205fafe6634,1,True,classified,True,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-c2794471116e4d,1,True,classified,True,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-551d25f7213613,1,True,unclassified,False,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-9a058af7fcc145,1,True,classified,True,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-de67864349059c,1,True,classified,True,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-7236e266ed7647,1,False,,,organization/veynrel-native-per-case.json
+Organization,matched cloud extension,Veynrel,n-d86cb531464ef2,1,False,,,organization/veynrel-native-per-case.json
+Organization,prelabelled rules,Advanced Note Mover,n-83f9d4b1b6e640,1,1,moved,True,organization/prelabelled-mover.json
+Organization,prelabelled rules,Advanced Note Mover,n-56ff5c9096497b,1,1,moved,True,organization/prelabelled-mover.json
+Organization,prelabelled rules,Advanced Note Mover,n-0d855d60aab744,1,1,moved,True,organization/prelabelled-mover.json
+Organization,prelabelled rules,Advanced Note Mover,n-8600ca902d4262,1,1,moved,True,organization/prelabelled-mover.json
+Organization,prelabelled rules,Advanced Note Mover,n-828a07f217ddb8,1,1,moved,True,organization/prelabelled-mover.json
+Organization,prelabelled rules,Advanced Note Mover,n-08900fa9c2a7a4,1,1,moved,True,organization/prelabelled-mover.json
+Organization,prelabelled rules,Advanced Note Mover,n-d86cb531464ef2,1,1,moved,True,organization/prelabelled-mover.json
+Organization,prelabelled rules,Advanced Note Mover,n-7236e266ed7647,1,1,moved,True,organization/prelabelled-mover.json
+Retrieval,query,lexical-warm-complete,Q001,1,True,paraphrase,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q002,1,True,cross-language,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q003,1,True,exact/entity,1.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q004,1,True,unanswerable,False,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q005,1,True,paraphrase,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q006,1,True,cross-language,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q007,1,True,exact/entity,1.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q008,1,True,unanswerable,False,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q009,1,True,paraphrase,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q010,1,True,cross-language,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q011,1,True,exact/entity,1.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q012,1,True,unanswerable,False,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q013,1,True,paraphrase,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q014,1,True,cross-language,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q015,1,True,exact/entity,1.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q016,1,True,unanswerable,False,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q017,1,True,paraphrase,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q018,1,True,cross-language,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q019,1,True,exact/entity,1.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q020,1,True,unanswerable,False,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q021,1,True,paraphrase,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q022,1,True,cross-language,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q023,1,True,exact/entity,1.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q024,1,True,unanswerable,False,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q025,1,True,paraphrase,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q026,1,True,cross-language,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q027,1,True,exact/entity,0.6309297535714574,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q028,1,True,unanswerable,False,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q029,1,True,paraphrase,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q030,1,True,cross-language,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q031,1,True,exact/entity,1.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q032,1,True,unanswerable,False,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q033,1,True,paraphrase,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q034,1,True,cross-language,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q035,1,True,exact/entity,1.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q036,1,True,unanswerable,False,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q037,1,True,paraphrase,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q038,1,True,cross-language,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q039,1,True,exact/entity,1.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q040,1,True,unanswerable,False,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q041,1,True,paraphrase,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q042,1,True,cross-language,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q043,1,True,exact/entity,1.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q044,1,True,unanswerable,False,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q045,1,True,paraphrase,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q046,1,True,cross-language,0.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q047,1,True,exact/entity,1.0,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,lexical-warm-complete,Q048,1,True,unanswerable,False,retrieval/lexical-warm-complete/per-query.json
+Retrieval,query,veynrel-control,Q001,1,True,paraphrase,0.8262346571285599,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q002,1,True,cross-language,0.0,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q003,1,True,exact/entity,1.0,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q004,1,True,unanswerable,True,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q005,1,True,paraphrase,0.91311732856428,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q006,1,True,cross-language,0.9058464496821221,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q007,1,True,exact/entity,1.0,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q008,1,True,unanswerable,True,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q009,1,True,paraphrase,0.52129602861432,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q010,1,True,cross-language,0.631251450669265,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q011,1,True,exact/entity,1.0,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q012,1,True,unanswerable,True,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q013,1,True,paraphrase,0.8262346571285599,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q014,1,True,cross-language,1.0,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q015,1,True,exact/entity,0.3154648767857287,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q016,1,True,unanswerable,True,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q017,1,True,paraphrase,0.0,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q018,1,True,cross-language,0.6278397607958708,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q019,1,True,exact/entity,1.0,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q020,1,True,unanswerable,True,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q021,1,True,paraphrase,0.8262346571285599,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q022,1,True,cross-language,0.8262346571285599,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q023,1,True,exact/entity,0.0,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q024,1,True,unanswerable,True,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q025,1,True,paraphrase,1.0,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q026,1,True,cross-language,0.41311732856427996,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q027,1,True,exact/entity,0.0,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q028,1,True,unanswerable,True,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q029,1,True,paraphrase,0.52129602861432,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q030,1,True,cross-language,0.52129602861432,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q031,1,True,exact/entity,0.0,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q032,1,True,unanswerable,True,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q033,1,True,paraphrase,1.0,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q034,1,True,cross-language,1.0,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q035,1,True,exact/entity,1.0,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q036,1,True,unanswerable,True,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q037,1,True,paraphrase,0.3550233449297489,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q038,1,True,cross-language,0.3196311965446524,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q039,1,True,exact/entity,0.4306765580733931,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q040,1,True,unanswerable,True,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q041,1,True,paraphrase,1.0,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q042,1,True,cross-language,0.5196610607458307,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q043,1,True,exact/entity,0.6309297535714574,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q044,1,True,unanswerable,True,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q045,1,True,paraphrase,1.0,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q046,1,True,cross-language,0.7967075809905066,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q047,1,True,exact/entity,1.0,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-control,Q048,1,True,unanswerable,True,retrieval/veynrel-control/per-query.json
+Retrieval,query,veynrel-final,Q001,1,True,paraphrase,0.8262346571285599,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q002,1,True,cross-language,0.0,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q003,1,True,exact/entity,1.0,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q004,1,True,unanswerable,True,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q005,1,True,paraphrase,0.91311732856428,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q006,1,True,cross-language,0.9058464496821221,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q007,1,True,exact/entity,1.0,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q008,1,True,unanswerable,True,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q009,1,True,paraphrase,0.52129602861432,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q010,1,True,cross-language,0.631251450669265,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q011,1,True,exact/entity,1.0,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q012,1,True,unanswerable,True,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q013,1,True,paraphrase,0.8262346571285599,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q014,1,True,cross-language,1.0,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q015,1,True,exact/entity,0.3154648767857287,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q016,1,True,unanswerable,True,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q017,1,True,paraphrase,0.0,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q018,1,True,cross-language,0.6278397607958708,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q019,1,True,exact/entity,1.0,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q020,1,True,unanswerable,True,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q021,1,True,paraphrase,0.8262346571285599,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q022,1,True,cross-language,0.8262346571285599,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q023,1,True,exact/entity,0.0,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q024,1,True,unanswerable,True,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q025,1,True,paraphrase,1.0,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q026,1,True,cross-language,0.41311732856427996,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q027,1,True,exact/entity,0.0,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q028,1,True,unanswerable,True,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q029,1,True,paraphrase,0.52129602861432,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q030,1,True,cross-language,0.52129602861432,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q031,1,True,exact/entity,0.0,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q032,1,True,unanswerable,True,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q033,1,True,paraphrase,1.0,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q034,1,True,cross-language,1.0,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q035,1,True,exact/entity,1.0,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q036,1,True,unanswerable,True,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q037,1,True,paraphrase,0.3550233449297489,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q038,1,True,cross-language,0.3196311965446524,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q039,1,True,exact/entity,0.4306765580733931,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q040,1,True,unanswerable,True,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q041,1,True,paraphrase,1.0,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q042,1,True,cross-language,0.5196610607458307,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q043,1,True,exact/entity,0.6309297535714574,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q044,1,True,unanswerable,True,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q045,1,True,paraphrase,1.0,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q046,1,True,cross-language,0.7967075809905066,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q047,1,True,exact/entity,1.0,retrieval/veynrel-final/per-query.json
+Retrieval,query,veynrel-final,Q048,1,True,unanswerable,True,retrieval/veynrel-final/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q001,1,True,paraphrase,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q002,1,True,cross-language,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q003,1,True,exact/entity,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q004,1,True,unanswerable,True,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q005,1,True,paraphrase,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q006,1,True,cross-language,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q007,1,True,exact/entity,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q008,1,True,unanswerable,True,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q009,1,True,paraphrase,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q010,1,True,cross-language,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q011,1,True,exact/entity,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q012,1,True,unanswerable,True,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q013,1,True,paraphrase,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q014,1,True,cross-language,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q015,1,True,exact/entity,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q016,1,True,unanswerable,True,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q017,1,True,paraphrase,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q018,1,True,cross-language,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q019,1,True,exact/entity,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q020,1,True,unanswerable,True,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q021,1,True,paraphrase,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q022,1,True,cross-language,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q023,1,True,exact/entity,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q024,1,True,unanswerable,True,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q025,1,True,paraphrase,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q026,1,True,cross-language,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q027,1,True,exact/entity,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q028,1,True,unanswerable,True,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q029,1,True,paraphrase,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q030,1,True,cross-language,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q031,1,True,exact/entity,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q032,1,True,unanswerable,True,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q033,1,True,paraphrase,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q034,1,True,cross-language,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q035,1,True,exact/entity,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q036,1,True,unanswerable,True,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q037,1,True,paraphrase,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q038,1,True,cross-language,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q039,1,True,exact/entity,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q040,1,True,unanswerable,True,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q041,1,True,paraphrase,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q042,1,True,cross-language,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q043,1,True,exact/entity,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q044,1,True,unanswerable,True,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q045,1,True,paraphrase,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q046,1,True,cross-language,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q047,1,True,exact/entity,0.0,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-note-level,Q048,1,True,unanswerable,True,retrieval/smart-lookup-models-note-level/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q001,1,True,paraphrase,0.6590018048024133,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q002,1,True,cross-language,0.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q003,1,True,exact/entity,1.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q004,1,True,unanswerable,True,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q005,1,True,paraphrase,0.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q006,1,True,cross-language,0.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q007,1,True,exact/entity,0.6309297535714574,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q008,1,True,unanswerable,True,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q009,1,True,paraphrase,0.5112209029332552,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q010,1,True,cross-language,0.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q011,1,True,exact/entity,1.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q012,1,True,unanswerable,True,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q013,1,True,paraphrase,0.41311732856427996,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q014,1,True,cross-language,0.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q015,1,True,exact/entity,1.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q016,1,True,unanswerable,True,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q017,1,True,paraphrase,0.4387470367106921,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q018,1,True,cross-language,0.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q019,1,True,exact/entity,1.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q020,1,True,unanswerable,True,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q021,1,True,paraphrase,0.35583989829307827,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q022,1,True,cross-language,0.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q023,1,True,exact/entity,0.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q024,1,True,unanswerable,True,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q025,1,True,paraphrase,0.9639404333166532,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q026,1,True,cross-language,0.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q027,1,True,exact/entity,1.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q028,1,True,unanswerable,True,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q029,1,True,paraphrase,0.35583989829307827,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q030,1,True,cross-language,0.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q031,1,True,exact/entity,1.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q032,1,True,unanswerable,True,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q033,1,True,paraphrase,1.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q034,1,True,cross-language,0.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q035,1,True,exact/entity,1.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q036,1,True,unanswerable,True,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q037,1,True,paraphrase,0.35583989829307827,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q038,1,True,cross-language,0.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q039,1,True,exact/entity,0.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q040,1,True,unanswerable,True,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q041,1,True,paraphrase,0.9639404333166532,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q042,1,True,cross-language,0.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q043,1,True,exact/entity,1.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q044,1,True,unanswerable,True,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q045,1,True,paraphrase,1.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q046,1,True,cross-language,0.0,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q047,1,True,exact/entity,0.6309297535714574,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,smart-lookup-models-short-notes,Q048,1,True,unanswerable,True,retrieval/smart-lookup-models-short-notes/per-query.json
+Retrieval,query,rerank,Q001,1,True,paraphrase,0.8262346571285599,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q002,1,True,cross-language,0.0,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q003,1,True,exact/entity,1.0,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q004,1,True,unanswerable,True,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q005,1,True,paraphrase,0.60817870005004,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q006,1,True,cross-language,0.9243382314975351,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q007,1,True,exact/entity,1.0,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q008,1,True,unanswerable,True,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q009,1,True,paraphrase,0.41311732856427996,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q010,1,True,cross-language,1.0,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q011,1,True,exact/entity,1.0,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q012,1,True,unanswerable,True,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q013,1,True,paraphrase,0.8262346571285599,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q014,1,True,cross-language,0.58688267143572,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q015,1,True,exact/entity,1.0,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q016,1,True,unanswerable,True,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q017,1,True,paraphrase,0.0,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q018,1,True,cross-language,0.9639404333166532,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q019,1,True,exact/entity,1.0,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q020,1,True,unanswerable,True,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q021,1,True,paraphrase,0.8262346571285599,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q022,1,True,cross-language,0.8262346571285599,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q023,1,True,exact/entity,0.0,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q024,1,True,unanswerable,True,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q025,1,True,paraphrase,0.9639404333166532,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q026,1,True,cross-language,0.8262346571285599,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q027,1,True,exact/entity,0.0,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q028,1,True,unanswerable,True,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q029,1,True,paraphrase,0.8262346571285599,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q030,1,True,cross-language,0.8262346571285599,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q031,1,True,exact/entity,0.0,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q032,1,True,unanswerable,True,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q033,1,True,paraphrase,0.9180385079206221,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q034,1,True,cross-language,0.944847956559586,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q035,1,True,exact/entity,1.0,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q036,1,True,unanswerable,True,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q037,1,True,paraphrase,0.9327783893101107,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q038,1,True,cross-language,0.41311732856427996,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q039,1,True,exact/entity,1.0,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q040,1,True,unanswerable,True,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q041,1,True,paraphrase,0.9180385079206221,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q042,1,True,cross-language,0.5049211793563422,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q043,1,True,exact/entity,1.0,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q044,1,True,unanswerable,True,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q045,1,True,paraphrase,0.9639404333166532,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q046,1,True,cross-language,0.9639404333166532,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q047,1,True,exact/entity,1.0,retrieval/rerank/per-query.json
+Retrieval,query,rerank,Q048,1,True,unanswerable,True,retrieval/rerank/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q001,1,True,paraphrase,0.9639404333166532,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q002,1,True,cross-language,0.52129602861432,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q003,1,True,exact/entity,1.0,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q004,1,True,unanswerable,True,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q005,1,True,paraphrase,0.8262346571285599,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q006,1,True,cross-language,0.52129602861432,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q007,1,True,exact/entity,1.0,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q008,1,True,unanswerable,True,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q009,1,True,paraphrase,0.8262346571285599,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q010,1,True,cross-language,0.944847956559586,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q011,1,True,exact/entity,1.0,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q012,1,True,unanswerable,True,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q013,1,True,paraphrase,0.9243382314975351,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q014,1,True,cross-language,0.6885288809404666,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q015,1,True,exact/entity,1.0,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q016,1,True,unanswerable,True,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q017,1,True,paraphrase,0.52129602861432,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q018,1,True,cross-language,0.4623836304746291,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q019,1,True,exact/entity,1.0,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q020,1,True,unanswerable,True,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q021,1,True,paraphrase,0.8262346571285599,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q022,1,True,cross-language,0.41311732856427996,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q023,1,True,exact/entity,1.0,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q024,1,True,unanswerable,True,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q025,1,True,paraphrase,1.0,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q026,1,True,cross-language,0.8262346571285599,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q027,1,True,exact/entity,1.0,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q028,1,True,unanswerable,True,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q029,1,True,paraphrase,0.6590018048024133,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q030,1,True,cross-language,0.6193996029832952,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q031,1,True,exact/entity,1.0,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q032,1,True,unanswerable,True,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q033,1,True,paraphrase,0.6885288809404666,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q034,1,True,cross-language,0.6278397607958708,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q035,1,True,exact/entity,1.0,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q036,1,True,unanswerable,True,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q037,1,True,paraphrase,0.6590018048024133,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q038,1,True,cross-language,0.35583989829307827,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q039,1,True,exact/entity,1.0,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q040,1,True,unanswerable,True,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q041,1,True,paraphrase,0.944847956559586,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q042,1,True,cross-language,0.52129602861432,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q043,1,True,exact/entity,1.0,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q044,1,True,unanswerable,True,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q045,1,True,paraphrase,1.0,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q046,1,True,cross-language,0.6278397607958708,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q047,1,True,exact/entity,1.0,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,query,copilot-miyo-index-complete,Q048,1,True,unanswerable,True,retrieval/copilot-miyo-index-complete/per-query.json
+Retrieval,related pairs,ai-knowledge-hub-related-r10,N3137.md,1,1,4,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r10,N3075.md,1,1,3,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r10,N3634.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r10,N4099.md,1,1,4,False,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r10,N4385.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r10,N4504.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r10,N1658.md,1,1,2,False,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r10,N5053.md,1,1,6,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r10,N4612.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r10,N5944.md,1,1,3,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r10,N9056.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r10,N8317.md,1,1,3,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r11,N3137.md,1,1,4,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r11,N3075.md,1,1,3,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r11,N3634.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r11,N4099.md,1,1,4,False,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r11,N4385.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r11,N4504.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r11,N1658.md,1,1,2,False,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r11,N5053.md,1,1,6,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r11,N4612.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r11,N5944.md,1,1,3,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r11,N9056.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-r11,N8317.md,1,1,3,True,retrieval/related-per-case.csv
+Retrieval,related pairs,copilot-miyo-connected-full,N3137.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,copilot-miyo-connected-full,N3075.md,1,1,3,False,retrieval/related-per-case.csv
+Retrieval,related pairs,copilot-miyo-connected-full,N3634.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,copilot-miyo-connected-full,N4099.md,1,1,2,False,retrieval/related-per-case.csv
+Retrieval,related pairs,copilot-miyo-connected-full,N4385.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,copilot-miyo-connected-full,N4504.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,copilot-miyo-connected-full,N1658.md,1,1,2,False,retrieval/related-per-case.csv
+Retrieval,related pairs,copilot-miyo-connected-full,N5053.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,copilot-miyo-connected-full,N4612.md,1,1,5,False,retrieval/related-per-case.csv
+Retrieval,related pairs,copilot-miyo-connected-full,N5944.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,copilot-miyo-connected-full,N9056.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,copilot-miyo-connected-full,N8317.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-stock,N3137.md,1,1,,False,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-stock,N3075.md,1,1,,False,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-stock,N3634.md,1,1,,False,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-stock,N4099.md,1,1,,False,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-stock,N4385.md,1,1,,False,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-stock,N4504.md,1,1,,False,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-stock,N1658.md,1,1,,False,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-stock,N5053.md,1,1,,False,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-stock,N4612.md,1,1,,False,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-stock,N5944.md,1,1,,False,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-stock,N9056.md,1,1,,False,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-stock,N8317.md,1,1,,False,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-short-notes,N3137.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-short-notes,N3075.md,1,1,,False,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-short-notes,N3634.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-short-notes,N4099.md,1,1,,False,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-short-notes,N4385.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-short-notes,N4504.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-short-notes,N1658.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-short-notes,N5053.md,1,1,,False,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-short-notes,N4612.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-short-notes,N5944.md,1,1,,False,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-short-notes,N9056.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,smart-connections-models-related-view-short-notes,N8317.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-final,N3137.md,1,1,4,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-final,N3075.md,1,1,3,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-final,N3634.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-final,N4099.md,1,1,4,False,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-final,N4385.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-final,N4504.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-final,N1658.md,1,1,2,False,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-final,N5053.md,1,1,6,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-final,N4612.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-final,N5944.md,1,1,3,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-final,N9056.md,1,1,1,True,retrieval/related-per-case.csv
+Retrieval,related pairs,ai-knowledge-hub-related-final,N8317.md,1,1,3,True,retrieval/related-per-case.csv
+Recall,generation,Veynrel,F017,1,1,2,2,recall/generation/sources.json
+Recall,generation,Veynrel,F020,1,1,3,3,recall/generation/sources.json
+Recall,generation,Veynrel,F010,1,1,2,2,recall/generation/sources.json
+Recall,generation,Veynrel,F008,1,1,2,2,recall/generation/sources.json
+Recall,generation,Veynrel,F001,1,1,2,0,recall/generation/sources.json
+Recall,generation,Veynrel,F003,1,1,3,3,recall/generation/sources.json
+Recall,generation,Veynrel,F022,1,1,2,2,recall/generation/sources.json
+Recall,generation,Veynrel,F013,1,1,3,3,recall/generation/sources.json
+Recall,generation,Veynrel,F021,1,1,2,2,recall/generation/sources.json
+Recall,generation,Veynrel,F019,1,1,0,0,recall/generation/sources.json
+Recall,generation,Veynrel,F011,1,1,2,2,recall/generation/sources.json
+Recall,generation,Veynrel,F006,1,1,2,2,recall/generation/sources.json
+Recall,generation,Veynrel,F016,1,1,2,2,recall/generation/sources.json
+Recall,generation,Veynrel,F014,1,1,2,1,recall/generation/sources.json
+Recall,generation,Veynrel,F002,1,1,2,2,recall/generation/sources.json
+Recall,generation,Veynrel,F023,1,1,1,1,recall/generation/sources.json
+Recall,generation,Veynrel,F015,1,1,2,2,recall/generation/sources.json
+Recall,generation,Veynrel,F005,1,1,2,2,recall/generation/sources.json
+Recall,generation,Veynrel,F012,1,1,2,2,recall/generation/sources.json
+Recall,generation,Veynrel,F007,1,1,3,3,recall/generation/sources.json
+Recall,generation,Veynrel,F004,1,1,2,2,recall/generation/sources.json
+Recall,generation,Veynrel,F024,1,1,2,2,recall/generation/sources.json
+Recall,generation,Veynrel,F009,1,1,1,0,recall/generation/sources.json
+Recall,generation,Veynrel,F018,1,1,3,3,recall/generation/sources.json

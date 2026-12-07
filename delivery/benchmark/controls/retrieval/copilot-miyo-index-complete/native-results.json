@@ -1,0 +1,2642 @@
+[
+  {
+    "id": "Q001",
+    "results": [
+      {
+        "path": "R11/N3137.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAfter fitting cork feet to the museum drawer, the shell beads stopped creeping forward when the gallery door slammed. Wax under the old feet had made the runners slip."
+      },
+      {
+        "path": "R11/N7299.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA carpenter rehung the parish door on two new hinges. Purple paint remained under the brass plate."
+      },
+      {
+        "path": "R11/N7847.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe museum technician kept the removed waxed feet to demonstrate why shell trays used to shift."
+      },
+      {
+        "path": "R11/N4612.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDuring the estuary survey, a loose screw let the salinity probe twist in its bracket. A square washer under the bracket kept its orientation stable at ebb tide."
+      },
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N8582.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe violin bridge was traced on paper for a student drawing exercise. The case remained closed during class."
+      },
+      {
+        "path": "R11/N9056.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAt the puppet theatre the left wrist string tangled against the cape. Threading it through a bone eyelet inside the cuff kept the wrist free during turns."
+      },
+      {
+        "path": "R11/N3075.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЗвон у старого колодца исчез, когда под ведёрную дужку положили кусочек сыромятной кожи. Резиновая прокладка растрескалась на морозе."
+      },
+      {
+        "path": "R11/N8317.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВ мастерской часов маятник задевал стекло после перестановки шкафа. Под правую ножку подложили тонкий шпон и отвес вернулся на среднюю риску."
+      },
+      {
+        "path": "R11/N1109.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nДля доставки буханок открытый стеллаж перенесли ближе к прохладной двери."
+      }
+    ]
+  },
+  {
+    "id": "Q002",
+    "results": [
+      {
+        "path": "R11/N1109.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nДля доставки буханок открытый стеллаж перенесли ближе к прохладной двери."
+      },
+      {
+        "path": "R11/N3137.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAfter fitting cork feet to the museum drawer, the shell beads stopped creeping forward when the gallery door slammed. Wax under the old feet had made the runners slip."
+      },
+      {
+        "path": "R11/N5944.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПри переносе стеклянных негативов матовый край касался стенки коробки. Перегородки обтянули хлопковой лентой и убрали песчинки, после чего полос на эмульсии больше не появлялось."
+      },
+      {
+        "path": "R11/N9056.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAt the puppet theatre the left wrist string tangled against the cape. Threading it through a bone eyelet inside the cuff kept the wrist free during turns."
+      },
+      {
+        "path": "R11/N9842.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nДля Studio требуется экспорт чёрно-белого логотипа. Передать дизайнеру два SVG до среды; проверить, что тонкие линии не исчезают при 24 px."
+      },
+      {
+        "path": "R11/N8297.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Один blob для одинаковых весов\n\nЕсли байты файлов совпадают, content-addressed storage позволяет хранить один blob и несколько ссылок на него. Логические записи о моделях при этом остаются разными. Имена и метаданные живут в манифесте, отдельно от адреса содержимого.\n\nУдаление — отдельный вопрос: счётчик ссылок или обход достижимости должны показать, что blob больше никому не нужен. Для хешей и нормализации нужны явные правила, включая поведение при коллизии.\n\nЭкономия места не убирает повторные бизнес-операции. Два запуска могут иметь одинаковые параметры намеренно. А у повторного запроса может отличаться timestamp. Дедупликация хранения не ответит, сколько раз требовалось выполнить работу."
+      },
+      {
+        "path": "R11/N4612.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDuring the estuary survey, a loose screw let the salinity probe twist in its bracket. A square washer under the bracket kept its orientation stable at ebb tide."
+      },
+      {
+        "path": "R11/N6208.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Ссылка на файл не создаёт вторую копию\n\nHard link даёт ещё одно имя тем же данным внутри файловой системы. Изменение через любое имя меняет общий файл. Symlink хранит путь, который разрешается при обращении; после переноса цели он может сломаться.\n\nВ снимках на жёстких ссылках готовые поколения должны быть неизменными. Иначе исправление одного файла заденет то, что считалось старой версией. Ни один из этих видов ссылок сам по себе не является независимым backup.\n\nСимлинк на точку монтирования также не доказывает присутствие нужного диска. Перед выбором раскладки данных разобраться, где находится идентичность: в пути, файле или томе. Иначе внешне похожие ссылки будут обещать разное."
+      },
+      {
+        "path": "R11/N7299.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA carpenter rehung the parish door on two new hinges. Purple paint remained under the brass plate."
+      },
+      {
+        "path": "R11/N7557.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Индекс датасета решил, что все файлы удалены\n\n## Что хранится где\n\nПредположим, исходные изображения лежат на съёмном диске, система — на другом. Сканер собирает каталог размеров и контрольных сумм. По каталогу удобно выбирать данные без чтения каждого оригинала. Каталог пересоздаётся, а исходникам нужны отдельные копии. Поколение связывать с конкретным диском, а не с его подписью в файловом менеджере.\n\n## Опасное место в обходе\n\nУдалять записи каталога о пропавших файлах можно только после полного успешного обхода. Нет прав на каталог — значит сканирование неполное. Если считать его пустым, проблема доступа превратится в удаление данных из индекса.\n\nПредыдущий каталог держать до фиксации новой транзакции. В итогах нужны посещённые корни и полнота каждого. Один общий статус «готово» здесь слишком мало говорит.\n\n## После замены диска\n\nПроверить подключение, файловую систему и свободное место. Имя устройства вроде /dev/sdb может поменяться. А точка монтирования без диска остаётся обычным каталогом — доступным и пустым. Сканер может честно обойти его и сделать неправильный вывод.\n\n## Перед очисткой индекса\n\nВ конфиге — ожидаемый UUID файловой системы и файл-маркер на ней. До обхода проверить оба. Нет совпадения — остановиться без удаления записей. После проверенной замены диска ожидаемый ID меняется явно. Симлинк на старый путь этого не заменит.\n\nСначала сверка без удаления: число файлов и выборочные контрольные суммы против прошлого каталога. Только потом включать очистку. Пустая папка от установщика не означает пустой датасет.\n\n## Незавершённое\n\nНужна схема монтирования и расположения backup, без секретов восстановления внутри каталога. Пробное восстановление — в другой каталог. При неудачном переезде оставить оригиналы и прошлый индекс для разбора. Такой переезд в этом сценарии ещё не выполнялся."
+      }
+    ]
+  },
+  {
+    "id": "Q003",
+    "results": [
+      {
+        "path": "R11/N3137.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAfter fitting cork feet to the museum drawer, the shell beads stopped creeping forward when the gallery door slammed. Wax under the old feet had made the runners slip."
+      },
+      {
+        "path": "R11/N7847.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe museum technician kept the removed waxed feet to demonstrate why shell trays used to shift."
+      },
+      {
+        "path": "R11/N4797.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe puppet cape was dyed with walnut husks. The tailor kept a sample next to the button card."
+      },
+      {
+        "path": "R11/N5178.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe spare cuff in the puppet kit has a stitched eyelet to guide the left-hand string."
+      },
+      {
+        "path": "R11/N3075.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЗвон у старого колодца исчез, когда под ведёрную дужку положили кусочек сыромятной кожи. Резиновая прокладка растрескалась на морозе."
+      },
+      {
+        "path": "R11/N9107.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nКоробка с цветными слайдами открывается за кожаную петлю; матовое стекло стоит в проекторе."
+      },
+      {
+        "path": "R11/N8750.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nУтро началось тяжело, но разговор с другом помог переключиться. Запомнился запах кофе и дождь за окном. Это личная запись о сегодняшнем дне."
+      },
+      {
+        "path": "R11/N7342.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСмотритель хранит изношенную кожаную полоску от дужки в ящике возле ворота."
+      },
+      {
+        "path": "R11/N2165.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAtlas meeting minutes include a concrete follow-up that I agreed to own; both parts matter equally."
+      },
+      {
+        "path": "R11/N8565.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nУ входа в парник висит схема дополнительной капельной ветки; она касается только крайнего ряда."
+      }
+    ]
+  },
+  {
+    "id": "Q004",
+    "results": [
+      {
+        "path": "R11/N3137.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAfter fitting cork feet to the museum drawer, the shell beads stopped creeping forward when the gallery door slammed. Wax under the old feet had made the runners slip."
+      },
+      {
+        "path": "R11/N8384.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe shell-bead cabinet was repainted a cooler grey. Its colour in last year's catalogue is inaccurate."
+      },
+      {
+        "path": "R11/N7847.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe museum technician kept the removed waxed feet to demonstrate why shell trays used to shift."
+      },
+      {
+        "path": "R11/N9930.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nPossible Atlas experiment: let first-time visitors see an interactive sample without creating an account. No implementation has been agreed."
+      },
+      {
+        "path": "R11/N1711.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nStudio, апрель: 18 макетов передано, 12 принято с первого раза, медиана двух итераций. Сравнить позже с другими месяцами, сейчас фиксируются значения."
+      },
+      {
+        "path": "R11/N6266.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nДля Studio придумался визуальный мотив: интерфейс как полупрозрачные листы кальки, каждый слой отвечает за один этап. Пока набросок концепции, не заказ."
+      },
+      {
+        "path": "R11/N6369.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПосле поездки понял, что мне нравится медленный ритм небольших городов. Воспоминание о прогулке вдоль воды, без планов и задач."
+      },
+      {
+        "path": "R11/N7918.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВстреча Studio с заказчиком: понравились оба направления, но выбрали более спокойный вариант. Уточнили размер обложки и срок обратной связи. Сохранить итоги обсуждения."
+      },
+      {
+        "path": "R11/N3194.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nBeacon, выгрузка за неделю: 87 источников проверено, 9 отклонено, 3 требуют повторной сверки. Метод подсчёта прежний. Это запись показателей."
+      },
+      {
+        "path": "R11/N4797.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe puppet cape was dyed with walnut husks. The tailor kept a sample next to the button card."
+      }
+    ]
+  },
+  {
+    "id": "Q005",
+    "results": [
+      {
+        "path": "R11/N3075.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЗвон у старого колодца исчез, когда под ведёрную дужку положили кусочек сыромятной кожи. Резиновая прокладка растрескалась на морозе."
+      },
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N6591.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Очередь на GPU: три разных ограничения\n\nЕсть скорость входящих запросов, длина очереди и число одновременно работающих задач. Это разные ручки. Один лимит «не больше N» без пояснения легко настроить не туда.\n\nToken bucket разрешает короткий всплеск, но ограничивает среднюю частоту. Запрос тратит токен; токенов нет — отказ или ограниченное ожидание. Квота на аккаунт нужна, чтобы один клиент не занял весь сервис.\n\nКвоты не рассинхронизируют повторы после аварии. Планировать мощность придётся по потоку задач и времени обработки, а задержки повторов остаются у клиента. На графике нагрузки хочется отдельно видеть новые задания и повторные обращения. Конкретные лимиты без замера длительности обучения пока брать неоткуда."
+      },
+      {
+        "path": "R11/N4099.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nХлеб из муки тёмного помола опадал в дороге. Пекарь остужал буханки на решётке два часа перед упаковкой, и в ящиках перестало собираться столько конденсата."
+      },
+      {
+        "path": "R11/N3936.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Что сохранять между эпохами\n\nОбучение идёт долго. Хочется пережить падение процесса и продолжить с понятного места. Просто сохранить веса недостаточно: у оптимизатора тоже есть состояние, которое влияет на следующие шаги.\n\nПока вариант — сохраняться на границе эпохи. В checkpoint положить состояние модели и оптимизатора, номер завершённой эпохи. Рядом — конфиг запуска, ревизию кода и идентификатор данных. Если есть scheduler, его состояние тоже придётся учитывать.\n\nЗапись сначала во временный файл, проверка, затем публикация готового checkpoint. Номер завершённого шага нельзя продвигать раньше, чем соответствующее состояние надёжно сохранено. После перезапуска файл ещё надо суметь прочитать.\n\nДо точного продолжения посреди эпохи тут далеко. Остаются порядок батчей, состояния генераторов случайных чисел, аугментации. Даже одинаковый seed не обещает одинаковый результат на другом железе или версии библиотеки.\n\nПроверить на маленьком прогоне: обучение без остановки и обучение с восстановлением. Сначала на одном окружении, без обещания побитового совпадения где угодно. Такого прогона пока нет.\n\nОтдельно: локальный checkpoint ничего не доказывает о внешнем платном запуске, если ответ на него пропал. Тут всё ещё нужно подтверждение от внешней системы."
+      },
+      {
+        "path": "R11/N1241.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Выгрузить датасет порциями и не смешать версии\n\nКурсор избавляет от сдвига позиций, но записи во время долгого экспорта всё ещё могут меняться или исчезать. Для согласованного набора нужен снимок базы либо неизменяемая версия датасета.\n\nКаждый токен продолжения привязать к этой версии, фильтрам и уникальному порядку. Если снимок истёк, лучше остановиться с явной ошибкой, чем незаметно дочитать из другого состояния.\n\nДля append-only данных иногда хватает верхней границы, зафиксированной в начале. Только надо явно записать предположения. Одного времени мало, если возможны равные timestamp или вставки задним числом. Метаданные экспорта положить рядом с файлами: позже по ним проверять полноту."
+      },
+      {
+        "path": "R11/N7944.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nI walked home in the snow and noticed how quiet the streets were. I want to remember this evening, especially the warm lights in the windows."
+      },
+      {
+        "path": "R11/N5944.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПри переносе стеклянных негативов матовый край касался стенки коробки. Перегородки обтянули хлопковой лентой и убрали песчинки, после чего полос на эмульсии больше не появлялось."
+      },
+      {
+        "path": "R11/N1049.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# На каком датасете это обучалось?\n\nПапка `dataset/latest` удобна до первого вопроса про старый запуск. Если разметку в ней поправили, одно имя каталога уже не объясняет, какие данные видел тот запуск.\n\nЧерновой вариант: неизменяемые поколения данных, у каждого свой идентификатор и список файлов с контрольными суммами. Запуск ссылается на конкретное поколение. Старые версии удаляются по отдельному правилу хранения, а не вслед за удалением рабочего файла.\n\nДля локальных снимков можно экономить место жёсткими ссылками на неизменившиеся файлы. Но тогда нельзя править файл внутри готового снимка на месте: данные могут быть общими с другими поколениями. Исправление разметки должно попасть в новую версию.\n\nСинхронизируемое зеркало тоже может перенести удаление. Нужны поколения на отдельном диске и проверка восстановления в другой каталог; после копирования и проверки диск можно отключить.\n\nСам список контрольных сумм не восстановит потерянные файлы. И ещё надо решить срок хранения: старый запуск становится трудно повторить, если его данные уже удалены. Политика пока не выбрана."
+      },
+      {
+        "path": "R11/N9541.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСтекло витрины для карманных часов полировали войлоком. Маятников там нет."
+      }
+    ]
+  },
+  {
+    "id": "Q006",
+    "results": [
+      {
+        "path": "R11/N8314.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n[Transcription failed] unintelligible audio, no recoverable words. No other context supplied."
+      },
+      {
+        "path": "R11/N3075.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЗвон у старого колодца исчез, когда под ведёрную дужку положили кусочек сыромятной кожи. Резиновая прокладка растрескалась на морозе."
+      },
+      {
+        "path": "R11/N9768.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nI sat on the balcony and watched the afternoon rain. A quiet memory I want to keep."
+      },
+      {
+        "path": "R11/N3137.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAfter fitting cork feet to the museum drawer, the shell beads stopped creeping forward when the gallery door slammed. Wax under the old feet had made the runners slip."
+      },
+      {
+        "path": "R11/N4099.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nХлеб из муки тёмного помола опадал в дороге. Пекарь остужал буханки на решётке два часа перед упаковкой, и в ящиках перестало собираться столько конденсата."
+      },
+      {
+        "path": "R11/N7944.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nI walked home in the snow and noticed how quiet the streets were. I want to remember this evening, especially the warm lights in the windows."
+      },
+      {
+        "path": "R11/N4612.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDuring the estuary survey, a loose screw let the salinity probe twist in its bracket. A square washer under the bracket kept its orientation stable at ebb tide."
+      },
+      {
+        "path": "R11/N6591.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Очередь на GPU: три разных ограничения\n\nЕсть скорость входящих запросов, длина очереди и число одновременно работающих задач. Это разные ручки. Один лимит «не больше N» без пояснения легко настроить не туда.\n\nToken bucket разрешает короткий всплеск, но ограничивает среднюю частоту. Запрос тратит токен; токенов нет — отказ или ограниченное ожидание. Квота на аккаунт нужна, чтобы один клиент не занял весь сервис.\n\nКвоты не рассинхронизируют повторы после аварии. Планировать мощность придётся по потоку задач и времени обработки, а задержки повторов остаются у клиента. На графике нагрузки хочется отдельно видеть новые задания и повторные обращения. Конкретные лимиты без замера длительности обучения пока брать неоткуда."
+      },
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N5053.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВ тоннеле с капустной рассадой земля у входа пересыхала первой. На крайний ряд направили отдельную струйку из капельницы, сохранив общий полив прежним."
+      }
+    ]
+  },
+  {
+    "id": "Q007",
+    "results": [
+      {
+        "path": "R11/N3075.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЗвон у старого колодца исчез, когда под ведёрную дужку положили кусочек сыромятной кожи. Резиновая прокладка растрескалась на морозе."
+      },
+      {
+        "path": "R11/N7342.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСмотритель хранит изношенную кожаную полоску от дужки в ящике возле ворота."
+      },
+      {
+        "path": "R11/N9107.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nКоробка с цветными слайдами открывается за кожаную петлю; матовое стекло стоит в проекторе."
+      },
+      {
+        "path": "R11/N4797.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe puppet cape was dyed with walnut husks. The tailor kept a sample next to the button card."
+      },
+      {
+        "path": "R11/N9541.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСтекло витрины для карманных часов полировали войлоком. Маятников там нет."
+      },
+      {
+        "path": "R11/N9119.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЗасохший лист капусты в школьном гербарии снабжён рисунком прожилок и датой сбора."
+      },
+      {
+        "path": "R11/N3137.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAfter fitting cork feet to the museum drawer, the shell beads stopped creeping forward when the gallery door slammed. Wax under the old feet had made the runners slip."
+      },
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N9776.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nBlackberry yield was counted on the south transect. Last year's marker colours were written in the margin."
+      },
+      {
+        "path": "R11/N8384.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe shell-bead cabinet was repainted a cooler grey. Its colour in last year's catalogue is inaccurate."
+      }
+    ]
+  },
+  {
+    "id": "Q008",
+    "results": [
+      {
+        "path": "R11/N3075.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЗвон у старого колодца исчез, когда под ведёрную дужку положили кусочек сыромятной кожи. Резиновая прокладка растрескалась на морозе."
+      },
+      {
+        "path": "R11/N7387.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Как выбрать единственный планировщик\n\nОбычную работу должен раздавать один активный планировщик. Lease и периодический heartbeat позволяют выбрать замену, если старая машина исчезла. Короткий срок ускоряет переключение, но чаще принимает долгую паузу за отказ.\n\nИстёкший lease меняет право выдавать новые задания. Старый процесс от этого физически не остановится и может проснуться позже. Здесь пока только выбор лидера и наблюдение за ним. Механизм отклонения его старых записей на стороне хранилища в этой схеме не описан.\n\nПереключения должны быть видны в журнале. Порядок прихода логов и показания часов сами по себе не доказывают, кто действовал первым. Нужно отдельно разобраться с записью результатов после смены лидера."
+      },
+      {
+        "path": "R11/N8695.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nУ колодца заменили табличку с номером участка; ведро осталось прежним."
+      },
+      {
+        "path": "R11/N9778.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Короткое решение под блокировкой строки\n\nSELECT FOR UPDATE удерживает блокировку строки до конца транзакции. Конфликтующий писатель ждёт или получает ошибку по правилам таймаута. Подходит, когда надо быстро прочитать общее состояние и сразу изменить его.\n\nДля выдачи задания это может быть короткая критическая секция. Для формы, в которой человек несколько минут выбирает параметры, — уже плохая граница транзакции. Долгие блокировки повышают конкуренцию и могут участвовать в deadlock.\n\nТаймаут блокировки не означает успешного обновления. Сначала определить длительность операции и кто именно принимает решение. Если внутри есть человеческое ожидание, понадобится другая стратегия конкурентного редактирования."
+      },
+      {
+        "path": "R11/N5053.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВ тоннеле с капустной рассадой земля у входа пересыхала первой. На крайний ряд направили отдельную струйку из капельницы, сохранив общий полив прежним."
+      },
+      {
+        "path": "R11/N9306.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nНа семейном ужине снова рассказывали одну и ту же историю. На этот раз заметил детали, которые раньше пропускал. Хочу сохранить момент."
+      },
+      {
+        "path": "R11/N7366.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВечером впервые прошёл десять километров: 2 часа 5 минут, маршрут и время хочу сравнивать. Но этот день важен ещё и как личное воспоминание."
+      },
+      {
+        "path": "R11/N7107.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA field drawing shows where to place the square washer on the instrument cradle before taking low-water readings."
+      },
+      {
+        "path": "R11/N2398.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Endpoint появился, а DNS всё ещё говорит NXDOMAIN\n\nРезолвер кеширует и отрицательные ответы. Если сначала спросить о несуществующем имени, а потом создать запись для сервиса, этот резолвер может продолжать отвечать NXDOMAIN до истечения отрицательного кеша.\n\nПроверить авторитетный сервер отдельно от рекурсивного. Правильную запись бессмысленно сохранять снова и снова. Низкий TTL, выставленный уже после отрицательного ответа, не удалит ранее сохранённые кеши задним числом.\n\nЕсть ещё кеш ОС и браузера. Для сравнения проверок записывать время наблюдения и смотреть сведения об authority в ответе. Иначе два теста с разницей во времени легко принять за противоречие."
+      },
+      {
+        "path": "R11/N9930.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nPossible Atlas experiment: let first-time visitors see an interactive sample without creating an account. No implementation has been agreed."
+      }
+    ]
+  },
+  {
+    "id": "Q009",
+    "results": [
+      {
+        "path": "R11/N3634.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nOn the north transect a linen flag caught on blackberry thorns. Switching to a stiff split-cane marker let the crew find each buried gauge after the storm."
+      },
+      {
+        "path": "R11/N3696.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe instrument keeper cut a second lid spacer after the first one went missing from the practice room."
+      },
+      {
+        "path": "R11/N7107.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA field drawing shows where to place the square washer on the instrument cradle before taking low-water readings."
+      },
+      {
+        "path": "R11/N7847.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe museum technician kept the removed waxed feet to demonstrate why shell trays used to shift."
+      },
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N3075.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЗвон у старого колодца исчез, когда под ведёрную дужку положили кусочек сыромятной кожи. Резиновая прокладка растрескалась на морозе."
+      },
+      {
+        "path": "R11/N5053.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВ тоннеле с капустной рассадой земля у входа пересыхала первой. На крайний ряд направили отдельную струйку из капельницы, сохранив общий полив прежним."
+      },
+      {
+        "path": "R11/N3137.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAfter fitting cork feet to the museum drawer, the shell beads stopped creeping forward when the gallery door slammed. Wax under the old feet had made the runners slip."
+      },
+      {
+        "path": "R11/N4612.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDuring the estuary survey, a loose screw let the salinity probe twist in its bracket. A square washer under the bracket kept its orientation stable at ebb tide."
+      },
+      {
+        "path": "R11/N1109.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nДля доставки буханок открытый стеллаж перенесли ближе к прохладной двери."
+      }
+    ]
+  },
+  {
+    "id": "Q010",
+    "results": [
+      {
+        "path": "R11/N3634.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nOn the north transect a linen flag caught on blackberry thorns. Switching to a stiff split-cane marker let the crew find each buried gauge after the storm."
+      },
+      {
+        "path": "R11/N7557.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Индекс датасета решил, что все файлы удалены\n\n## Что хранится где\n\nПредположим, исходные изображения лежат на съёмном диске, система — на другом. Сканер собирает каталог размеров и контрольных сумм. По каталогу удобно выбирать данные без чтения каждого оригинала. Каталог пересоздаётся, а исходникам нужны отдельные копии. Поколение связывать с конкретным диском, а не с его подписью в файловом менеджере.\n\n## Опасное место в обходе\n\nУдалять записи каталога о пропавших файлах можно только после полного успешного обхода. Нет прав на каталог — значит сканирование неполное. Если считать его пустым, проблема доступа превратится в удаление данных из индекса.\n\nПредыдущий каталог держать до фиксации новой транзакции. В итогах нужны посещённые корни и полнота каждого. Один общий статус «готово» здесь слишком мало говорит.\n\n## После замены диска\n\nПроверить подключение, файловую систему и свободное место. Имя устройства вроде /dev/sdb может поменяться. А точка монтирования без диска остаётся обычным каталогом — доступным и пустым. Сканер может честно обойти его и сделать неправильный вывод.\n\n## Перед очисткой индекса\n\nВ конфиге — ожидаемый UUID файловой системы и файл-маркер на ней. До обхода проверить оба. Нет совпадения — остановиться без удаления записей. После проверенной замены диска ожидаемый ID меняется явно. Симлинк на старый путь этого не заменит.\n\nСначала сверка без удаления: число файлов и выборочные контрольные суммы против прошлого каталога. Только потом включать очистку. Пустая папка от установщика не означает пустой датасет.\n\n## Незавершённое\n\nНужна схема монтирования и расположения backup, без секретов восстановления внутри каталога. Пробное восстановление — в другой каталог. При неудачном переезде оставить оригиналы и прошлый индекс для разбора. Такой переезд в этом сценарии ещё не выполнялся."
+      },
+      {
+        "path": "R11/N6369.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПосле поездки понял, что мне нравится медленный ритм небольших городов. Воспоминание о прогулке вдоль воды, без планов и задач."
+      },
+      {
+        "path": "R11/N8061.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe storm surveyor's sketch shows split cane above the gauge and the old torn linen on a thorn."
+      },
+      {
+        "path": "R11/N4612.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDuring the estuary survey, a loose screw let the salinity probe twist in its bracket. A square washer under the bracket kept its orientation stable at ebb tide."
+      },
+      {
+        "path": "R11/N5100.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Восстановить статус экспериментов из журнала\n\nПоследовательность принятых событий позволяет заново собрать проекцию после сбоя. Позицию checkpoint сохранять после того, как само состояние надёжно записано. Потом читать события после этой позиции. Для повторной доставки нужны правила идентичности и порядка событий.\n\nПересобрать экран со статусами — одно. Повторно отправить внешний запуск обучения из replay-цикла — совсем другое. Событие описывает принятое действие, а потерянный ответ внешнего сервиса может оставить этот факт неизвестным.\n\nПобочные эффекты не должны выполняться из незащищённого replay. Снимки ускоряют восстановление, но надо проверять соответствие снимка позиции в журнале. Пока хочется разделить чистое построение состояния и реальные команды внешнему миру."
+      },
+      {
+        "path": "R11/N6548.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСегодня впервые за долгое время спокойно гулял без наушников. Вечером почувствовал, что меньше хочется проверять телефон. Хочу сохранить это воспоминание, ничего предпринимать не нужно."
+      },
+      {
+        "path": "R11/N6591.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Очередь на GPU: три разных ограничения\n\nЕсть скорость входящих запросов, длина очереди и число одновременно работающих задач. Это разные ручки. Один лимит «не больше N» без пояснения легко настроить не туда.\n\nToken bucket разрешает короткий всплеск, но ограничивает среднюю частоту. Запрос тратит токен; токенов нет — отказ или ограниченное ожидание. Квота на аккаунт нужна, чтобы один клиент не занял весь сервис.\n\nКвоты не рассинхронизируют повторы после аварии. Планировать мощность придётся по потоку задач и времени обработки, а задержки повторов остаются у клиента. На графике нагрузки хочется отдельно видеть новые задания и повторные обращения. Конкретные лимиты без замера длительности обучения пока брать неоткуда."
+      },
+      {
+        "path": "R11/N1125.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Что дают отдельные потоки QUIC\n\nQUIC работает поверх UDP и предоставляет защищённое соединение с отдельными потоками. Когда теряются данные одного потока, доставка уже доступных данных другого не обязана останавливаться. У TCP общий упорядоченный поток байтов.\n\nПотери всё равно приходится восстанавливать. Управление перегрузкой остаётся ограничением для трафика. Медленный обработчик на сервере после смены протокола быстрее не станет.\n\nДля проверки разложить задержку на установление соединения, передачу и работу приложения. Иначе любое изменение общей длительности легко приписать QUIC без достаточных оснований."
+      },
+      {
+        "path": "R11/N3075.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЗвон у старого колодца исчез, когда под ведёрную дужку положили кусочек сыромятной кожи. Резиновая прокладка растрескалась на морозе."
+      }
+    ]
+  },
+  {
+    "id": "Q011",
+    "results": [
+      {
+        "path": "R11/N3634.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nOn the north transect a linen flag caught on blackberry thorns. Switching to a stiff split-cane marker let the crew find each buried gauge after the storm."
+      },
+      {
+        "path": "R11/N8061.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe storm surveyor's sketch shows split cane above the gauge and the old torn linen on a thorn."
+      },
+      {
+        "path": "R11/N9776.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nBlackberry yield was counted on the south transect. Last year's marker colours were written in the margin."
+      },
+      {
+        "path": "R11/N8063.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nSynthetic migration fixture marker; not an actual capture. No user content is included and classification is outside the task."
+      },
+      {
+        "path": "R11/N7972.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЧасовщик приклеил рядом с ножкой шкафа пометку о толщине шпона для выравнивания корпуса."
+      },
+      {
+        "path": "R11/N6780.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЛаборант подписал образец хлопковой ленты, которой обтянут разделитель в коробке для негативов."
+      },
+      {
+        "path": "R11/N2033.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# CSV с разметкой: где испортить данные ещё до обучения\n\n## До парсера\n\nПришла таблица с именами примеров, количеством и числовой оценкой. Сначала сохранить исходные байты и их контрольную сумму. Импорт идёт в staging, не прямо в рабочий датасет. Расширение файла не гарантирует формат; параметры экспорта нужны рядом с партией.\n\nКодировку подтвердить явно. Иначе имена могут превратиться в символы замены ещё до разбора колонок. Проверить кириллицу, не выкидывать недекодируемые байты молча. Переводы строк могут отличаться. BOM должен обрабатываться по правилам декодера или парсера, а не удаляться из произвольных мест.\n\n## Строки и поля\n\nНужен CSV-парсер с кавычками, разделителями внутри поля и переносами строк. Обычный split по запятой сломает такую строку. Обязательные заголовки должны присутствовать ровно по одному разу. ID строки сохранить для диагностики.\n\nПустое поле, отсутствующая колонка и числовой ноль — разные состояния. Сводка импорта должна показывать принятые и отклонённые строки. Частично прочитанную партию нельзя объявлять полной.\n\n## Десятичная запятая\n\nДля этой условной партии разделитель колонок — точка с запятой, десятичный — запятая. Сначала разобрать CSV, потом числовую колонку в объявленном формате. Поле 12,50 становится числом 12.50, а не двумя полями.\n\nЗаменить все запятые в исходном файле нельзя: заденет текст и quoted-поля. Для разделителей тысяч нужно отдельное правило. Пустая оценка не должна превратиться в ноль. До принятия партии хранить исходный текст поля с диагностикой и проверить все строки, не только несколько удачных.\n\n## Публикация\n\nПринятые данные записать транзакцией или новым поколением, публиковать после проверки. При сбое остаётся рабочим предыдущее. В журнале — хеш источника, настройки парсера и ID отклонённых строк. Исправленная партия получает новый ID; старую ошибку не затирать."
+      },
+      {
+        "path": "R11/N8025.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAt the Beacon research sync, Nina shared preliminary observations. Alex disagreed with the proposed sampling window. No final decision was made."
+      },
+      {
+        "path": "R11/N3052.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nУчебный сценарий Beacon: составить три противоречивых свидетельства, вручную отметить прямые и косвенные доказательства, проверить себя по ответам преподавателя."
+      },
+      {
+        "path": "R11/N3118.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nНа хлебных ящиках перекрасили только внешнее клеймо; тёмный трафарет сохнет дольше."
+      }
+    ]
+  },
+  {
+    "id": "Q012",
+    "results": [
+      {
+        "path": "R11/N1506.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nYesterday I found a childhood drawing in an old box. It made me think of my grandmother. This is a personal recollection."
+      },
+      {
+        "path": "R11/N3634.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nOn the north transect a linen flag caught on blackberry thorns. Switching to a stiff split-cane marker let the crew find each buried gauge after the storm."
+      },
+      {
+        "path": "R11/N8025.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAt the Beacon research sync, Nina shared preliminary observations. Alex disagreed with the proposed sampling window. No final decision was made."
+      },
+      {
+        "path": "R11/N3137.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAfter fitting cork feet to the museum drawer, the shell beads stopped creeping forward when the gallery door slammed. Wax under the old feet had made the runners slip."
+      },
+      {
+        "path": "R11/N8061.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe storm surveyor's sketch shows split cane above the gauge and the old torn linen on a thorn."
+      },
+      {
+        "path": "R11/N4612.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDuring the estuary survey, a loose screw let the salinity probe twist in its bracket. A square washer under the bracket kept its orientation stable at ebb tide."
+      },
+      {
+        "path": "R11/N4099.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nХлеб из муки тёмного помола опадал в дороге. Пекарь остужал буханки на решётке два часа перед упаковкой, и в ящиках перестало собираться столько конденсата."
+      },
+      {
+        "path": "R11/N9776.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nBlackberry yield was counted on the south transect. Last year's marker colours were written in the margin."
+      },
+      {
+        "path": "R11/N4797.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe puppet cape was dyed with walnut husks. The tailor kept a sample next to the button card."
+      },
+      {
+        "path": "R11/N4385.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA conservator found that the purple ink bled under a damp brush. For the parish register she placed a dry blotter over each margin and pressed the hinge through the blotter."
+      }
+    ]
+  },
+  {
+    "id": "Q013",
+    "results": [
+      {
+        "path": "R11/N4099.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nХлеб из муки тёмного помола опадал в дороге. Пекарь остужал буханки на решётке два часа перед упаковкой, и в ящиках перестало собираться столько конденсата."
+      },
+      {
+        "path": "R11/N7944.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nI walked home in the snow and noticed how quiet the streets were. I want to remember this evening, especially the warm lights in the windows."
+      },
+      {
+        "path": "R11/N8019.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nОптимистическая блокировка обнаруживает конфликт на этапе записи через проверку версии. В отличие от удержания блокировки при чтении, она предполагает редкие конфликты. Сохранить как справку."
+      },
+      {
+        "path": "R11/N6145.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe train ride felt unexpectedly peaceful. I spent most of it looking at the landscape instead of working. Recording the feeling for myself."
+      },
+      {
+        "path": "R11/N7685.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Поиск по смыслу и граница reranker\n\nВопрос и фрагменты текста можно представить плотными векторами и ранжировать по близости. Это помогает, когда мысль помнится, а формулировка нет. Иногда ещё и язык запроса отличается от языка заметки.\n\nДокумент с несколькими фрагментами можно искать по лучшему совпадению одного из них. Это вариант архитектуры поиска, не утверждение о том, как любая карта обязана сворачивать документ в один вектор.\n\nРедкие коды и точные числа могут потеряться в таком представлении. Reranker способен переставить уже найденные фрагменты, но отсутствующий в первой выборке документ ему неоткуда взять. Перед обучением reranker стоит посмотреть, попадает ли нужное вообще в кандидаты. Пока это вопрос для проверки, не результат замера."
+      },
+      {
+        "path": "R11/N1109.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nДля доставки буханок открытый стеллаж перенесли ближе к прохладной двери."
+      },
+      {
+        "path": "R11/N4558.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Журнал экспериментов на SQLite: чтение во время записи\n\nДля небольшого локального трекера хочется читать историю запусков, пока обучение дописывает метрики. В WAL читатель держит свой снимок, а другое соединение добавляет изменения в журнал. Копировать живую базу ради каждого отчёта не нужно.\n\nНо писатель всё равно один. Длинный читающий запрос может задержать checkpoint и раздуть WAL. Сначала посмотреть длительность транзакций, потом трогать таймауты.\n\nРежим WAL включается явно. Файлы базы, WAL и shared memory участвуют в одной схеме работы; копия одного живого файла не становится от этого корректным backup. Отдельно решить, как делать резервную копию и когда читатели отпускают снимки."
+      },
+      {
+        "path": "R11/N5053.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВ тоннеле с капустной рассадой земля у входа пересыхала первой. На крайний ряд направили отдельную струйку из капельницы, сохранив общий полив прежним."
+      },
+      {
+        "path": "R11/N7387.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Как выбрать единственный планировщик\n\nОбычную работу должен раздавать один активный планировщик. Lease и периодический heartbeat позволяют выбрать замену, если старая машина исчезла. Короткий срок ускоряет переключение, но чаще принимает долгую паузу за отказ.\n\nИстёкший lease меняет право выдавать новые задания. Старый процесс от этого физически не остановится и может проснуться позже. Здесь пока только выбор лидера и наблюдение за ним. Механизм отклонения его старых записей на стороне хранилища в этой схеме не описан.\n\nПереключения должны быть видны в журнале. Порядок прихода логов и показания часов сами по себе не доказывают, кто действовал первым. Нужно отдельно разобраться с записью результатов после смены лидера."
+      },
+      {
+        "path": "R11/N5776.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nI cooked with friends for the first time in months. Everyone stayed long after dinner. This small memory deserves its own place."
+      }
+    ]
+  },
+  {
+    "id": "Q014",
+    "results": [
+      {
+        "path": "R11/N1109.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nДля доставки буханок открытый стеллаж перенесли ближе к прохладной двери."
+      },
+      {
+        "path": "R11/N6051.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDraft fragment: \"that thing, there, maybe later\". Missing the context needed to identify a subject or purpose."
+      },
+      {
+        "path": "R11/N4099.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nХлеб из муки тёмного помола опадал в дороге. Пекарь остужал буханки на решётке два часа перед упаковкой, и в ящиках перестало собираться столько конденсата."
+      },
+      {
+        "path": "R11/N5558.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nSaved article for later: https://www.postgresql.org/docs/current/indexes.html. No annotations yet, just the source address."
+      },
+      {
+        "path": "R11/N3150.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nElectricity readings: May 1, 1421 kWh; June 1, 1560 kWh. Same meter; retain the readings for later calculation."
+      },
+      {
+        "path": "R11/N7476.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nToday a difficult conversation ended more kindly than I expected. I am relieved, and I want to preserve the memory rather than make a checklist."
+      },
+      {
+        "path": "R11/N4195.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nUnread reference for the Beacon literature queue: https://www.crossref.org/documentation/. Save the URL for later reading; no conclusions have been extracted yet."
+      },
+      {
+        "path": "R11/N7847.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe museum technician kept the removed waxed feet to demonstrate why shell trays used to shift."
+      },
+      {
+        "path": "R11/N4628.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAn unread Atlas engineering reference: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status. Keep the link for later investigation."
+      },
+      {
+        "path": "R11/N5776.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nI cooked with friends for the first time in months. Everyone stayed long after dinner. This small memory deserves its own place."
+      }
+    ]
+  },
+  {
+    "id": "Q015",
+    "results": [
+      {
+        "path": "R11/N4099.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nХлеб из муки тёмного помола опадал в дороге. Пекарь остужал буханки на решётке два часа перед упаковкой, и в ящиках перестало собираться столько конденсата."
+      },
+      {
+        "path": "R11/N1109.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nДля доставки буханок открытый стеллаж перенесли ближе к прохладной двери."
+      },
+      {
+        "path": "R11/N8061.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe storm surveyor's sketch shows split cane above the gauge and the old torn linen on a thorn."
+      },
+      {
+        "path": "R11/N4612.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDuring the estuary survey, a loose screw let the salinity probe twist in its bracket. A square washer under the bracket kept its orientation stable at ebb tide."
+      },
+      {
+        "path": "R11/N9768.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nI sat on the balcony and watched the afternoon rain. A quiet memory I want to keep."
+      },
+      {
+        "path": "R11/N7299.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA carpenter rehung the parish door on two new hinges. Purple paint remained under the brass plate."
+      },
+      {
+        "path": "R11/N3634.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nOn the north transect a linen flag caught on blackberry thorns. Switching to a stiff split-cane marker let the crew find each buried gauge after the storm."
+      },
+      {
+        "path": "R11/N3503.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe tide table was printed on square paper. It lists daylight hours for a different estuary."
+      },
+      {
+        "path": "R11/N8718.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nКрасный фонарь на складе помечает выход. Его батарейки проверяет дневной сторож."
+      },
+      {
+        "path": "R11/N3118.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nНа хлебных ящиках перекрасили только внешнее клеймо; тёмный трафарет сохнет дольше."
+      }
+    ]
+  },
+  {
+    "id": "Q016",
+    "results": [
+      {
+        "path": "R11/N8297.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Один blob для одинаковых весов\n\nЕсли байты файлов совпадают, content-addressed storage позволяет хранить один blob и несколько ссылок на него. Логические записи о моделях при этом остаются разными. Имена и метаданные живут в манифесте, отдельно от адреса содержимого.\n\nУдаление — отдельный вопрос: счётчик ссылок или обход достижимости должны показать, что blob больше никому не нужен. Для хешей и нормализации нужны явные правила, включая поведение при коллизии.\n\nЭкономия места не убирает повторные бизнес-операции. Два запуска могут иметь одинаковые параметры намеренно. А у повторного запроса может отличаться timestamp. Дедупликация хранения не ответит, сколько раз требовалось выполнить работу."
+      },
+      {
+        "path": "R11/N4099.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nХлеб из муки тёмного помола опадал в дороге. Пекарь остужал буханки на решётке два часа перед упаковкой, и в ящиках перестало собираться столько конденсата."
+      },
+      {
+        "path": "R11/N6838.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Реестр моделей и файлы моделей — что потеряется вместе\n\nРассмотреть схему: метаданные реестра лежат в базе, веса — на отдельном томе того же сервера. Сервисы разделены, но отказ машины может забрать оба. А ошибочное удаление достанет и постоянно подключённую резервную копию, если у процесса есть права на запись.\n\nДля небольшого локального стенда возможен простой вариант: несколько поколений копий с датами на отключаемом диске. Обновлять, проверять и отключать. Частоту выбирать по тому, сколько последних запусков допустимо потерять. Это всё ещё открытый вопрос, а не готовое расписание.\n\nОтдельно проверить восстановление: читаются ли файлы, есть ли ключи для зашифрованной копии, соответствуют ли записи реестра сохранившимся артефактам. Сам факт, что диск лежит отдельно, этого не подтверждает. Статистика состояния диска тоже не заменяет чтение данных.\n\nНабросать схему отказов: машина, учётная запись, хранилище. Разные названия сервисов ещё не означают разные границы отказа."
+      },
+      {
+        "path": "R11/N1109.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nДля доставки буханок открытый стеллаж перенесли ближе к прохладной двери."
+      },
+      {
+        "path": "R11/N2904.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Несколько загрузок артефактов в одном соединении\n\nHTTP/2 умеет несколько потоков запросов поверх TCP. Но потерянный TCP-сегмент задерживает последующие байты до восстановления. Приложение может ждать на разных потоках из-за потери в общем соединении.\n\nУ QUIC упорядоченная доставка независима для разных потоков. Потеря в одном не обязана задерживать уже доступные данные другого. Это полезное различие, но ещё не обещание ускорения загрузки.\n\nОбщая пропускная способность и управление перегрузкой никуда не исчезают. В пострадавшем потоке тоже придётся ждать. Если один запрос логически зависит от другого, транспорт эту зависимость не снимет. Нужны трассы при потерях; таких измерений здесь пока нет."
+      },
+      {
+        "path": "R11/N3150.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nElectricity readings: May 1, 1421 kWh; June 1, 1560 kWh. Same meter; retain the readings for later calculation."
+      },
+      {
+        "path": "R11/N7557.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Индекс датасета решил, что все файлы удалены\n\n## Что хранится где\n\nПредположим, исходные изображения лежат на съёмном диске, система — на другом. Сканер собирает каталог размеров и контрольных сумм. По каталогу удобно выбирать данные без чтения каждого оригинала. Каталог пересоздаётся, а исходникам нужны отдельные копии. Поколение связывать с конкретным диском, а не с его подписью в файловом менеджере.\n\n## Опасное место в обходе\n\nУдалять записи каталога о пропавших файлах можно только после полного успешного обхода. Нет прав на каталог — значит сканирование неполное. Если считать его пустым, проблема доступа превратится в удаление данных из индекса.\n\nПредыдущий каталог держать до фиксации новой транзакции. В итогах нужны посещённые корни и полнота каждого. Один общий статус «готово» здесь слишком мало говорит.\n\n## После замены диска\n\nПроверить подключение, файловую систему и свободное место. Имя устройства вроде /dev/sdb может поменяться. А точка монтирования без диска остаётся обычным каталогом — доступным и пустым. Сканер может честно обойти его и сделать неправильный вывод.\n\n## Перед очисткой индекса\n\nВ конфиге — ожидаемый UUID файловой системы и файл-маркер на ней. До обхода проверить оба. Нет совпадения — остановиться без удаления записей. После проверенной замены диска ожидаемый ID меняется явно. Симлинк на старый путь этого не заменит.\n\nСначала сверка без удаления: число файлов и выборочные контрольные суммы против прошлого каталога. Только потом включать очистку. Пустая папка от установщика не означает пустой датасет.\n\n## Незавершённое\n\nНужна схема монтирования и расположения backup, без секретов восстановления внутри каталога. Пробное восстановление — в другой каталог. При неудачном переезде оставить оригиналы и прошлый индекс для разбора. Такой переезд в этом сценарии ещё не выполнялся."
+      },
+      {
+        "path": "R11/N8940.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПоказания счётчика воды: 1 июня — 105,2 м³; 1 июля — 108,7 м³. Единица измерения указана. Запись для исторического ряда."
+      },
+      {
+        "path": "R11/N4329.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Для одного загрузчика хватит простого backoff\n\nЗагрузчик весов может ждать одну, две, четыре, восемь секунд после последовательных сетевых ошибок. Такое расписание легко проверять в тестах. Успех сбрасывает счётчик, после заданного числа попыток — остановка с последним статусом. Нужно явно определить, считаются ли в лимите первая попытка и ожидание после неё.\n\nДля одного клиента нормально. Для одновременно стартовавшего парка контейнеров интервалы совпадут. Просто поднять максимальную задержку — снизить среднюю нагрузку, но оставить пики.\n\nЗдесь операция только читает данные. Файл сначала временный, переименование после проверки контрольной суммы. Для команды, которая что-то меняет на сервере, понадобится отдельное правило безопасного повтора."
+      },
+      {
+        "path": "R11/N7463.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nУчёт расходов за неделю: транспорт 850, продукты 3200, бытовые покупки 430 рублей. Зафиксированные суммы, не список покупок."
+      }
+    ]
+  },
+  {
+    "id": "Q017",
+    "results": [
+      {
+        "path": "R11/N7299.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA carpenter rehung the parish door on two new hinges. Purple paint remained under the brass plate."
+      },
+      {
+        "path": "R11/N4385.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA conservator found that the purple ink bled under a damp brush. For the parish register she placed a dry blotter over each margin and pressed the hinge through the blotter."
+      },
+      {
+        "path": "R11/N9056.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAt the puppet theatre the left wrist string tangled against the cape. Threading it through a bone eyelet inside the cuff kept the wrist free during turns."
+      },
+      {
+        "path": "R11/N6145.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe train ride felt unexpectedly peaceful. I spent most of it looking at the landscape instead of working. Recording the feeling for myself."
+      },
+      {
+        "path": "R11/N7389.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nPossible Atlas onboarding experiment: a sample form. I committed to implementing a demo by Friday. Both the speculative idea and the assigned work matter."
+      },
+      {
+        "path": "R11/N8582.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe violin bridge was traced on paper for a student drawing exercise. The case remained closed during class."
+      },
+      {
+        "path": "R11/N3130.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nWorking memory holds a limited amount of information available for current processing. Cognitive load depends on the task and the learner. This is a glossary entry, not a study plan."
+      },
+      {
+        "path": "R11/N8317.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВ мастерской часов маятник задевал стекло после перестановки шкафа. Под правую ножку подложили тонкий шпон и отвес вернулся на среднюю риску."
+      },
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N4612.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDuring the estuary survey, a loose screw let the salinity probe twist in its bracket. A square washer under the bracket kept its orientation stable at ebb tide."
+      }
+    ]
+  },
+  {
+    "id": "Q018",
+    "results": [
+      {
+        "path": "R11/N8019.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nОптимистическая блокировка обнаруживает конфликт на этапе записи через проверку версии. В отличие от удержания блокировки при чтении, она предполагает редкие конфликты. Сохранить как справку."
+      },
+      {
+        "path": "R11/N8582.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe violin bridge was traced on paper for a student drawing exercise. The case remained closed during class."
+      },
+      {
+        "path": "R11/N3172.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Lease истёк, а воркер вернулся\n\nСценарий для очереди тяжёлых расчётов. Воркер A забрал задание и завис. Heartbeat пропал, lease истёк, планировщик отдал задание воркеру B. B закончил работу. Потом A ожил и тоже пытается опубликовать результат.\n\nВ интерфейсе давно показан новый владелец. Старый процесс об этом может ничего не знать. Истечение времени не останавливает его физически.\n\n## Где проверять право на запись\n\nВариант — выдавать каждому новому владельцу монотонно растущий fencing token. Хранилище запоминает наибольший принятый номер для ресурса и отказывает записям со старым номером. Проверка и запись результата должны быть одной атомарной операцией. Если проверяет только воркер, остаётся та же проблема с паузой.\n\nПосле перезапуска планировщика номера не должны начинаться заново. Отказ по старому номеру стоит показывать отдельно: бессмысленно повторять его как временную ошибку диска. Одинаковое содержимое результатов тут ничего не меняет — проверяется право писать.\n\nДля такого варианта fencing есть тонкость: одного факта выдачи нового номера мало. Хранилище должно узнать его. В сценарии выше оно уже приняло запись B и поэтому отклонит A. Поведение до первой записи B надо определить отдельно в протоколе передачи владения.\n\n## Рядом с выкладкой\n\nНовую версию сначала пустить на один canary worker. Сравнить время ожидания в очереди, ошибки и контрольные суммы выходных файлов. Конфиг читается при старте, ревизия видна в статусе. Готовые локальные файлы публикуются переименованием временных. Старый бинарник оставить для отката, но уже опубликованные эффекты откат кода не отменит.\n\nНа остановке: закрыть приём заданий, дать коротким закончиться, сохранить ID остальных и отметить обслуживание в журнале. Очередь с истёкшими lease не чистить вслепую — там сведения о выполненной работе. Новый планировщик читает сохранённое состояние, а не старый счётчик из памяти.\n\n## Что ещё проверить\n\nНужен прогон с паузой A и записью B. В журнал собрать ID задания, историю lease, принятый номер и ревизию результата. Записи могут прийти не по порядку: зависший процесс мог буферизовать лог. Часы и панель владельцев помогают разбору, но не доказывают право на запись.\n\nЭтот сценарий пока не запускался. Критерий проверки — старую запись действительно отклоняет принимающее хранилище."
+      },
+      {
+        "path": "R11/N4385.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA conservator found that the purple ink bled under a damp brush. For the parish register she placed a dry blotter over each margin and pressed the hinge through the blotter."
+      },
+      {
+        "path": "R11/N5791.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA sample leaf from the register shows tidelines where the first wet brush touched the purple writing."
+      },
+      {
+        "path": "R11/N9833.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Два человека правят конфиг эксперимента\n\nОткрыть запись вместе с номером ревизии. При сохранении передать ожидаемую ревизию, а в базе заменить запись только при совпадении номера. Успешно — увеличить номер. Ноль изменённых строк — конфликт, нужно перечитать или объединить правки.\n\nТак не требуется держать блокировку всё время, пока человек смотрит форму. Timestamp с грубой точностью — сомнительная замена счётчику: две правки могут попасть в один момент по этим часам.\n\nСамое неудобное место будет в интерфейсе. Нельзя просто повторить старую замену с новым номером: получится потеря чужих изменений, от которой и защищались. Пока нужен понятный сценарий показа конфликта."
+      },
+      {
+        "path": "R11/N8297.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Один blob для одинаковых весов\n\nЕсли байты файлов совпадают, content-addressed storage позволяет хранить один blob и несколько ссылок на него. Логические записи о моделях при этом остаются разными. Имена и метаданные живут в манифесте, отдельно от адреса содержимого.\n\nУдаление — отдельный вопрос: счётчик ссылок или обход достижимости должны показать, что blob больше никому не нужен. Для хешей и нормализации нужны явные правила, включая поведение при коллизии.\n\nЭкономия места не убирает повторные бизнес-операции. Два запуска могут иметь одинаковые параметры намеренно. А у повторного запроса может отличаться timestamp. Дедупликация хранения не ответит, сколько раз требовалось выполнить работу."
+      },
+      {
+        "path": "R11/N5944.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПри переносе стеклянных негативов матовый край касался стенки коробки. Перегородки обтянули хлопковой лентой и убрали песчинки, после чего полос на эмульсии больше не появлялось."
+      },
+      {
+        "path": "R11/N1200.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСохранил ссылку на WCAG для Studio. Тут же придумал вариант навигации по контрасту, пока неясно, что из этого сохранить как основную запись."
+      },
+      {
+        "path": "R11/N3118.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nНа хлебных ящиках перекрасили только внешнее клеймо; тёмный трафарет сохнет дольше."
+      }
+    ]
+  },
+  {
+    "id": "Q019",
+    "results": [
+      {
+        "path": "R11/N4385.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA conservator found that the purple ink bled under a damp brush. For the parish register she placed a dry blotter over each margin and pressed the hinge through the blotter."
+      },
+      {
+        "path": "R11/N9119.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЗасохший лист капусты в школьном гербарии снабжён рисунком прожилок и датой сбора."
+      },
+      {
+        "path": "R11/N4612.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDuring the estuary survey, a loose screw let the salinity probe twist in its bracket. A square washer under the bracket kept its orientation stable at ebb tide."
+      },
+      {
+        "path": "R11/N5791.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA sample leaf from the register shows tidelines where the first wet brush touched the purple writing."
+      },
+      {
+        "path": "R11/N6051.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDraft fragment: \"that thing, there, maybe later\". Missing the context needed to identify a subject or purpose."
+      },
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N9768.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nI sat on the balcony and watched the afternoon rain. A quiet memory I want to keep."
+      },
+      {
+        "path": "R11/N8061.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe storm surveyor's sketch shows split cane above the gauge and the old torn linen on a thorn."
+      },
+      {
+        "path": "R11/N7107.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA field drawing shows where to place the square washer on the instrument cradle before taking low-water readings."
+      },
+      {
+        "path": "R11/N5198.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA short explanation of transaction isolation, followed by a lab with instructions to reproduce a dirty read. Both halves are meant to be kept."
+      }
+    ]
+  },
+  {
+    "id": "Q020",
+    "results": [
+      {
+        "path": "R11/N4385.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA conservator found that the purple ink bled under a damp brush. For the parish register she placed a dry blotter over each margin and pressed the hinge through the blotter."
+      },
+      {
+        "path": "R11/N5791.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA sample leaf from the register shows tidelines where the first wet brush touched the purple writing."
+      },
+      {
+        "path": "R11/N7299.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA carpenter rehung the parish door on two new hinges. Purple paint remained under the brass plate."
+      },
+      {
+        "path": "R11/N9776.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nBlackberry yield was counted on the south transect. Last year's marker colours were written in the margin."
+      },
+      {
+        "path": "R11/N8384.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe shell-bead cabinet was repainted a cooler grey. Its colour in last year's catalogue is inaccurate."
+      },
+      {
+        "path": "R11/N9119.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЗасохший лист капусты в школьном гербарии снабжён рисунком прожилок и датой сбора."
+      },
+      {
+        "path": "R11/N6578.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nWoke up before sunrise, listened to birds and read a few pages. The morning felt unhurried. A diary entry, not a habit target."
+      },
+      {
+        "path": "R11/N8582.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe violin bridge was traced on paper for a student drawing exercise. The case remained closed during class."
+      },
+      {
+        "path": "R11/N4896.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nReading list entry: https://docs.python.org/3/library/pathlib.html. I have bookmarked this page but have not read it closely."
+      },
+      {
+        "path": "R11/N9372.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nBefore the Beacon review on Thursday, replace the broken dataset download and verify that the checksum matches the published manifest. I own this follow-up."
+      }
+    ]
+  },
+  {
+    "id": "Q021",
+    "results": [
+      {
+        "path": "R11/N4504.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВо время ночного учёта сов фонари распугивали птиц. Наблюдатели погасили белый свет, оставили слабый красный и стали записывать крики до подхода к опушке."
+      },
+      {
+        "path": "R11/N2806.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВчера перечитал старые письма. Странно увидеть, как изменились приоритеты за несколько лет. Записываю ощущение для себя."
+      },
+      {
+        "path": "R11/N6548.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСегодня впервые за долгое время спокойно гулял без наушников. Вечером почувствовал, что меньше хочется проверять телефон. Хочу сохранить это воспоминание, ничего предпринимать не нужно."
+      },
+      {
+        "path": "R11/N4871.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nКорреляция описывает статистическую связь переменных, а причинность требует дополнительных оснований. Скрытый фактор может объяснить наблюдаемую зависимость. Оставляю как постоянную справку."
+      },
+      {
+        "path": "R11/N6578.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nWoke up before sunrise, listened to birds and read a few pages. The morning felt unhurried. A diary entry, not a habit target."
+      },
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N6266.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nДля Studio придумался визуальный мотив: интерфейс как полупрозрачные листы кальки, каждый слой отвечает за один этап. Пока набросок концепции, не заказ."
+      },
+      {
+        "path": "R11/N7366.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВечером впервые прошёл десять километров: 2 часа 5 минут, маршрут и время хочу сравнивать. Но этот день важен ещё и как личное воспоминание."
+      },
+      {
+        "path": "R11/N1200.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСохранил ссылку на WCAG для Studio. Тут же придумал вариант навигации по контрасту, пока неясно, что из этого сохранить как основную запись."
+      },
+      {
+        "path": "R11/N7944.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nI walked home in the snow and noticed how quiet the streets were. I want to remember this evening, especially the warm lights in the windows."
+      }
+    ]
+  },
+  {
+    "id": "Q022",
+    "results": [
+      {
+        "path": "R11/N6578.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nWoke up before sunrise, listened to birds and read a few pages. The morning felt unhurried. A diary entry, not a habit target."
+      },
+      {
+        "path": "R11/N3634.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nOn the north transect a linen flag caught on blackberry thorns. Switching to a stiff split-cane marker let the crew find each buried gauge after the storm."
+      },
+      {
+        "path": "R11/N4504.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВо время ночного учёта сов фонари распугивали птиц. Наблюдатели погасили белый свет, оставили слабый красный и стали записывать крики до подхода к опушке."
+      },
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N9930.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nPossible Atlas experiment: let first-time visitors see an interactive sample without creating an account. No implementation has been agreed."
+      },
+      {
+        "path": "R11/N2986.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAccessibility lab: navigate a demo page without a mouse and identify three focus-order problems. Record the technique for future practice."
+      },
+      {
+        "path": "R11/N6145.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe train ride felt unexpectedly peaceful. I spent most of it looking at the landscape instead of working. Recording the feeling for myself."
+      },
+      {
+        "path": "R11/N9768.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nI sat on the balcony and watched the afternoon rain. A quiet memory I want to keep."
+      },
+      {
+        "path": "R11/N6548.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСегодня впервые за долгое время спокойно гулял без наушников. Вечером почувствовал, что меньше хочется проверять телефон. Хочу сохранить это воспоминание, ничего предпринимать не нужно."
+      },
+      {
+        "path": "R11/N7944.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nI walked home in the snow and noticed how quiet the streets were. I want to remember this evening, especially the warm lights in the windows."
+      }
+    ]
+  },
+  {
+    "id": "Q023",
+    "results": [
+      {
+        "path": "R11/N4504.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВо время ночного учёта сов фонари распугивали птиц. Наблюдатели погасили белый свет, оставили слабый красный и стали записывать крики до подхода к опушке."
+      },
+      {
+        "path": "R11/N5505.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nI promised to re-run the Beacon import for the missing February records tomorrow. Record the row count before and after the import."
+      },
+      {
+        "path": "R11/N3172.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Lease истёк, а воркер вернулся\n\nСценарий для очереди тяжёлых расчётов. Воркер A забрал задание и завис. Heartbeat пропал, lease истёк, планировщик отдал задание воркеру B. B закончил работу. Потом A ожил и тоже пытается опубликовать результат.\n\nВ интерфейсе давно показан новый владелец. Старый процесс об этом может ничего не знать. Истечение времени не останавливает его физически.\n\n## Где проверять право на запись\n\nВариант — выдавать каждому новому владельцу монотонно растущий fencing token. Хранилище запоминает наибольший принятый номер для ресурса и отказывает записям со старым номером. Проверка и запись результата должны быть одной атомарной операцией. Если проверяет только воркер, остаётся та же проблема с паузой.\n\nПосле перезапуска планировщика номера не должны начинаться заново. Отказ по старому номеру стоит показывать отдельно: бессмысленно повторять его как временную ошибку диска. Одинаковое содержимое результатов тут ничего не меняет — проверяется право писать.\n\nДля такого варианта fencing есть тонкость: одного факта выдачи нового номера мало. Хранилище должно узнать его. В сценарии выше оно уже приняло запись B и поэтому отклонит A. Поведение до первой записи B надо определить отдельно в протоколе передачи владения.\n\n## Рядом с выкладкой\n\nНовую версию сначала пустить на один canary worker. Сравнить время ожидания в очереди, ошибки и контрольные суммы выходных файлов. Конфиг читается при старте, ревизия видна в статусе. Готовые локальные файлы публикуются переименованием временных. Старый бинарник оставить для отката, но уже опубликованные эффекты откат кода не отменит.\n\nНа остановке: закрыть приём заданий, дать коротким закончиться, сохранить ID остальных и отметить обслуживание в журнале. Очередь с истёкшими lease не чистить вслепую — там сведения о выполненной работе. Новый планировщик читает сохранённое состояние, а не старый счётчик из памяти.\n\n## Что ещё проверить\n\nНужен прогон с паузой A и записью B. В журнал собрать ID задания, историю lease, принятый номер и ревизию результата. Записи могут прийти не по порядку: зависший процесс мог буферизовать лог. Часы и панель владельцев помогают разбору, но не доказывают право на запись.\n\nЭтот сценарий пока не запускался. Критерий проверки — старую запись действительно отклоняет принимающее хранилище."
+      },
+      {
+        "path": "R11/N3194.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nBeacon, выгрузка за неделю: 87 источников проверено, 9 отклонено, 3 требуют повторной сверки. Метод подсчёта прежний. Это запись показателей."
+      },
+      {
+        "path": "R11/N2033.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# CSV с разметкой: где испортить данные ещё до обучения\n\n## До парсера\n\nПришла таблица с именами примеров, количеством и числовой оценкой. Сначала сохранить исходные байты и их контрольную сумму. Импорт идёт в staging, не прямо в рабочий датасет. Расширение файла не гарантирует формат; параметры экспорта нужны рядом с партией.\n\nКодировку подтвердить явно. Иначе имена могут превратиться в символы замены ещё до разбора колонок. Проверить кириллицу, не выкидывать недекодируемые байты молча. Переводы строк могут отличаться. BOM должен обрабатываться по правилам декодера или парсера, а не удаляться из произвольных мест.\n\n## Строки и поля\n\nНужен CSV-парсер с кавычками, разделителями внутри поля и переносами строк. Обычный split по запятой сломает такую строку. Обязательные заголовки должны присутствовать ровно по одному разу. ID строки сохранить для диагностики.\n\nПустое поле, отсутствующая колонка и числовой ноль — разные состояния. Сводка импорта должна показывать принятые и отклонённые строки. Частично прочитанную партию нельзя объявлять полной.\n\n## Десятичная запятая\n\nДля этой условной партии разделитель колонок — точка с запятой, десятичный — запятая. Сначала разобрать CSV, потом числовую колонку в объявленном формате. Поле 12,50 становится числом 12.50, а не двумя полями.\n\nЗаменить все запятые в исходном файле нельзя: заденет текст и quoted-поля. Для разделителей тысяч нужно отдельное правило. Пустая оценка не должна превратиться в ноль. До принятия партии хранить исходный текст поля с диагностикой и проверить все строки, не только несколько удачных.\n\n## Публикация\n\nПринятые данные записать транзакцией или новым поколением, публиковать после проверки. При сбое остаётся рабочим предыдущее. В журнале — хеш источника, настройки парсера и ID отклонённых строк. Исправленная партия получает новый ID; старую ошибку не затирать."
+      },
+      {
+        "path": "R11/N4558.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Журнал экспериментов на SQLite: чтение во время записи\n\nДля небольшого локального трекера хочется читать историю запусков, пока обучение дописывает метрики. В WAL читатель держит свой снимок, а другое соединение добавляет изменения в журнал. Копировать живую базу ради каждого отчёта не нужно.\n\nНо писатель всё равно один. Длинный читающий запрос может задержать checkpoint и раздуть WAL. Сначала посмотреть длительность транзакций, потом трогать таймауты.\n\nРежим WAL включается явно. Файлы базы, WAL и shared memory участвуют в одной схеме работы; копия одного живого файла не становится от этого корректным backup. Отдельно решить, как делать резервную копию и когда читатели отпускают снимки."
+      },
+      {
+        "path": "R11/N8940.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПоказания счётчика воды: 1 июня — 105,2 м³; 1 июля — 108,7 м³. Единица измерения указана. Запись для исторического ряда."
+      },
+      {
+        "path": "R11/N3619.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nStudio quarterly figures: 24 completed deliverables, 6 requiring more than two revisions. This is a recorded metric series, not a meeting summary."
+      },
+      {
+        "path": "R11/N8847.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Номера страниц всё ещё бывают удобны\n\nДля маленького фиксированного отчёта LIMIT и OFFSET понятны: можно сразу открыть страницу с номером. База пропускает строки до смещения и отдаёт порцию. На больших смещениях цена может стать заметной.\n\nЕсли перед текущей страницей появляются новые записи, между запросами будут повторы или пропуски. Уникальная сортировка убирает неоднозначные равенства, но не мешает позициям двигаться.\n\nДля отчёта по уже зафиксированному снимку нумерация остаётся разумным вариантом. Сначала определить, это живой список или готовый отчёт, а потом выбирать механизм пагинации."
+      },
+      {
+        "path": "R11/N4564.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПолевой блокнот совиной группы упоминает красный фильтр на резервном фонаре."
+      }
+    ]
+  },
+  {
+    "id": "Q024",
+    "results": [
+      {
+        "path": "R11/N9600.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Попробовать восстановить один старый запуск\n\nВыбрать поколение копии с датой и вернуть несколько файлов в пустой временный каталог. Сравнить байты или контрольные суммы с ожидаемой версией, затем открыть используемые форматы. В выборку включить и текущий файл, и тот, который был удалён.\n\nЗаписать время, недостающие инструменты и ручные шаги поиска нужного поколения. Зелёный статус backup-задачи говорит только о завершении самой задачи.\n\nИнструкция должна работать на другой машине, без привычных настроек по памяти. Пробное восстановление не должно перезаписывать рабочие оригиналы. Пока это сценарий проверки, а не свидетельство, что конкретный запуск уже удалось восстановить."
+      },
+      {
+        "path": "R11/N8061.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe storm surveyor's sketch shows split cane above the gauge and the old torn linen on a thorn."
+      },
+      {
+        "path": "R11/N1049.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# На каком датасете это обучалось?\n\nПапка `dataset/latest` удобна до первого вопроса про старый запуск. Если разметку в ней поправили, одно имя каталога уже не объясняет, какие данные видел тот запуск.\n\nЧерновой вариант: неизменяемые поколения данных, у каждого свой идентификатор и список файлов с контрольными суммами. Запуск ссылается на конкретное поколение. Старые версии удаляются по отдельному правилу хранения, а не вслед за удалением рабочего файла.\n\nДля локальных снимков можно экономить место жёсткими ссылками на неизменившиеся файлы. Но тогда нельзя править файл внутри готового снимка на месте: данные могут быть общими с другими поколениями. Исправление разметки должно попасть в новую версию.\n\nСинхронизируемое зеркало тоже может перенести удаление. Нужны поколения на отдельном диске и проверка восстановления в другой каталог; после копирования и проверки диск можно отключить.\n\nСам список контрольных сумм не восстановит потерянные файлы. И ещё надо решить срок хранения: старый запуск становится трудно повторить, если его данные уже удалены. Политика пока не выбрана."
+      },
+      {
+        "path": "R11/N6208.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Ссылка на файл не создаёт вторую копию\n\nHard link даёт ещё одно имя тем же данным внутри файловой системы. Изменение через любое имя меняет общий файл. Symlink хранит путь, который разрешается при обращении; после переноса цели он может сломаться.\n\nВ снимках на жёстких ссылках готовые поколения должны быть неизменными. Иначе исправление одного файла заденет то, что считалось старой версией. Ни один из этих видов ссылок сам по себе не является независимым backup.\n\nСимлинк на точку монтирования также не доказывает присутствие нужного диска. Перед выбором раскладки данных разобраться, где находится идентичность: в пути, файле или томе. Иначе внешне похожие ссылки будут обещать разное."
+      },
+      {
+        "path": "R11/N7366.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВечером впервые прошёл десять километров: 2 часа 5 минут, маршрут и время хочу сравнивать. Но этот день важен ещё и как личное воспоминание."
+      },
+      {
+        "path": "R11/N3172.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Lease истёк, а воркер вернулся\n\nСценарий для очереди тяжёлых расчётов. Воркер A забрал задание и завис. Heartbeat пропал, lease истёк, планировщик отдал задание воркеру B. B закончил работу. Потом A ожил и тоже пытается опубликовать результат.\n\nВ интерфейсе давно показан новый владелец. Старый процесс об этом может ничего не знать. Истечение времени не останавливает его физически.\n\n## Где проверять право на запись\n\nВариант — выдавать каждому новому владельцу монотонно растущий fencing token. Хранилище запоминает наибольший принятый номер для ресурса и отказывает записям со старым номером. Проверка и запись результата должны быть одной атомарной операцией. Если проверяет только воркер, остаётся та же проблема с паузой.\n\nПосле перезапуска планировщика номера не должны начинаться заново. Отказ по старому номеру стоит показывать отдельно: бессмысленно повторять его как временную ошибку диска. Одинаковое содержимое результатов тут ничего не меняет — проверяется право писать.\n\nДля такого варианта fencing есть тонкость: одного факта выдачи нового номера мало. Хранилище должно узнать его. В сценарии выше оно уже приняло запись B и поэтому отклонит A. Поведение до первой записи B надо определить отдельно в протоколе передачи владения.\n\n## Рядом с выкладкой\n\nНовую версию сначала пустить на один canary worker. Сравнить время ожидания в очереди, ошибки и контрольные суммы выходных файлов. Конфиг читается при старте, ревизия видна в статусе. Готовые локальные файлы публикуются переименованием временных. Старый бинарник оставить для отката, но уже опубликованные эффекты откат кода не отменит.\n\nНа остановке: закрыть приём заданий, дать коротким закончиться, сохранить ID остальных и отметить обслуживание в журнале. Очередь с истёкшими lease не чистить вслепую — там сведения о выполненной работе. Новый планировщик читает сохранённое состояние, а не старый счётчик из памяти.\n\n## Что ещё проверить\n\nНужен прогон с паузой A и записью B. В журнал собрать ID задания, историю lease, принятый номер и ревизию результата. Записи могут прийти не по порядку: зависший процесс мог буферизовать лог. Часы и панель владельцев помогают разбору, но не доказывают право на запись.\n\nЭтот сценарий пока не запускался. Критерий проверки — старую запись действительно отклоняет принимающее хранилище."
+      },
+      {
+        "path": "R11/N5939.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Старый расчёт перезаписал свежий кеш\n\nЗапись кеша относится к конкретной ревизии входа. После изменения исходной записи её надо удалить либо записывать результат под новым ключом ревизии. Короткий TTL только ограничивает время устаревания; мгновенной согласованности он не даёт.\n\nСценарий: медленный расчёт начался на старой версии, новая уже сохранена, потом старый расчёт закончил и записал результат поверх свежего. При публикации стоит проверить ожидаемую ревизию.\n\nВнутрипроцессный кеш может отклонить такую запись, но это не создаёт автоматически те же гарантии у внешнего хранилища. В наблюдениях различать промахи, вытеснения и отказы устаревшей публикации. Иначе три разных причины сведутся к одному «кеш работает плохо»."
+      },
+      {
+        "path": "R11/N3936.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Что сохранять между эпохами\n\nОбучение идёт долго. Хочется пережить падение процесса и продолжить с понятного места. Просто сохранить веса недостаточно: у оптимизатора тоже есть состояние, которое влияет на следующие шаги.\n\nПока вариант — сохраняться на границе эпохи. В checkpoint положить состояние модели и оптимизатора, номер завершённой эпохи. Рядом — конфиг запуска, ревизию кода и идентификатор данных. Если есть scheduler, его состояние тоже придётся учитывать.\n\nЗапись сначала во временный файл, проверка, затем публикация готового checkpoint. Номер завершённого шага нельзя продвигать раньше, чем соответствующее состояние надёжно сохранено. После перезапуска файл ещё надо суметь прочитать.\n\nДо точного продолжения посреди эпохи тут далеко. Остаются порядок батчей, состояния генераторов случайных чисел, аугментации. Даже одинаковый seed не обещает одинаковый результат на другом железе или версии библиотеки.\n\nПроверить на маленьком прогоне: обучение без остановки и обучение с восстановлением. Сначала на одном окружении, без обещания побитового совпадения где угодно. Такого прогона пока нет.\n\nОтдельно: локальный checkpoint ничего не доказывает о внешнем платном запуске, если ответ на него пропал. Тут всё ещё нужно подтверждение от внешней системы."
+      },
+      {
+        "path": "R11/N4504.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВо время ночного учёта сов фонари распугивали птиц. Наблюдатели погасили белый свет, оставили слабый красный и стали записывать крики до подхода к опушке."
+      },
+      {
+        "path": "R11/N3075.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЗвон у старого колодца исчез, когда под ведёрную дужку положили кусочек сыромятной кожи. Резиновая прокладка растрескалась на морозе."
+      }
+    ]
+  },
+  {
+    "id": "Q025",
+    "results": [
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N3696.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe instrument keeper cut a second lid spacer after the first one went missing from the practice room."
+      },
+      {
+        "path": "R11/N8546.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nMaybe a weekly journal could be structured around things I changed my mind about rather than things I accomplished. No routine established yet."
+      },
+      {
+        "path": "R11/N5178.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe spare cuff in the puppet kit has a stitched eyelet to guide the left-hand string."
+      },
+      {
+        "path": "R11/N9056.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAt the puppet theatre the left wrist string tangled against the cape. Threading it through a bone eyelet inside the cuff kept the wrist free during turns."
+      },
+      {
+        "path": "R11/N7107.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA field drawing shows where to place the square washer on the instrument cradle before taking low-water readings."
+      },
+      {
+        "path": "R11/N8582.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe violin bridge was traced on paper for a student drawing exercise. The case remained closed during class."
+      },
+      {
+        "path": "R11/N4612.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDuring the estuary survey, a loose screw let the salinity probe twist in its bracket. A square washer under the bracket kept its orientation stable at ebb tide."
+      },
+      {
+        "path": "R11/N6895.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nStudio might use a single visual rhythm built from alternating wide and narrow panels. This is only a speculative concept."
+      },
+      {
+        "path": "R11/N5791.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA sample leaf from the register shows tidelines where the first wet brush touched the purple writing."
+      }
+    ]
+  },
+  {
+    "id": "Q026",
+    "results": [
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N7557.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Индекс датасета решил, что все файлы удалены\n\n## Что хранится где\n\nПредположим, исходные изображения лежат на съёмном диске, система — на другом. Сканер собирает каталог размеров и контрольных сумм. По каталогу удобно выбирать данные без чтения каждого оригинала. Каталог пересоздаётся, а исходникам нужны отдельные копии. Поколение связывать с конкретным диском, а не с его подписью в файловом менеджере.\n\n## Опасное место в обходе\n\nУдалять записи каталога о пропавших файлах можно только после полного успешного обхода. Нет прав на каталог — значит сканирование неполное. Если считать его пустым, проблема доступа превратится в удаление данных из индекса.\n\nПредыдущий каталог держать до фиксации новой транзакции. В итогах нужны посещённые корни и полнота каждого. Один общий статус «готово» здесь слишком мало говорит.\n\n## После замены диска\n\nПроверить подключение, файловую систему и свободное место. Имя устройства вроде /dev/sdb может поменяться. А точка монтирования без диска остаётся обычным каталогом — доступным и пустым. Сканер может честно обойти его и сделать неправильный вывод.\n\n## Перед очисткой индекса\n\nВ конфиге — ожидаемый UUID файловой системы и файл-маркер на ней. До обхода проверить оба. Нет совпадения — остановиться без удаления записей. После проверенной замены диска ожидаемый ID меняется явно. Симлинк на старый путь этого не заменит.\n\nСначала сверка без удаления: число файлов и выборочные контрольные суммы против прошлого каталога. Только потом включать очистку. Пустая папка от установщика не означает пустой датасет.\n\n## Незавершённое\n\nНужна схема монтирования и расположения backup, без секретов восстановления внутри каталога. Пробное восстановление — в другой каталог. При неудачном переезде оставить оригиналы и прошлый индекс для разбора. Такой переезд в этом сценарии ещё не выполнялся."
+      },
+      {
+        "path": "R11/N6591.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Очередь на GPU: три разных ограничения\n\nЕсть скорость входящих запросов, длина очереди и число одновременно работающих задач. Это разные ручки. Один лимит «не больше N» без пояснения легко настроить не туда.\n\nToken bucket разрешает короткий всплеск, но ограничивает среднюю частоту. Запрос тратит токен; токенов нет — отказ или ограниченное ожидание. Квота на аккаунт нужна, чтобы один клиент не занял весь сервис.\n\nКвоты не рассинхронизируют повторы после аварии. Планировать мощность придётся по потоку задач и времени обработки, а задержки повторов остаются у клиента. На графике нагрузки хочется отдельно видеть новые задания и повторные обращения. Конкретные лимиты без замера длительности обучения пока брать неоткуда."
+      },
+      {
+        "path": "R11/N9541.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСтекло витрины для карманных часов полировали войлоком. Маятников там нет."
+      },
+      {
+        "path": "R11/N3936.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Что сохранять между эпохами\n\nОбучение идёт долго. Хочется пережить падение процесса и продолжить с понятного места. Просто сохранить веса недостаточно: у оптимизатора тоже есть состояние, которое влияет на следующие шаги.\n\nПока вариант — сохраняться на границе эпохи. В checkpoint положить состояние модели и оптимизатора, номер завершённой эпохи. Рядом — конфиг запуска, ревизию кода и идентификатор данных. Если есть scheduler, его состояние тоже придётся учитывать.\n\nЗапись сначала во временный файл, проверка, затем публикация готового checkpoint. Номер завершённого шага нельзя продвигать раньше, чем соответствующее состояние надёжно сохранено. После перезапуска файл ещё надо суметь прочитать.\n\nДо точного продолжения посреди эпохи тут далеко. Остаются порядок батчей, состояния генераторов случайных чисел, аугментации. Даже одинаковый seed не обещает одинаковый результат на другом железе или версии библиотеки.\n\nПроверить на маленьком прогоне: обучение без остановки и обучение с восстановлением. Сначала на одном окружении, без обещания побитового совпадения где угодно. Такого прогона пока нет.\n\nОтдельно: локальный checkpoint ничего не доказывает о внешнем платном запуске, если ответ на него пропал. Тут всё ещё нужно подтверждение от внешней системы."
+      },
+      {
+        "path": "R11/N5944.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПри переносе стеклянных негативов матовый край касался стенки коробки. Перегородки обтянули хлопковой лентой и убрали песчинки, после чего полос на эмульсии больше не появлялось."
+      },
+      {
+        "path": "R11/N1200.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСохранил ссылку на WCAG для Studio. Тут же придумал вариант навигации по контрасту, пока неясно, что из этого сохранить как основную запись."
+      },
+      {
+        "path": "R11/N4612.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDuring the estuary survey, a loose screw let the salinity probe twist in its bracket. A square washer under the bracket kept its orientation stable at ebb tide."
+      },
+      {
+        "path": "R11/N6548.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСегодня впервые за долгое время спокойно гулял без наушников. Вечером почувствовал, что меньше хочется проверять телефон. Хочу сохранить это воспоминание, ничего предпринимать не нужно."
+      },
+      {
+        "path": "R11/N8019.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nОптимистическая блокировка обнаруживает конфликт на этапе записи через проверку версии. В отличие от удержания блокировки при чтении, она предполагает редкие конфликты. Сохранить как справку."
+      }
+    ]
+  },
+  {
+    "id": "Q027",
+    "results": [
+      {
+        "path": "R11/N3696.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe instrument keeper cut a second lid spacer after the first one went missing from the practice room."
+      },
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N5178.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe spare cuff in the puppet kit has a stitched eyelet to guide the left-hand string."
+      },
+      {
+        "path": "R11/N9107.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nКоробка с цветными слайдами открывается за кожаную петлю; матовое стекло стоит в проекторе."
+      },
+      {
+        "path": "R11/N9541.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСтекло витрины для карманных часов полировали войлоком. Маятников там нет."
+      },
+      {
+        "path": "R11/N7107.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA field drawing shows where to place the square washer on the instrument cradle before taking low-water readings."
+      },
+      {
+        "path": "R11/N4612.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDuring the estuary survey, a loose screw let the salinity probe twist in its bracket. A square washer under the bracket kept its orientation stable at ebb tide."
+      },
+      {
+        "path": "R11/N7342.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСмотритель хранит изношенную кожаную полоску от дужки в ящике возле ворота."
+      },
+      {
+        "path": "R11/N8384.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe shell-bead cabinet was repainted a cooler grey. Its colour in last year's catalogue is inaccurate."
+      },
+      {
+        "path": "R11/N9182.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nStudio design drill: rebuild a small settings panel using only a spacing scale, compare two variants and explain which hierarchy is easier to scan."
+      }
+    ]
+  },
+  {
+    "id": "Q028",
+    "results": [
+      {
+        "path": "R11/N4170.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nBeacon call notes: the group reviewed the source shortlist, agreed on an exclusion rule and left the duplication question open. These are the discussion minutes."
+      },
+      {
+        "path": "R11/N8582.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe violin bridge was traced on paper for a student drawing exercise. The case remained closed during class."
+      },
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N3083.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA visual concept for Studio: a sequence of nested apertures that narrows as the reader moves from exploration to a final choice. Just an early sketch."
+      },
+      {
+        "path": "R11/N6578.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nWoke up before sunrise, listened to birds and read a few pages. The morning felt unhurried. A diary entry, not a habit target."
+      },
+      {
+        "path": "R11/N6895.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nStudio might use a single visual rhythm built from alternating wide and narrow panels. This is only a speculative concept."
+      },
+      {
+        "path": "R11/N9870.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВ список литературы: Дон Норман, The Design of Everyday Things, revised edition, 2013. Книга ещё не прочитана, это запись об источнике."
+      },
+      {
+        "path": "R11/N6369.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПосле поездки понял, что мне нравится медленный ритм небольших городов. Воспоминание о прогулке вдоль воды, без планов и задач."
+      },
+      {
+        "path": "R11/N4684.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nStudio research bookmark: https://www.w3.org/TR/WCAG22/. Set aside for reading, not a design requirement yet."
+      },
+      {
+        "path": "R11/N3696.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe instrument keeper cut a second lid spacer after the first one went missing from the practice room."
+      }
+    ]
+  },
+  {
+    "id": "Q029",
+    "results": [
+      {
+        "path": "R11/N5944.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПри переносе стеклянных негативов матовый край касался стенки коробки. Перегородки обтянули хлопковой лентой и убрали песчинки, после чего полос на эмульсии больше не появлялось."
+      },
+      {
+        "path": "R11/N5053.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВ тоннеле с капустной рассадой земля у входа пересыхала первой. На крайний ряд направили отдельную струйку из капельницы, сохранив общий полив прежним."
+      },
+      {
+        "path": "R11/N8565.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nУ входа в парник висит схема дополнительной капельной ветки; она касается только крайнего ряда."
+      },
+      {
+        "path": "R11/N7387.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Как выбрать единственный планировщик\n\nОбычную работу должен раздавать один активный планировщик. Lease и периодический heartbeat позволяют выбрать замену, если старая машина исчезла. Короткий срок ускоряет переключение, но чаще принимает долгую паузу за отказ.\n\nИстёкший lease меняет право выдавать новые задания. Старый процесс от этого физически не остановится и может проснуться позже. Здесь пока только выбор лидера и наблюдение за ним. Механизм отклонения его старых записей на стороне хранилища в этой схеме не описан.\n\nПереключения должны быть видны в журнале. Порядок прихода логов и показания часов сами по себе не доказывают, кто действовал первым. Нужно отдельно разобраться с записью результатов после смены лидера."
+      },
+      {
+        "path": "R11/N4953.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Кеш признаков — сохранять или пересчитывать?\n\nДопустим, подготовка признаков пишет промежуточные файлы во временный каталог. Исходные данные лежат отдельно, ручных правок в кеше нет. Если преобразование дешёвое и повторяемое, после сбоя проще удалить этот каталог и пересчитать всё.\n\nВосстановление с середины звучит полезно, но за него придётся платить кодом: какие файлы готовы, какие недописаны, что делать со сменой схемы. Для небольшого расчёта это может оказаться дороже самого пересчёта.\n\nГраница решения — стоимость работы. Если признаки считаются всю ночь или внутри есть платные запросы, «просто начать заново» уже не подходит. И кеш перестаёт быть одноразовым, как только в нём появляется единственная копия ручной разметки.\n\nВ журнале нужны версия входных данных и версия преобразования. Готовый набор можно публиковать атомарной сменой указателя на каталог, если хранилище это поддерживает. Читателям не стоит подхватывать полусобранный набор.\n\nОсталось измерить пересчёт на полном объёме. Пока неизвестно, действительно ли он дешёвый."
+      },
+      {
+        "path": "R11/N8695.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nУ колодца заменили табличку с номером участка; ведро осталось прежним."
+      },
+      {
+        "path": "R11/N3118.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nНа хлебных ящиках перекрасили только внешнее клеймо; тёмный трафарет сохнет дольше."
+      },
+      {
+        "path": "R11/N3075.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЗвон у старого колодца исчез, когда под ведёрную дужку положили кусочек сыромятной кожи. Резиновая прокладка растрескалась на морозе."
+      },
+      {
+        "path": "R11/N3172.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Lease истёк, а воркер вернулся\n\nСценарий для очереди тяжёлых расчётов. Воркер A забрал задание и завис. Heartbeat пропал, lease истёк, планировщик отдал задание воркеру B. B закончил работу. Потом A ожил и тоже пытается опубликовать результат.\n\nВ интерфейсе давно показан новый владелец. Старый процесс об этом может ничего не знать. Истечение времени не останавливает его физически.\n\n## Где проверять право на запись\n\nВариант — выдавать каждому новому владельцу монотонно растущий fencing token. Хранилище запоминает наибольший принятый номер для ресурса и отказывает записям со старым номером. Проверка и запись результата должны быть одной атомарной операцией. Если проверяет только воркер, остаётся та же проблема с паузой.\n\nПосле перезапуска планировщика номера не должны начинаться заново. Отказ по старому номеру стоит показывать отдельно: бессмысленно повторять его как временную ошибку диска. Одинаковое содержимое результатов тут ничего не меняет — проверяется право писать.\n\nДля такого варианта fencing есть тонкость: одного факта выдачи нового номера мало. Хранилище должно узнать его. В сценарии выше оно уже приняло запись B и поэтому отклонит A. Поведение до первой записи B надо определить отдельно в протоколе передачи владения.\n\n## Рядом с выкладкой\n\nНовую версию сначала пустить на один canary worker. Сравнить время ожидания в очереди, ошибки и контрольные суммы выходных файлов. Конфиг читается при старте, ревизия видна в статусе. Готовые локальные файлы публикуются переименованием временных. Старый бинарник оставить для отката, но уже опубликованные эффекты откат кода не отменит.\n\nНа остановке: закрыть приём заданий, дать коротким закончиться, сохранить ID остальных и отметить обслуживание в журнале. Очередь с истёкшими lease не чистить вслепую — там сведения о выполненной работе. Новый планировщик читает сохранённое состояние, а не старый счётчик из памяти.\n\n## Что ещё проверить\n\nНужен прогон с паузой A и записью B. В журнал собрать ID задания, историю lease, принятый номер и ревизию результата. Записи могут прийти не по порядку: зависший процесс мог буферизовать лог. Часы и панель владельцев помогают разбору, но не доказывают право на запись.\n\nЭтот сценарий пока не запускался. Критерий проверки — старую запись действительно отклоняет принимающее хранилище."
+      },
+      {
+        "path": "R11/N2806.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВчера перечитал старые письма. Странно увидеть, как изменились приоритеты за несколько лет. Записываю ощущение для себя."
+      }
+    ]
+  },
+  {
+    "id": "Q030",
+    "results": [
+      {
+        "path": "R11/N7107.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA field drawing shows where to place the square washer on the instrument cradle before taking low-water readings."
+      },
+      {
+        "path": "R11/N5053.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВ тоннеле с капустной рассадой земля у входа пересыхала первой. На крайний ряд направили отдельную струйку из капельницы, сохранив общий полив прежним."
+      },
+      {
+        "path": "R11/N5791.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA sample leaf from the register shows tidelines where the first wet brush touched the purple writing."
+      },
+      {
+        "path": "R11/N6483.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA design token names a reusable design decision, such as a spacing size or semantic color. It separates intent from the implementation value. Keep as reference material."
+      },
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N8565.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nУ входа в парник висит схема дополнительной капельной ветки; она касается только крайнего ряда."
+      },
+      {
+        "path": "R11/N4612.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDuring the estuary survey, a loose screw let the salinity probe twist in its bracket. A square washer under the bracket kept its orientation stable at ebb tide."
+      },
+      {
+        "path": "R11/N5198.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA short explanation of transaction isolation, followed by a lab with instructions to reproduce a dirty read. Both halves are meant to be kept."
+      },
+      {
+        "path": "R11/N4385.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA conservator found that the purple ink bled under a damp brush. For the parish register she placed a dry blotter over each margin and pressed the hinge through the blotter."
+      },
+      {
+        "path": "R11/N4099.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nХлеб из муки тёмного помола опадал в дороге. Пекарь остужал буханки на решётке два часа перед упаковкой, и в ящиках перестало собираться столько конденсата."
+      }
+    ]
+  },
+  {
+    "id": "Q031",
+    "results": [
+      {
+        "path": "R11/N5053.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВ тоннеле с капустной рассадой земля у входа пересыхала первой. На крайний ряд направили отдельную струйку из капельницы, сохранив общий полив прежним."
+      },
+      {
+        "path": "R11/N9119.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЗасохший лист капусты в школьном гербарии снабжён рисунком прожилок и датой сбора."
+      },
+      {
+        "path": "R11/N9768.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nI sat on the balcony and watched the afternoon rain. A quiet memory I want to keep."
+      },
+      {
+        "path": "R11/N4797.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe puppet cape was dyed with walnut husks. The tailor kept a sample next to the button card."
+      },
+      {
+        "path": "R11/N8565.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nУ входа в парник висит схема дополнительной капельной ветки; она касается только крайнего ряда."
+      },
+      {
+        "path": "R11/N6578.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nWoke up before sunrise, listened to birds and read a few pages. The morning felt unhurried. A diary entry, not a habit target."
+      },
+      {
+        "path": "R11/N7389.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nPossible Atlas onboarding experiment: a sample form. I committed to implementing a demo by Friday. Both the speculative idea and the assigned work matter."
+      },
+      {
+        "path": "R11/N9306.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nНа семейном ужине снова рассказывали одну и ту же историю. На этот раз заметил детали, которые раньше пропускал. Хочу сохранить момент."
+      },
+      {
+        "path": "R11/N5791.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA sample leaf from the register shows tidelines where the first wet brush touched the purple writing."
+      },
+      {
+        "path": "R11/N5776.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nI cooked with friends for the first time in months. Everyone stayed long after dinner. This small memory deserves its own place."
+      }
+    ]
+  },
+  {
+    "id": "Q032",
+    "results": [
+      {
+        "path": "R11/N6591.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Очередь на GPU: три разных ограничения\n\nЕсть скорость входящих запросов, длина очереди и число одновременно работающих задач. Это разные ручки. Один лимит «не больше N» без пояснения легко настроить не туда.\n\nToken bucket разрешает короткий всплеск, но ограничивает среднюю частоту. Запрос тратит токен; токенов нет — отказ или ограниченное ожидание. Квота на аккаунт нужна, чтобы один клиент не занял весь сервис.\n\nКвоты не рассинхронизируют повторы после аварии. Планировать мощность придётся по потоку задач и времени обработки, а задержки повторов остаются у клиента. На графике нагрузки хочется отдельно видеть новые задания и повторные обращения. Конкретные лимиты без замера длительности обучения пока брать неоткуда."
+      },
+      {
+        "path": "R11/N5053.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВ тоннеле с капустной рассадой земля у входа пересыхала первой. На крайний ряд направили отдельную струйку из капельницы, сохранив общий полив прежним."
+      },
+      {
+        "path": "R11/N4953.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Кеш признаков — сохранять или пересчитывать?\n\nДопустим, подготовка признаков пишет промежуточные файлы во временный каталог. Исходные данные лежат отдельно, ручных правок в кеше нет. Если преобразование дешёвое и повторяемое, после сбоя проще удалить этот каталог и пересчитать всё.\n\nВосстановление с середины звучит полезно, но за него придётся платить кодом: какие файлы готовы, какие недописаны, что делать со сменой схемы. Для небольшого расчёта это может оказаться дороже самого пересчёта.\n\nГраница решения — стоимость работы. Если признаки считаются всю ночь или внутри есть платные запросы, «просто начать заново» уже не подходит. И кеш перестаёт быть одноразовым, как только в нём появляется единственная копия ручной разметки.\n\nВ журнале нужны версия входных данных и версия преобразования. Готовый набор можно публиковать атомарной сменой указателя на каталог, если хранилище это поддерживает. Читателям не стоит подхватывать полусобранный набор.\n\nОсталось измерить пересчёт на полном объёме. Пока неизвестно, действительно ли он дешёвый."
+      },
+      {
+        "path": "R11/N8565.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nУ входа в парник висит схема дополнительной капельной ветки; она касается только крайнего ряда."
+      },
+      {
+        "path": "R11/N4483.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Список запусков растёт между страницами\n\nOFFSET неудобен, если новые запуски постоянно появляются в начале списка. Границы сдвигаются: на следующей странице можно снова увидеть уже прочитанное.\n\nВариант — курсор из времени и уникального ID последней строки. Следующую порцию выбирать строго после этой пары в том же порядке. Второй ключ нужен, когда время совпало. Фильтры и направление сортировки тоже часть курсора.\n\nЭто решает смещение позиций, но не делает всю базу неизменной. Для выгрузки обучающего набора из изменяемых записей понадобится ещё граница снимка или версия данных. Не хочется обещать экспорт той же ручкой, которой листается живая лента."
+      },
+      {
+        "path": "R11/N7492.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nMy first long walk after a difficult week: 10 km in 125 minutes, recorded for comparison, but also a personal memory of the place and how I felt."
+      },
+      {
+        "path": "R11/N9119.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЗасохший лист капусты в школьном гербарии снабжён рисунком прожилок и датой сбора."
+      },
+      {
+        "path": "R11/N3634.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nOn the north transect a linen flag caught on blackberry thorns. Switching to a stiff split-cane marker let the crew find each buried gauge after the storm."
+      },
+      {
+        "path": "R11/N3150.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nElectricity readings: May 1, 1421 kWh; June 1, 1560 kWh. Same meter; retain the readings for later calculation."
+      },
+      {
+        "path": "R11/N8061.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe storm surveyor's sketch shows split cane above the gauge and the old torn linen on a thorn."
+      }
+    ]
+  },
+  {
+    "id": "Q033",
+    "results": [
+      {
+        "path": "R11/N7107.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA field drawing shows where to place the square washer on the instrument cradle before taking low-water readings."
+      },
+      {
+        "path": "R11/N7847.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe museum technician kept the removed waxed feet to demonstrate why shell trays used to shift."
+      },
+      {
+        "path": "R11/N4612.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDuring the estuary survey, a loose screw let the salinity probe twist in its bracket. A square washer under the bracket kept its orientation stable at ebb tide."
+      },
+      {
+        "path": "R11/N4797.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe puppet cape was dyed with walnut husks. The tailor kept a sample next to the button card."
+      },
+      {
+        "path": "R11/N5198.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA short explanation of transaction isolation, followed by a lab with instructions to reproduce a dirty read. Both halves are meant to be kept."
+      },
+      {
+        "path": "R11/N9056.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAt the puppet theatre the left wrist string tangled against the cape. Threading it through a bone eyelet inside the cuff kept the wrist free during turns."
+      },
+      {
+        "path": "R11/N8940.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПоказания счётчика воды: 1 июня — 105,2 м³; 1 июля — 108,7 м³. Единица измерения указана. Запись для исторического ряда."
+      },
+      {
+        "path": "R11/N9768.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nI sat on the balcony and watched the afternoon rain. A quiet memory I want to keep."
+      },
+      {
+        "path": "R11/N3137.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAfter fitting cork feet to the museum drawer, the shell beads stopped creeping forward when the gallery door slammed. Wax under the old feet had made the runners slip."
+      },
+      {
+        "path": "R11/N4504.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВо время ночного учёта сов фонари распугивали птиц. Наблюдатели погасили белый свет, оставили слабый красный и стали записывать крики до подхода к опушке."
+      }
+    ]
+  },
+  {
+    "id": "Q034",
+    "results": [
+      {
+        "path": "R11/N4558.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Журнал экспериментов на SQLite: чтение во время записи\n\nДля небольшого локального трекера хочется читать историю запусков, пока обучение дописывает метрики. В WAL читатель держит свой снимок, а другое соединение добавляет изменения в журнал. Копировать живую базу ради каждого отчёта не нужно.\n\nНо писатель всё равно один. Длинный читающий запрос может задержать checkpoint и раздуть WAL. Сначала посмотреть длительность транзакций, потом трогать таймауты.\n\nРежим WAL включается явно. Файлы базы, WAL и shared memory участвуют в одной схеме работы; копия одного живого файла не становится от этого корректным backup. Отдельно решить, как делать резервную копию и когда читатели отпускают снимки."
+      },
+      {
+        "path": "R11/N4612.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDuring the estuary survey, a loose screw let the salinity probe twist in its bracket. A square washer under the bracket kept its orientation stable at ebb tide."
+      },
+      {
+        "path": "R11/N4504.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВо время ночного учёта сов фонари распугивали птиц. Наблюдатели погасили белый свет, оставили слабый красный и стали записывать крики до подхода к опушке."
+      },
+      {
+        "path": "R11/N4385.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA conservator found that the purple ink bled under a damp brush. For the parish register she placed a dry blotter over each margin and pressed the hinge through the blotter."
+      },
+      {
+        "path": "R11/N7107.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA field drawing shows where to place the square washer on the instrument cradle before taking low-water readings."
+      },
+      {
+        "path": "R11/N7366.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВечером впервые прошёл десять километров: 2 часа 5 минут, маршрут и время хочу сравнивать. Но этот день важен ещё и как личное воспоминание."
+      },
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N2398.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Endpoint появился, а DNS всё ещё говорит NXDOMAIN\n\nРезолвер кеширует и отрицательные ответы. Если сначала спросить о несуществующем имени, а потом создать запись для сервиса, этот резолвер может продолжать отвечать NXDOMAIN до истечения отрицательного кеша.\n\nПроверить авторитетный сервер отдельно от рекурсивного. Правильную запись бессмысленно сохранять снова и снова. Низкий TTL, выставленный уже после отрицательного ответа, не удалит ранее сохранённые кеши задним числом.\n\nЕсть ещё кеш ОС и браузера. Для сравнения проверок записывать время наблюдения и смотреть сведения об authority в ответе. Иначе два теста с разницей во времени легко принять за противоречие."
+      },
+      {
+        "path": "R11/N1241.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Выгрузить датасет порциями и не смешать версии\n\nКурсор избавляет от сдвига позиций, но записи во время долгого экспорта всё ещё могут меняться или исчезать. Для согласованного набора нужен снимок базы либо неизменяемая версия датасета.\n\nКаждый токен продолжения привязать к этой версии, фильтрам и уникальному порядку. Если снимок истёк, лучше остановиться с явной ошибкой, чем незаметно дочитать из другого состояния.\n\nДля append-only данных иногда хватает верхней границы, зафиксированной в начале. Только надо явно записать предположения. Одного времени мало, если возможны равные timestamp или вставки задним числом. Метаданные экспорта положить рядом с файлами: позже по ним проверять полноту."
+      },
+      {
+        "path": "R11/N9056.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAt the puppet theatre the left wrist string tangled against the cape. Threading it through a bone eyelet inside the cuff kept the wrist free during turns."
+      }
+    ]
+  },
+  {
+    "id": "Q035",
+    "results": [
+      {
+        "path": "R11/N4612.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDuring the estuary survey, a loose screw let the salinity probe twist in its bracket. A square washer under the bracket kept its orientation stable at ebb tide."
+      },
+      {
+        "path": "R11/N7713.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAtlas sandbox exercise: simulate a slow form submission and inspect the network timeline. Explain where duplicate requests arise; this is a learning lab, not a release task."
+      },
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N8940.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПоказания счётчика воды: 1 июня — 105,2 м³; 1 июля — 108,7 м³. Единица измерения указана. Запись для исторического ряда."
+      },
+      {
+        "path": "R11/N9930.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nPossible Atlas experiment: let first-time visitors see an interactive sample without creating an account. No implementation has been agreed."
+      },
+      {
+        "path": "R11/N5791.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA sample leaf from the register shows tidelines where the first wet brush touched the purple writing."
+      },
+      {
+        "path": "R11/N8025.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAt the Beacon research sync, Nina shared preliminary observations. Alex disagreed with the proposed sampling window. No final decision was made."
+      },
+      {
+        "path": "R11/N8197.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nBeacon experiment log: 40 documents in the sample; 31 accepted, 5 rejected, 4 unresolved. Reported counts are from this particular run."
+      },
+      {
+        "path": "R11/N7389.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nPossible Atlas onboarding experiment: a sample form. I committed to implementing a demo by Friday. Both the speculative idea and the assigned work matter."
+      },
+      {
+        "path": "R11/N5053.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВ тоннеле с капустной рассадой земля у входа пересыхала первой. На крайний ряд направили отдельную струйку из капельницы, сохранив общий полив прежним."
+      }
+    ]
+  },
+  {
+    "id": "Q036",
+    "results": [
+      {
+        "path": "R11/N4612.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDuring the estuary survey, a loose screw let the salinity probe twist in its bracket. A square washer under the bracket kept its orientation stable at ebb tide."
+      },
+      {
+        "path": "R11/N8940.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПоказания счётчика воды: 1 июня — 105,2 м³; 1 июля — 108,7 м³. Единица измерения указана. Запись для исторического ряда."
+      },
+      {
+        "path": "R11/N9776.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nBlackberry yield was counted on the south transect. Last year's marker colours were written in the margin."
+      },
+      {
+        "path": "R11/N5053.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВ тоннеле с капустной рассадой земля у входа пересыхала первой. На крайний ряд направили отдельную струйку из капельницы, сохранив общий полив прежним."
+      },
+      {
+        "path": "R11/N9768.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nI sat on the balcony and watched the afternoon rain. A quiet memory I want to keep."
+      },
+      {
+        "path": "R11/N8061.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe storm surveyor's sketch shows split cane above the gauge and the old torn linen on a thorn."
+      },
+      {
+        "path": "R11/N8025.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAt the Beacon research sync, Nina shared preliminary observations. Alex disagreed with the proposed sampling window. No final decision was made."
+      },
+      {
+        "path": "R11/N3634.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nOn the north transect a linen flag caught on blackberry thorns. Switching to a stiff split-cane marker let the crew find each buried gauge after the storm."
+      },
+      {
+        "path": "R11/N3150.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nElectricity readings: May 1, 1421 kWh; June 1, 1560 kWh. Same meter; retain the readings for later calculation."
+      },
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      }
+    ]
+  },
+  {
+    "id": "Q037",
+    "results": [
+      {
+        "path": "R11/N1241.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Выгрузить датасет порциями и не смешать версии\n\nКурсор избавляет от сдвига позиций, но записи во время долгого экспорта всё ещё могут меняться или исчезать. Для согласованного набора нужен снимок базы либо неизменяемая версия датасета.\n\nКаждый токен продолжения привязать к этой версии, фильтрам и уникальному порядку. Если снимок истёк, лучше остановиться с явной ошибкой, чем незаметно дочитать из другого состояния.\n\nДля append-only данных иногда хватает верхней границы, зафиксированной в начале. Только надо явно записать предположения. Одного времени мало, если возможны равные timestamp или вставки задним числом. Метаданные экспорта положить рядом с файлами: позже по ним проверять полноту."
+      },
+      {
+        "path": "R11/N5944.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПри переносе стеклянных негативов матовый край касался стенки коробки. Перегородки обтянули хлопковой лентой и убрали песчинки, после чего полос на эмульсии больше не появлялось."
+      },
+      {
+        "path": "R11/N6780.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЛаборант подписал образец хлопковой ленты, которой обтянут разделитель в коробке для негативов."
+      },
+      {
+        "path": "R11/N4099.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nХлеб из муки тёмного помола опадал в дороге. Пекарь остужал буханки на решётке два часа перед упаковкой, и в ящиках перестало собираться столько конденсата."
+      },
+      {
+        "path": "R11/N7342.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСмотритель хранит изношенную кожаную полоску от дужки в ящике возле ворота."
+      },
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N3936.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Что сохранять между эпохами\n\nОбучение идёт долго. Хочется пережить падение процесса и продолжить с понятного места. Просто сохранить веса недостаточно: у оптимизатора тоже есть состояние, которое влияет на следующие шаги.\n\nПока вариант — сохраняться на границе эпохи. В checkpoint положить состояние модели и оптимизатора, номер завершённой эпохи. Рядом — конфиг запуска, ревизию кода и идентификатор данных. Если есть scheduler, его состояние тоже придётся учитывать.\n\nЗапись сначала во временный файл, проверка, затем публикация готового checkpoint. Номер завершённого шага нельзя продвигать раньше, чем соответствующее состояние надёжно сохранено. После перезапуска файл ещё надо суметь прочитать.\n\nДо точного продолжения посреди эпохи тут далеко. Остаются порядок батчей, состояния генераторов случайных чисел, аугментации. Даже одинаковый seed не обещает одинаковый результат на другом железе или версии библиотеки.\n\nПроверить на маленьком прогоне: обучение без остановки и обучение с восстановлением. Сначала на одном окружении, без обещания побитового совпадения где угодно. Такого прогона пока нет.\n\nОтдельно: локальный checkpoint ничего не доказывает о внешнем платном запуске, если ответ на него пропал. Тут всё ещё нужно подтверждение от внешней системы."
+      },
+      {
+        "path": "R11/N4385.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA conservator found that the purple ink bled under a damp brush. For the parish register she placed a dry blotter over each margin and pressed the hinge through the blotter."
+      },
+      {
+        "path": "R11/N4062.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПисьмо от тестировщика: в Atlas результаты поиска сбрасываются после смены вкладки. Я обещал исправить до демонстрации, но ещё не начинал."
+      },
+      {
+        "path": "R11/N8019.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nОптимистическая блокировка обнаруживает конфликт на этапе записи через проверку версии. В отличие от удержания блокировки при чтении, она предполагает редкие конфликты. Сохранить как справку."
+      }
+    ]
+  },
+  {
+    "id": "Q038",
+    "results": [
+      {
+        "path": "R11/N3137.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAfter fitting cork feet to the museum drawer, the shell beads stopped creeping forward when the gallery door slammed. Wax under the old feet had made the runners slip."
+      },
+      {
+        "path": "R11/N7299.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA carpenter rehung the parish door on two new hinges. Purple paint remained under the brass plate."
+      },
+      {
+        "path": "R11/N7847.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe museum technician kept the removed waxed feet to demonstrate why shell trays used to shift."
+      },
+      {
+        "path": "R11/N5944.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПри переносе стеклянных негативов матовый край касался стенки коробки. Перегородки обтянули хлопковой лентой и убрали песчинки, после чего полос на эмульсии больше не появлялось."
+      },
+      {
+        "path": "R11/N8354.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nBeacon sample run: 28 documents screened, 19 accepted, 9 rejected. Store the counts for comparison."
+      },
+      {
+        "path": "R11/N1917.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nBeacon weekly measurement: 63 records reviewed, 7 rejected, 4 pending; the denominator is all records received in the period. Store the observation."
+      },
+      {
+        "path": "R11/N4385.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA conservator found that the purple ink bled under a damp brush. For the parish register she placed a dry blotter over each margin and pressed the hinge through the blotter."
+      },
+      {
+        "path": "R11/N5791.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA sample leaf from the register shows tidelines where the first wet brush touched the purple writing."
+      },
+      {
+        "path": "R11/N4099.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nХлеб из муки тёмного помола опадал в дороге. Пекарь остужал буханки на решётке два часа перед упаковкой, и в ящиках перестало собираться столько конденсата."
+      },
+      {
+        "path": "R11/N8317.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВ мастерской часов маятник задевал стекло после перестановки шкафа. Под правую ножку подложили тонкий шпон и отвес вернулся на среднюю риску."
+      }
+    ]
+  },
+  {
+    "id": "Q039",
+    "results": [
+      {
+        "path": "R11/N5944.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПри переносе стеклянных негативов матовый край касался стенки коробки. Перегородки обтянули хлопковой лентой и убрали песчинки, после чего полос на эмульсии больше не появлялось."
+      },
+      {
+        "path": "R11/N6780.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЛаборант подписал образец хлопковой ленты, которой обтянут разделитель в коробке для негативов."
+      },
+      {
+        "path": "R11/N9541.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСтекло витрины для карманных часов полировали войлоком. Маятников там нет."
+      },
+      {
+        "path": "R11/N8384.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe shell-bead cabinet was repainted a cooler grey. Its colour in last year's catalogue is inaccurate."
+      },
+      {
+        "path": "R11/N9107.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nКоробка с цветными слайдами открывается за кожаную петлю; матовое стекло стоит в проекторе."
+      },
+      {
+        "path": "R11/N2875.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nOpaque import placeholder: 8fae7d2c. The source and purpose of the identifier are not provided."
+      },
+      {
+        "path": "R11/N8700.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nУпражнение для изучения Atlas: на копии формы смоделировать два параллельных submit, объяснить появление дубликата, затем сравнить решение через токен и блокировку. Результат — учебный разбор, не исправление продукта."
+      },
+      {
+        "path": "R11/N8354.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nBeacon sample run: 28 documents screened, 19 accepted, 9 rejected. Store the counts for comparison."
+      },
+      {
+        "path": "R11/N3118.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nНа хлебных ящиках перекрасили только внешнее клеймо; тёмный трафарет сохнет дольше."
+      },
+      {
+        "path": "R11/N7107.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA field drawing shows where to place the square washer on the instrument cradle before taking low-water readings."
+      }
+    ]
+  },
+  {
+    "id": "Q040",
+    "results": [
+      {
+        "path": "R11/N1711.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nStudio, апрель: 18 макетов передано, 12 принято с первого раза, медиана двух итераций. Сравнить позже с другими месяцами, сейчас фиксируются значения."
+      },
+      {
+        "path": "R11/N5944.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПри переносе стеклянных негативов матовый край касался стенки коробки. Перегородки обтянули хлопковой лентой и убрали песчинки, после чего полос на эмульсии больше не появлялось."
+      },
+      {
+        "path": "R11/N6640.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Повтор запроса не должен запускать второе обучение\n\nДля платного запуска нужен ID операции ещё до первого POST. На сервере он связывается с хешем параметров и итогом. Тот же ID с теми же параметрами должен вернуть прежний результат, а не создать ещё одну задачу. Другие параметры под старым ID — ошибка.\n\nДва намеренных запуска с одинаковым конфигом остаются двумя операциями. Сравнение тел запросов или файлов весов не заменяет их идентичность. ID должен переживать перезапуск клиента.\n\nЕсли первый ответ потерялся, искать состояние по этому ID. Повторять отправку можно только в рамках явно описанного сервером контракта идемпотентности. Само наличие заголовка с красивым названием ещё не означает, что сервер его соблюдает."
+      },
+      {
+        "path": "R11/N6780.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЛаборант подписал образец хлопковой ленты, которой обтянут разделитель в коробке для негативов."
+      },
+      {
+        "path": "R11/N1049.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# На каком датасете это обучалось?\n\nПапка `dataset/latest` удобна до первого вопроса про старый запуск. Если разметку в ней поправили, одно имя каталога уже не объясняет, какие данные видел тот запуск.\n\nЧерновой вариант: неизменяемые поколения данных, у каждого свой идентификатор и список файлов с контрольными суммами. Запуск ссылается на конкретное поколение. Старые версии удаляются по отдельному правилу хранения, а не вслед за удалением рабочего файла.\n\nДля локальных снимков можно экономить место жёсткими ссылками на неизменившиеся файлы. Но тогда нельзя править файл внутри готового снимка на месте: данные могут быть общими с другими поколениями. Исправление разметки должно попасть в новую версию.\n\nСинхронизируемое зеркало тоже может перенести удаление. Нужны поколения на отдельном диске и проверка восстановления в другой каталог; после копирования и проверки диск можно отключить.\n\nСам список контрольных сумм не восстановит потерянные файлы. И ещё надо решить срок хранения: старый запуск становится трудно повторить, если его данные уже удалены. Политика пока не выбрана."
+      },
+      {
+        "path": "R11/N4329.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Для одного загрузчика хватит простого backoff\n\nЗагрузчик весов может ждать одну, две, четыре, восемь секунд после последовательных сетевых ошибок. Такое расписание легко проверять в тестах. Успех сбрасывает счётчик, после заданного числа попыток — остановка с последним статусом. Нужно явно определить, считаются ли в лимите первая попытка и ожидание после неё.\n\nДля одного клиента нормально. Для одновременно стартовавшего парка контейнеров интервалы совпадут. Просто поднять максимальную задержку — снизить среднюю нагрузку, но оставить пики.\n\nЗдесь операция только читает данные. Файл сначала временный, переименование после проверки контрольной суммы. Для команды, которая что-то меняет на сервере, понадобится отдельное правило безопасного повтора."
+      },
+      {
+        "path": "R11/N5791.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA sample leaf from the register shows tidelines where the first wet brush touched the purple writing."
+      },
+      {
+        "path": "R11/N1125.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Что дают отдельные потоки QUIC\n\nQUIC работает поверх UDP и предоставляет защищённое соединение с отдельными потоками. Когда теряются данные одного потока, доставка уже доступных данных другого не обязана останавливаться. У TCP общий упорядоченный поток байтов.\n\nПотери всё равно приходится восстанавливать. Управление перегрузкой остаётся ограничением для трафика. Медленный обработчик на сервере после смены протокола быстрее не станет.\n\nДля проверки разложить задержку на установление соединения, передачу и работу приложения. Иначе любое изменение общей длительности легко приписать QUIC без достаточных оснований."
+      },
+      {
+        "path": "R11/N4099.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nХлеб из муки тёмного помола опадал в дороге. Пекарь остужал буханки на решётке два часа перед упаковкой, и в ящиках перестало собираться столько конденсата."
+      },
+      {
+        "path": "R11/N3118.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nНа хлебных ящиках перекрасили только внешнее клеймо; тёмный трафарет сохнет дольше."
+      }
+    ]
+  },
+  {
+    "id": "Q041",
+    "results": [
+      {
+        "path": "R11/N9056.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAt the puppet theatre the left wrist string tangled against the cape. Threading it through a bone eyelet inside the cuff kept the wrist free during turns."
+      },
+      {
+        "path": "R11/N4797.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe puppet cape was dyed with walnut husks. The tailor kept a sample next to the button card."
+      },
+      {
+        "path": "R11/N3137.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAfter fitting cork feet to the museum drawer, the shell beads stopped creeping forward when the gallery door slammed. Wax under the old feet had made the runners slip."
+      },
+      {
+        "path": "R11/N5178.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe spare cuff in the puppet kit has a stitched eyelet to guide the left-hand string."
+      },
+      {
+        "path": "R11/N7847.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe museum technician kept the removed waxed feet to demonstrate why shell trays used to shift."
+      },
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N4099.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nХлеб из муки тёмного помола опадал в дороге. Пекарь остужал буханки на решётке два часа перед упаковкой, и в ящиках перестало собираться столько конденсата."
+      },
+      {
+        "path": "R11/N3696.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe instrument keeper cut a second lid spacer after the first one went missing from the practice room."
+      },
+      {
+        "path": "R11/N4385.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA conservator found that the purple ink bled under a damp brush. For the parish register she placed a dry blotter over each margin and pressed the hinge through the blotter."
+      },
+      {
+        "path": "R11/N7342.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСмотритель хранит изношенную кожаную полоску от дужки в ящике возле ворота."
+      }
+    ]
+  },
+  {
+    "id": "Q042",
+    "results": [
+      {
+        "path": "R11/N2806.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВчера перечитал старые письма. Странно увидеть, как изменились приоритеты за несколько лет. Записываю ощущение для себя."
+      },
+      {
+        "path": "R11/N9056.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAt the puppet theatre the left wrist string tangled against the cape. Threading it through a bone eyelet inside the cuff kept the wrist free during turns."
+      },
+      {
+        "path": "R11/N4797.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe puppet cape was dyed with walnut husks. The tailor kept a sample next to the button card."
+      },
+      {
+        "path": "R11/N6266.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nДля Studio придумался визуальный мотив: интерфейс как полупрозрачные листы кальки, каждый слой отвечает за один этап. Пока набросок концепции, не заказ."
+      },
+      {
+        "path": "R11/N3075.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЗвон у старого колодца исчез, когда под ведёрную дужку положили кусочек сыромятной кожи. Резиновая прокладка растрескалась на морозе."
+      },
+      {
+        "path": "R11/N7387.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Как выбрать единственный планировщик\n\nОбычную работу должен раздавать один активный планировщик. Lease и периодический heartbeat позволяют выбрать замену, если старая машина исчезла. Короткий срок ускоряет переключение, но чаще принимает долгую паузу за отказ.\n\nИстёкший lease меняет право выдавать новые задания. Старый процесс от этого физически не остановится и может проснуться позже. Здесь пока только выбор лидера и наблюдение за ним. Механизм отклонения его старых записей на стороне хранилища в этой схеме не описан.\n\nПереключения должны быть видны в журнале. Порядок прихода логов и показания часов сами по себе не доказывают, кто действовал первым. Нужно отдельно разобраться с записью результатов после смены лидера."
+      },
+      {
+        "path": "R11/N3137.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAfter fitting cork feet to the museum drawer, the shell beads stopped creeping forward when the gallery door slammed. Wax under the old feet had made the runners slip."
+      },
+      {
+        "path": "R11/N4953.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Кеш признаков — сохранять или пересчитывать?\n\nДопустим, подготовка признаков пишет промежуточные файлы во временный каталог. Исходные данные лежат отдельно, ручных правок в кеше нет. Если преобразование дешёвое и повторяемое, после сбоя проще удалить этот каталог и пересчитать всё.\n\nВосстановление с середины звучит полезно, но за него придётся платить кодом: какие файлы готовы, какие недописаны, что делать со сменой схемы. Для небольшого расчёта это может оказаться дороже самого пересчёта.\n\nГраница решения — стоимость работы. Если признаки считаются всю ночь или внутри есть платные запросы, «просто начать заново» уже не подходит. И кеш перестаёт быть одноразовым, как только в нём появляется единственная копия ручной разметки.\n\nВ журнале нужны версия входных данных и версия преобразования. Готовый набор можно публиковать атомарной сменой указателя на каталог, если хранилище это поддерживает. Читателям не стоит подхватывать полусобранный набор.\n\nОсталось измерить пересчёт на полном объёме. Пока неизвестно, действительно ли он дешёвый."
+      },
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N9107.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nКоробка с цветными слайдами открывается за кожаную петлю; матовое стекло стоит в проекторе."
+      }
+    ]
+  },
+  {
+    "id": "Q043",
+    "results": [
+      {
+        "path": "R11/N9056.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAt the puppet theatre the left wrist string tangled against the cape. Threading it through a bone eyelet inside the cuff kept the wrist free during turns."
+      },
+      {
+        "path": "R11/N5178.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe spare cuff in the puppet kit has a stitched eyelet to guide the left-hand string."
+      },
+      {
+        "path": "R11/N8738.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nBeacon training exercise: annotate a set of synthetic claims with supporting and contradicting excerpts, then compare your decisions to the sample solution."
+      },
+      {
+        "path": "R11/N7342.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСмотритель хранит изношенную кожаную полоску от дужки в ящике возле ворота."
+      },
+      {
+        "path": "R11/N9541.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСтекло витрины для карманных часов полировали войлоком. Маятников там нет."
+      },
+      {
+        "path": "R11/N7067.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nCould Beacon show a one-sentence argument against each confident conclusion? The tension between evidence and counterevidence might make reading more active."
+      },
+      {
+        "path": "R11/N8354.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nBeacon sample run: 28 documents screened, 19 accepted, 9 rejected. Store the counts for comparison."
+      },
+      {
+        "path": "R11/N4564.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПолевой блокнот совиной группы упоминает красный фильтр на резервном фонаре."
+      },
+      {
+        "path": "R11/N8025.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAt the Beacon research sync, Nina shared preliminary observations. Alex disagreed with the proposed sampling window. No final decision was made."
+      },
+      {
+        "path": "R11/N4195.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nUnread reference for the Beacon literature queue: https://www.crossref.org/documentation/. Save the URL for later reading; no conclusions have been extracted yet."
+      }
+    ]
+  },
+  {
+    "id": "Q044",
+    "results": [
+      {
+        "path": "R11/N4797.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe puppet cape was dyed with walnut husks. The tailor kept a sample next to the button card."
+      },
+      {
+        "path": "R11/N5178.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe spare cuff in the puppet kit has a stitched eyelet to guide the left-hand string."
+      },
+      {
+        "path": "R11/N9056.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAt the puppet theatre the left wrist string tangled against the cape. Threading it through a bone eyelet inside the cuff kept the wrist free during turns."
+      },
+      {
+        "path": "R11/N1917.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nBeacon weekly measurement: 63 records reviewed, 7 rejected, 4 pending; the denominator is all records received in the period. Store the observation."
+      },
+      {
+        "path": "R11/N8940.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПоказания счётчика воды: 1 июня — 105,2 м³; 1 июля — 108,7 м³. Единица измерения указана. Запись для исторического ряда."
+      },
+      {
+        "path": "R11/N6059.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nBeacon review minutes include the detailed results of a 40-document trial and the team's differing interpretations. Both the meeting record and the measurement are important."
+      },
+      {
+        "path": "R11/N7492.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nMy first long walk after a difficult week: 10 km in 125 minutes, recorded for comparison, but also a personal memory of the place and how I felt."
+      },
+      {
+        "path": "R11/N8800.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAtlas run on build A: median response 310 ms, p95 540 ms across 100 identical requests. Hardware and request shape were held constant. Measurement log."
+      },
+      {
+        "path": "R11/N2970.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nUnlabeled placeholder with no content: 0x17."
+      },
+      {
+        "path": "R11/N7847.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe museum technician kept the removed waxed feet to demonstrate why shell trays used to shift."
+      }
+    ]
+  },
+  {
+    "id": "Q045",
+    "results": [
+      {
+        "path": "R11/N8317.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВ мастерской часов маятник задевал стекло после перестановки шкафа. Под правую ножку подложили тонкий шпон и отвес вернулся на среднюю риску."
+      },
+      {
+        "path": "R11/N7972.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЧасовщик приклеил рядом с ножкой шкафа пометку о толщине шпона для выравнивания корпуса."
+      },
+      {
+        "path": "R11/N7387.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Как выбрать единственный планировщик\n\nОбычную работу должен раздавать один активный планировщик. Lease и периодический heartbeat позволяют выбрать замену, если старая машина исчезла. Короткий срок ускоряет переключение, но чаще принимает долгую паузу за отказ.\n\nИстёкший lease меняет право выдавать новые задания. Старый процесс от этого физически не остановится и может проснуться позже. Здесь пока только выбор лидера и наблюдение за ним. Механизм отклонения его старых записей на стороне хранилища в этой схеме не описан.\n\nПереключения должны быть видны в журнале. Порядок прихода логов и показания часов сами по себе не доказывают, кто действовал первым. Нужно отдельно разобраться с записью результатов после смены лидера."
+      },
+      {
+        "path": "R11/N5100.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Восстановить статус экспериментов из журнала\n\nПоследовательность принятых событий позволяет заново собрать проекцию после сбоя. Позицию checkpoint сохранять после того, как само состояние надёжно записано. Потом читать события после этой позиции. Для повторной доставки нужны правила идентичности и порядка событий.\n\nПересобрать экран со статусами — одно. Повторно отправить внешний запуск обучения из replay-цикла — совсем другое. Событие описывает принятое действие, а потерянный ответ внешнего сервиса может оставить этот факт неизвестным.\n\nПобочные эффекты не должны выполняться из незащищённого replay. Снимки ускоряют восстановление, но надо проверять соответствие снимка позиции в журнале. Пока хочется разделить чистое построение состояния и реальные команды внешнему миру."
+      },
+      {
+        "path": "R11/N7847.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe museum technician kept the removed waxed feet to demonstrate why shell trays used to shift."
+      },
+      {
+        "path": "R11/N3172.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Lease истёк, а воркер вернулся\n\nСценарий для очереди тяжёлых расчётов. Воркер A забрал задание и завис. Heartbeat пропал, lease истёк, планировщик отдал задание воркеру B. B закончил работу. Потом A ожил и тоже пытается опубликовать результат.\n\nВ интерфейсе давно показан новый владелец. Старый процесс об этом может ничего не знать. Истечение времени не останавливает его физически.\n\n## Где проверять право на запись\n\nВариант — выдавать каждому новому владельцу монотонно растущий fencing token. Хранилище запоминает наибольший принятый номер для ресурса и отказывает записям со старым номером. Проверка и запись результата должны быть одной атомарной операцией. Если проверяет только воркер, остаётся та же проблема с паузой.\n\nПосле перезапуска планировщика номера не должны начинаться заново. Отказ по старому номеру стоит показывать отдельно: бессмысленно повторять его как временную ошибку диска. Одинаковое содержимое результатов тут ничего не меняет — проверяется право писать.\n\nДля такого варианта fencing есть тонкость: одного факта выдачи нового номера мало. Хранилище должно узнать его. В сценарии выше оно уже приняло запись B и поэтому отклонит A. Поведение до первой записи B надо определить отдельно в протоколе передачи владения.\n\n## Рядом с выкладкой\n\nНовую версию сначала пустить на один canary worker. Сравнить время ожидания в очереди, ошибки и контрольные суммы выходных файлов. Конфиг читается при старте, ревизия видна в статусе. Готовые локальные файлы публикуются переименованием временных. Старый бинарник оставить для отката, но уже опубликованные эффекты откат кода не отменит.\n\nНа остановке: закрыть приём заданий, дать коротким закончиться, сохранить ID остальных и отметить обслуживание в журнале. Очередь с истёкшими lease не чистить вслепую — там сведения о выполненной работе. Новый планировщик читает сохранённое состояние, а не старый счётчик из памяти.\n\n## Что ещё проверить\n\nНужен прогон с паузой A и записью B. В журнал собрать ID задания, историю lease, принятый номер и ревизию результата. Записи могут прийти не по порядку: зависший процесс мог буферизовать лог. Часы и панель владельцев помогают разбору, но не доказывают право на запись.\n\nЭтот сценарий пока не запускался. Критерий проверки — старую запись действительно отклоняет принимающее хранилище."
+      },
+      {
+        "path": "R11/N4953.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Кеш признаков — сохранять или пересчитывать?\n\nДопустим, подготовка признаков пишет промежуточные файлы во временный каталог. Исходные данные лежат отдельно, ручных правок в кеше нет. Если преобразование дешёвое и повторяемое, после сбоя проще удалить этот каталог и пересчитать всё.\n\nВосстановление с середины звучит полезно, но за него придётся платить кодом: какие файлы готовы, какие недописаны, что делать со сменой схемы. Для небольшого расчёта это может оказаться дороже самого пересчёта.\n\nГраница решения — стоимость работы. Если признаки считаются всю ночь или внутри есть платные запросы, «просто начать заново» уже не подходит. И кеш перестаёт быть одноразовым, как только в нём появляется единственная копия ручной разметки.\n\nВ журнале нужны версия входных данных и версия преобразования. Готовый набор можно публиковать атомарной сменой указателя на каталог, если хранилище это поддерживает. Читателям не стоит подхватывать полусобранный набор.\n\nОсталось измерить пересчёт на полном объёме. Пока неизвестно, действительно ли он дешёвый."
+      },
+      {
+        "path": "R11/N9541.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСтекло витрины для карманных часов полировали войлоком. Маятников там нет."
+      },
+      {
+        "path": "R11/N3696.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe instrument keeper cut a second lid spacer after the first one went missing from the practice room."
+      },
+      {
+        "path": "R11/N5944.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nПри переносе стеклянных негативов матовый край касался стенки коробки. Перегородки обтянули хлопковой лентой и убрали песчинки, после чего полос на эмульсии больше не появлялось."
+      }
+    ]
+  },
+  {
+    "id": "Q046",
+    "results": [
+      {
+        "path": "R11/N3083.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nA visual concept for Studio: a sequence of nested apertures that narrows as the reader moves from exploration to a final choice. Just an early sketch."
+      },
+      {
+        "path": "R11/N8317.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВ мастерской часов маятник задевал стекло после перестановки шкафа. Под правую ножку подложили тонкий шпон и отвес вернулся на среднюю риску."
+      },
+      {
+        "path": "R11/N8582.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe violin bridge was traced on paper for a student drawing exercise. The case remained closed during class."
+      },
+      {
+        "path": "R11/N1658.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe rehearsal room's violin case smelled damp between lessons. A spacer under the lid let it air overnight without putting pressure on the bridge."
+      },
+      {
+        "path": "R11/N7972.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЧасовщик приклеил рядом с ножкой шкафа пометку о толщине шпона для выравнивания корпуса."
+      },
+      {
+        "path": "R11/N7847.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe museum technician kept the removed waxed feet to demonstrate why shell trays used to shift."
+      },
+      {
+        "path": "R11/N1109.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nДля доставки буханок открытый стеллаж перенесли ближе к прохладной двери."
+      },
+      {
+        "path": "R11/N3503.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nThe tide table was printed on square paper. It lists daylight hours for a different estuary."
+      },
+      {
+        "path": "R11/N4099.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nХлеб из муки тёмного помола опадал в дороге. Пекарь остужал буханки на решётке два часа перед упаковкой, и в ящиках перестало собираться столько конденсата."
+      },
+      {
+        "path": "R11/N4612.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nDuring the estuary survey, a loose screw let the salinity probe twist in its bracket. A square washer under the bracket kept its orientation stable at ebb tide."
+      }
+    ]
+  },
+  {
+    "id": "Q047",
+    "results": [
+      {
+        "path": "R11/N8317.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВ мастерской часов маятник задевал стекло после перестановки шкафа. Под правую ножку подложили тонкий шпон и отвес вернулся на среднюю риску."
+      },
+      {
+        "path": "R11/N3172.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Lease истёк, а воркер вернулся\n\nСценарий для очереди тяжёлых расчётов. Воркер A забрал задание и завис. Heartbeat пропал, lease истёк, планировщик отдал задание воркеру B. B закончил работу. Потом A ожил и тоже пытается опубликовать результат.\n\nВ интерфейсе давно показан новый владелец. Старый процесс об этом может ничего не знать. Истечение времени не останавливает его физически.\n\n## Где проверять право на запись\n\nВариант — выдавать каждому новому владельцу монотонно растущий fencing token. Хранилище запоминает наибольший принятый номер для ресурса и отказывает записям со старым номером. Проверка и запись результата должны быть одной атомарной операцией. Если проверяет только воркер, остаётся та же проблема с паузой.\n\nПосле перезапуска планировщика номера не должны начинаться заново. Отказ по старому номеру стоит показывать отдельно: бессмысленно повторять его как временную ошибку диска. Одинаковое содержимое результатов тут ничего не меняет — проверяется право писать.\n\nДля такого варианта fencing есть тонкость: одного факта выдачи нового номера мало. Хранилище должно узнать его. В сценарии выше оно уже приняло запись B и поэтому отклонит A. Поведение до первой записи B надо определить отдельно в протоколе передачи владения.\n\n## Рядом с выкладкой\n\nНовую версию сначала пустить на один canary worker. Сравнить время ожидания в очереди, ошибки и контрольные суммы выходных файлов. Конфиг читается при старте, ревизия видна в статусе. Готовые локальные файлы публикуются переименованием временных. Старый бинарник оставить для отката, но уже опубликованные эффекты откат кода не отменит.\n\nНа остановке: закрыть приём заданий, дать коротким закончиться, сохранить ID остальных и отметить обслуживание в журнале. Очередь с истёкшими lease не чистить вслепую — там сведения о выполненной работе. Новый планировщик читает сохранённое состояние, а не старый счётчик из памяти.\n\n## Что ещё проверить\n\nНужен прогон с паузой A и записью B. В журнал собрать ID задания, историю lease, принятый номер и ревизию результата. Записи могут прийти не по порядку: зависший процесс мог буферизовать лог. Часы и панель владельцев помогают разбору, но не доказывают право на запись.\n\nЭтот сценарий пока не запускался. Критерий проверки — старую запись действительно отклоняет принимающее хранилище."
+      },
+      {
+        "path": "R11/N5830.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# После сбоя все клиенты приходят одновременно\n\nУвеличивать задержку вдвое недостаточно, если сотня клиентов начала отсчёт вместе. Получатся те же волны запросов, только реже. Для очереди запусков обучения это неприятно: сервис только вернулся, а его снова завалили.\n\nВариант — каждому клиенту независимо выбирать паузу от нуля до текущего потолка. После ошибки потолок растёт до предела. Ещё нужен общий срок, после которого попытки заканчиваются. Одинаковый seed во всех контейнерах испортит эту идею.\n\nВ логах полезны число попыток и прошедшее время. Если сервер задаёт минимальную паузу, её тоже учитывать. Пока это схема распределения нагрузки. Она ничего не говорит о том, безопасно ли дважды отправить команду на запуск."
+      },
+      {
+        "path": "R11/N4329.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Для одного загрузчика хватит простого backoff\n\nЗагрузчик весов может ждать одну, две, четыре, восемь секунд после последовательных сетевых ошибок. Такое расписание легко проверять в тестах. Успех сбрасывает счётчик, после заданного числа попыток — остановка с последним статусом. Нужно явно определить, считаются ли в лимите первая попытка и ожидание после неё.\n\nДля одного клиента нормально. Для одновременно стартовавшего парка контейнеров интервалы совпадут. Просто поднять максимальную задержку — снизить среднюю нагрузку, но оставить пики.\n\nЗдесь операция только читает данные. Файл сначала временный, переименование после проверки контрольной суммы. Для команды, которая что-то меняет на сервере, понадобится отдельное правило безопасного повтора."
+      },
+      {
+        "path": "R11/N5776.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nI cooked with friends for the first time in months. Everyone stayed long after dinner. This small memory deserves its own place."
+      },
+      {
+        "path": "R11/N4353.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nAtlas review, Monday: Mira presented the prototype; Sam questioned the error copy. The team agreed to keep the flow and revisit the labels next week. Meeting record."
+      },
+      {
+        "path": "R11/N2528.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nРетроспектива Atlas: участники назвали запоздалый ревью основным препятствием. Решение — попробовать более короткие проверки. Зафиксированы мнения команды, без персональных задач автора."
+      },
+      {
+        "path": "R11/N5100.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Восстановить статус экспериментов из журнала\n\nПоследовательность принятых событий позволяет заново собрать проекцию после сбоя. Позицию checkpoint сохранять после того, как само состояние надёжно записано. Потом читать события после этой позиции. Для повторной доставки нужны правила идентичности и порядка событий.\n\nПересобрать экран со статусами — одно. Повторно отправить внешний запуск обучения из replay-цикла — совсем другое. Событие описывает принятое действие, а потерянный ответ внешнего сервиса может оставить этот факт неизвестным.\n\nПобочные эффекты не должны выполняться из незащищённого replay. Снимки ускоряют восстановление, но надо проверять соответствие снимка позиции в журнале. Пока хочется разделить чистое построение состояния и реальные команды внешнему миру."
+      },
+      {
+        "path": "R11/N4047.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nНа созвоне Atlas показали новую форму, обсудили возражения и оставили решение до следующей встречи. Протокол."
+      },
+      {
+        "path": "R11/N3194.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nBeacon, выгрузка за неделю: 87 источников проверено, 9 отклонено, 3 требуют повторной сверки. Метод подсчёта прежний. Это запись показателей."
+      }
+    ]
+  },
+  {
+    "id": "Q048",
+    "results": [
+      {
+        "path": "R11/N7366.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВечером впервые прошёл десять километров: 2 часа 5 минут, маршрут и время хочу сравнивать. Но этот день важен ещё и как личное воспоминание."
+      },
+      {
+        "path": "R11/N2580.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# После JOIN примеров стало больше\n\nДопустим, у каждого обучающего примера может быть несколько записей разметки. JOIN по ID примера размножит строки. Таблицы по отдельности могут быть корректны; неожиданное число строк появляется из выбранного отношения.\n\nПеред подсчётом метрики определить, на каком уровне она нужна: пример, отдельная аннотация или что-то ещё. Индекс ускорит поиск, но неверное условие соединения не исправит.\n\nПроверить маленький пример вручную. DISTINCT в конце может скрыть увеличение числа строк и оставить неправильный расчёт. Пока не ясна ожидаемая кратность отношения, называть результат дублями рано."
+      },
+      {
+        "path": "R11/N6548.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСегодня впервые за долгое время спокойно гулял без наушников. Вечером почувствовал, что меньше хочется проверять телефон. Хочу сохранить это воспоминание, ничего предпринимать не нужно."
+      },
+      {
+        "path": "R11/N1049.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# На каком датасете это обучалось?\n\nПапка `dataset/latest` удобна до первого вопроса про старый запуск. Если разметку в ней поправили, одно имя каталога уже не объясняет, какие данные видел тот запуск.\n\nЧерновой вариант: неизменяемые поколения данных, у каждого свой идентификатор и список файлов с контрольными суммами. Запуск ссылается на конкретное поколение. Старые версии удаляются по отдельному правилу хранения, а не вслед за удалением рабочего файла.\n\nДля локальных снимков можно экономить место жёсткими ссылками на неизменившиеся файлы. Но тогда нельзя править файл внутри готового снимка на месте: данные могут быть общими с другими поколениями. Исправление разметки должно попасть в новую версию.\n\nСинхронизируемое зеркало тоже может перенести удаление. Нужны поколения на отдельном диске и проверка восстановления в другой каталог; после копирования и проверки диск можно отключить.\n\nСам список контрольных сумм не восстановит потерянные файлы. И ещё надо решить срок хранения: старый запуск становится трудно повторить, если его данные уже удалены. Политика пока не выбрана."
+      },
+      {
+        "path": "R11/N7972.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nЧасовщик приклеил рядом с ножкой шкафа пометку о толщине шпона для выравнивания корпуса."
+      },
+      {
+        "path": "R11/N7492.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nMy first long walk after a difficult week: 10 km in 125 minutes, recorded for comparison, but also a personal memory of the place and how I felt."
+      },
+      {
+        "path": "R11/N8317.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nВ мастерской часов маятник задевал стекло после перестановки шкафа. Под правую ножку подложили тонкий шпон и отвес вернулся на среднюю риску."
+      },
+      {
+        "path": "R11/N3172.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Lease истёк, а воркер вернулся\n\nСценарий для очереди тяжёлых расчётов. Воркер A забрал задание и завис. Heartbeat пропал, lease истёк, планировщик отдал задание воркеру B. B закончил работу. Потом A ожил и тоже пытается опубликовать результат.\n\nВ интерфейсе давно показан новый владелец. Старый процесс об этом может ничего не знать. Истечение времени не останавливает его физически.\n\n## Где проверять право на запись\n\nВариант — выдавать каждому новому владельцу монотонно растущий fencing token. Хранилище запоминает наибольший принятый номер для ресурса и отказывает записям со старым номером. Проверка и запись результата должны быть одной атомарной операцией. Если проверяет только воркер, остаётся та же проблема с паузой.\n\nПосле перезапуска планировщика номера не должны начинаться заново. Отказ по старому номеру стоит показывать отдельно: бессмысленно повторять его как временную ошибку диска. Одинаковое содержимое результатов тут ничего не меняет — проверяется право писать.\n\nДля такого варианта fencing есть тонкость: одного факта выдачи нового номера мало. Хранилище должно узнать его. В сценарии выше оно уже приняло запись B и поэтому отклонит A. Поведение до первой записи B надо определить отдельно в протоколе передачи владения.\n\n## Рядом с выкладкой\n\nНовую версию сначала пустить на один canary worker. Сравнить время ожидания в очереди, ошибки и контрольные суммы выходных файлов. Конфиг читается при старте, ревизия видна в статусе. Готовые локальные файлы публикуются переименованием временных. Старый бинарник оставить для отката, но уже опубликованные эффекты откат кода не отменит.\n\nНа остановке: закрыть приём заданий, дать коротким закончиться, сохранить ID остальных и отметить обслуживание в журнале. Очередь с истёкшими lease не чистить вслепую — там сведения о выполненной работе. Новый планировщик читает сохранённое состояние, а не старый счётчик из памяти.\n\n## Что ещё проверить\n\nНужен прогон с паузой A и записью B. В журнал собрать ID задания, историю lease, принятый номер и ревизию результата. Записи могут прийти не по порядку: зависший процесс мог буферизовать лог. Часы и панель владельцев помогают разбору, но не доказывают право на запись.\n\nЭтот сценарий пока не запускался. Критерий проверки — старую запись действительно отклоняет принимающее хранилище."
+      },
+      {
+        "path": "R11/N9541.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\nСтекло витрины для карманных часов полировали войлоком. Маятников там нет."
+      },
+      {
+        "path": "R11/N2904.md",
+        "source": "documents",
+        "content": "NOTE BLOCK CONTENT:\n# Несколько загрузок артефактов в одном соединении\n\nHTTP/2 умеет несколько потоков запросов поверх TCP. Но потерянный TCP-сегмент задерживает последующие байты до восстановления. Приложение может ждать на разных потоках из-за потери в общем соединении.\n\nУ QUIC упорядоченная доставка независима для разных потоков. Потеря в одном не обязана задерживать уже доступные данные другого. Это полезное различие, но ещё не обещание ускорения загрузки.\n\nОбщая пропускная способность и управление перегрузкой никуда не исчезают. В пострадавшем потоке тоже придётся ждать. Если один запрос логически зависит от другого, транспорт эту зависимость не снимет. Нужны трассы при потерях; таких измерений здесь пока нет."
+      }
+    ]
+  }
+]

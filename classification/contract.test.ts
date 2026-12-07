@@ -4,6 +4,7 @@ import {
   catalogOf,
   material,
   validateClassification,
+  groundClassification,
   userRole,
   limits,
 } from "./contract";
@@ -71,6 +72,28 @@ describe("classification.v1 frozen synthetic benchmark", () => {
       ).toThrow(),
     );
   const fixture = cases[0];
+  const grounded = (input: string, start: number, end: number, quote: string) => {
+    const reply = structuredClone(fixture.mockResponse);
+    reply.primary!.evidence = [{ start, end, quote }];
+    return groundClassification(JSON.stringify(reply), input, catalog, []);
+  };
+  it("keeps a valid repeated slice and repairs only the unique exact UTF-16 range", () => {
+    expect(grounded("aa-aa", 3, 5, "aa").primary!.evidence[0].start).toBe(3);
+    const text = "😀\r\nсвет";
+    const result = grounded(text, -2, 55, "свет");
+    expect(result.primary).toEqual({ ...fixture.mockResponse.primary,
+      evidence: [{ start: 4, end: 8, quote: "свет" }] });
+    expect(validateClassification(JSON.stringify(result), text, catalog, [])).toEqual(result);
+  });
+  it("rejects absent, overlapping, normalized, malformed or unsupported evidence", () => {
+    for (const [source, quote] of [["aaa", "aa"], ["no", "yes"], ["é", "e\u0301"]]) {
+      expect(() => grounded(source, -1, 0, quote)).toThrow();
+    }
+    expect(() => grounded("abc", 1.5, 2, "abc")).toThrow();
+    const raw = JSON.stringify(fixture.mockResponse).replace('"projectId":"Atlas"', '"projectId":1e999');
+    expect(() => groundClassification(raw, fixture.input, catalog, [])).toThrow();
+    expect(() => groundClassification(JSON.stringify(fixture.mockResponse).replace('"version":1', '"version":1,"version":1'), fixture.input, catalog, [])).toThrow();
+  });
   for (const [name, mutate] of Object.entries({
     percent: (o: Record<string, unknown>) => {
       o.reason = "99%";

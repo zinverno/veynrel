@@ -1,3 +1,4 @@
+import "../tests/protectedMarkdownFixture";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { App, TFile } from "obsidian";
 import { ApiRequestError, callOpenRouter } from "../api";
@@ -108,12 +109,14 @@ function fixture(n = 1, body = original) {
       imported.add(p);
       return "updated";
     });
+  const review = vi.fn(async (_app: unknown, _path: string, _before: string, _after: string, _signal: AbortSignal) => true);
   const owner = () =>
     new BatchCoordinator(
       app,
       "plugin",
       () => settings,
       () => ({ containsCards, refreshNote }) as unknown as RecallProductPort,
+      review,
     );
   const c = owner(),
     prepare = (op: Operation = "batch-custom", supplement = false) =>
@@ -130,6 +133,7 @@ function fixture(n = 1, body = original) {
     prepare,
     settings,
     containsCards,
+    review,
     refreshNote,
   };
 }
@@ -139,6 +143,26 @@ beforeEach(() => {
   api.mockResolvedValue("Transformed note.");
 });
 describe("Durable Batch execution", () => {
+  it("requires an explicit generated-card review for new and recovered batch output", async () => {
+    const f = fixture();
+    f.review.mockResolvedValueOnce(false);
+    api.mockResolvedValue("A factual question?::An answer.");
+    const plan = await f.prepare("recall");
+    await f.c.run(plan, choice(plan));
+    expect(f.review).toHaveBeenCalledOnce();
+    expect(f.disk.get(f.files[0].path)).toBe(original);
+    expect(f.refreshNote).not.toHaveBeenCalled();
+    const owner = f.owner(), saved = await owner.resume(plan.manifest.id, [0], false);
+    await owner.run(saved, [{index: 0, action: "apply"}]);
+    expect(f.review).toHaveBeenCalledTimes(2);
+    expect(f.disk.get(f.files[0].path)).toBe(f.review.mock.calls[1][3]);
+    expect(api).toHaveBeenCalledOnce();
+  });
+  it("rejects an untracked service source before a batch can be confirmed or sent", async () => {
+    const f = fixture(1, "---\nveynrel-service: organization-report\n---\nPrivate report");
+    await expect(f.prepare()).rejects.toThrow("source");
+    expect(api).not.toHaveBeenCalled();
+  });
   it.each([...batchIds, "batch-custom"] as Operation[])(
     "single dispatch, verified local effects, frozen inventory for %s",
     async (op) => {

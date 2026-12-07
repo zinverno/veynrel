@@ -7,7 +7,7 @@ export type RecallAuthoringResult =
 
 /** Safe product projection. No contents, prompts, credentials, URLs or provider responses. */
 export interface RecallAuthoringSnapshot {
-  readonly state: "idle" | "confirming" | "generating" | "ingesting" | "success" | "error";
+  readonly state: "idle" | "confirming" | "generating" | "reviewing" | "cancelled" | "ingesting" | "success" | "error";
   readonly configured: boolean;
   readonly sourcePath?: string;
   readonly instructionSource?: string;

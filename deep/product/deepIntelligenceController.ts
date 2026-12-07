@@ -31,7 +31,7 @@ export class DeepIntelligenceController implements DeepIntelligencePort {
   }
 
   getProviders(): DeepProviderOption[] {
-    return (["ollama", "openrouter", "openai", "groq", "custom"] as const).map((id) => {
+    return (["ollama", "openrouter", "routerai", "openai", "groq", "custom"] as const).map((id) => {
       const { label, requiresApiKey } = PROVIDER_PROFILES[id];
       return { id, label, requiresApiKey };
     });
@@ -42,7 +42,8 @@ export class DeepIntelligenceController implements DeepIntelligencePort {
     const profile = PROVIDER_PROFILES[provider];
     const same = current.provider === provider;
     const draft = { provider, baseUrl: same ? current.baseUrl : profile.defaultBaseUrl,
-      model: same ? current.model : profile.defaultModel, apiKey: same ? current.apiKey : "" };
+      model: same ? current.model : profile.defaultModel, apiKey: same ? current.apiKey : "",
+      ...(!same ? this.settings.savedProfile?.(provider) : undefined) };
     this.draftOrigins.set(draft, current);
     return draft;
   }

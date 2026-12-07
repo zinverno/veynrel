@@ -1,5 +1,5 @@
 /** Product contract only: no credentials, endpoints or transport details in snapshots. */
-export type DeepProvider = "openrouter" | "ollama" | "openai" | "groq" | "custom";
+export type DeepProvider = "routerai" | "openrouter" | "ollama" | "openai" | "groq" | "custom";
 export type DeepOperation = "connect" | "check";
 export type DeepIntelligenceState = "unconfigured" | "configured" | "ready" | "busy" | "error";
 

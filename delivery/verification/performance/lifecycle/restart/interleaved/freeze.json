@@ -1,0 +1,59 @@
+{
+  "schedule": [
+    [
+      "r10",
+      0
+    ],
+    [
+      "r11",
+      0
+    ],
+    [
+      "r10",
+      1
+    ],
+    [
+      "r11",
+      1
+    ],
+    [
+      "r11",
+      2
+    ],
+    [
+      "r10",
+      2
+    ],
+    [
+      "r10",
+      3
+    ],
+    [
+      "r11",
+      3
+    ],
+    [
+      "r11",
+      4
+    ],
+    [
+      "r10",
+      4
+    ],
+    [
+      "r10",
+      5
+    ],
+    [
+      "r11",
+      5
+    ]
+  ],
+  "input_sha256": {
+    "matched-restart.py": "40f9454c1dea37975ce3e5721e6bb4d20aee57a148e4828f028b26feff34d469",
+    "one-restart.py": "00f8e5e2fd2686f829a46c3e8a93d522a960377baf2d50fbb28ae30c0a37d67e",
+    "restart-probe.mjs": "534206d3817f06a41e280335cc83e637cc0f24183482ad758009651b627b9a0c",
+    "code/session.py": "7dd11519bd78bb6d3c9c21574e2bbaf5a5ae81861e80870873a7dfb5668bad24"
+  },
+  "policy": "Two independent persistent synthetic profiles conditioned once. Same Obsidian host, alternating pairs, new sandbox/process per launch, independent private tmp per arm. Five measurements per arm, no OS cache flush. Additional check after grouped startup flag."
+}

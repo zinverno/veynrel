@@ -252,7 +252,10 @@ export class SemanticSearchService {
     }
     if (vectorCount === 0) return [];
 
-    if(rawOptions?.isCurrent && !rawOptions.isCurrent())throw new SemanticValidationError("Search expired.");
+    const ensureCurrent = () => {
+      if (rawOptions?.isCurrent && !rawOptions.isCurrent()) throw new SemanticValidationError("Search expired.");
+    };
+    ensureCurrent();
     let output: unknown;
     try {
       output = await this.provider.embed([query]);
@@ -278,11 +281,13 @@ export class SemanticSearchService {
       throw new SemanticProviderError();
     }
 
+    ensureCurrent();
     const matches = await this.vectorStore.search(vector, {
       limit: vectorCount,
       minScore: options.minScore,
       excludePaths: options.excludePaths,
     });
+    ensureCurrent();
     return groupResults(matches, options);
   }
 }

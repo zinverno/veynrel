@@ -1,0 +1,16 @@
+{
+  "active_model_id": "local/bge-m3",
+  "custom_models": [
+    {
+      "id": "local/bge-m3",
+      "name": "BGE-M3 local",
+      "type": "local",
+      "builtin": false,
+      "hf_repo": "BAAI/bge-m3",
+      "filename": "bge-m3.gguf",
+      "dimension": 1024
+    }
+  ],
+  "embedding_backend": "cpu",
+  "ocr_enabled": false
+}

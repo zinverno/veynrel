@@ -1,6 +1,6 @@
 # Getting started
 
-> **2.4.0 release candidate.** Check the [published releases](https://github.com/zinverno/veynrel/releases/latest) for the stable download. The [2.3.1 guide](https://github.com/zinverno/veynrel/tree/2.3.1/docs/wiki) covers the earlier interface.
+For Veynrel 2.5.0. [Published downloads](https://github.com/zinverno/veynrel/releases/latest) · [2.3.1 guide](https://github.com/zinverno/veynrel/tree/2.3.1/docs/wiki)
 
 ## Local first
 

@@ -10,3 +10,4 @@ node_modules/
 # Preserve legacy local Companion credentials/data without committing them.
 # The standalone server source now lives in its own sibling repository.
 /companion/
+/keyfortest.txt

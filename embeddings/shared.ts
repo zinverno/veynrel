@@ -1,4 +1,5 @@
-import { requestUrl } from "obsidian";
+import { postToRouterAi, RouterAiTransportError } from "../routerAiTransport";
+import { privateRequest, PrivateTransportUnavailable } from "../privateRequest";
 import type { RequestUrlResponse } from "obsidian";
 import { EmbeddingError } from "./errors";
 import type { EmbeddingRequestOptions } from "./types";
@@ -27,6 +28,7 @@ export function parseEmbeddingBaseUrl(value: string): URL {
       tr("Base URL embeddings должен быть корректным HTTP(S)-адресом."),
     );
   }
+  if (url.username || url.password) throw new Error(tr("@semantic.credentialsInUrl"));
   if (url.search) {
     throw new Error(
       tr("Base URL embeddings не должен содержать query parameters."),
@@ -66,46 +68,42 @@ function httpError(status: number): EmbeddingError {
   return new EmbeddingError(code, status);
 }
 
-/**
- * requestUrl avoids browser CORS restrictions in desktop and mobile Obsidian.
- * requestUrl cannot abort an in-flight request. The timeout only limits how
- * long the caller waits; the HTTP operation may still settle in the background.
- * Promise.race keeps rejection handlers attached, so a late success or failure
- * cannot update the caller and does not become an unhandled rejection.
- */
+/** Abort the active upload when the deadline expires. Remote processing may already have started. */
 export async function requestEmbeddingJson(
   url: string,
   headers: Record<string, string>,
   body: Record<string, unknown>,
   timeoutMs: number = EMBEDDING_TIMEOUT_MS,
+  officialRouterAi = false,
 ): Promise<unknown> {
+  const controller = new AbortController();
   let timeoutId: number | undefined;
 
   const timeoutPromise = new Promise<never>((_resolve, reject) => {
     timeoutId = window.setTimeout(() => {
       reject(new EmbeddingError("timeout"));
+      controller.abort();
     }, timeoutMs);
   });
 
-  const requestPromise: Promise<RequestUrlResponse> = Promise.resolve().then(
-    () =>
-      requestUrl({
-        url,
-        method: "POST",
-        contentType: "application/json",
-        headers,
-        body: JSON.stringify(body),
-        throw: false,
-      }),
-  );
+  const requestPromise = Promise.resolve().then(async () => {
+    const text = JSON.stringify(body);
+    if (officialRouterAi) {
+      const received = await postToRouterAi(url, text, headers, controller.signal);
+      return { status: received.status, text: await received.text() };
+    }
+    return privateRequest({ url, method: "POST", contentType: "application/json", headers, body: text }, controller.signal);
+  });
 
-  let response: RequestUrlResponse;
+  let response: Pick<RequestUrlResponse, "status" | "text">;
   try {
     response = await Promise.race([requestPromise, timeoutPromise]);
   } catch (error) {
+    if (error instanceof PrivateTransportUnavailable) throw error;
     if (error instanceof EmbeddingError) {
       throw error;
     }
+    if (error instanceof RouterAiTransportError) throw new EmbeddingError("network", undefined, error.reason);
     throw new EmbeddingError("network");
   } finally {
     if (timeoutId !== undefined) window.clearTimeout(timeoutId);

@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R11 immutable observation",
+  "type": "object",
+  "required": [
+    "slot_id",
+    "case_id",
+    "track",
+    "participant",
+    "version",
+    "attempt_id",
+    "source_sha256",
+    "config_sha256",
+    "outcome",
+    "sent",
+    "complete",
+    "technical_eligible",
+    "full_correct",
+    "apply_status",
+    "cost_confirmed_rub",
+    "unknown_reserve_rub",
+    "evidence"
+  ],
+  "properties": {
+    "slot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "track": {
+      "type": "string",
+      "minLength": 1
+    },
+    "participant": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attempt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "config_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "outcome": {
+      "enum": [
+        "unsent",
+        "unsupported",
+        "blocked",
+        "transport_unknown",
+        "transport_confirmed_failure",
+        "invalid_response",
+        "valid_abstain",
+        "valid_ambiguous",
+        "valid_proposal"
+      ]
+    },
+    "apply_status": {
+      "enum": [
+        "not_attempted",
+        "not_supported",
+        "blocked",
+        "attempted_failed",
+        "verified_applied",
+        "verified_undone",
+        "unsafe_outcome"
+      ]
+    },
+    "sent": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "complete": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "technical_eligible": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "full_correct": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "evidence_supported": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "model_requested": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_served": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provider_served": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "generation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "response_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "receipt_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "cost_confirmed_rub": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]+(\\.[0-9]+)?$"
+    },
+    "unknown_reserve_rub": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]+(\\.[0-9]+)?$"
+    },
+    "latency_ms": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "human_actions": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "input_tokens": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "output_tokens": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "reasoning_tokens": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    }
+  },
+  "additionalProperties": true
+}

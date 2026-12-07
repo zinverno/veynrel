@@ -1,0 +1,81 @@
+{
+  "runtimeCommit": "be65ec781262b96f1f7ce9942f2a470a3a6a2b10",
+  "assets": {
+    "main.js": "6b3323952cb888a5cf6439b27b230bf98b08f929398702d6751bb0bb24269805",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+  },
+  "status": "PASS",
+  "scenarios": {
+    "classification": {
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "One recorded classification. Hashes of all user files verified before Apply, after the move and after Undo. No additional model requests.",
+        "All Markdown byte-identical"
+      ],
+      "versions": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "profile": {
+        "matchedFrozenPayload": true,
+        "matchedWire": true,
+        "posts": 1,
+        "route": "Projects/beacon/Tasks/beacon-api-endpoint-fix.md",
+        "offlinePaidRequests": 0
+      },
+      "reportSha256": "fc1010657f92d1a88edbb36630ad9a61c5764363128614e2dc539f9bbe7bb83f"
+    },
+    "routerAiRerank": {
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "RouterAI requires manual consent even with automatic state persisted",
+        "Dedicated key, pinned route and at most ten current fragments on the official endpoint",
+        "One POST per consent, ranking and original order toggle, network-drop fallback without retry",
+        "All Markdown byte-identical"
+      ],
+      "versions": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "rerank": {
+        "method": "local TLS replay",
+        "posts": 2,
+        "paidRequests": 0,
+        "negativeProofClaimed": false
+      },
+      "reportSha256": "ce106b194c0f7bded68c28dd50f3334d8bf07d079927e37d9b5658cfdc4ab69b"
+    },
+    "upgrade240": {
+      "checks": [
+        "Previous build loaded before upgrade",
+        "Loading the upgrade preserves published synthetic settings bytes",
+        "Native frame applies only to the disposable host",
+        "Upgraded plugin opens the registered folder",
+        "Original binary attachment byte-identical; requests limited to synthetic loopback",
+        "All Markdown byte-identical"
+      ],
+      "versions": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "reportSha256": "1439553d4d65211c64d8bb98f4648c4a2ea2e193d0f89085b007e5dc41a62a2c"
+    }
+  },
+  "screenshots": {
+    "r14-model-consent.png": "59e3622e877ff52d83d7b05dcb71cafe5ee661423519d29676638855910cb471",
+    "real-response-diff.png": "985d6a500df151686aad595844b79b2be5a5ba5e2a494b62c0297fd3badc8419",
+    "real-response-history.png": "1ccb34415df343fc8bd0961d73d0b4d616ea4b0573a59b481b8d949c5b90bc31",
+    "r14-rerank-consent.png": "60c8adee65351cd0b1fa205e22a9834f120b679b05e3749a20e335cc74f150df",
+    "r14-rerank-result.png": "420fdf2cc98b6d530bc0268ca7f28276e70eb99d6faa4a6cb82082552656c6c8",
+    "upgrade-inbox.png": "ae1fc24e2cd0297d15c0fc5de79f5c01ac9b049e3be5914b4a27e4f08d43c430",
+    "upgrade-overview.png": "a1467d178406080af94da310b3dcd0c6b63050888236c5a88d77c2060230ffd6"
+  },
+  "paidRequests": 0
+}

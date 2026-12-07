@@ -1,0 +1,29 @@
+area,track,tool,version,model,eligible_assigned,complete,accepted,correct,safe_apply_attempts,verified_applies,verified_undos,unsafe_outcomes,blocked,unknown,cost_confirmed_rub,reserve_rub,p50_ms,p95_ms,measured_actions,evidence
+Organization,native local common eval by folder,note-companion,3.6.50,Qwen2.5 0.5B,36,36,36,15,,,,,,,0,,,,,common-per-case.csv
+Organization,native local common eval by action,inbox-curator,1.2.0,Qwen2.5 0.5B,36,36,33,14,,,,,,,0,,,,,common-per-case.csv
+Organization,native local common eval by folder,clip-tidy,0.2.2,Qwen2.5 0.5B,36,36,7,5,,,,,,,0,,,,,common-per-case.csv
+Organization,native local common eval by folder,opdoc,0.1.2,Qwen2.5 0.5B,36,36,30,7,,,,,,,0,,,,,common-per-case.csv
+Organization,native local common eval by folder,ai-organizer,0.1.3,Qwen2.5 0.5B,36,36,22,0,,,,,,,0,,,,,common-per-case.csv
+Organization,matched cloud eval by folder,note-companion,3.6.50,openai/gpt-4o-mini,36,36,36,29,,,,,,,,,,,,organization/cloud-native-per-case.csv
+Organization,matched cloud eval by action,inbox-curator,1.2.0,openai/gpt-4o-mini,36,36,36,30,,,,,,,,,,,,organization/cloud-native-per-case.csv
+Organization,matched cloud eval by folder,clip-tidy,0.2.2,openai/gpt-4o-mini,36,36,26,26,,,,,,,,,,,,organization/cloud-native-per-case.csv
+Organization,matched cloud eval by folder,Veynrel,88ed3ed2 replay,openai/gpt-4o-mini,36,36,36,12,,,,,,,,,,,,organization/veynrel-native-per-case.json
+Organization,prelabelled rules,Advanced Note Mover,1.4.4,rule,8,8,8,8,,8,,,,,0,,,,,organization/prelabelled-mover.json
+Retrieval,"query, correct=answerable with positive in top10",lexical-warm-complete,1.13.7,Obsidian lexical,48,48,36,12,,,,,,,0,,670.0,908,,retrieval/lexical-warm-complete/metrics.json
+Retrieval,"query, correct=answerable with positive in top10",veynrel-control,R10,paraphrase-multilingual-MiniLM-L12-v2,48,48,36,31,,,,,,,0,,193.0,481,,retrieval/veynrel-control/metrics.json
+Retrieval,"query, correct=answerable with positive in top10",veynrel-final,R11,paraphrase-multilingual-MiniLM-L12-v2,48,48,36,31,,,,,,,0,,549.5,1772,,retrieval/veynrel-final/metrics.json
+Retrieval,"query, correct=answerable with positive in top10",smart-lookup-models-note-level,0.3.4,TaylorAI/bge-micro-v2,48,48,36,0,,,,,,,0,,226.5,510,,retrieval/smart-lookup-models-note-level/metrics.json
+Retrieval,"query, correct=answerable with positive in top10",smart-lookup-models-short-notes,0.3.4,TaylorAI/bge-micro-v2,48,48,36,21,,,,,,,0,,120.0,229,,retrieval/smart-lookup-models-short-notes/metrics.json
+Retrieval,"query, correct=answerable with positive in top10",rerank,offline,mmarco-mMiniLMv2-L12-H384-v1,48,48,36,31,,,,,,,0,,3020.06,10745.41,,retrieval/rerank/metrics.json
+Retrieval,"query, correct=answerable with positive in top10",copilot-miyo-index-complete,0.4.5,BGE-M3,48,48,36,36,,,,,,,0,,1082.86,1847.77,,retrieval/copilot-miyo-index-complete/metrics.json
+Retrieval,"related pairs, positive in top10",ai-knowledge-hub-related-r10,R11 campaign,paraphrase-multilingual-MiniLM-L12-v2,12,12,12,12,,,,,,,0,,,,,retrieval/related-per-case.csv
+Retrieval,"related pairs, positive in top10",ai-knowledge-hub-related-r11,R11 campaign,paraphrase-multilingual-MiniLM-L12-v2,12,12,12,12,,,,,,,0,,,,,retrieval/related-per-case.csv
+Retrieval,"related pairs, positive in top10",copilot-miyo-connected-full,R11 campaign,BGE-M3,12,12,12,12,,,,,,,0,,,,,retrieval/related-per-case.csv
+Retrieval,"related pairs, positive in top10",smart-connections-models-related-view-stock,R11 campaign,TaylorAI/bge-micro-v2,12,12,12,0,,,,,,,0,,,,,retrieval/related-per-case.csv
+Retrieval,"related pairs, positive in top10",smart-connections-models-related-view-short-notes,R11 campaign,TaylorAI/bge-micro-v2,12,12,12,8,,,,,,,0,,,,,retrieval/related-per-case.csv
+Retrieval,"related pairs, positive in top10",ai-knowledge-hub-related-final,R11 campaign,paraphrase-multilingual-MiniLM-L12-v2,12,12,12,12,,,,,,,0,,,,,retrieval/related-per-case.csv
+Health,seeded missing targets,Find orphaned files,1.11.0,,3,3,3,3,,,,,,,0,,,,,health/find-unresolved-link.json
+Health,seeded empty notes,Find orphaned files,1.11.0,,2,2,2,2,,,,,,,0,,,,,health/find-empty-files.json
+Health,enabled consecutive blank lines,Linter,1.35.0,,1,1,1,,,,,,,,0,,,,,health/linter.json
+Recall,offline session rating and restart,Spaced Repetition,1.15.4,,1,1,1,1,,,,,,,0,,,,,recall/offline-review.json
+Recall,generated cards,Veynrel,R11,openai/gpt-4o-mini,49,49,45,45,,,,,,,,,,,,recall/generation/cards.json

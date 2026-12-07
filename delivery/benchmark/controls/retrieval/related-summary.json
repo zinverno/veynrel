@@ -1,0 +1,62 @@
+[
+  {
+    "tool": "ai-knowledge-hub-related-r10",
+    "assigned": 12,
+    "observed": 12,
+    "positive_at1": 5,
+    "positive_at5": 11,
+    "positive_at10": 12,
+    "hard_negative_at10": 9,
+    "positive_above_negative": 10
+  },
+  {
+    "tool": "ai-knowledge-hub-related-r11",
+    "assigned": 12,
+    "observed": 12,
+    "positive_at1": 5,
+    "positive_at5": 11,
+    "positive_at10": 12,
+    "hard_negative_at10": 9,
+    "positive_above_negative": 10
+  },
+  {
+    "tool": "copilot-miyo-connected-full",
+    "assigned": 12,
+    "observed": 12,
+    "positive_at1": 8,
+    "positive_at5": 12,
+    "positive_at10": 12,
+    "hard_negative_at10": 11,
+    "positive_above_negative": 8
+  },
+  {
+    "tool": "smart-connections-models-related-view-stock",
+    "assigned": 12,
+    "observed": 12,
+    "positive_at1": 0,
+    "positive_at5": 0,
+    "positive_at10": 0,
+    "hard_negative_at10": 0,
+    "positive_above_negative": 0
+  },
+  {
+    "tool": "smart-connections-models-related-view-short-notes",
+    "assigned": 12,
+    "observed": 12,
+    "positive_at1": 8,
+    "positive_at5": 8,
+    "positive_at10": 8,
+    "hard_negative_at10": 6,
+    "positive_above_negative": 8
+  },
+  {
+    "tool": "ai-knowledge-hub-related-final",
+    "assigned": 12,
+    "observed": 12,
+    "positive_at1": 5,
+    "positive_at5": 11,
+    "positive_at10": 12,
+    "hard_negative_at10": 9,
+    "positive_above_negative": 10
+  }
+]

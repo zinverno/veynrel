@@ -1,0 +1,475 @@
+{
+  "candidate": "86719a6b1b20b1d0564feea3bc8e6e94570de0cd",
+  "assets": {
+    "main.js": "a2cee17492a060e6d44a7cafc6d75028181d065de0ccfa3ecffd446117a86574",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+  },
+  "native": "Obsidian 1.13.7 / Electron 43.6.0 / Xvfb, synthetic vault",
+  "items": [
+    {
+      "type": "screenshots",
+      "file": "screenshots/01-ru-obsidian-1280-home.png",
+      "suite": "inbox-layout-r11-ru",
+      "version": "R11",
+      "sha256": "c4338f440f8f79f7bb019ea46cd3f62da10d7779374af96b2df68f17117fd270",
+      "title": "Обзор",
+      "pixels": [
+        1280,
+        830
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/02-ru-obsidian-1280-inbox.png",
+      "suite": "inbox-layout-r11-ru",
+      "version": "R11",
+      "sha256": "00601a2b1483ff3b2221ebe18414951286544095d08fe38e5161334b4b68a0d9",
+      "title": "Очередь",
+      "pixels": [
+        1280,
+        830
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/03-ru-moonstone-390-inbox.png",
+      "suite": "inbox-layout-r11-ru-minimal",
+      "version": "R11",
+      "sha256": "efb7b4abf31c07ef630f98103fb4f8bbbffaa24418ddbd55c3c2af0ea194717e",
+      "title": "Узкий экран",
+      "pixels": [
+        390,
+        830
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/04-keyboard-title.png",
+      "suite": "inbox-keyboard-r11",
+      "version": "R11",
+      "sha256": "2364d10e599f05538ec564f8b3929391887158db4ece41ab533faa5bf2c22fb0",
+      "title": "Ручное редактирование",
+      "pixels": [
+        1100,
+        800
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/05-keyboard-selection.png",
+      "suite": "inbox-keyboard-r11",
+      "version": "R11",
+      "sha256": "581ed6b21a1b32e871db69253a18e81de2b02db6aa3c9e9714c09e308de78d96",
+      "title": "Диапазон поиска",
+      "pixels": [
+        1100,
+        800
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/06-keyboard-checkbox.png",
+      "suite": "inbox-keyboard-r11",
+      "version": "R11",
+      "sha256": "c8b84b9f86f7d21ca10ced0a9f0f7c1f91cd76ee68599226edc3c5469daf384a",
+      "title": "Фокус пакетной отметки",
+      "pixels": [
+        1100,
+        800
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/07-current-note-consent.png",
+      "suite": "inbox-scope-r11",
+      "version": "R11",
+      "sha256": "5cb8939fa2e1604eb58461e3dac368254d4f95d86ef1e4bdca4d5a5903871aed",
+      "title": "Согласие на embeddings",
+      "pixels": [
+        1100,
+        800
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/08-batch-consent.png",
+      "suite": "inbox-full",
+      "version": "R11",
+      "sha256": "d276421060fb14d2510f364d5360df1af3f8dfaedd673fe54c856a6066822ee7",
+      "title": "Согласие на пакет",
+      "pixels": [
+        1100,
+        800
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/09-unknown.png",
+      "suite": "inbox-faults",
+      "version": "R11",
+      "sha256": "2cbbb09c76bd7ffd4a0ef8385dbacc44ad5b5189c99b2b712a94229d74519df2",
+      "title": "Исход неизвестен",
+      "pixels": [
+        1100,
+        800
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/10-03-format-diff.png",
+      "suite": "inbox-apply-undo",
+      "version": "R11",
+      "sha256": "f75deebc898154e839cbe4a7eba3fe77cd4cb904ff98b49ed398f4ef683dbd97",
+      "title": "Точный diff",
+      "pixels": [
+        1100,
+        800
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/11-13-history.png",
+      "suite": "inbox-apply-undo",
+      "version": "R11",
+      "sha256": "db1559758cf890c50af8df01f727993de63eda50bb570d0661a572dc08bcc737",
+      "title": "История",
+      "pixels": [
+        1280,
+        820
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/12-14-undo.png",
+      "suite": "inbox-apply-undo",
+      "version": "R11",
+      "sha256": "8e02a194ecdc1d380d14e1843705e73d63a50e477b3fee011fa1f6b6f2dd2ce3",
+      "title": "Подтверждение отмены",
+      "pixels": [
+        1280,
+        820
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/13-15-undo-conflict.png",
+      "suite": "inbox-apply-undo",
+      "version": "R11",
+      "sha256": "7d1ac8214cb68c0ce6cbc9a7c87ead49474914526c5612dd2397829b635192e1",
+      "title": "Конфликт отмены",
+      "pixels": [
+        1280,
+        820
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/14-routes-map-ru-dark.png",
+      "suite": "semantic-floating-full",
+      "version": "R11",
+      "sha256": "7c4b2787b615b01736dfc37ac8d6067e282c3a42803c3e1a3cb72862a6a67f19",
+      "title": "Семантическая карта",
+      "pixels": [
+        1316,
+        872
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/15-routes-neighborhood-en-dark.png",
+      "suite": "semantic-floating-full",
+      "version": "R11",
+      "sha256": "e38689e24d46d7c53ed34f169a623e77e41d5e18ca4beeadda737db4d5d55dd2",
+      "title": "Соседство заметки",
+      "pixels": [
+        1316,
+        872
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/16-routes-pair-review-en.png",
+      "suite": "semantic-floating-full",
+      "version": "R11",
+      "sha256": "5395aa926d347edd50b106c5410bcc622f26faf7e8fd435570242dfb338feb79",
+      "title": "Сравнение пары",
+      "pixels": [
+        1316,
+        872
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/17-panel-expanded-ru-light-1100.png",
+      "suite": "semantic-floating-full",
+      "version": "R11",
+      "sha256": "d9874a2380f03627eecaee438729f9587480f1d6746191f4a499413a432ba888",
+      "title": "Плавающая панель",
+      "pixels": [
+        1100,
+        900
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/18-finding-evidence-en-dark.png",
+      "suite": "actions-x11-return",
+      "version": "R11",
+      "sha256": "aaab5f552cd44e73fb7e2d61513e732b24f6924ea07ac70543b30f8c46bb0dd6",
+      "title": "Находка локальной проверки",
+      "pixels": [
+        1100,
+        900
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/19-vocabulary-question.png",
+      "suite": "recall-fresh",
+      "version": "R11",
+      "sha256": "81960ffa2ce2a8a431ed1e8db71f7f49b8e3e65b05331126e64b4fc9f822b607",
+      "title": "Карточка Recall",
+      "pixels": [
+        1024,
+        800
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/20-r10-visual-ru-obsidian-1280.png",
+      "suite": "inbox-r10-visual-ru",
+      "version": "R11",
+      "sha256": "19704fe0fc58b8606aad0351526501fed2b79e22665806c608fb686c00e37458",
+      "title": "Настройки RouterAI",
+      "pixels": [
+        1280,
+        820
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/21-r10-visual-ru-embeddings-moonstone-390.png",
+      "suite": "inbox-r10-visual-ru",
+      "version": "R11",
+      "sha256": "9771020748d1568cf059aea990a5259915d553b140aab81ebdccc31718a75746",
+      "title": "Настройки embeddings",
+      "pixels": [
+        390,
+        820
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/22-after-upgrade.png",
+      "suite": "inbox-upgrade",
+      "version": "R11",
+      "sha256": "7445f534655705322d68a05ce59e0cb38e612946cd91a8762d52f0ad7a236669",
+      "title": "После обновления 2.4.0",
+      "pixels": [
+        1100,
+        800
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/23-not-sent.png",
+      "suite": "inbox-faults",
+      "version": "R11",
+      "sha256": "4e15b77247aeba64efcad5d26a85763d434e88b85f3ed94af6a4b4fff92d3dfd",
+      "title": "Запрос не отправлен",
+      "pixels": [
+        1100,
+        800
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/24-tag-choices.png",
+      "suite": "local-notes-current",
+      "version": "R11",
+      "sha256": "18bf1d894dcdba9332836367e574b92cbea7ac51386c715fba9d4dd255338764",
+      "title": "Выбор тега",
+      "pixels": [
+        1100,
+        900
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/25-repair-review.png",
+      "suite": "local-notes-current",
+      "version": "R11",
+      "sha256": "94e7233864a9d3ae764f2f879251fec07d91eae31f9168d0d0d43cfdc9280cdd",
+      "title": "Проверка локального исправления",
+      "pixels": [
+        1100,
+        900
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/00-r10-keyboard-title.png",
+      "suite": "R10 keyboard",
+      "version": "R10",
+      "sha256": "80704bf9867994606cee71b2aedb90ea00032d6747dfed5a0feb081096d41f99",
+      "title": "R10 · курсор в названии",
+      "pixels": [
+        1100,
+        800
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/00-r10-keyboard-selection.png",
+      "suite": "R10 keyboard",
+      "version": "R10",
+      "sha256": "fd5f6a53b92510bfeefc0860389e4b8f6be302050c7578199b2e1661fa18bd8c",
+      "title": "R10 · выделение в поиске",
+      "pixels": [
+        1100,
+        800
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/00-r10-keyboard-checkbox.png",
+      "suite": "R10 keyboard",
+      "version": "R10",
+      "sha256": "a3309f228792cf0ea9d79fd84b6b061d4c08d6553497e35214114426024cd6b5",
+      "title": "R10 · клавиатурный фокус",
+      "pixels": [
+        1100,
+        800
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/00-r10-ru-obsidian-1280-home.png",
+      "suite": "inbox-layout-r11-ru",
+      "version": "R10",
+      "sha256": "ad51389c9095bca7fcb18554d39e488e516c2920834ad2de6c94f45eb3c2f637",
+      "title": "R10 · Обзор",
+      "pixels": [
+        1280,
+        830
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/00-r10-ru-obsidian-1280-inbox.png",
+      "suite": "inbox-layout-r11-ru",
+      "version": "R10",
+      "sha256": "f5cbcbfcee42dea3ec8390e0ffaf7c969278b3de765312df7c871210dc600ddc",
+      "title": "R10 · Очередь",
+      "pixels": [
+        1280,
+        830
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/00-r10-03-format-diff.png",
+      "suite": "inbox-apply-undo",
+      "version": "R10",
+      "sha256": "87a4025b5321d02b4cebfbaa9bd8680b4dc4684a95f053ee71225eee0284b4d3",
+      "title": "R10 · Точный diff",
+      "pixels": [
+        1100,
+        800
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/00-r10-routes-map-ru-dark.png",
+      "suite": "semantic-floating-full",
+      "version": "R10",
+      "sha256": "8e520f45db9dce157c65adf0c16ef6c9dc59ab773da306f4089a4b5eda6ec9e6",
+      "title": "R10 · Семантическая карта",
+      "pixels": [
+        1316,
+        872
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/00-r10-vocabulary-question.png",
+      "suite": "recall-fresh",
+      "version": "R10",
+      "sha256": "2743351c3efc40e53c8387616d7f74f5d10a9d673fe30b13a5b71ab9b388a6fa",
+      "title": "R10 · Карточка Recall",
+      "pixels": [
+        1024,
+        800
+      ]
+    },
+    {
+      "type": "screenshots",
+      "file": "screenshots/00-r10-r10-visual-ru-obsidian-1280.png",
+      "suite": "inbox-r10-visual-ru",
+      "version": "R10",
+      "sha256": "0b7cae8a79750e5a4e9cc7b48b236c7236605d4f212db9361f3049e281893e58",
+      "title": "R10 · Настройки RouterAI",
+      "pixels": [
+        1280,
+        820
+      ]
+    },
+    {
+      "type": "video",
+      "file": "video/01-inbox-apply-undo.mp4",
+      "suite": "inbox-apply-undo",
+      "version": "R11",
+      "sha256": "d2ce4d8c427f4611c460e43965091ec8ec2a34ecf200b598055508760a028d27",
+      "video": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 1000,
+        "duration": "27.083333",
+        "nb_frames": "325"
+      }
+    },
+    {
+      "type": "video",
+      "file": "video/02-health-check-preview.mp4",
+      "suite": "actions-x11-return",
+      "version": "R11",
+      "sha256": "01fb025dcbd3aca3f440b5fec13c9c6bb7ddb01750abf0fedc93b6b417ec4376",
+      "video": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 1000,
+        "duration": "11.133008",
+        "nb_frames": "334"
+      }
+    },
+    {
+      "type": "video",
+      "file": "video/03-semantic-and-toolbar.mp4",
+      "suite": "semantic-floating-full",
+      "version": "R11",
+      "sha256": "9a88593d692c9a88c7c96c400bdfeb124e09707fca7464d5340fa1e8e79e93c8",
+      "video": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 1000,
+        "duration": "149.480000",
+        "nb_frames": "1032"
+      }
+    },
+    {
+      "type": "video",
+      "file": "video/04-link-repair-and-tag.mp4",
+      "suite": "local-notes-current",
+      "version": "R11",
+      "sha256": "2f6a93cdeec344e55474c1d1a84ac5522b8aa946c4905ba35d003fa9fc320e8e",
+      "video": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 1000,
+        "duration": "17.766667",
+        "nb_frames": "533"
+      }
+    }
+  ]
+}

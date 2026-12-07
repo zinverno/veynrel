@@ -1,0 +1,20 @@
+{
+  "scenario": "inbox-apply-short-links",
+  "status": "FAIL",
+  "checks": [
+    "Native frame applies only to the disposable host"
+  ],
+  "versions": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.4.0"
+  },
+  "assets": {
+    "main.js": "47645b92e6a22abac2e63e4097bbfeebcb2030a78399bfd7aec67603882c3b86",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+  },
+  "failure": "Error: Readiness: !!document.querySelector(\"[data-org-apply=\\\"review\\\"]:not(:disabled)\")",
+  "external_requests": 0
+}

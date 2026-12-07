@@ -1,0 +1,116 @@
+
+ RUN  v4.1.10 <checkout>
+
+ ❯ semantic/semanticConcurrency.integration.test.ts (123 tests | 1 failed | 122 skipped) 130ms
+     × refines against current note identities without enumerating the vault for each candidate 120ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  semantic/semanticConcurrency.integration.test.ts > Discover rerank with the real semantic runtime > refines against current note identities without enumerating the vault for each candidate
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 21 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array []
+
+  2nd vi.fn() call:
+
+    Array []
+
+  3rd vi.fn() call:
+
+    Array []
+
+  4th vi.fn() call:
+
+    Array []
+
+  5th vi.fn() call:
+
+    Array []
+
+  6th vi.fn() call:
+
+    Array []
+
+  7th vi.fn() call:
+
+    Array []
+
+  8th vi.fn() call:
+
+    Array []
+
+  9th vi.fn() call:
+
+    Array []
+
+  10th vi.fn() call:
+
+    Array []
+
+  11th vi.fn() call:
+
+    Array []
+
+  12th vi.fn() call:
+
+    Array []
+
+  13th vi.fn() call:
+
+    Array []
+
+  14th vi.fn() call:
+
+    Array []
+
+  15th vi.fn() call:
+
+    Array []
+
+  16th vi.fn() call:
+
+    Array []
+
+  17th vi.fn() call:
+
+    Array []
+
+  18th vi.fn() call:
+
+    Array []
+
+  19th vi.fn() call:
+
+    Array []
+
+  20th vi.fn() call:
+
+    Array []
+
+  21st vi.fn() call:
+
+    Array []
+
+
+Number of calls: 21
+
+ ❯ semantic/semanticConcurrency.integration.test.ts:127:53
+    125|     h.plugin.app.vault.getMarkdownFiles.mockClear();
+    126|     expect((await h.run()).stage).toBe("reranked");
+    127|     expect(h.plugin.app.vault.getMarkdownFiles).not.toHaveBeenCalled();
+       |                                                     ^
+    128|     await h.controller.dispose();
+    129|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 122 skipped (123)
+   Start at  17:55:01
+   Duration  19.10s (transform 14.26s, setup 0ms, import 17.97s, tests 130ms, environment 0ms)
+

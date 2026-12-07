@@ -13,6 +13,7 @@ export type InsertionType =
 
 export type LLMProvider =
   | "openrouter"
+  | "routerai"
   | "ollama"
   | "openai"
   | "groq"
@@ -35,6 +36,8 @@ export interface ProviderProfile {
   /** OpenRouter-specific parameter */
   supportsRepetitionPenalty: boolean;
 }
+
+export const ROUTERAI_BASE_URL = "https://routerai.ru/api/v1";
 
 export const PROVIDER_PROFILES: Record<LLMProvider, ProviderProfile> = {
   openrouter: {
@@ -69,6 +72,13 @@ export const PROVIDER_PROFILES: Record<LLMProvider, ProviderProfile> = {
       { id: "openai/gpt-4o-mini", label: "GPT-4o mini", tag: "Платная" },
     ],
     supportsRepetitionPenalty: true,
+  },
+  routerai: {
+    id: "routerai", label: "RouterAI", icon: "network",
+    description: "Облачные модели через RouterAI",
+    defaultBaseUrl: ROUTERAI_BASE_URL, requiresApiKey: true,
+    defaultModel: "openai/gpt-4o-mini", modelPlaceholder: "openai/gpt-4o-mini",
+    apiKeyPlaceholder: "Ключ RouterAI", popularModels: [], supportsRepetitionPenalty: false,
   },
   ollama: {
     id: "ollama",

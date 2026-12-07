@@ -1,0 +1,22 @@
+{
+  "sources": {
+    "Cited.md": "[[Found#Old]] and [[Log]]\n",
+    "Related.md": "[[Log]]\n",
+    "OnlyProperties.md": "---\naliases: []\n---\n",
+    "Empty.md": "",
+    "Island.md": "An isolated field account.\n",
+    "Found.md": "Field history.\n",
+    "Log.md": "[[Found]] [[Missing bridge|Bridge]] [[Lost compass#North]] ![[Missing-map.png]]\n"
+  },
+  "same_originals": true,
+  "broken_expected": [
+    "Missing bridge",
+    "Lost compass",
+    "Missing-map.png"
+  ],
+  "empty_expected": [
+    "Empty.md",
+    "OnlyProperties.md"
+  ],
+  "report_effect": "Broken and empty reports were created before the orphan scan. Their links make the empty source notes reachable. Two generated reports themselves have no incoming link."
+}

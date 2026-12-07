@@ -1,0 +1,23 @@
+{
+  "source": "fa578fd0327e408ff196c45dc00dfe2ef808266a",
+  "assets": {
+    "main.js": "3e116d2d1ac2d1db984329026780323ad0e564987815b4c094fec74c888a0b0b",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+  },
+  "host": {
+    "electron": "43.6.0",
+    "obsidian": "1.13.7"
+  },
+  "isolation": {
+    "exitCode": 0,
+    "processGroupClean": true,
+    "cdpClosed": true,
+    "seconds": 5.778
+  },
+  "status": "PASS",
+  "rawReportSha256": "4f8a832dffed8ec6d9a07cae1a8458b978f8593fc357197268eb761c5955d871",
+  "observations": {
+    "moc-late.json": "f10ee7f739c2837a38691ad0bd436064a5e3d5d7f4c5e767ad120054bdfd9bef"
+  }
+}

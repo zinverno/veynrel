@@ -1,0 +1,51 @@
+{
+  "all": {
+    "assigned": 48,
+    "returned_observations": 48,
+    "answerable_scored": 36,
+    "precision5": 0.21666666666666667,
+    "recall5": 0.6666666666666666,
+    "recall10": 0.7361111111111112,
+    "rr10": 0.7777777777777778,
+    "ndcg10": 0.7445461981762687,
+    "returned_on_unanswerable": 1
+  },
+  "classes": {
+    "cross-language": {
+      "assigned": 12,
+      "returned_observations": 12,
+      "answerable_scored": 12,
+      "precision5": 0.26666666666666666,
+      "recall5": 0.6666666666666666,
+      "recall10": 0.75,
+      "rr10": 0.7638888888888888,
+      "ndcg10": 0.7317243504527041
+    },
+    "exact/entity": {
+      "assigned": 12,
+      "returned_observations": 12,
+      "answerable_scored": 12,
+      "precision5": 0.15000000000000002,
+      "recall5": 0.75,
+      "recall10": 0.75,
+      "rr10": 0.75,
+      "ndcg10": 0.75
+    },
+    "paraphrase": {
+      "assigned": 12,
+      "returned_observations": 12,
+      "answerable_scored": 12,
+      "precision5": 0.23333333333333334,
+      "recall5": 0.5833333333333334,
+      "recall10": 0.7083333333333334,
+      "rr10": 0.8194444444444444,
+      "ndcg10": 0.7519142440761017
+    },
+    "unanswerable": {
+      "assigned": 12,
+      "returned_observations": 12,
+      "answerable_scored": 0,
+      "returned_on_unanswerable": 1
+    }
+  }
+}

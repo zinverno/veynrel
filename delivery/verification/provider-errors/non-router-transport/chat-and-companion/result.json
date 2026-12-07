@@ -1,0 +1,128 @@
+{
+  "sha256": "fea4818e7bd82dba53ab5df1ef3217d1868d1ccd5de0207a3e8f69b697ec7324",
+  "cold": {
+    "layoutMs": 19987.941678,
+    "pluginReadyMs": 21701.102555
+  },
+  "warm": [],
+  "httpRequests": [],
+  "trustPrompt": true,
+  "arms": [
+    {
+      "provider": "custom",
+      "path": "buffered Recall generation",
+      "received": true,
+      "cards": 1
+    },
+    {
+      "provider": "ollama",
+      "path": "buffered Recall generation",
+      "received": true,
+      "cards": 1
+    },
+    {
+      "provider": "openai",
+      "path": "buffered Recall generation",
+      "received": true,
+      "cards": 1
+    },
+    {
+      "provider": "groq",
+      "path": "buffered Recall generation",
+      "received": true,
+      "cards": 1
+    },
+    {
+      "provider": "openrouter",
+      "path": "buffered Recall generation",
+      "received": true,
+      "cards": 1
+    },
+    {
+      "provider": "openrouter",
+      "path": "testDecisionsConnection",
+      "received": true
+    },
+    {
+      "provider": "openrouter",
+      "path": "testRerankConnection",
+      "received": true
+    },
+    {
+      "path": "negative custom 301",
+      "accepted": false,
+      "code": null,
+      "status": 301
+    },
+    {
+      "path": "negative custom 302",
+      "accepted": false,
+      "code": null,
+      "status": 302
+    },
+    {
+      "path": "negative custom 303",
+      "accepted": false,
+      "code": null,
+      "status": 303
+    },
+    {
+      "path": "negative custom 307",
+      "accepted": false,
+      "code": null,
+      "status": 307
+    },
+    {
+      "path": "negative custom 308",
+      "accepted": false,
+      "code": null,
+      "status": 308
+    },
+    {
+      "path": "negative custom 401",
+      "accepted": false,
+      "code": null,
+      "status": 401
+    },
+    {
+      "path": "negative custom 429",
+      "accepted": false,
+      "code": null,
+      "status": 429
+    },
+    {
+      "path": "negative custom 503",
+      "accepted": false,
+      "code": null,
+      "status": 503
+    },
+    {
+      "path": "negative custom disconnect",
+      "accepted": false,
+      "code": null,
+      "status": null
+    },
+    {
+      "path": "negative custom partial",
+      "accepted": false,
+      "code": null,
+      "status": null
+    },
+    {
+      "path": "negative TLS wrong-name",
+      "accepted": false,
+      "status": null
+    },
+    {
+      "path": "negative TLS unknown-ca",
+      "accepted": false,
+      "status": null
+    },
+    {
+      "provider": "companion",
+      "path": "status",
+      "received": true
+    }
+  ],
+  "complete": true
+}

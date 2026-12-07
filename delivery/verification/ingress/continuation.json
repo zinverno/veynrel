@@ -1,0 +1,148 @@
+{
+  "source": "fa578fd0327e408ff196c45dc00dfe2ef808266a",
+  "assets": {
+    "main.js": "3e116d2d1ac2d1db984329026780323ad0e564987815b4c094fec74c888a0b0b",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+  },
+  "cases": {
+    "ingress": {
+      "host": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "observed": {
+        "assessment": "Pinned native desktop, real HTTP/1.1 fixture; only host metadata reads for synthetic protected test paths return absent or empty cache; actual Markdown and provider transport unchanged",
+        "fixtures": [
+          {
+            "path": "00 R11 Visible.md",
+            "marker": null,
+            "canary": "R11_SCOPE_VISIBLE",
+            "sha256": "f161d448457430e2d685b293f9ca2f7a9f214ffac6e317346853c14fe98eab7b"
+          },
+          {
+            "path": "00 R11 Report.md",
+            "marker": "organization-report",
+            "canary": "R11_SCOPE_ORG_REPORT",
+            "sha256": "3b77a87ad63bacec3d1c32e754d4214af20217a3b233d1a99aafcc64f19f8b77"
+          },
+          {
+            "path": "00 R11 Instructions.md",
+            "marker": "instructions",
+            "canary": "R11_SCOPE_INSTRUCTIONS",
+            "sha256": "58669fad11fec59878490094f71757e70d7f894959d9e7be07f7c95151e964f2"
+          },
+          {
+            "path": "00 R11 Prompt.md",
+            "marker": "prompt",
+            "canary": "R11_SCOPE_PROMPT",
+            "sha256": "65de59127471b5d4444f44fc956d399aecb51fa2b744f231532bdb48bead99c8"
+          },
+          {
+            "path": "00 R11 Registry.md",
+            "marker": "organization-registry",
+            "canary": "R11_SCOPE_REGISTRY",
+            "sha256": "92bfd9a0a75685dc120369d3691e2d473cd37d60ae9d92664b35664d72aa6bb2"
+          },
+          {
+            "path": "00 R11 Service.md",
+            "marker": "report",
+            "canary": "R11_SCOPE_REPORT",
+            "sha256": "c95fdfa30a4296b04d5b799d0ca3cf3b4180680612b6cf6aff3da0196f315acb"
+          },
+          {
+            "path": "00 R11 Workflow.md",
+            "marker": "legacy",
+            "canary": "R11_SCOPE_LEGACY",
+            "sha256": "259c20cc6ee0fa9c539461ccefd70d19d3d47b3e2e1e5d7c007ffd25d1ea77e8"
+          }
+        ],
+        "full": {
+          "postCount": 7,
+          "bodyDigests": [
+            "8219c94cf0d11e1fdde801af19a95771aad93109d1e240f2b4332c1cdf7f9fea",
+            "a6e453406bbbe51f73dbf67306095e322694a535944aad2c06f4a34de9d3dcc4",
+            "1d544a1a2822df765422cc3c43e63eda81a2421f32aa7e17d6b47fe4023aef9d",
+            "e9cdc75979ee7f836e22c24d72a8b780570025b7799eb63606ac436d1ea6a410",
+            "c669dc992a0efc8f9fbe65d1eedaf10aca75bf27961fed219f97e45cac53e051",
+            "12b07f863b113ffd6bee47a346f00b4803579007884124622170d0606e521dd9",
+            "e5c5e65d351afaa370fe2b2726bbb34c400674c9adf6612c95af4d131476f1d1"
+          ],
+          "allowed": [
+            "00 R11 Visible.md"
+          ],
+          "protected": []
+        },
+        "current": {
+          "postCount": 0,
+          "bodyDigests": [],
+          "allowed": [],
+          "protected": [],
+          "dialog": true
+        },
+        "cacheMisses": {
+          "00 R11 Report.md": 14,
+          "00 R11 Workflow.md": 3,
+          "00 R11 Instructions.md": 2,
+          "00 R11 Prompt.md": 2,
+          "00 R11 Registry.md": 2,
+          "00 R11 Service.md": 2
+        },
+        "sourceContentUnchanged": true
+      },
+      "isolation": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true
+      }
+    },
+    "current": {
+      "host": {
+        "obsidian": "1.13.7",
+        "electron": "43.6.0",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.4.0"
+      },
+      "observed": {
+        "assessment": "Fresh isolated process. Full index established before adding independent notes. Background automatic sync paused for attribution; current-note command and transport unmodified",
+        "warmupPostCount": 7,
+        "current": {
+          "00 R11 Report.md": {
+            "dialog": true,
+            "postCount": 0,
+            "bodyDigests": [],
+            "allowed": [],
+            "protected": []
+          },
+          "00 R11 Visible.md": {
+            "dialog": true,
+            "postCount": 1,
+            "bodyDigests": [
+              "1fc4136ed6b5d7e64411880e4d112eaf94f00bf3610f1b64889ae0f0b12c0f71"
+            ],
+            "allowed": [
+              "00 R11 Visible.md"
+            ],
+            "protected": []
+          }
+        },
+        "cacheMisses": {
+          "00 R11 Report.md": 9,
+          "00 R11 Instructions.md": 1,
+          "00 R11 Prompt.md": 1,
+          "00 R11 Registry.md": 1,
+          "00 R11 Service.md": 1,
+          "00 R11 Workflow.md": 1
+        },
+        "sourceContentUnchanged": true
+      },
+      "isolation": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true
+      }
+    }
+  }
+}

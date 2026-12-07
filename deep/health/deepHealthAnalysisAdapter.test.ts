@@ -1,6 +1,7 @@
+import "../../tests/protectedMarkdownFixture";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { callOpenRouter } from "../../api";
-import { DeepAuditEngine, DEFAULT_DEEP_AUDIT_CONFIG } from "../../deepAudit";
+import { DeepAuditEngine, SingleAuditEngine, DEFAULT_DEEP_AUDIT_CONFIG } from "../../deepAudit";
 import { DEFAULT_SETTINGS } from "../../settings";
 import { NoteIndexManager } from "../../noteIndex";
 import { deepFixture, gate } from "../testSupport";
@@ -9,7 +10,8 @@ import { FindingStore } from "../../health/store/findingStore";
 import { MemoryHealthStorage } from "../../health/store/testSupport";
 import { setLanguage } from "../../i18n";
 
-vi.mock("obsidian", () => ({ Modal: class {}, Notice: class {}, PluginSettingTab: class {}, getLanguage: () => "en" }));
+vi.mock("obsidian", () => ({ Modal: class {}, Notice: class {}, PluginSettingTab: class {}, getLanguage: () => "en",
+}));
 vi.mock("../../api", () => ({ callOpenRouter: vi.fn() }));
 beforeEach(() => {
   vi.stubGlobal("window", { setTimeout: (fn: () => void) => setTimeout(fn, 0), clearTimeout });
@@ -37,6 +39,47 @@ describe("strict Deep MAP-only reuse", () => {
     for (const mutation of [f.vault.modify, f.vault.create, f.vault.delete, f.vault.rename, f.vault.process, f.vault.adapter.write]) expect(mutation).not.toHaveBeenCalled();
     expect(f.vault.adapter.read).not.toHaveBeenCalled(); expect([...f.disk]).toEqual(before);
     expect(Object.keys(first.revision)).toEqual(["token"]); expect(typeof first.revision.token).toBe("string");
+  });
+
+  it("omits protected source bytes from MAP and Single when metadata has no marker", async () => {
+    const f = deepFixture(["Protected.md", "Allowed.md"]);
+    f.disk.set("Allowed.md", "---\ntitle: Ordinary metadata\n---\nPublic course summary");
+    const settings = { ...DEFAULT_SETTINGS, ...f.config.settings };
+    const markers = ["organization-registry", "instructions", "prompt", "report", "organization-report"].map(value => ({"veynrel-service":value}));
+    for (const header of [...markers.map(marker => JSON.stringify(marker)), '{"veynrel_prompt":1}', '{"broken":']) {
+      f.disk.set("Protected.md", "---\n" + header + "\n---\nEXCLUDED_BODY");
+      const map = new DeepAuditEngine(f.app, settings, {maxRetries:0, delayBetweenBatchesMs:0});
+      vi.mocked(callOpenRouter).mockClear();
+      await map.runMapOnly([f.app.vault.getFileByPath("Protected.md")!]);
+      expect(callOpenRouter).not.toHaveBeenCalled();
+      const indexed = new NoteIndexManager(f.app);
+      const single = new SingleAuditEngine(f.app, settings, indexed, {onlyStale:false, maxRetries:0, delayMs:0});
+      await single.run();
+      expect(callOpenRouter).toHaveBeenCalledOnce();
+      expect(vi.mocked(callOpenRouter).mock.calls[0][2]).toContain("Allowed.md");
+      expect(vi.mocked(callOpenRouter).mock.calls[0][2]).not.toMatch(/Protected.md|EXCLUDED_BODY/u);
+    }
+    vi.mocked(callOpenRouter).mockClear();
+    const mixed = await new DeepAuditEngine(f.app, settings, {delayBetweenBatchesMs:0}).runMapOnly();
+    expect(mixed.summaries.map(row=>row.path)).toEqual(["Allowed.md"]);
+    expect(callOpenRouter).toHaveBeenCalledOnce();
+    expect(vi.mocked(callOpenRouter).mock.calls[0][2]).not.toContain("EXCLUDED_BODY");
+  });
+
+  it("checks source bytes again before dispatch and before sending derived MAP summaries", async () => {
+    const f = deepFixture(["Subject.md"]);
+    const secret = '---\n{"veynrel-service":"report"}\n---\nPRIVATE_CHANGED';
+    const make = () => new DeepAuditEngine(f.app, {...DEFAULT_SETTINGS, ...f.config.settings}, {maxRetries:0, delayBetweenBatchesMs:0});
+    const queued = make();
+    queued.onProgress = stage => { if (stage === "mapping") f.disk.set("Subject.md", secret); };
+    await queued.runMapOnly();
+    expect(callOpenRouter).not.toHaveBeenCalled();
+    f.disk.set("Subject.md", "ordinary source");
+    const revoke = make();
+    revoke.onProgress = stage => { if (stage === "reducing") f.disk.set("Subject.md", secret); };
+    await expect(revoke.run()).rejects.toThrow();
+    expect(callOpenRouter).toHaveBeenCalledOnce();
+    expect(vi.mocked(callOpenRouter).mock.calls[0][2]).toContain("ordinary source");
   });
 
   it("persists only a path, classification, static copy and safe action, with stable identity", async () => {
@@ -87,7 +130,7 @@ describe("strict Deep MAP-only reuse", () => {
   });
 
   it("counts unreadable notes as failed coverage and permits a truly empty captured scope", async () => {
-    const f = deepFixture(); f.vault.cachedRead.mockRejectedValueOnce(new Error("PRIVATE_READ"));
+    const f = deepFixture(); f.vault.read.mockRejectedValueOnce(new Error("PRIVATE_READ"));
     expect(await f.adapter.analyzeKnowledge(signal(), f.adapter.getConsent()!)).toMatchObject({ totalFiles: 3, analyzedFiles: 2, complete: false });
     f.files.length = 0;
     expect(await f.adapter.analyzeKnowledge(signal(), f.adapter.getConsent()!)).toMatchObject({ totalFiles: 0, analyzedFiles: 0, complete: true });
@@ -132,7 +175,7 @@ describe("strict Deep MAP-only reuse", () => {
     f.config.current = true; f.config.settings.provider = "openrouter"; f.config.revision++;
     await expect(f.adapter.analyzeKnowledge(signal(), consent)).rejects.toMatchObject({ code: "deep-config-changed" });
     expect(f.adapter.getConsent()?.providerKind).toBe("cloud");
-    expect(f.vault.getMarkdownFiles).not.toHaveBeenCalled(); expect(f.vault.cachedRead).not.toHaveBeenCalled(); expect(callOpenRouter).not.toHaveBeenCalled();
+    expect(f.vault.getMarkdownFiles).not.toHaveBeenCalled(); expect(f.vault.read).not.toHaveBeenCalled(); expect(f.vault.cachedRead).not.toHaveBeenCalled(); expect(callOpenRouter).not.toHaveBeenCalled();
   });
 
   it("rejects changes made during MAP, opaque tokens from other sessions, and unavailable configuration safely", async () => {

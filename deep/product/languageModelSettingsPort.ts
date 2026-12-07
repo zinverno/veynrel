@@ -21,6 +21,7 @@ export function sameLanguageModelConnection(a: LanguageModelSettingsSnapshot, b:
 
 export interface LanguageModelSettingsPort {
   get(): LanguageModelSettingsSnapshot;
+  savedProfile?(provider: LLMProvider): Pick<LanguageModelSettingsSnapshot, "model" | "baseUrl" | "apiKey">;
   /** Persist the four connection fields; preserve current temperature/topK and all other settings. */
   update(next: LanguageModelSettingsSnapshot, expected?: LanguageModelSettingsSnapshot): Promise<LanguageModelSettingsSnapshot>;
   subscribe(listener: () => void): () => void;

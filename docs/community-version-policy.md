@@ -1,6 +1,10 @@
 # Public release metadata and development builds
 
-## Owner scope decision · 2026-11-18
+## 2.5.0 release preparation
+
+The release branch carries 2.5.0 metadata. Keep the public manifest on an available stable release and preserve the existing Community plugin ID and published fallback mappings. Follow the [2.5.0 publication sequence](releases/2.5.0-publish.md) after final owner approval. The [R15 owner decision](../delivery/r15/OWNER_DECISION.md) records the release exceptions.
+
+## Historical decision · 2026-11-18
 
 The owner requested an early stable 2.4.0 from main at `65887cc9c1170de2d450d878b612b5c6e3a8f1ac` after #152–#158 and #160. This supersedes the earlier R07 milestone below. The next planned owner of the text portrait is a dedicated R07 PR for the 2.5.0 roadmap. Its number and implementation are open. Resume Batch is deferred to a separate, unscheduled PR. An interrupted batch cannot resume automatically.
 

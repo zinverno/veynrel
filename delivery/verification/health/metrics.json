@@ -1,0 +1,204 @@
+{
+  "base-2": {
+    "host": "Veynrel - vault - Obsidian 1.13.7",
+    "buildSha256": "47645b92e6a22abac2e63e4097bbfeebcb2030a78399bfd7aec67603882c3b86",
+    "coverage": {
+      "listed": 32,
+      "fullyAvailable": 32,
+      "contentUnavailable": 0,
+      "linksUnavailable": 0,
+      "noteListComplete": true,
+      "linkLimitations": {
+        "missing": 0,
+        "unsupported": 0,
+        "changed": 0,
+        "unknown": 0
+      },
+      "diagnostics": [],
+      "diagnosticsTruncated": 0
+    },
+    "classes": {
+      "broken-link": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missing": [],
+        "extra": []
+      },
+      "duplicate-title-group": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missing": [],
+        "extra": []
+      },
+      "empty-note": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missing": [],
+        "extra": []
+      },
+      "exact-duplicate-group": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missing": [],
+        "extra": []
+      },
+      "near-empty-note": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missing": [],
+        "extra": []
+      },
+      "no-incoming-links": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missing": [],
+        "extra": []
+      },
+      "no-outgoing-links": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missing": [],
+        "extra": []
+      },
+      "orphan-note": {
+        "tp": 26,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missing": [],
+        "extra": []
+      }
+    }
+  },
+  "owner-build": {
+    "host": "Veynrel - vault - Obsidian 1.13.7",
+    "buildSha256": "fea4818e7bd82dba53ab5df1ef3217d1868d1ccd5de0207a3e8f69b697ec7324",
+    "coverage": {
+      "listed": 32,
+      "fullyAvailable": 32,
+      "contentUnavailable": 0,
+      "linksUnavailable": 0,
+      "noteListComplete": true,
+      "linkLimitations": {
+        "missing": 0,
+        "unsupported": 0,
+        "changed": 0,
+        "unknown": 0
+      },
+      "diagnostics": [],
+      "diagnosticsTruncated": 0
+    },
+    "classes": {
+      "broken-link": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missing": [],
+        "extra": []
+      },
+      "duplicate-title-group": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missing": [],
+        "extra": []
+      },
+      "empty-note": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missing": [],
+        "extra": []
+      },
+      "exact-duplicate-group": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missing": [],
+        "extra": []
+      },
+      "near-empty-note": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missing": [],
+        "extra": []
+      },
+      "no-incoming-links": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missing": [],
+        "extra": []
+      },
+      "no-outgoing-links": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missing": [],
+        "extra": []
+      },
+      "orphan-note": {
+        "tp": 26,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missing": [],
+        "extra": []
+      }
+    }
+  }
+}

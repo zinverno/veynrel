@@ -1,0 +1,2 @@
+{"host": "api.openai.com", "path": "/v1/embeddings", "protocol": "HTTP/1.1", "has_authorization": true, "body_sha256": "e599247e417306721a3b878674b26517c45c4b398ed73d3fa9561bbeec69a21c", "bytes": 92, "model": "test/fixture"}
+{"host": "api.openai.com", "path": "/v1/embeddings", "protocol": "HTTP/1.1", "has_authorization": true, "body_sha256": "3de7a6ff69ed932a052e36138566e8b299b7df70565c9368fafad403e111fec0", "bytes": 101, "model": "test/fixture"}

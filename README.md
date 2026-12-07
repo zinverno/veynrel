@@ -8,6 +8,10 @@ Veynrel is an Obsidian plugin for local vault checks, semantic search and explor
 
 [**Install in Obsidian**](#install) · [Get started](#get-started) · [Explore the tools](#what-you-can-do) · [Privacy](#privacy-and-control) · [Releases](https://github.com/zinverno/veynrel/releases) · [Report an issue](https://github.com/zinverno/veynrel/issues)
 
+Veynrel 2.5.0 adds RouterAI for language models, embeddings and optional search refinement. Inbox keeps vault changes behind a route and diff preview. Recall shows generated cards before insertion. [Release notes and benchmarks](docs/releases/2.5.0.md)
+
+В Veynrel 2.5.0 RouterAI поддерживается для языковых моделей, эмбеддингов и ручного уточнения поиска. Во входящих можно проверить маршрут и изменения перед применением, а в Recall — просмотреть сгенерированные карточки до вставки. [Заметки к выпуску и результаты испытаний](docs/releases/2.5.0.md#русский)
+
 ## At a glance
 
 Open **Veynrel → Overview** to see your vault's current findings, semantic index status, Recall queue and the main tools. The figures are observations from your own vault; missing data is shown as missing, not scored as healthy.
@@ -22,6 +26,7 @@ Open **Veynrel → Overview** to see your vault's current findings, semantic ind
 | --- | --- | --- |
 | **Overview** | A compact starting point for checks, search, tools and Recall | No |
 | **Vault Check** | Inspect broken wiki-links and supported structural findings; filter, open evidence and prepare fixes | No for local checks |
+| **Inbox and vault rules** | Classify a material, review its route and diff, confirm changes, or undo from history | Manual organization works offline. AI classification uses the selected language model |
 | **Semantic search** | Find passages by meaning, even when they use different words | Yes: a configured embedding model (local Ollama or a remote provider) |
 | **Semantic exploration** | Explore the map, overlapping families, note pairs, neighborhoods, possible connections, global focus and similar notes | Requires an existing semantic index for semantic results |
 | **Tools & Bulk Audit** | Choose supported note actions, Deep Audit, atomization and MOC preparation | Depends on the action |
@@ -49,6 +54,16 @@ The ring-shaped **Tools** selector shows an explanation before opening an operat
 4. To search by meaning, configure an embedding provider in **Settings → Veynrel** and explicitly build the first index. Search queries use the configured provider; indexing may send note chunks to that provider.
 5. To use the floating toolbar, invoke its show/hide command while a Markdown note is active. No shortcut is assigned automatically.
 
+### Connect RouterAI
+
+In **Settings → Veynrel**, RouterAI can be configured independently for three features.
+
+- **Language model**. Choose RouterAI and enter your key. For Inbox classification, the measured recommendation is `deepseek/deepseek-v4-pro-0813`.
+- **Semantic search → Embeddings**. Choose RouterAI, enter an embedding key and select an embedding model, for example `openai/text-embedding-3-small`. Build or rebuild the index explicitly.
+- **Semantic search → Search refinement / Rerank**. Choose RouterAI, enter the separate rerank key, enable refinement and click **Refine** on a search result. RouterAI uses `cohere/rerank-5-fast`.
+
+Existing provider settings are preserved on upgrade. Connection tests can incur a charge. [Configuration and privacy](docs/wiki/Providers-and-privacy.md)
+
 ### Recall without AI
 
 Put manually authored cards in a Markdown note under a `Flashcards` heading:
@@ -73,7 +88,7 @@ Then open **Recall** from Overview to practice. The generated-card workflow is o
 
 ## Install
 
-This guide describes the 2.4.0 release candidate. Check the [published releases](https://github.com/zinverno/veynrel/releases/latest) for the version currently distributed.
+Use the [latest published release](https://github.com/zinverno/veynrel/releases/latest) to install or update. See the [2.5.0 release notes](docs/releases/2.5.0.md) and [changelog](delivery/CHANGELOG.md).
 
 ### Obsidian Community directory
 
@@ -81,7 +96,7 @@ In Obsidian, open **Settings → Community plugins → Browse**, search for **Ve
 
 ### Manual installation
 
-Download `main.js`, `manifest.json` and `styles.css` **from the same GitHub release**. Place them in the existing plugin directory:
+Download the installation ZIP or the three matching runtime assets from the same GitHub release. Compare their SHA-256 hashes with `SHA256SUMS`. Place `main.js`, `manifest.json` and `styles.css` in the existing plugin directory while Obsidian is closed.
 
 ```text
 <your-vault>/.obsidian/plugins/ai-knowledge-hub/
@@ -89,7 +104,7 @@ Download `main.js`, `manifest.json` and `styles.css` **from the same GitHub rele
 
 Keep the existing `data.json`, semantic indexes, Recall data and operation journals. Back up the plugin data and vault before upgrading; do not delete the folder or rename it to `veynrel`. The plugin ID remains `ai-knowledge-hub`.
 
-**Compatibility:** The 2.4.0 candidate requires Obsidian 1.13.7 or newer. The compatibility index retains 2.3.1 for older hosts down to 1.8.7. Mobile remains eligible under the manifest. Current native evidence focuses on Obsidian 1.13.7 on Linux desktop; it does not establish physical mobile, every theme, screen reader or operating system support.
+**Compatibility:** Veynrel requires Obsidian 1.13.7 or newer. The compatibility index retains 2.3.1 for older hosts down to 1.8.7. Mobile remains eligible under the manifest. Current native evidence focuses on Obsidian 1.13.7 on Linux desktop; it does not establish physical mobile, every theme, screen reader or operating system support.
 
 ## What's temporarily unavailable
 
@@ -105,6 +120,6 @@ Found a broken link, unexpected AI behavior or a difficult workflow? [Open a Git
 
 ## R08 · Workflow instructions (development)
 
-In the development build, open **Tools → Instructions** to edit a workflow, compare it with its built-in instruction, preview System and User messages locally, or link a saved Markdown file. The public release is 2.4.0.
+In the development build, open **Tools → Instructions** to edit a workflow, compare it with its built-in instruction, preview System and User messages locally, or link a saved Markdown file. See the release notes for the current entry points.
 
 [Workflow coverage](docs/product-ux/prompts/workflows.md) · [Mobbin research](docs/product-ux/prompts/mobbin-research.md)

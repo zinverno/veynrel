@@ -130,6 +130,20 @@ describe("shared language-model settings transactions", () => {
     release(); expect(await pending).toEqual({ ok: false, reason: "save" }); await advancedSave;
     expect(f.disk().model).toBe("advanced-model"); expect(f.controller.getSnapshot().state).toBe("configured");
   });
+  it("restores isolated provider profiles from disk and sends only the selected key to a runtime snapshot", async () => {
+    const f = await fixture();
+    const previous = f.port.get();
+    const profile = f.port.savedProfile!("routerai");
+    expect(profile.apiKey).toBe("");
+    await f.port.update({ ...previous, ...profile, provider: "routerai", apiKey: "fixture-router", model: "fixture/model" }, previous);
+    await f.plugin.loadSettings();
+    expect(f.port.get()).toMatchObject({ provider: "routerai", apiKey: "fixture-router", model: "fixture/model" });
+    expect(JSON.stringify(f.port.get())).not.toContain(previous.apiKey);
+    await f.port.update({ ...f.port.get(), ...f.port.savedProfile!("openrouter"), provider: "openrouter" }, f.port.get());
+    expect(f.port.get()).toEqual(previous);
+    expect(f.controller.createDraft("routerai")).toMatchObject({ apiKey: "fixture-router", model: "fixture/model" });
+  });
+
   it("preserves concurrent Health, Semantic, Companion, UI, tuning changes during testing", async () => {
     const f = await fixture(); let release!: () => void;
     f.connection.test.mockImplementationOnce(() => new Promise<void>((resolve) => { release = resolve; }));
@@ -142,7 +156,7 @@ describe("shared language-model settings transactions", () => {
       f.plugin.saveSettings(),
     ]);
     const before = structuredClone(f.disk()); release(); expect(await pending).toEqual({ ok: true });
-    expect(f.disk()).toEqual({ ...before, provider: f.next.provider, model: f.next.model, baseUrl: f.next.baseUrl, apiKey: f.next.apiKey });
+    expect(f.disk()).toEqual({ ...before, inactiveProviderProfiles: { [before.provider]: { model: before.model, apiKey: before.apiKey, baseUrl: before.baseUrl } }, provider: f.next.provider, model: f.next.model, baseUrl: f.next.baseUrl, apiKey: f.next.apiKey });
     expect(f.plugin.settings).toEqual(f.disk()); expect(f.engine.notifySettingsChanged).toHaveBeenCalledTimes(1);
   });
   it.each(["deep-first", "ordinary-first"])("preserves unrelated edits during persistence: %s", async (order) => {

@@ -1,4 +1,6 @@
-import { buildEmbeddingEndpoint } from "../embeddings/shared";
+import { protectedMarkdownContent } from "../utils/protectedMarkdown";
+import { embeddingApiKey } from "../embeddings/factory";
+import { buildEmbeddingEndpoint, parseEmbeddingBaseUrl } from "../embeddings/shared";
 import { registryFor, instructionPath } from "../instructions/registry";
 import { createReviewFacts } from "../consolidation/obsidianReviewFacts";
 import type { SafeApplyService } from "../consolidation/safeApply";
@@ -11,9 +13,9 @@ import { OverlapModal } from "../decisions/overlapModal";
 import { PairReview } from "../consolidation/pairReview";
 import { PairInspectorModal } from "../consolidation/pairInspectorModal";
 import type { RelationshipSession } from "../consolidation/relationshipSession";
-import { OpenRouterRerankProvider, rerankConfigured, testRerankConnection } from "../rerank/openRouterRerank";
+import { createRerankProvider, rerankConfigured, testRerankConnection } from "../rerank/openRouterRerank";
 import { refineCandidates } from "../rerank/refinedSearch";
-import { mergeRerankSettings, RERANK_LIMITS } from "../rerank/types";
+import { mergeRerankSettings, rerankCandidateLimit, RERANK_LIMITS } from "../rerank/types";
 import type { RefinedSearchUpdate, RerankProvider, RerankSettings } from "../rerank/types";
 import { EmbeddingError } from "../embeddings/errors";
 import { INDEXING_EMBEDDING_TIMEOUT_MS } from "../indexing/indexingService";
@@ -177,8 +179,8 @@ type SemanticRuntimeIntent =
 type AutomaticSyncPolicy =
   | "active"
   | "disabled"
-  | "cleared"
-  | "cleared-disabled"
+  | "suspended"
+  | "suspended-disabled"
   | "clearing"
   | "disposed";
 
@@ -188,6 +190,7 @@ function safeSettingsSnapshot(settings: EmbeddingSettings): EmbeddingSettings {
     embeddingProvider: settings.embeddingProvider,
     embeddingModel: settings.embeddingModel,
     embeddingBaseUrl: settings.embeddingBaseUrl,
+    routerAiApiKey: settings.routerAiApiKey,
     openRouterApiKey: settings.openRouterApiKey,
     openAICompatibleApiKey: settings.openAICompatibleApiKey,
   };
@@ -201,23 +204,13 @@ function languageModelSettingsSnapshot(settings: AIHubSettings): AIHubSettings {
   };
 }
 
-function selectedApiKey(settings: EmbeddingSettings): string {
-  if (settings.embeddingProvider === "openrouter") {
-    return settings.openRouterApiKey;
-  }
-  if (settings.embeddingProvider === "openai-compatible") {
-    return settings.openAICompatibleApiKey;
-  }
-  return "";
-}
-
 function settingsSignature(settings: EmbeddingSettings): string {
   return JSON.stringify([
     settings.enabled,
     settings.embeddingProvider,
     settings.embeddingModel,
     settings.embeddingBaseUrl,
-    selectedApiKey(settings),
+    embeddingApiKey(settings),
   ]);
 }
 
@@ -356,7 +349,7 @@ export class ObsidianSemanticController {
     this.safeApply = dependencies.safeApply;
     this.relationshipSession = dependencies.relationshipSession;
     this.barrier = dependencies.barrier ?? new AsyncReadWriteBarrier();
-    this.rerankProvider = dependencies.rerankProvider ?? (settings => new OpenRouterRerankProvider(settings));
+    this.rerankProvider = dependencies.rerankProvider ?? createRerankProvider;
     this.decisionsProvider = dependencies.decisionsProvider ?? (settings => new OpenRouterDecisionsProvider(settings));
     this.storeRegistry =
       dependencies.storeRegistry ?? new SemanticStoreRegistry();
@@ -398,10 +391,10 @@ export class ObsidianSemanticController {
       this.plugin.settings.semanticAutoSyncSuspended === true;
     this.autoSyncPolicy = this.plugin.settings.semantic.enabled
       ? automaticSyncSuspended
-        ? "cleared"
+        ? "suspended"
         : "active"
       : automaticSyncSuspended
-        ? "cleared-disabled"
+        ? "suspended-disabled"
         : "disabled";
     this.autoSync = new SemanticAutoSync({
       debounceMs: dependencies.autoSyncDebounceMs,
@@ -601,16 +594,16 @@ export class ObsidianSemanticController {
     this.settingsEpoch++;
     this.runtimeSlot = null;
     if (this.autoSyncPolicy !== "disposed") {
-      const suppressedByClear =
-        this.autoSyncPolicy === "cleared" ||
-        this.autoSyncPolicy === "cleared-disabled";
+      const syncSuspended =
+        this.autoSyncPolicy === "suspended" ||
+        this.autoSyncPolicy === "suspended-disabled";
       if (!this.plugin.settings.semantic.enabled) {
-        this.autoSyncPolicy = suppressedByClear
-          ? "cleared-disabled"
+        this.autoSyncPolicy = syncSuspended
+          ? "suspended-disabled"
           : "disabled";
         this.autoSync.reconfigure({ paused: true, preservePending: true });
-      } else if (suppressedByClear) {
-        this.autoSyncPolicy = "cleared";
+      } else if (syncSuspended) {
+        this.autoSyncPolicy = "suspended";
         this.autoSync.reconfigure({ paused: true, preservePending: true });
       } else {
         this.autoSyncPolicy = "active";
@@ -793,6 +786,19 @@ export class ObsidianSemanticController {
     }
   }
 
+  private indexedNoteFilter(indexed: ReadonlySet<string>): (path: string) => boolean {
+    let markdown: Set<string> | undefined;
+    return path => {
+      if (!indexed.has(path) || instructionPath(this.plugin.app.vault, path)) return false;
+      // Share one enumeration across synchronous candidate checks. Re-read after each async boundary.
+      if (!markdown) {
+        markdown = new Set(this.plugin.app.vault.getMarkdownFiles().map(file => file.path));
+        queueMicrotask(() => { markdown = undefined; });
+      }
+      return markdown.has(path);
+    };
+  }
+
   createOverlapSession(pair: SemanticDuplicatePair): OverlapSession {
     const selected = structuredClone(pair);
     const session: OverlapSession = new OverlapSession([selected.leftPath, selected.rightPath], {
@@ -804,7 +810,7 @@ export class ObsidianSemanticController {
         if (!current()) throw new DecisionsError("stale");
         const runtime = await this.runtimeForDiscovery();
         const indexed = new Set(await runtime.listIndexedPaths());
-        const allowed = (path: string) => !instructionPath(this.plugin.app.vault,path) && indexed.has(path) && this.plugin.app.vault.getMarkdownFiles().some(file => file.path === path);
+        const allowed = this.indexedNoteFilter(indexed);
         if (!current() || !runtime.prepareOverlapPair) throw new DecisionsError("stale");
         return runtime.prepareOverlapPair(selected, current, allowed);
       }),
@@ -855,7 +861,7 @@ export class ObsidianSemanticController {
     signal: AbortSignal): Promise<RefinedSearchUpdate> {
     const settings = mergeRerankSettings(this.plugin.settings.rerank);
     // Disabled keeps the old path, including its errors, limits and zero source reads.
-    if (!settings.enabled) return { results: await this.search(query), stage: "skipped", reason: "disabled" };
+    if (!settings.enabled) return { results: await this.searchCandidates(query, 10, undefined, signal), stage: "skipped", reason: "disabled" };
     const revision = this.rerankRevision;
     const sources = this.sourceRevision;
     const semantic = settingsSignature(this.plugin.settings.semantic);
@@ -879,13 +885,12 @@ export class ObsidianSemanticController {
       Object.entries(settings).every(([key, value]) => this.plugin.settings.rerank[key as keyof RerankSettings] === value) &&
       (!runtime || (runtime === this.runtimeSlot?.runtime && generation === runtime.getStats().vectorGeneration));
     try {
-      original = await this.searchCandidates(query.trim(), RERANK_LIMITS.candidates, snapshot => {
+      original = await this.searchCandidates(query.trim(), rerankCandidateLimit(settings), snapshot => {
         runtime = snapshot;
         generation = runtime.getStats().vectorGeneration;
-      });
+      }, request.signal);
       indexed = new Set(original.map(item => item.path));
-      const allowed = (path: string) => !instructionPath(this.plugin.app.vault, path) && indexed.has(path) &&
-        this.plugin.app.vault.getMarkdownFiles().some(file => file.path === path);
+      const allowed = this.indexedNoteFilter(indexed);
       const baseline = (): RefinedSearchUpdate => ({
         results: original.filter(item => allowed(item.path)).slice(0, RERANK_LIMITS.results), stage: "semantic",
       });
@@ -896,7 +901,7 @@ export class ObsidianSemanticController {
         prepare: results => runtime?.prepareRerankCandidates?.(results, current) ?? Promise.resolve([]),
         publish: deliver,
       });
-      if (settings.triggerMode === "automatic") return await refine();
+      if (settings.triggerMode === "automatic" && settings.provider === "openrouter") return await refine();
       const obsolete = (): RefinedSearchUpdate => ({ ...baseline(), stage: "skipped", reason: "obsolete" });
       if (!current()) return obsolete();
       retained = true;
@@ -914,6 +919,7 @@ export class ObsidianSemanticController {
       }, { once: true });
       return { ...baseline(), session: {
         id: ++this.rerankSessionId, configured: rerankConfigured(settings),
+        ...(settings.provider === "routerai" ? { provider: settings.provider } : {}),
         refine: () => {
           if (!current()) { const update = obsolete(); request.abort(); return Promise.resolve(update); }
           if (completed) return Promise.resolve(completed);
@@ -930,8 +936,11 @@ export class ObsidianSemanticController {
     }
   }
 
-  private async searchCandidates(query: string, limit: number, capture?: (runtime: SemanticRuntime) => void): Promise<SemanticDocumentResult[]> {
+  private async searchCandidates(query: string, limit: number, capture?: (runtime: SemanticRuntime) => void, signal?: AbortSignal): Promise<SemanticDocumentResult[]> {
+    const epoch = this.settingsEpoch;
+    const current = () => !signal?.aborted && !this.isDisposed() && epoch === this.settingsEpoch;
     return this.barrier.withShared(async () => {
+      if (!current()) throw new IndexingObsoleteError();
       if (!this.plugin.settings.semantic.enabled) {
         throw new SemanticNotReadyError(
           tr("Включите semantic-функции в настройках"),
@@ -954,7 +963,7 @@ export class ObsidianSemanticController {
         );
       }
       capture?.(runtime);
-      return (await runtime.search(query, { limit, matchesPerDocument: 3 })).filter(hit=>!instructionPath(this.plugin.app.vault,hit.path));
+      return (await runtime.search(query, { limit, matchesPerDocument: 3, isCurrent: current })).filter(hit=>!instructionPath(this.plugin.app.vault,hit.path));
     });
   }
 
@@ -1030,6 +1039,13 @@ export class ObsidianSemanticController {
     });
   }
 
+  private embeddingDestination(settings: EmbeddingSettings): string {
+    return tr("@semantic.embeddingDestination", {
+      provider: EMBEDDING_PROVIDER_PROFILES[settings.embeddingProvider].label,
+      origin: parseEmbeddingBaseUrl(settings.embeddingBaseUrl).origin,
+    });
+  }
+
   async indexVault(): Promise<void> {
     if (!this.ensureEnabled() || !this.acquireOperation()) return;
     let companionSnapshot: CompanionSnapshot | null = null;
@@ -1038,17 +1054,11 @@ export class ObsidianSemanticController {
     const current = () => !this.isDisposed() && this.snapshotIsCurrent(snapshot, epoch);
     try {
       const fileCount = this.plugin.app.vault.getMarkdownFiles().length;
-      const provider =
-        EMBEDDING_PROVIDER_PROFILES[snapshot.embeddingProvider].label;
       const confirmed = await this.confirm(this.plugin.app, {
         title: tr("Обновить семантический индекс Vault"),
         paragraphs: [
           tr("Markdown-файлов: {n}", { n: fileCount }),
-          snapshot.embeddingProvider === "ollama"
-            ? tr("Ollama обрабатывает фрагменты локально.")
-            : tr("Содержимое фрагментов будет отправлено провайдеру {provider}.", {
-                provider,
-              }),
+          this.embeddingDestination(snapshot),
           tr("Операция может занять некоторое время."),
           tr("Индекс хранится локально внутри каталога плагина."),
         ],
@@ -1106,8 +1116,23 @@ export class ObsidianSemanticController {
         this.notice(tr("Откройте Markdown-заметку для индексации."));
         return;
       }
+      const path = file.path;
+      const modified = file.stat?.mtime;
+      const current = () => !this.isDisposed() && this.snapshotIsCurrent(snapshot, epoch) &&
+        this.plugin.app.workspace.getActiveFile() === file && file.path === path && file.stat?.mtime === modified &&
+        !instructionPath(this.plugin.app.vault, path);
+      if (!current()) {
+        this.notice(tr("@semantic.currentExcluded"));
+        return;
+      }
+      if (!await this.confirm(this.plugin.app, {
+        title: tr("@semantic.currentConsent"),
+        paragraphs: [path, snapshot.embeddingModel, this.embeddingDestination(snapshot), tr("@semantic.currentDisclosure")],
+        confirmText: tr("@semantic.currentConsent"),
+      })) return;
       await this.enqueueIndexMutation(() =>
         this.barrier.withShared(async () => {
+          if (!current()) return;
           let document: IndexDocumentInput;
           try {
             document = {
@@ -1119,6 +1144,11 @@ export class ObsidianSemanticController {
             this.notice(tr("Не удалось прочитать текущую заметку."));
             return;
           }
+          if (!current()) return;
+          if (protectedMarkdownContent(document.content)) {
+            this.notice(tr("@semantic.currentExcluded"));
+            return;
+          }
           const preflight = await this.probeRuntimeDescriptor(this.basePath());
           if (preflight.state === "absent") {
             this.status = this.defaultStatus("not-initialized", snapshot);
@@ -1127,13 +1157,16 @@ export class ObsidianSemanticController {
             );
             return;
           }
+          if (!current()) return;
           const runtime = await this.runtimeForSnapshot(
             snapshot,
             epoch,
             "index",
           );
           if (!runtime) throw new SemanticNotReadyError();
-          const result = await runtime.indexDocument(document);
+          if (!current()) return;
+          const result = await runtime.indexDocument(document, { isCurrent: current, shouldCommit: current });
+          if (!current()) return;
           this.updateReadyStatus(runtime);
           await this.activateAutomaticSync();
           this.autoSyncFailureNoticed = false;
@@ -1222,8 +1255,8 @@ export class ObsidianSemanticController {
         } finally {
           if (!this.isDisposed()) {
             this.autoSyncPolicy = this.plugin.settings.semantic.enabled
-              ? "cleared"
-              : "cleared-disabled";
+              ? "suspended"
+              : "suspended-disabled";
           }
         }
       });
@@ -1251,9 +1284,7 @@ export class ObsidianSemanticController {
           tr("После очистки будут заново обработаны Markdown-файлы: {n}.", {
             n: fileCount,
           }),
-          snapshot.embeddingProvider === "ollama"
-            ? tr("Ollama обрабатывает фрагменты локально.")
-            : tr("Содержимое фрагментов будет отправлено выбранному embedding-провайдеру."),
+          this.embeddingDestination(snapshot),
         ],
         warning: tr("Это необратимо для текущего локального semantic index."),
         confirmText: tr("Перестроить индекс"),
@@ -1445,14 +1476,14 @@ export class ObsidianSemanticController {
           this.snapshotIsCurrent(snapshot, settingsEpoch);
         this.status = this.defaultStatus("indexing", snapshot);
         if (batch.reconcileAll) {
-          await runtime.indexVault({ shouldCommit });
+          await runtime.indexVault({ shouldCommit, isCurrent: shouldCommit, allowPath: this.indexPathAllowed });
         } else {
           await runtime.syncPaths(
             {
               upsertPaths: batch.upsertPaths,
               deletePaths: batch.deletePaths,
             },
-            { shouldCommit },
+            { shouldCommit, isCurrent: shouldCommit, allowPath: this.indexPathAllowed },
           );
         }
         if (!shouldCommit()) return;
@@ -1502,6 +1533,12 @@ export class ObsidianSemanticController {
       return;
     }
     this.captureErrorStatus(error);
+    if (error instanceof IndexingProviderError || this.plugin.settings.semantic.embeddingProvider === "routerai") {
+      this.autoSyncPolicy = "suspended";
+      this.autoSync.reconfigure({ paused: true, preservePending: true });
+      void this.persistAutomaticSyncSuspended(true).catch(error => this.showError(error));
+      this.notice(tr("Автосинхронизация приостановлена после ошибки провайдера. Чтобы продолжить, подтвердите обновление индекса."), 8000);
+    }
     if (this.autoSyncFailureNoticed) return;
     this.autoSyncFailureNoticed = true;
     this.showError(error);
@@ -1829,12 +1866,15 @@ export class ObsidianSemanticController {
     };
   }
 
+  private readonly indexPathAllowed = (path: string) => !instructionPath(this.plugin.app.vault, path);
+
   private fullBuildOptions(current: () => boolean): IndexingExecutionOptions {
     return {
       shouldCommit: current,
       isCurrent: current,
+      allowPath: this.indexPathAllowed,
       embeddingTimeoutMs: INDEXING_EMBEDDING_TIMEOUT_MS,
-      retryTransient: true,
+      retryTransient: false,
       onProgress: (progress) => {
         if (current()) this.status = { ...this.status, kind: "indexing", failure: undefined, rejectedBatch: undefined, progress: { ...progress } };
       },

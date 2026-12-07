@@ -38,6 +38,20 @@ function fixture() {
 const row = () => blank("Inbox/A.md", { ctime: 1, mtime: 2, size: 3 });
 const guard = () => {};
 describe("Inbox witnessed commits", () => {
+  it("reopens legacy attempts and preserves only validated request fingerprints and receipt IDs", async () => {
+    const { store, open } = fixture(), entry = row();
+    await store.load();
+    const legacy = { id: crypto.randomUUID(), run: crypto.randomUUID(), at: 1, phase: "dispatch" as const };
+    const recent = { ...legacy, id: crypto.randomUUID(), requestSha256: await digest("consented request"),
+      generationId: "rai-1234-example", phase: "failed" as const };
+    entry.attempts.push(legacy, recent);
+    await store.put(entry.path, 0, entry, guard);
+    const fresh = open();
+    await fresh.load();
+    expect(fresh.records.get(entry.path)?.attempts).toEqual([legacy, recent]);
+    recent.requestSha256 = "arbitrary input";
+    await expect(fresh.put(entry.path, 1, entry, guard)).rejects.toThrow("storage");
+  });
   it("serializes readers, rejects a competing revision and clears one item", async () => {
     const { store, open } = fixture(),
       a = row(),

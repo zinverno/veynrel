@@ -1,0 +1,16 @@
+{
+  "sha256": "a2cee17492a060e6d44a7cafc6d75028181d065de0ccfa3ecffd446117a86574",
+  "cold": {
+    "layoutMs": 5302.366045999999,
+    "pluginReadyMs": 6094.509962,
+    "metadataReadyMs": 6444.146854
+  },
+  "warm": [],
+  "httpRequests": [],
+  "trustPrompt": true,
+  "complete": true,
+  "environment": {
+    "obsidian": "New tab - vault - Obsidian 1.13.7",
+    "electron": "43.6.0"
+  }
+}

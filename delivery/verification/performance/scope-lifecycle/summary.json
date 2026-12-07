@@ -1,0 +1,72 @@
+{
+  "candidate_assets_sha256": {
+    "main.js": "fea4818e7bd82dba53ab5df1ef3217d1868d1ccd5de0207a3e8f69b697ec7324",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+  },
+  "results": [
+    {
+      "metric": "pluginReadyMs",
+      "phase": "process",
+      "r10": 4415.610008000001,
+      "r11": 3189.691918,
+      "change_percent": -27.763278183058247
+    },
+    {
+      "metric": "inboxFirstPageMs",
+      "phase": "first",
+      "r10": 130.19999999552965,
+      "r11": 126.10000000149012,
+      "change_percent": -3.1490015316285036
+    },
+    {
+      "metric": "inboxFirstPageMs",
+      "phase": "warm",
+      "r10": 52.69999999552965,
+      "r11": 50.100000001490116,
+      "change_percent": -4.933586326869232
+    },
+    {
+      "metric": "healthScanMs",
+      "phase": "first",
+      "r10": 135.39999999850988,
+      "r11": 146.80000000447035,
+      "change_percent": 8.419497788837461
+    },
+    {
+      "metric": "healthScanMs",
+      "phase": "warm",
+      "r10": 128.60000000149012,
+      "r11": 109.89999999850988,
+      "change_percent": -14.541213065912562
+    },
+    {
+      "metric": "recallInventoryMs",
+      "phase": "first",
+      "r10": 43,
+      "r11": 36,
+      "change_percent": -16.279069767441857
+    },
+    {
+      "metric": "recallInventoryMs",
+      "phase": "warm",
+      "r10": 38.600000001490116,
+      "r11": 35.399999998509884,
+      "change_percent": -8.290155447815284
+    },
+    {
+      "metric": "recallReviewMs",
+      "phase": "first",
+      "r10": 18,
+      "r11": 15.399999998509884,
+      "change_percent": -14.444444452722871
+    },
+    {
+      "metric": "recallReviewMs",
+      "phase": "warm",
+      "r10": 15.399999998509884,
+      "r11": 14.5,
+      "change_percent": -5.8441558350452505
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { setInstructionScope } from "../utils/knowledgeScope";
 import { EmbeddingError } from "../embeddings/errors";
 import { IndexingProviderError } from "../indexing/errors";
 import type { IndexingExecutionOptions } from "../indexing/types";
@@ -454,16 +455,50 @@ describe("ObsidianSemanticController commands and lazy behavior", () => {
     expect(harness.runtimes[0].indexVault).toHaveBeenCalledOnce();
   });
 
+  it("excludes a managed note from the current-note command before reading its body", async () => {
+    const h = createHarness();
+    const removeScope = setInstructionScope(h.app.vault, path => path === "Alpha.md");
+    try {
+      await h.controller.indexCurrentNote();
+      expect(h.app.vault.cachedRead).not.toHaveBeenCalled();
+      expect(h.runtimeFactory).not.toHaveBeenCalled();
+    } finally { removeScope(); }
+  });
+
+  it("rechecks the selected source after an asynchronous read", async () => {
+    const h = createHarness();
+    const blocked = new Set<string>();
+    const removeScope = setInstructionScope(h.app.vault, path => blocked.has(path));
+    try {
+      h.app.vault.cachedRead.mockImplementationOnce(async () => { blocked.add("Alpha.md"); return "fixture"; });
+      await h.controller.indexCurrentNote();
+      expect(h.runtimeFactory).not.toHaveBeenCalled();
+    } finally { removeScope(); }
+  });
+
+  it("shows the configured Ollama host and cancellation reads no source", async () => {
+    const h = createHarness(semantic({ embeddingProvider: "ollama", embeddingBaseUrl: "https://embeddings.example.test" }));
+    h.confirm.mockResolvedValue(false);
+    await h.controller.indexCurrentNote();
+    const confirmation = vi.mocked(h.confirm).mock.calls as unknown[][];
+    expect(JSON.stringify(confirmation[0][1])).toContain("https://embeddings.example.test");
+    expect(h.app.vault.cachedRead).not.toHaveBeenCalled();
+    expect(h.runtimeFactory).not.toHaveBeenCalled();
+  });
+
   it("reads and indexes only the active Markdown note", async () => {
     const harness = createHarness();
     await harness.controller.indexCurrentNote();
     expect(harness.app.vault.cachedRead).toHaveBeenCalledOnce();
     expect(harness.app.vault.getMarkdownFiles).not.toHaveBeenCalled();
-    expect(harness.runtimes[0].indexDocument).toHaveBeenCalledWith({
+    const [document, options] = vi.mocked(harness.runtimes[0].indexDocument).mock.calls[0];
+    expect(document).toEqual({
       path: "Alpha.md",
       content: "alpha body",
       cache: null,
     });
+    expect(typeof options?.isCurrent).toBe("function");
+    expect(typeof options?.shouldCommit).toBe("function");
     expect(harness.runtimes[0].indexVault).not.toHaveBeenCalled();
   });
 
@@ -677,10 +712,19 @@ describe("ObsidianSemanticController commands and lazy behavior", () => {
 describe("safe explicit indexing status", () => {
   beforeEach(() => vi.stubGlobal("window", { setTimeout, clearTimeout }));
   afterEach(() => vi.unstubAllGlobals());
+  it.each(["routerai", "openrouter", "openai-compatible", "ollama"] as const)("never automatically repeats a sent embedding batch for %s", async (embeddingProvider) => {
+    const h = createHarness(semantic({ embeddingProvider }));
+    const runtime = fakeRuntime();
+    h.runtimeFactory.mockReturnValue(runtime);
+    await h.controller.indexVault();
+    expect(runtime.indexVault).toHaveBeenCalledOnce();
+    expect(vi.mocked(runtime.indexVault).mock.calls[0][0]?.retryTransient).toBe(false);
+  });
+
   it.each(["indexVault", "rebuildIndex"] as const)("%s forwards policy, copies progress, then clears it on failure/check/success", async (method) => {
     const h = createHarness(); const gate = deferred<void>();
     const runtime = fakeRuntime({ indexVault: vi.fn(async (options?: IndexingExecutionOptions) => {
-      expect(options?.embeddingTimeoutMs).toBe(90_000); expect(options?.retryTransient).toBe(true);
+      expect(options?.embeddingTimeoutMs).toBe(90_000); expect(options?.retryTransient).toBe(false);
       expect(options?.shouldCommit?.()).toBe(true);
       await runtime.initialize();
       options?.onProgress?.({ phase: "embedding", documentsTotal: 159, chunksTotal: 347, chunksCompleted: 96, batchCurrent: 3, batchTotal: 11 });

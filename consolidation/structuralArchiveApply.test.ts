@@ -1,3 +1,4 @@
+import "../tests/protectedMarkdownFixture";
 import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("obsidian", async () => {
   // eslint-disable-next-line import/no-extraneous-dependencies -- Existing local parser; native tests use Obsidian.

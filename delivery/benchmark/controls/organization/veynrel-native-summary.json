@@ -1,0 +1,48 @@
+{
+  "origin": "R10 capture on pilot, R11 capture on extension. Native response processing for every available response was independently rerun on R11 with matching original requests.",
+  "report_sha256": "484eceeb9ba80a3b6e09c2c369d217ce0781da5ee7038af1af73e8e161fa8387",
+  "cohorts": [
+    {
+      "cohort": "pilot",
+      "assigned": 12,
+      "real_paid_responses": 12,
+      "technical": 12,
+      "complete_classified": 5,
+      "correct_explicit_folder": 5,
+      "statuses": {
+        "classified": 5,
+        "unclassified": 6,
+        "ambiguous": 1
+      },
+      "historical_unknown_unattempted": 0
+    },
+    {
+      "cohort": "eval",
+      "assigned": 36,
+      "real_paid_responses": 36,
+      "technical": 36,
+      "complete_classified": 12,
+      "correct_explicit_folder": 12,
+      "statuses": {
+        "classified": 12,
+        "unclassified": 22,
+        "ambiguous": 2
+      },
+      "historical_unknown_unattempted": 0
+    },
+    {
+      "cohort": "all",
+      "assigned": 39,
+      "real_paid_responses": 37,
+      "technical": 37,
+      "complete_classified": 13,
+      "correct_explicit_folder": 13,
+      "statuses": {
+        "classified": 13,
+        "unclassified": 22,
+        "ambiguous": 2
+      },
+      "historical_unknown_unattempted": 2
+    }
+  ]
+}

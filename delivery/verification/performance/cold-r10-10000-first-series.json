@@ -1,0 +1,148 @@
+{
+  "mode": "scale",
+  "buildSha256": "47645b92e6a22abac2e63e4097bbfeebcb2030a78399bfd7aec67603882c3b86",
+  "started": "2026-12-06T15:26:37.090Z",
+  "host": {
+    "title": "New tab - vault - Obsidian 1.13.7",
+    "electron": "43.6.0",
+    "commands": [
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-floating-actions",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-review-vault"
+    ],
+    "files": 10012
+  },
+  "startReady": 1796570800423,
+  "openDiagnostics": {
+    "state": "loading",
+    "registry": {
+      "version": 2,
+      "registryPath": "Служебное/Правила.md",
+      "decisions": [],
+      "dismissed": []
+    },
+    "folder": "",
+    "rows": 0,
+    "text": "← Overview\nInbox\nRefresh\nLoading inbox…"
+  },
+  "firstOpen": {
+    "ms": 1405,
+    "reads": 1,
+    "readPaths": {
+      "Служебное/Правила.md": 1
+    },
+    "rows": 10000,
+    "rendered": 32
+  },
+  "samples": [
+    {
+      "refreshMs": 1337.5,
+      "renderMs": 58.69999999552965,
+      "bodyReads": 0,
+      "visible": 32,
+      "rows": 10000,
+      "heap": 80759229,
+      "listeners": 1
+    },
+    {
+      "refreshMs": 751.6000000014901,
+      "renderMs": 138.20000000298023,
+      "bodyReads": 0,
+      "visible": 32,
+      "rows": 10000,
+      "heap": 69418741,
+      "listeners": 1
+    },
+    {
+      "refreshMs": 560.5,
+      "renderMs": 58.69999999552965,
+      "bodyReads": 0,
+      "visible": 32,
+      "rows": 10000,
+      "heap": 84498423,
+      "listeners": 1
+    },
+    {
+      "refreshMs": 434.70000000298023,
+      "renderMs": 51.19999999552965,
+      "bodyReads": 0,
+      "visible": 32,
+      "rows": 10000,
+      "heap": 72058271,
+      "listeners": 1
+    },
+    {
+      "refreshMs": 612.7999999970198,
+      "renderMs": 45.80000000447035,
+      "bodyReads": 0,
+      "visible": 32,
+      "rows": 10000,
+      "heap": 87004449,
+      "listeners": 1
+    }
+  ],
+  "openClose": [
+    {
+      "closed": 0,
+      "opened": 1,
+      "rows": 32,
+      "heap": 91252347
+    },
+    {
+      "closed": 0,
+      "opened": 1,
+      "rows": 32,
+      "heap": 93511719
+    },
+    {
+      "closed": 0,
+      "opened": 1,
+      "rows": 32,
+      "heap": 95728831
+    },
+    {
+      "closed": 0,
+      "opened": 1,
+      "rows": 32,
+      "heap": 97869411
+    },
+    {
+      "closed": 0,
+      "opened": 1,
+      "rows": 32,
+      "heap": 100014127
+    },
+    {
+      "closed": 0,
+      "opened": 1,
+      "rows": 32,
+      "heap": 66896475
+    }
+  ]
+}

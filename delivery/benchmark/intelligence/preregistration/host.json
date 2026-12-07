@@ -1,0 +1,16 @@
+{
+  "host": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.4.0"
+  },
+  "paid_candidate": "f5466732423898ff935546551c7d1a35f686b2e1",
+  "candidate_assets": {
+    "main.js": "757c1e4824c282e153dbe14edcd5e75b131549bdae912ce7bcc076df20f82cba",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+  },
+  "r10_archive": "e9a4d12cb89dba19bd48a3ce3b0386e3d19293f4",
+  "capture": "isolated disposable Obsidian vault / Electron, HTTP over loopback during native session, host-only custodian serialized and authenticated to RouterAI"
+}

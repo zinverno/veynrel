@@ -1,0 +1,1682 @@
+[
+  {
+    "a": "lexical-warm-complete",
+    "b": "veynrel-control",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": 0.15,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.10555555555555556,
+          0.19444444444444445
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": 0.34401455026455025,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.2019179894179894,
+          0.48032407407407407
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": 0.3194444444444444,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.18055555555555555,
+          0.4583333333333333
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": 0.4027777777777778,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.2638888888888889,
+          0.5416666666666666
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": 0.3360323236306355,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.22135242443069636,
+          0.4495745776022879
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 1,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "a": "lexical-warm-complete",
+    "b": "veynrel-candidate",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": 0.15,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.10555555555555556,
+          0.19444444444444445
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": 0.34401455026455025,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.2019179894179894,
+          0.48032407407407407
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": 0.3194444444444444,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.18055555555555555,
+          0.4583333333333333
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": 0.4027777777777778,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.2638888888888889,
+          0.5416666666666666
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": 0.3360323236306355,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.22135242443069636,
+          0.4495745776022879
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 1,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "a": "lexical-warm-complete",
+    "b": "veynrel-final",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": 0.15,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.10555555555555556,
+          0.19444444444444445
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": 0.34401455026455025,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.2019179894179894,
+          0.48032407407407407
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": 0.3194444444444444,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.18055555555555555,
+          0.4583333333333333
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": 0.4027777777777778,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.2638888888888889,
+          0.5416666666666666
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": 0.3360323236306355,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.22135242443069636,
+          0.4495745776022879
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 1,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "a": "lexical-warm-complete",
+    "b": "rerank",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": 0.15,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.11666666666666667,
+          0.18333333333333335
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": 0.4583333333333333,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.39814814814814814,
+          0.5231481481481481
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": 0.3333333333333333,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.20833333333333331,
+          0.4444444444444444
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": 0.4027777777777778,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.2638888888888889,
+          0.5416666666666666
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": 0.42146481613261705,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.3469558871794894,
+          0.4960252685096417
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 1,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "a": "lexical-warm-complete",
+    "b": "smart-lookup-models-note-level",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": -0.06666666666666667,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.06666666666666667,
+          -0.06666666666666667
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": -0.3194444444444444,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.3333333333333333,
+          -0.29166666666666663
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": -0.3333333333333333,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.3333333333333333,
+          -0.3333333333333333
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": -0.3333333333333333,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.3333333333333333,
+          -0.3333333333333333
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": -0.32308138204365155,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.3333333333333333,
+          -0.3025774794642881
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 1,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "a": "lexical-warm-complete",
+    "b": "smart-lookup-models-short-notes",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": 0.07777777777777778,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.044444444444444446,
+          0.10555555555555556
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": 0.10185185185185185,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.02777777777777778,
+          0.22453703703703703
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": 0.16666666666666666,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.05555555555555555,
+          0.2638888888888889
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": 0.19444444444444442,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.08333333333333333,
+          0.29166666666666663
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": 0.1291227052248511,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.011716290541959858,
+          0.24126850248379134
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 1,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "a": "lexical-warm-complete",
+    "b": "copilot-miyo-index-complete",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": 0.2,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.17777777777777778,
+          0.22222222222222224
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": 0.49537037037037035,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.4027777777777778,
+          0.5902777777777778
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": 0.5,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.4444444444444444,
+          0.5555555555555556
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": 0.5277777777777778,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.4583333333333333,
+          0.5972222222222222
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": 0.48162913668683904,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.4240872809608956,
+          0.5458698678459508
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 1,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  {
+    "a": "veynrel-control",
+    "b": "veynrel-candidate",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "veynrel-control",
+    "b": "veynrel-final",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "veynrel-control",
+    "b": "rerank",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.03333333333333333,
+          0.03333333333333333
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": 0.11431878306878307,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.013888888888888886,
+          0.22863756613756614
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": 0.013888888888888888,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.08333333333333333,
+          0.1111111111111111
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": 0.08543249250198154,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.020279657254484836,
+          0.16215120471317487
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "veynrel-control",
+    "b": "smart-lookup-models-note-level",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": -0.21666666666666667,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.2611111111111111,
+          -0.17222222222222222
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": -0.6634589947089947,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.8055555555555556,
+          -0.5178902116402117
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": -0.6527777777777778,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.7916666666666666,
+          -0.5138888888888888
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": -0.7361111111111112,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.875,
+          -0.5972222222222222
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": -0.6591137056742871,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.776015598054342,
+          -0.5424424283434319
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "veynrel-control",
+    "b": "smart-lookup-models-short-notes",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": -0.07222222222222222,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.10555555555555556,
+          -0.03333333333333333
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": -0.2421626984126984,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.41435185185185186,
+          -0.08154761904761905
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": -0.15277777777777776,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.2638888888888889,
+          -0.027777777777777776
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": -0.20833333333333331,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.375,
+          -0.05555555555555555
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": -0.2069096184057844,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.34360423821822916,
+          -0.07516138338020184
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "veynrel-control",
+    "b": "copilot-miyo-index-complete",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": 0.05,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.011111111111111112,
+          0.08333333333333333
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": 0.1513558201058201,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.02430555555555556,
+          0.2751984126984127
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": 0.18055555555555555,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.06944444444444445,
+          0.29166666666666663
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": 0.125,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.013888888888888888,
+          0.2777777777777778
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": 0.14559681305620356,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.030522947036155924,
+          0.25679763045935705
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "veynrel-candidate",
+    "b": "veynrel-final",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "veynrel-candidate",
+    "b": "rerank",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.03333333333333333,
+          0.03333333333333333
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": 0.11431878306878307,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.013888888888888886,
+          0.22863756613756614
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": 0.013888888888888888,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.08333333333333333,
+          0.1111111111111111
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": 0.08543249250198154,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.020279657254484836,
+          0.16215120471317487
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "veynrel-candidate",
+    "b": "smart-lookup-models-note-level",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": -0.21666666666666667,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.2611111111111111,
+          -0.17222222222222222
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": -0.6634589947089947,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.8055555555555556,
+          -0.5178902116402117
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": -0.6527777777777778,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.7916666666666666,
+          -0.5138888888888888
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": -0.7361111111111112,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.875,
+          -0.5972222222222222
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": -0.6591137056742871,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.776015598054342,
+          -0.5424424283434319
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "veynrel-candidate",
+    "b": "smart-lookup-models-short-notes",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": -0.07222222222222222,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.10555555555555556,
+          -0.03333333333333333
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": -0.2421626984126984,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.41435185185185186,
+          -0.08154761904761905
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": -0.15277777777777776,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.2638888888888889,
+          -0.027777777777777776
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": -0.20833333333333331,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.375,
+          -0.05555555555555555
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": -0.2069096184057844,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.34360423821822916,
+          -0.07516138338020184
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "veynrel-candidate",
+    "b": "copilot-miyo-index-complete",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": 0.05,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.011111111111111112,
+          0.08333333333333333
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": 0.1513558201058201,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.02430555555555556,
+          0.2751984126984127
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": 0.18055555555555555,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.06944444444444445,
+          0.29166666666666663
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": 0.125,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.013888888888888888,
+          0.2777777777777778
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": 0.14559681305620356,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.030522947036155924,
+          0.25679763045935705
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "veynrel-final",
+    "b": "rerank",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.03333333333333333,
+          0.03333333333333333
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": 0.11431878306878307,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.013888888888888886,
+          0.22863756613756614
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": 0.013888888888888888,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.08333333333333333,
+          0.1111111111111111
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": 0.0,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": 0.08543249250198154,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.020279657254484836,
+          0.16215120471317487
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "veynrel-final",
+    "b": "smart-lookup-models-note-level",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": -0.21666666666666667,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.2611111111111111,
+          -0.17222222222222222
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": -0.6634589947089947,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.8055555555555556,
+          -0.5178902116402117
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": -0.6527777777777778,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.7916666666666666,
+          -0.5138888888888888
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": -0.7361111111111112,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.875,
+          -0.5972222222222222
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": -0.6591137056742871,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.776015598054342,
+          -0.5424424283434319
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "veynrel-final",
+    "b": "smart-lookup-models-short-notes",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": -0.07222222222222222,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.10555555555555556,
+          -0.03333333333333333
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": -0.2421626984126984,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.41435185185185186,
+          -0.08154761904761905
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": -0.15277777777777776,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.2638888888888889,
+          -0.027777777777777776
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": -0.20833333333333331,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.375,
+          -0.05555555555555555
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": -0.2069096184057844,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.34360423821822916,
+          -0.07516138338020184
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "veynrel-final",
+    "b": "copilot-miyo-index-complete",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": 0.05,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.011111111111111112,
+          0.08333333333333333
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": 0.1513558201058201,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.02430555555555556,
+          0.2751984126984127
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": 0.18055555555555555,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.06944444444444445,
+          0.29166666666666663
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": 0.125,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.013888888888888888,
+          0.2777777777777778
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": 0.14559681305620356,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.030522947036155924,
+          0.25679763045935705
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "rerank",
+    "b": "smart-lookup-models-note-level",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": -0.21666666666666667,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.25,
+          -0.18333333333333335
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": -0.7777777777777778,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.8472222222222222,
+          -0.7175925925925926
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": -0.6666666666666666,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.7777777777777778,
+          -0.5416666666666666
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": -0.7361111111111112,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.875,
+          -0.5972222222222222
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": -0.7445461981762687,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.8247164654347092,
+          -0.6666154422734074
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "rerank",
+    "b": "smart-lookup-models-short-notes",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": -0.07222222222222222,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.11666666666666667,
+          -0.027777777777777776
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": -0.35648148148148145,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.47685185185185186,
+          -0.23842592592592593
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": -0.16666666666666666,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.3055555555555555,
+          -0.027777777777777776
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": -0.20833333333333331,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.375,
+          -0.05555555555555555
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": -0.29234211090776596,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.4145903474844104,
+          -0.17342601422032822
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "rerank",
+    "b": "copilot-miyo-index-complete",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": 0.05,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.022222222222222223,
+          0.07777777777777778
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": 0.037037037037037035,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.05555555555555556,
+          0.1273148148148148
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": 0.16666666666666666,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.08333333333333333,
+          0.2638888888888889
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": 0.125,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.013888888888888888,
+          0.2777777777777778
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": 0.060164320554222044,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          -0.023948745192750667,
+          0.14907872224721677
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "smart-lookup-models-note-level",
+    "b": "smart-lookup-models-short-notes",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": 0.14444444444444446,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.11111111111111112,
+          0.17222222222222222
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": 0.4212962962962963,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.30092592592592593,
+          0.5300925925925926
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": 0.5,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.3888888888888889,
+          0.5972222222222222
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": 0.5277777777777778,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.41666666666666663,
+          0.625
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": 0.4522040872685027,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.3409652139771844,
+          0.5536810701783065
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "smart-lookup-models-note-level",
+    "b": "copilot-miyo-index-complete",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": 0.26666666666666666,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.24444444444444444,
+          0.2888888888888889
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": 0.8148148148148149,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.7337962962962963,
+          0.8935185185185185
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": 0.8333333333333334,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.7777777777777778,
+          0.888888888888889
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": 0.8611111111111112,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.7916666666666666,
+          0.9305555555555556
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": 0.8047105187304907,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.7551434881974441,
+          0.8533332009130786
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "a": "smart-lookup-models-short-notes",
+    "b": "copilot-miyo-index-complete",
+    "metrics": {
+      "precision5": {
+        "delta_b_minus_a": 0.12222222222222222,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.1,
+          0.14444444444444446
+        ]
+      },
+      "rr10": {
+        "delta_b_minus_a": 0.3935185185185185,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.29166666666666663,
+          0.5023148148148148
+        ]
+      },
+      "recall5": {
+        "delta_b_minus_a": 0.3333333333333333,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.2638888888888889,
+          0.41666666666666663
+        ]
+      },
+      "recall10": {
+        "delta_b_minus_a": 0.3333333333333333,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.25,
+          0.4305555555555555
+        ]
+      },
+      "ndcg10": {
+        "delta_b_minus_a": 0.35250643146198796,
+        "queries": 36,
+        "subject_clusters": 12,
+        "ci95": [
+          0.26383695690955766,
+          0.44445057664175075
+        ]
+      },
+      "returned_on_unanswerable": {
+        "delta_b_minus_a": 0,
+        "queries": 12,
+        "subject_clusters": 12,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  }
+]

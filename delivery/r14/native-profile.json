@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "profile": {
+    "matchedFrozenPayload": true,
+    "matchedWire": true,
+    "posts": 1,
+    "route": "Projects/beacon/Tasks/beacon-api-endpoint-fix.md",
+    "offlinePaidRequests": 0
+  },
+  "checks": [
+    "Native frame applies only to the disposable host",
+    "One recorded classification. Hashes of all user files verified before Apply, after the move and after Undo. No additional model requests.",
+    "All Markdown byte-identical"
+  ],
+  "assets": {
+    "main.js": "30a5501c7b0e0f55928086e083720d5652a7e7d88660162cc3f80205d4df4fc1",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+  },
+  "versions": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.4.0"
+  },
+  "reportSha256": "908037e523a0d6218c19401aa3c12a934d652a70c992a64264decec3150b8582",
+  "isolation": {
+    "exitCode": 0,
+    "processGroupClean": true,
+    "cdpClosed": true
+  },
+  "screenshots": {
+    "overview.png": "3bf17af608240206aed594f355ba191820669c714f6961c2cf4c2dbcd9241be5",
+    "r14-model-consent.png": "59e3622e877ff52d83d7b05dcb71cafe5ee661423519d29676638855910cb471",
+    "real-response-diff.png": "6b46d8be659e9d2b10f6cde9a2857515ad51e011e8d5e6068a2afa1708c5251c",
+    "real-response-history.png": "6a0cc7cac0e5b0ba0eaab6fada16d1edd70cf9f3e030b74c773d73dc43fa0be8"
+  }
+}

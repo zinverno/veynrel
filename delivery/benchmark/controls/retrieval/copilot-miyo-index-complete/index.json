@@ -1,0 +1,27 @@
+{
+  "folders": [
+    {
+      "path": "R11",
+      "name": "R11",
+      "include_extensions": [
+        "md"
+      ],
+      "exclude_folders": [],
+      "include_folders": [],
+      "exclude_patterns": [],
+      "include_patterns": [],
+      "status": "ready",
+      "created_at": 1796569649712,
+      "last_scan_at": 1796570687525,
+      "allow_writes": true,
+      "allow_remote_read": false,
+      "last_error": null,
+      "origin": "user",
+      "chat_platform": null,
+      "total_files": 208,
+      "indexed_files": 208,
+      "error_files": 0,
+      "absolute_path": "/tmp/vault"
+    }
+  ]
+}

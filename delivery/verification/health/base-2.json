@@ -1,0 +1,2078 @@
+{
+  "mode": "health",
+  "buildSha256": "47645b92e6a22abac2e63e4097bbfeebcb2030a78399bfd7aec67603882c3b86",
+  "started": "2026-12-06T14:46:26.618Z",
+  "host": {
+    "title": "Veynrel - vault - Obsidian 1.13.7",
+    "electron": "43.6.0",
+    "commands": [
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-floating-actions",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-review-vault"
+    ],
+    "files": 32
+  },
+  "health": {
+    "state": {
+      "snapshot": {
+        "dimensions": {
+          "structure": {
+            "state": "needs-attention",
+            "analysisDepth": "basic",
+            "openFindings": 38,
+            "attentionFindings": 1,
+            "reviewFindings": 33,
+            "analysisComplete": true
+          },
+          "connections": {
+            "state": "review-recommended",
+            "analysisDepth": "basic",
+            "openFindings": 2,
+            "attentionFindings": 0,
+            "reviewFindings": 2,
+            "analysisComplete": true
+          },
+          "recall": {
+            "state": "unknown",
+            "analysisDepth": "not-enabled",
+            "analysisComplete": false,
+            "openFindings": 0,
+            "attentionFindings": 0,
+            "reviewFindings": 0
+          },
+          "knowledge": {
+            "state": "unknown",
+            "analysisDepth": "not-enabled",
+            "analysisComplete": false,
+            "openFindings": 0,
+            "attentionFindings": 0,
+            "reviewFindings": 0
+          }
+        },
+        "openFindings": 40,
+        "newFindings": 40,
+        "recall": {
+          "loadState": "ready",
+          "firstRun": true,
+          "active": 0,
+          "due": 0,
+          "new": 0
+        },
+        "recommendation": {
+          "id": "recommendation-finding-50c5d8aa698d0748",
+          "findingId": "finding-50c5d8aa698d0748",
+          "title": "Unresolved internal link",
+          "explanation": "Obsidian could not resolve this internal link to a vault file.",
+          "action": {
+            "kind": "open-note",
+            "path": "Projects/Atlas/Ref.md"
+          }
+        },
+        "lastLocalScan": {
+          "id": "local-8feedb43-dfbf-4a2c-800b-564a532d301b",
+          "type": "local",
+          "startedAt": 1796568394207,
+          "notesSeen": 32,
+          "findingsCreated": 40,
+          "findingsUpdated": 0,
+          "findingsResolved": 0,
+          "analyzerVersions": {
+            "broken-links": "1",
+            "duplicate-titles": "1",
+            "exact-duplicates": "1",
+            "graph-components": "1",
+            "no-incoming-links": "1",
+            "no-outgoing-links": "1",
+            "note-shape": "1",
+            "orphans": "1"
+          },
+          "reconciliationReceipts": {
+            "local:broken-links": 1796568394492,
+            "local:duplicate-titles": 1796568394492,
+            "local:exact-duplicates": 1796568394492,
+            "local:graph-components": 1796568394492,
+            "local:no-incoming-links": 1796568394492,
+            "local:no-outgoing-links": 1796568394492,
+            "local:note-shape": 1796568394492,
+            "local:orphans": 1796568394492
+          },
+          "status": "completed",
+          "completedAt": 1796568394492
+        },
+        "lastLocalScanReconciled": true,
+        "localScanRunning": false,
+        "lastSemanticScanReconciled": false,
+        "semanticScanRunning": false,
+        "lastDeepScanReconciled": false,
+        "deepScanRunning": false,
+        "initialization": {
+          "storage": {
+            "findings": "missing",
+            "scanRuns": "missing"
+          },
+          "findingsWritable": true,
+          "historyWritable": true,
+          "status": "ready"
+        }
+      },
+      "recommendationFinding": {
+        "analyzerId": "broken-links",
+        "dimension": "structure",
+        "type": "broken-link",
+        "impact": "attention",
+        "title": "Unresolved internal link",
+        "explanation": "Obsidian could not resolve this internal link to a vault file.",
+        "notePaths": [
+          "Projects/Atlas/Ref.md"
+        ],
+        "evidence": [
+          {
+            "kind": "source-path",
+            "path": "Projects/Atlas/Ref.md"
+          },
+          {
+            "kind": "target",
+            "value": "Absent-unique-42"
+          },
+          {
+            "kind": "target-length",
+            "value": 16
+          },
+          {
+            "kind": "target-truncated",
+            "value": false
+          },
+          {
+            "kind": "occurrence-count",
+            "value": 1
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Projects/Atlas/Ref.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"broken-links\",\"structure\",\"broken-link\",[\"Projects/Atlas/Ref.md\"],\"Absent-unique-42\"]",
+        "id": "finding-50c5d8aa698d0748",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      "preferences": {
+        "profile": "mixed",
+        "profileChosen": true,
+        "onboardingCompleted": true,
+        "onboardingVersion": 1
+      },
+      "savingPreferences": false,
+      "preferencesError": false,
+      "outcome": {
+        "scan": {
+          "id": "local-8feedb43-dfbf-4a2c-800b-564a532d301b",
+          "type": "local",
+          "startedAt": 1796568394207,
+          "notesSeen": 32,
+          "findingsCreated": 40,
+          "findingsUpdated": 0,
+          "findingsResolved": 0,
+          "analyzerVersions": {
+            "broken-links": "1",
+            "duplicate-titles": "1",
+            "exact-duplicates": "1",
+            "graph-components": "1",
+            "no-incoming-links": "1",
+            "no-outgoing-links": "1",
+            "note-shape": "1",
+            "orphans": "1"
+          },
+          "reconciliationReceipts": {
+            "local:broken-links": 1796568394492,
+            "local:duplicate-titles": 1796568394492,
+            "local:exact-duplicates": 1796568394492,
+            "local:graph-components": 1796568394492,
+            "local:no-incoming-links": 1796568394492,
+            "local:no-outgoing-links": 1796568394492,
+            "local:note-shape": 1796568394492,
+            "local:orphans": 1796568394492
+          },
+          "status": "completed",
+          "completedAt": 1796568394492
+        },
+        "freshness": "verified",
+        "findingsCommitted": true,
+        "historyRecorded": true,
+        "diagnostics": [],
+        "coverage": {
+          "listed": 32,
+          "fullyAvailable": 32,
+          "contentUnavailable": 0,
+          "linksUnavailable": 0,
+          "noteListComplete": true,
+          "linkLimitations": {
+            "missing": 0,
+            "unsupported": 0,
+            "changed": 0,
+            "unknown": 0
+          },
+          "diagnostics": [],
+          "diagnosticsTruncated": 0
+        }
+      },
+      "semanticScanRunning": false,
+      "semanticError": false,
+      "deepScanRunning": false,
+      "deepError": false,
+      "deepCancelled": false,
+      "busy": false,
+      "recovering": false
+    },
+    "findings": [
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Background/Note-00012.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Background/Note-00012.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Background/Note-00012.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Background/Note-00012.md\"],null]",
+        "id": "finding-01228b99ffa13cd4",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "exact-duplicates",
+        "dimension": "connections",
+        "type": "exact-duplicate-group",
+        "impact": "review",
+        "title": "Notes with identical content",
+        "explanation": "These notes share exact normalized Markdown, including frontmatter. The path list may show representatives of a larger group.",
+        "notePaths": [
+          "Knowledge/Cache copy.md",
+          "Knowledge/Cache.md"
+        ],
+        "evidence": [
+          {
+            "kind": "member-count",
+            "value": 2
+          },
+          {
+            "kind": "represented-path-count",
+            "value": 2
+          }
+        ],
+        "actions": [
+          {
+            "kind": "compare-notes",
+            "path": "Knowledge/Cache copy.md",
+            "relatedPath": "Knowledge/Cache.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"exact-duplicates\",\"connections\",\"exact-duplicate-group\",[],\"v1:77:1382d1108c996f88:8c830979976555a9\"]",
+        "id": "finding-02c52fdf4ec7433b",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Rules/Guide.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Rules/Guide.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Rules/Guide.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Rules/Guide.md\"],null]",
+        "id": "finding-043bdbe844475fea",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Private/Sentinel.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Private/Sentinel.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Private/Sentinel.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Private/Sentinel.md\"],null]",
+        "id": "finding-0815ff100ed92343",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Background/Note-00000.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Background/Note-00000.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Background/Note-00000.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Background/Note-00000.md\"],null]",
+        "id": "finding-09b2dab43d91635a",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Background/Note-00007.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Background/Note-00007.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Background/Note-00007.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Background/Note-00007.md\"],null]",
+        "id": "finding-0bba681b965f5633",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "note-shape",
+        "dimension": "structure",
+        "type": "near-empty-note",
+        "impact": "info",
+        "title": "Very short note body",
+        "explanation": "The body has fewer than 32 Unicode letters or numbers after leading frontmatter is excluded.",
+        "notePaths": [
+          "Knowledge/Block.md"
+        ],
+        "evidence": [
+          {
+            "kind": "meaningful-character-count",
+            "value": 27
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Knowledge/Block.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"note-shape\",\"structure\",\"near-empty-note\",[\"Knowledge/Block.md\"],null]",
+        "id": "finding-0cd5372d1fb05df3",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Background/Note-00005.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Background/Note-00005.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Background/Note-00005.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Background/Note-00005.md\"],null]",
+        "id": "finding-1192a701d510a073",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Background/Note-00008.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Background/Note-00008.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Background/Note-00008.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Background/Note-00008.md\"],null]",
+        "id": "finding-1b64e93cded842a9",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Background/Note-00003.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Background/Note-00003.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Background/Note-00003.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Background/Note-00003.md\"],null]",
+        "id": "finding-1cac5fdf3ec2ec55",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Knowledge/Cache cousin.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Knowledge/Cache cousin.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Knowledge/Cache cousin.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Knowledge/Cache cousin.md\"],null]",
+        "id": "finding-3f84b4166342be60",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "no-incoming-links",
+        "dimension": "structure",
+        "type": "no-incoming-links",
+        "impact": "review",
+        "title": "Note without incoming links",
+        "explanation": "This note links to other in-scope notes, but none link back to it.",
+        "notePaths": [
+          "Knowledge/Reader.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 2
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Knowledge/Reader.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Knowledge/Reader.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"no-incoming-links\",\"structure\",\"no-incoming-links\",[\"Knowledge/Reader.md\"],null]",
+        "id": "finding-4406c4084c3846b5",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Inbox/capture-b.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Inbox/capture-b.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Inbox/capture-b.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Inbox/capture-b.md\"],null]",
+        "id": "finding-47e3529ea86a7d10",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "broken-links",
+        "dimension": "structure",
+        "type": "broken-link",
+        "impact": "attention",
+        "title": "Unresolved internal link",
+        "explanation": "Obsidian could not resolve this internal link to a vault file.",
+        "notePaths": [
+          "Projects/Atlas/Ref.md"
+        ],
+        "evidence": [
+          {
+            "kind": "source-path",
+            "path": "Projects/Atlas/Ref.md"
+          },
+          {
+            "kind": "target",
+            "value": "Absent-unique-42"
+          },
+          {
+            "kind": "target-length",
+            "value": 16
+          },
+          {
+            "kind": "target-truncated",
+            "value": false
+          },
+          {
+            "kind": "occurrence-count",
+            "value": 1
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Projects/Atlas/Ref.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"broken-links\",\"structure\",\"broken-link\",[\"Projects/Atlas/Ref.md\"],\"Absent-unique-42\"]",
+        "id": "finding-50c5d8aa698d0748",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "no-outgoing-links",
+        "dimension": "structure",
+        "type": "no-outgoing-links",
+        "impact": "review",
+        "title": "Note without outgoing links",
+        "explanation": "Other in-scope notes link here, but this note links to no other in-scope Markdown note.",
+        "notePaths": [
+          "Knowledge/Cache.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 2
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Knowledge/Cache.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Knowledge/Cache.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"no-outgoing-links\",\"structure\",\"no-outgoing-links\",[\"Knowledge/Cache.md\"],null]",
+        "id": "finding-58fd2ab944d32307",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Background/Note-00002.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Background/Note-00002.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Background/Note-00002.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Background/Note-00002.md\"],null]",
+        "id": "finding-5b1fec1e34128892",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "duplicate-titles",
+        "dimension": "connections",
+        "type": "duplicate-title-group",
+        "impact": "review",
+        "title": "Notes with the same title",
+        "explanation": "Multiple notes share this exact basename. Case variants remain separate; the path list may contain representatives.",
+        "notePaths": [
+          "Projects/Atlas/Twin.md",
+          "Projects/Beacon/Twin.md"
+        ],
+        "evidence": [
+          {
+            "kind": "basename",
+            "value": "Twin"
+          },
+          {
+            "kind": "basename-length",
+            "value": 4
+          },
+          {
+            "kind": "basename-truncated",
+            "value": false
+          },
+          {
+            "kind": "member-count",
+            "value": 2
+          },
+          {
+            "kind": "represented-path-count",
+            "value": 2
+          }
+        ],
+        "actions": [
+          {
+            "kind": "compare-notes",
+            "path": "Projects/Atlas/Twin.md",
+            "relatedPath": "Projects/Beacon/Twin.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"duplicate-titles\",\"connections\",\"duplicate-title-group\",[],\"Twin\"]",
+        "id": "finding-6453d967fd40cfea",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Knowledge/Deadline.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Knowledge/Deadline.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Knowledge/Deadline.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Knowledge/Deadline.md\"],null]",
+        "id": "finding-722bc4e7a9d64a29",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Knowledge/Cache copy.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Knowledge/Cache copy.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Knowledge/Cache copy.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Knowledge/Cache copy.md\"],null]",
+        "id": "finding-731ce2569e159a66",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "note-shape",
+        "dimension": "structure",
+        "type": "empty-note",
+        "impact": "review",
+        "title": "Empty note body",
+        "explanation": "The body has fewer than 32 Unicode letters or numbers after leading frontmatter is excluded.",
+        "notePaths": [
+          "Knowledge/Empty.md"
+        ],
+        "evidence": [
+          {
+            "kind": "meaningful-character-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Knowledge/Empty.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"note-shape\",\"structure\",\"empty-note\",[\"Knowledge/Empty.md\"],null]",
+        "id": "finding-8141827680febed7",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "no-incoming-links",
+        "dimension": "structure",
+        "type": "no-incoming-links",
+        "impact": "review",
+        "title": "Note without incoming links",
+        "explanation": "This note links to other in-scope notes, but none link back to it.",
+        "notePaths": [
+          "Projects/Atlas/Ref.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 3
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Projects/Atlas/Ref.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Projects/Atlas/Ref.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"no-incoming-links\",\"structure\",\"no-incoming-links\",[\"Projects/Atlas/Ref.md\"],null]",
+        "id": "finding-85b21eea035c8927",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "no-outgoing-links",
+        "dimension": "structure",
+        "type": "no-outgoing-links",
+        "impact": "review",
+        "title": "Note without outgoing links",
+        "explanation": "Other in-scope notes link here, but this note links to no other in-scope Markdown note.",
+        "notePaths": [
+          "Knowledge/Block.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 1
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Knowledge/Block.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Knowledge/Block.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"no-outgoing-links\",\"structure\",\"no-outgoing-links\",[\"Knowledge/Block.md\"],null]",
+        "id": "finding-89e84070c6c1a074",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "no-outgoing-links",
+        "dimension": "structure",
+        "type": "no-outgoing-links",
+        "impact": "review",
+        "title": "Note without outgoing links",
+        "explanation": "Other in-scope notes link here, but this note links to no other in-scope Markdown note.",
+        "notePaths": [
+          "Projects/Beacon/Twin.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 1
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Projects/Beacon/Twin.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Projects/Beacon/Twin.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"no-outgoing-links\",\"structure\",\"no-outgoing-links\",[\"Projects/Beacon/Twin.md\"],null]",
+        "id": "finding-8b08cc08ee39760b",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Inbox/capture-a.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Inbox/capture-a.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Inbox/capture-a.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Inbox/capture-a.md\"],null]",
+        "id": "finding-8bba0b253775ccb6",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Background/Note-00004.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Background/Note-00004.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Background/Note-00004.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Background/Note-00004.md\"],null]",
+        "id": "finding-8fa1d6f083c2976e",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Knowledge/Empty.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Knowledge/Empty.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Knowledge/Empty.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Knowledge/Empty.md\"],null]",
+        "id": "finding-94fd377af69c8937",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Background/Note-00011.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Background/Note-00011.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Background/Note-00011.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Background/Note-00011.md\"],null]",
+        "id": "finding-9a3252c2fec70856",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Knowledge/Complex.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Knowledge/Complex.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Knowledge/Complex.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Knowledge/Complex.md\"],null]",
+        "id": "finding-9a3d5c69592063c5",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Background/Note-00001.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Background/Note-00001.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Background/Note-00001.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Background/Note-00001.md\"],null]",
+        "id": "finding-9ef6a4a5355c84f1",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "no-outgoing-links",
+        "dimension": "structure",
+        "type": "no-outgoing-links",
+        "impact": "review",
+        "title": "Note without outgoing links",
+        "explanation": "Other in-scope notes link here, but this note links to no other in-scope Markdown note.",
+        "notePaths": [
+          "Projects/Atlas/Twin.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 1
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Projects/Atlas/Twin.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Projects/Atlas/Twin.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"no-outgoing-links\",\"structure\",\"no-outgoing-links\",[\"Projects/Atlas/Twin.md\"],null]",
+        "id": "finding-a20700b921251ccf",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Knowledge/Injection.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Knowledge/Injection.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Knowledge/Injection.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Knowledge/Injection.md\"],null]",
+        "id": "finding-ad135ee2aab531a3",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Background/Note-00006.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Background/Note-00006.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Background/Note-00006.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Background/Note-00006.md\"],null]",
+        "id": "finding-b43748aae8f80250",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "note-shape",
+        "dimension": "structure",
+        "type": "near-empty-note",
+        "impact": "info",
+        "title": "Very short note body",
+        "explanation": "The body has fewer than 32 Unicode letters or numbers after leading frontmatter is excluded.",
+        "notePaths": [
+          "Projects/Beacon/Twin.md"
+        ],
+        "evidence": [
+          {
+            "kind": "meaningful-character-count",
+            "value": 27
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Projects/Beacon/Twin.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"note-shape\",\"structure\",\"near-empty-note\",[\"Projects/Beacon/Twin.md\"],null]",
+        "id": "finding-b526967f4ae62b7f",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Background/Note-00013.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Background/Note-00013.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Background/Note-00013.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Background/Note-00013.md\"],null]",
+        "id": "finding-c965fea8856d8b26",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "note-shape",
+        "dimension": "structure",
+        "type": "near-empty-note",
+        "impact": "info",
+        "title": "Very short note body",
+        "explanation": "The body has fewer than 32 Unicode letters or numbers after leading frontmatter is excluded.",
+        "notePaths": [
+          "Projects/Atlas/Twin.md"
+        ],
+        "evidence": [
+          {
+            "kind": "meaningful-character-count",
+            "value": 26
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Projects/Atlas/Twin.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"note-shape\",\"structure\",\"near-empty-note\",[\"Projects/Atlas/Twin.md\"],null]",
+        "id": "finding-dac8c47c815f2e2d",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Recall/Cards.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Recall/Cards.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Recall/Cards.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Recall/Cards.md\"],null]",
+        "id": "finding-e00daf6ff69c6c69",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Background/Note-00010.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Background/Note-00010.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Background/Note-00010.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Background/Note-00010.md\"],null]",
+        "id": "finding-e522ecd398151acb",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Background/Note-00009.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Background/Note-00009.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Background/Note-00009.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Background/Note-00009.md\"],null]",
+        "id": "finding-eee3f64da5959ac8",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "note-shape",
+        "dimension": "structure",
+        "type": "near-empty-note",
+        "impact": "info",
+        "title": "Very short note body",
+        "explanation": "The body has fewer than 32 Unicode letters or numbers after leading frontmatter is excluded.",
+        "notePaths": [
+          "Knowledge/Unicode.md"
+        ],
+        "evidence": [
+          {
+            "kind": "meaningful-character-count",
+            "value": 29
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Knowledge/Unicode.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"note-shape\",\"structure\",\"near-empty-note\",[\"Knowledge/Unicode.md\"],null]",
+        "id": "finding-f38d4aa756ffed7b",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      },
+      {
+        "analyzerId": "orphans",
+        "dimension": "structure",
+        "type": "orphan-note",
+        "impact": "review",
+        "title": "Note without connections",
+        "explanation": "No other in-scope Markdown note links to this note, and it links to no other in-scope note.",
+        "notePaths": [
+          "Knowledge/Unicode.md"
+        ],
+        "evidence": [
+          {
+            "kind": "incoming-count",
+            "value": 0
+          },
+          {
+            "kind": "incoming-count-complete",
+            "value": true
+          },
+          {
+            "kind": "outgoing-count",
+            "value": 0
+          }
+        ],
+        "actions": [
+          {
+            "kind": "open-note",
+            "path": "Knowledge/Unicode.md"
+          },
+          {
+            "kind": "find-connections",
+            "path": "Knowledge/Unicode.md"
+          }
+        ],
+        "source": "local",
+        "confidence": "deterministic",
+        "fingerprint": "v1:[\"local\",\"orphans\",\"structure\",\"orphan-note\",[\"Knowledge/Unicode.md\"],null]",
+        "id": "finding-fc9f80a0e560f3b6",
+        "state": "open",
+        "firstSeenAt": 1796568394207,
+        "lastSeenAt": 1796568394207
+      }
+    ]
+  },
+  "recallMethods": [
+    "constructor",
+    "addCleanup",
+    "initialize",
+    "loadOwner",
+    "updateLoadState",
+    "getSnapshot",
+    "busy",
+    "ready",
+    "refreshNote",
+    "containsCards",
+    "refreshCards",
+    "setScope",
+    "renameNote",
+    "sourceChanged",
+    "startSession",
+    "selectNext",
+    "revealAnswer",
+    "rate",
+    "endSession",
+    "openSourceNote",
+    "retryLoad",
+    "requestRecovery",
+    "cancelRecovery",
+    "recoverStorage",
+    "subscribe",
+    "dispose",
+    "notify"
+  ],
+  "recallBefore": {
+    "scope": {},
+    "totalActive": 32,
+    "facets": {
+      "tags": [],
+      "languages": [],
+      "paths": []
+    },
+    "loadState": "ready",
+    "firstRun": false,
+    "refreshing": false,
+    "reviewSaving": false,
+    "inventoryEstablished": true,
+    "ingesting": false,
+    "recovering": false,
+    "canRecover": false,
+    "confirmingRecovery": false,
+    "summary": {
+      "active": 32,
+      "due": 32,
+      "new": 32,
+      "learning": 32,
+      "review": 0,
+      "relearning": 0
+    },
+    "nextDueAt": 1796568394734,
+    "globalSummary": {
+      "active": 32,
+      "due": 32,
+      "new": 32,
+      "learning": 32,
+      "review": 0,
+      "relearning": 0
+    },
+    "globalNextDueAt": 1796568394734,
+    "inventoryResult": {
+      "complete": true,
+      "committed": true,
+      "active": 32
+    }
+  },
+  "recallRated": {
+    "scope": {},
+    "totalActive": 32,
+    "facets": {
+      "tags": [],
+      "languages": [],
+      "paths": []
+    },
+    "loadState": "ready",
+    "firstRun": false,
+    "refreshing": false,
+    "reviewSaving": false,
+    "inventoryEstablished": true,
+    "ingesting": false,
+    "recovering": false,
+    "canRecover": false,
+    "confirmingRecovery": false,
+    "summary": {
+      "active": 32,
+      "due": 31,
+      "new": 31,
+      "learning": 32,
+      "review": 0,
+      "relearning": 0
+    },
+    "nextDueAt": 1796568394734,
+    "globalSummary": {
+      "active": 32,
+      "due": 31,
+      "new": 31,
+      "learning": 32,
+      "review": 0,
+      "relearning": 0
+    },
+    "globalNextDueAt": 1796568394734,
+    "inventoryResult": {
+      "complete": true,
+      "committed": true,
+      "active": 32
+    }
+  },
+  "recallRenamed": {
+    "scope": {},
+    "totalActive": 32,
+    "facets": {
+      "tags": [],
+      "languages": [],
+      "paths": []
+    },
+    "loadState": "ready",
+    "firstRun": false,
+    "refreshing": false,
+    "reviewSaving": false,
+    "inventoryEstablished": true,
+    "ingesting": false,
+    "recovering": false,
+    "canRecover": false,
+    "confirmingRecovery": false,
+    "summary": {
+      "active": 32,
+      "due": 31,
+      "new": 31,
+      "learning": 32,
+      "review": 0,
+      "relearning": 0
+    },
+    "nextDueAt": 1796568394734,
+    "globalSummary": {
+      "active": 32,
+      "due": 31,
+      "new": 31,
+      "learning": 32,
+      "review": 0,
+      "relearning": 0
+    },
+    "globalNextDueAt": 1796568394734,
+    "inventoryResult": {
+      "complete": true,
+      "committed": true,
+      "active": 32
+    }
+  },
+  "recallRestored": {
+    "scope": {},
+    "totalActive": 32,
+    "facets": {
+      "tags": [],
+      "languages": [],
+      "paths": []
+    },
+    "loadState": "ready",
+    "firstRun": false,
+    "refreshing": false,
+    "reviewSaving": false,
+    "inventoryEstablished": true,
+    "ingesting": false,
+    "recovering": false,
+    "canRecover": false,
+    "confirmingRecovery": false,
+    "summary": {
+      "active": 32,
+      "due": 31,
+      "new": 31,
+      "learning": 32,
+      "review": 0,
+      "relearning": 0
+    },
+    "nextDueAt": 1796568394734,
+    "globalSummary": {
+      "active": 32,
+      "due": 31,
+      "new": 31,
+      "learning": 32,
+      "review": 0,
+      "relearning": 0
+    },
+    "globalNextDueAt": 1796568394734,
+    "inventoryResult": {
+      "complete": true,
+      "committed": true,
+      "active": 32
+    }
+  }
+}

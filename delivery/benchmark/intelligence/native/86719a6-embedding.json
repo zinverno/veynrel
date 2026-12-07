@@ -1,0 +1,25 @@
+{
+  "source": "86719a6b1b20b1d0564feea3bc8e6e94570de0cd",
+  "assets": {
+    "main.js": "a2cee17492a060e6d44a7cafc6d75028181d065de0ccfa3ecffd446117a86574",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+  },
+  "host": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.4.0"
+  },
+  "status": "PASS",
+  "additional_paid_posts": 0,
+  "result": {
+    "text": "Connection successful\nProvider: RouterAI\nModel: openai/text-embedding-3-small\nDimensions: 1536",
+    "model": "openai/text-embedding-3-small",
+    "dimensions": 1536,
+    "requestHash": "d4d5ea5aae43e33281a64a3856ba7b4a541fe847faafcea031a2b1dbb1713d18"
+  },
+  "received_vector_identical": true,
+  "input_sha256": "d4d5ea5aae43e33281a64a3856ba7b4a541fe847faafcea031a2b1dbb1713d18",
+  "vector_dimensions": 1536
+}

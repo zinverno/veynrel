@@ -1,0 +1,15 @@
+{
+  "index": {
+    "kind": "ready",
+    "vectorCount": 218,
+    "vectorGeneration": 1,
+    "dimensions": 384,
+    "providerLabel": "OpenAI-compatible",
+    "model": "paraphrase-multilingual-MiniLM-L12-v2",
+    "provider": "openai-compatible",
+    "configurationRevision": 0,
+    "runtimeRevision": 1
+  },
+  "ms": 14563,
+  "build_sha256": "a2cee17492a060e6d44a7cafc6d75028181d065de0ccfa3ecffd446117a86574"
+}

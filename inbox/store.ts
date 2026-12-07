@@ -1,3 +1,4 @@
+import { isRouterAiGenerationId } from "../apiOptions";
 import type { DataAdapter } from "obsidian";
 import { digest, ensure } from "../batch/ledger";
 import {
@@ -16,13 +17,15 @@ export const quota = {
   row: 65536,
   total: 4 * 1024 * 1024,
 };
-const phases = ["dispatch", "result", "failed", "incomplete"] as const;
+const phases = ["dispatch", "result", "failed", "incomplete", "not-sent"] as const;
 export type Phase = (typeof phases)[number];
 export interface Attempt {
   id: string;
   run: string;
   at: number;
   phase: Phase;
+  requestSha256?: string;
+  generationId?: string;
 }
 export interface ContextRef {
   method: "manual" | "local" | "embedding";
@@ -150,7 +153,16 @@ function validate(r: RecordEntry) {
     "storage",
   );
   for (const a of r.attempts) {
-    keys(a, ["id", "run", "at", "phase"]);
+    const fields = ["id", "run", "at", "phase"];
+    if (a.requestSha256 !== undefined) {
+      ensure(hash(a.requestSha256), "storage");
+      fields.push("requestSha256");
+    }
+    if (a.generationId !== undefined) {
+      ensure(isRouterAiGenerationId(a.generationId) && a.phase !== "not-sent", "storage");
+      fields.push("generationId");
+    }
+    keys(a, fields);
     ensure(
       uuid(a.id) && uuid(a.run) && num(a.at) && phases.includes(a.phase),
       "storage",

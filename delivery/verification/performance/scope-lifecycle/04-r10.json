@@ -1,0 +1,320 @@
+{
+  "sha256": "47645b92e6a22abac2e63e4097bbfeebcb2030a78399bfd7aec67603882c3b86",
+  "cold": {
+    "layoutMs": 2481.643282,
+    "pluginReadyMs": 2894.877904,
+    "metadataReadyMs": 3126.276113,
+    "firstOperations": {
+      "iteration": 0,
+      "inboxFirstPageMs": 101.10000000149012,
+      "inboxReadCalls": 0,
+      "inboxReadPaths": {},
+      "visible": 32,
+      "inboxSize": 64,
+      "healthScanMs": 115,
+      "health": {
+        "running": false,
+        "last": {
+          "id": "local-46c2467f-0d8a-4873-9abd-d7af177df27c",
+          "type": "local",
+          "startedAt": 1796574956643,
+          "notesSeen": 92,
+          "findingsCreated": 164,
+          "findingsUpdated": 0,
+          "findingsResolved": 0,
+          "analyzerVersions": {
+            "broken-links": "1",
+            "duplicate-titles": "1",
+            "exact-duplicates": "1",
+            "graph-components": "1",
+            "no-incoming-links": "1",
+            "no-outgoing-links": "1",
+            "note-shape": "1",
+            "orphans": "1"
+          },
+          "reconciliationReceipts": {
+            "local:broken-links": 1796574956735,
+            "local:duplicate-titles": 1796574956735,
+            "local:exact-duplicates": 1796574956735,
+            "local:graph-components": 1796574956735,
+            "local:no-incoming-links": 1796574956735,
+            "local:no-outgoing-links": 1796574956735,
+            "local:note-shape": 1796574956735,
+            "local:orphans": 1796574956735
+          },
+          "status": "completed",
+          "completedAt": 1796574956735
+        },
+        "reconciled": true,
+        "openFindings": 164
+      },
+      "recallInventoryMs": 27.80000000447035,
+      "recallReviewMs": 13.399999998509884,
+      "active": 32,
+      "dueBefore": 32,
+      "dueAfter": 31
+    }
+  },
+  "warm": [
+    {
+      "iteration": 1,
+      "inboxFirstPageMs": 33.29999999701977,
+      "inboxReadCalls": 0,
+      "inboxReadPaths": {},
+      "visible": 32,
+      "inboxSize": 64,
+      "healthScanMs": 107.29999999701977,
+      "health": {
+        "running": false,
+        "last": {
+          "id": "local-2cf01d2d-454c-44b7-be5a-d45a3abfbe77",
+          "type": "local",
+          "startedAt": 1796574956860,
+          "notesSeen": 92,
+          "findingsCreated": 0,
+          "findingsUpdated": 164,
+          "findingsResolved": 0,
+          "analyzerVersions": {
+            "broken-links": "1",
+            "duplicate-titles": "1",
+            "exact-duplicates": "1",
+            "graph-components": "1",
+            "no-incoming-links": "1",
+            "no-outgoing-links": "1",
+            "note-shape": "1",
+            "orphans": "1"
+          },
+          "reconciliationReceipts": {
+            "local:broken-links": 1796574956948,
+            "local:duplicate-titles": 1796574956948,
+            "local:exact-duplicates": 1796574956948,
+            "local:graph-components": 1796574956948,
+            "local:no-incoming-links": 1796574956948,
+            "local:no-outgoing-links": 1796574956948,
+            "local:note-shape": 1796574956948,
+            "local:orphans": 1796574956948
+          },
+          "status": "completed",
+          "completedAt": 1796574956948
+        },
+        "reconciled": true,
+        "openFindings": 164
+      },
+      "recallInventoryMs": 28.69999999552965,
+      "recallReviewMs": 10.5,
+      "active": 32,
+      "dueBefore": 31,
+      "dueAfter": 30
+    },
+    {
+      "iteration": 2,
+      "inboxFirstPageMs": 33.19999999552965,
+      "inboxReadCalls": 0,
+      "inboxReadPaths": {},
+      "visible": 32,
+      "inboxSize": 64,
+      "healthScanMs": 97.79999999701977,
+      "health": {
+        "running": false,
+        "last": {
+          "id": "local-e5ea12d4-3dd8-4122-8b9b-c795ffbfb113",
+          "type": "local",
+          "startedAt": 1796574957059,
+          "notesSeen": 92,
+          "findingsCreated": 0,
+          "findingsUpdated": 164,
+          "findingsResolved": 0,
+          "analyzerVersions": {
+            "broken-links": "1",
+            "duplicate-titles": "1",
+            "exact-duplicates": "1",
+            "graph-components": "1",
+            "no-incoming-links": "1",
+            "no-outgoing-links": "1",
+            "note-shape": "1",
+            "orphans": "1"
+          },
+          "reconciliationReceipts": {
+            "local:broken-links": 1796574957142,
+            "local:duplicate-titles": 1796574957142,
+            "local:exact-duplicates": 1796574957142,
+            "local:graph-components": 1796574957142,
+            "local:no-incoming-links": 1796574957142,
+            "local:no-outgoing-links": 1796574957142,
+            "local:note-shape": 1796574957142,
+            "local:orphans": 1796574957142
+          },
+          "status": "completed",
+          "completedAt": 1796574957142
+        },
+        "reconciled": true,
+        "openFindings": 164
+      },
+      "recallInventoryMs": 25.600000001490116,
+      "recallReviewMs": 9.699999995529652,
+      "active": 32,
+      "dueBefore": 30,
+      "dueAfter": 29
+    },
+    {
+      "iteration": 3,
+      "inboxFirstPageMs": 33.29999999701977,
+      "inboxReadCalls": 0,
+      "inboxReadPaths": {},
+      "visible": 32,
+      "inboxSize": 64,
+      "healthScanMs": 98.89999999850988,
+      "health": {
+        "running": false,
+        "last": {
+          "id": "local-c8170705-0027-4ec5-9454-a16477fc729b",
+          "type": "local",
+          "startedAt": 1796574957259,
+          "notesSeen": 92,
+          "findingsCreated": 0,
+          "findingsUpdated": 164,
+          "findingsResolved": 0,
+          "analyzerVersions": {
+            "broken-links": "1",
+            "duplicate-titles": "1",
+            "exact-duplicates": "1",
+            "graph-components": "1",
+            "no-incoming-links": "1",
+            "no-outgoing-links": "1",
+            "note-shape": "1",
+            "orphans": "1"
+          },
+          "reconciliationReceipts": {
+            "local:broken-links": 1796574957342,
+            "local:duplicate-titles": 1796574957342,
+            "local:exact-duplicates": 1796574957342,
+            "local:graph-components": 1796574957342,
+            "local:no-incoming-links": 1796574957342,
+            "local:no-outgoing-links": 1796574957342,
+            "local:note-shape": 1796574957342,
+            "local:orphans": 1796574957342
+          },
+          "status": "completed",
+          "completedAt": 1796574957342
+        },
+        "reconciled": true,
+        "openFindings": 164
+      },
+      "recallInventoryMs": 51,
+      "recallReviewMs": 11.799999997019768,
+      "active": 32,
+      "dueBefore": 29,
+      "dueAfter": 28
+    },
+    {
+      "iteration": 4,
+      "inboxFirstPageMs": 32.79999999701977,
+      "inboxReadCalls": 0,
+      "inboxReadPaths": {},
+      "visible": 32,
+      "inboxSize": 64,
+      "healthScanMs": 96.29999999701977,
+      "health": {
+        "running": false,
+        "last": {
+          "id": "local-f5e8fc6f-3d35-45ae-95a4-db73dcca8b6e",
+          "type": "local",
+          "startedAt": 1796574957476,
+          "notesSeen": 92,
+          "findingsCreated": 0,
+          "findingsUpdated": 164,
+          "findingsResolved": 0,
+          "analyzerVersions": {
+            "broken-links": "1",
+            "duplicate-titles": "1",
+            "exact-duplicates": "1",
+            "graph-components": "1",
+            "no-incoming-links": "1",
+            "no-outgoing-links": "1",
+            "note-shape": "1",
+            "orphans": "1"
+          },
+          "reconciliationReceipts": {
+            "local:broken-links": 1796574957556,
+            "local:duplicate-titles": 1796574957556,
+            "local:exact-duplicates": 1796574957556,
+            "local:graph-components": 1796574957556,
+            "local:no-incoming-links": 1796574957556,
+            "local:no-outgoing-links": 1796574957556,
+            "local:note-shape": 1796574957556,
+            "local:orphans": 1796574957556
+          },
+          "status": "completed",
+          "completedAt": 1796574957556
+        },
+        "reconciled": true,
+        "openFindings": 164
+      },
+      "recallInventoryMs": 24.600000001490116,
+      "recallReviewMs": 11.399999998509884,
+      "active": 32,
+      "dueBefore": 28,
+      "dueAfter": 27
+    },
+    {
+      "iteration": 5,
+      "inboxFirstPageMs": 33.600000001490116,
+      "inboxReadCalls": 0,
+      "inboxReadPaths": {},
+      "visible": 32,
+      "inboxSize": 64,
+      "healthScanMs": 108.40000000596046,
+      "health": {
+        "running": false,
+        "last": {
+          "id": "local-a249bf68-c8c6-4db1-ac3a-faa8ed8fe94d",
+          "type": "local",
+          "startedAt": 1796574957677,
+          "notesSeen": 92,
+          "findingsCreated": 0,
+          "findingsUpdated": 164,
+          "findingsResolved": 0,
+          "analyzerVersions": {
+            "broken-links": "1",
+            "duplicate-titles": "1",
+            "exact-duplicates": "1",
+            "graph-components": "1",
+            "no-incoming-links": "1",
+            "no-outgoing-links": "1",
+            "note-shape": "1",
+            "orphans": "1"
+          },
+          "reconciliationReceipts": {
+            "local:broken-links": 1796574957768,
+            "local:duplicate-titles": 1796574957768,
+            "local:exact-duplicates": 1796574957768,
+            "local:graph-components": 1796574957768,
+            "local:no-incoming-links": 1796574957768,
+            "local:no-outgoing-links": 1796574957768,
+            "local:note-shape": 1796574957768,
+            "local:orphans": 1796574957768
+          },
+          "status": "completed",
+          "completedAt": 1796574957768
+        },
+        "reconciled": true,
+        "openFindings": 164
+      },
+      "recallInventoryMs": 21.399999998509884,
+      "recallReviewMs": 12.200000002980232,
+      "active": 32,
+      "dueBefore": 27,
+      "dueAfter": 26
+    }
+  ],
+  "httpRequests": [],
+  "trustPrompt": true,
+  "environment": {
+    "obsidian": "New tab - vault - Obsidian 1.13.7",
+    "electron": "43.6.0",
+    "platform": "linux",
+    "navigatorCores": 12,
+    "notes": 93
+  },
+  "complete": true
+}

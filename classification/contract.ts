@@ -119,6 +119,15 @@ export function validateClassification(
   const v = parseUniqueJson(raw);
   return inspectClassification(v, text, c, context);
 }
+/** Only a fresh model response may repair numeric offsets against the consented source. */
+export function groundClassification(raw: string, text: string, c: Catalog, context: Excerpt[]): Classification {
+  material(text);
+  check(bytes(raw) <= limits.response);
+  const result = inspectClassification(parseUniqueJson(raw), text, c, context, true);
+  check(bytes(JSON.stringify(result)) <= limits.response);
+  return result;
+}
+
 /** Storage shape only. Restoration must also verify current material, catalog and excerpts. */
 export function validateRetainedShape(v: unknown) {
   return inspectClassification(v);
@@ -128,6 +137,7 @@ function inspectClassification(
   text?: string,
   c?: Catalog,
   context?: Excerpt[],
+  repairOffsets = false,
 ): Classification {
   keys(v, ["version", "status", "primary", "alternatives", "limitations"]);
   check(
@@ -187,6 +197,17 @@ function inspectClassification(
     for (const e of opt.evidence) {
       keys(e, ["start", "end", "quote"]);
       bounded(e.quote, 1200);
+      if (repairOffsets && text !== undefined) {
+        const { start, end } = e;
+        check(typeof start === "number" && Number.isSafeInteger(start) &&
+          typeof end === "number" && Number.isSafeInteger(end));
+        if (start < 0 || end > text.length || end <= start || text.slice(start, end) !== e.quote) {
+          const position = text.indexOf(e.quote);
+          check(position >= 0 && text.indexOf(e.quote, position + 1) === -1);
+          e.start = position;
+          e.end = position + e.quote.length;
+        }
+      }
       const { start, end } = e;
       check(
         typeof start === "number" &&

@@ -1,0 +1,64 @@
+{
+  "card": {
+    "id": "recall-ec6b1208ab2d0afe",
+    "path": "Cards.md",
+    "question": "New control?"
+  },
+  "due": {
+    "active": 3,
+    "due": 1,
+    "new": 1,
+    "learning": 1,
+    "review": 2,
+    "relearning": 0
+  },
+  "clock": "2026-12-06T16:41:12.875Z",
+  "tz": "UTC",
+  "snapshots": [
+    {
+      "id": "recall-8bddcd39ded50cb0",
+      "question": "Future control?",
+      "schedule": {
+        "algorithm": "fsrs-6",
+        "difficulty": 5,
+        "dueAt": 4099766400000,
+        "lapseCount": 0,
+        "lastRating": "good",
+        "lastReviewAt": 977961600000,
+        "phase": "review",
+        "policyVersion": 1,
+        "reviewCount": 2,
+        "stability": 4
+      }
+    },
+    {
+      "id": "recall-e14510176bdc92dd",
+      "question": "Due control?",
+      "schedule": {
+        "algorithm": "fsrs-6",
+        "difficulty": 4.9902283692968386,
+        "dueAt": 1804869667556,
+        "lapseCount": 0,
+        "lastRating": "good",
+        "lastReviewAt": 1796575267556,
+        "phase": "review",
+        "policyVersion": 1,
+        "reviewCount": 3,
+        "stability": 95.92780461290798
+      }
+    },
+    {
+      "id": "recall-ec6b1208ab2d0afe",
+      "question": "New control?",
+      "schedule": {
+        "algorithm": "fsrs-6",
+        "dueAt": 1796575262212,
+        "lapseCount": 0,
+        "phase": "learning",
+        "policyVersion": 1,
+        "reviewCount": 0,
+        "step": 0
+      }
+    }
+  ]
+}

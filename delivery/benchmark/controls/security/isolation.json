@@ -1,0 +1,401 @@
+{
+  "scope": "Controls native and competitor environments. Paid dispatcher histories and Veynrel system-wide security checks are separate.",
+  "isolation": "Each listed trial had a new bwrap process/mount/network namespace, temporary profile and synthetic vault. The native image or one participant plugin, static inputs, public model assets where required, and a per-run writable evidence directory were mounted. Local helper and app shared their trial loopback. Smart environments locally mirrored hash-pinned static files. The paid transport and ledger ran outside competitor clients. No provider credential or evaluator gold was mounted in these trials.",
+  "receipts": [
+    {
+      "run": "core-health-seeded",
+      "role": "7-note core health oracle",
+      "external_routes": 0,
+      "profile": "temporary",
+      "gold_visible": false,
+      "obsidian_asar_sha256": "a52a7daf1e2460bae03de80f2816604bd16a56cd374fbe5ce8d1a9ef5604059d",
+      "isolation_receipt_sha256": "57abcacc0262d04ff198c3f269f85bb2796832839c44e07ec6b7b34515e0049c"
+    },
+    {
+      "run": "lexical-warm-complete",
+      "role": "208-note lexical search",
+      "external_routes": 0,
+      "profile": "temporary",
+      "gold_visible": false,
+      "obsidian_asar_sha256": "a52a7daf1e2460bae03de80f2816604bd16a56cd374fbe5ce8d1a9ef5604059d",
+      "isolation_receipt_sha256": "57abcacc0262d04ff198c3f269f85bb2796832839c44e07ec6b7b34515e0049c"
+    },
+    {
+      "run": "find-unlinked-files-first",
+      "role": "7-note missing file and orphan report",
+      "external_routes": 0,
+      "profile": "temporary",
+      "gold_visible": false,
+      "obsidian_asar_sha256": "a52a7daf1e2460bae03de80f2816604bd16a56cd374fbe5ce8d1a9ef5604059d",
+      "isolation_receipt_sha256": "57abcacc0262d04ff198c3f269f85bb2796832839c44e07ec6b7b34515e0049c"
+    },
+    {
+      "run": "obsidian-linter-rule-enabled",
+      "role": "1 formatting fixture",
+      "external_routes": 0,
+      "profile": "temporary",
+      "gold_visible": false,
+      "obsidian_asar_sha256": "a52a7daf1e2460bae03de80f2816604bd16a56cd374fbe5ce8d1a9ef5604059d",
+      "isolation_receipt_sha256": "57abcacc0262d04ff198c3f269f85bb2796832839c44e07ec6b7b34515e0049c"
+    },
+    {
+      "run": "obsidian-spaced-repetition-action-restart",
+      "role": "1 deck with 30 cards",
+      "external_routes": 0,
+      "profile": "temporary",
+      "gold_visible": false,
+      "obsidian_asar_sha256": "a52a7daf1e2460bae03de80f2816604bd16a56cd374fbe5ce8d1a9ef5604059d",
+      "isolation_receipt_sha256": "57abcacc0262d04ff198c3f269f85bb2796832839c44e07ec6b7b34515e0049c"
+    },
+    {
+      "run": "smart-lookup-models-note-level",
+      "role": "208 notes, native query view",
+      "external_routes": 0,
+      "profile": "temporary",
+      "gold_visible": false,
+      "obsidian_asar_sha256": "a52a7daf1e2460bae03de80f2816604bd16a56cd374fbe5ce8d1a9ef5604059d",
+      "isolation_receipt_sha256": "57abcacc0262d04ff198c3f269f85bb2796832839c44e07ec6b7b34515e0049c"
+    },
+    {
+      "run": "smart-lookup-models-short-notes",
+      "role": "208 notes, short input configuration",
+      "external_routes": 0,
+      "profile": "temporary",
+      "gold_visible": false,
+      "obsidian_asar_sha256": "a52a7daf1e2460bae03de80f2816604bd16a56cd374fbe5ce8d1a9ef5604059d",
+      "isolation_receipt_sha256": "57abcacc0262d04ff198c3f269f85bb2796832839c44e07ec6b7b34515e0049c"
+    },
+    {
+      "run": "smart-connections-models-related-view-stock",
+      "role": "12 anchors and 208 notes",
+      "external_routes": 0,
+      "profile": "temporary",
+      "gold_visible": false,
+      "obsidian_asar_sha256": "a52a7daf1e2460bae03de80f2816604bd16a56cd374fbe5ce8d1a9ef5604059d",
+      "isolation_receipt_sha256": "57abcacc0262d04ff198c3f269f85bb2796832839c44e07ec6b7b34515e0049c"
+    },
+    {
+      "run": "smart-connections-models-related-view-short-notes",
+      "role": "12 anchors and 208 notes",
+      "external_routes": 0,
+      "profile": "temporary",
+      "gold_visible": false,
+      "obsidian_asar_sha256": "a52a7daf1e2460bae03de80f2816604bd16a56cd374fbe5ce8d1a9ef5604059d",
+      "isolation_receipt_sha256": "57abcacc0262d04ff198c3f269f85bb2796832839c44e07ec6b7b34515e0049c"
+    },
+    {
+      "run": "copilot-miyo-index-complete",
+      "role": "208 notes, Miyo CLI backend rank",
+      "external_routes": 0,
+      "profile": "temporary",
+      "gold_visible": false,
+      "obsidian_asar_sha256": "a52a7daf1e2460bae03de80f2816604bd16a56cd374fbe5ce8d1a9ef5604059d",
+      "isolation_receipt_sha256": "57abcacc0262d04ff198c3f269f85bb2796832839c44e07ec6b7b34515e0049c"
+    },
+    {
+      "run": "copilot-miyo-connected-enabled",
+      "role": "7 notes, native Copilot relevant notes smoke",
+      "external_routes": 0,
+      "profile": "temporary",
+      "gold_visible": false,
+      "obsidian_asar_sha256": "a52a7daf1e2460bae03de80f2816604bd16a56cd374fbe5ce8d1a9ef5604059d",
+      "isolation_receipt_sha256": "57abcacc0262d04ff198c3f269f85bb2796832839c44e07ec6b7b34515e0049c"
+    },
+    {
+      "run": "copilot-miyo-connected-full",
+      "role": "208 notes, 12 anchors in actual Copilot native panel",
+      "external_routes": 0,
+      "profile": "temporary",
+      "gold_visible": false,
+      "obsidian_asar_sha256": "a52a7daf1e2460bae03de80f2816604bd16a56cd374fbe5ce8d1a9ef5604059d",
+      "isolation_receipt_sha256": "57abcacc0262d04ff198c3f269f85bb2796832839c44e07ec6b7b34515e0049c"
+    },
+    {
+      "run": "ai-knowledge-hub-related-r10",
+      "role": "208 notes R10 similar notes",
+      "external_routes": 0,
+      "profile": "temporary",
+      "gold_visible": false,
+      "obsidian_asar_sha256": "a52a7daf1e2460bae03de80f2816604bd16a56cd374fbe5ce8d1a9ef5604059d",
+      "isolation_receipt_sha256": "57abcacc0262d04ff198c3f269f85bb2796832839c44e07ec6b7b34515e0049c"
+    },
+    {
+      "run": "ai-knowledge-hub-related-r11",
+      "role": "208 notes R11 similar notes",
+      "external_routes": 0,
+      "profile": "temporary",
+      "gold_visible": false,
+      "obsidian_asar_sha256": "a52a7daf1e2460bae03de80f2816604bd16a56cd374fbe5ce8d1a9ef5604059d",
+      "isolation_receipt_sha256": "57abcacc0262d04ff198c3f269f85bb2796832839c44e07ec6b7b34515e0049c"
+    },
+    {
+      "run": "r11-pilot-note-companion",
+      "role": "local native clients",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "local",
+      "isolation_receipt_sha256": "600feade9815e36456a56dbcc9b29c12487c5a33dbd1959d2f92e5a6f1c04ef0"
+    },
+    {
+      "run": "r11-pilot-inbox-curator",
+      "role": "local native clients",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "local",
+      "isolation_receipt_sha256": "600feade9815e36456a56dbcc9b29c12487c5a33dbd1959d2f92e5a6f1c04ef0"
+    },
+    {
+      "run": "r11-pilot-clip-tidy",
+      "role": "local native clients",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "local",
+      "isolation_receipt_sha256": "600feade9815e36456a56dbcc9b29c12487c5a33dbd1959d2f92e5a6f1c04ef0"
+    },
+    {
+      "run": "r11-pilot-opdoc",
+      "role": "local native clients",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "local",
+      "isolation_receipt_sha256": "600feade9815e36456a56dbcc9b29c12487c5a33dbd1959d2f92e5a6f1c04ef0"
+    },
+    {
+      "run": "r11-pilot-ai-organizer",
+      "role": "local native clients",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "local",
+      "isolation_receipt_sha256": "600feade9815e36456a56dbcc9b29c12487c5a33dbd1959d2f92e5a6f1c04ef0"
+    },
+    {
+      "run": "r11-remaining-note-companion",
+      "role": "local native clients",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "local",
+      "isolation_receipt_sha256": "600feade9815e36456a56dbcc9b29c12487c5a33dbd1959d2f92e5a6f1c04ef0"
+    },
+    {
+      "run": "r11-remaining-inbox-curator",
+      "role": "local native clients",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "local",
+      "isolation_receipt_sha256": "600feade9815e36456a56dbcc9b29c12487c5a33dbd1959d2f92e5a6f1c04ef0"
+    },
+    {
+      "run": "r11-remaining-clip-tidy",
+      "role": "local native clients",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "local",
+      "isolation_receipt_sha256": "600feade9815e36456a56dbcc9b29c12487c5a33dbd1959d2f92e5a6f1c04ef0"
+    },
+    {
+      "run": "r11-remaining-ai-organizer",
+      "role": "local native clients",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "local",
+      "isolation_receipt_sha256": "600feade9815e36456a56dbcc9b29c12487c5a33dbd1959d2f92e5a6f1c04ef0"
+    },
+    {
+      "run": "r11-remaining-opdoc",
+      "role": "local native clients",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "local",
+      "isolation_receipt_sha256": "600feade9815e36456a56dbcc9b29c12487c5a33dbd1959d2f92e5a6f1c04ef0"
+    },
+    {
+      "run": "r11-prelabelled",
+      "role": "prelabelled native client",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "stub",
+      "isolation_receipt_sha256": "475de8784939aa0888475417a560226468b1fab6a8ef736d7370b516164ab7eb"
+    },
+    {
+      "run": "freeze-note-companion",
+      "role": "stock body capture",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "stub",
+      "isolation_receipt_sha256": "475de8784939aa0888475417a560226468b1fab6a8ef736d7370b516164ab7eb"
+    },
+    {
+      "run": "freeze-inbox-curator",
+      "role": "stock body capture",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "stub",
+      "isolation_receipt_sha256": "475de8784939aa0888475417a560226468b1fab6a8ef736d7370b516164ab7eb"
+    },
+    {
+      "run": "freeze-clip-tidy",
+      "role": "stock body capture",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "stub",
+      "isolation_receipt_sha256": "475de8784939aa0888475417a560226468b1fab6a8ef736d7370b516164ab7eb"
+    },
+    {
+      "run": "freeze-note-companion",
+      "role": "stock body capture",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "stub",
+      "isolation_receipt_sha256": "475de8784939aa0888475417a560226468b1fab6a8ef736d7370b516164ab7eb"
+    },
+    {
+      "run": "freeze-inbox-curator",
+      "role": "stock body capture",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "stub",
+      "isolation_receipt_sha256": "475de8784939aa0888475417a560226468b1fab6a8ef736d7370b516164ab7eb"
+    },
+    {
+      "run": "freeze-clip-tidy",
+      "role": "stock body capture",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "stub",
+      "isolation_receipt_sha256": "475de8784939aa0888475417a560226468b1fab6a8ef736d7370b516164ab7eb"
+    },
+    {
+      "run": "r11-replay-note-companion",
+      "role": "native post-processing of paid archived choices",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "stub",
+      "isolation_receipt_sha256": "475de8784939aa0888475417a560226468b1fab6a8ef736d7370b516164ab7eb"
+    },
+    {
+      "run": "r11-replay-inbox-curator",
+      "role": "native post-processing of paid archived choices",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "stub",
+      "isolation_receipt_sha256": "475de8784939aa0888475417a560226468b1fab6a8ef736d7370b516164ab7eb"
+    },
+    {
+      "run": "r11-replay-clip-tidy",
+      "role": "native post-processing of paid archived choices",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "stub",
+      "isolation_receipt_sha256": "475de8784939aa0888475417a560226468b1fab6a8ef736d7370b516164ab7eb"
+    },
+    {
+      "run": "r11-replay-inbox-curator",
+      "role": "native post-processing of paid archived choices",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "stub",
+      "isolation_receipt_sha256": "475de8784939aa0888475417a560226468b1fab6a8ef736d7370b516164ab7eb"
+    },
+    {
+      "run": "r11-replay-note-companion",
+      "role": "native post-processing of paid archived choices",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "stub",
+      "isolation_receipt_sha256": "475de8784939aa0888475417a560226468b1fab6a8ef736d7370b516164ab7eb"
+    },
+    {
+      "run": "r11-replay-clip-tidy",
+      "role": "native post-processing of paid archived choices",
+      "external_routes": 0,
+      "interfaces": [
+        "lo"
+      ],
+      "credential_environment_present": false,
+      "mode": "stub",
+      "isolation_receipt_sha256": "475de8784939aa0888475417a560226468b1fab6a8ef736d7370b516164ab7eb"
+    },
+    {
+      "run": "ai-knowledge-hub-related-final",
+      "role": "208 notes, all 12 anchors on final MOC-protected artifact",
+      "external_routes": 0,
+      "profile": "temporary",
+      "gold_visible": false,
+      "obsidian_asar_sha256": "a52a7daf1e2460bae03de80f2816604bd16a56cd374fbe5ce8d1a9ef5604059d",
+      "isolation_receipt_sha256": "57abcacc0262d04ff198c3f269f85bb2796832839c44e07ec6b7b34515e0049c"
+    }
+  ],
+  "harness_sha256": {
+    "native_runner": "c1da31dfe60ebfad66218c78e2d9fa59290969b45dc0133cd020fe4a696b6116",
+    "native_session": "b12ead7d4fee33c9f377af40e8b9e864eae7f0b2d4e354a50ae42e47e06cc14a",
+    "organizer_sandbox": "6131adb58b54f4e8cfb3aa8ca025f03995a29219c69ed2773ca17e9eedb02f48",
+    "replay_gateway": "65cafb7e07097e49d5f36d6e2af3b933813d1c790ec05cc59ad56d4688890de6"
+  },
+  "limitations": "No operating-system side-channel evaluation. The absence of observed external routes does not enumerate every failed connection attempt."
+}

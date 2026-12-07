@@ -1,6 +1,6 @@
 /** Product-only contract. Health has no dependency on the semantic engine or providers. */
 import type { SemanticIndexFailureReason, SemanticIndexProgress, SemanticRejectedBatchDiagnostic } from "../utils/semanticIndexDiagnostics";
-export type SemanticSetupMode = "local" | "cloud" | "custom";
+export type SemanticSetupMode = "local" | "cloud" | "routerai" | "custom";
 export type SemanticOperation = "connect" | "check" | "build" | "rebuild";
 
 export interface SemanticIntelligenceSnapshot {
@@ -9,7 +9,7 @@ export interface SemanticIntelligenceSnapshot {
   progress?: SemanticIndexProgress;
   enabled: boolean;
   state: "disabled" | "configured" | "ready" | "busy" | "incompatible" | "error";
-  provider: "ollama" | "openrouter" | "openai-compatible";
+  provider: "ollama" | "routerai" | "openrouter" | "openai-compatible";
   providerLabel: string;
   model: string;
   vectorCount: number;

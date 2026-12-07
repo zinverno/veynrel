@@ -45,6 +45,7 @@ export async function polishChecks(c) {
  await ev("await app.workspace.getLeaf('split').openFile(app.vault.getFileByPath('Area 1/Learning 1.md'));void 0");
  await ev('app.workspace.setActiveLeaf(hv.leaf,{focus:true});void 0');await wait("!!document.querySelector('[data-health-action=recall-authoring-create]')");
  await click('recall-authoring-create');await shot('recall-consent');await click('recall-authoring-generate');
+ if(after){await wait("!!document.querySelector('[data-recall-preview=apply]')");await clickSelector('[data-recall-preview=apply]');}
  await wait("hv.authoring.getSnapshot().state==='success'&&hv.authoring.getSnapshot().result?.status==='success'");
  await pass('Authoring creates two cards through loopback and existing bridge',"hv.recall.getSnapshot().summary.active===2&&hv.recall.getSnapshot().summary.due===2");
  await ev("for(const l of app.workspace.getLeavesOfType('markdown'))l.detach();void 0");await shot('recall-ready');

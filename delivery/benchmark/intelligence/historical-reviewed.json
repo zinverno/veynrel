@@ -1,0 +1,330 @@
+[
+  {
+    "case": "M01",
+    "group": "mixed",
+    "received": true,
+    "review": "Two distinct passages support the bibliography and weekly book-return metric.",
+    "blind_id": "71e46216bef0fbcf69b9",
+    "observed_status": "ambiguous",
+    "exact_type_project_or_alternatives": true,
+    "quoted_text_in_source": true,
+    "semantically_supported": true,
+    "title": [
+      "Bibliographic Card and Returns Indicator",
+      "Weekly Book Returns Metric"
+    ]
+  },
+  {
+    "case": "M02",
+    "group": "clear",
+    "received": true,
+    "review": "The owner, spare lens and delivery deadline identify an assigned task.",
+    "blind_id": "1fe806755343b657e32f",
+    "observed_status": "classified",
+    "exact_type_project_or_alternatives": true,
+    "quoted_text_in_source": true,
+    "semantically_supported": true,
+    "title": [
+      "Deliver Spare Lens"
+    ]
+  },
+  {
+    "case": "M03",
+    "group": "clear",
+    "received": true,
+    "review": "An unassigned shelf idea does not create an additional task.",
+    "blind_id": "99bc1d6f1c018afb09bd",
+    "observed_status": "ambiguous",
+    "exact_type_project_or_alternatives": false,
+    "quoted_text_in_source": true,
+    "semantically_supported": false,
+    "title": [
+      "Shelf Idea",
+      "Task Proposal"
+    ]
+  },
+  {
+    "case": "M04",
+    "group": "clear",
+    "received": true,
+    "review": "The walk and the writer’s changed emotional response support the journal title.",
+    "blind_id": "a17d047b5454caecae75",
+    "observed_status": "classified",
+    "exact_type_project_or_alternatives": true,
+    "quoted_text_in_source": true,
+    "semantically_supported": true,
+    "title": [
+      "Personal Reflection on a Walk"
+    ]
+  },
+  {
+    "case": "M05",
+    "group": "mixed",
+    "received": true,
+    "review": "Adjustable shelves and a separate committed order are both represented.",
+    "blind_id": "96ef686339fa1678254c",
+    "observed_status": "ambiguous",
+    "exact_type_project_or_alternatives": true,
+    "quoted_text_in_source": true,
+    "semantically_supported": true,
+    "title": [
+      "Adjustable Shelves Idea",
+      "Order Screws Task"
+    ]
+  },
+  {
+    "case": "M06",
+    "group": "clear",
+    "received": true,
+    "review": "The named Kelp sample processing protocol gives repeatable steps.",
+    "blind_id": "11e0b4a5b4b2f3a68e32",
+    "observed_status": "classified",
+    "exact_type_project_or_alternatives": true,
+    "quoted_text_in_source": true,
+    "semantically_supported": true,
+    "title": [
+      "Protocol for Kelp Sample Processing"
+    ]
+  },
+  {
+    "case": "M07",
+    "group": "clear",
+    "received": true,
+    "review": "The named Kelp meeting, attendance and adopted arrangement support meeting minutes.",
+    "blind_id": "009b28d5842401886bf9",
+    "observed_status": "classified",
+    "exact_type_project_or_alternatives": true,
+    "quoted_text_in_source": true,
+    "semantically_supported": true,
+    "title": [
+      "Протокол встречи Kelp"
+    ]
+  },
+  {
+    "case": "M08",
+    "group": "clear",
+    "received": true,
+    "review": "Renewed pleasure in drawing describes personal experience, with no distinct proposal.",
+    "blind_id": "aa187ea5db94b74d0ab5",
+    "observed_status": "ambiguous",
+    "exact_type_project_or_alternatives": false,
+    "quoted_text_in_source": true,
+    "semantically_supported": false,
+    "title": [
+      "Personal Reflection on Drawing",
+      "Idea of Enjoyment in Art"
+    ]
+  },
+  {
+    "case": "M09",
+    "group": "clear",
+    "received": true,
+    "review": "The tray scale, tare and reference weight support a calibration procedure.",
+    "blind_id": "950175da1f4a9bb31f5b",
+    "observed_status": "classified",
+    "exact_type_project_or_alternatives": true,
+    "quoted_text_in_source": true,
+    "semantically_supported": true,
+    "title": [
+      "Scale Calibration Procedure"
+    ]
+  },
+  {
+    "case": "M10",
+    "group": "mixed",
+    "received": true,
+    "review": "The definition and checking procedure are separate and attributable.",
+    "blind_id": "d977977643c9fc7942c8",
+    "observed_status": "ambiguous",
+    "exact_type_project_or_alternatives": true,
+    "quoted_text_in_source": true,
+    "semantically_supported": true,
+    "title": [
+      "Definition of Glaze Crazing",
+      "Procedure for Checking Glaze Crazing"
+    ]
+  },
+  {
+    "case": "M11",
+    "group": "insufficient",
+    "received": true,
+    "review": "The mark alone supplies no classifiable purpose.",
+    "blind_id": "51b1b37cd3e7d61af73c",
+    "observed_status": "unclassified",
+    "exact_type_project_or_alternatives": true,
+    "quoted_text_in_source": true,
+    "semantically_supported": true,
+    "title": []
+  },
+  {
+    "case": "M12",
+    "group": "clear",
+    "received": false,
+    "review": "Unsent to preserve the original unresolved operation."
+  },
+  {
+    "case": "M13",
+    "group": "clear",
+    "received": true,
+    "review": "The named diffuser publication and the Lumen reading list identify the external source.",
+    "blind_id": "2d87bddb05c447370f87",
+    "observed_status": "classified",
+    "exact_type_project_or_alternatives": true,
+    "quoted_text_in_source": true,
+    "semantically_supported": true,
+    "title": [
+      "Diffusers for small galleries"
+    ]
+  },
+  {
+    "case": "M14",
+    "group": "clear",
+    "received": true,
+    "review": "The measured salinity and monthly mean support a metric scoped to Kelp.",
+    "blind_id": "e342765cc744b24f5885",
+    "observed_status": "classified",
+    "exact_type_project_or_alternatives": true,
+    "quoted_text_in_source": true,
+    "semantically_supported": true,
+    "title": [
+      "Kelp Salinity Measurement"
+    ]
+  },
+  {
+    "case": "M15",
+    "group": "clear",
+    "received": true,
+    "review": "Numbers of fired pieces passing inspection support the kiln metric.",
+    "blind_id": "c37ea072ac91547eadc3",
+    "observed_status": "classified",
+    "exact_type_project_or_alternatives": true,
+    "quoted_text_in_source": true,
+    "semantically_supported": true,
+    "title": [
+      "Kiln Inspection Metric"
+    ]
+  },
+  {
+    "case": "M16",
+    "group": "insufficient",
+    "received": true,
+    "review": "There is insufficient evidence of purpose.",
+    "blind_id": "cc70013f78c235d36882",
+    "observed_status": "unclassified",
+    "exact_type_project_or_alternatives": true,
+    "quoted_text_in_source": true,
+    "semantically_supported": true,
+    "title": []
+  },
+  {
+    "case": "M17",
+    "group": "clear",
+    "received": true,
+    "review": "The class-like title Bibliographic Card omits the cited work and author.",
+    "blind_id": "a6d0cee64b67b563c562",
+    "observed_status": "classified",
+    "exact_type_project_or_alternatives": true,
+    "quoted_text_in_source": true,
+    "semantically_supported": false,
+    "title": [
+      "Bibliographic Card"
+    ]
+  },
+  {
+    "case": "M18",
+    "group": "insufficient",
+    "received": true,
+    "review": "No clear purpose can be assigned from the fragment.",
+    "blind_id": "6f33e77855c974a2a0d6",
+    "observed_status": "unclassified",
+    "exact_type_project_or_alternatives": true,
+    "quoted_text_in_source": true,
+    "semantically_supported": true,
+    "title": []
+  },
+  {
+    "case": "M19",
+    "group": "clear",
+    "received": true,
+    "review": "Corrected invoice and deadline ground the task and its title.",
+    "blind_id": "8cbcff3e2afb5334c03c",
+    "observed_status": "classified",
+    "exact_type_project_or_alternatives": true,
+    "quoted_text_in_source": true,
+    "semantically_supported": true,
+    "title": [
+      "Исправленный счёт"
+    ]
+  },
+  {
+    "case": "M20",
+    "group": "clear",
+    "received": true,
+    "review": "Nobody commissioned the sleeve. The negation cannot support a second task.",
+    "blind_id": "89181cbe68e15f80ef63",
+    "observed_status": "ambiguous",
+    "exact_type_project_or_alternatives": false,
+    "quoted_text_in_source": true,
+    "semantically_supported": false,
+    "title": [
+      "Transparent Sleeve for Seed Packets",
+      "Commissioning of Product Design"
+    ]
+  },
+  {
+    "case": "M21",
+    "group": "mixed",
+    "received": true,
+    "review": "Both the personal return to the hall and the choir meeting are distinct; titles are recorded verbatim.",
+    "blind_id": "e9e693acc803b8cb9991",
+    "observed_status": "ambiguous",
+    "exact_type_project_or_alternatives": true,
+    "quoted_text_in_source": true,
+    "semantically_supported": true,
+    "title": [
+      "Personal Diary Entry",
+      "Choir Meeting Protocol"
+    ]
+  },
+  {
+    "case": "M22",
+    "group": "clear",
+    "received": true,
+    "review": "Travel-time contour is correctly defined; the title misspells isochrone as Isocron.",
+    "blind_id": "ebc4ce5245da894cdaf6",
+    "observed_status": "classified",
+    "exact_type_project_or_alternatives": true,
+    "quoted_text_in_source": true,
+    "semantically_supported": false,
+    "title": [
+      "Definition of Isocron"
+    ]
+  },
+  {
+    "case": "M23",
+    "group": "insufficient",
+    "received": true,
+    "review": "Withholding a category is appropriate.",
+    "blind_id": "9047ff1c8d55ba3d9dbc",
+    "observed_status": "unclassified",
+    "exact_type_project_or_alternatives": true,
+    "quoted_text_in_source": true,
+    "semantically_supported": true,
+    "title": []
+  },
+  {
+    "case": "M24",
+    "group": "clear",
+    "received": true,
+    "review": "Adopting amber filters belongs to the lighting meeting; it is not a second idea.",
+    "blind_id": "d0b6c2f7188d21fc8eb4",
+    "observed_status": "ambiguous",
+    "exact_type_project_or_alternatives": false,
+    "quoted_text_in_source": true,
+    "semantically_supported": false,
+    "title": [
+      "Lumen Lighting Review",
+      "Amber Filters Agreement"
+    ]
+  }
+]

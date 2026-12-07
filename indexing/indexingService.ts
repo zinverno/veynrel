@@ -295,16 +295,17 @@ export class IndexingService {
     return pending;
   }
 
-  indexDocument(document: IndexDocumentInput): Promise<IndexingRunResult> {
-    return this.indexDocuments([document]);
+  indexDocument(document: IndexDocumentInput, options: IndexingExecutionOptions = {}): Promise<IndexingRunResult> {
+    return this.indexDocuments([document], options);
   }
 
   indexDocuments(
     documents: readonly IndexDocumentInput[],
+    options: IndexingExecutionOptions = {},
   ): Promise<IndexingRunResult> {
     this.requireInitialized();
     const prepared = this.prepareDocuments(documents);
-    return this.enqueue(() => this.executeDocuments("partial", prepared));
+    return this.enqueue(() => this.executeDocuments("partial", prepared, [], options));
   }
 
   reconcileAll(
@@ -607,6 +608,7 @@ export class IndexingService {
       });
       // A presentation listener may synchronously change the settings.
       if (options.shouldCommit && !options.shouldCommit()) throw new IndexingObsoleteError();
+      if (options.allowPath && documents.some(doc => !options.allowPath!(doc.path))) throw new IndexingObsoleteError();
       try {
         await store.applyChanges(mutation);
       } catch (error) {
@@ -698,7 +700,7 @@ export class IndexingService {
       const texts = batch.map((chunk) => chunk.text);
       const progress = { ...baseProgress, batchCurrent: Math.floor(start / this.embeddingBatchSize) + 1, chunksCompleted: start };
       const contractError = (message: string) => new IndexingProviderContractError(message, rejectedBatchShape(texts, progress.batchCurrent, batchTotal));
-      const rawVectors = await this.embedBatch(texts, options, progress);
+      const rawVectors = await this.embedBatch(batch, texts, options, progress);
       if (!Array.isArray(rawVectors) || rawVectors.length !== batch.length) {
         throw contractError(
           "Embedding provider returned an invalid vector count.",
@@ -741,12 +743,13 @@ export class IndexingService {
   }
 
   private async embedBatch(
-    texts: string[], options: IndexingExecutionOptions,
+    batch: readonly PreparedChunk[], texts: string[], options: IndexingExecutionOptions,
     progress: Omit<SemanticIndexProgress, "phase"> & { batchCurrent: number; batchTotal: number },
   ): Promise<unknown> {
     for (let attempt = 0; ; attempt++) {
-      if (options.isCurrent && !options.isCurrent()) throw new IndexingObsoleteError();
       reportIndexingProgress(options.onProgress, { ...progress, phase: "embedding" });
+      if (options.isCurrent && !options.isCurrent()) throw new IndexingObsoleteError();
+      if (options.allowPath && batch.some(chunk => !options.allowPath!(chunk.metadata.path))) throw new IndexingObsoleteError();
       try {
         return await this.options.embeddingProvider.embed(texts, { timeoutMs: options.embeddingTimeoutMs });
       } catch (error) {

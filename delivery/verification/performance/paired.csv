@@ -1,0 +1,10 @@
+note_count,operation,n_per_build,r10_p50_ms,r11_p50_ms,delta_pct,within_20pct
+1000,refreshMs,10,68.25,114.3,67.47,False
+1000,renderMs,10,83.6,81.65,-2.33,True
+1000,refreshAndRenderMs,10,138.2,203.4,47.18,False
+5000,refreshMs,10,205.6,210.8,2.53,True
+5000,renderMs,10,29.5,31.65,7.29,True
+5000,refreshAndRenderMs,10,236.05,244.45,3.56,True
+10000,refreshMs,10,394.65,405.95,2.86,True
+10000,renderMs,10,21.95,39.05,77.9,False
+10000,refreshAndRenderMs,10,418.9,448.85,7.15,True

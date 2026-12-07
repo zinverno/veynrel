@@ -181,28 +181,31 @@ export class PairReview {
     limits.createEl("summary", { text: tr("@ux.pairDetails") });
     limits.createEl("p", { text: tr("@consolidation.scope") });
     limits.createEl("p", { text: tr("@consolidation.sourceScope") });
-    const invalidate = () => {
+    const invalidate = (affectsSelectedFile: boolean) => {
       if (!this.openState) return;
-      this.generation++;
       this.planner?.invalidate();
       this.preflight?.invalidate();
+      // Derived metadata can change independently of the saved source bytes.
+      if (!affectsSelectedFile) return;
+      this.generation++;
+      shownPair = undefined; keep.disabled = true;
       notes.setAttribute("aria-busy", "false");
       status.setAttribute("data-state", "stale");
       status.setText(tr("@consolidation.stale"));
     };
     const sourceChanged = (file: TAbstractFile, oldPath?: string) => {
-      pendingMetadata.add(file.path);
-      invalidate();
-      if (this.paths.some(path => [file.path, oldPath].some(changed => changed !== undefined && (path === changed || path.startsWith(`${changed}/`))))) this.relationship?.invalidate();
+      const selected = this.paths.some(path => [file.path, oldPath].some(changed => changed !== undefined && (path === changed || path.startsWith(`${changed}/`))));
+      if (selected) pendingMetadata.add(file.path);
+      invalidate(selected);
+      if (selected) this.relationship?.invalidate();
     };
-    // Vault changes revoke planner dependencies; metadata readiness rechecks only local availability.
     for (const ref of [this.app.vault.on("create", sourceChanged), this.app.vault.on("modify", sourceChanged),
       this.app.vault.on("delete", sourceChanged), this.app.vault.on("rename", sourceChanged)]) {
       this.cleanup.push(() => this.app.vault.offref(ref));
     }
     if (this.app.metadataCache) {
-      for (const ref of [this.app.metadataCache.on("changed", file => { pendingMetadata.delete(file.path); invalidate(); checkAvailability(); }),
-        this.app.metadataCache.on("resolved", () => { invalidate(); checkAvailability(); })]) {
+      for (const ref of [this.app.metadataCache.on("changed", file => { pendingMetadata.delete(file.path); invalidate(false); checkAvailability(); }),
+        this.app.metadataCache.on("resolved", () => { invalidate(false); checkAvailability(); })]) {
         this.cleanup.push(() => this.app.metadataCache.offref(ref));
       }
     }
@@ -211,7 +214,6 @@ export class PairReview {
       this.relationship?.invalidate();
       const generation = ++this.generation;
       shownPair = undefined; keep.disabled = true; decisionStatus.setText("");
-      notes.empty();
       notes.setAttribute("aria-busy", "true");
       status.setAttribute("data-state", "loading");
       status.setText(tr("@consolidation.loading"));
@@ -222,6 +224,7 @@ export class PairReview {
       notes.setAttribute("aria-busy", "false");
       status.setAttribute("data-state", "ready");
       status.setText(tr("@consolidation.loaded"));
+      notes.empty();
       for (const [index, snapshot] of snapshots.entries()) this.renderNote(notes, snapshot, index === 0 ? "A" : "B");
     };
     refresh.addEventListener("click", () => { void load(); });

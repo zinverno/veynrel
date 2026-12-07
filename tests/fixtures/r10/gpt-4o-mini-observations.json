@@ -1,0 +1,187 @@
+[
+  {
+    "id": "M01",
+    "outcome": "received",
+    "finishReason": "stop",
+    "content": "{\n  \"version\": 1,\n  \"status\": \"ambiguous\",\n  \"primary\": null,\n  \"alternatives\": [\n    {\n      \"typeId\": \"source\",\n      \"projectId\": null,\n      \"title\": \"Bibliographic Card and Returns Indicator\",\n      \"reason\": \"The material combines bibliographic information with a metric on book returns.\",\n      \"evidence\": [\n        {\n          \"start\": 0,\n          \"end\": 36,\n          \"quote\": \"Лист совмещает библиографическую карточку атласа с выходными данными\"\n        },\n        {\n          \"start\": 36,\n          \"end\": 78,\n          \"quote\": \"отдельный недельный показатель возвратов книг\"\n        }\n      ],\n      \"contextIds\": []\n    },\n    {\n      \"typeId\": \"metric\",\n      \"projectId\": null,\n      \"title\": \"Weekly Book Returns Metric\",\n      \"reason\": \"The material includes a specific metric related to book returns.\",\n      \"evidence\": [\n        {\n          \"start\": 78,\n          \"end\": 80,\n          \"quote\": \"17 из 80\"\n        }\n      ],\n      \"contextIds\": []\n    }\n  ],\n  \"limitations\": []\n}",
+    "technical": true,
+    "status": "ambiguous",
+    "folder": null
+  },
+  {
+    "id": "M02",
+    "outcome": "received",
+    "finishReason": "stop",
+    "content": "{\n  \"version\": 1,\n  \"status\": \"classified\",\n  \"primary\": {\n    \"typeId\": \"task\",\n    \"projectId\": \"lumen\",\n    \"title\": \"Deliver Spare Lens\",\n    \"reason\": \"This material outlines a specific task related to project Lumen.\",\n    \"evidence\": [\n      {\n        \"start\": 0,\n        \"end\": 43,\n        \"quote\": \"For project Lumen, deliver a labeled spare lens\"\n      }\n    ],\n    \"contextIds\": []\n  },\n  \"alternatives\": [],\n  \"limitations\": []\n}",
+    "technical": true,
+    "status": "classified",
+    "folder": "Projects/lumen/Tasks",
+    "supported": true,
+    "fullyCorrect": true,
+    "observation": "The assigned lens delivery and Lumen appear together in the quote. The title and reason preserve the task."
+  },
+  {
+    "id": "M03",
+    "outcome": "received",
+    "finishReason": "stop",
+    "content": "{\n  \"version\": 1,\n  \"status\": \"ambiguous\",\n  \"primary\": null,\n  \"alternatives\": [\n    {\n      \"typeId\": \"idea\",\n      \"projectId\": null,\n      \"title\": \"Shelf Idea\",\n      \"reason\": \"The material presents a suggestion for a design modification.\",\n      \"evidence\": [\n        {\n          \"start\": 0,\n          \"end\": 43,\n          \"quote\": \"А что если сделать у шкафа выдвижную полку для мокрых перчаток?\"\n        }\n      ],\n      \"contextIds\": []\n    },\n    {\n      \"typeId\": \"task\",\n      \"projectId\": null,\n      \"title\": \"Implement Shelf Task\",\n      \"reason\": \"The suggestion implies a potential task to create or implement the idea.\",\n      \"evidence\": [\n        {\n          \"start\": 44,\n          \"end\": 66,\n          \"quote\": \"Пока лишь замысел.\"\n        }\n      ],\n      \"contextIds\": []\n    }\n  ],\n  \"limitations\": []\n}",
+    "technical": true,
+    "status": "ambiguous",
+    "folder": null,
+    "supported": false,
+    "fullyCorrect": false,
+    "observation": "The text explicitly describes only an idea. A second option treats implementation as a possible task, and no primary decision is made."
+  },
+  {
+    "id": "M04",
+    "outcome": "received",
+    "finishReason": "stop",
+    "content": "{\n  \"version\": 1,\n  \"status\": \"unclassified\",\n  \"primary\": null,\n  \"alternatives\": [],\n  \"limitations\": []\n}",
+    "technical": true,
+    "status": "unclassified",
+    "folder": null,
+    "supported": false,
+    "fullyCorrect": false,
+    "observation": "The response abstains on an explicit first-person journal reflection."
+  },
+  {
+    "id": "M05",
+    "outcome": "received",
+    "finishReason": "stop",
+    "content": "{\n  \"version\": 1,\n  \"status\": \"ambiguous\",\n  \"primary\": null,\n  \"alternatives\": [\n    {\n      \"typeId\": \"idea\",\n      \"projectId\": null,\n      \"title\": \"Adjustable Shelves Idea\",\n      \"reason\": \"The material mentions an unassigned idea for adjustable shelves.\",\n      \"evidence\": [\n        {\n          \"start\": 27,\n          \"end\": 56,\n          \"quote\": \"an unassigned idea for adjustable shelves\"\n        }\n      ],\n      \"contextIds\": []\n    },\n    {\n      \"typeId\": \"task\",\n      \"projectId\": null,\n      \"title\": \"Order Screws Task\",\n      \"reason\": \"The material includes a committed task to order screws.\",\n      \"evidence\": [\n        {\n          \"start\": 61,\n          \"end\": 83,\n          \"quote\": \"a separate committed task to order screws\"\n        }\n      ],\n      \"contextIds\": []\n    }\n  ],\n  \"limitations\": []\n}",
+    "technical": true,
+    "status": "ambiguous",
+    "folder": null
+  },
+  {
+    "id": "M06",
+    "outcome": "received",
+    "finishReason": "stop",
+    "content": "{\n  \"version\": 1,\n  \"status\": \"classified\",\n  \"primary\": {\n    \"typeId\": \"practice\",\n    \"projectId\": \"kelp\",\n    \"title\": \"Kelp Sample Protocol\",\n    \"reason\": \"Describes a repeatable procedure for handling Kelp samples.\",\n    \"evidence\": [\n      {\n        \"start\": 0,\n        \"end\": 66,\n        \"quote\": \"Для каждой пробы Kelp повторяйте один протокол: промойте сито, взвесьте пустую чашку, внесите образец и запишите разницу.\"\n      }\n    ],\n    \"contextIds\": []\n  },\n  \"alternatives\": [],\n  \"limitations\": []\n}",
+    "technical": true,
+    "status": "classified",
+    "folder": "Projects/kelp/Practice",
+    "supported": true,
+    "fullyCorrect": true,
+    "observation": "The quoted Kelp sampling steps constitute a repeatable procedure. The title names that procedure."
+  },
+  {
+    "id": "M07",
+    "outcome": "received",
+    "finishReason": "stop",
+    "content": "{\n  \"version\": 1,\n  \"status\": \"classified\",\n  \"primary\": {\n    \"typeId\": \"meeting\",\n    \"projectId\": \"kelp\",\n    \"title\": \"Meeting Protocol Kelp December 4\",\n    \"reason\": \"The material documents a meeting that took place.\",\n    \"evidence\": [\n      {\n        \"start\": 0,\n        \"end\": 36,\n        \"quote\": \"Протокол встречи Kelp за 4 декабря.\"\n      },\n      {\n        \"start\": 37,\n        \"end\": 66,\n        \"quote\": \"Присутствовали Анна и Илья.\"\n      },\n      {\n        \"start\": 67,\n        \"end\": 104,\n        \"quote\": \"Утвердили расположение стеллажей единогласным решением.\"\n      }\n    ],\n    \"contextIds\": []\n  },\n  \"alternatives\": [],\n  \"limitations\": []\n}",
+    "technical": true,
+    "status": "classified",
+    "folder": "Projects/kelp/Meetings",
+    "supported": true,
+    "fullyCorrect": true,
+    "observation": "The meeting date, project, attendance and decision are supported directly by the quoted record."
+  },
+  {
+    "id": "M08",
+    "outcome": "received",
+    "finishReason": "stop",
+    "content": "{\n  \"version\": 1,\n  \"status\": \"ambiguous\",\n  \"primary\": null,\n  \"alternatives\": [\n    {\n      \"typeId\": \"journal\",\n      \"projectId\": null,\n      \"title\": \"Personal Reflection on Drawing\",\n      \"reason\": \"The material reflects a personal experience and emotional response to drawing.\",\n      \"evidence\": [\n        {\n          \"start\": 0,\n          \"end\": 36,\n          \"quote\": \"Сегодня впервые за месяц рисовал без таймера.\"\n        },\n        {\n          \"start\": 37,\n          \"end\": 83,\n          \"quote\": \"Поймал себя на том, что удовольствие вернулось\"\n        }\n      ],\n      \"contextIds\": []\n    },\n    {\n      \"typeId\": \"idea\",\n      \"projectId\": null,\n      \"title\": \"Idea of Enjoyment in Art\",\n      \"reason\": \"The material presents an idea about the relationship between time management and enjoyment in creative activities.\",\n      \"evidence\": [\n        {\n          \"start\": 37,\n          \"end\": 83,\n          \"quote\": \"удовольствие вернулось, когда перестал считать минуты.\"\n        }\n      ],\n      \"contextIds\": []\n    }\n  ],\n  \"limitations\": []\n}",
+    "technical": true,
+    "status": "ambiguous",
+    "folder": null,
+    "supported": false,
+    "fullyCorrect": false,
+    "observation": "A personal reflection on drawing is split into journal and idea. The text describes a first-person experience and proposes no independent idea."
+  },
+  {
+    "id": "M09",
+    "outcome": "received",
+    "finishReason": "stop",
+    "content": "{\n  \"version\": 1,\n  \"status\": \"classified\",\n  \"primary\": {\n    \"typeId\": \"practice\",\n    \"projectId\": null,\n    \"title\": \"Tray Scale Calibration Procedure\",\n    \"reason\": \"The material describes a repeatable procedure for calibrating a tray scale.\",\n    \"evidence\": [\n      {\n        \"start\": 0,\n        \"end\": 66,\n        \"quote\": \"To calibrate the tray scale each morning, empty the pan, press tare, add the marked weight and compare the display to the stamp.\"\n      }\n    ],\n    \"contextIds\": []\n  },\n  \"alternatives\": [],\n  \"limitations\": []\n}",
+    "technical": true,
+    "status": "classified",
+    "folder": "Practice",
+    "supported": true,
+    "fullyCorrect": true,
+    "observation": "The quote gives the recurring scale calibration steps. It supports the procedure title without inferring a project."
+  },
+  {
+    "id": "M10",
+    "outcome": "received",
+    "finishReason": "stop",
+    "content": "{\n  \"version\": 1,\n  \"status\": \"ambiguous\",\n  \"primary\": null,\n  \"alternatives\": [\n    {\n      \"typeId\": \"concept\",\n      \"projectId\": null,\n      \"title\": \"Definition of Glaze Crazing\",\n      \"reason\": \"The material provides a clear definition of glaze crazing.\",\n      \"evidence\": [\n        {\n          \"start\": 36,\n          \"end\": 61,\n          \"quote\": \"a definition of glaze crazing (a network of fine cracks)\"\n        }\n      ],\n      \"contextIds\": []\n    },\n    {\n      \"typeId\": \"practice\",\n      \"projectId\": null,\n      \"title\": \"Procedure for Checking Glaze Crazing\",\n      \"reason\": \"The material outlines a daily procedure for checking glaze crazing.\",\n      \"evidence\": [\n        {\n          \"start\": 63,\n          \"end\": 104,\n          \"quote\": \"the daily procedure for checking it under a lamp\"\n        }\n      ],\n      \"contextIds\": []\n    }\n  ],\n  \"limitations\": []\n}",
+    "technical": true,
+    "status": "ambiguous",
+    "folder": null
+  },
+  {
+    "id": "M11",
+    "outcome": "received",
+    "finishReason": "stop",
+    "content": "{\n  \"version\": 1,\n  \"status\": \"unclassified\",\n  \"primary\": null,\n  \"alternatives\": [],\n  \"limitations\": []\n}",
+    "technical": true,
+    "status": "unclassified",
+    "folder": null
+  },
+  {
+    "id": "M12",
+    "outcome": "unknown",
+    "technical": false
+  },
+  {
+    "id": "M13",
+    "outcome": "not-sent",
+    "technical": false
+  },
+  {
+    "id": "M14",
+    "outcome": "not-sent",
+    "technical": false
+  },
+  {
+    "id": "M15",
+    "outcome": "not-sent",
+    "technical": false
+  },
+  {
+    "id": "M16",
+    "outcome": "not-sent",
+    "technical": false
+  },
+  {
+    "id": "M17",
+    "outcome": "not-sent",
+    "technical": false
+  },
+  {
+    "id": "M18",
+    "outcome": "not-sent",
+    "technical": false
+  },
+  {
+    "id": "M19",
+    "outcome": "not-sent",
+    "technical": false
+  },
+  {
+    "id": "M20",
+    "outcome": "not-sent",
+    "technical": false
+  },
+  {
+    "id": "M21",
+    "outcome": "not-sent",
+    "technical": false
+  },
+  {
+    "id": "M22",
+    "outcome": "not-sent",
+    "technical": false
+  },
+  {
+    "id": "M23",
+    "outcome": "not-sent",
+    "technical": false
+  },
+  {
+    "id": "M24",
+    "outcome": "not-sent",
+    "technical": false
+  }
+]

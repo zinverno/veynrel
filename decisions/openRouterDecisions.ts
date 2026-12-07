@@ -1,4 +1,4 @@
-import { requestUrl } from "obsidian";
+import { privateRequest, PrivateTransportUnavailable } from "../privateRequest";
 import type { RequestUrlParam } from "obsidian";
 import { CRITERIA_VERSION, DECISIONS_LIMITS, OVERLAP_CATEGORIES, OVERLAP_CRITERIA } from "./types";
 import type { DecisionsProvider, DecisionsSettings, OverlapAnswer, OverlapCategory, OverlapState } from "./types";
@@ -9,7 +9,7 @@ export type DecisionsErrorCode = "configuration" | "auth" | "credits" | "rate-li
 export class DecisionsError extends Error {
   constructor(readonly code: DecisionsErrorCode) { super(`Decisions: ${code}`); this.name = "DecisionsError"; }
 }
-export type DecisionsTransport = (request: RequestUrlParam) => Promise<{ status: number; text: string }>;
+export type DecisionsTransport = (request: RequestUrlParam, signal?: AbortSignal) => Promise<{ status: number; text: string }>;
 export function decisionsConfigured(settings: DecisionsSettings): boolean {
   return settings.provider === "openrouter" && /^[A-Za-z0-9._-]+\/[A-Za-z0-9._:/-]+$/.test(settings.model.trim()) &&
     settings.model.trim().length <= DECISIONS_LIMITS.modelLength && !/latest/i.test(settings.model) &&
@@ -57,7 +57,7 @@ export function validateDecisionsResponse(payload: unknown, requestedModel: stri
 
 export class OpenRouterDecisionsProvider implements DecisionsProvider {
   private readonly settings: DecisionsSettings;
-  constructor(settings: DecisionsSettings, private readonly transport: DecisionsTransport = requestUrl) {
+  constructor(settings: DecisionsSettings, private readonly transport: DecisionsTransport = privateRequest) {
     this.settings = { ...settings };
   }
   async assess(state: OverlapState, signal: AbortSignal): Promise<OverlapAnswer> {
@@ -67,6 +67,7 @@ export class OpenRouterDecisionsProvider implements DecisionsProvider {
       Array.from(text).length > DECISIONS_LIMITS.fragmentCodePoints) ||
       new TextEncoder().encode(body).byteLength > DECISIONS_LIMITS.payloadBytes) throw new DecisionsError("request");
     if (signal.aborted) throw new DecisionsError("cancelled");
+    const controller = new AbortController();
     let timer: number | undefined;
     let cancel = () => {};
     const stopped = new Promise<never>((_resolve, reject) => {
@@ -75,11 +76,11 @@ export class OpenRouterDecisionsProvider implements DecisionsProvider {
       timer = window.setTimeout(() => reject(new DecisionsError("timeout")), DECISIONS_LIMITS.timeoutMs);
     });
     try {
-      // requestUrl cannot cancel provider processing. Stop local waiting and ignore late replies.
+      // Stop local waiting and cancel the socket. The provider may already have processed the request.
       const pending = Promise.resolve().then(() => {
         if (signal.aborted) throw new DecisionsError("cancelled");
         return this.transport({ url: "https://openrouter.ai/api/alpha/decisions", method: "POST",
-          contentType: "application/json", headers: { Authorization: `Bearer ${this.settings.apiKey.trim()}` }, body, throw: false });
+          contentType: "application/json", headers: { Authorization: `Bearer ${this.settings.apiKey.trim()}` }, body, throw: false }, controller.signal);
       });
       const response = await Promise.race([pending, stopped]);
       if (!response || !Number.isInteger(response.status) || response.status <= 0) throw new DecisionsError("network");
@@ -90,8 +91,14 @@ export class OpenRouterDecisionsProvider implements DecisionsProvider {
       let payload: unknown;
       try { payload = JSON.parse(response.text); } catch { throw new DecisionsError("invalid-response"); }
       return validateDecisionsResponse(payload, this.settings.model.trim());
-    } catch (error) { throw error instanceof DecisionsError ? error : new DecisionsError("network"); }
-    finally { window.clearTimeout(timer); signal.removeEventListener("abort", cancel); }
+    } catch (error) {
+      if (error instanceof PrivateTransportUnavailable) throw error;
+      throw error instanceof DecisionsError ? error : new DecisionsError("network");
+    } finally {
+      controller.abort();
+      window.clearTimeout(timer);
+      signal.removeEventListener("abort", cancel);
+    }
   }
 }
 export async function testDecisionsConnection(settings: DecisionsSettings, signal: AbortSignal,

@@ -1,0 +1,5 @@
+metric,per_version,r10_median_ms,r11_median_ms,change_pct,r10_range,r11_range
+layout_ms,5,894.6,883.23,-1.27,872.6–1046.1,863.0–1005.7
+plugin_ready_ms,5,903.31,893.46,-1.09,876.6–1057.4,873.4–1016.1
+metadata_ready_ms,5,905.8,895.43,-1.15,883.0–1063.3,874.9–1017.5
+after_layout_plugin_ms,5,8.16,10.22,25.33,4.0–11.2,5.2–10.4

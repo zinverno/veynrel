@@ -107,6 +107,7 @@ export class InboxInventory {
       ];
     this.scanningRows = next;
     let visited = 0;
+    let sliceStarted = performance.now();
     while (stack.length && alive()) {
       const frame = stack[stack.length - 1];
       if (frame.at >= frame.files.length) {
@@ -121,8 +122,11 @@ export class InboxInventory {
         if (row) next.set(f.path, row);
       }
       if (next.size >= quota.files || visited >= 50000) break;
-      if (++visited % 128 === 0)
+      // Yield based on time spent preparing rows, including on slower hosts.
+      if (++visited % 32 === 0 && performance.now() - sliceStarted >= 6) {
         await new Promise<void>((r) => window.setTimeout(r, 0));
+        sliceStarted = performance.now();
+      }
     }
     this.scanningRows = undefined;
     if (!alive()) throw Error("stale");

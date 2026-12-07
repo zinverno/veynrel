@@ -92,7 +92,7 @@ beforeEach(() => vi.stubGlobal("window", { setTimeout, clearTimeout }));
 describe("CompanionSyncService", () => {
   it("publishes explicit and background status safely and distinguishes tests from mirror work", async () => {
     const client = fakeClient();
-    const service = new CompanionSyncService({ clientFactory: () => client, delay: async () => undefined });
+    const service = new CompanionSyncService({ clientFactory: () => client });
     const statuses: string[] = [];
     service.subscribeStatus(() => { throw new Error("private view failure"); });
     const remove = service.subscribeStatus(() => { statuses.push(service.getStatus(true).kind); });
@@ -281,25 +281,20 @@ describe("CompanionSyncService", () => {
     expect(client.applyBatch).toHaveBeenCalledOnce();
   });
 
-  it("does not retry after configuration is invalidated during backoff", async () => {
+  it("ignores a failed batch after configuration is invalidated", async () => {
     const client = fakeClient();
-    vi.mocked(client.applyBatch).mockRejectedValue(new CompanionClientError("UNREACHABLE"));
-    const delayStarted = deferred<void>();
-    const releaseDelay = deferred<void>();
-    const service = new CompanionSyncService({
-      clientFactory: () => client,
-      delay: async () => {
-        delayStarted.resolve();
-        await releaseDelay.promise;
-      },
+    const started = deferred<void>();
+    const pending = deferred<void>();
+    vi.mocked(client.applyBatch).mockImplementation(async () => {
+      started.resolve(); await pending.promise;
+      throw new CompanionClientError("UNREACHABLE");
     });
+    const service = new CompanionSyncService({ clientFactory: () => client });
     service.enqueueIncremental(settings, { snapshot: snapshot(), deletePaths: [] });
-    await delayStarted.promise;
-
+    await started.promise;
     service.invalidateConfiguration();
-    releaseDelay.resolve();
+    pending.resolve();
     await service.drain();
-
     expect(client.applyBatch).toHaveBeenCalledOnce();
     expect(service.getStatus(true)).toEqual({ kind: "idle" });
   });
@@ -348,15 +343,13 @@ describe("CompanionSyncService", () => {
     expect(service.getStatus(true)).toEqual({ kind: "idle" });
   });
 
-  it("uses bounded retry and then reports an offline error", async () => {
+  it("reports the offline error without resending the batch", async () => {
     const client = fakeClient();
     vi.mocked(client.applyBatch).mockRejectedValue(new CompanionClientError("UNREACHABLE"));
-    const delay = vi.fn(async () => undefined);
-    const service = new CompanionSyncService({ clientFactory: () => client, delay });
+    const service = new CompanionSyncService({ clientFactory: () => client });
     service.enqueueIncremental(settings, { snapshot: snapshot(), deletePaths: [] });
     await service.drain();
-    expect(client.applyBatch).toHaveBeenCalledTimes(2);
-    expect(delay).toHaveBeenCalledOnce();
+    expect(client.applyBatch).toHaveBeenCalledOnce();
     expect(service.getStatus(true)).toMatchObject({ kind: "error", code: "UNREACHABLE" });
   });
 
@@ -365,7 +358,6 @@ describe("CompanionSyncService", () => {
     vi.mocked(client.applyBatch).mockRejectedValue(new CompanionClientError("UNREACHABLE"));
     const service = new CompanionSyncService({
       clientFactory: () => client,
-      delay: async () => undefined,
     });
     service.enqueueIncremental(settings, { snapshot: snapshot(2), deletePaths: [] });
     await service.drain();

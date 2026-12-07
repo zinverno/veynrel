@@ -1,0 +1,193 @@
+{
+  "source": "701d4a121dbd901e7deec1bd2c874c9ad76431ef",
+  "assets": {
+    "main.js": "376d747e4d9b700c4f17c85e6f56466375e8682751fbcbec87a6654b592ac8ef",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+  },
+  "previousFullPassSource": "86719a6b1b20b1d0564feea3bc8e6e94570de0cd",
+  "records": [
+    {
+      "file": "screenshots/recall-revealed.png",
+      "suite": "recall-video-local",
+      "title": "Раскрытый ответ Recall",
+      "sha256": "aa2dbbf09e15b1ec113dece05a4026a13b98ebc69a47384550a8b250a6d0bb0c",
+      "pixels": [
+        1024,
+        800
+      ]
+    },
+    {
+      "file": "screenshots/ru-obsidian-1280-home.png",
+      "suite": "inbox-layout-r11-spot-ru",
+      "title": "Обзор",
+      "sha256": "a2530d6e792cf6a6c880ecc537e6f819f5b7d79254e128036741a0ebfb30db48",
+      "pixels": [
+        1280,
+        830
+      ]
+    },
+    {
+      "file": "screenshots/ru-moonstone-390-inbox.png",
+      "suite": "inbox-layout-r11-spot-ru",
+      "title": "Очередь, узкое окно",
+      "sha256": "d53c8cec9db7a8f062cfaf007662feeeb266b7d33878827aa81a4f571817e870",
+      "pixels": [
+        390,
+        830
+      ]
+    },
+    {
+      "file": "screenshots/keyboard-selection.png",
+      "suite": "inbox-keyboard-r11",
+      "title": "Выделение в поиске",
+      "sha256": "05fdb7ab57e69fab13f32f9c2b81caa0e5b61fbd025ca5cb436e094bb3a2c453",
+      "pixels": [
+        1100,
+        800
+      ]
+    },
+    {
+      "file": "screenshots/keyboard-checkbox.png",
+      "suite": "inbox-keyboard-r11",
+      "title": "Фокус пакетной отметки",
+      "sha256": "9765151237360127a6d881d75bfbf540f9ec7d88af2df6b3ab05bbb5d99db642",
+      "pixels": [
+        1100,
+        800
+      ]
+    },
+    {
+      "file": "screenshots/keyboard-title.png",
+      "suite": "inbox-keyboard-r11",
+      "title": "Ввод в середине названия",
+      "sha256": "70c9b3e751892cfa007b760033a8bc010bd1a40bffe4970bdcbd06ff27886531",
+      "pixels": [
+        1100,
+        800
+      ]
+    },
+    {
+      "file": "screenshots/current-note-consent.png",
+      "suite": "inbox-scope-r11",
+      "title": "Согласие на отправку фрагментов",
+      "sha256": "927eb37b809375837f4eefa1d444c9bbbd92514dcce37df84a299085b479d889",
+      "pixels": [
+        1100,
+        800
+      ]
+    },
+    {
+      "file": "screenshots/router-passive-ru-chat-obsidian-1280.png",
+      "suite": "inbox-router-passive-ru",
+      "title": "Настройки RouterAI",
+      "sha256": "a2f02acd27f292e9483838c6311cbcad668a637c7bdd485dcb811988cfce632d",
+      "pixels": [
+        1280,
+        820
+      ]
+    },
+    {
+      "file": "screenshots/router-passive-ru-embeddings-moonstone-390.png",
+      "suite": "inbox-router-passive-ru",
+      "title": "Настройки embeddings",
+      "sha256": "28108a6c6221a33cee7ffdc34f72af5e0d84f9d54a20f7f584eafef8d8ead710",
+      "pixels": [
+        390,
+        820
+      ]
+    },
+    {
+      "file": "screenshots/review-diff.png",
+      "suite": "actions-whole-health",
+      "title": "Проверка изменения ссылки",
+      "sha256": "2795ec627641b2c8ba65c54793ade764035f0112fc2c88e1f51a0d6bb11ba8fe",
+      "pixels": [
+        1100,
+        900
+      ]
+    },
+    {
+      "file": "screenshots/03-format-diff.png",
+      "suite": "inbox-apply-undo",
+      "title": "Предпросмотр форматирования",
+      "sha256": "13971149696c09c5bcb335f64a0ab24f1a850443b1189bcc7bcd842b803b0073",
+      "pixels": [
+        1100,
+        800
+      ]
+    },
+    {
+      "file": "screenshots/repair-review.png",
+      "suite": "local-notes-current",
+      "title": "Проверка исправления пути",
+      "sha256": "30b9cfc18e624d8131432a1f523e4935ec7c87f1cc979011d1111c379ba8ae15",
+      "pixels": [
+        1100,
+        900
+      ]
+    },
+    {
+      "file": "screenshots/after-upgrade.png",
+      "suite": "inbox-upgrade",
+      "title": "После обновления 2.4.0",
+      "sha256": "9f5f9ebe99c0ad697555c5582383b075a0370121bd54da7e8a33dc610f10591c",
+      "pixels": [
+        1100,
+        800
+      ]
+    },
+    {
+      "file": "video/recall-good-restart.mp4",
+      "suite": "recall-video-local",
+      "title": "Recall, раскрытие ответа, оценка Good и сохранение при перезапуске",
+      "sha256": "f997d36788663294c8412fdbd91ec04ae05cf658cea6fd1dc9506963de36f0ca",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 1000,
+        "duration": "17.583333",
+        "nb_frames": "211"
+      }
+    },
+    {
+      "file": "video/inbox-review-apply-undo.mp4",
+      "suite": "inbox-apply-undo",
+      "title": "Входящие, предпросмотр, подтверждение, история и отмена",
+      "sha256": "0569fb8955d27bfece5ae42f798ccfaf09b198726f535176522a7c035789fdf4",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 1000,
+        "duration": "30.833984",
+        "nb_frames": "358"
+      }
+    },
+    {
+      "file": "video/health-local-actions.mp4",
+      "suite": "actions-whole-health",
+      "title": "Локальная находка, изменение ссылки, проверка и отмена",
+      "sha256": "b59178a16528e0d55e243e6d95333d96d60a0d724305bcafe2e5f5c059d1adb1",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 1000,
+        "duration": "14.533333",
+        "nb_frames": "436"
+      }
+    },
+    {
+      "file": "video/tag-and-broken-link.mp4",
+      "suite": "local-notes-current",
+      "title": "Переименование тега и исправление битой ссылки",
+      "sha256": "328ecac32f6347ab71bd339a408a0b828185fefc3aca65aeff9e0429784c6beb",
+      "stream": {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 1000,
+        "duration": "17.833333",
+        "nb_frames": "535"
+      }
+    }
+  ]
+}

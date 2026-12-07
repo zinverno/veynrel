@@ -1,0 +1,95 @@
+{
+  "mode": "companion",
+  "buildSha256": "fea4818e7bd82dba53ab5df1ef3217d1868d1ccd5de0207a3e8f69b697ec7324",
+  "started": "2026-12-06T16:31:09.916Z",
+  "host": {
+    "title": "Veynrel - vault - Obsidian 1.13.7",
+    "electron": "43.6.0",
+    "commands": [
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-floating-actions",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-review-vault"
+    ],
+    "files": 32
+  },
+  "passive": {
+    "state": "disabled",
+    "draft": "local",
+    "confirm": false
+  },
+  "connected": {
+    "ok": true
+  },
+  "after": {
+    "state": "ready",
+    "configured": true
+  },
+  "test": {
+    "ok": true
+  },
+  "noIndex": {
+    "ok": false,
+    "reason": "semantic-required"
+  },
+  "reuse": {
+    "ok": false,
+    "reason": "changed"
+  },
+  "auth": {
+    "ok": false,
+    "reason": "authentication"
+  },
+  "disabled": {
+    "ok": true
+  },
+  "final": {
+    "state": "disabled",
+    "configured": false
+  },
+  "paths": [
+    {
+      "method": "GET",
+      "path": "/v1/status",
+      "protocol": "1",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/v1/status",
+      "protocol": "1",
+      "authenticated": true
+    },
+    {
+      "method": "GET",
+      "path": "/v1/status",
+      "protocol": "1",
+      "authenticated": true
+    }
+  ]
+}

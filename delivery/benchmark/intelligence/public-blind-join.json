@@ -1,0 +1,722 @@
+[
+  {
+    "blind_id": "4647555ae6b63be9a311",
+    "case": "H042",
+    "slot": "holdout-H042-R10"
+  },
+  {
+    "blind_id": "79394059622df947a20f",
+    "case": "H042",
+    "slot": "holdout-H042-R11"
+  },
+  {
+    "blind_id": "55894ef6d4abbf1ded95",
+    "case": "H042",
+    "slot": "holdout-H042-direct"
+  },
+  {
+    "blind_id": "dd12655dc208d9b8a4d4",
+    "case": "H024",
+    "slot": "holdout-H024-R11"
+  },
+  {
+    "blind_id": "70a57b0a1492406efebf",
+    "case": "H024",
+    "slot": "holdout-H024-R10"
+  },
+  {
+    "blind_id": "a47199a050a0239daefa",
+    "case": "H024",
+    "slot": "holdout-H024-direct"
+  },
+  {
+    "blind_id": "c902b6f7ffc673c09cfb",
+    "case": "H034",
+    "slot": "holdout-H034-direct"
+  },
+  {
+    "blind_id": "ef779d36ce51295edb37",
+    "case": "H034",
+    "slot": "holdout-H034-R11"
+  },
+  {
+    "blind_id": "1d989e1636acd1c0d29b",
+    "case": "H034",
+    "slot": "holdout-H034-R10"
+  },
+  {
+    "blind_id": "24b23de47335dc8f0d1b",
+    "case": "H010",
+    "slot": "holdout-H010-direct"
+  },
+  {
+    "blind_id": "02abe52b488c7446103b",
+    "case": "H010",
+    "slot": "holdout-H010-R10"
+  },
+  {
+    "blind_id": "40a4849510a8080f69e1",
+    "case": "H010",
+    "slot": "holdout-H010-R11"
+  },
+  {
+    "blind_id": "c3db1e81d8beff3c52bc",
+    "case": "H047",
+    "slot": "holdout-H047-R10"
+  },
+  {
+    "blind_id": "98896631ca278793653a",
+    "case": "H047",
+    "slot": "holdout-H047-direct"
+  },
+  {
+    "blind_id": "e3349b4a1f836a6ef557",
+    "case": "H047",
+    "slot": "holdout-H047-R11"
+  },
+  {
+    "blind_id": "f695fb0fc260ae57f746",
+    "case": "H023",
+    "slot": "holdout-H023-direct"
+  },
+  {
+    "blind_id": "10fb2c483699aab3decf",
+    "case": "H023",
+    "slot": "holdout-H023-R10"
+  },
+  {
+    "blind_id": "b198ac46ef7908eca96f",
+    "case": "H023",
+    "slot": "holdout-H023-R11"
+  },
+  {
+    "blind_id": "4b8f721c988bc3de5f1e",
+    "case": "H018",
+    "slot": "holdout-H018-direct"
+  },
+  {
+    "blind_id": "637e23c504f035780ba8",
+    "case": "H018",
+    "slot": "holdout-H018-R11"
+  },
+  {
+    "blind_id": "909c382d6d6a0322fa74",
+    "case": "H018",
+    "slot": "holdout-H018-R10"
+  },
+  {
+    "blind_id": "fb32ac12b1ce7f6474d5",
+    "case": "H005",
+    "slot": "holdout-H005-direct"
+  },
+  {
+    "blind_id": "30f28a125ceb10831a06",
+    "case": "H005",
+    "slot": "holdout-H005-R11"
+  },
+  {
+    "blind_id": "d018a6eba49035cd5a74",
+    "case": "H005",
+    "slot": "holdout-H005-R10"
+  },
+  {
+    "blind_id": "77b5d8c5dd3760e50c0d",
+    "case": "H019",
+    "slot": "holdout-H019-R11"
+  },
+  {
+    "blind_id": "08b58b8864e377e6d93a",
+    "case": "H019",
+    "slot": "holdout-H019-direct"
+  },
+  {
+    "blind_id": "e5e091d447b0f0bf06d8",
+    "case": "H019",
+    "slot": "holdout-H019-R10"
+  },
+  {
+    "blind_id": "34783e80478dd38bd0dd",
+    "case": "H045",
+    "slot": "holdout-H045-direct"
+  },
+  {
+    "blind_id": "87dbf8510876dbeebf9b",
+    "case": "H045",
+    "slot": "holdout-H045-R11"
+  },
+  {
+    "blind_id": "00ffb13db70b8b393f29",
+    "case": "H045",
+    "slot": "holdout-H045-R10"
+  },
+  {
+    "blind_id": "03fd8d91495f03325b4d",
+    "case": "H026",
+    "slot": "holdout-H026-R11"
+  },
+  {
+    "blind_id": "d024fd862fa67880493a",
+    "case": "H026",
+    "slot": "holdout-H026-R10"
+  },
+  {
+    "blind_id": "9d64c836fbd55ac7faf9",
+    "case": "H026",
+    "slot": "holdout-H026-direct"
+  },
+  {
+    "blind_id": "1d522002acd1e2c10885",
+    "case": "H015",
+    "slot": "holdout-H015-direct"
+  },
+  {
+    "blind_id": "9500caf06889daf5cab8",
+    "case": "H015",
+    "slot": "holdout-H015-R11"
+  },
+  {
+    "blind_id": "78981d5b927190afaa9d",
+    "case": "H015",
+    "slot": "holdout-H015-R10"
+  },
+  {
+    "blind_id": "93897e1a107e02b4cba7",
+    "case": "H028",
+    "slot": "holdout-H028-R11"
+  },
+  {
+    "blind_id": "3992eaa6c8068a3fe19e",
+    "case": "H016",
+    "slot": "holdout-H016-R11"
+  },
+  {
+    "blind_id": "958062dfb5db15de2a5b",
+    "case": "H046",
+    "slot": "holdout-H046-R11"
+  },
+  {
+    "blind_id": "8b1e9a2a16e5604254e8",
+    "case": "H025",
+    "slot": "holdout-H025-R11"
+  },
+  {
+    "blind_id": "347c41af04a26fcad47f",
+    "case": "H027",
+    "slot": "holdout-H027-R11"
+  },
+  {
+    "blind_id": "a4c66ff8ff5fea4b00b2",
+    "case": "H012",
+    "slot": "holdout-H012-R11"
+  },
+  {
+    "blind_id": "f3f78c406be2cef3d0ec",
+    "case": "H036",
+    "slot": "holdout-H036-R11"
+  },
+  {
+    "blind_id": "482d9ff5cef38c1dafbf",
+    "case": "H001",
+    "slot": "holdout-H001-R11"
+  },
+  {
+    "blind_id": "416e66aae270284b13b7",
+    "case": "H043",
+    "slot": "holdout-H043-R11"
+  },
+  {
+    "blind_id": "80c77246d1194e3defa8",
+    "case": "H032",
+    "slot": "holdout-H032-R11"
+  },
+  {
+    "blind_id": "0aa0f46271eb179a5a58",
+    "case": "H040",
+    "slot": "holdout-H040-R11"
+  },
+  {
+    "blind_id": "fb78aa96a9505dac70b4",
+    "case": "H009",
+    "slot": "holdout-H009-R11"
+  },
+  {
+    "blind_id": "2eb7fac5b9b28fa31158",
+    "case": "H044",
+    "slot": "holdout-H044-R11"
+  },
+  {
+    "blind_id": "ec0cb1a962df50583103",
+    "case": "H021",
+    "slot": "holdout-H021-R11"
+  },
+  {
+    "blind_id": "389436d4a97080b88221",
+    "case": "H006",
+    "slot": "holdout-H006-R11"
+  },
+  {
+    "blind_id": "125623ff5164c0a08b0e",
+    "case": "H031",
+    "slot": "holdout-H031-R11"
+  },
+  {
+    "blind_id": "c2e5f2446de485ef76e2",
+    "case": "H007",
+    "slot": "holdout-H007-R11"
+  },
+  {
+    "blind_id": "984b2fa4e04f5d46adc9",
+    "case": "H048",
+    "slot": "holdout-H048-R11"
+  },
+  {
+    "blind_id": "61f71cd1bc570aaba0c2",
+    "case": "H037",
+    "slot": "holdout-H037-R11"
+  },
+  {
+    "blind_id": "73b9fffb7b172127b0e6",
+    "case": "H011",
+    "slot": "holdout-H011-R11"
+  },
+  {
+    "blind_id": "17755957775453d699e9",
+    "case": "H008",
+    "slot": "holdout-H008-R11"
+  },
+  {
+    "blind_id": "13cc4cee927244cf4aa1",
+    "case": "H014",
+    "slot": "holdout-H014-R11"
+  },
+  {
+    "blind_id": "006b41d886bd0f027c73",
+    "case": "H029",
+    "slot": "holdout-H029-R11"
+  },
+  {
+    "blind_id": "a0cf9a496e8b93fe81b9",
+    "case": "H017",
+    "slot": "holdout-H017-R11"
+  },
+  {
+    "blind_id": "1838c327b477be6d69a4",
+    "case": "H022",
+    "slot": "holdout-H022-R11"
+  },
+  {
+    "blind_id": "c7818e47154e66ad667d",
+    "case": "H020",
+    "slot": "holdout-H020-R11"
+  },
+  {
+    "blind_id": "5bac2c53c1f8b451f05a",
+    "case": "H038",
+    "slot": "holdout-H038-R11"
+  },
+  {
+    "blind_id": "3ee71f83d461f585e91d",
+    "case": "H030",
+    "slot": "holdout-H030-R11"
+  },
+  {
+    "blind_id": "bada04b05c66ddc27278",
+    "case": "H035",
+    "slot": "holdout-H035-R11"
+  },
+  {
+    "blind_id": "2d3cc423896a30110429",
+    "case": "H003",
+    "slot": "holdout-H003-R11"
+  },
+  {
+    "blind_id": "842c6622f95a7b262f1e",
+    "case": "H033",
+    "slot": "holdout-H033-R11"
+  },
+  {
+    "blind_id": "306ec6e19e3c58f258c3",
+    "case": "H013",
+    "slot": "holdout-H013-R11"
+  },
+  {
+    "blind_id": "278edbf7655a89b78b84",
+    "case": "H002",
+    "slot": "holdout-H002-R11"
+  },
+  {
+    "blind_id": "137fe69fea62a8c1c6c9",
+    "case": "H004",
+    "slot": "holdout-H004-R11"
+  },
+  {
+    "blind_id": "1ecf5293757b09257c9e",
+    "case": "H039",
+    "slot": "holdout-H039-R11"
+  },
+  {
+    "blind_id": "918a9856f0847905db97",
+    "case": "H041",
+    "slot": "holdout-H041-R11"
+  },
+  {
+    "blind_id": "ea06a7a856c213acb376",
+    "case": "H028",
+    "slot": "holdout-H028-direct"
+  },
+  {
+    "blind_id": "37641b069b5e72a19ef2",
+    "case": "H028",
+    "slot": "holdout-H028-R10"
+  },
+  {
+    "blind_id": "49ea30a5ed7669913d1d",
+    "case": "H016",
+    "slot": "holdout-H016-R10"
+  },
+  {
+    "blind_id": "5ed2288922c16c8e01a1",
+    "case": "H016",
+    "slot": "holdout-H016-direct"
+  },
+  {
+    "blind_id": "ffdfe1082d62a1102ab7",
+    "case": "H046",
+    "slot": "holdout-H046-R10"
+  },
+  {
+    "blind_id": "2007511d5567ab0d361a",
+    "case": "H046",
+    "slot": "holdout-H046-direct"
+  },
+  {
+    "blind_id": "95a97bbf4748d7932dc8",
+    "case": "H025",
+    "slot": "holdout-H025-R10"
+  },
+  {
+    "blind_id": "fe50d85d27205414f466",
+    "case": "H025",
+    "slot": "holdout-H025-direct"
+  },
+  {
+    "blind_id": "33404fd21f8ab0d7b277",
+    "case": "H027",
+    "slot": "holdout-H027-direct"
+  },
+  {
+    "blind_id": "9d9eb5dfdacd72eef8a7",
+    "case": "H027",
+    "slot": "holdout-H027-R10"
+  },
+  {
+    "blind_id": "844f5c59c28aeb14fd9e",
+    "case": "H012",
+    "slot": "holdout-H012-R10"
+  },
+  {
+    "blind_id": "659946d1d47b83d972f7",
+    "case": "H012",
+    "slot": "holdout-H012-direct"
+  },
+  {
+    "blind_id": "6a32ce3ec2c6bf1da54e",
+    "case": "H036",
+    "slot": "holdout-H036-R10"
+  },
+  {
+    "blind_id": "0489990cbf4b29f10eb1",
+    "case": "H036",
+    "slot": "holdout-H036-direct"
+  },
+  {
+    "blind_id": "4e34d54144b285854433",
+    "case": "H001",
+    "slot": "holdout-H001-direct"
+  },
+  {
+    "blind_id": "9256f7295668608f47d2",
+    "case": "H001",
+    "slot": "holdout-H001-R10"
+  },
+  {
+    "blind_id": "df09f19904c389f6758d",
+    "case": "H043",
+    "slot": "holdout-H043-R10"
+  },
+  {
+    "blind_id": "ce7d85885c801eaa6b83",
+    "case": "H043",
+    "slot": "holdout-H043-direct"
+  },
+  {
+    "blind_id": "041be77f45d1ae2257a4",
+    "case": "H032",
+    "slot": "holdout-H032-direct"
+  },
+  {
+    "blind_id": "c00818e978201495ce91",
+    "case": "H032",
+    "slot": "holdout-H032-R10"
+  },
+  {
+    "blind_id": "a361d30df9d9c74ed034",
+    "case": "H040",
+    "slot": "holdout-H040-R10"
+  },
+  {
+    "blind_id": "115ccf5a143b7057fcdf",
+    "case": "H040",
+    "slot": "holdout-H040-direct"
+  },
+  {
+    "blind_id": "8b48170b7aa3f76dae52",
+    "case": "H009",
+    "slot": "holdout-H009-direct"
+  },
+  {
+    "blind_id": "870747152800465078db",
+    "case": "H009",
+    "slot": "holdout-H009-R10"
+  },
+  {
+    "blind_id": "35a105ba580312b2e980",
+    "case": "H044",
+    "slot": "holdout-H044-direct"
+  },
+  {
+    "blind_id": "042fe2cebbe474826c5f",
+    "case": "H044",
+    "slot": "holdout-H044-R10"
+  },
+  {
+    "blind_id": "57205506ff5542adaa26",
+    "case": "H021",
+    "slot": "holdout-H021-direct"
+  },
+  {
+    "blind_id": "630bb089aa1167489f9d",
+    "case": "H021",
+    "slot": "holdout-H021-R10"
+  },
+  {
+    "blind_id": "b67259a5c2014b57ee37",
+    "case": "H006",
+    "slot": "holdout-H006-direct"
+  },
+  {
+    "blind_id": "093c72aded01d385b34a",
+    "case": "H006",
+    "slot": "holdout-H006-R10"
+  },
+  {
+    "blind_id": "9e08ad0347783c8fffd3",
+    "case": "H031",
+    "slot": "holdout-H031-direct"
+  },
+  {
+    "blind_id": "fee6a1864bb83a3f3df3",
+    "case": "H031",
+    "slot": "holdout-H031-R10"
+  },
+  {
+    "blind_id": "abc7f53478bbe1645b8b",
+    "case": "H007",
+    "slot": "holdout-H007-R10"
+  },
+  {
+    "blind_id": "f24cd8d84e92b5bd4d5f",
+    "case": "H007",
+    "slot": "holdout-H007-direct"
+  },
+  {
+    "blind_id": "29e0e8de45c2bbc5229c",
+    "case": "H048",
+    "slot": "holdout-H048-R10"
+  },
+  {
+    "blind_id": "29821eedd69d1182285f",
+    "case": "H048",
+    "slot": "holdout-H048-direct"
+  },
+  {
+    "blind_id": "aa4c517b47299775b273",
+    "case": "H037",
+    "slot": "holdout-H037-R10"
+  },
+  {
+    "blind_id": "eacdf795f1f96952e6ad",
+    "case": "H037",
+    "slot": "holdout-H037-direct"
+  },
+  {
+    "blind_id": "aa7198394f87f90af452",
+    "case": "H011",
+    "slot": "holdout-H011-R10"
+  },
+  {
+    "blind_id": "af735daaa505c747b985",
+    "case": "H011",
+    "slot": "holdout-H011-direct"
+  },
+  {
+    "blind_id": "0fcc64b52ca14c4f8b1e",
+    "case": "H008",
+    "slot": "holdout-H008-R10"
+  },
+  {
+    "blind_id": "072844948173b6f12b72",
+    "case": "H008",
+    "slot": "holdout-H008-direct"
+  },
+  {
+    "blind_id": "082740ab6f1e91e7343e",
+    "case": "H014",
+    "slot": "holdout-H014-R10"
+  },
+  {
+    "blind_id": "c8b2a635a4cfd7392180",
+    "case": "H014",
+    "slot": "holdout-H014-direct"
+  },
+  {
+    "blind_id": "c3915dbcda4944b55cf3",
+    "case": "H029",
+    "slot": "holdout-H029-direct"
+  },
+  {
+    "blind_id": "2ee581828be94e190e6a",
+    "case": "H029",
+    "slot": "holdout-H029-R10"
+  },
+  {
+    "blind_id": "5ec5b9b26f51f6ed8cd0",
+    "case": "H017",
+    "slot": "holdout-H017-R10"
+  },
+  {
+    "blind_id": "52cd045d38bd3bae8c31",
+    "case": "H017",
+    "slot": "holdout-H017-direct"
+  },
+  {
+    "blind_id": "b3c8ed15b890f4553854",
+    "case": "H022",
+    "slot": "holdout-H022-direct"
+  },
+  {
+    "blind_id": "90ebf95f4554f8d23be1",
+    "case": "H022",
+    "slot": "holdout-H022-R10"
+  },
+  {
+    "blind_id": "3a0417a133fce9d767a5",
+    "case": "H020",
+    "slot": "holdout-H020-direct"
+  },
+  {
+    "blind_id": "58ccc4f001eb6ba10ea9",
+    "case": "H020",
+    "slot": "holdout-H020-R10"
+  },
+  {
+    "blind_id": "ea0c0c0202d543a9cbf3",
+    "case": "H038",
+    "slot": "holdout-H038-R10"
+  },
+  {
+    "blind_id": "0935e742574115dcf30d",
+    "case": "H038",
+    "slot": "holdout-H038-direct"
+  },
+  {
+    "blind_id": "76b014d04ca492675d24",
+    "case": "H030",
+    "slot": "holdout-H030-R10"
+  },
+  {
+    "blind_id": "d6d848378384af029860",
+    "case": "H030",
+    "slot": "holdout-H030-direct"
+  },
+  {
+    "blind_id": "5b3efbbf281253b6bf34",
+    "case": "H035",
+    "slot": "holdout-H035-R10"
+  },
+  {
+    "blind_id": "5e705a823947fe8937a0",
+    "case": "H035",
+    "slot": "holdout-H035-direct"
+  },
+  {
+    "blind_id": "4c9121e7db444a690e23",
+    "case": "H003",
+    "slot": "holdout-H003-direct"
+  },
+  {
+    "blind_id": "cccd6df8b3bf48a58233",
+    "case": "H003",
+    "slot": "holdout-H003-R10"
+  },
+  {
+    "blind_id": "dea80fd75ebca2edd0e1",
+    "case": "H033",
+    "slot": "holdout-H033-direct"
+  },
+  {
+    "blind_id": "af4140550a570b8c5f31",
+    "case": "H033",
+    "slot": "holdout-H033-R10"
+  },
+  {
+    "blind_id": "8a01b0cf7f817e34a5a7",
+    "case": "H013",
+    "slot": "holdout-H013-direct"
+  },
+  {
+    "blind_id": "5840351e1f384954c18d",
+    "case": "H013",
+    "slot": "holdout-H013-R10"
+  },
+  {
+    "blind_id": "96512eb8df1c9a581c83",
+    "case": "H002",
+    "slot": "holdout-H002-R10"
+  },
+  {
+    "blind_id": "b2f268903e495dcd1817",
+    "case": "H002",
+    "slot": "holdout-H002-direct"
+  },
+  {
+    "blind_id": "dae13d566c646b0f4ed2",
+    "case": "H004",
+    "slot": "holdout-H004-direct"
+  },
+  {
+    "blind_id": "562312a0311a9c541e53",
+    "case": "H004",
+    "slot": "holdout-H004-R10"
+  },
+  {
+    "blind_id": "764c3892ad8ed4e511aa",
+    "case": "H039",
+    "slot": "holdout-H039-R10"
+  },
+  {
+    "blind_id": "c858ce1ac3e666b3500f",
+    "case": "H039",
+    "slot": "holdout-H039-direct"
+  },
+  {
+    "blind_id": "453b50d52ed5fd6a09fa",
+    "case": "H041",
+    "slot": "holdout-H041-R10"
+  },
+  {
+    "blind_id": "2e1c0b3ea67d6cd6e718",
+    "case": "H041",
+    "slot": "holdout-H041-direct"
+  }
+]

@@ -1,4 +1,4 @@
-import { requestUrl } from "obsidian";
+import { privateRequest, PrivateTransportUnavailable } from "../privateRequest";
 import type { RequestUrlParam, RequestUrlResponse } from "obsidian";
 import {
   COMPANION_PROTOCOL_HEADER,
@@ -20,7 +20,7 @@ import { CompanionClientError } from "./errors";
 export { CompanionClientError } from "./errors";
 export type { CompanionClientErrorCode } from "./errors";
 
-export type CompanionRequest = (request: RequestUrlParam | string) => Promise<RequestUrlResponse>;
+export type CompanionRequest = (request: RequestUrlParam, signal?: AbortSignal) => Promise<Pick<RequestUrlResponse, "status" | "text">>;
 
 function errorCode(status: number, body: unknown): CompanionClientErrorCode {
   const code = body && typeof body === "object" && "error" in body &&
@@ -39,7 +39,7 @@ export class CompanionClient {
 
   constructor(
     private readonly settings: CompanionSettings,
-    private readonly performRequest: CompanionRequest = requestUrl,
+    private readonly performRequest: CompanionRequest = privateRequest,
   ) {
     this.baseUrl = validateCompanionSettings(settings);
   }
@@ -102,7 +102,8 @@ export class CompanionClient {
       abortListener = () => reject(new CompanionClientError("ABORTED"));
       signal?.addEventListener("abort", abortListener, { once: true });
     });
-    let response: RequestUrlResponse;
+    const controller = new AbortController();
+    let response: Pick<RequestUrlResponse, "status" | "text">;
     try {
       const request = this.performRequest({
         url: `${this.baseUrl}${path}`,
@@ -114,11 +115,13 @@ export class CompanionClient {
         },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
         throw: false,
-      }).catch(() => {
+      }, controller.signal).catch((error: unknown) => {
+        if (error instanceof PrivateTransportUnavailable) throw error;
         throw new CompanionClientError("UNREACHABLE");
       });
       response = await Promise.race([request, timeout, aborted]);
     } finally {
+      controller.abort();
       window.clearTimeout(timer);
       if (abortListener) signal?.removeEventListener("abort", abortListener);
     }

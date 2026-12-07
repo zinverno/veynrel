@@ -1,0 +1,88 @@
+{
+  "versions": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.4.0"
+  },
+  "assets": {
+    "main.js": "47645b92e6a22abac2e63e4097bbfeebcb2030a78399bfd7aec67603882c3b86",
+    "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+    "manifest.json": "9f9cb4e095ecc9f0cb67bf62ebf0539cfe57795744b846a3dfe90a12fc713bc3"
+  },
+  "checks": [
+    "Native frame applies only to the disposable host",
+    "Pagination changes the window and remains bounded",
+    "Original binary attachment byte-identical; requests limited to synthetic loopback",
+    "All Markdown byte-identical"
+  ],
+  "inventory": {
+    "ms": 337.30000000447035,
+    "rows": 5000,
+    "folder": "00_Входящие",
+    "reads": 1,
+    "writes": 0,
+    "enumerations": 0
+  },
+  "scale": {
+    "warmMissing": 0,
+    "ms": 262.19999999552965,
+    "reads": 0,
+    "heap": 17393332,
+    "visible": 32,
+    "dom": 311,
+    "gap": 22.599999994039536,
+    "rows": 5000,
+    "coldMs": 197.89999999850988,
+    "unknown": 4986,
+    "prepareAndCancelMs": 40,
+    "selectedReads": 6,
+    "organization": {
+      "ms": 61.19999999552965,
+      "selectedBodyReads": 9
+    },
+    "samples": [
+      {
+        "refreshMs": 200.5,
+        "renderMs": 16,
+        "rows": 32,
+        "reads": 0,
+        "heapChange": -9761305
+      },
+      {
+        "refreshMs": 206.20000000298023,
+        "renderMs": 15.600000001490116,
+        "rows": 32,
+        "reads": 0,
+        "heapChange": 16749373
+      },
+      {
+        "refreshMs": 204.89999999850988,
+        "renderMs": 15.200000002980232,
+        "rows": 32,
+        "reads": 0,
+        "heapChange": -9577513
+      },
+      {
+        "refreshMs": 206.10000000149012,
+        "renderMs": 14.599999994039536,
+        "rows": 32,
+        "reads": 0,
+        "heapChange": -9816893
+      },
+      {
+        "refreshMs": 198.20000000298023,
+        "renderMs": 14.699999995529652,
+        "rows": 32,
+        "reads": 0,
+        "heapChange": 16904077
+      }
+    ]
+  },
+  "status": "PASS",
+  "cold": {
+    "reads": 0,
+    "writes": 0,
+    "enumerations": 0
+  }
+}
