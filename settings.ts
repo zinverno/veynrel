@@ -42,7 +42,7 @@ import type { HealthPreferences } from "./health/preferences";
 import { DEFAULT_DECISIONS_SETTINGS } from "./decisions/types";
 import type { DecisionsSettings } from "./decisions/types";
 import { DecisionsError } from "./decisions/openRouterDecisions";
-import { DEFAULT_RERANK_SETTINGS } from "./rerank/types";
+import { DEFAULT_RERANK_SETTINGS, ROUTERAI_RERANK_MODEL } from "./rerank/types";
 import type { RerankSettings } from "./rerank/types";
 import { RerankError } from "./rerank/openRouterRerank";
 import type { OrganizationPreferences } from "./consolidation/organizationProfile";
@@ -474,7 +474,7 @@ export class AIHubSettingTab extends PluginSettingTab {
               await save();
             }));
           }),
-          row(["rerank.triggerMode"], tr("@rerank.settings.triggerMode"), undefined, setting => {
+          { ...row(["rerank.triggerMode"], tr("@rerank.settings.triggerMode"), undefined, setting => {
             setting.addDropdown(dropdown => dropdown
               .addOption("manual", tr("@rerank.settings.manual"))
               .addOption("automatic", tr("@rerank.settings.automatic"))
@@ -483,21 +483,41 @@ export class AIHubSettingTab extends PluginSettingTab {
                 this.rerankSettingsChanged();
                 await save();
               }));
+          }), visible: () => rerank.provider === "openrouter" },
+          row(["rerank.provider"], tr("@rerank.settings.providerTitle"), tr("@rerank.settings.provider"), setting => {
+            setting.addDropdown(dropdown => dropdown
+              .addOption("openrouter", "OpenRouter")
+              .addOption("routerai", "RouterAI")
+              .setValue(rerank.provider).onChange(async value => {
+                if ((value !== "openrouter" && value !== "routerai") || value === rerank.provider) return;
+                rerank.provider = value;
+                rerank.enabled = false;
+                this.rerankSettingsChanged();
+                await save();
+                this.refreshSettings();
+              }));
           }),
-          { keys: [], name: tr("@rerank.settings.providerTitle"), desc: tr("@rerank.settings.provider") },
           row(["rerank.model"], tr("@rerank.settings.model"), tr("@rerank.settings.modelHelp"), setting => {
+            if (rerank.provider === "routerai") {
+              setting.addText(text => text.setValue(ROUTERAI_RERANK_MODEL).setDisabled(true));
+              return;
+            }
             setting.addText(text => text.setPlaceholder(DEFAULT_RERANK_SETTINGS.model).setValue(rerank.model).onChange(async value => {
               rerank.model = value.trim();
               this.rerankSettingsChanged();
               await save();
             }));
           }),
-          row(["rerank.apiKey"], tr("@rerank.settings.key"), tr("@rerank.settings.keyHelp"), setting => {
+          row(["rerank.apiKey", "rerank.routerAiApiKey"], tr("@rerank.settings.key", {
+            provider: rerank.provider === "routerai" ? "RouterAI" : "OpenRouter",
+          }), tr("@rerank.settings.keyHelp"), setting => {
+            const routerAi = rerank.provider === "routerai";
             setting.addText(text => {
               text.inputEl.type = "password";
               text.inputEl.setAttribute("autocomplete", "off");
-              text.setValue(rerank.apiKey).onChange(async value => {
-                rerank.apiKey = value.trim();
+              text.setValue((routerAi ? rerank.routerAiApiKey : rerank.apiKey) ?? "").onChange(async value => {
+                if (routerAi) rerank.routerAiApiKey = value.trim();
+                else rerank.apiKey = value.trim();
                 this.rerankSettingsChanged();
                 await save();
               });

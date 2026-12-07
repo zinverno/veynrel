@@ -260,7 +260,9 @@ export class SemanticSearchModal extends Modal {
       attr: { "data-rerank-action": "refine", "aria-describedby": disclosureId } });
     button.disabled = this.refining || this.original.length < 2;
     button.addEventListener("click", () => { void this.runRefinement(button); });
-    container.createEl("p", { text: tr(this.retry ? "@rerank.manual.retry" : "@rerank.manual.disclosure"),
+    container.createEl("p", { text: tr(this.retry ? "@rerank.manual.retry" : "@rerank.manual.disclosure", {
+      provider: this.session.provider === "routerai" ? "RouterAI" : "OpenRouter",
+    }),
       cls: "setting-item-description", attr: { id: disclosureId } });
     if (this.original.length < 2) {
       container.createEl("p", { text: tr("@rerank.skipped.insufficient"), cls: "setting-item-description" });

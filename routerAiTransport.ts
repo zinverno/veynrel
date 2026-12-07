@@ -10,7 +10,8 @@ export class RouterAiTransportError extends Error {
 /** A string upload can be replayed by the browser after the server read it.
  * A streamed Fetch body has no replay source. Reject engines that stringify it. */
 export function prepareRouterAiPost(url: string, text: string, headers: Record<string, string>, signal?: AbortSignal): Request {
-  if (url !== ROUTERAI_BASE_URL + "/chat/completions" && url !== ROUTERAI_BASE_URL + "/embeddings") {
+  if (url !== ROUTERAI_BASE_URL + "/chat/completions" && url !== ROUTERAI_BASE_URL + "/embeddings" &&
+      url !== ROUTERAI_BASE_URL + "/rerank") {
     throw new RouterAiTransportError("destination");
   }
   if (typeof fetch !== "function") throw new RouterAiTransportError("unsupported");

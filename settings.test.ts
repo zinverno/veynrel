@@ -20,7 +20,7 @@ const exposedKeys = [
   "defaultInsertion", "newNoteFolder", "filenameTemplate", "mocFolder", "atomsLocation", "atomsFolder",
   "deepAudit.batchSize", "deepAudit.maxConcurrent", "deepAudit.delayMs",
   "decisions.enabled", "decisions.model", "decisions.apiKey",
-  "rerank.enabled", "rerank.triggerMode", "rerank.model", "rerank.apiKey",
+  "rerank.enabled", "rerank.triggerMode", "rerank.provider", "rerank.model", "rerank.apiKey", "rerank.routerAiApiKey",
   "semantic.enabled", "semantic.embeddingProvider", "semantic.embeddingModel", "semantic.embeddingBaseUrl",
   "semantic.routerAiApiKey", "semantic.openRouterApiKey", "semantic.openAICompatibleApiKey", "companion.enabled", "companion.endpoint", "companion.token", "companion.timeoutMs",
 ].sort();

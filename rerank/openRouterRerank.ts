@@ -1,6 +1,9 @@
 import { privateRequest, PrivateTransportUnavailable } from "../privateRequest";
+import { postToRouterAi } from "../routerAiTransport";
+import { ROUTERAI_BASE_URL } from "../constants";
+import { parseUniqueJson } from "../utils/parseUniqueJson";
 import type { RequestUrlParam } from "obsidian";
-import { RERANK_LIMITS } from "./types";
+import { rerankCandidateLimit, rerankModel, RERANK_LIMITS, ROUTERAI_RERANK_MODEL } from "./types";
 import type { RerankProvider, RerankScore, RerankSettings } from "./types";
 
 export type RerankErrorCode = "configuration" | "auth" | "credits" | "rate-limit" |
@@ -16,19 +19,27 @@ export class RerankError extends Error {
 
 export type RerankTransport = (request: RequestUrlParam, signal?: AbortSignal) => Promise<{ status: number; text: string }>;
 
+function rerankKey(settings: RerankSettings): string {
+  return (settings.provider === "routerai" ? settings.routerAiApiKey ?? "" : settings.apiKey).trim();
+}
+
 export function rerankConfigured(settings: RerankSettings): boolean {
-  return settings.provider === "openrouter" && /^[A-Za-z0-9._-]+\/[A-Za-z0-9._:/-]+$/.test(settings.model.trim()) &&
-    settings.model.trim().length <= RERANK_LIMITS.modelLength &&
-    /^[\x21-\x7e]+$/.test(settings.apiKey.trim());
+  const model = rerankModel(settings);
+  return (settings.provider === "openrouter" || settings.provider === "routerai") &&
+    /^[A-Za-z0-9._-]+\/[A-Za-z0-9._:/-]+$/.test(model) &&
+    model.length <= RERANK_LIMITS.modelLength && /^[\x21-\x7e]+$/.test(rerankKey(settings));
 }
 
-export function rerankBody(model: string, query: string, documents: readonly string[]): string {
+export function rerankBody(model: string, query: string, documents: readonly string[],
+  provider: RerankSettings["provider"] = "openrouter"): string {
   return JSON.stringify({ model: model.trim(), query, documents, top_n: documents.length,
-    provider: { allow_fallbacks: false } });
+    provider: provider === "routerai" ? { only: ["cohere"], order: ["cohere"], allow_fallbacks: false }
+      : { allow_fallbacks: false } });
 }
 
-export function payloadFits(model: string, query: string, documents: readonly string[]): boolean {
-  return new TextEncoder().encode(rerankBody(model, query, documents)).byteLength <= RERANK_LIMITS.payloadBytes;
+export function payloadFits(model: string, query: string, documents: readonly string[],
+  provider?: RerankSettings["provider"]): boolean {
+  return new TextEncoder().encode(rerankBody(model, query, documents, provider)).byteLength <= RERANK_LIMITS.payloadBytes;
 }
 
 export function validateRerankResponse(payload: unknown, count: number): RerankScore[] {
@@ -47,18 +58,20 @@ export function validateRerankResponse(payload: unknown, count: number): RerankS
   });
 }
 
-export class OpenRouterRerankProvider implements RerankProvider {
+class ApiRerankProvider implements RerankProvider {
   private readonly settings: RerankSettings;
-  constructor(settings: RerankSettings, private readonly transport: RerankTransport = privateRequest) {
+  constructor(settings: RerankSettings, private readonly provider: RerankSettings["provider"],
+    private readonly transport: RerankTransport) {
     this.settings = { ...settings };
   }
 
   async rank(query: string, documents: readonly string[], signal: AbortSignal): Promise<RerankScore[]> {
-    if (!rerankConfigured(this.settings)) throw new RerankError("configuration");
+    if (this.settings.provider !== this.provider || !rerankConfigured(this.settings)) throw new RerankError("configuration");
+    const model = rerankModel(this.settings);
     if (!query.trim() || query.includes("\0") || Array.from(query).length > RERANK_LIMITS.queryCodePoints ||
-      documents.length < 2 || documents.length > RERANK_LIMITS.candidates ||
+      documents.length < 2 || documents.length > rerankCandidateLimit(this.settings) ||
       documents.some(text => !text.trim() || Array.from(text).length > RERANK_LIMITS.fragmentCodePoints) ||
-      !payloadFits(this.settings.model, query, documents)) throw new RerankError("request");
+      !payloadFits(model, query, documents, this.provider)) throw new RerankError("request");
     if (signal.aborted) throw new RerankError("cancelled");
     const controller = new AbortController();
     let timer: number | undefined;
@@ -73,9 +86,10 @@ export class OpenRouterRerankProvider implements RerankProvider {
       // The race retains handlers for late replies; no retries or metadata are added.
       const pending = Promise.resolve().then(() => {
         if (signal.aborted) throw new RerankError("cancelled");
-        return this.transport({ url: "https://openrouter.ai/api/v1/rerank", method: "POST",
-          contentType: "application/json", headers: { Authorization: `Bearer ${this.settings.apiKey.trim()}` },
-          body: rerankBody(this.settings.model, query, documents), throw: false }, controller.signal);
+        const url = this.provider === "routerai" ? ROUTERAI_BASE_URL + "/rerank" : "https://openrouter.ai/api/v1/rerank";
+        return this.transport({ url, method: "POST",
+          contentType: "application/json", headers: { Authorization: `Bearer ${rerankKey(this.settings)}` },
+          body: rerankBody(model, query, documents, this.provider), throw: false }, controller.signal);
       });
       const response = await Promise.race([pending, stopped]);
       if (!response || !Number.isInteger(response.status) || response.status <= 0) throw new RerankError("network");
@@ -84,8 +98,17 @@ export class OpenRouterRerankProvider implements RerankProvider {
         status === 401 || status === 403 ? "auth" : status === 402 ? "credits" :
           status === 429 ? "rate-limit" : status >= 500 ? "server" : "request");
       let payload: unknown;
-      try { payload = JSON.parse(response.text); } catch { throw new RerankError("invalid-response"); }
-      return validateRerankResponse(payload, documents.length);
+      try { payload = this.provider === "routerai" ? parseUniqueJson(response.text) : JSON.parse(response.text); }
+      catch { throw new RerankError("invalid-response"); }
+      const scores = validateRerankResponse(payload, documents.length);
+      if (this.provider === "routerai") {
+        const served = (payload as { model: string }).model;
+        if ((served !== ROUTERAI_RERANK_MODEL && served !== "rerank-v5.0-fast") ||
+            scores.some(score => score.relevanceScore < 0 || score.relevanceScore > 1)) {
+          throw new RerankError("invalid-response");
+        }
+      }
+      return scores;
     } catch (error) {
       if (error instanceof PrivateTransportUnavailable) throw error;
       throw error instanceof RerankError ? error : new RerankError("network");
@@ -97,9 +120,46 @@ export class OpenRouterRerankProvider implements RerankProvider {
   }
 }
 
+export class OpenRouterRerankProvider extends ApiRerankProvider {
+  constructor(settings: RerankSettings, transport: RerankTransport = privateRequest) {
+    super(settings, "openrouter", transport);
+  }
+}
+
+const routerAiRerankPost: RerankTransport = async (request, signal) => {
+  if (typeof request.body !== "string") throw new RerankError("request");
+  const response = await postToRouterAi(request.url, request.body,
+    { ...request.headers, "Content-Type": "application/json" }, signal);
+  if (!response.ok || !response.body) {
+    void response.body?.cancel().catch(() => undefined);
+    return { status: response.status, text: "" };
+  }
+  const reader = response.body.getReader(), decoder = new TextDecoder();
+  let bytes = 0, text = "";
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) return { status: response.status, text: text + decoder.decode() };
+      bytes += value.byteLength;
+      if (bytes > 32 * 1024) {
+        void reader.cancel().catch(() => undefined);
+        throw new RerankError("invalid-response");
+      }
+      text += decoder.decode(value, { stream: true });
+    }
+  } finally {
+    reader.releaseLock();
+  }
+};
+
+export function createRerankProvider(settings: RerankSettings): RerankProvider {
+  return settings.provider === "routerai" ? new ApiRerankProvider(settings, "routerai", routerAiRerankPost)
+    : new OpenRouterRerankProvider(settings);
+}
+
 /** An explicit paid API probe, independent of vault sources and enabled state. */
 export async function testRerankConnection(settings: RerankSettings, signal: AbortSignal,
-  provider: RerankProvider = new OpenRouterRerankProvider(settings)): Promise<void> {
+  provider: RerankProvider = createRerankProvider(settings)): Promise<void> {
   await provider.rank("Which fruit is yellow?",
     ["A banana is yellow.", "A bicycle has two wheels."], signal);
 }

@@ -13,9 +13,9 @@ import { OverlapModal } from "../decisions/overlapModal";
 import { PairReview } from "../consolidation/pairReview";
 import { PairInspectorModal } from "../consolidation/pairInspectorModal";
 import type { RelationshipSession } from "../consolidation/relationshipSession";
-import { OpenRouterRerankProvider, rerankConfigured, testRerankConnection } from "../rerank/openRouterRerank";
+import { createRerankProvider, rerankConfigured, testRerankConnection } from "../rerank/openRouterRerank";
 import { refineCandidates } from "../rerank/refinedSearch";
-import { mergeRerankSettings, RERANK_LIMITS } from "../rerank/types";
+import { mergeRerankSettings, rerankCandidateLimit, RERANK_LIMITS } from "../rerank/types";
 import type { RefinedSearchUpdate, RerankProvider, RerankSettings } from "../rerank/types";
 import { EmbeddingError } from "../embeddings/errors";
 import { INDEXING_EMBEDDING_TIMEOUT_MS } from "../indexing/indexingService";
@@ -349,7 +349,7 @@ export class ObsidianSemanticController {
     this.safeApply = dependencies.safeApply;
     this.relationshipSession = dependencies.relationshipSession;
     this.barrier = dependencies.barrier ?? new AsyncReadWriteBarrier();
-    this.rerankProvider = dependencies.rerankProvider ?? (settings => new OpenRouterRerankProvider(settings));
+    this.rerankProvider = dependencies.rerankProvider ?? createRerankProvider;
     this.decisionsProvider = dependencies.decisionsProvider ?? (settings => new OpenRouterDecisionsProvider(settings));
     this.storeRegistry =
       dependencies.storeRegistry ?? new SemanticStoreRegistry();
@@ -885,7 +885,7 @@ export class ObsidianSemanticController {
       Object.entries(settings).every(([key, value]) => this.plugin.settings.rerank[key as keyof RerankSettings] === value) &&
       (!runtime || (runtime === this.runtimeSlot?.runtime && generation === runtime.getStats().vectorGeneration));
     try {
-      original = await this.searchCandidates(query.trim(), RERANK_LIMITS.candidates, snapshot => {
+      original = await this.searchCandidates(query.trim(), rerankCandidateLimit(settings), snapshot => {
         runtime = snapshot;
         generation = runtime.getStats().vectorGeneration;
       }, request.signal);
@@ -901,7 +901,7 @@ export class ObsidianSemanticController {
         prepare: results => runtime?.prepareRerankCandidates?.(results, current) ?? Promise.resolve([]),
         publish: deliver,
       });
-      if (settings.triggerMode === "automatic") return await refine();
+      if (settings.triggerMode === "automatic" && settings.provider === "openrouter") return await refine();
       const obsolete = (): RefinedSearchUpdate => ({ ...baseline(), stage: "skipped", reason: "obsolete" });
       if (!current()) return obsolete();
       retained = true;
@@ -918,7 +918,7 @@ export class ObsidianSemanticController {
         deliver(update);
       }, { once: true });
       return { ...baseline(), session: {
-        id: ++this.rerankSessionId, configured: rerankConfigured(settings),
+        id: ++this.rerankSessionId, configured: rerankConfigured(settings), provider: settings.provider,
         refine: () => {
           if (!current()) { const update = obsolete(); request.abort(); return Promise.resolve(update); }
           if (completed) return Promise.resolve(completed);
