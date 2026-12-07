@@ -1,15 +1,27 @@
-# Veynrel 2.5.0 · release candidate notes
+# Veynrel changelog
+
+## 2.5.0
+
+- RouterAI support for chat, embeddings and opt-in manual rerank with independent settings and keys.
+- Evidence-checked Inbox classification, editable titles, retained attempt state and route and diff previews for Apply and Undo. DeepSeek V4 Pro 0813 is the measured RouterAI recommendation for Inbox.
+- Inbox list refresh avoids redundant body reads while retaining recovery and freshness checks.
+- Generated Recall cards open a preview before insertion. Recall schedules and authored MOC remain protected. Comparison views preserve already-read sources through vault events.
+- Cohere Rerank 5 Fast is the measured RouterAI rerank recommendation. Existing provider selections and the OpenRouter integration are retained.
+
+[Release notes in English and Russian](../docs/releases/2.5.0.md) · [Final matrix and owner exceptions](r15/MATRIX.md)
+
+## Candidate history
 
 [R11 acceptance matrix](MATRIX.md) · [R10 historical acceptance](https://github.com/zinverno/veynrel/blob/e9a4d12cb89dba19bd48a3ce3b0386e3d19293f4/docs/r10-acceptance.md)
 
-## English
+## R10 candidate · English
 
 - Choose RouterAI in the existing language-model settings. Search the current text-model catalog or enter the exact model ID. Embeddings have their own provider, model and key.
 - Review incoming materials using the vault's confirmed rules. Choose fields locally or inspect the model's evidence, review the exact file changes, confirm Apply and inspect the operation in history. Undo opens its own preview.
 - Classification keeps exact valid UTF-16 ranges. An incorrect numeric range can be recovered when the quotation occurs exactly once in the current text. Review the type, project and title before applying.
 - Existing configurations retain their provider. A changed embedding space requires explicit rebuilding. The historical R10 live panel stopped after 11 complete answers. The release thresholds remain unmet. [Benchmark](https://github.com/zinverno/veynrel/blob/e9a4d12cb89dba19bd48a3ce3b0386e3d19293f4/docs/r10-classification-benchmark.md)
 
-## Русский
+## R10 candidate · Русский
 
 - В настройках языковой модели появился RouterAI. Найдите модель в актуальном каталоге или введите точный ID. Для эмбеддингов отдельно задаются провайдер, модель и ключ.
 - Разбирайте входящие по подтверждённым правилам хранилища. Заполните поля вручную или проверьте цитаты модели, изучите точные изменения и подтвердите применение. В истории доступен предпросмотр отмены.

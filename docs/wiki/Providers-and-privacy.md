@@ -1,10 +1,18 @@
 # Providers and privacy
 
-> **2.5.0 candidate branch.** Check the [published releases](https://github.com/zinverno/veynrel/releases/latest) for the stable download. The [2.3.1 guide](https://github.com/zinverno/veynrel/tree/2.3.1/docs/wiki) covers the earlier interface.
+For Veynrel 2.5.0. [Published downloads](https://github.com/zinverno/veynrel/releases/latest) · [2.3.1 guide](https://github.com/zinverno/veynrel/tree/2.3.1/docs/wiki)
 
 ## RouterAI
 
-Select RouterAI in the language-model settings and use your own ordinary API key. Model discovery reads the public catalog without credentials. Search results require text input and the selected output capability. You can also paste an exact model ID. Connection testing sends a small billable chat message. Separate embedding settings accept a different RouterAI key and filter the catalog to embedding outputs. The embedding test sends a probe. If automatic RouterAI indexing fails, synchronization pauses until you confirm another index update. The base URL is fixed at `https://routerai.ru/api/v1`. Stored keys are local plaintext. [Official guide](https://routerai.ru/docs/guides) · [Model catalog](https://routerai.ru/models)
+Open **Settings → Veynrel**. Each feature has its own provider and key. Use a RouterAI API key in the fields for the features you enable.
+
+1. In **Language model**, choose **RouterAI**, enter the key and paste a model ID or use **Search model catalog**. The initial text-model preset is `openai/gpt-4o-mini`. For Inbox classification, use the measured recommendation `deepseek/deepseek-v4-pro-0813`. **Test connection** sends a short chat request.
+2. In **Semantic search**, choose **RouterAI** as the embedding provider, enter the embedding key and select an embedding model. `openai/text-embedding-3-small` is one configuration example. The embedding test sends a probe. Explicitly build the first index. When the embedding provider or model changes, rebuild the index for the new configuration.
+3. In the advanced **Semantic search** settings, switch **Rerank provider** to **RouterAI**, enter the rerank key and enable **Search refinement / Rerank**. Changing the provider switches refinement off until you enable it. RouterAI uses `cohere/rerank-5-fast`. Click **Refine** on a search result to send the query and up to ten eligible excerpts. On failure, the original order remains available. OpenRouter is still selectable with its own settings.
+
+Veynrel uses the fixed base URL `https://routerai.ru/api/v1` for RouterAI. The three endpoints are `/chat/completions`, `/embeddings` and `/rerank`. Catalog discovery fetches public model metadata without credentials or note contents. Requests for chat, embeddings and rerank can incur charges, including an in-flight request whose response was lost or canceled. Provider selections and keys persist in local plugin settings. Keys are stored in plaintext in `data.json`; exclude this file from shared ZIPs, bug reports and repository commits. [RouterAI guide](https://routerai.ru/docs/guides) · [Catalog](https://routerai.ru/models) · [RouterAI rerank](https://routerai.ru/pages/reranking)
+
+**По-русски.** Откройте **Настройки → Veynrel**. Для языковой модели выберите RouterAI, введите ключ и ID модели. Для эмбеддингов выберите RouterAI отдельно в разделе семантического поиска, задайте ключ и модель и запустите построение индекса. Для уточнения выберите RouterAI в расширенных настройках семантического поиска, заполните отдельный ключ, включите уточнение и нажмите соответствующую кнопку в результатах. Настройки уже подключённых провайдеров сохраняются. Проверки соединений могут расходовать средства. Храните `data.json` вместе с закрытой резервной копией хранилища.
 
 In Inbox, inspect the disclosed source, catalog, instructions and any selected excerpts before sending. The result can suggest a type and project. Only confirmed vault rules determine the destination. If a response abstains, fails validation or does not justify the suggestion, choose the fields manually, inspect the diff and confirm. A timeout can leave the billed outcome unknown. A new classification request requires fresh consent. Apply, history and Undo work locally.
 
@@ -12,6 +20,7 @@ In Inbox, inspect the disclosed source, catalog, instructions and any selected e
 | --- | --- |
 | Local Health, topology, Recall, existing-index views | No LLM request for these operations |
 | Semantic index and text search | Note chunks or query to the selected embedding endpoint; Ollama may be local |
+| RouterAI search refinement | Search query and up to ten eligible excerpts after you click Refine |
 | Style, Recall generation, pair analysis and other generative tools | Disclosed selected inputs and instructions to the configured model endpoint |
 | 2.3.1 only: diagram capability discovery | Model/endpoint metadata request to public OpenRouter; no note body or authorization in discovery |
 | 2.3.1 only: diagram generation | Selected source and structured request after consent |
@@ -26,9 +35,9 @@ Settings and operation journals are local plaintext, not encrypted storage. Jour
 
 [Studio](Studio-recipes.md) · [Recovery](Safety-history-and-recovery.md) · [Security policy](../../SECURITY.md)
 
-### R11 transport and recovery
+### Transport and recovery
 
-RouterAI chat, streaming and embeddings use the official endpoint and an upload that the browser cannot replay. Unsupported upload engines stop before dispatch. Catalog discovery is a separate, explicit action. Desktop connections to the other configured models, Decisions, rerank and Companion use direct buffered HTTP or HTTPS with redirects disabled. HTTPS verifies the certificate. Desktop HTTP/1 services such as local Ollama remain supported. Corporate proxies and physical mobile deployments require separate verification. The mobile protected upload path requires compatible web streaming, HTTP/2 or higher, and CORS.
+RouterAI chat, embeddings and rerank use the official endpoint and an upload that the browser cannot replay. Unsupported upload engines stop before dispatch. Catalog discovery is a separate, explicit action. Desktop connections to the other configured models, Decisions, OpenRouter rerank and Companion use direct buffered HTTP or HTTPS with redirects disabled. HTTPS verifies the certificate. Desktop HTTP/1 services such as local Ollama remain supported. Corporate proxies and physical mobile deployments require separate verification. The mobile protected upload path requires compatible web streaming, HTTP/2 or higher, and CORS.
 
 If a provider fails during a vault embedding update, confirm an update before resuming the pending work. A lost response can still incur a charge. Consult the attempt state and your provider account before sending a new request. [R11 transport evidence](../../delivery/verification/provider-errors)
 

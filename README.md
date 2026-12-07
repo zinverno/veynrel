@@ -8,9 +8,9 @@ Veynrel is an Obsidian plugin for local vault checks, semantic search and explor
 
 [**Install in Obsidian**](#install) · [Get started](#get-started) · [Explore the tools](#what-you-can-do) · [Privacy](#privacy-and-control) · [Releases](https://github.com/zinverno/veynrel/releases) · [Report an issue](https://github.com/zinverno/veynrel/issues)
 
-The R11 review build still identifies as 2.4.0. In Inbox you can edit a proposed title with the keyboard before confirming its destination. If a cloud classification times out, check the attempt in Inbox before deciding whether to send another request. Local Recall reviews and manual Inbox organization work offline. [Review notes](docs/releases/2.5.0.md) · [R11 acceptance](delivery/MATRIX.md)
+Veynrel 2.5.0 adds RouterAI for language models, embeddings and optional search refinement. Inbox keeps vault changes behind a route and diff preview. Recall shows generated cards before insertion. [Release notes and benchmarks](docs/releases/2.5.0.md)
 
-В сборке R11 идентификатор версии остаётся 2.4.0. Во входящих можно отредактировать предложенный заголовок с клавиатуры до подтверждения пути. Если облачный запрос прервался, проверьте состояние попытки во входящих перед новой отправкой. Ручная организация и повторение карточек работают локально. [Примечания к сборке](docs/releases/2.5.0.md) · [Матрица R11](delivery/MATRIX.md)
+В Veynrel 2.5.0 RouterAI поддерживается для языковых моделей, эмбеддингов и ручного уточнения поиска. Во входящих можно проверить маршрут и изменения перед применением, а в Recall — просмотреть сгенерированные карточки до вставки. [Заметки к выпуску и результаты испытаний](docs/releases/2.5.0.md#русский)
 
 ## At a glance
 
@@ -56,7 +56,13 @@ The ring-shaped **Tools** selector shows an explanation before opening an operat
 
 ### Connect RouterAI
 
-In **Settings → Veynrel → Language model**, choose **RouterAI**, enter your own API key and choose **Search model catalog** or enter the exact ID. The initial text model is `openai/gpt-4o-mini`. Connection testing sends a short billable message. To use RouterAI for semantic search, select it separately in the embeddings settings and supply the embedding key and model. Catalog discovery sends no note content. RouterAI generation and embeddings require streamed uploads and HTTP/2 or higher. [Configuration and privacy](docs/wiki/Providers-and-privacy.md)
+In **Settings → Veynrel**, RouterAI can be configured independently for three features.
+
+- **Language model**. Choose RouterAI and enter your key. For Inbox classification, the measured recommendation is `deepseek/deepseek-v4-pro-0813`.
+- **Semantic search → Embeddings**. Choose RouterAI, enter an embedding key and select an embedding model, for example `openai/text-embedding-3-small`. Build or rebuild the index explicitly.
+- **Semantic search → Search refinement / Rerank**. Choose RouterAI, enter the separate rerank key, enable refinement and click **Refine** on a search result. RouterAI uses `cohere/rerank-5-fast`.
+
+Existing provider settings are preserved on upgrade. Connection tests can incur a charge. [Configuration and privacy](docs/wiki/Providers-and-privacy.md)
 
 ### Recall without AI
 
@@ -82,7 +88,7 @@ Then open **Recall** from Overview to practice. The generated-card workflow is o
 
 ## Install
 
-This branch prepares 2.5.0. Read the [release notes in English and Russian](docs/releases/2.5.0.md). Check the [published releases](https://github.com/zinverno/veynrel/releases/latest) for the version currently distributed.
+Use the [latest published release](https://github.com/zinverno/veynrel/releases/latest) to install or update. See the [2.5.0 release notes](docs/releases/2.5.0.md) and [changelog](delivery/CHANGELOG.md).
 
 ### Obsidian Community directory
 
@@ -90,7 +96,7 @@ In Obsidian, open **Settings → Community plugins → Browse**, search for **Ve
 
 ### Manual installation
 
-Download `main.js`, `manifest.json` and `styles.css` **from the same GitHub release**. Place them in the existing plugin directory:
+Download the installation ZIP or the three matching runtime assets from the same GitHub release. Compare their SHA-256 hashes with `SHA256SUMS`. Place `main.js`, `manifest.json` and `styles.css` in the existing plugin directory while Obsidian is closed.
 
 ```text
 <your-vault>/.obsidian/plugins/ai-knowledge-hub/
@@ -114,6 +120,6 @@ Found a broken link, unexpected AI behavior or a difficult workflow? [Open a Git
 
 ## R08 · Workflow instructions (development)
 
-In the development build, open **Tools → Instructions** to edit a workflow, compare it with its built-in instruction, preview System and User messages locally, or link a saved Markdown file. The public release is 2.4.0.
+In the development build, open **Tools → Instructions** to edit a workflow, compare it with its built-in instruction, preview System and User messages locally, or link a saved Markdown file. See the release notes for the current entry points.
 
 [Workflow coverage](docs/product-ux/prompts/workflows.md) · [Mobbin research](docs/product-ux/prompts/mobbin-research.md)
