@@ -51,9 +51,9 @@
 
 ### Надёжность отправки
 
-У официального RouterAI чат, потоковый ответ и embeddings используют тело запроса, которое браузер не может автоматически отправить снова после разрыва. Перенаправление прерывает операцию. Для повторной отправки после неизвестного исхода требуется отдельное решение пользователя. При полной индексации Veynrel больше не повторяет пакет embeddings автоматически после 429 или 5xx для любого выбранного провайдера.
+Для чата, потоковых ответов и эмбеддингов через RouterAI Veynrel использует потоковое тело запроса, которое браузер не может автоматически отправить снова после разрыва. Перенаправление прерывает операцию. Для повторной отправки после неизвестного исхода требуется отдельное решение пользователя. При полной индексации Veynrel больше не повторяет пакет embeddings автоматически после 429 или 5xx для любого выбранного провайдера.
 
-RouterAI chat, streaming and embeddings use a one-shot request body and reject redirects. An indeterminate operation needs a separate user decision. Vault indexing leaves a failed batch for an explicit new action across all supported embedding providers.
+Veynrel uses a one-shot request body for RouterAI chat, streaming and embeddings and rejects redirects. An indeterminate operation needs a separate user decision. Vault indexing leaves a failed batch for an explicit new action across all supported embedding providers.
 
 Фоновая очередь индекса сохраняет изменившиеся файлы после ошибки embedding-провайдера. Новая заметка сама по себе больше не возобновляет отправку неудавшегося пакета. Для продолжения подтвердите обновление индекса.
 
