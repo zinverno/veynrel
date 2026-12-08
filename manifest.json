@@ -1,7 +1,7 @@
 {
 	"id": "ai-knowledge-hub",
 	"name": "Veynrel",
-	"version": "2.5.0",
+	"version": "2.5.1",
 	"minAppVersion": "1.13.7",
 	"description": "Review vault health, search notes by meaning, explore connections, and practise spaced repetition.",
 	"author": "Zinvernix",

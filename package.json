@@ -1,6 +1,6 @@
 {
   "name": "obsidian-ai-hub",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "description": "Review vault health and connections, transform notes with recipes, and practise spaced repetition.",
   "main": "main.js",
   "scripts": {

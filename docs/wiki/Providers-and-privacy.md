@@ -37,7 +37,11 @@ Settings and operation journals are local plaintext, not encrypted storage. Jour
 
 ### Transport and recovery
 
-RouterAI chat, embeddings and rerank use the official endpoint and an upload that the browser cannot replay. Unsupported upload engines stop before dispatch. Catalog discovery is a separate, explicit action. Desktop connections to the other configured models, Decisions, OpenRouter rerank and Companion use direct buffered HTTP or HTTPS with redirects disabled. HTTPS verifies the certificate. Desktop HTTP/1 services such as local Ollama remain supported. Corporate proxies and physical mobile deployments require separate verification. The mobile protected upload path requires compatible web streaming, HTTP/2 or higher, and CORS.
+Veynrel uses streamed request bodies when connecting to RouterAI to prevent implicit browser retries. This transport implementation requires compatible streaming upload support, HTTP/2 or later, and appropriate CORS permissions. Some mobile environments and corporate proxies may not support Veynrel's current transport. This is a limitation of the plugin's implementation, not of the RouterAI API, which also accepts standard HTTPS requests.
+
+Veynrel использует потоковую передачу тела запроса при обращении к RouterAI для предотвращения неявной повторной отправки запросов браузером. Этот способ передачи требует совместимой поддержки потоковой отправки, HTTP/2 или выше и соответствующих разрешений CORS. На некоторых мобильных устройствах и за корпоративными прокси данный транспорт Veynrel может быть недоступен. Это ограничение текущей реализации плагина, а не API RouterAI, который также принимает обычные HTTPS-запросы.
+
+Veynrel stops before dispatch if the web engine lacks streamed upload support. Catalog discovery is a separate, explicit action. Desktop connections to the other configured models, Decisions, OpenRouter rerank and Companion use direct buffered HTTP or HTTPS with redirects disabled. HTTPS verifies the certificate. Desktop HTTP/1 services such as local Ollama remain supported. Corporate proxies and physical mobile deployments require separate verification. The mobile protected upload path requires compatible web streaming, HTTP/2 or higher, and CORS.
 
 If a provider fails during a vault embedding update, confirm an update before resuming the pending work. A lost response can still incur a charge. Consult the attempt state and your provider account before sending a new request. [R11 transport evidence](../../delivery/verification/provider-errors)
 
