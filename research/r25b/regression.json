@@ -1,0 +1,64 @@
+{
+  "series": "112cba387d5fd946a680394561e4ec607ad22f4351c3fbc332718c29fb65192f",
+  "verifiedLogs": {
+    "lab": {
+      "exitCode": 0,
+      "logSHA256": "f9fd4f8650237b40deee9d1064a6bd924ff32c2e67ad9fe7e7b67746b1c67332",
+      "observed": "Ran 11 tests"
+    },
+    "isolation": {
+      "exitCode": 0,
+      "logSHA256": "7331568845812de3383e52770db6a71d8cd226ebcc09b5b46d1bb42e1fd9e756",
+      "observed": "pass 2"
+    },
+    "full": {
+      "exitCode": 0,
+      "logSHA256": "ef04f2dae5c43e92c5420094f69a1673108c6962e5095e4d825e878466be0799",
+      "observed": "5949 passed (5949)"
+    },
+    "recall-mut": {
+      "exitCode": 0,
+      "logSHA256": "cf4600f81adcb307921aa14c259b3b5694ccf89332bc0c9733aafe7690561a4f",
+      "observed": "11/11 Recall mutations killed"
+    },
+    "proposals-mut": {
+      "exitCode": 0,
+      "logSHA256": "7d3dfc1051dff3ac7a1f0a59a33ef03ee773c4ba0eee95f500ee4922043cf1ed",
+      "observed": "5/5 Stage 11 mutations killed"
+    },
+    "org-mut": {
+      "exitCode": 0,
+      "logSHA256": "6e6a4476f96af8b352ce20730e685a9c3e207897bda7e0d292e836079dd00552",
+      "observed": "5/5 organization mutations killed"
+    },
+    "full-lint": {
+      "exitCode": 0,
+      "logSHA256": "67a9c412b8b2b871b831c36be5e282679b6ab13ea70f2455f26c80612d0078e3",
+      "observed": "0 errors, 6 warnings"
+    }
+  },
+  "testFiles": 247,
+  "installerRuntime": "ca01e116d86d33df5c71e403e3f7d3b4251dfed774e06b2a60e160a2d26411f7",
+  "launcherSHA256": "54268b9d2155f7af6481f9be4a63e53d03fdee27063a9a53ec0541b6f34694db",
+  "journeySHA256": "18a3380fdbacefe18883c89bf191dc9a0586635cc339d021019b39455741a789",
+  "reviewedWarnings": "Six pre-existing fetch advisories. No changed rule or warning budget.",
+  "firstCloudTrial": "Initial seed order and early boundary test failures archived. See R25_PROGRESS.md.",
+  "nativeCounts": {
+    "fresh2": 64,
+    "minimal": 65,
+    "r24-10000": 4,
+    "r24-100000": 4,
+    "r24-50000": 4,
+    "r24-workshop": 27,
+    "r25b-cloud-video": 12,
+    "r25b-cloud": 11,
+    "resume-batch-full": 9,
+    "semantic-floating-radial": 68,
+    "semantic-floating-recall-pair": 7,
+    "semantic-floating-recall-safety": 14,
+    "upgrade-redesign": 5,
+    "upgrade-stable": 5
+  },
+  "paidInsideObsidian": 0,
+  "filesChangedAfterFreeze": "Local list buffer only. Runtime hashes checked against the freeze."
+}
