@@ -1,0 +1,306 @@
+{
+  "head": "b83ef7d92a61ead4e36ba38d7289f872145d2513",
+  "fingerprint": {
+    "runtime": "b9a030836cbd99d9d81a67abc2ff08b406fdf55d34b469a5b911850925c839ce",
+    "runner": "1aa44c1dd65f345cf6fb3f2da27ff1426ebcc76e91148aaf37dd633e92a49941",
+    "dev": "2d8730f925d1be1b1bae31581d53a501883099730278e8788d5e1287c0ccdbea",
+    "protocol": "597a0062eb24facdabfcf9592dc0ea0a219cb01691147a18e466bd2dfc76362f"
+  },
+  "blind": false,
+  "cards": 1128,
+  "admitted": 1128,
+  "pairs": 64,
+  "candidates": {
+    "unique": 432,
+    "maxDirected": 12,
+    "unjudged": {
+      "duplicate": 0,
+      "conflict": 0,
+      "related": 36,
+      "unrelated": 338
+    },
+    "ms": 392.585686,
+    "recall": {
+      "duplicate": {
+        "k": 16,
+        "n": 16,
+        "value": 1,
+        "ci95": [
+          0.8063923170025951,
+          1
+        ]
+      },
+      "conflict": {
+        "k": 16,
+        "n": 16,
+        "value": 1,
+        "ci95": [
+          0.8063923170025951,
+          1
+        ]
+      },
+      "related": {
+        "k": 16,
+        "n": 16,
+        "value": 1,
+        "ci95": [
+          0.8063923170025951,
+          1
+        ]
+      },
+      "unrelated": {
+        "k": 10,
+        "n": 16,
+        "value": 0.625,
+        "ci95": [
+          0.38641040376611335,
+          0.8151876754845355
+        ]
+      }
+    }
+  },
+  "provided": {
+    "confusion": {
+      "duplicate": {
+        "duplicate": 15,
+        "conflict": 0,
+        "related": 1,
+        "unrelated": 0,
+        "miss": 0,
+        "invalid": 0
+      },
+      "conflict": {
+        "duplicate": 0,
+        "conflict": 14,
+        "related": 2,
+        "unrelated": 0,
+        "miss": 0,
+        "invalid": 0
+      },
+      "related": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 16,
+        "unrelated": 0,
+        "miss": 0,
+        "invalid": 0
+      },
+      "unrelated": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 2,
+        "unrelated": 14,
+        "miss": 0,
+        "invalid": 0
+      }
+    },
+    "metrics": {
+      "duplicate": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 1,
+        "precision": {
+          "k": 15,
+          "n": 15,
+          "value": 1,
+          "ci95": [
+            0.7961166964035129,
+            1
+          ]
+        },
+        "recall": {
+          "k": 15,
+          "n": 16,
+          "value": 0.9375,
+          "ci95": [
+            0.716712622018518,
+            0.9888806553587528
+          ]
+        },
+        "f1": 0.967741935483871,
+        "pass": true
+      },
+      "conflict": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 2,
+        "precision": {
+          "k": 14,
+          "n": 14,
+          "value": 1,
+          "ci95": [
+            0.7846891945970195,
+            0.9999999999999999
+          ]
+        },
+        "recall": {
+          "k": 14,
+          "n": 16,
+          "value": 0.875,
+          "ci95": [
+            0.6397717251782153,
+            0.9650225125737311
+          ]
+        },
+        "f1": 0.9333333333333333,
+        "pass": true
+      }
+    }
+  },
+  "routed": {
+    "confusion": {
+      "duplicate": {
+        "duplicate": 15,
+        "conflict": 0,
+        "related": 1,
+        "unrelated": 0,
+        "miss": 0,
+        "invalid": 0
+      },
+      "conflict": {
+        "duplicate": 0,
+        "conflict": 14,
+        "related": 2,
+        "unrelated": 0,
+        "miss": 0,
+        "invalid": 0
+      },
+      "related": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 16,
+        "unrelated": 0,
+        "miss": 0,
+        "invalid": 0
+      },
+      "unrelated": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 2,
+        "unrelated": 8,
+        "miss": 6,
+        "invalid": 0
+      }
+    },
+    "metrics": {
+      "duplicate": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 1,
+        "precision": {
+          "k": 15,
+          "n": 15,
+          "value": 1,
+          "ci95": [
+            0.7961166964035129,
+            1
+          ]
+        },
+        "recall": {
+          "k": 15,
+          "n": 16,
+          "value": 0.9375,
+          "ci95": [
+            0.716712622018518,
+            0.9888806553587528
+          ]
+        },
+        "f1": 0.967741935483871,
+        "pass": true
+      },
+      "conflict": {
+        "tp": 14,
+        "fp": 0,
+        "fn": 2,
+        "precision": {
+          "k": 14,
+          "n": 14,
+          "value": 1,
+          "ci95": [
+            0.7846891945970195,
+            0.9999999999999999
+          ]
+        },
+        "recall": {
+          "k": 14,
+          "n": 16,
+          "value": 0.875,
+          "ci95": [
+            0.6397717251782153,
+            0.9650225125737311
+          ]
+        },
+        "f1": 0.9333333333333333,
+        "pass": true
+      }
+    }
+  },
+  "misses": [
+    {
+      "row": 14,
+      "expected": "duplicate",
+      "provided": "related",
+      "routed": "related"
+    },
+    {
+      "row": 26,
+      "expected": "conflict",
+      "provided": "related",
+      "routed": "related"
+    },
+    {
+      "row": 27,
+      "expected": "conflict",
+      "provided": "related",
+      "routed": "related"
+    },
+    {
+      "row": 51,
+      "expected": "unrelated",
+      "provided": "related",
+      "routed": "related"
+    },
+    {
+      "row": 52,
+      "expected": "unrelated",
+      "provided": "unrelated",
+      "routed": "miss"
+    },
+    {
+      "row": 54,
+      "expected": "unrelated",
+      "provided": "unrelated",
+      "routed": "miss"
+    },
+    {
+      "row": 56,
+      "expected": "unrelated",
+      "provided": "unrelated",
+      "routed": "miss"
+    },
+    {
+      "row": 57,
+      "expected": "unrelated",
+      "provided": "unrelated",
+      "routed": "miss"
+    },
+    {
+      "row": 60,
+      "expected": "unrelated",
+      "provided": "related",
+      "routed": "related"
+    },
+    {
+      "row": 62,
+      "expected": "unrelated",
+      "provided": "unrelated",
+      "routed": "miss"
+    },
+    {
+      "row": 64,
+      "expected": "unrelated",
+      "provided": "unrelated",
+      "routed": "miss"
+    }
+  ]
+}
