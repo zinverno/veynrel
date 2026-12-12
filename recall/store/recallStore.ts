@@ -1,5 +1,6 @@
-import { MAX_REVIEW_EVENTS, remaining, emptyMemory, stateHash, type Memory, type ReviewEvent } from "./memory";
-import type { StudyPolicy } from "../scheduler/policy";
+import { MAX_REVIEW_EVENTS, remaining, emptyMemory, stateHash, type Adjustment, type Memory, type ReviewEvent } from "./memory";
+import { RecallJournal, segmented } from "./journal";
+import { copyPolicy, type StudyPolicy } from "../scheduler/policy";
 import { compareStrings, isTimestamp } from "../../health/domain/validation";
 import { stableHash } from "../../utils/stableHash";
 import type { RecallCard, RecallCardCandidate } from "../domain/card";
@@ -9,7 +10,7 @@ import { isRecallCandidate } from "../domain/validation";
 import { throwIfAborted } from "../cancellation";
 import { createInitialSchedule, rateSchedule } from "../scheduler/fsrs6";
 import type { RecallRating, RecallRatingOutcome } from "../scheduler/types";
-import { decodeRecall, RecallEncoder } from "./codec";
+import { decodeRecall, RecallEncoder, serializeRecall } from "./codec";
 import { RecallCapacityError, RECALL_SCHEMA_VERSION, RecallStorageBlockedError, RecallStorageWriteError } from "./types";
 import type { RecallCardsSnapshot, RecallCardFilter, RecallCommitOptions, RecallLoadResult, RecallReconcileRequest,
   RecallReconcileResult, RecallStoragePort } from "./types";
@@ -20,6 +21,8 @@ export class RecallStore {
   private revision = 0;
   getRevision(): number { return this.revision; }
   private snapshot: RecallCardsSnapshot = { version: RECALL_SCHEMA_VERSION, updatedAt: 0, cards: {} };
+  private journal?: RecallJournal;
+  private recoveryBytes?: string;
   private previous: string | null = null;
   private migrationOriginal?: string;
   private loaded?: RecallLoadResult;
@@ -32,8 +35,28 @@ export class RecallStore {
       if (this.loaded) return { ...this.loaded };
       let result: ReturnType<typeof decodeRecall>;
       try {
-        const raw = await this.storage.read(); result = decodeRecall(raw); this.previous = raw;
-        if (result.data && raw !== null && (JSON.parse(raw) as { version: number }).version < RECALL_SCHEMA_VERSION) this.migrationOriginal = raw;
+        const raw = this.previous = await this.storage.read(), io=this.storage.journal;
+        if (io && segmented(raw)) {
+          try {
+            const loaded=await RecallJournal.open(io,raw!);
+            this.journal=loaded.journal;
+            result={status:"loaded",data:loaded.snapshot};
+          } catch { result={status:"invalid"}; }
+        } else {
+          result=decodeRecall(raw);
+          if (result.data && raw !== null && (JSON.parse(raw) as { version: number }).version < RECALL_SCHEMA_VERSION) this.migrationOriginal = raw;
+        }
+        if (io && (result.status==="invalid" || raw===null)) {
+          const saved=await io.block("confirmed");
+          if (saved && saved!==raw) {
+            result={status:"unavailable"};
+            if (segmented(saved)) {
+              const restored=await RecallJournal.open(io,saved);
+              await restored.journal.history(restored.snapshot);
+              this.recoveryBytes=saved;
+            } else if (decodeRecall(saved).data) this.recoveryBytes=saved;
+          }
+        }
       }
       catch { result = { status: "unavailable" }; }
       if (result.data) { this.snapshot = result.data; this.revision++; }
@@ -66,15 +89,75 @@ export class RecallStore {
       (filter.path === undefined || card.path === filter.path)).sort((a, b) => compareStrings(a.id, b.id)).map(copyRecallCard);
   }
 
-  policy() { return { ...(this.snapshot.memory ?? emptyMemory()).policy }; }
+  storageUnits() {return this.journal ? serializeRecall({...this.snapshot,memory:{...this.snapshot.memory!,events:[]}}).length : (this.previous?.length??0);}
+  policy() { return copyPolicy((this.snapshot.memory ?? emptyMemory()).policy); }
+  journalInfo() {
+    return {segmented:!!this.journal, available:!!this.storage.journal && !!this.previous,
+      events:this.journal?.size??this.snapshot.memory?.events.length??0, rollback:this.journal?.rollback?.id,
+      recoverable:!!this.recoveryBytes};
+  }
+
+  restoreConfirmed() {
+    return this.enqueue(async ()=>{
+      if (!this.recoveryBytes || !this.storage.journal) throw Error("No verified recovery");
+      await this.storage.journal.restore(this.previous,this.recoveryBytes);
+      this.recoveryBytes=undefined;
+    });
+  }
+
+  enableJournal(revision:number) {
+    return this.enqueue(async ()=>{
+      this.requireWritable();
+      const io=this.storage.journal;
+      if (!io || this.journal || !this.previous || revision!==this.revision || !this.storage.backupOriginal) throw Error("Cannot migrate");
+      const prepared=await RecallJournal.prepare(io,this.snapshot);
+      const raw=await prepared.journal.bytes();
+      await this.storage.backupOriginal(this.previous,5);
+      try { await io.publish(this.previous,raw); }
+      catch {this.blockWrite();}
+      this.snapshot=prepared.snapshot; this.previous=raw; this.journal=prepared.journal; this.migrationOriginal=undefined;
+      this.revision++;
+    });
+  }
+
+  async fullHistory() {
+    const revision=this.revision, memory=this.memory();
+    const log=this.journal ? await this.journal.history(this.snapshot) : {events:memory.events,adjustments:[]};
+    if (revision!==this.revision) throw Error("History changed");
+    return {memory:{...memory,events:log.events},revision,adjustments:log.adjustments};
+  }
+
+  applyAdjustment(change:Adjustment,revision:number,options:RecallCommitOptions) {
+    const a=structuredClone(change);
+    return this.enqueue(async ()=>{
+      this.requireWritable();
+      if (!this.journal || revision!==this.revision || a.position!==this.journal.size ||
+          (a.reverses && a.reverses!==this.journal.rollback?.id) ||
+          JSON.stringify(a.before)!==JSON.stringify(this.policy())) throw Error("Stale schedule plan");
+      const memory=this.nextMemory(), cards={...this.snapshot.cards};
+      for (const c of a.changes) {
+        const card=cards[c.id];
+        if (card?.state!=="active" || memory.suspended.includes(c.id) || stateHash(card.schedule)!==stateHash(c.before)) throw Error("Changed schedule");
+        cards[c.id]={...card,schedule:{...c.after}};
+      }
+      memory.policy=copyPolicy(a.after);
+      await this.persist({...this.snapshot,cards,memory},options,undefined,a);
+    });
+  }
+
+  previousAdjustment() {return structuredClone(this.journal?.rollback);}
+  lastEvent() {
+    const events=this.snapshot.memory?.events;
+    return events?.length ? structuredClone(events[events.length-1]) : undefined;
+  }
   undoId() {
     const events = this.snapshot.memory?.events;
     const event = events?.[events.length-1];
-    return event?.mode === "review" && this.snapshot.cards[event.card]?.state === "active" ? event.id : undefined;
+    return event?.mode === "review" && this.snapshot.cards[event.card]?.state === "active" && stateHash(this.snapshot.cards[event.card].schedule)===event.after ? event.id : undefined;
   }
   availability(at: number) {
     const saved = this.snapshot.memory ?? emptyMemory();
-    return { ...remaining(saved,at), suspended:new Set(saved.suspended) };
+    return { ...remaining(saved,at,this.journal?.usage), suspended:new Set(saved.suspended) };
   }
   memory(): Memory { return structuredClone(this.snapshot.memory ?? emptyMemory()); }
 
@@ -89,7 +172,7 @@ export class RecallStore {
       this.requireWritable();
       if (revision !== this.revision) throw Error("Recall changed");
       const memory = this.nextMemory();
-      await this.persist({ ...this.snapshot, version: 5, memory: { ...memory, policy: { ...policy }, suspended: [...suspended] } });
+      await this.persist({ ...this.snapshot, version: 5, memory: { ...memory, policy: copyPolicy(policy), suspended: [...suspended] } });
     });
   }
 
@@ -100,12 +183,12 @@ export class RecallStore {
       if (!event || event.mode !== "review" || event.id !== id || !isTimestamp(at) || at < event.at) throw Error("Stale grade");
       const card = this.getCard(event.card);
       if (!card || card.state !== "active" || stateHash(card.schedule) !== event.after) throw Error("Stale card");
-      if (memory.events.length >= MAX_REVIEW_EVENTS) throw new RecallCapacityError();
+      if (!this.journal && memory.events.length >= MAX_REVIEW_EVENTS) throw new RecallCapacityError();
       const inverse: ReviewEvent = { ...event, mode:"undo", reverses:id, id:crypto.randomUUID(), at,
         before:card.schedule, prior:event.after, after:event.prior };
-      memory.events.push(inverse);
+      if (this.journal) memory.events=[inverse]; else memory.events.push(inverse);
       await this.persist({ ...this.snapshot, version: 5, memory, updatedAt: Math.max(at, this.snapshot.updatedAt),
-        cards: { ...this.snapshot.cards, [card.id]: { ...card, schedule:event.before } } }, options);
+        cards: { ...this.snapshot.cards, [card.id]: { ...card, schedule:event.before } } }, options,inverse);
     });
   }
 
@@ -119,13 +202,15 @@ export class RecallStore {
       const memory = this.nextMemory();
       if (memory.suspended.includes(id)) throw Error("Suspended card");
       // Keep one event available for undo. Full legacy logs are always readable and exportable.
-      if (memory.events.length >= MAX_REVIEW_EVENTS - 1) throw new RecallCapacityError();
+      if (!this.journal && memory.events.length >= MAX_REVIEW_EVENTS - 1) throw new RecallCapacityError();
       const outcome = rateSchedule(card.schedule, rating, reviewedAt, memory.policy);
-      memory.events.push({ id:crypto.randomUUID(), card:id, mode:"review", at:reviewedAt, rating, policy:memory.policy,
-        before:card.schedule, prior:stateHash(card.schedule), after:stateHash(outcome.schedule) });
+      const event: ReviewEvent={ id:crypto.randomUUID(), card:id, mode:"review", at:reviewedAt, rating, policy:memory.policy,
+        before:card.schedule, prior:stateHash(card.schedule), after:stateHash(outcome.schedule),
+        ...(options.activeMs!==undefined ? {activeMs:options.activeMs} : {}) };
+      if (this.journal) memory.events=[event]; else memory.events.push(event);
       const next: RecallCardsSnapshot = { ...this.snapshot, version:5, memory, updatedAt: Math.max(this.snapshot.updatedAt, reviewedAt),
         cards: { ...this.snapshot.cards, [id]: { ...card, schedule: { ...outcome.schedule } } } };
-      await this.persist(next, options);
+      await this.persist(next, options,event);
       return outcome;
     });
   }
@@ -208,7 +293,24 @@ export class RecallStore {
     if (!load.writable) throw new RecallStorageBlockedError(load.status);
   }
 
-  private async persist(next: RecallCardsSnapshot, options: RecallCommitOptions = {}): Promise<void> {
+  private blockWrite():never {
+    this.loaded={status:"unavailable",writable:false};
+    throw new RecallStorageWriteError();
+  }
+
+  private async persist(next: RecallCardsSnapshot, options: RecallCommitOptions = {}, event?:ReviewEvent, adjustment?:Adjustment): Promise<void> {
+    if (this.journal) {
+      const current=this.journal;
+      const guard=async()=>{await options.beforeCommit?.(); throwIfAborted(options.signal);};
+      await guard();
+      const advanced=await current.advance(this.snapshot,next,event,adjustment);
+      const raw=await advanced.bytes();
+      await guard();
+      try { await this.storage.journal!.publish(this.previous!,raw,guard); }
+      catch {this.blockWrite();}
+      this.previous=raw; this.snapshot=next; this.journal=advanced; this.revision++;
+      return;
+    }
     const raw = this.encoder.serialize(next);
     await options.beforeCommit?.();
     throwIfAborted(options.signal);

@@ -1,9 +1,10 @@
 import type { DataAdapter } from "obsidian";
 import { isIdentifier, isVaultPath } from "../../health/domain/validation";
-import type { RecallStoragePort } from "./types";
+import type { JournalPort, RecallStoragePort } from "./types";
 import { MAX_RECALL_STORAGE_LENGTH } from "./types";
 
-type RecallAdapter = Pick<DataAdapter, "exists" | "read" | "write" | "mkdir" | "stat">;
+type RecallAdapter = Pick<DataAdapter, "exists" | "read" | "write" | "mkdir" | "stat"> & Partial<Pick<DataAdapter,"process">>;
+const publishers=new WeakMap<RecallAdapter,Promise<void>>();
 
 /** Pass vault.configDir and plugin.manifest.id. No third-party plugin root is consulted. */
 export function recallStorageRoot(configDir: string, pluginId: string): string {
@@ -11,14 +12,74 @@ export function recallStorageRoot(configDir: string, pluginId: string): string {
   return `${configDir}/plugins/${pluginId}/recall`;
 }
 
-/** Single fixed metadata target. The owning RecallStore serializes all operations. */
+/** All writes remain in the plugin-owned Recall directory. */
 export class ObsidianRecallStorage implements RecallStoragePort {
   private readonly root: string;
   private readonly path: string;
+  readonly journal?:JournalPort;
 
   constructor(private readonly adapter: RecallAdapter, configDir: string, pluginId: string) {
     this.root = recallStorageRoot(configDir, pluginId);
     this.path = `${this.root}/cards.json`;
+    if (adapter.process) this.journal={
+      block: key=>this.block(key),
+      saveBlock: async (key,raw)=>{
+        const existing=await this.block(key);
+        if (existing!==null && existing!==raw) throw Error("Damaged immutable page");
+        if (existing===null) await this.persistBlock(key,raw);
+      },
+      publish:(old,raw,guard)=>this.exchange(old,raw,guard),
+      restore:async (old,raw)=>{
+        if (old===null) {
+          if (await this.block("confirmed")!==raw || await this.read()!==null) throw Error("Root reappeared");
+          await this.write(raw,null,undefined,false);
+        } else await this.exchange(old,raw,undefined,true);
+      },
+    };
+  }
+
+  private leaf(key:string) {
+    if (!/^(?:[0-9a-f]{64}|confirmed)$/u.test(key)) throw Error("Invalid Recall block");
+    return this.root+"/log-"+key+".json";
+  }
+
+  private async block(key:string) {
+    const path=this.leaf(key);
+    if (!await this.adapter.exists(path)) return null;
+    const stat=await this.adapter.stat(path);
+    if (!stat || stat.type!=="file" || stat.size>MAX_RECALL_STORAGE_LENGTH*6) throw Error("Invalid Recall block size");
+    return this.adapter.read(path);
+  }
+
+  private async persistBlock(key:string,raw:string) {
+    const path=this.leaf(key);
+    await this.adapter.write(path,raw);
+    if (await this.adapter.read(path)!==raw) throw Error("Unconfirmed journal write");
+  }
+
+  private exchange(old:string,raw:string,guard?:()=>Promise<void>,recover=false) {
+    // All owners using the same vault adapter share the publication lock. process checks bytes
+    // again inside Obsidian's serialized path operation. This is not a distributed sync lock.
+    const action=(publishers.get(this.adapter)??Promise.resolve()).then(async ()=>{
+      if (await this.read()!==old) throw Error("Stale Recall owner");
+      const copy=await this.block("confirmed");
+      if (recover) {
+        if (copy!==raw) throw Error("Stale confirmation");
+        await this.backupOriginal(old,5);
+      } else if (copy!==old) {
+        await this.persistBlock("confirmed",old);
+      }
+      await guard?.();
+      const saved=await this.adapter.process!(this.path,current=>{
+        if (current!==old) throw Error("Stale Recall root");
+        return raw;
+      });
+      if (saved!==raw || await this.read()!==raw) throw Error("Unconfirmed Recall root");
+      if (!recover) await this.persistBlock("confirmed",raw);
+      if (await this.read()!==raw) throw Error("Journal changed during publication");
+    });
+    publishers.set(this.adapter,action.catch(()=>undefined));
+    return action;
   }
 
   async read(): Promise<string | null> {

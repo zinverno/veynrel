@@ -3,9 +3,18 @@ import type { RecallCard, RecallCardCandidate } from "../domain/card";
 export const RECALL_SCHEMA_VERSION = 4 as const;
 export const MAX_RECALL_STORAGE_LENGTH = 32 * 1024 * 1024;
 
-/** The only file is recall/cards.json. Null means missing; read errors must throw. */
+/** Optional adapter capability for a verified journal in the same private directory. */
+export interface JournalPort {
+  block(key:string): Promise<string|null>;
+  saveBlock(key:string, raw:string): Promise<void>;
+  publish(expected:string, next:string, guard?:()=>Promise<void>): Promise<void>;
+  restore(damaged:string|null, confirmed:string): Promise<void>;
+}
+
+/** Root is recall/cards.json. Null means missing; read errors must throw. */
 export interface RecallStoragePort {
   read(): Promise<string | null>;
+  readonly journal?: JournalPort;
   /** Required before rewriting a loaded legacy schema; preserve exact original contents. */
   backupOriginal?(contents: string, target?: number): Promise<void>;
   write(contents: string, previous?: string | null, guard?: () => Promise<void>, rollingBackup?: boolean): Promise<void>;
@@ -33,6 +42,7 @@ export interface RecallReconcileRequest {
 export interface RecallReconcileResult { created: number; updated: number; retired: number }
 export interface RecallCommitOptions {
   signal?: AbortSignal;
+  activeMs?: number;
   /** Inside the serialized store queue, after validation/serialization and immediately before write. */
   beforeCommit?: () => Promise<void>;
 }

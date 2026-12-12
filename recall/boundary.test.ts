@@ -14,6 +14,7 @@ describe("Recall local-only domain boundary", () => {
     const allowed = new Set([...productionFiles("recall"), "utils/stableHash.ts", "health/domain/validation.ts", "health/recallHealthPort.ts"]);
     const writes: string[] = [];
     const recoveryMoves: string[] = [];
+    const journalCommits: string[] = [];
     for (const file of allowed) {
       const raw = readFileSync(file, "utf8"), ast = ts.createSourceFile(file, raw, ts.ScriptTarget.Latest, true);
       function visit(node: ts.Node): void {
@@ -31,7 +32,8 @@ describe("Recall local-only domain boundary", () => {
           const callee = ts.isPropertyAccessExpression(node.expression) ? node.expression.name.text : call;
           expect(call, file).not.toBe("Math.random");
           if (file.startsWith("recall/scheduler/")) expect(call, file).not.toMatch(/(?:Date|performance|document|window|localStorage)/u);
-          if (file === "recall/product/recallRecovery.ts" && call === "this.adapter.rename") recoveryMoves.push(call);
+          if (file==="recall/store/obsidianRecallStorage.ts" && call==="this.adapter.process!") journalCommits.push(node.arguments?.[0]?.getText(ast)??"");
+          else if (file === "recall/product/recallRecovery.ts" && call === "this.adapter.rename") recoveryMoves.push(call);
           else if (!((file === "recall/product/recallProductController.ts" && call === "this.listeners.delete") || (file === "recall/product/obsidianRecallProduct.ts" && call === "timers.delete"))) {
             expect(callee, file).not.toMatch(/^(?:require|fetch|requestUrl|request|callOpenRouter|XMLHttpRequest|WebSocket|embed|embeddings|modify|create|delete|rename|process|cachedRead|loadData|saveData)$/u);
           }
@@ -41,10 +43,13 @@ describe("Recall local-only domain boundary", () => {
       }
       visit(ast);
     }
+    expect(journalCommits).toEqual(["this.path"]);
     expect(writes.sort()).toEqual([
       "recall/store/obsidianRecallStorage.ts:this.adapter.write(backup)",
+      "recall/store/obsidianRecallStorage.ts:this.adapter.write(path)",
       "recall/store/obsidianRecallStorage.ts:this.adapter.write(rollback)",
       "recall/store/obsidianRecallStorage.ts:this.adapter.write(this.path)",
+      "recall/store/obsidianRecallStorage.ts:this.write(raw)",
       "recall/store/recallStore.ts:this.storage.write(raw)",
     ]);
     expect(recoveryMoves).toHaveLength(2); // Dedicated backup move and best-effort rollback only; tested against fixed Recall paths.
