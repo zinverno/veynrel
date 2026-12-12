@@ -7,7 +7,7 @@ export const MAX_RECALL_STORAGE_LENGTH = 32 * 1024 * 1024;
 export interface JournalPort {
   block(key:string): Promise<string|null>;
   saveBlock(key:string, raw:string): Promise<void>;
-  publish(expected:string, next:string, guard?:()=>Promise<void>): Promise<void>;
+  publish(expected:string, next:string, confirmed:string|null, guard?:()=>Promise<void>): Promise<void>;
   restore(damaged:string|null, confirmed:string): Promise<void>;
 }
 

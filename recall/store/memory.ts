@@ -70,7 +70,7 @@ export function validEvent(e: unknown, prev?: ReviewEvent): e is ReviewEvent {
 
 /** Administrative changes participate in the schedule chain without counting as grades. */
 export function validTimeline(value: unknown, changes: readonly Adjustment[], end = new Map<string,string>()): value is ReviewEvent[] {
-  if (!Array.isArray(value) || !Array.isArray(changes)) return false;
+  if (!Array.isArray(value)) return false;
   const ids = new Set<string>();
   let prev: ReviewEvent | undefined, index=0;
   for (let i=0;i<=value.length;i++) {

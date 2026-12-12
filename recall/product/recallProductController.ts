@@ -69,7 +69,8 @@ export class RecallProductController implements RecallProductPort {
     const load = this.service!.getLoadResult();
     this.loadState = load.writable ? "ready" : load.status as "invalid" | "unsupported" | "unavailable";
     this.firstRun = load.status === "missing";
-    this.canRecover = !load.writable && (this.service!.journalInfo().recoverable || load.status !== "unavailable" || await this.recovery.canRecover());
+    const journal=this.service!.journalInfo();
+    this.canRecover = !load.writable && (journal.recoverable || !journal.protected && (load.status !== "unavailable" || await this.recovery.canRecover()));
   }
 
   getSnapshot(): RecallProductSnapshot {
@@ -164,7 +165,10 @@ export class RecallProductController implements RecallProductPort {
 
   importInventory() {return this.ready && !this.session ? this.service!.importInventory() : undefined;}
   history() { return this.service!.history(); }
-  fullHistory() {return this.service!.fullHistory();}
+  async fullHistory() {
+    try {return await this.service!.fullHistory();}
+    catch(error) {await this.updateLoadState();this.notify();throw error;}
+  }
   async enableJournal(revision:number) {
     if (this.ready && !this.session) await this.updateStudy(()=>this.service!.enableJournal(revision));
   }

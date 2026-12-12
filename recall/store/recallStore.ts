@@ -23,6 +23,7 @@ export class RecallStore {
   private snapshot: RecallCardsSnapshot = { version: RECALL_SCHEMA_VERSION, updatedAt: 0, cards: {} };
   private journal?: RecallJournal;
   private recoveryBytes?: string;
+  private confirmed:string|null=null;
   private previous: string | null = null;
   private migrationOriginal?: string;
   private loaded?: RecallLoadResult;
@@ -46,15 +47,30 @@ export class RecallStore {
           result=decodeRecall(raw);
           if (result.data && raw !== null && (JSON.parse(raw) as { version: number }).version < RECALL_SCHEMA_VERSION) this.migrationOriginal = raw;
         }
-        if (io && (result.status==="invalid" || raw===null)) {
-          const saved=await io.block("confirmed");
-          if (saved && saved!==raw) {
-            result={status:"unavailable"};
-            if (segmented(saved)) {
+        if (io) {
+          const saved=this.confirmed=await io.block("confirmed");
+          // Only a proven direct successor may be ahead of its mirror after an interrupted write.
+          if (saved!==raw && (saved!==null || this.journal)) {
+            const prior=this.journal ? await io.block("prior") : null;
+            if (this.journal && (saved!==null && await this.journal.follows(saved) ||
+                prior!==null && await this.journal.follows(prior) && !await verifiedRoot(io,saved))) {
+              // Publication reached the primary. The next guarded write also repairs the mirror.
+            } else if (saved!==null && segmented(saved)) {
+              const current=this.journal;
+              this.journal=undefined;
+              const invalid=!result.data && result.status!=="unsupported";
+              result={status:"unavailable"};
               const restored=await RecallJournal.open(io,saved);
-              await restored.journal.history(restored.snapshot);
-              this.recoveryBytes=saved;
-            } else if (decodeRecall(saved).data) this.recoveryBytes=saved;
+              if (invalid || raw!==null && (await restored.journal.follows(raw) ||
+                current && restored.journal.generation>current.generation)) {
+                await restored.journal.history(restored.snapshot);
+                this.recoveryBytes=saved;
+              }
+            } else if (this.journal || saved===null || !decodeRecall(saved).data) {
+              result={status:"unavailable"};
+            } else if (result.status==="invalid" || raw===null) {
+              result={status:"unavailable"}; this.recoveryBytes=saved;
+            }
           }
         }
       }
@@ -94,7 +110,7 @@ export class RecallStore {
   journalInfo() {
     return {segmented:!!this.journal, available:!!this.storage.journal && !!this.previous,
       events:this.journal?.size??this.snapshot.memory?.events.length??0, rollback:this.journal?.rollback?.id,
-      recoverable:!!this.recoveryBytes};
+      recoverable:!!this.recoveryBytes, protected:!!this.storage.journal && (this.confirmed!==null || segmented(this.previous))};
   }
 
   restoreConfirmed() {
@@ -110,19 +126,25 @@ export class RecallStore {
       this.requireWritable();
       const io=this.storage.journal;
       if (!io || this.journal || !this.previous || revision!==this.revision || !this.storage.backupOriginal) throw Error("Cannot migrate");
-      const prepared=await RecallJournal.prepare(io,this.snapshot);
+      const prepared=await RecallJournal.prepare(io,this.snapshot,this.previous);
       const raw=await prepared.journal.bytes();
       await this.storage.backupOriginal(this.previous,5);
-      try { await io.publish(this.previous,raw); }
+      try { await io.publish(this.previous,raw,this.confirmed); }
       catch {this.blockWrite();}
-      this.snapshot=prepared.snapshot; this.previous=raw; this.journal=prepared.journal; this.migrationOriginal=undefined;
+      this.snapshot=prepared.snapshot; this.previous=this.confirmed=raw; this.journal=prepared.journal; this.migrationOriginal=undefined;
       this.revision++;
     });
   }
 
   async fullHistory() {
     const revision=this.revision, memory=this.memory();
-    const log=this.journal ? await this.journal.history(this.snapshot) : {events:memory.events,adjustments:[]};
+    let log:{events:ReviewEvent[];adjustments:Adjustment[]};
+    try {
+      log=this.journal ? await this.journal.history(this.snapshot) : {events:memory.events,adjustments:[]};
+    } catch (error) {
+      this.loaded={status:"unavailable",writable:false};
+      throw error;
+    }
     if (revision!==this.revision) throw Error("History changed");
     return {memory:{...memory,events:log.events},revision,adjustments:log.adjustments};
   }
@@ -303,12 +325,12 @@ export class RecallStore {
       const current=this.journal;
       const guard=async()=>{await options.beforeCommit?.(); throwIfAborted(options.signal);};
       await guard();
-      const advanced=await current.advance(this.snapshot,next,event,adjustment);
+      const advanced=await current.advance(this.snapshot,next,this.previous!,event,adjustment);
       const raw=await advanced.bytes();
       await guard();
-      try { await this.storage.journal!.publish(this.previous!,raw,guard); }
+      try { await this.storage.journal!.publish(this.previous!,raw,this.confirmed,guard); }
       catch {this.blockWrite();}
-      this.previous=raw; this.snapshot=next; this.journal=advanced; this.revision++;
+      this.previous=this.confirmed=raw; this.snapshot=next; this.journal=advanced; this.revision++;
       return;
     }
     const raw = this.encoder.serialize(next);
@@ -323,7 +345,7 @@ export class RecallStore {
         this.migrationOriginal = undefined;
         await options.beforeCommit?.(); throwIfAborted(options.signal);
       }
-      await this.storage.write(raw, next.version === 5 ? this.previous : undefined, options.beforeCommit, this.snapshot.version === 5);
+      await this.storage.write(raw, this.previous, options.beforeCommit, this.snapshot.version === 5);
       this.previous = raw;
     }
     catch {
@@ -373,4 +395,11 @@ function resolveSources(cards: Record<string, RecallCard>, candidates: readonly 
     }
     return sourceKey === input.sourceKey ? input : createRecallCandidate({ ...input, sourceKey });
   });
+}
+
+async function verifiedRoot(port:import("./types").JournalPort,raw:string|null) {
+  if (!raw) return false;
+  if (!segmented(raw)) return !!decodeRecall(raw).data;
+  try {await RecallJournal.open(port,raw);return true;}
+  catch {return false;}
 }

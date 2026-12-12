@@ -8,7 +8,7 @@ import type { JournalPort, RecallCardsSnapshot } from "./types";
 
 // The bounded tail is itself durable on every click. Sealed pages never change.
 const PAGE = 32, GAP = PAGE * 16;
-const digest = async (value: string) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",
+export const journalDigest = async (value: string) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",
   new TextEncoder().encode(value))), b=>b.toString(16).padStart(2,"0")).join("");
 const key = (v:unknown): v is string => typeof v==="string" && /^[a-f0-9]{64}$/u.test(v);
 const count = (v:unknown): v is number => Number.isSafeInteger(v) && (v as number)>=0;
@@ -17,7 +17,7 @@ function check(condition: unknown): asserts condition {
 }
 interface Page { prev:string|null; offset:number; events:ReviewEvent[]; adjustment?:Adjustment }
 interface Head {
-  version:5; layout:"segments-1"; generation:number;
+  version:5; layout:"segments-1"; generation:number; parent:string;
   snapshot:string; count:number; link:string|null; tail: ReviewEvent[];
 }
 interface Checkpoint {
@@ -27,7 +27,7 @@ interface Checkpoint {
 
 async function encode(head:Head) {
   const payload=JSON.stringify(head);
-  return JSON.stringify({...head, checksum:await digest(payload)})+"\n";
+  return JSON.stringify({...head, checksum:await journalDigest(payload)})+"\n";
 }
 export function segmented(raw:string|null): boolean {
   return !!raw && raw.startsWith('{"version":5,"layout":"segments-1",');
@@ -35,7 +35,7 @@ export function segmented(raw:string|null): boolean {
 async function storeBlock(port:JournalPort, data:unknown) {
   const raw=JSON.stringify(data);
   if (raw.length>MAX_RECALL_STORAGE_LENGTH*2) throw new RecallCapacityError();
-  const id=await digest(raw);
+  const id=await journalDigest(raw);
   await port.saveBlock(id,raw);
   check(await port.block(id)===raw);
   return id;
@@ -43,7 +43,7 @@ async function storeBlock(port:JournalPort, data:unknown) {
 async function block<T>(port:JournalPort,id:string):Promise<T> {
   check(key(id));
   const raw=await port.block(id);
-  check(raw && raw.length<=MAX_RECALL_STORAGE_LENGTH*2 && await digest(raw)===id);
+  check(raw && raw.length<=MAX_RECALL_STORAGE_LENGTH*2 && await journalDigest(raw)===id);
   return JSON.parse(raw) as T;
 }
 
@@ -69,15 +69,17 @@ export class RecallJournal {
   private constructor(private readonly io:JournalPort, private readonly head:Head, private readonly checkpointAt:number,
     readonly usage?:DayUsage, readonly rollback?:Adjustment) {}
   get size() {return this.head.count;}
+  get generation() {return this.head.generation;}
+  async follows(bytes:string) {return this.head.parent===await journalDigest(bytes);}
   bytes() {return encode(this.head);}
 
-  static async prepare(io:JournalPort, snapshot:RecallCardsSnapshot) {
+  static async prepare(io:JournalPort, snapshot:RecallCardsSnapshot,original:string) {
     const events=snapshot.memory?.events??[];
     let link:string|null=null, usage:DayUsage|undefined;
     for (let i=0;i<events.length;i++) usage=addUsage(usage,events[i],events[i-1]);
     for (let i=0;i<events.length;i+=PAGE)
       link=await storeBlock(io,{prev:link,offset:i,events:events.slice(i,i+PAGE)});
-    const head:Head={version:5,layout:"segments-1",generation:0,count:events.length,tail:[],link,
+    const head:Head={version:5,layout:"segments-1",generation:0,parent:await journalDigest(original),count:events.length,tail:[],link,
       snapshot:await checkpoint(io,snapshot,link,events.length,usage)};
     // Read through the production loader and verify the whole chain before changing the legacy root.
     const result=await RecallJournal.open(io,await encode(head));
@@ -90,8 +92,8 @@ export class RecallJournal {
   static async open(io:JournalPort,raw:string) {
     check(segmented(raw) && raw.length<1024*1024);
     const {checksum,...head}=JSON.parse(raw) as Head & {checksum:string};
-    check(checksum===await digest(JSON.stringify(head)) && hasOnlyKeys({...head},["version","layout","generation","snapshot","count","link","tail"]) &&
-      head.layout==="segments-1" && head.version===5 && count(head.count) && count(head.generation) &&
+    check(checksum===await journalDigest(JSON.stringify(head)) && hasOnlyKeys({...head},["version","layout","generation","parent","snapshot","count","link","tail"]) &&
+      head.layout==="segments-1" && head.version===5 && key(head.parent) && count(head.count) && count(head.generation) &&
       Array.isArray(head.tail) && head.tail.length<PAGE && (head.link===null || key(head.link)));
     const cp=await block<Checkpoint>(io,head.snapshot);
     check(count(cp.count) && head.count>=cp.count && head.count-cp.count<GAP && typeof cp.state==="string" &&
@@ -111,6 +113,13 @@ export class RecallJournal {
       check(validAdjustment(cp.rollback) && !cp.rollback.reverses && cp.rollback.position===cp.count &&
         cp.rollback.changes.every(c=>snapshot.cards[c.id] && stateHash(snapshot.cards[c.id].schedule)===stateHash(c.after)));
     }
+    if (cp.link!==null) {
+      const boundary=await block<Page>(io,cp.link);
+      check(count(boundary.offset) && Array.isArray(boundary.events) && boundary.events.length<=PAGE &&
+        boundary.offset+boundary.events.length===cp.count);
+      if (boundary.adjustment) check(validAdjustment(boundary.adjustment) && boundary.adjustment.position===cp.count);
+      else check(boundary.events.length>0 && boundary.events[boundary.events.length-1].id===cp.last?.id);
+    } else check(cp.count===0);
     const pages:Page[]=[];
     let cursor=head.link, end=head.count-head.tail.length;
     while (cursor!==cp.link) {
@@ -129,8 +138,8 @@ export class RecallJournal {
   }
 
   /** No IO proportional to the previous log, even after 100k events. */
-  async advance(previous:RecallCardsSnapshot,next:RecallCardsSnapshot,event?:ReviewEvent, adjustment?:Adjustment) {
-    const head={...this.head,generation:this.head.generation+1,tail:[...this.head.tail]};
+  async advance(previous:RecallCardsSnapshot,next:RecallCardsSnapshot,priorRaw:string,event?:ReviewEvent, adjustment?:Adjustment) {
+    const head={...this.head,parent:await journalDigest(priorRaw),generation:this.head.generation+1,tail:[...this.head.tail]};
     let usage=this.usage, at=this.checkpointAt;
     check(count(head.generation));
     if (event) {

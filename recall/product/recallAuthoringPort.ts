@@ -23,11 +23,12 @@ export interface RecallAuthoringSnapshot {
 
 export interface RecallAuthoringPort {
   openPortability?(): void;
-  preparePair?(ids: readonly string[]): {
+  preparePair?(ids: readonly string[], cloud?:boolean): {
     destination: string;
     instruction: string;
     material: string;
-    confirm(signal: AbortSignal): Promise<import("../pairs").PairKind>;
+    reserve?:number;
+    confirm(signal: AbortSignal, approved?:number,onCost?:(cost:number)=>void): Promise<import("../pairs").PairKind>;
   } | undefined;
   configure?(options: Partial<RecallGenerationOptions>): void;
   savePrompt?(prompt?: string): Promise<void>;

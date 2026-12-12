@@ -1,3 +1,4 @@
+import { journalDigest } from "./journal";
 import type { DataAdapter } from "obsidian";
 import { isIdentifier, isVaultPath } from "../../health/domain/validation";
 import type { JournalPort, RecallStoragePort } from "./types";
@@ -23,23 +24,23 @@ export class ObsidianRecallStorage implements RecallStoragePort {
     this.path = `${this.root}/cards.json`;
     if (adapter.process) this.journal={
       block: key=>this.block(key),
-      saveBlock: async (key,raw)=>{
+      saveBlock:(key,raw)=>this.locked(async()=>{
         const existing=await this.block(key);
-        if (existing!==null && existing!==raw) throw Error("Damaged immutable page");
-        if (existing===null) await this.persistBlock(key,raw);
-      },
-      publish:(old,raw,guard)=>this.exchange(old,raw,guard),
-      restore:async (old,raw)=>{
-        if (old===null) {
-          if (await this.block("confirmed")!==raw || await this.read()!==null) throw Error("Root reappeared");
-          await this.write(raw,null,undefined,false);
-        } else await this.exchange(old,raw,undefined,true);
-      },
+        if (existing===raw) return;
+        if (existing!==null) {
+          // Quarantine an interrupted stage. Only its exact content-addressed bytes can repair it.
+          if (await journalDigest(raw)!==key || await journalDigest(existing)===key) throw Error("Conflicting journal block");
+          await this.preserve(existing,"fragment");
+        }
+        await this.persistBlock(key,raw);
+      }),
+      publish:(old,raw,confirmed,guard)=>this.exchange(old,raw,confirmed,guard),
+      restore:(old,raw)=>this.exchange(old,raw,raw,undefined,true),
     };
   }
 
   private leaf(key:string) {
-    if (!/^(?:[0-9a-f]{64}|confirmed)$/u.test(key)) throw Error("Invalid Recall block");
+    if (!/^(?:[0-9a-f]{64}|confirmed|prior)$/u.test(key)) throw Error("Invalid Recall block");
     return this.root+"/log-"+key+".json";
   }
 
@@ -57,29 +58,45 @@ export class ObsidianRecallStorage implements RecallStoragePort {
     if (await this.adapter.read(path)!==raw) throw Error("Unconfirmed journal write");
   }
 
-  private exchange(old:string,raw:string,guard?:()=>Promise<void>,recover=false) {
+  private locked(operation:()=>Promise<void>) {
+    const action=(publishers.get(this.adapter)??Promise.resolve()).then(operation);
+    publishers.set(this.adapter,action.catch(()=>undefined));
+    return action;
+  }
+
+  private async compare(old:string|null|undefined, contents:string) {
+    if (this.adapter.process && typeof old==="string") {
+      const saved=await this.adapter.process(this.path,current=>{
+        if (current!==old) throw Error("Stale Recall root");
+        return contents;
+      });
+      if (saved!==contents) throw Error("Unconfirmed journal write");
+    } else {
+      if (old!==undefined && await this.read()!==old) throw Error("Stale Recall root");
+      await this.adapter.write(this.path,contents);
+    }
+    if (old!==undefined && await this.read()!==contents) throw Error("Recall write mismatch");
+  }
+
+  private exchange(old:string|null,raw:string,confirmed:string|null,guard?:()=>Promise<void>,recover=false) {
     // All owners using the same vault adapter share the publication lock. process checks bytes
     // again inside Obsidian's serialized path operation. This is not a distributed sync lock.
-    const action=(publishers.get(this.adapter)??Promise.resolve()).then(async ()=>{
+    return this.locked(async()=>{
       if (await this.read()!==old) throw Error("Stale Recall owner");
       const copy=await this.block("confirmed");
+      if (copy!==confirmed) throw Error("Journal mirror changed");
       if (recover) {
         if (copy!==raw) throw Error("Stale confirmation");
-        await this.backupOriginal(old,5);
-      } else if (copy!==old) {
+        if (old!==null) await this.backupOriginal(old,5);
+      } else if (old!==null && copy!==old) {
         await this.persistBlock("confirmed",old);
       }
+      if (!recover && old!==null) await this.persistBlock("prior",old);
       await guard?.();
-      const saved=await this.adapter.process!(this.path,current=>{
-        if (current!==old) throw Error("Stale Recall root");
-        return raw;
-      });
-      if (saved!==raw || await this.read()!==raw) throw Error("Unconfirmed Recall root");
+      await this.compare(old,raw);
       if (!recover) await this.persistBlock("confirmed",raw);
       if (await this.read()!==raw) throw Error("Journal changed during publication");
     });
-    publishers.set(this.adapter,action.catch(()=>undefined));
-    return action;
   }
 
   async read(): Promise<string | null> {
@@ -91,13 +108,21 @@ export class ObsidianRecallStorage implements RecallStoragePort {
 
   async backupOriginal(contents: string, target = 4): Promise<void> {
     if (await this.read() !== contents) throw new Error("Recall changed before migration.");
-    const backup = `${this.root}/cards.pre-v${target}-${Date.now()}-${crypto.randomUUID()}.json`;
+    await this.preserve(contents,"pre-v"+target);
+  }
+
+  private async preserve(contents:string, label:string) {
+    const backup = `${this.root}/cards.${label}-${Date.now()}-${crypto.randomUUID()}.json`;
     if (await this.adapter.exists(backup)) throw new Error("Recall backup collision.");
     await this.adapter.write(backup, contents);
     if (await this.adapter.read(backup) !== contents) throw new Error("Recall backup verification failed.");
   }
 
   async write(contents: string, previous?: string | null, guard?: () => Promise<void>, rollingBackup = true): Promise<void> {
+    return this.locked(()=>this.writeSnapshot(contents,previous,guard,rollingBackup));
+  }
+
+  private async writeSnapshot(contents:string, previous:string|null|undefined,guard:(()=>Promise<void>)|undefined,rollingBackup:boolean) {
     let path = "";
     for (const segment of this.root.split("/")) {
       path = path ? `${path}/${segment}` : segment;
@@ -116,7 +141,6 @@ export class ObsidianRecallStorage implements RecallStoragePort {
       }
       await guard?.();
     }
-    await this.adapter.write(this.path, contents);
-    if (previous !== undefined && await this.read() !== contents) throw Error("Recall write mismatch");
+    await this.compare(previous,contents);
   }
 }

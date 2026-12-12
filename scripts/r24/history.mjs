@@ -10,6 +10,8 @@ const out=process.argv[2];
 assert(out && !fs.existsSync(out));
 const dir=fs.mkdtempSync(path.join(process.env.TMPDIR,"r24-history-"));
 const entry=path.join(dir,"driver.mjs");
+const assets=process.argv[3];
+if(assets){fs.mkdirSync(assets);fs.mkdirSync(path.join(assets,"pages"));}
 const build=buildSync({stdin:{contents:["domain/identity","store/obsidianRecallStorage","store/recallStore","scheduler/fsrs6"]
   .map(p=>'export * from "./recall/'+p+'";').join("\n"),resolveDir:process.cwd()},bundle:true,platform:"node",format:"esm",outfile:entry,metafile:true});
 const sha=b=>createHash("sha256").update(b).digest("hex");
@@ -55,6 +57,7 @@ for(let n=2;n<=100000;n++){
   if((n-1)%512===0)lastCheckpoint={n,...cost};
   if(n%10000===0)console.log(n,performance.now()-start);
   if(!scales.includes(n))continue;
+  if(assets) fs.copyFileSync(actual(".obsidian/plugins/hub/recall/cards.json"),path.join(assets,n+".json"));
   const current=owner.lastEvent(), memory=owner.listCards();
   const open=await measure(restart);
   assert.deepEqual(owner.listCards(),memory);
@@ -72,8 +75,13 @@ for(let n=2;n<=100000;n++){
     }
     hash=digest.digest("hex");
   });
-  assert(open.reads<=18 && cost.writes<=3 && cost.readBytes<512*1024 && cost.writeBytes<256*1024);
+  assert(open.reads<=19 && cost.writes<=4 && cost.readBytes<512*1024 && cost.writeBytes<256*1024);
   observations.push({events:n,ordinary:cost,lastCheckpoint,open,audit,hash});
+}
+if(assets){
+  const root=actual(".obsidian/plugins/hub/recall");
+  for(const name of fs.readdirSync(root))if(/^log-[a-f0-9]{64}\.json$/.test(name))
+    fs.copyFileSync(path.join(root,name),path.join(assets,"pages",name));
 }
 const event=owner.lastEvent();
 const undo=await measure(()=>owner.undo(event.id,event.at+1));

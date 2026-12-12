@@ -154,7 +154,7 @@ export class RecallService {
         c.vocabulary?.language,c.vocabulary?.translationLanguage,c.vocabulary?.direction,c.studyTags]);
       const matches=new Set(note.cards.map(signature));
       for (const c of cards) if (!matches.has(signature(c))) throw new RecallFreshnessError("stale-inventory");
-      currentChecks.push(note.isCurrent); hashes.push(stableHash(note.content));
+      currentChecks.push(()=>note.isCurrent()); hashes.push(stableHash(note.content));
     }
     const sources=async()=>{
       throwIfAborted(signal);
