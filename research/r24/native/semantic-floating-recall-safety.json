@@ -1,0 +1,61 @@
+{
+  "scenario": "semantic-floating-recall-safety",
+  "checks": [
+    "Native frame applies only to the disposable host",
+    "Compatible local index already ready",
+    "Independent identities across three notes",
+    "Note proximity labelled with both sources, no identity decision",
+    "Same wording and conflicting answers are separate leads",
+    "Deferring changes only the visible list",
+    "Uncovered exact source excerpt is a scoped lead",
+    "Opening a second leaf removes grading controls from the first without a grade",
+    "Only the second leaf can now grade the same identity",
+    "One committed event after double click following leaf handover",
+    "Zero observed renderer HTTP(S) or fixture requests across the entire scenario",
+    "All Markdown byte-identical"
+  ],
+  "exceptions": [],
+  "versions": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.5.0"
+  },
+  "externalRequests": [],
+  "status": "PASS",
+  "comparison": {
+    "before": {
+      "index": 0,
+      "settings": 1,
+      "host": 4
+    },
+    "after": {
+      "index": 0,
+      "settings": 1,
+      "host": 5
+    },
+    "paths": [
+      ".obsidian/workspace.json"
+    ]
+  },
+  "unchangedMarkdown": 154,
+  "artifacts": {
+    "main.js": "775ce6102b6039c65ed1f29b8fae645f72cccbc669df28f220e9d7664c099410",
+    "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d"
+  },
+  "fixtureRequests": 0,
+  "harness": {
+    "visual.mjs": "9126026bbf56cb75bf4a791c65f44e6abc00d48f3f4ee434eb404df01128c1a1",
+    "recall-safety-journey.mjs": "607695632106d493b5fbbc485e3ec1053bff495179ad91de7e63c397ee58be1e",
+    "semantic-floating-journey.mjs": "ba8a766f74dd04e8d8364cc263268d012be7d5d08495542ef537d45e21d18474"
+  },
+  "rawSHA256": "d5b0b1768f3e472d9323751d372d3d4b61b88067e8ac150a0275521938367cfa",
+  "control": {
+    "exitCode": 0,
+    "processGroupClean": true,
+    "cdpClosed": true,
+    "seconds": 7.186,
+    "startedAt": 1797101939.0287254
+  }
+}
