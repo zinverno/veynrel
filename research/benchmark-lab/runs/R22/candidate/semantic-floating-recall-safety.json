@@ -1,0 +1,60 @@
+{
+  "scenario": "semantic-floating-recall-safety",
+  "checks": [
+    "Native frame applies only to the disposable host",
+    "Compatible local index already ready",
+    "Independent identities across three notes",
+    "Note proximity labelled with both sources, no identity decision",
+    "Same wording and conflicting answers are separate leads",
+    "Deferring changes only the visible list",
+    "Uncovered exact source excerpt is a scoped lead",
+    "Opening a second leaf removes grading controls from the first without a grade",
+    "Only the second leaf can now grade the same identity",
+    "One committed event after double click following leaf handover",
+    "Zero observed renderer HTTP(S) or fixture requests across the entire scenario",
+    "All Markdown byte-identical"
+  ],
+  "exceptions": [],
+  "versions": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.5.0"
+  },
+  "externalRequests": [],
+  "status": "PASS",
+  "comparison": {
+    "before": {
+      "index": 0,
+      "settings": 1,
+      "host": 4
+    },
+    "after": {
+      "index": 0,
+      "settings": 1,
+      "host": 5
+    },
+    "paths": [
+      ".obsidian/workspace.json"
+    ]
+  },
+  "unchangedMarkdown": 154,
+  "artifacts": {
+    "main.js": "d0c9f1ecb44fa8c271a2c104dd5ca3836ebae721874e25168636a370003d8256",
+    "styles.css": "a322c2171217d708b8503426ef806135c778c9ab81bc9ed37796c32b9c687af4",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d"
+  },
+  "fixtureRequests": 0,
+  "rawSHA256": "55cf0114105180f15eeb159ebae973de2835e3eec65fa1bfec66fd5fd1c1b72c",
+  "control": {
+    "exitCode": 0,
+    "processGroupClean": true,
+    "cdpClosed": true,
+    "seconds": 9.074,
+    "startedAt": 1797092222.2430613
+  },
+  "harness": {
+    "visual.mjs": "d990f3a00a964cdf27a489ce65833cfe623a2081b75d5259e63eec8bba194e72",
+    "recall-safety-journey.mjs": "607695632106d493b5fbbc485e3ec1053bff495179ad91de7e63c397ee58be1e"
+  }
+}

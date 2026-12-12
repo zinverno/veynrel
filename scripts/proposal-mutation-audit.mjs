@@ -21,7 +21,28 @@ const organizationCases=[
   {id:"AP37",name:"ignore the persisted rule signature",file:"organizationApply/preferences.ts",from:"=== p.signature",to:"!== ''",test:orgTest,pattern:"preferences require explicit storage"},
   {id:"AP10",name:"accept a conflicting property",file:"organizationApply/format.ts",from:'insist(props[key] === value, "property")',to:'void props[key]',test:orgTest,pattern:"blocks uncertain frontmatter without coercion: kind: another"},
 ];
-const cases = org ? organizationCases : [
+const recall = process.argv.includes("--recall");
+assert(!(org && recall), "Select one mutation suite");
+const memoryTest = "recall/store/memory.test.ts";
+const recallCases = [
+  { id: "R17-03", name: "accept ambiguous quote", file: "recall/authoring.ts",
+    from: "if (start !== source.lastIndexOf(quote)) throw invalid();", to: "",
+    test: "recall/intelligence.test.ts", pattern: "accepts only exact evidence" },
+  { id: "R18-04", name: "skip backup readback", file: "recall/store/obsidianRecallStorage.ts",
+    from: "await this.adapter.read(backup) !== contents", to: "false",
+    test: "recall/store/obsidianRecallStorage.test.ts", pattern: "uses only manifest/config-derived" },
+  { id: "R18-06", name: "keep an undone grade in counts", file: "recall/store/memory.ts",
+    from: " && events[i+1]?.reverses !== e.id", to: "",
+    test: memoryTest, pattern: "commit and inverse stay paired" },
+  { id: "R18-09", name: "accept a stale policy preview", file: "recall/store/recallStore.ts",
+    from: "revision !== this.revision", to: "false", test: memoryTest, pattern: "policy, suspension" },
+  { id: "R18-16", name: "grade a suspended card", file: "recall/store/recallStore.ts",
+    from: "memory.suspended.includes(id)", to: "false", test: memoryTest, pattern: "policy, suspension" },
+  { id: "R19-09", name: "count an ungraded explanation as a wrong answer", file: "recall/domain/exam.ts",
+    from: "Number(match !== undefined)", to: "1",
+    test: "recall/domain/exercise.test.ts", pattern: "exam excludes ungraded explanations" },
+];
+const cases = recall ? recallCases : org ? organizationCases : [
   { id: "B", name: "approval skips base hash precondition", file: "proposals/application.ts", from: hashCheck,
     to: '// mutation: base precondition skipped', test: application, pattern: "stale expected hash conflicts" },
   { id: "D", name: "Vault write precedes successful claim", file: "proposals/application.ts",
@@ -43,7 +64,7 @@ function run(item) {
 }
 function passes(result) { assert.equal(result.status, 0, result.stdout + result.stderr); assert.match(result.stdout, /[1-9][0-9]* passed/); }
 try {
-  const paths=org?spawnSync("git",["ls-files","*.ts","package.json","tsconfig.json","manifest.json"],{cwd:root,encoding:"utf8"}).stdout.trim().split("\n"):["package.json","tsconfig.json","proposals","chunking","companionSync","utils"];
+  const paths=org || recall ?spawnSync("git",["ls-files","*.ts","package.json","tsconfig.json","manifest.json"],{cwd:root,encoding:"utf8"}).stdout.trim().split("\n"):["package.json","tsconfig.json","proposals","chunking","companionSync","utils"];
   for (const path of paths) {
     await cp(join(root, path), join(scratch, path), { recursive: true });
   }
@@ -60,5 +81,5 @@ try {
     } finally { await writeFile(path, original); }
     passes(run(item));
   }
-  process.stdout.write(`${cases.length}/${cases.length} ${org?"organization":"Stage 11"} mutations killed; every restored test passed.\n`);
+  process.stdout.write(`${cases.length}/${cases.length} ${recall?"Recall":org?"organization":"Stage 11"} mutations killed; every restored test passed.\n`);
 } finally { await rm(scratch, { recursive: true, force: true }); }

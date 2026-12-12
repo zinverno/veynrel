@@ -1,0 +1,50 @@
+{
+  "scenario": "resume-batch-full",
+  "checks": [
+    "Native frame applies only to the disposable host",
+    "Cold history does not create recovery storage",
+    "Consent gates first dispatch",
+    "Durable stop after one response; two pending, detached view did not dispatch",
+    "Cancelling generated Recall output preserves the Markdown and prepared payload",
+    "Saved payload apply and Recall import produce zero network calls; Markdown is byte-identical across import",
+    "Two separate supplement jobs; exact duplicates filtered, all duplicate response writes zero bytes",
+    "No detail overflow at 390 px",
+    "All Markdown byte-identical"
+  ],
+  "exceptions": [],
+  "versions": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.5.0"
+  },
+  "restart": {
+    "processRestart": true
+  },
+  "externalRequests": [],
+  "schedules": {
+    "beforeCount": 6,
+    "afterCount": 9,
+    "preserved": "56dbb15d917aad0f5fcd73ea7bd0d22b0b3367a99f8a88d290101077e223599f"
+  },
+  "status": "PASS",
+  "unchangedMarkdown": 155,
+  "artifacts": {
+    "main.js": "d0c9f1ecb44fa8c271a2c104dd5ca3836ebae721874e25168636a370003d8256",
+    "styles.css": "a322c2171217d708b8503426ef806135c778c9ab81bc9ed37796c32b9c687af4",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d"
+  },
+  "fixtureRequests": 9,
+  "rawSHA256": "6bd60504356b52286a7f313ab9999a72c2dfa40dfa1871d1aeb720d1dda339eb",
+  "control": {
+    "exitCode": 0,
+    "processGroupClean": true,
+    "cdpClosed": true,
+    "seconds": 26.172,
+    "startedAt": 1797092368.0324905
+  },
+  "harness": {
+    "visual.mjs": "d990f3a00a964cdf27a489ce65833cfe623a2081b75d5259e63eec8bba194e72",
+    "resume-batch-journey.mjs": "537963f07b67ffbe11faf3c6cfa2d5a6c3ec46dee266b2dfa4bc15d346f4de2f"
+  }
+}
