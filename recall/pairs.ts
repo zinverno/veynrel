@@ -87,7 +87,7 @@ function leads(d:Description) {
 
 /** Ephemeral postings for one audit. The semantic runtime alone owns note vectors. */
 export async function visitPairs(cards:RecallCard[],signal:AbortSignal,
-  visit:(i:number,j:number,kind:PairKind,exact:boolean)=>void) {
+  visit:(i:number,j:number,kind:PairKind,exact:boolean,priority:boolean)=>void) {
   const rows:Description[]=[], postings=new Map<string,number[]>();
   const keys=(d:Description)=>new Set(["="+d.exact,"?"+d.key,...d.terms,...leads(d),
     ...(d.amount ? ["#"+d.amount] : []),
@@ -117,7 +117,10 @@ export async function visitPairs(cards:RecallCard[],signal:AbortSignal,
     }
     const best=Array.from(candidates,([j,weight])=>({j,score:rank(d,rows[j])+Math.min(1,weight)*0.45}))
       .filter(x=>x.score>=0.2).sort((a,b)=>b.score-a.score || a.j-b.j).slice(0,12);
-    for (const {j} of best) visit(i,j,classify(d,rows[j]).kind,d.exact===rows[j].exact);
+    for (const [position,{j}] of best.entries()) {
+      const {kind}=classify(d,rows[j]);
+      visit(i,j,kind,d.exact===rows[j].exact,position<2 || kind==="duplicate" || kind==="conflict");
+    }
   }
 }
 
