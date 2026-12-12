@@ -1,0 +1,8 @@
+#!/bin/bash
+set -eu
+: "${BASE:?set BASE to the external directory with assets and runs}"
+[[ $1 =~ ^[a-z0-9-]+$ && $2 =~ ^[a-z0-9-]+$ ]]
+log="$BASE/runs/$1.log"
+shift
+set -C
+research/benchmark-lab/offline python -c 'import sys; sys.path.insert(0,"scripts/native");import run;sys.exit(run.run(["node","research/benchmark-lab/native.mjs","/tmp/veynrel-control",*sys.argv[1:]],"/tmp/veynrel-control",480))' "$@" >"$log" 2>&1
