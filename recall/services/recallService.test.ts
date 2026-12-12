@@ -164,11 +164,13 @@ describe("Recall explicit inventory service", () => {
   });
 
   it("is independent of installed external review plugins and their metadata", async () => {
+    const uuid = vi.spyOn(crypto, "randomUUID").mockReturnValue("00000000-0000-4000-8000-000000000001");
     const absent = fixture(), installed = fixture();
     installed.files.push({ path: ".private/plugins/external-review/notes.md", stat: { mtime: 900, size: 100 } } as TFile);
     for (const f of [absent, installed]) {
       await f.service.initialize(); await f.service.scan(signal()); await f.service.reviewCard(candidate().id, "easy", 200);
     }
+    uuid.mockRestore();
     expect(absent.service.listCards()).toEqual(installed.service.listCards());
     expect(absent.storage.bytes()).toBe(installed.storage.bytes());
     expect(installed.vault.read.mock.calls.map(([file]) => file.path)).toEqual(["A.md"]);

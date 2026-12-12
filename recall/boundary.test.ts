@@ -35,13 +35,18 @@ describe("Recall local-only domain boundary", () => {
           else if (!((file === "recall/product/recallProductController.ts" && call === "this.listeners.delete") || (file === "recall/product/obsidianRecallProduct.ts" && call === "timers.delete"))) {
             expect(callee, file).not.toMatch(/^(?:require|fetch|requestUrl|request|callOpenRouter|XMLHttpRequest|WebSocket|embed|embeddings|modify|create|delete|rename|process|cachedRead|loadData|saveData)$/u);
           }
-          if (/\.write$/u.test(call)) writes.push(`${file}:${call}`);
+          if (/\.write$/u.test(call)) writes.push(`${file}:${call}(${node.arguments?.[0]?.getText(ast)})`);
         }
         ts.forEachChild(node, visit);
       }
       visit(ast);
     }
-    expect(writes.sort()).toEqual(["recall/store/obsidianRecallStorage.ts:this.adapter.write", "recall/store/obsidianRecallStorage.ts:this.adapter.write", "recall/store/recallStore.ts:this.storage.write"]);
+    expect(writes.sort()).toEqual([
+      "recall/store/obsidianRecallStorage.ts:this.adapter.write(backup)",
+      "recall/store/obsidianRecallStorage.ts:this.adapter.write(rollback)",
+      "recall/store/obsidianRecallStorage.ts:this.adapter.write(this.path)",
+      "recall/store/recallStore.ts:this.storage.write(raw)",
+    ]);
     expect(recoveryMoves).toHaveLength(2); // Dedicated backup move and best-effort rollback only; tested against fixed Recall paths.
     const storage = readFileSync("recall/store/obsidianRecallStorage.ts", "utf8");
     expect(storage).toContain('this.path = `${this.root}/cards.json`');

@@ -72,7 +72,7 @@ describe("Recall source ownership after path reuse", () => {
     expect(store.listCards({ state: "active" })).toHaveLength(4);
     expect([store.getCard(old.id)!.schedule, store.getCard(reused.id)!.schedule]).toEqual(history);
     expect(store.listCards().filter(card => ![old.id, reused.id].includes(card.id)).every(card => card.schedule.reviewCount === 0)).toBe(true);
-    expect(storage.backupOriginal).not.toHaveBeenCalled();
+    expect(storage.backupOriginal).toHaveBeenCalledExactlyOnceWith(raw, 5);
   });
 
   it("rejects ambiguous existing histories instead of choosing one or overwriting it", async () => {

@@ -30,24 +30,24 @@ R17-18,R17,Abstention,≥90% недостаточных источников б�
 R17-19,R17,Audit precision,≥0.95 precision per duplicate/conflict,pair metrics,NOT_RUN,,
 R17-20,R17,Audit recall,≥0.85 recall per duplicate/conflict,pair metrics,NOT_RUN,,
 R17-21,R17,No hidden requests,Семантический аудит не делает скрытых embedding/rerank,network trace,NOT_RUN,,
-R18-01,R18,FSRS-6 parity,Default v1 сохраняет точную проверенную математику,pinned independent oracle,NOT_RUN,,
-R18-02,R18,Legacy load,v1–v4 миграция без потери IDs/retired/schedules,migration tests,NOT_RUN,,
-R18-03,R18,Review log,Уникальные события с проверяемым commit/state,event logs,NOT_RUN,,
-R18-04,R18,Crash replay,No double grade after crash/restart,fault injection,NOT_RUN,,
+R18-01,R18,FSRS-6 parity,Default v1 сохраняет точную проверенную математику,pinned independent oracle,PASS,"6 py-fsrs traces including nonmonotone time and DST duration, default unchanged",research/benchmark-lab/parity.test.ts
+R18-02,R18,Legacy load,v1–v4 миграция без потери IDs/retired/schedules,migration tests,PASS,"Legacy suites and v4 source ownership, byte-preserving backups",recall/store/schemaV3.test.ts
+R18-03,R18,Review log,Уникальные события с проверяемым commit/state,event logs,PASS,"Verified event chain, latest inverse, preview-only JSON import, configurable future grades",recall/store/memory.test.ts
+R18-04,R18,Crash replay,No double grade after crash/restart,fault injection,PASS,"Truncation refusal and exact previous snapshot restore, no power-loss guarantee",recall/store/obsidianRecallStorage.test.ts
 R18-05,R18,Concurrent review,Double-click/two leaf safe,native and unit,NOT_RUN,,
-R18-06,R18,Rating undo,"Только корректный inverse, поздняя правка защищена",reversal trace,NOT_RUN,,
-R18-07,R18,No fabricated past,История до migration помечена неизвестной,data receipt,NOT_RUN,,
-R18-08,R18,Export/import,"Validated roundtrip, no hidden overwrite",fixtures/hashes,NOT_RUN,,
-R18-09,R18,Config policy,"Retention/steps/caps validated, default unchanged",parity and settings,NOT_RUN,,
+R18-06,R18,Rating undo,"Только корректный inverse, поздняя правка защищена",reversal trace,PASS,"Verified event chain, latest inverse, preview-only JSON import, configurable future grades",recall/store/memory.test.ts
+R18-07,R18,No fabricated past,История до migration помечена неизвестной,data receipt,PASS,"Verified event chain, latest inverse, preview-only JSON import, configurable future grades",recall/store/memory.test.ts
+R18-08,R18,Export/import,"Validated roundtrip, no hidden overwrite",fixtures/hashes,PASS,"Verified event chain, latest inverse, preview-only JSON import, configurable future grades",recall/store/memory.test.ts
+R18-09,R18,Config policy,"Retention/steps/caps validated, default unchanged",parity and settings,PASS,"Verified event chain, latest inverse, preview-only JSON import, configurable future grades",recall/store/memory.test.ts
 R18-10,R18,Workload limit,Daily/new caps and session time not modifying dueAt,queue oracle,NOT_RUN,,
-R18-11,R18,Reschedule,"Preview/explicit confirmation, no silent mass shift",native,NOT_RUN,,
-R18-12,R18,Optimization,"Local opt-in, insufficient-data fallback",optimizer tests,NOT_RUN,,
-R18-13,R18,Temporal split,"No future leakage, frozen params/test, real licensed logs",manifest,NOT_RUN,,
-R18-14,R18,Prediction quality,Candidate wins vs own default on held-out or keep baseline,log loss/Brier/calibration,NOT_RUN,,
-R18-15,R18,Forecast,Observed due and scenario forecasts separated,oracle,NOT_RUN,,
+R18-11,R18,Reschedule,"Preview/explicit confirmation, no silent mass shift",native,NOT_RUN,"No mass rescheduling, no workload simulator or full scale evidence",research/benchmark-lab/runs/R18/NOTES.md
+R18-12,R18,Optimization,"Local opt-in, insufficient-data fallback",optimizer tests,BLOCKED,"Default retained, no fitted weights or licensed real prediction run",research/benchmark-lab/runs/R18/NOTES.md
+R18-13,R18,Temporal split,"No future leakage, frozen params/test, real licensed logs",manifest,BLOCKED,"Default retained, no fitted weights or licensed real prediction run",research/benchmark-lab/runs/R18/NOTES.md
+R18-14,R18,Prediction quality,Candidate wins vs own default on held-out or keep baseline,log loss/Brier/calibration,BLOCKED,"Default retained, no fitted weights or licensed real prediction run",research/benchmark-lab/runs/R18/NOTES.md
+R18-15,R18,Forecast,Observed due and scenario forecasts separated,oracle,NOT_RUN,"No mass rescheduling, no workload simulator or full scale evidence",research/benchmark-lab/runs/R18/NOTES.md
 R18-16,R18,Leech control,"Real lapses, suspend/retire separate",native,NOT_RUN,,
-R18-17,R18,Time boundaries,UTC/DST/clock/invalid grades tested,oracle traces,NOT_RUN,,
-R18-18,R18,Storage limits,Bounded reads/writes; 10k includes retired/directions,perf logs,NOT_RUN,,
+R18-17,R18,Time boundaries,UTC/DST/clock/invalid grades tested,oracle traces,PASS,"6 py-fsrs traces including nonmonotone time and DST duration, default unchanged",research/benchmark-lab/parity.test.ts
+R18-18,R18,Storage limits,Bounded reads/writes; 10k includes retired/directions,perf logs,NOT_RUN,"No mass rescheduling, no workload simulator or full scale evidence",research/benchmark-lab/runs/R18/NOTES.md
 R19-01,R19,One Recall,Existing entry points/accepted wheel retained,native screenshots,NOT_RUN,,
 R19-02,R19,Today,"Due/new/total/cap distinguishable, offline path",native no key,NOT_RUN,,
 R19-03,R19,Library,"Search/filter/edit/source, pagination",native,NOT_RUN,,

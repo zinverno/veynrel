@@ -41,7 +41,7 @@ describe.each([false, true])("v2 → v3 migration (inventory evidence: %s)", (co
     else if (mutation === "targeted") await store.admit([candidate(), candidate("New")], 200);
     else await store.reconcile(request([candidate()], 200, mutation === "full"));
     const saved = JSON.parse(storage.bytes()!) as RecallCardsSnapshot;
-    expect(storage.write).toHaveBeenCalledTimes(1); expect(saved.version).toBe(4);
+    expect(storage.write).toHaveBeenCalledTimes(1); expect(saved.version).toBe(mutation === "review" ? 5 : 4);
     expect(saved.inventoryCompletedAt).toBe(mutation === "full" ? 200 : legacy.inventoryCompletedAt);
     expect(Object.prototype.hasOwnProperty.call(saved, "inventoryCompletedAt")).toBe(coverage || mutation === "full");
     for (const card of Object.values(legacy.cards)) {

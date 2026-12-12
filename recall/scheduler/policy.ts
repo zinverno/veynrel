@@ -14,3 +14,27 @@ export const RECALL_POLICY = Object.freeze({
 });
 export const DAY_MS = 86_400_000;
 export const MIN_STABILITY = 0.001;
+
+export interface StudyPolicy {
+  retention: number;
+  firstMinutes: number;
+  secondMinutes: number;
+  relearnMinutes: number;
+  maximumDays: number;
+  newLimit: number;
+  reviewLimit: number;
+  sessionLimit: number;
+}
+export const DEFAULT_STUDY: Readonly<StudyPolicy> = Object.freeze({
+  retention: RECALL_POLICY.desiredRetention, firstMinutes: 1, secondMinutes: 10, relearnMinutes: 10,
+  maximumDays: RECALL_POLICY.maximumIntervalDays, newLimit: 10000, reviewLimit: 10000, sessionLimit: 10000,
+});
+
+export function validPolicy(input: unknown): input is StudyPolicy {
+  if (!input || typeof input !== "object" || Object.keys(input).length !== Object.keys(DEFAULT_STUDY).length) return false;
+  const p = input as StudyPolicy;
+  const range = (n: number, min: number, max: number) => Number.isSafeInteger(n) && n >= min && n <= max;
+  return typeof p.retention === "number" && p.retention >= 0.7 && p.retention <= 0.99 &&
+    range(p.firstMinutes,1,1439) && range(p.secondMinutes,p.firstMinutes+1,1440) && range(p.relearnMinutes,1,1440) &&
+    range(p.maximumDays,1,36500) && range(p.newLimit,0,10000) && range(p.reviewLimit,0,10000) && range(p.sessionLimit,1,10000);
+}

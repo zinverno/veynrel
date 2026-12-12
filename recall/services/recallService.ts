@@ -1,3 +1,4 @@
+import { remaining, type Memory } from "../store/memory";
 import { inspectEvidence } from "../quality";
 import { createRecallCandidate } from "../domain/identity";
 import { matchesRecallScope } from "../domain/topics";
@@ -110,18 +111,32 @@ export class RecallService {
     return next;
   }
 
-  /** No daily limits yet. The inventory/storage bound also bounds an unpaginated queue. */
+  policy() { return this.store.policy(); }
+  undoId() { return this.store.undoId(); }
+  history() { return { memory: this.store.memory(), revision: this.store.getRevision() }; }
+  configure(memory: Memory, revision: number) { return this.store.configure(memory.policy, memory.suspended, revision); }
+  async undo(eventId: string, signal: AbortSignal) {
+    const { events } = this.store.memory(), last = events[events.length-1];
+    if (!last || last.id !== eventId || last.mode !== "review") throw Error("No current grade");
+    const beforeCommit = await this.verifyCard(last.card, signal);
+    await this.store.undo(last.id, this.clock(), { beforeCommit, signal });
+  }
+
+  /** Quotas govern presentation only. Summary and Health still count every due date. */
   listDue(at: number, limit = MAX_RECALL_CARDS, scope: RecallScope = {}) {
     this.validateQueryTime(at);
     if (!Number.isSafeInteger(limit) || limit < 0 || limit > MAX_RECALL_CARDS) throw new Error("Invalid Recall queue limit.");
-    return this.activeCards().filter((card) => matchesRecallScope(card, scope) && card.schedule.dueAt <= at)
-      .sort((a, b) => a.schedule.dueAt - b.schedule.dueAt || compareStrings(a.id, b.id)).slice(0, limit).map(copyRecallCard);
+    const memory = this.store.memory(), suspended = new Set(memory.suspended);
+    const quota = remaining(memory, at);
+    return this.activeCards().filter((card) => !suspended.has(card.id) && matchesRecallScope(card, scope) && card.schedule.dueAt <= at)
+      .sort((a, b) => a.schedule.dueAt - b.schedule.dueAt || compareStrings(a.id, b.id))
+      .filter(card => (card.schedule.reviewCount ? quota.reviews-- : quota.fresh--) > 0).slice(0, limit).map(copyRecallCard);
   }
 
   previewCard(id: string, at: number) {
     const card = this.requireCard(id);
     if (card.state !== "active") throw new Error("Retired Recall cards cannot be reviewed.");
-    return previewRatings(card.schedule, at);
+    return previewRatings(card.schedule, at, this.store.policy());
   }
 
   reviewCard(id: string, rating: RecallRating, reviewedAt: number, beforeCommit?: () => Promise<void>) { return this.store.reviewCard(id, rating, reviewedAt, { beforeCommit }); }

@@ -7,12 +7,13 @@ export const MAX_RECALL_STORAGE_LENGTH = 32 * 1024 * 1024;
 export interface RecallStoragePort {
   read(): Promise<string | null>;
   /** Required before rewriting a loaded legacy schema; preserve exact original contents. */
-  backupOriginal?(contents: string): Promise<void>;
-  write(contents: string): Promise<void>;
+  backupOriginal?(contents: string, target?: number): Promise<void>;
+  write(contents: string, previous?: string | null, guard?: () => Promise<void>): Promise<void>;
 }
 
 export interface RecallCardsSnapshot {
-  version: typeof RECALL_SCHEMA_VERSION;
+  version: typeof RECALL_SCHEMA_VERSION | 5;
+  memory?: import("./memory").Memory;
   updatedAt: number;
   /** Absent in legacy/targeted-only inventories. Only a complete vault scan establishes coverage. */
   inventoryCompletedAt?: number;

@@ -1,4 +1,4 @@
-import { currentLanguage, dateLocale, t } from "../../i18n";
+import { localLabel, currentLanguage, dateLocale, t } from "../../i18n";
 import type { RecallProductSnapshot } from "../../recall/product/types";
 
 /** Display only. Never feeds localized values back into scheduler math. */
@@ -19,15 +19,16 @@ export function recallViewModel(snapshot: RecallProductSnapshot) {
   const mode = blocked ? snapshot.confirmingRecovery ? "confirm" : "recovery"
     : snapshot.loadState !== "ready" ? "loading" : session ? session.complete ? "complete" : "session"
     : snapshot.firstRun ? "first-run" : snapshot.summary?.active ? "overview" : "empty";
+  const completion = snapshot.summary?.due ? localLabel("Сессия завершена. Остались карточки к повторению.", "Session finished. Cards are still due.") : t("@recall.caught-up");
   const status = snapshot.error ? t(`@recall.error.${snapshot.error}`)
     : snapshot.recovering ? t("@recall.recovering") : snapshot.reviewSaving ? t("@recall.saving")
-    : snapshot.refreshing ? t("@recall.scanning") : session?.complete ? t("@recall.caught-up")
+    : snapshot.refreshing ? t("@recall.scanning") : session?.complete ? completion
     : session?.revealed ? t("@recall.answer-revealed") : snapshot.inventoryResult
       ? snapshot.inventoryResult.complete && snapshot.inventoryResult.committed ? t("@recall.found", { n: snapshot.summary?.active ?? 0 })
         : t("@recall.incomplete") : undefined;
   return {
     sourceIssue: snapshot.sourceIssue, scope: snapshot.scope, facets: snapshot.facets,
-    mode, busy, status, error: Boolean(snapshot.error), title: t("@recall.title"), introduction: t("@recall.introduction"),
+    mode, busy, status, completion, policy: snapshot.policy, error: Boolean(snapshot.error), title: t("@recall.title"), introduction: t("@recall.introduction"),
     retry: snapshot.loadState === "unavailable", canRecover: snapshot.canRecover,
     recoveryTitle: t(snapshot.loadState === "unavailable" ? "@recall.unavailable" : "@recall.recovery-title"),
     emptyTitle: snapshot.totalActive && !snapshot.summary?.active ? t("@recall.topics.no-match") : t(snapshot.inventoryResult?.complete && snapshot.inventoryResult.committed ? "@recall.empty" : "@recall.no-active"),

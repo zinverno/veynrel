@@ -35,7 +35,7 @@ describe("Recall v1 to v4 read-only migration", () => {
     if (mutation === "review") await store.reviewCard(candidate().id, "good", 200);
     else if (mutation === "targeted") await store.admit([candidate()], 200);
     else await store.reconcile(request([candidate()], 200));
-    expect(JSON.parse(storage.bytes()!) as unknown).toMatchObject({ version: 4 });
+    expect(JSON.parse(storage.bytes()!) as unknown).toMatchObject({ version: mutation === "review" ? 5 : 4 });
     expect(store.hasFullInventory()).toBe(mutation === "inventory");
     const restarted = new RecallStore(storage); expect(await restarted.load()).toEqual({ status: "loaded", writable: true });
     expect(restarted.listCards()).toEqual(store.listCards());
