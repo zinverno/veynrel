@@ -31,7 +31,7 @@ describe("Recall dedicated DataAdapter storage", () => {
     expect([...f.files.keys()]).toEqual([f.path, backup]);
     expect(f.adapter.write.mock.calls.map(([path]) => path)).toEqual([f.path, backup, f.path]);
     const restarted = new RecallStore(f.storage); await restarted.load(); expect(restarted.listCards()).toEqual(f.store.listCards());
-    expect(f.adapter.read.mock.calls.map(([path]) => path)).toEqual([f.path, backup, f.path, f.path, f.path]);
+    expect(f.adapter.read.mock.calls.map(([path]) => path)).toEqual([f.path, f.path, backup, f.path, f.path, f.path, f.path]);
   });
 
   it("tolerates an already-created directory, but refuses files in the parent chain", async () => {

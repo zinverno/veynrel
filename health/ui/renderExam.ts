@@ -1,6 +1,6 @@
 import type { App } from "obsidian";
 import { localLabel as l } from "../../i18n";
-import { answerKey, exerciseOf, orderedChoices } from "../../recall/domain/exercise";
+import { matchesAnswer, exerciseOf, orderedChoices } from "../../recall/domain/exercise";
 import { advance, readExam, type Exam } from "../../recall/domain/exam";
 import type { RecallProductPort } from "../../recall/product/types";
 import { healthButton } from "./renderHealthHome";
@@ -49,7 +49,7 @@ export function renderExam(parent: HTMLElement, app: App, port: RecallProductPor
       void port.verifyStudy!(card.id,signal).then(() => {
         if (signal.aborted) return;
         input.disabled = true;
-        const match = item && item.type !== "practice" ? item.answers.some(v=>answerKey(v)===answerKey(input.value)) : undefined;
+        const match = item && item.type !== "practice" ? matchesAnswer(item,input.value) : undefined;
         body.createEl("p",{text:match === undefined ? l("Сравните объяснение с образцом","Check your explanation against the rubric") :
           match ? l("Совпадение","Match") : l("Текст отличается","Text differs"),attr:{role:"status"}});
         body.createEl("blockquote",{text:item?.answers.join(" · ") ?? card.answer});

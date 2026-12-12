@@ -1,0 +1,141 @@
+{
+  "inputs": {
+    "recall/domain/topics.ts": "183642fd6e66be1956229b9de73f96b5e82152e9957c8007fd8c348f8b2ff1dd",
+    "utils/stableHash.ts": "47b7c7c52a0dac945330592711bc976c02a56b99b46dc5e9dd4278e2cd358d44",
+    "health/domain/validation.ts": "ffd51eaee2dd3763a32d7ce8fa77df87ae3d5c9ecb9d739a178a2b35170804ec",
+    "recall/domain/card.ts": "9281d5b09d9572776e7202424af2b4e1add3b2049bc9e6fd2ca14749de6972fe",
+    "recall/domain/identity.ts": "60f8ad764947bc146f4937645369806a4f7489dd0c3e69ce2011e2e2817cdd1c",
+    "recall/scheduler/policy.ts": "ff2f82c4b42a57520f4c03ebb8886941d198fdd72b667b259cfcd9ae657cad57",
+    "recall/scheduler/types.ts": "c5010eb0b7c569362f2a4818980e3239c396a7c10ee6e64b170eb379127ebefd",
+    "recall/scheduler/validation.ts": "d0c84ba6d538dfb255b7c9ece00dfdc19a09bf51ae3ba2570f09a79a3381438a",
+    "recall/scheduler/fsrs6.ts": "b672dc276d66ef7dd777bfc31564403df8b007a8b95cd22344d89613f8ebb372",
+    "recall/store/memory.ts": "71f580e5c36b5308d429c6a2018ae19faa77faf3e1480543fd85f9635e34025a",
+    "recall/domain/validation.ts": "052a1edda4c563804093ecbf1dbb2975a3eea9c3bdf517b70e2d856912a8fc05",
+    "recall/store/types.ts": "a56089ac2a757a962244b3807aaabdf49ac26c1ac5c624ff5d1bf291232ee9ab",
+    "recall/store/codec.ts": "eaf3700e4f03a1403394b1517152c0efcae7bb57d36ee193feea8bc11a34ba2c",
+    "recall/store/journal.ts": "97182919a458df5f4b20440aab836bd424c73b6d606162d61a86020ff14511ae",
+    "recall/store/obsidianRecallStorage.ts": "4cdf62710feb11250baaf610b80ea980ea27021d43975b31f3e3f4e99600200d",
+    "recall/cancellation.ts": "cbfe2568a763de390f311998e8a586fde92658a8bf35dc763d4eb77318dcbffd",
+    "recall/store/recallStore.ts": "1e21fd8f804742f38c95971f0236d58b91503bef793dc164184b777e21e799ec"
+  },
+  "host": "Node file-backed DataAdapter, single process, OS cache, no fsync claim",
+  "migration": {
+    "reads": 16,
+    "writes": 7,
+    "readBytes": 399819,
+    "writeBytes": 175086,
+    "ms": 14.752037000000001
+  },
+  "identities": 100,
+  "observations": [
+    {
+      "events": 10000,
+      "ordinary": {
+        "reads": 7,
+        "writes": 3,
+        "readBytes": 62932,
+        "writeBytes": 27388,
+        "ms": 1.2113160000008065
+      },
+      "lastCheckpoint": {
+        "n": 9729,
+        "reads": 11,
+        "writes": 5,
+        "readBytes": 233517,
+        "writeBytes": 98498,
+        "ms": 2.35993100000087
+      },
+      "open": {
+        "reads": 12,
+        "writes": 0,
+        "readBytes": 249278,
+        "writeBytes": 0,
+        "ms": 13.959037000000535
+      },
+      "audit": {
+        "reads": 313,
+        "writes": 0,
+        "readBytes": 5862705,
+        "writeBytes": 0,
+        "ms": 234.96738600000026
+      },
+      "hash": "15709e941206ee5c1f77ea2bfa265cdfe66f172d5f9b158864326171bc78c489"
+    },
+    {
+      "events": 50000,
+      "ordinary": {
+        "reads": 7,
+        "writes": 3,
+        "readBytes": 63448,
+        "writeBytes": 27612,
+        "ms": 0.8635920000015176
+      },
+      "lastCheckpoint": {
+        "n": 49665,
+        "reads": 11,
+        "writes": 5,
+        "readBytes": 235045,
+        "writeBytes": 99134,
+        "ms": 2.5539780000035535
+      },
+      "open": {
+        "reads": 14,
+        "writes": 0,
+        "readBytes": 289021,
+        "writeBytes": 0,
+        "ms": 26.030174999999872
+      },
+      "audit": {
+        "reads": 1563,
+        "writes": 0,
+        "readBytes": 29598075,
+        "writeBytes": 0,
+        "ms": 1356.0529270000043
+      },
+      "hash": "dc7fb71fa5569e8971f128c175695677aa2f7469f887ee5df1890ceac6ab8f37"
+    },
+    {
+      "events": 100000,
+      "ordinary": {
+        "reads": 7,
+        "writes": 3,
+        "readBytes": 130875,
+        "writeBytes": 56510,
+        "ms": 1.7443830000120215
+      },
+      "lastCheckpoint": {
+        "n": 99841,
+        "reads": 11,
+        "writes": 5,
+        "readBytes": 236227,
+        "writeBytes": 99725,
+        "ms": 2.6131729999906383
+      },
+      "open": {
+        "reads": 8,
+        "writes": 0,
+        "readBytes": 195030,
+        "writeBytes": 0,
+        "ms": 7.929741999992984
+      },
+      "audit": {
+        "reads": 3125,
+        "writes": 0,
+        "readBytes": 59298601,
+        "writeBytes": 0,
+        "ms": 2457.8571660000016
+      },
+      "hash": "f863c70a64093a164f3f91e968ae8ddc0b3cc87e3f9a190e8707441f70f7b9f9"
+    }
+  ],
+  "undo": {
+    "reads": 9,
+    "writes": 4,
+    "readBytes": 116061,
+    "writeBytes": 39191,
+    "ms": 3.512581000002683
+  },
+  "undoReloaded": true,
+  "repeatedUndoRejected": true,
+  "ms": 97726.09202400001
+}

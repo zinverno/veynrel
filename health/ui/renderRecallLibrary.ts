@@ -1,7 +1,7 @@
 import { exerciseOf } from "../../recall/domain/exercise";
 import { localLabel as l } from "../../i18n";
 import type { RecallProductPort } from "../../recall/product/types";
-import { classifyPair } from "../../recall/pairs";
+import { classifyPair, explainPair } from "../../recall/pairs";
 import { sourceLeads, reviewNeighbors, qualityPairs, type Finding } from "../../recall/quality";
 import { healthButton } from "./renderHealthHome";
 
@@ -45,7 +45,7 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
         const same = f.cards.length===2 && f.cards[0].question===f.cards[1].question;
         const label = f.exact ? l("Текст совпадает", "Same text") :
           same && f.kind==="related" ? l("Один вопрос, разные ответы. Возможны варианты.", "Same question, different answers. Check alternatives.") : names[f.kind];
-        row.createEl("summary", { text: label + " · " + (f.cards[0]?.question ?? f.quote) });
+        row.createEl("summary", { text: label + " · " + (f.cards[0] ? exerciseOf(f.cards[0])?.prompt ?? f.cards[0].question : f.quote) });
         if (f.score !== undefined) row.createEl("p",{text:l("Косинусная близость заметок · ","Note cosine similarity · ")+f.score.toFixed(3)});
         if (f.quote) row.createEl("blockquote", { text: f.quote });
         for (const c of f.cards) {
@@ -56,33 +56,58 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
         }
         let request: AbortController | undefined;
         if (f.cards.length===2 && author?.preparePair) {
+          const evidence=explainPair(f.cards[0],f.cards[1]);
+          const basis={
+            scope:l("Различаются условия или контекст.","Conditions or context differ."),
+            exact:l("Текст вопроса и ответы совпадают.","Matching question and answers."),
+            goal:l("Сверьте учебные цели.","Compare the learning goals."),
+            alternatives:l("Проверьте допустимые варианты.","Check accepted alternatives."),
+            polarity:l("Сверьте утверждение и отрицание.","Check polarity."),
+            quantity:l("Сверьте величины и единицы.","Check quantities and units."),
+            answer:l("Сравните ответы в источниках.","Compare both source answers."),
+            uncertain:l("Общих признаков недостаточно.","Insufficient evidence."),
+          };
+          row.createEl("p",{text:[basis[evidence.basis],...evidence.shared].join(" · ")});
           const preview=row.createDiv();
-          healthButton(row,l("Предпросмотр для локальной модели","Preview for local model"),()=>{
-            request?.abort();
+          const prepare=(cloud:boolean)=>{
+            request?.abort(); request=undefined;
             preview.empty();
             try {
-              const ticket=author.preparePair!(f.cards.map(c=>c.id));
+              const ticket=author.preparePair!(f.cards.map(c=>c.id),cloud);
               if (!ticket) throw Error();
               preview.createEl("p",{text:ticket.destination});
-              preview.createEl("p",{text:l("Проверьте, что сервер не пересылает данные. Только совет, без записи.",
+              if(cloud!==!!ticket.reserve) throw Error();
+              preview.createEl("p",{text:cloud ? l("Платная отправка в RouterAI → Baidu (Китай). Одна попытка, до 32 токенов ответа. Резерв 0,45 ₽ по ценам 12.12.2026. Сервис может изменить тариф. Установите внешний лимит до отправки.",
+                "Paid request to RouterAI → Baidu (China). One attempt, up to 32 output tokens. ₽0.45 reserve at Dec 12, 2026 rates. Rates may change. Set a provider spending cap first.") : l("Проверьте, что сервер не пересылает данные. Только совет, без записи.",
                 "Check that the server does not forward data. Advisory only. No changes.")});
               preview.createEl("pre",{cls:"veynrel-recall-pair",attr:{tabindex:"0"},text:ticket.instruction+"\n"+ticket.material});
+              const consent=cloud?preview.createEl("label"):undefined;
+              const opt=consent?.createEl("input",{type:"checkbox"});
+              consent?.createSpan({text:l("Я проверил текст и внешний лимит 0,45 ₽. Разрешаю одну отправку этой пары.","I verified the text and external ₽0.45 limit. I authorize one upload of this pair.")});
               const send=healthButton(preview,l("Отправить эту пару","Send this pair"),()=>{
+                if (cloud && !opt?.checked) return;
                 send.disabled=true;
                 const current=request=new AbortController();
                 const stop=()=>current.abort();
                 active?.signal.addEventListener("abort",stop,{once:true});
                 const cancelButton=healthButton(preview,l("Отмена","Cancel"),()=>{stop(); preview.empty();},"recall-pair-cancel");
-                void ticket.confirm(current.signal).then(result=>{
+                void ticket.confirm(current.signal,opt?.checked?ticket.reserve:0, cost=>{
+                  if(!current.signal.aborted) preview.createEl("p",{text:l("По ответу RouterAI · ","Reported cost · ")+cost+" ₽"});
+                }).then(result=>{
                   if (!current.signal.aborted) preview.createEl("p",{text:l("Мнение модели · ","Model suggestion · ")+names[result]});
                 }).catch(()=>{
-                  if (!current.signal.aborted) preview.setText(l("Сверьте источники и модель.","Check the sources and model."));
+                  if (!current.signal.aborted) preview.createEl("p",{text:cloud ?
+                    l("Нет проверенного результата. Сверьте расход в RouterAI до повторной попытки.","No verified result. Check RouterAI billing before trying again."):
+                    l("Сверьте источники и модель.","Check the sources and model.")});
                 }).finally(()=>{ cancelButton.remove(); active?.signal.removeEventListener("abort",stop); });
-              },"recall-pair-send");
+              },cloud?"recall-cloud-send":"recall-pair-send",cloud);
+              if(opt)opt.onchange=()=>{send.disabled=!opt.checked || !!request;};
             } catch {
-              preview.setText(l("Нужны две актуальные карточки и Ollama на 127.0.0.1 без ключа.","Requires two current cards and Ollama on 127.0.0.1 without a key."));
+              preview.setText(cloud?l("Проверьте профиль RouterAI, DeepSeek V4 Pro 0813, длину пары и предыдущие списания.","Check the RouterAI profile, DeepSeek V4 Pro 0813, input length and previous charges."):l("Нужны две актуальные карточки и Ollama на 127.0.0.1 без ключа.","Requires two current cards and Ollama on 127.0.0.1 without a key."));
             }
-          },"recall-pair-preview");
+          };
+          healthButton(row,l("Предпросмотр для локальной модели","Preview for local model"),()=>prepare(false),"recall-pair-preview");
+          healthButton(row,l("Что получит RouterAI","Preview for RouterAI"),()=>prepare(true),"recall-cloud-preview");
         }
         healthButton(row, l("Отложить", "Defer"), () => { request?.abort(); row.remove(); }, "recall-defer");
       }

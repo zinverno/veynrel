@@ -1,0 +1,240 @@
+{
+  "head": "89076d284508e49e4478cf2506e68ebaaff576a0",
+  "fingerprint": {
+    "runtime": "b9a030836cbd99d9d81a67abc2ff08b406fdf55d34b469a5b911850925c839ce",
+    "runner": "1aa44c1dd65f345cf6fb3f2da27ff1426ebcc76e91148aaf37dd633e92a49941",
+    "dev": "2d8730f925d1be1b1bae31581d53a501883099730278e8788d5e1287c0ccdbea",
+    "protocol": "597a0062eb24facdabfcf9592dc0ea0a219cb01691147a18e466bd2dfc76362f"
+  },
+  "blind": true,
+  "cards": 240,
+  "admitted": 240,
+  "pairs": 120,
+  "candidates": {
+    "unique": 1778,
+    "maxDirected": 12,
+    "unjudged": {
+      "duplicate": 0,
+      "conflict": 0,
+      "related": 26,
+      "unrelated": 1665
+    },
+    "ms": 75.10435399999997,
+    "recall": {
+      "duplicate": {
+        "k": 25,
+        "n": 30,
+        "value": 0.8333333333333334,
+        "ci95": [
+          0.6643564934133497,
+          0.9266345767456823
+        ]
+      },
+      "conflict": {
+        "k": 27,
+        "n": 30,
+        "value": 0.9,
+        "ci95": [
+          0.7437891726682571,
+          0.9654001115225814
+        ]
+      },
+      "related": {
+        "k": 24,
+        "n": 30,
+        "value": 0.8,
+        "ci95": [
+          0.6269430343619583,
+          0.9049489287811706
+        ]
+      },
+      "unrelated": {
+        "k": 11,
+        "n": 30,
+        "value": 0.36666666666666664,
+        "ci95": [
+          0.21873920712263448,
+          0.5448643648137528
+        ]
+      }
+    }
+  },
+  "provided": {
+    "confusion": {
+      "duplicate": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 15,
+        "unrelated": 15,
+        "miss": 0,
+        "invalid": 0
+      },
+      "conflict": {
+        "duplicate": 0,
+        "conflict": 1,
+        "related": 23,
+        "unrelated": 6,
+        "miss": 0,
+        "invalid": 0
+      },
+      "related": {
+        "duplicate": 1,
+        "conflict": 0,
+        "related": 13,
+        "unrelated": 16,
+        "miss": 0,
+        "invalid": 0
+      },
+      "unrelated": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 2,
+        "unrelated": 28,
+        "miss": 0,
+        "invalid": 0
+      }
+    },
+    "metrics": {
+      "duplicate": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 30,
+        "precision": {
+          "k": 0,
+          "n": 1,
+          "value": 0,
+          "ci95": [
+            0,
+            0.7934506882081973
+          ]
+        },
+        "recall": {
+          "k": 0,
+          "n": 30,
+          "value": 0,
+          "ci95": [
+            0,
+            0.11351339476145204
+          ]
+        },
+        "f1": 0,
+        "pass": false
+      },
+      "conflict": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 29,
+        "precision": {
+          "k": 1,
+          "n": 1,
+          "value": 1,
+          "ci95": [
+            0.2065493117918027,
+            1
+          ]
+        },
+        "recall": {
+          "k": 1,
+          "n": 30,
+          "value": 0.03333333333333333,
+          "ci95": [
+            0.005908590316197976,
+            0.16670391146115726
+          ]
+        },
+        "f1": 0.06451612903225806,
+        "pass": false
+      }
+    }
+  },
+  "routed": {
+    "confusion": {
+      "duplicate": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 15,
+        "unrelated": 10,
+        "miss": 5,
+        "invalid": 0
+      },
+      "conflict": {
+        "duplicate": 0,
+        "conflict": 1,
+        "related": 23,
+        "unrelated": 3,
+        "miss": 3,
+        "invalid": 0
+      },
+      "related": {
+        "duplicate": 1,
+        "conflict": 0,
+        "related": 13,
+        "unrelated": 10,
+        "miss": 6,
+        "invalid": 0
+      },
+      "unrelated": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 2,
+        "unrelated": 9,
+        "miss": 19,
+        "invalid": 0
+      }
+    },
+    "metrics": {
+      "duplicate": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 30,
+        "precision": {
+          "k": 0,
+          "n": 1,
+          "value": 0,
+          "ci95": [
+            0,
+            0.7934506882081973
+          ]
+        },
+        "recall": {
+          "k": 0,
+          "n": 30,
+          "value": 0,
+          "ci95": [
+            0,
+            0.11351339476145204
+          ]
+        },
+        "f1": 0,
+        "pass": false
+      },
+      "conflict": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 29,
+        "precision": {
+          "k": 1,
+          "n": 1,
+          "value": 1,
+          "ci95": [
+            0.2065493117918027,
+            1
+          ]
+        },
+        "recall": {
+          "k": 1,
+          "n": 30,
+          "value": 0.03333333333333333,
+          "ci95": [
+            0.005908590316197976,
+            0.16670391146115726
+          ]
+        },
+        "f1": 0.06451612903225806,
+        "pass": false
+      }
+    }
+  },
+  "predictionsSHA256": "8c22bfa5f0d8bd41dcd095b9dd7f7ab41a20458bccb991ca9532143629ea6a23",
+  "receiptSHA256": "ea08cab6d9be2f31d6756c3fc034a6dc483178ad5137374a7fc0327181bc169d"
+}

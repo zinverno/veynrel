@@ -8,6 +8,8 @@ export interface RecallSchedule {
   readonly policyVersion: 1;
   readonly phase: RecallPhase;
   readonly step?: number;
+  /** Present only while traversing a sequence longer than the original policy. */
+  readonly stepCount?: number;
   readonly dueAt: number;
   readonly lastReviewAt?: number;
   readonly stability?: number;

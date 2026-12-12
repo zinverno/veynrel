@@ -1,4 +1,7 @@
-import { type Memory } from "../store/memory";
+import { copyPolicy, type StudyPolicy } from "../scheduler/policy";
+import { planReschedule } from "../scheduler/workload";
+import { stableHash } from "../../utils/stableHash";
+import { type Adjustment, type Memory } from "../store/memory";
 import { inspectEvidence } from "../quality";
 import { createRecallCandidate } from "../domain/identity";
 import { matchesRecallScope } from "../domain/topics";
@@ -80,6 +83,7 @@ export class RecallService {
   getLoadResult(): RecallLoadResult { return this.store.getLoadResult(); }
   listCards(filter?: RecallCardFilter) { return this.store.listCards(filter); }
   getCard(id: string) { return this.store.getCard(id); }
+  importInventory() {return {revision:this.store.getRevision(), cards:this.store.listCards(),units:this.store.storageUnits()};}
   hasFullInventory(): boolean { return this.store.hasFullInventory(); }
 
   /** Reconcile this note only; retirement requires a complete, fresh snapshot. */
@@ -112,10 +116,66 @@ export class RecallService {
 
   policy() { return this.store.policy(); }
   undoId() { return this.store.undoId(); }
-  history() { return { memory: this.store.memory(), revision: this.store.getRevision() }; }
+  history() { return { memory: this.store.memory(), revision: this.store.getRevision(),journal:this.store.journalInfo() }; }
+  journalInfo(){return this.store.journalInfo();}
+  restoreConfirmed(){return this.store.restoreConfirmed();}
+  enableJournal(revision:number){return this.store.enableJournal(revision);}
+  fullHistory(){return this.store.fullHistory();}
+
+  private pendingPlan?: {id:string; change:Adjustment; revision:number; sources:()=>Promise<void>};
+  async previewDates(target:StudyPolicy, revision:number, signal:AbortSignal, rollback=false) {
+    this.pendingPlan=undefined;
+    if (revision!==this.store.getRevision() || !this.store.journalInfo().segmented) throw Error("History changed");
+    const at=this.clock(), policy=copyPolicy(target);
+    const previous=this.store.previousAdjustment();
+    const before=this.policy();
+    const inventory=this.listCards();
+    const plan=planReschedule(inventory,this.store.memory().suspended,policy,at);
+    if (rollback) {
+      if (!previous) throw Error("Missing rollback");
+      plan.changes=previous.changes.map(c=>({id:c.id,before:c.after,after:c.before}));
+      plan.earlier=plan.changes.filter(c=>c.after.dueAt<c.before.dueAt).length;
+      plan.later=plan.changes.length-plan.earlier;
+    }
+    const change:Adjustment={id:crypto.randomUUID(),before,after:rollback?previous!.before:policy,
+      position:this.store.journalInfo().events,changes:plan.changes,...(rollback?{reverses:previous!.id}:{})};
+    const byPath=new Map<string,typeof inventory>();
+    for (const c of change.changes) {
+      const current=this.requireCard(c.id);
+      if (current.state!=="active") throw Error("Inactive source");
+      const list=byPath.get(current.path)??[]; list.push(current);byPath.set(current.path,list);
+    }
+    const currentChecks:(()=>boolean)[]=[], hashes:string[]=[];
+    for(const [path,cards] of byPath) {
+      throwIfAborted(signal);
+      const note=await this.source.captureNote(path,signal);
+      if (note.complete===false || !note.isCurrent() || note.content===undefined) throw new RecallFreshnessError("stale-inventory");
+      const signature=(c:RecallCardCandidate)=>JSON.stringify([c.question,c.answer,c.kind,
+        c.vocabulary?.language,c.vocabulary?.translationLanguage,c.vocabulary?.direction,c.studyTags]);
+      const matches=new Set(note.cards.map(signature));
+      for (const c of cards) if (!matches.has(signature(c))) throw new RecallFreshnessError("stale-inventory");
+      currentChecks.push(()=>note.isCurrent()); hashes.push(stableHash(note.content));
+    }
+    const sources=async()=>{
+      throwIfAborted(signal);
+      if (revision!==this.store.getRevision() || currentChecks.some(fn=>!fn())) throw new RecallFreshnessError("stale-inventory");
+    };
+    await sources();
+    const id=stableHash(JSON.stringify([at,change,revision,hashes]));
+    if (change.changes.length) this.pendingPlan={id,change,revision,sources};
+    return {id,...structuredClone(plan),before:copyPolicy(before),after:copyPolicy(change.after)};
+  }
+
+  async confirmDates(id:string,signal:AbortSignal) {
+    const plan=this.pendingPlan;
+    this.pendingPlan=undefined;
+    if (!plan || plan.id!==id) throw Error("Invalid preview");
+    await plan.sources();
+    await this.store.applyAdjustment(plan.change,plan.revision,{signal,beforeCommit:plan.sources});
+  }
   configure(memory: Memory, revision: number) { return this.store.configure(memory.policy, memory.suspended, revision); }
   async undo(eventId: string, signal: AbortSignal) {
-    const { events } = this.store.memory(), last = events[events.length-1];
+    const last=this.store.lastEvent();
     if (!last || last.id !== eventId || last.mode !== "review") throw Error("No current grade");
     const beforeCommit = await this.verifyCard(last.card, signal);
     await this.store.undo(last.id, this.clock(), { beforeCommit, signal });
@@ -127,6 +187,7 @@ export class RecallService {
     if (!Number.isSafeInteger(limit) || limit < 0 || limit > MAX_RECALL_CARDS) throw new Error("Invalid Recall queue limit.");
     if (!limit) return [];
     const quota = this.store.availability(at);
+    if (quota.timeMs===0) return [];
     const candidates = this.activeCards();
     const eligible = (card: typeof candidates[number]) => card.schedule.dueAt <= at && matchesRecallScope(card,scope) &&
       !quota.suspended.has(card.id) && (card.schedule.reviewCount ? quota.reviews : quota.fresh) > 0;
@@ -146,9 +207,9 @@ export class RecallService {
     return previewRatings(card.schedule, at, this.store.policy());
   }
 
-  async reviewCard(id: string, rating: RecallRating, reviewedAt: number, beforeCommit?: () => Promise<void>) {
+  async reviewCard(id: string, rating: RecallRating, reviewedAt: number, beforeCommit?: () => Promise<void>, activeMs?:number) {
     const revision = this.cachedRevision;
-    const outcome = await this.store.reviewCard(id, rating, reviewedAt, { beforeCommit });
+    const outcome = await this.store.reviewCard(id, rating, reviewedAt, { beforeCommit, activeMs });
     // Only a sole schedule change can reuse topic facets and cached identity order.
     if (revision === this.cachedRevision && this.store.getRevision() === revision + 1) {
       const index = this.active.findIndex(c=>c.id===id);
@@ -160,7 +221,7 @@ export class RecallService {
     return outcome;
   }
 
-  getRetrievability(id: string, at: number) { return getRetrievability(this.requireCard(id).schedule, at); }
+  getRetrievability(id: string, at: number) { return getRetrievability(this.requireCard(id).schedule, at, this.store.policy()); }
 
   /** New is a subset of Learning; phase counts include all active cards in that phase. */
   getSummary(at: number, scope: RecallScope = {}) {

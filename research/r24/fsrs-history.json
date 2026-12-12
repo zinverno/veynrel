@@ -1,0 +1,297 @@
+{
+  "protocol": "501cc9efcacbde5729e603b1124054a67170a50d3617a4ab1e0a4edc75b85dfa",
+  "runner": "6cab18f80886d94da5768d368ed68fc5cf30b355323c16d7b7a03e36b8a2ae01",
+  "source": {
+    "repo": "open-spaced-repetition/py-fsrs",
+    "commit": "cb8b14e5157d14e7f8e448be2e5cbb933197ff6c",
+    "license": "MIT",
+    "csvSHA256": "1cebb655825974579538877d018b5ffc8cc324bb6bb6fda9cbd5da85cfe9e445",
+    "bytes": 686229
+  },
+  "implementation": {
+    "optimizer": "0c77bdb69dbfc1bc373ce1d4fb01df877a9a7cfbb8a6064a72cda04c43952409",
+    "fsrs6": "b672dc276d66ef7dd777bfc31564403df8b007a8b95cd22344d89613f8ebb372",
+    "policy": "ff2f82c4b42a57520f4c03ebb8886941d198fdd72b667b259cfcd9ae657cad57",
+    "validation": "d0c84ba6d538dfb255b7c9ece00dfdc19a09bf51ae3ba2570f09a79a3381438a",
+    "types": "c5010eb0b7c569362f2a4818980e3239c396a7c10ee6e64b170eb379127ebefd"
+  },
+  "observed": {
+    "participants": 1,
+    "cards": 1205,
+    "rows": 12580,
+    "presentationsByPeriod": [
+      7548,
+      2516,
+      2516
+    ],
+    "daysWithReviewsUTC": 50,
+    "durationMs": 161532699,
+    "initial": 1205,
+    "sameDay": 6046
+  },
+  "result": {
+    "train": 2704,
+    "validation": 1288,
+    "test": 1337,
+    "excluded": 0,
+    "digest": "713d2474f861ed65c9273a27d1456872d8aa2a4c95b6e2c4121727686207fdbb",
+    "modelDigest": "8c7992f93a2e62c63856bc345b2e5d05c0160c5d4be0f9b510eae542daf77bd8",
+    "validationScores": {
+      "baseline": {
+        "n": 1288,
+        "loss": 0.4172723344069552,
+        "brier": 0.12694593962394857,
+        "ece": 0.049223388178686364,
+        "reviewsPer100Days": 49.641237239601665,
+        "bins": [
+          {
+            "n": 0,
+            "predicted": 0,
+            "observed": 0
+          },
+          {
+            "n": 0,
+            "predicted": 0,
+            "observed": 0
+          },
+          {
+            "n": 0,
+            "predicted": 0,
+            "observed": 0
+          },
+          {
+            "n": 6,
+            "predicted": 0.3863600563964554,
+            "observed": 0.8333333333333334
+          },
+          {
+            "n": 15,
+            "predicted": 0.4549018125145706,
+            "observed": 0.6
+          },
+          {
+            "n": 42,
+            "predicted": 0.563803289115104,
+            "observed": 0.6428571428571429
+          },
+          {
+            "n": 102,
+            "predicted": 0.6543471801233652,
+            "observed": 0.696078431372549
+          },
+          {
+            "n": 330,
+            "predicted": 0.7607696876592349,
+            "observed": 0.806060606060606
+          },
+          {
+            "n": 526,
+            "predicted": 0.8520586181653121,
+            "observed": 0.903041825095057
+          },
+          {
+            "n": 267,
+            "predicted": 0.9221025921279576,
+            "observed": 0.8876404494382022
+          }
+        ]
+      },
+      "fitted": {
+        "n": 1288,
+        "loss": 0.4108889238367684,
+        "brier": 0.12451738212579577,
+        "ece": 0.02398307546100855,
+        "reviewsPer100Days": 40.76142181550951,
+        "bins": [
+          {
+            "n": 0,
+            "predicted": 0,
+            "observed": 0
+          },
+          {
+            "n": 0,
+            "predicted": 0,
+            "observed": 0
+          },
+          {
+            "n": 0,
+            "predicted": 0,
+            "observed": 0
+          },
+          {
+            "n": 0,
+            "predicted": 0,
+            "observed": 0
+          },
+          {
+            "n": 11,
+            "predicted": 0.46026829867888225,
+            "observed": 0.7272727272727273
+          },
+          {
+            "n": 24,
+            "predicted": 0.5530971460455981,
+            "observed": 0.5
+          },
+          {
+            "n": 77,
+            "predicted": 0.645531049056954,
+            "observed": 0.6753246753246753
+          },
+          {
+            "n": 233,
+            "predicted": 0.7552541551689002,
+            "observed": 0.7854077253218884
+          },
+          {
+            "n": 527,
+            "predicted": 0.8591306972743514,
+            "observed": 0.872865275142315
+          },
+          {
+            "n": 416,
+            "predicted": 0.9257711715612373,
+            "observed": 0.9014423076923077
+          }
+        ]
+      }
+    },
+    "baseline": {
+      "n": 1337,
+      "loss": 0.45145675870496016,
+      "brier": 0.1404917009125348,
+      "ece": 0.02492162381842334,
+      "reviewsPer100Days": 45.505252436604806,
+      "bins": [
+        {
+          "n": 0,
+          "predicted": 0,
+          "observed": 0
+        },
+        {
+          "n": 0,
+          "predicted": 0,
+          "observed": 0
+        },
+        {
+          "n": 0,
+          "predicted": 0,
+          "observed": 0
+        },
+        {
+          "n": 5,
+          "predicted": 0.37696931662378863,
+          "observed": 0.4
+        },
+        {
+          "n": 15,
+          "predicted": 0.4530790559424658,
+          "observed": 0.6666666666666666
+        },
+        {
+          "n": 24,
+          "predicted": 0.5596045709959495,
+          "observed": 0.75
+        },
+        {
+          "n": 103,
+          "predicted": 0.6540164010997656,
+          "observed": 0.6310679611650486
+        },
+        {
+          "n": 314,
+          "predicted": 0.7638059602554933,
+          "observed": 0.7898089171974523
+        },
+        {
+          "n": 617,
+          "predicted": 0.8540671843544761,
+          "observed": 0.8606158833063209
+        },
+        {
+          "n": 259,
+          "predicted": 0.9183883711391952,
+          "observed": 0.8764478764478765
+        }
+      ]
+    },
+    "fitted": {
+      "n": 1337,
+      "loss": 0.4520018546515924,
+      "brier": 0.14017228478093816,
+      "ece": 0.02909581293990704,
+      "reviewsPer100Days": 37.09777987441772,
+      "bins": [
+        {
+          "n": 0,
+          "predicted": 0,
+          "observed": 0
+        },
+        {
+          "n": 0,
+          "predicted": 0,
+          "observed": 0
+        },
+        {
+          "n": 0,
+          "predicted": 0,
+          "observed": 0
+        },
+        {
+          "n": 2,
+          "predicted": 0.3930204517649597,
+          "observed": 0.5
+        },
+        {
+          "n": 10,
+          "predicted": 0.45911131819226414,
+          "observed": 0.6
+        },
+        {
+          "n": 17,
+          "predicted": 0.556182707138357,
+          "observed": 0.7647058823529411
+        },
+        {
+          "n": 74,
+          "predicted": 0.6586751548425379,
+          "observed": 0.6081081081081081
+        },
+        {
+          "n": 222,
+          "predicted": 0.7592718279572713,
+          "observed": 0.7297297297297297
+        },
+        {
+          "n": 599,
+          "predicted": 0.8616993079576993,
+          "observed": 0.8447412353923205
+        },
+        {
+          "n": 413,
+          "predicted": 0.9231844292395553,
+          "observed": 0.8910411622276029
+        }
+      ]
+    },
+    "delta": {
+      "cards": 787,
+      "mean": 0.000545095946632268,
+      "ci95": [
+        -0.004250892303125149,
+        0.005341084196389685
+      ]
+    },
+    "reason": "test",
+    "status": "rejected"
+  },
+  "compute": {
+    "engine": "v24.14.1",
+    "platform": "linux",
+    "architecture": "x64",
+    "wallMs": 445.73394299999995,
+    "userCpuMs": 527.654,
+    "systemCpuMs": 22.702,
+    "processMaxRssKiB": 105616
+  }
+}
