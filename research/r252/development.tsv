@@ -1,0 +1,20 @@
+duplicate	What is the fixed length of the Tide bench?	0.75 m	How long is the Tide bench?	75 cm
+duplicate	Откуда в Лесном дворе берут воду для полива?	Из пруда.	Где набирают поливочную воду в Лесном дворе?	В пруду.
+duplicate	What day is the weekly cello rehearsal at Amber?	Thursday	Когда на неделе в Amber репетируют виолончелисты?	По четвергам.
+duplicate	Why is a grid used in the Fern notebook?	To align the symbols.	What purpose does the grid in Fern's notebook serve?	It keeps symbols aligned.
+duplicate	Сколько минут продолжается обычная разминка хора «Луч»?	Полчаса.	Какова длительность стандартной разминки хора «Луч»?	30 минут.
+duplicate	Which fabric lines the default Beacon sleeve?	Linen	Чем подшит стандартный чехол Beacon изнутри?	Льном.
+conflict	How many minutes exactly is the Arbor interval?	45 minutes	What is the exact duration of the Arbor interval?	1 hour
+conflict	Какая единственная метка стоит на коробке Сфера?	Синий круг.	Какой один знак на коробке Сфера?	Зелёный квадрат.
+conflict	What is the sole default port number in Lark edition B?	3140	Какой номер порта установлен по умолчанию в Lark редакции B?	4130
+conflict	How much does one sealed paper sample from Unit T weigh exactly?	1.2 kg	What is the precise mass of one sealed Unit T paper sample?	120 g
+conflict	Можно ли по правилам клуба «Сом» брать книги домой по субботам?	Да.	Разрешают ли правила «Сома» уносить книги в субботу?	Нет.
+conflict	Does the original Elm dial move clockwise in normal use?	Yes	Вращается ли исходная шкала Elm в штатном режиме по часовой стрелке?	Нет.
+related	What produces the glow in the cave mural?	Embedded glass beads.	What purpose does the glow serve in the cave mural?	It marks the route out.
+related	Какая линия проходит через остановку Яр?	Линия 7.	Назовите линию, проходящую через Яр.	Линия 8.
+related	When is Saffron open in winter?	10 to 16.	Какие часы работы Saffron летом?	С 9 до 19.
+related	What is the first step of the routine in Maple?	Soak the cloth.	What are the first two steps in the Maple routine?	Soak, then wring the cloth.
+related	Кто создал цикл «Окно»?	Пелена.	Как называется цикл Пелены?	Окно.
+related	Which shade could I use for a model of Luna?	Grey.	Назовите допустимый оттенок для модели Luna.	Серебристый.
+unrelated	How many legs does a beetle have?	Six.	Which colour is the upper stripe of flag Noon?	Amber.
+unrelated	Где репетирует хор «Игла»?	В подвале.	Куда впадает ручей Чайка?	В озеро Риф.
