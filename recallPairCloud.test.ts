@@ -10,7 +10,7 @@ const s={provider:"routerai" as const,model:"deepseek/deepseek-v4-pro-0813",base
 const signal=new AbortController().signal;
 const material=JSON.stringify([{question:"Left port?",answers:["Three"]},{question:"Port left?",answers:["Five"]}]);
 const quotes=["Left port","Three","Port left","Five"];
-const vote={label:"C",goal:"same",scope:"same",answers:"exclusive",quotes};
+const vote={label:"C",goal:"same",direction:"same",detail:"same",forward:false,backward:false,coexist:"no",scope:"same",answers:"exclusive",quotes};
 const response=(cost:unknown,content=JSON.stringify(vote))=>new Response(JSON.stringify({id:"rai-test",model:s.model,usage:{cost,prompt_tokens:123,completion_tokens:42},
   choices:[{finish_reason:"stop",message:{content}}]}),{headers:{"X-Generation-Id":"rai-test"}});
 function fixture(){
