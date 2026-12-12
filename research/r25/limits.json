@@ -1,0 +1,24 @@
+{
+  "selection": {
+    "assigned": 16,
+    "maximum": 1200,
+    "abovePilot": 0,
+    "input": 19200,
+    "output": 4096
+  },
+  "sources": {
+    "assigned": 4,
+    "maximum": 4500,
+    "abovePilot": 0,
+    "input": 18000,
+    "output": 6400
+  },
+  "audit": {
+    "assigned": 120,
+    "maximum": 1564,
+    "abovePilot": 65,
+    "input": 151189,
+    "output": 30720
+  },
+  "selectionPayload": "3b752a4f8d3d87223eed09d4ba77b6a99bc3d450739896adaa67ae0e168c538a"
+}

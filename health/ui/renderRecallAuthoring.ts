@@ -1,5 +1,5 @@
 import { type Exercise, exerciseLine } from "../../recall/domain/exercise";
-import type { RecallGenerationOptions } from "../../recall/authoring";
+import { groundedGeneration, type RecallGenerationOptions } from "../../recall/authoring";
 import { localLabel, t } from "../../i18n";
 import type { RecallAuthoringSnapshot } from "../../recall/product/recallAuthoringPort";
 import { healthButton } from "./renderHealthHome";
@@ -45,6 +45,18 @@ export function renderRecallAuthoring(parent: HTMLElement, snapshot: RecallAutho
       const details = section.createEl("details"); details.createEl("summary", { text: t("@recall.topics.instructions") });
       const extra = details.createEl("textarea", { attr: { "aria-label": t("@recall.topics.extra"), maxlength: "4000" } });
       extra.value = options.instructions; extra.addEventListener("change", () => actions.configureOptions?.({ instructions: extra.value }));
+      if (actions.configureOptions) healthButton(details, localLabel("Добавить проверку условий и цитат", "Add scope and quote instructions"), () => {
+        if (extra.value.includes(groundedGeneration)) return;
+        const instructions = [extra.value, groundedGeneration].filter(Boolean).join("\n");
+        if (instructions.length > extra.maxLength) {
+          extra.setCustomValidity(localLabel("Сократите свои указания.", "Shorten your instructions."));
+          extra.reportValidity();
+          extra.setCustomValidity("");
+          return;
+        }
+        extra.value = instructions;
+        actions.configureOptions?.({ instructions });
+      }, "recall-grounded-instructions");
       if (actions.openEditor) healthButton(details,t("@polish.catalog.instructions"),actions.openEditor,"recall-edit-instruction");
       else if (snapshot.prompt !== undefined && actions.savePrompt) {
         details.createEl("p", { text: t("@recall.topics.prompt-help") });

@@ -1,3 +1,4 @@
+import { advicePrompt } from "./recall/pairAdvice";
 import { cloudConnection, PairBilling } from "./recallPairCloud";
 import { openRecallPortability } from "./recallPortabilityModal";
 import { editRecallInsertion, reviewRecallInsertion } from "./recallInsertPreview";
@@ -112,6 +113,11 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
 
   private readonly pairBilling=new PairBilling();
 
+  reconcilePair(signal:AbortSignal) {
+    if(this.disposed || signal.aborted)throw Error();
+    return this.pairBilling.reconcile({...this.settings.get()},signal);
+  }
+
   preparePair(ids:readonly string[], cloud=false) {
     const settings = { ...this.settings.get() }, classify = this.classify;
     if ((cloud ? !cloudConnection(settings) : !classify || settings.provider !== "ollama" || settings.apiKey ||
@@ -124,7 +130,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
     const sources=cards.map(c=>resolveFlashcardNote(this.app,c.path));
     if (sources.some(f=>!f)) return;
     const material=pairMaterial(cards);
-    const quote=cloud ? this.pairBilling.prepare(settings,pairInstruction,material) : undefined;
+    const quote=cloud ? this.pairBilling.prepare(settings,material) : undefined;
     if (cloud && !quote) return;
     let used=false;
     const verify = async (signal:AbortSignal) => {
@@ -148,18 +154,21 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
       })) throw Error();
     };
     return {
-      destination: settings.baseUrl+" · "+settings.model, instruction:pairInstruction, material,
+      destination: settings.baseUrl+" · "+settings.model, instruction:cloud ? advicePrompt : pairInstruction, material,
       reserve:quote?.reserve,
-      confirm: async (signal:AbortSignal,approved=0,onCost?:(cost:number)=>void) => {
+      confirm: async (signal:AbortSignal,approved=0,onCost?:(cost:number)=>void,onQuotes?:(quotes:string[])=>void) => {
         if (used) throw Error();
         used=true;
         await verify(signal);
-        let raw:string;
         if(quote) {
-          const data=await quote.send(signal,approved);
+          const data=await quote.send(signal,approved,()=>verify(signal));
           onCost?.(data.cost);
-          raw=data.answer;
-        } else raw=await classify!(settings,pairInstruction,material,signal);
+          await verify(signal);
+          if(!data.advice)throw Error();
+          onQuotes?.(data.advice.quotes);
+          return data.advice.kind;
+        }
+        const raw=await classify!(settings,pairInstruction,material,signal);
         await verify(signal);
         return pairVote(raw);
       },

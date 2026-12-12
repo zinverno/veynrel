@@ -1,0 +1,47 @@
+{
+  "collection": 4,
+  "candidates": 2,
+  "unjudged": 0,
+  "outcomes": [
+    {
+      "slot": 1,
+      "target": "duplicate",
+      "local": "related",
+      "retrieved": true,
+      "direct": "rejected-alias",
+      "hybrid": "rejected-alias"
+    },
+    {
+      "slot": 2,
+      "target": "conflict",
+      "local": "related",
+      "retrieved": true,
+      "direct": "rejected",
+      "hybrid": "rejected"
+    },
+    {
+      "slot": 3,
+      "direct": "unknown"
+    },
+    {
+      "slot": 4,
+      "target": "duplicate",
+      "local": "related",
+      "retrieved": true,
+      "direct": "duplicate",
+      "hybrid": "duplicate"
+    },
+    {
+      "slot": 5,
+      "target": "conflict",
+      "local": "related",
+      "retrieved": true,
+      "direct": "conflict",
+      "hybrid": "conflict"
+    },
+    {
+      "slot": 6,
+      "validExcerpts": 3
+    }
+  ]
+}

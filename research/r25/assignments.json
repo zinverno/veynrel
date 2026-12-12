@@ -1,0 +1,31 @@
+{
+  "baseline": "75a937263eddd57bc5179aec96779aab43648fd4",
+  "locale": "en",
+  "template": "e05c871dfb79894a9e5f81f0ac10253bf66b017c11737ad12b237f62f41d5531",
+  "optionalInstruction": "dcef447022dac8ed0c31d9a57bb189b2c8662c6d76bbdd88e95882c744bce099",
+  "bounds": {
+    "baseline": {
+      "assigned": 96,
+      "abovePilot": 4,
+      "maximum": 12403,
+      "input": 454915,
+      "output": 153600
+    },
+    "grounded": {
+      "assigned": 96,
+      "abovePilot": 4,
+      "maximum": 12754,
+      "input": 456319,
+      "output": 153600
+    }
+  },
+  "sha256": {
+    "queue.json": "8a56d33e8d26f96866736694facfa33c11d02a0c5fe4020c79835bcabedb293a",
+    "mapping.json": "3a7b6977ecf0042343f67b1b8760e2b34d5777662b08f6aecad67a6e9b92c9e0",
+    "order-1.json": "d8c3e067769b5289e6beb8971080b0578c98312279150e4ab80252e777243e01",
+    "order-2.json": "a53358f0ae5a512dbf94a02f7aee6375fef96f8d6ad5a0805ec0a547aa00f1a0"
+  },
+  "sent": 0,
+  "reviewers": 0,
+  "observations": 0
+}

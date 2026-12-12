@@ -40,6 +40,15 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
     const show = (findings: Finding[]) => {
       results.empty();
       results.createEl("p", { text: l("Кандидаты для проверки, до 100. Изменений нет.", "Review candidates, up to 100. No changes made.") + " · " + findings.length });
+      if(author?.reconcilePair) healthButton(results,l("Сверить прошлое списание в RouterAI","Check previous RouterAI charge"),()=>{
+        const signal=active?.signal;
+        if(!signal || signal.aborted)return;
+        void author.reconcilePair!(signal).then(cost=>{
+          if(!signal.aborted)results.createEl("p",{text:l("Квитанция подтверждена","Receipt confirmed")+" · "+cost+" ₽"});
+        }).catch(()=>{
+          if(!signal.aborted)results.createEl("p",{text:l("Нет доступной квитанции. Неизвестные списания остаются заблокированы. Проверьте историю RouterAI.","No verifiable receipt. Unknown charges remain blocked. Check RouterAI history.")});
+        });
+      },"recall-cloud-reconcile");
       for (const f of findings.slice(0,100)) {
         const row = results.createEl("details");
         const same = f.cards.length===2 && f.cards[0].question===f.cards[1].question;
@@ -77,13 +86,13 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
               if (!ticket) throw Error();
               preview.createEl("p",{text:ticket.destination});
               if(cloud!==!!ticket.reserve) throw Error();
-              preview.createEl("p",{text:cloud ? l("Платная отправка в RouterAI → Baidu (Китай). Одна попытка, до 32 токенов ответа. Резерв 0,45 ₽ по ценам 12.12.2026. Сервис может изменить тариф. Установите внешний лимит до отправки.",
-                "Paid request to RouterAI → Baidu (China). One attempt, up to 32 output tokens. ₽0.45 reserve at Dec 12, 2026 rates. Rates may change. Set a provider spending cap first.") : l("Проверьте, что сервер не пересылает данные. Только совет, без записи.",
+              preview.createEl("p",{text:cloud ? l("Платная отправка в RouterAI → Baidu (Китай). Одна попытка, до 256 токенов ответа. До отправки проверим тариф, остаток лимита ключа и баланс. 0,45 ₽ — расчёт с запасом. Сервис не гарантирует потолок. В локальном журнале останутся согласие, хеш, ID, расход и статус без текста.",
+                "Paid request to RouterAI → Baidu (China). One attempt, up to 256 output tokens. Rates, key allowance and balance are checked first. ₽0.45 is an estimate with margin. No guaranteed ceiling. A local log retains consent, hash, ID, cost and status without card text.") : l("Проверьте, что сервер не пересылает данные. Только совет, без записи.",
                 "Check that the server does not forward data. Advisory only. No changes.")});
               preview.createEl("pre",{cls:"veynrel-recall-pair",attr:{tabindex:"0"},text:ticket.instruction+"\n"+ticket.material});
               const consent=cloud?preview.createEl("label"):undefined;
               const opt=consent?.createEl("input",{type:"checkbox"});
-              consent?.createSpan({text:l("Я проверил текст и внешний лимит 0,45 ₽. Разрешаю одну отправку этой пары.","I verified the text and external ₽0.45 limit. I authorize one upload of this pair.")});
+              consent?.createSpan({text:l("Я проверил текст и лимит ключа и оценку 0,45 ₽. Разрешаю одну отправку этой пары.","I verified the text and key allowance and ₽0.45 estimate. I authorize one upload of this pair.")});
               const send=healthButton(preview,l("Отправить эту пару","Send this pair"),()=>{
                 if (cloud && !opt?.checked) return;
                 send.disabled=true;
@@ -93,6 +102,8 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
                 const cancelButton=healthButton(preview,l("Отмена","Cancel"),()=>{stop(); preview.empty();},"recall-pair-cancel");
                 void ticket.confirm(current.signal,opt?.checked?ticket.reserve:0, cost=>{
                   if(!current.signal.aborted) preview.createEl("p",{text:l("По ответу RouterAI · ","Reported cost · ")+cost+" ₽"});
+                },quotes=>{
+                  if(!current.signal.aborted)preview.createEl("p",{text:l("Сверьте цитаты из вопросов и ответов","Verify question and answer excerpts")+" · "+quotes.join(" · ")});
                 }).then(result=>{
                   if (!current.signal.aborted) preview.createEl("p",{text:l("Мнение модели · ","Model suggestion · ")+names[result]});
                 }).catch(()=>{

@@ -1,0 +1,346 @@
+{
+  "receiptSHA256": "0c1d29e5c45ee4ab407813b9e8fbc1cd9db6f9fd1b6904d8dd60190ef46ff988",
+  "freeze": "298a80392c978f10ae35e6a244fc848b5a01018f4ae713bc38a143234ff1660f",
+  "predictions": "662ea0397a7de4a8239b5e131a6d044436edfa9c75d1adf4e8111d9a4a43d9ca",
+  "fingerprint": {
+    "runtime": "8c281334e2cd8fcc5fcfaa3105d5acfe51bbd602ef190f9757d622b05d4c4841",
+    "files": {
+      "scripts/r25/api.mjs": "6c7dfd5e523aa7a704283df9c9339013cc7b2018eea9c2b171a0db3f2614191f",
+      "scripts/r25/control.mjs": "788299388a0c8e52ccff2bc0a5817b64e7a62f17621166f9ff9d3456c0360eb9",
+      "research/r25/PROTOCOL.md": "f3fad766e14c0dfc783be69a519ec5e93b91c54bb339a7f37deca87c9e00f69d",
+      "research/r25/pilot.json": "e413e496a563bc26920f538ac63ee24dd4a95cd268a592898c54d13b9393ac9f",
+      "recallPairCloud.ts": "fae7d8a40aeac1b79e25da7f66912df2993569fb138bc0e2d785cf934c626c11",
+      "recallPairLedger.ts": "7478d0dbf8d9528fa19d73ed1af0599ad18c830a496adb9c833b385f7a587157",
+      "routerAiTransport.ts": "b55d93b15e83ad4285e6899e05f8e018d558f444572bb3a5d4b14bf77dcfed3f"
+    },
+    "prompt": "5f601cd6d7cf80090893b15a92512f5a652c621993d3925615c1a36ebfdbe2fa",
+    "plugin": "7bb630120bb50d42017ea7da12c7a6c94641682e6c933da8907855111295cdb9"
+  },
+  "policy": {
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "only": [
+      "baidu"
+    ],
+    "fallbacks": false,
+    "temperature": 0,
+    "reasoning": false,
+    "format": "json_object",
+    "output": 256,
+    "precision": 0.95,
+    "recall": 0.85,
+    "k": 12,
+    "rerank": "local",
+    "live": "NOT_RUN",
+    "additionalSpend": 0
+  },
+  "assigned": 120,
+  "admitted": 240,
+  "candidates": 1230,
+  "ms": 85.47395099999997,
+  "maxDirected": 12,
+  "unjudged": {
+    "unrelated": 1129,
+    "related": 8
+  },
+  "exact": 6,
+  "possibleSingleApprovals": 1224,
+  "reserveIfAllApprovedRUB": 550.8,
+  "byClass": {
+    "duplicate": {
+      "retrieved": {
+        "k": 26,
+        "n": 30,
+        "value": 0.8666666666666667,
+        "ci95": [
+          0.7031831605558306,
+          0.9469043057578189
+        ]
+      },
+      "exact": 6,
+      "supplied": {
+        "precision": {
+          "k": 6,
+          "n": 6,
+          "value": 1,
+          "ci95": [
+            0.6096569663469354,
+            0.9999999999999999
+          ]
+        },
+        "recall": {
+          "k": 6,
+          "n": 30,
+          "value": 0.2,
+          "ci95": [
+            0.09504978102401235,
+            0.37306047381027446
+          ]
+        },
+        "fp": 0,
+        "fn": 24,
+        "passes": false
+      },
+      "routed": {
+        "precision": {
+          "k": 6,
+          "n": 6,
+          "value": 1,
+          "ci95": [
+            0.6096569663469354,
+            0.9999999999999999
+          ]
+        },
+        "recall": {
+          "k": 6,
+          "n": 30,
+          "value": 0.2,
+          "ci95": [
+            0.09504978102401235,
+            0.37306047381027446
+          ]
+        },
+        "fp": 0,
+        "fn": 24,
+        "passes": false
+      },
+      "languages": {
+        "ru": {
+          "n": 12,
+          "found": 12,
+          "correct": 3
+        },
+        "en": {
+          "n": 12,
+          "found": 12,
+          "correct": 3
+        },
+        "mixed": {
+          "n": 6,
+          "found": 2,
+          "correct": 0
+        }
+      }
+    },
+    "conflict": {
+      "retrieved": {
+        "k": 28,
+        "n": 30,
+        "value": 0.9333333333333333,
+        "ci95": [
+          0.7867618227892791,
+          0.9815233646723066
+        ]
+      },
+      "exact": 0,
+      "supplied": {
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall": {
+          "k": 0,
+          "n": 30,
+          "value": 0,
+          "ci95": [
+            0,
+            0.113517091390478
+          ]
+        },
+        "fp": 0,
+        "fn": 30,
+        "passes": false
+      },
+      "routed": {
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall": {
+          "k": 0,
+          "n": 30,
+          "value": 0,
+          "ci95": [
+            0,
+            0.113517091390478
+          ]
+        },
+        "fp": 0,
+        "fn": 30,
+        "passes": false
+      },
+      "languages": {
+        "ru": {
+          "n": 12,
+          "found": 12,
+          "correct": 0
+        },
+        "en": {
+          "n": 12,
+          "found": 12,
+          "correct": 0
+        },
+        "mixed": {
+          "n": 6,
+          "found": 4,
+          "correct": 0
+        }
+      }
+    },
+    "related": {
+      "retrieved": {
+        "k": 29,
+        "n": 30,
+        "value": 0.9666666666666667,
+        "ci95": [
+          0.8332924860304112,
+          0.9940915620051425
+        ]
+      },
+      "exact": 0,
+      "supplied": {
+        "precision": {
+          "k": 19,
+          "n": 40,
+          "value": 0.475,
+          "ci95": [
+            0.32935229550181694,
+            0.6250289314607027
+          ]
+        },
+        "recall": {
+          "k": 19,
+          "n": 30,
+          "value": 0.6333333333333333,
+          "ci95": [
+            0.45513246433604937,
+            0.7812629779598231
+          ]
+        },
+        "fp": 21,
+        "fn": 11,
+        "passes": false
+      },
+      "routed": {
+        "precision": {
+          "k": 19,
+          "n": 40,
+          "value": 0.475,
+          "ci95": [
+            0.32935229550181694,
+            0.6250289314607027
+          ]
+        },
+        "recall": {
+          "k": 19,
+          "n": 30,
+          "value": 0.6333333333333333,
+          "ci95": [
+            0.45513246433604937,
+            0.7812629779598231
+          ]
+        },
+        "fp": 21,
+        "fn": 11,
+        "passes": false
+      },
+      "languages": {
+        "ru": {
+          "n": 12,
+          "found": 12,
+          "correct": 8
+        },
+        "en": {
+          "n": 12,
+          "found": 12,
+          "correct": 11
+        },
+        "mixed": {
+          "n": 6,
+          "found": 5,
+          "correct": 0
+        }
+      }
+    },
+    "unrelated": {
+      "retrieved": {
+        "k": 10,
+        "n": 30,
+        "value": 0.3333333333333333,
+        "ci95": [
+          0.19230295526846194,
+          0.5122027418616973
+        ]
+      },
+      "exact": 0,
+      "supplied": {
+        "precision": {
+          "k": 30,
+          "n": 74,
+          "value": 0.40540540540540543,
+          "ci95": [
+            0.3009038972107517,
+            0.5192436845450189
+          ]
+        },
+        "recall": {
+          "k": 30,
+          "n": 30,
+          "value": 1,
+          "ci95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "fp": 44,
+        "fn": 0,
+        "passes": false
+      },
+      "routed": {
+        "precision": {
+          "k": 10,
+          "n": 47,
+          "value": 0.2127659574468085,
+          "ci95": [
+            0.11989580124247315,
+            0.34904302050979275
+          ]
+        },
+        "recall": {
+          "k": 10,
+          "n": 30,
+          "value": 0.3333333333333333,
+          "ci95": [
+            0.19230295526846194,
+            0.5122027418616973
+          ]
+        },
+        "fp": 37,
+        "fn": 20,
+        "passes": false
+      },
+      "languages": {
+        "ru": {
+          "n": 12,
+          "found": 5,
+          "correct": 5
+        },
+        "en": {
+          "n": 12,
+          "found": 5,
+          "correct": 5
+        },
+        "mixed": {
+          "n": 6,
+          "found": 0,
+          "correct": 0
+        }
+      }
+    }
+  },
+  "paidRequests": 0,
+  "humanReview": false
+}

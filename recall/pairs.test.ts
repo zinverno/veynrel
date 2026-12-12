@@ -151,3 +151,11 @@ test("quantity postings retrieve compatible units without asserting identical go
   const results=await reviewNeighbors(one,[one,two],new AbortController().signal);
   expect(results.map(x=>x.kind)).toEqual(["candidate"]);
 });
+
+test("cross-script leads and rare terms recover candidates without changing their verdict",async()=>{
+  const cards=[card("What mineral forms the inlay?","Malachite"),card("Чем украшена крышка?","Малахит","Second.md")];
+  const leads=await reviewNeighbors(cards[0],cards,new AbortController().signal);
+  expect(leads[0]?.cards).toEqual(cards);
+  expect(leads[0]?.kind).toBe("candidate");
+  expect(await qualityPairs(cards,new AbortController().signal)).toEqual([]);
+});

@@ -1,0 +1,30 @@
+{
+  "diagnose": {
+    "unique": 1778,
+    "related": 24,
+    "conflict": 27,
+    "duplicate": 25,
+    "unrelated": 11
+  },
+  "added": {
+    "unique": 2002,
+    "related": 25,
+    "conflict": 27,
+    "duplicate": 27,
+    "unrelated": 15
+  },
+  "changed": {
+    "unique": 1797,
+    "related": 25,
+    "conflict": 30,
+    "duplicate": 29,
+    "unrelated": 17
+  },
+  "cutoff": {
+    "unique": 1058,
+    "related": 22,
+    "conflict": 30,
+    "duplicate": 28,
+    "unrelated": 13
+  }
+}
