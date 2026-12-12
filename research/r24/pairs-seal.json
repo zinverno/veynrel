@@ -1,0 +1,11 @@
+{
+  "receiptSHA256": "ea08cab6d9be2f31d6756c3fc034a6dc483178ad5137374a7fc0327181bc169d",
+  "sha256": {
+    "inputs.json": "fd0f7a48fc225d2355f52b493f7095f55a59038c3069ac1f03dfa36b5b4e0cae",
+    "collection.json": "d3961500cd71fd1ad3b23664d26311bbd1d57b30c367c758f0514708a5b37d68",
+    "gold.json": "79df7cd10b1f29bb52a68af1861eab0241b054f6cbcc2ffdc59b4c9c98e5f3d1",
+    "links.json": "d55aba2eb388394c4325e0409efa735477124d88243c0b35b60f8d535c4f2a5b"
+  },
+  "reviewers": 1,
+  "humanAgreement": false
+}
