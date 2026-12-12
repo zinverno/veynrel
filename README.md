@@ -71,6 +71,10 @@ Existing provider settings are preserved on upgrade. Connection tests can incur 
 Put manually authored cards in a Markdown note under a `Flashcards` heading:
 
 ```markdown
+**Unreleased Recall review build** · Try [manual exercises and local exams](docs/wiki/Recall.md) in a disposable copy. The first grade or settings change upgrades local storage to v5. Restore the whole backup before returning to 2.5.0. [Benchmark status](research/benchmark-lab/runs/R21/LEADERBOARD.md) · [Owner review](review/OWNER_REVIEW.md).
+
+**Тестовая сборка Recall** · [Ручные упражнения и экзамен](docs/wiki/Recall-ru.md) работают без ключа. Используйте копию хранилища. После первой оценки или изменения настроек повторения прежней версии понадобится полная резервная копия.
+
 ## Flashcards
 What does a cache store?::Reusable results.
 When does a cached value expire?::When its source changes.

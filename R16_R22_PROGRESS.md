@@ -39,3 +39,7 @@ All 30 [initial isolated trials](research/benchmark-lab/runs/R21/perf-v1.json) c
 ## R21b · locked assessment
 
 [Board](research/benchmark-lab/runs/R21/LEADERBOARD.md). One sealed pair run after 38607ef. Both arms failed recall. Keep automatic merges disabled and MiniLM out of the bundle. SHA-256 verified, no test-set tuning, no author ratings invented. NO_GO for leadership and release. A second paired performance series on the optimized JS e593b4f5 is running separately with the same protocol. No changes to the classifier after opening the panel. Proceed to independent R22 checks.
+
+## R22a · upgrade and review harness
+
+[English](docs/wiki/Recall.md) and [Russian](docs/wiki/Recall-ru.md) guides, [draft notes](review/RELEASE_NOTES.md), [22 untouched owner scenarios](review/OWNER_REVIEW.md) and [future memory study](review/HUMAN_STUDY.md). Add current v4 upgrade, exact inverse, rollback and opt-in private-display recording to the isolated harness while retaining 2.3.1 coverage. #171 still draft, auto-merge off. Main still 3d63d9f. No production dependencies, npm audit --omit=dev zero, full audit 24 dev findings including critical cross-spawn. Versions, lock and license unchanged. Native candidate checks pending.

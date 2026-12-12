@@ -1,6 +1,6 @@
 # Recall
 
-Recall schedules study questions and vocabulary locally using the same FSRS scheduler. Reviewing existing material needs no model, embeddings or API key. This guide describes the **2.4.0 release candidate**, not a published stable release. Read the [upgrade and recovery instructions](../releases/2.4.0.md) before migrating an existing Recall database.
+Recall schedules questions and vocabulary locally using FSRS-6. This page covers the **unreleased 2.6.0 review candidate**. The public release is [2.5.0](../releases/2.5.0.md). [Русский](Recall-ru.md). Back up your entire vault, including the hidden configuration directory, before testing.
 
 ## Study topics
 
@@ -23,7 +23,7 @@ Open a saved note, then choose **Create from current note** in Recall. The compa
 
 The note's study tag is suggested explicitly; another note's last tag is not carried over. The output follows the source language. A selected passage in the active editor becomes the source, and its length is shown before generation. Otherwise the note's study material is used, excluding properties and existing Flashcards sections. Material above 32,000 UTF-16 characters is rejected before a request; select a shorter passage and retry. Requested count is a maximum, not a quota.
 
-Generation is explicit and makes one model request. Valid questions are inserted directly into the source; there is no mandatory draft preview or per-card approval. Malformed, empty, refused or incomplete output is not appended and does not trigger paid repair/retry. Format checks do not establish factual or educational quality.
+Generation makes one explicit request. Public 2.5.0 already shows a preview. This candidate lets you edit questions and answers or exclude rows before Apply. Structured drafts need a literal quote with unambiguous or explicit UTF-16 offsets in the submitted text. A matched quote still needs a fact check. Unquoted legacy rows require manual inclusion. Cancel leaves the source untouched. Malformed, refused and truncated output never triggers paid repair. A batch uses its saved fixed preview.
 
 Insertion extends the first suitable ATX Flashcards section, immediately before the next same/higher heading, or creates one if absent. Existing sections, properties, trailing spaces and line endings are retained by the serializer. Unclosed code/comments/frontmatter block insertion. In an open editor, insertion uses the host's CodeMirror history isolation: one generation is one Undo operation, separate from adjacent typing. Redo restores the same block. Obsidian's own editor saving behavior still governs file encoding and line endings.
 
@@ -59,6 +59,24 @@ Unicode, RTL text, phrases, apostrophes, punctuation and multiple meanings remai
 
 The heading must be exactly `Vocabulary`, with a capital V, outside code/comments and outside another active Flashcards section. An unrecognized or absent heading reports the note and preserves existing vocabulary cards. A malformed pair reports its line. To intentionally remove all entries, leave an empty recognized `## Vocabulary` section; that complete capture can retire the removed cards while retaining their history.
 
+## Review candidate only
+
+Open **Add manually without AI** with a saved note. Choose a format and inspect the exact insertion. For source editing, write one record per line under `## Flashcards`. Use one literal `[…]` gap, distinct choices and one correct option copied exactly. The versioned JSON is part of the Markdown. Keep existing plain Q&A and Vocabulary rows as they are.
+
+```markdown
+## Flashcards
+@veynrel-card-v1 {"type":"typed","prompt":"A greeting in Spanish?","answers":["hola","buenos días"],"example":"¡Hola, Ana!"}
+@veynrel-card-v1 {"type":"cloze","prompt":"A triangle has […] sides.","answers":["three","3"]}
+@veynrel-card-v1 {"type":"choice","prompt":"Which is even?","answers":["4"],"options":["3","4","5"]}
+@veynrel-card-v1 {"type":"practice","prompt":"Why test a backup?","answers":["Explain how to check restoration and verify the recovered files."]}
+```
+
+Typed answers ignore case and extra spaces but retain accents. Compare meaning yourself. Open **Cards and quality** to search the current scope, filter by format or lapses, suspend a card, or follow its path to edit the source. Editing Q&A content makes a new identity. A literal gap means the excerpt was not found. The local index action is available only for an existing ready index. It compares notes, which may have changed since indexing. Check both sources. Similar terms and different answers are prompts for review. No card or schedule is merged.
+
+Open **Exam on selected topic** for up to 100 unsuspended cards. Select **Next** to save each result. Resume in the same scope on this device. The attempt stores IDs, order, a random seed and counters in vault-local application storage. Clear the attempt to start over. The score counts exact matches only. Open explanations have a self-check rubric. Neither changes the schedule.
+
+**Progress and schedule** separates actual review-phase successes from FSRS estimates. The observed denominator counts recorded review-phase grades in the active scope after reversals. Earlier grades are unknown. The table shows current due dates including suspended items. Daily limits reset at UTC midnight across the vault. Session size and daily limits restrict presentation. Current due counts can exceed the available queue. A policy change affects future grades only. Undo requires a current, unchanged card and records an inverse. Export copies all events to a selectable JSON field. Import only validates a preview. No private history is used for model training.
+
 ## Progress and recovery
 
 Line order and study tags do not define identity. Observed file rename/move events preserve IDs and schedules. Editing an expression, translation or language creates new knowledge with a new schedule; the old card remains retired. Identical text in different notes is not merged. Ambiguous rename collisions fail closed. Arbitrary offline moves, file replacement and Sync conflicts are not automatically inferred.
@@ -69,6 +87,6 @@ Once Recall has been initialized, saved note changes are refreshed locally after
 
 Saved prose edits with no Recall changes do not rewrite metadata, trigger migration backup or end first-run state. New questions/pairs, changed tags/directions, removal and reactivation still persist normally.
 
-Schema v4 reads valid v1/v2/v3, including transitional v2 coverage. Existing IDs and schedules remain intact. Loading migrates only in memory; the first mutation saves and verifies exact original JSON contents in a unique `recall/cards.pre-v4-*.json` before rewriting. Corrupt/future schemas remain write-blocked. The 10,000-card and storage-size limits include retired cards and both vocabulary directions. FSRS formulas are unchanged.
+Loading valid v1 through v4 is read-only. Ordinary edits can migrate older schemas to v4 with a verified backup. The first grade, suspension or policy change upgrades storage to v5 and verifies a copy of existing bytes in a unique `recall/cards.pre-v5-*.json`. Subsequent v5 writes also keep `cards.previous.json`. Older readers cannot use v5. Stop Obsidian before recovery and restore the complete matching backup. Preserve all copies if loading fails. The store is bounded to 10,000 cards including retired identities and vocabulary directions, 10,000 history events including inverses, and 32 Mi UTF-16 units. At a limit a new save may fail. Export before reaching it.
 
 [Verification and limitations](../recall-topics/verification.md) · [Getting started](Getting-started.md) · [Privacy](Providers-and-privacy.md)

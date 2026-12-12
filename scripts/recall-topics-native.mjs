@@ -1,3 +1,4 @@
+import { spawn } from "node:child_process";
 // Native Obsidian, disposable synthetic vault, loopback model transport only.
 import fs from 'node:fs';
 import { assertNativeRoot, launchObsidian, nativeEndpoint } from './native/session.mjs';
@@ -109,9 +110,87 @@ async function generateAndInsert(call) {
   await ev('generation');
 }
 async function shot(name) { fs.writeFileSync(`${root}/${name}.png`, Buffer.from((await cdp('Page.captureScreenshot', { format: 'png' })).data, 'base64')); report.screenshots.push(`${name}.png`); }
+async function upgradeCurrent() {
+  const sha = path => createHash('sha256').update(fs.readFileSync(path)).digest('hex');
+  const runtime = ['main.js','manifest.json','styles.css'];
+  const store = pluginDir+'/recall/cards.json';
+  await ev("app.vault.create('Words.md',"+JSON.stringify(originals['Words.md'])+").then(()=>undefined)");
+  await ev('recall.initialize()'); await ev('recall.refreshCards()');
+  for(const path of ['Legacy.md','Words.md']){
+    await ev('recall.setScope({path:'+JSON.stringify(path)+'});recall.startSession()');
+    await ev("recall.revealAnswer();recall.rate('good')"); await ev('recall.endSession();void 0');
+  }
+  await ev("app.vault.process(app.vault.getFileByPath('Legacy.md'),s=>s.replace('What does atomicity preserve?::All or none of a transaction.\\n',''))");
+  await pause(900); await ev('recall.refreshCards()'); await ev('plugin.saveSettings()');
+  await pass('Both old study and vocabulary progress, including a retired identity', "recall.service.listCards().length===6 && recall.service.listCards().some(c=>c.state==='retired') && recall.service.listCards().filter(c=>c.schedule.reviewCount===1).length===2");
+  const original=await ev('recall.service.listCards()');
+  await stop();
+  fs.cpSync(ROOT+'tests/fixtures/upgrade-1.9.0/semantic-index',pluginDir+'/semantic-index',{recursive:true});
+  const protectedPaths=['Legacy.md','Words.md','.obsidian/hotkeys.json',...['data.json','semantic-index/vector-index.bin','semantic-index/vector-manifest.json'].map(f=>'.obsidian/plugins/ai-knowledge-hub/'+f)];
+  const protectedHashes=()=>Object.fromEntries(protectedPaths.map(f=>[f,sha(vault+'/'+f)]));
+  const before=protectedHashes(),prior=sha(store);
+  assert.equal(JSON.parse(fs.readFileSync(store)).version,4);
+  const old=Object.fromEntries(runtime.map(f=>[f,sha(pluginDir+'/'+f)]));
+  const pin=JSON.parse(fs.readFileSync(ROOT+'research/benchmark-lab/runs/R16/sources.json')).find(s=>s.hashes?.['main.js']===old['main.js']);
+  assert(['stable','redesign'].includes(pin?.id));
+  for (const f of runtime) assert.equal(pin.hashes[f],old[f]);
+  report.scenario='upgrade-'+pin.id;
+  report.upgrade={source:pin.sha,old,prior,before};
+  fs.cpSync(vault,root+'/pre-upgrade-vault',{recursive:true});
+  for (const f of runtime) {
+    fs.copyFileSync(assets+'/'+f,pluginDir+'/'+f);
+    assert.equal(sha(pluginDir+'/'+f),report.artifacts[f]);
+  }
+  child=start();await connect();await ev('recall.initialize()');
+  assert.equal(sha(store),prior);assert.deepEqual(protectedHashes(),before);
+  assert.deepEqual(await ev('recall.service.listCards()'),original);
+  await pass('V4 opens without a write, invented events or changed settings', "recall.history().memory.events.length===0 && plugin.settings.temperature===0.23 && plugin.settings.recallPrompt==='Synthetic upgrade custom instruction.'");
+  await ev("recall.setScope({path:'Words.md'});recall.startSession()");
+  await ev("recall.revealAnswer();recall.rate('easy')");await ev("recall.endSession();void 0");
+  assert.equal(JSON.parse(fs.readFileSync(store)).version,5);
+  const copies=fs.readdirSync(pluginDir+'/recall').filter(f=>f.startsWith('cards.pre-v5-'));
+  assert.equal(copies.length,1);assert.equal(sha(pluginDir+'/recall/'+copies[0]),prior);
+  await ev("recall.undoRating(recall.getSnapshot().undoId)");
+  assert.deepEqual(await ev('recall.service.listCards()'),original);
+  const v5=sha(store);
+  await stop();
+  child=start();await connect();await ev('recall.initialize()');
+  await pass('Verified backup and inverse survive a complete process restart', "recall.history().memory.events.length===2 && recall.history().memory.events[1].mode==='undo'");
+  assert.equal(sha(store),v5);assert.deepEqual(await ev('recall.service.listCards()'),original);
+  assert.deepEqual(protectedHashes(),before);
+  report.upgrade.after=protectedHashes();report.upgrade.v5=v5;
+  await stop();
+  for(const f of runtime)fs.copyFileSync(stableAssets+'/'+f,pluginDir+'/'+f);
+  child=start();await connect();await ev('recall.initialize()');
+  await pass('Old reader refuses v5 without overwriting schedules', "recall.getSnapshot().loadState==='unsupported'");
+  assert.equal(sha(store),v5);
+  await stop();
+  fs.renameSync(vault,root+'/post-upgrade-vault');
+  fs.cpSync(root+'/pre-upgrade-vault',vault,{recursive:true});
+  child=start();await connect();await ev('recall.initialize()');
+  assert.deepEqual(await ev('recall.service.listCards()'),original);
+  assert.equal(sha(store),prior);assert.deepEqual(protectedHashes(),before);
+  report.upgrade.rollback=sha(store);
+  assert.equal(requests.length,0);
+  assert.deepEqual(report.exceptions,[]);
+  report.checks.push('Complete rollback restores all six identities, settings, indexes, hotkeys and Markdown without transport');
+}
+
+// The native worker owns this private Xvfb display. Never record the operator desktop.
+const capture = process.env.RECALL_VIDEO === "1";
+if (capture) {
+  assert(process.env.VEYNREL_NATIVE_CONTROL && process.env.DISPLAY);
+  const env = JSON.parse(fs.readFileSync(process.env.VEYNREL_NATIVE_CONTROL+'/environment.json'));
+  assert(env.backend === 'xvfb-openbox' && env.privateDisplay === true && env.display === process.env.DISPLAY);
+}
+const recorder = capture && spawn('ffmpeg',['-hide_banner','-loglevel','error','-f','x11grab','-draw_mouse','0','-framerate','12','-video_size','1600x1000','-i',process.env.DISPLAY+'+0,0','-c:v','libx264','-preset','veryfast','-threads','2','-pix_fmt','yuv420p','-movflags','+faststart',root+'/recall.mp4'],{stdio:['pipe','ignore','inherit']});
+const recording = recorder && new Promise(resolve=>recorder.once('exit',resolve));
 try {
   child = start(); await connect();
   report.versions = await ev("({obsidian:document.title.match(/Obsidian ([0-9.]+)/)?.[1],electron:process.versions.electron})");
+  if (stableAssets && JSON.parse(fs.readFileSync(stableAssets+'/manifest.json')).version==='2.5.0') {
+    await upgradeCurrent();
+  } else {
   if(!stableAssets) {
     assert(!fs.existsSync(`${pluginDir}/recall/cards.json`));
     await pass('Fresh install loads default settings without keys or a Recall store', "!author.getSnapshot().configured && recall.getSnapshot().loadState==='uninitialized'");
@@ -308,6 +387,20 @@ try {
   report.checks.push('Quoted draft cancel preserves bytes, Apply saves only the edited selection with provenance');
   mode='normal';
   const noTransport = requests.length;
+  await openRecall();
+  await ev("recall.setScope({path:'Pine.md'});void 0");
+  const library = () => ev("document.querySelector('[data-recall-panel=library]').open=true;void 0");
+  await library();await click('recall-library');
+  await click('recall-suspend'); await wait("!recall.getSnapshot().reviewSaving");
+  await pass('Suspend excludes the current identity without deleting it', "recall.history().memory.suspended.length===1 && recall.library().length===1 && !recall.service.listDue(Date.now(),1,{path:'Pine.md'}).length");
+  await library(); await click('recall-suspend');await wait("!recall.getSnapshot().reviewSaving");
+  await pass('Resume leaves the card eligible for study', "recall.history().memory.suspended.length===0 && recall.service.listDue(Date.now(),1,{path:'Pine.md'}).length===1");
+  await ev("app.vault.process(app.vault.getFileByPath('Pine.md'),s=>s.replace('uses a Violet lantern','uses a Blue lantern'))");
+  await pause(900);
+  await pass('Source-only change produces a stale quote lead', "recall.inspect('Pine.md','',new AbortController().signal).then(f=>f.some(x=>x.kind==='stale'))");
+  await library();await click('recall-inspect');await wait("!!document.querySelector('[data-health-action=recall-defer]')");
+  await shot('changed-source');
+  await openNote('Pine.md');
   await ev("window.manual=author.addManual('Pine.md','Local manual?::Local answer');void 0");
   await wait("!!document.querySelector('[data-recall-preview=apply]:enabled')");
   await ev("document.querySelector('[data-recall-preview=apply]').click();manual");
@@ -414,10 +507,15 @@ try {
     assert.deepEqual(report.upgrade.retained.rollback, report.upgrade.retained.stable);
     await pass('Restoring the complete stable snapshot recovers reviewed and retired histories', "plugin.manifest.version==='2.3.1' && recall.getSnapshot().loadState==='ready' && recall.service.listCards().length===2 && recall.service.listCards().some(c=>c.schedule.reviewCount===1)");
   }
+  }
   report.providerRequests = requests.length; report.passed = true;
 } catch (error) { try { await shot("failure"); report.failureState = await ev('({layout:[...document.querySelectorAll(".veynrel-recall,.veynrel-recall *")].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>({tag:e.tagName,cls:e.className,w:e.clientWidth,scroll:e.scrollWidth})),snapshot:recall.getSnapshot(),author:author.getSnapshot(),editor:window.editor?.getValue(),before:window.before,generated:window.generated})'); } catch {} report.passed = false; report.error = String(error); console.error(error); process.exitCode = 1; }
 finally {
   fs.writeFileSync(`${root}/report.json`, JSON.stringify(report, null, 2));
   await stop();
   server.close();
+  if (recorder) {
+    recorder.stdin.end('q');
+    assert.equal(await recording,0);
+  }
 }
