@@ -15,7 +15,7 @@ function fixture(paths = ["B.md", "A.md"]) {
 describe("Recall Obsidian read source", () => {
   it("captures exactly one selected note with final identity/stat revalidation, without listing the vault", async () => {
     const f = fixture(); const note = await f.source.captureNote("A.md", signal());
-    expect(note.cards.map((card) => card.path)).toEqual(["A.md"]);
+    expect(note.cards.map((card: {path:string}) => card.path)).toEqual(["A.md"]);
     expect(f.vault.getMarkdownFiles).not.toHaveBeenCalled(); expect(f.vault.read).toHaveBeenCalledExactlyOnceWith(f.files[1]);
     expect(note.isCurrent()).toBe(true); f.files[1].stat.mtime++; expect(note.isCurrent()).toBe(false);
   });

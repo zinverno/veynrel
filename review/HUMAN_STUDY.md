@@ -1,0 +1,7 @@
+# Proposed prospective memory study · NOT_RUN
+
+No participant recruitment, data collection or paid calls have started. Participation requires separate informed consent, a withdrawal procedure, agreed retention/deletion dates and a named local data custodian. Use only material authorized by each participant. Exclude source text from exports. Use random participant and item IDs and retain any re-identification key separately with the owner. Establish sample size from an agreed practical effect and pilot variance before recruitment.
+
+Record previous familiarity before assigning items. Within each participant stratify by topic, language, baseline familiarity and difficulty. Randomize distinct items to the two schedulers under matched exposure limits. Avoid opposite-direction leakage and reused questions across arms. Freeze prompts, grading rubric, scheduler versions and the randomization seed before the first session. Log review dates, number of presentations, actual study time, manual grades, assignment and missed sessions. Do not expose practice answers before grading.
+
+Use distinct delayed-test items for day 7 and day 30. A blinded evaluator records uncued correct responses. The primary endpoint at each time is successes over all assigned items. Report missed tests separately, with an observed-only sensitivity analysis, exposure minutes, number of reviews, participant-level differences, cluster intervals and attrition. Do not substitute FSRS estimates, replay or simulated grades for human results. No efficacy claim before observation and review.

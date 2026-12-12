@@ -1,0 +1,2604 @@
+{
+  "raw": [
+    {
+      "arm": "candidate",
+      "attempts": 1,
+      "case": "perf-v2-1000-0-candidate-0",
+      "count": 1000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 42.40000003576279,
+      "graded": {
+        "markdownread": 13,
+        "metadataread": 4,
+        "metadatawrite": 3
+      },
+      "heapBytes": 64901118,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 9139,
+      "scanMs": 104.5,
+      "seconds": 14.563,
+      "sha256": "60c43bf88bc6aadb7057c8f33cf3f121f9d5ee6a3b7644ca47374c2e288ba4da",
+      "startMs": 3.599999964237213,
+      "started": 1797090718.2792633,
+      "status": "complete",
+      "trial": 0,
+      "warm": [
+        {
+          "filterMs": 1.899999976158142,
+          "queueMs": 0.40000003576278687
+        },
+        {
+          "filterMs": 1,
+          "queueMs": 0.09999996423721313
+        },
+        {
+          "filterMs": 0.699999988079071,
+          "queueMs": 0.20000004768371582
+        },
+        {
+          "filterMs": 0.5999999642372131,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 0.9000000357627869,
+          "queueMs": 0.09999996423721313
+        },
+        {
+          "filterMs": 0.9000000357627869,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 0.800000011920929,
+          "queueMs": 0.09999996423721313
+        },
+        {
+          "filterMs": 0.800000011920929,
+          "queueMs": 0
+        },
+        {
+          "filterMs": 1,
+          "queueMs": 0
+        },
+        {
+          "filterMs": 0.9000000357627869,
+          "queueMs": 0
+        }
+      ]
+    },
+    {
+      "arm": "redesign",
+      "attempts": 1,
+      "case": "perf-v2-1000-0-redesign-0",
+      "count": 1000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 37.40000003576279,
+      "graded": {
+        "markdownread": 13,
+        "metadatawrite": 2
+      },
+      "heapBytes": 64187773,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 6663,
+      "scanMs": 120.40000003576279,
+      "seconds": 11.219,
+      "sha256": "157e71787be1e47889256b0d2e11ea02b8695449f6155851243dd41545255e02",
+      "startMs": 12.899999976158142,
+      "started": 1797090733.1864228,
+      "status": "complete",
+      "trial": 0,
+      "warm": [
+        {
+          "filterMs": 2,
+          "queueMs": 0.8999999761581421
+        },
+        {
+          "filterMs": 1.2000000476837158,
+          "queueMs": 0.7999999523162842
+        },
+        {
+          "filterMs": 1.5,
+          "queueMs": 0.5
+        },
+        {
+          "filterMs": 1.2000000476837158,
+          "queueMs": 0.5999999642372131
+        },
+        {
+          "filterMs": 1.699999988079071,
+          "queueMs": 0.7000000476837158
+        },
+        {
+          "filterMs": 1.5999999642372131,
+          "queueMs": 0.699999988079071
+        },
+        {
+          "filterMs": 1.600000023841858,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 1.399999976158142,
+          "queueMs": 0.40000003576278687
+        },
+        {
+          "filterMs": 1.0999999642372131,
+          "queueMs": 0.5
+        },
+        {
+          "filterMs": 0.9000000357627869,
+          "queueMs": 0.3999999761581421
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "attempts": 1,
+      "case": "perf-v2-1000-1-candidate-0",
+      "count": 1000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 128.5,
+      "graded": {
+        "markdownread": 13,
+        "metadataread": 4,
+        "metadatawrite": 3
+      },
+      "heapBytes": 64783487,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 6125,
+      "scanMs": 210,
+      "seconds": 9.577,
+      "sha256": "32ee6c433afc133bbc3a7c72029735032ba5fc1e9746bdc237ac89a7615cf166",
+      "startMs": 3.300000011920929,
+      "started": 1797090875.4646952,
+      "status": "complete",
+      "trial": 1,
+      "warm": [
+        {
+          "filterMs": 1.5999999642372131,
+          "queueMs": 0.40000003576278687
+        },
+        {
+          "filterMs": 0.699999988079071,
+          "queueMs": 0.09999996423721313
+        },
+        {
+          "filterMs": 0.7000000476837158,
+          "queueMs": 0.09999996423721313
+        },
+        {
+          "filterMs": 0.6000000238418579,
+          "queueMs": 0.09999996423721313
+        },
+        {
+          "filterMs": 0.800000011920929,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 0.800000011920929,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 0.699999988079071,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 0.699999988079071,
+          "queueMs": 0
+        },
+        {
+          "filterMs": 0.8999999761581421,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 0.800000011920929,
+          "queueMs": 0
+        }
+      ]
+    },
+    {
+      "arm": "redesign",
+      "attempts": 1,
+      "case": "perf-v2-1000-1-redesign-0",
+      "count": 1000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 49.5,
+      "graded": {
+        "markdownread": 13,
+        "metadatawrite": 2
+      },
+      "heapBytes": 47649548,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 6491,
+      "scanMs": 105.5,
+      "seconds": 9.379,
+      "sha256": "2195cab6d47decdcdecb3d4c3cb74cd9559b8fb9bd3d402844f5c363d6e9e373",
+      "startMs": 9.300000011920929,
+      "started": 1797090865.7941165,
+      "status": "complete",
+      "trial": 1,
+      "warm": [
+        {
+          "filterMs": 1.600000023841858,
+          "queueMs": 0.699999988079071
+        },
+        {
+          "filterMs": 0.699999988079071,
+          "queueMs": 0.40000003576278687
+        },
+        {
+          "filterMs": 0.5999999642372131,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 0.800000011920929,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 1,
+          "queueMs": 0.3999999761581421
+        },
+        {
+          "filterMs": 1.100000023841858,
+          "queueMs": 0.5
+        },
+        {
+          "filterMs": 1.199999988079071,
+          "queueMs": 0.6000000238418579
+        },
+        {
+          "filterMs": 0.7999999523162842,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 0.800000011920929,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 0.800000011920929,
+          "queueMs": 0.2999999523162842
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "attempts": 1,
+      "case": "perf-v2-1000-2-candidate-0",
+      "count": 1000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 58.19999998807907,
+      "graded": {
+        "markdownread": 13,
+        "metadataread": 4,
+        "metadatawrite": 3
+      },
+      "heapBytes": 64754962,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 9004,
+      "scanMs": 127.29999995231628,
+      "seconds": 12.192,
+      "sha256": "1f4321d5acc066a222746c7f9c01f6cbb0c8c1282be27859d356f55e511d140c",
+      "startMs": 3.899999976158142,
+      "started": 1797090917.4416335,
+      "status": "complete",
+      "trial": 2,
+      "warm": [
+        {
+          "filterMs": 2.100000023841858,
+          "queueMs": 0.5999999642372131
+        },
+        {
+          "filterMs": 0.9000000357627869,
+          "queueMs": 0.09999996423721313
+        },
+        {
+          "filterMs": 0.8999999761581421,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 0.800000011920929,
+          "queueMs": 0.09999996423721313
+        },
+        {
+          "filterMs": 1.300000011920929,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 1.300000011920929,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 1.399999976158142,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 1.300000011920929,
+          "queueMs": 0.09999996423721313
+        },
+        {
+          "filterMs": 1.4000000357627869,
+          "queueMs": 0.09999996423721313
+        },
+        {
+          "filterMs": 0.800000011920929,
+          "queueMs": 0.10000002384185791
+        }
+      ]
+    },
+    {
+      "arm": "redesign",
+      "attempts": 1,
+      "case": "perf-v2-1000-2-redesign-0",
+      "count": 1000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 75.59999996423721,
+      "graded": {
+        "markdownread": 13,
+        "metadatawrite": 2
+      },
+      "heapBytes": 47737148,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 8471,
+      "scanMs": 134.19999998807907,
+      "seconds": 11.992,
+      "sha256": "b18ca15e144d4038295410e31394888e5dfd70d5363f12321fb7fe0e547d484c",
+      "startMs": 12.400000035762787,
+      "started": 1797090904.9812639,
+      "status": "complete",
+      "trial": 2,
+      "warm": [
+        {
+          "filterMs": 2.100000023841858,
+          "queueMs": 0.800000011920929
+        },
+        {
+          "filterMs": 0.800000011920929,
+          "queueMs": 0.6000000238418579
+        },
+        {
+          "filterMs": 0.800000011920929,
+          "queueMs": 0.6000000238418579
+        },
+        {
+          "filterMs": 1.5999999642372131,
+          "queueMs": 0.5
+        },
+        {
+          "filterMs": 0.9000000357627869,
+          "queueMs": 0.5
+        },
+        {
+          "filterMs": 1,
+          "queueMs": 0.5
+        },
+        {
+          "filterMs": 1.0999999642372131,
+          "queueMs": 0.5
+        },
+        {
+          "filterMs": 1.4000000357627869,
+          "queueMs": 0.5999999642372131
+        },
+        {
+          "filterMs": 1,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 0.8999999761581421,
+          "queueMs": 0.5
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "attempts": 1,
+      "case": "perf-v2-1000-3-candidate-0",
+      "count": 1000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 42.60000002384186,
+      "graded": {
+        "markdownread": 13,
+        "metadataread": 4,
+        "metadatawrite": 3
+      },
+      "heapBytes": 64873362,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 9379,
+      "scanMs": 113.30000001192093,
+      "seconds": 12.848,
+      "sha256": "8e7c9efa36fc8a36bab7c6781184b2e6122a28feb72dd5468e3269620abaf660",
+      "startMs": 3,
+      "started": 1797090972.7321198,
+      "status": "complete",
+      "trial": 3,
+      "warm": [
+        {
+          "filterMs": 1.9000000357627869,
+          "queueMs": 0.699999988079071
+        },
+        {
+          "filterMs": 1,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 0.699999988079071,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 0.5999999642372131,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 0.800000011920929,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 0.699999988079071,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 0.800000011920929,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 0.8999999761581421,
+          "queueMs": 0
+        },
+        {
+          "filterMs": 0.9000000357627869,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 0.800000011920929,
+          "queueMs": 0.09999996423721313
+        }
+      ]
+    },
+    {
+      "arm": "redesign",
+      "attempts": 1,
+      "case": "perf-v2-1000-3-redesign-0",
+      "count": 1000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 59.30000001192093,
+      "graded": {
+        "markdownread": 13,
+        "metadatawrite": 2
+      },
+      "heapBytes": 63669537,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 10450,
+      "scanMs": 191.9000000357628,
+      "seconds": 14.391,
+      "sha256": "40405f2abbf2a2bce6a7b9052194bf7816078ce7cfaf2c84f86bb694f783bba1",
+      "startMs": 8.800000011920929,
+      "started": 1797090957.8425095,
+      "status": "complete",
+      "trial": 3,
+      "warm": [
+        {
+          "filterMs": 4.300000011920929,
+          "queueMs": 1
+        },
+        {
+          "filterMs": 1.5,
+          "queueMs": 0.699999988079071
+        },
+        {
+          "filterMs": 1.4000000357627869,
+          "queueMs": 0.5999999642372131
+        },
+        {
+          "filterMs": 1.300000011920929,
+          "queueMs": 0.6000000238418579
+        },
+        {
+          "filterMs": 1.199999988079071,
+          "queueMs": 0.5
+        },
+        {
+          "filterMs": 1.5999999642372131,
+          "queueMs": 1.100000023841858
+        },
+        {
+          "filterMs": 1.100000023841858,
+          "queueMs": 0.699999988079071
+        },
+        {
+          "filterMs": 1,
+          "queueMs": 0.699999988079071
+        },
+        {
+          "filterMs": 1.199999988079071,
+          "queueMs": 0.6000000238418579
+        },
+        {
+          "filterMs": 1,
+          "queueMs": 0.5999999642372131
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "attempts": 1,
+      "case": "perf-v2-1000-4-candidate-0",
+      "count": 1000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 53.19999998807907,
+      "graded": {
+        "markdownread": 13,
+        "metadataread": 4,
+        "metadatawrite": 3
+      },
+      "heapBytes": 50737764,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 7718,
+      "scanMs": 87.80000001192093,
+      "seconds": 10.997,
+      "sha256": "ddf1253efa1ec6629588626f028f31577ac7677fb9f2330c5dd08d672521d5fa",
+      "startMs": 3.400000035762787,
+      "started": 1797091100.9153028,
+      "status": "complete",
+      "trial": 4,
+      "warm": [
+        {
+          "filterMs": 1.399999976158142,
+          "queueMs": 0.5
+        },
+        {
+          "filterMs": 0.699999988079071,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 0.6000000238418579,
+          "queueMs": 0.09999996423721313
+        },
+        {
+          "filterMs": 0.800000011920929,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 0.699999988079071,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 0.8999999761581421,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 0.800000011920929,
+          "queueMs": 0.09999996423721313
+        },
+        {
+          "filterMs": 0.7000000476837158,
+          "queueMs": 0.09999996423721313
+        },
+        {
+          "filterMs": 1.100000023841858,
+          "queueMs": 0.09999996423721313
+        },
+        {
+          "filterMs": 0.9000000357627869,
+          "queueMs": 0.09999996423721313
+        }
+      ]
+    },
+    {
+      "arm": "redesign",
+      "attempts": 1,
+      "case": "perf-v2-1000-4-redesign-0",
+      "count": 1000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 45,
+      "graded": {
+        "markdownread": 13,
+        "metadatawrite": 2
+      },
+      "heapBytes": 63496821,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 9891,
+      "scanMs": 143.80000001192093,
+      "seconds": 13.117,
+      "sha256": "44b7389733caf9e99ff900294a4c78934d937e52eb2520913686efcbaa86dff6",
+      "startMs": 9.100000023841858,
+      "started": 1797091112.3852077,
+      "status": "complete",
+      "trial": 4,
+      "warm": [
+        {
+          "filterMs": 2,
+          "queueMs": 1.0999999642372131
+        },
+        {
+          "filterMs": 1,
+          "queueMs": 0.6000000238418579
+        },
+        {
+          "filterMs": 1.300000011920929,
+          "queueMs": 0.5
+        },
+        {
+          "filterMs": 1.199999988079071,
+          "queueMs": 0.6000000238418579
+        },
+        {
+          "filterMs": 1.5,
+          "queueMs": 2
+        },
+        {
+          "filterMs": 1.399999976158142,
+          "queueMs": 1.100000023841858
+        },
+        {
+          "filterMs": 2,
+          "queueMs": 0.5
+        },
+        {
+          "filterMs": 1.0999999642372131,
+          "queueMs": 0.5
+        },
+        {
+          "filterMs": 0.800000011920929,
+          "queueMs": 0.5
+        },
+        {
+          "filterMs": 0.8999999761581421,
+          "queueMs": 0.5
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "attempts": 1,
+      "case": "perf-v2-10000-0-candidate-0",
+      "count": 10000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 239.30000001192093,
+      "graded": {
+        "markdownread": 13,
+        "metadataread": 4,
+        "metadatawrite": 3
+      },
+      "heapBytes": 119719336,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 9850,
+      "scanMs": 728.2999999523163,
+      "seconds": 14.199,
+      "sha256": "3a73843c4555b21640b741f894e4a3768752a77d3851d37a2d65457dc928d253",
+      "startMs": 19.30000001192093,
+      "started": 1797090767.2200575,
+      "status": "complete",
+      "trial": 0,
+      "warm": [
+        {
+          "filterMs": 15.799999952316284,
+          "queueMs": 2.300000011920929
+        },
+        {
+          "filterMs": 10.399999976158142,
+          "queueMs": 1.100000023841858
+        },
+        {
+          "filterMs": 7.699999988079071,
+          "queueMs": 1.300000011920929
+        },
+        {
+          "filterMs": 9.699999988079071,
+          "queueMs": 0.5
+        },
+        {
+          "filterMs": 8.699999988079071,
+          "queueMs": 0.5
+        },
+        {
+          "filterMs": 6.5,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 9.600000023841858,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 6,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 6.300000011920929,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 5.199999988079071,
+          "queueMs": 0.19999998807907104
+        }
+      ]
+    },
+    {
+      "arm": "redesign",
+      "attempts": 1,
+      "case": "perf-v2-10000-0-redesign-0",
+      "count": 10000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 253,
+      "graded": {
+        "markdownread": 13,
+        "metadatawrite": 2
+      },
+      "heapBytes": 123111896,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 10672,
+      "scanMs": 958.1000000238419,
+      "seconds": 18.318,
+      "sha256": "e208b2e8462095150e0a10d2e9e0490e339df778a9e58c4574b3b30172990f5d",
+      "startMs": 36,
+      "started": 1797090781.8209782,
+      "status": "complete",
+      "trial": 0,
+      "warm": [
+        {
+          "filterMs": 12.199999988079071,
+          "queueMs": 5
+        },
+        {
+          "filterMs": 5.800000011920929,
+          "queueMs": 3.600000023841858
+        },
+        {
+          "filterMs": 6.399999976158142,
+          "queueMs": 3.400000035762787
+        },
+        {
+          "filterMs": 7.799999952316284,
+          "queueMs": 3.5
+        },
+        {
+          "filterMs": 12.600000023841858,
+          "queueMs": 13.899999976158142
+        },
+        {
+          "filterMs": 7.800000011920929,
+          "queueMs": 4.199999988079071
+        },
+        {
+          "filterMs": 8.700000047683716,
+          "queueMs": 3.399999976158142
+        },
+        {
+          "filterMs": 5.5,
+          "queueMs": 3.699999988079071
+        },
+        {
+          "filterMs": 5.600000023841858,
+          "queueMs": 3.5
+        },
+        {
+          "filterMs": 5.300000011920929,
+          "queueMs": 2.799999952316284
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "attempts": 1,
+      "case": "perf-v2-10000-1-candidate-0",
+      "count": 10000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 326.10000002384186,
+      "graded": {
+        "markdownread": 13,
+        "metadataread": 4,
+        "metadatawrite": 3
+      },
+      "heapBytes": 112641481,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 9722,
+      "scanMs": 737.6999999880791,
+      "seconds": 14.214,
+      "sha256": "aa9fd59c400fd52f54cdca58018fdb5274e1a8be2b56aaf2681fa053f4e0188b",
+      "startMs": 22.100000023841858,
+      "started": 1797090834.307195,
+      "status": "complete",
+      "trial": 1,
+      "warm": [
+        {
+          "filterMs": 12.099999964237213,
+          "queueMs": 2.200000047683716
+        },
+        {
+          "filterMs": 9.399999976158142,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 6.399999976158142,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 6.700000047683716,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 13.599999964237213,
+          "queueMs": 0.40000003576278687
+        },
+        {
+          "filterMs": 8.699999988079071,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 8.899999976158142,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 8.600000023841858,
+          "queueMs": 0.2999999523162842
+        },
+        {
+          "filterMs": 8.800000011920929,
+          "queueMs": 0.3999999761581421
+        },
+        {
+          "filterMs": 8.300000011920929,
+          "queueMs": 0.3999999761581421
+        }
+      ]
+    },
+    {
+      "arm": "redesign",
+      "attempts": 1,
+      "case": "perf-v2-10000-1-redesign-0",
+      "count": 10000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 237.89999997615814,
+      "graded": {
+        "markdownread": 13,
+        "metadatawrite": 2
+      },
+      "heapBytes": 122664500,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 12914,
+      "scanMs": 637.5,
+      "seconds": 16.649,
+      "sha256": "fcfe579704732811808944b49b13156ac017db69360d60d00bb096f9fce47e69",
+      "startMs": 15.5,
+      "started": 1797090848.8459096,
+      "status": "complete",
+      "trial": 1,
+      "warm": [
+        {
+          "filterMs": 9.5,
+          "queueMs": 4.300000011920929
+        },
+        {
+          "filterMs": 5.399999976158142,
+          "queueMs": 3.699999988079071
+        },
+        {
+          "filterMs": 4.400000035762787,
+          "queueMs": 2.199999988079071
+        },
+        {
+          "filterMs": 4,
+          "queueMs": 2.899999976158142
+        },
+        {
+          "filterMs": 10.300000011920929,
+          "queueMs": 6
+        },
+        {
+          "filterMs": 3.399999976158142,
+          "queueMs": 2.899999976158142
+        },
+        {
+          "filterMs": 4.300000011920929,
+          "queueMs": 2
+        },
+        {
+          "filterMs": 4.400000035762787,
+          "queueMs": 2.599999964237213
+        },
+        {
+          "filterMs": 3.699999988079071,
+          "queueMs": 1.899999976158142
+        },
+        {
+          "filterMs": 3.300000011920929,
+          "queueMs": 1.9000000357627869
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "attempts": 1,
+      "case": "perf-v2-10000-2-candidate-0",
+      "count": 10000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 252.5,
+      "graded": {
+        "markdownread": 13,
+        "metadataread": 4,
+        "metadatawrite": 3
+      },
+      "heapBytes": 123368468,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 6330,
+      "scanMs": 670.0999999642372,
+      "seconds": 10.618,
+      "sha256": "3becd109161e981b76b10e6c9b0b1a534441f85bc83d3112cddd47ef76d1c10e",
+      "startMs": 21.30000001192093,
+      "started": 1797090885.268459,
+      "status": "complete",
+      "trial": 2,
+      "warm": [
+        {
+          "filterMs": 10.100000023841858,
+          "queueMs": 1.699999988079071
+        },
+        {
+          "filterMs": 6,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 4.599999964237213,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 6,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 5.799999952316284,
+          "queueMs": 0.20000004768371582
+        },
+        {
+          "filterMs": 5,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 7.399999976158142,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 5.599999964237213,
+          "queueMs": 0.20000004768371582
+        },
+        {
+          "filterMs": 7.699999988079071,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 6.199999988079071,
+          "queueMs": 0.19999998807907104
+        }
+      ]
+    },
+    {
+      "arm": "redesign",
+      "attempts": 1,
+      "case": "perf-v2-10000-2-redesign-0",
+      "count": 10000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 291.69999998807907,
+      "graded": {
+        "markdownread": 13,
+        "metadatawrite": 2
+      },
+      "heapBytes": 124013673,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 4154,
+      "scanMs": 690.5,
+      "seconds": 8.386,
+      "sha256": "426f81b7a0c5aaeddeee95d21f51f79365a41576caae1e7d0f49770770a40815",
+      "startMs": 19.100000023841858,
+      "started": 1797090896.2689333,
+      "status": "complete",
+      "trial": 2,
+      "warm": [
+        {
+          "filterMs": 12.199999988079071,
+          "queueMs": 5
+        },
+        {
+          "filterMs": 5.600000023841858,
+          "queueMs": 3.5
+        },
+        {
+          "filterMs": 6.299999952316284,
+          "queueMs": 3.900000035762787
+        },
+        {
+          "filterMs": 8.599999964237213,
+          "queueMs": 5.200000047683716
+        },
+        {
+          "filterMs": 8.399999976158142,
+          "queueMs": 6
+        },
+        {
+          "filterMs": 5.199999988079071,
+          "queueMs": 2.800000011920929
+        },
+        {
+          "filterMs": 5,
+          "queueMs": 3.5
+        },
+        {
+          "filterMs": 5,
+          "queueMs": 2.899999976158142
+        },
+        {
+          "filterMs": 4.100000023841858,
+          "queueMs": 2.300000011920929
+        },
+        {
+          "filterMs": 4.199999988079071,
+          "queueMs": 2.899999976158142
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "attempts": 1,
+      "case": "perf-v2-10000-3-candidate-0",
+      "count": 10000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 334.5,
+      "graded": {
+        "markdownread": 13,
+        "metadataread": 4,
+        "metadatawrite": 3
+      },
+      "heapBytes": 112019697,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 10581,
+      "scanMs": 758.9000000357628,
+      "seconds": 14.896,
+      "sha256": "aaa440424ca43093d9eee9f569d35fca1d7d70b663c6cf7049fa4eeba3ed39d3",
+      "startMs": 15.600000023841858,
+      "started": 1797091023.4938805,
+      "status": "complete",
+      "trial": 3,
+      "warm": [
+        {
+          "filterMs": 16.600000023841858,
+          "queueMs": 2.5
+        },
+        {
+          "filterMs": 8.899999976158142,
+          "queueMs": 0.800000011920929
+        },
+        {
+          "filterMs": 6.100000023841858,
+          "queueMs": 0.699999988079071
+        },
+        {
+          "filterMs": 8.800000011920929,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 7,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 5,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 5.399999976158142,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 4.199999988079071,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 5.799999952316284,
+          "queueMs": 0.6000000238418579
+        },
+        {
+          "filterMs": 8.5,
+          "queueMs": 0.19999998807907104
+        }
+      ]
+    },
+    {
+      "arm": "redesign",
+      "attempts": 1,
+      "case": "perf-v2-10000-3-redesign-0",
+      "count": 10000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 248.19999998807907,
+      "graded": {
+        "markdownread": 13,
+        "metadatawrite": 2
+      },
+      "heapBytes": 122757028,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 8959,
+      "scanMs": 779.8000000119209,
+      "seconds": 13.192,
+      "sha256": "06ca1d9c0df405810513520c609f936eb8c4877269831d24dca58ad002184d78",
+      "startMs": 15.900000035762787,
+      "started": 1797091009.9728754,
+      "status": "complete",
+      "trial": 3,
+      "warm": [
+        {
+          "filterMs": 10.899999976158142,
+          "queueMs": 3.900000035762787
+        },
+        {
+          "filterMs": 4.599999964237213,
+          "queueMs": 2.700000047683716
+        },
+        {
+          "filterMs": 4.299999952316284,
+          "queueMs": 2.700000047683716
+        },
+        {
+          "filterMs": 6.699999988079071,
+          "queueMs": 2.800000011920929
+        },
+        {
+          "filterMs": 7.099999964237213,
+          "queueMs": 5.699999988079071
+        },
+        {
+          "filterMs": 4.100000023841858,
+          "queueMs": 2
+        },
+        {
+          "filterMs": 3.899999976158142,
+          "queueMs": 2
+        },
+        {
+          "filterMs": 3.600000023841858,
+          "queueMs": 2
+        },
+        {
+          "filterMs": 3.5,
+          "queueMs": 1.899999976158142
+        },
+        {
+          "filterMs": 4.200000047683716,
+          "queueMs": 3.099999964237213
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "attempts": 1,
+      "case": "perf-v2-10000-4-candidate-0",
+      "count": 10000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 597.4000000357628,
+      "graded": {
+        "markdownread": 13,
+        "metadataread": 4,
+        "metadatawrite": 3
+      },
+      "heapBytes": 119919053,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 9910,
+      "scanMs": 1624,
+      "seconds": 18.102,
+      "sha256": "1685fd3e917f13372a4eab456a57ae7956d22cb8396b845150655841bdba2c5c",
+      "startMs": 39.799999952316284,
+      "started": 1797091082.474109,
+      "status": "complete",
+      "trial": 4,
+      "warm": [
+        {
+          "filterMs": 32.10000002384186,
+          "queueMs": 2.599999964237213
+        },
+        {
+          "filterMs": 27.100000023841858,
+          "queueMs": 14.899999976158142
+        },
+        {
+          "filterMs": 18.19999998807907,
+          "queueMs": 6.400000035762787
+        },
+        {
+          "filterMs": 14.800000011920929,
+          "queueMs": 0.7999999523162842
+        },
+        {
+          "filterMs": 16.200000047683716,
+          "queueMs": 1.899999976158142
+        },
+        {
+          "filterMs": 20.69999998807907,
+          "queueMs": 1.300000011920929
+        },
+        {
+          "filterMs": 25.69999998807907,
+          "queueMs": 0.800000011920929
+        },
+        {
+          "filterMs": 14.199999988079071,
+          "queueMs": 0.40000003576278687
+        },
+        {
+          "filterMs": 13.599999964237213,
+          "queueMs": 0.40000003576278687
+        },
+        {
+          "filterMs": 18.099999964237213,
+          "queueMs": 0.40000003576278687
+        }
+      ]
+    },
+    {
+      "arm": "redesign",
+      "attempts": 1,
+      "case": "perf-v2-10000-4-redesign-0",
+      "count": 10000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 229.5,
+      "graded": {
+        "markdownread": 13,
+        "metadatawrite": 2
+      },
+      "heapBytes": 81443398,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 9648,
+      "scanMs": 843.6000000238419,
+      "seconds": 14.397,
+      "sha256": "0e48346f19ef06550753b77f3828e89fa1ffe174510e2d86171e46703665c7bc",
+      "startMs": 20.69999998807907,
+      "started": 1797091067.7909107,
+      "status": "complete",
+      "trial": 4,
+      "warm": [
+        {
+          "filterMs": 40.69999998807907,
+          "queueMs": 6.900000035762787
+        },
+        {
+          "filterMs": 5.300000011920929,
+          "queueMs": 2.199999988079071
+        },
+        {
+          "filterMs": 3.800000011920929,
+          "queueMs": 2.299999952316284
+        },
+        {
+          "filterMs": 4.300000011920929,
+          "queueMs": 2.300000011920929
+        },
+        {
+          "filterMs": 5.399999976158142,
+          "queueMs": 4.400000035762787
+        },
+        {
+          "filterMs": 3.699999988079071,
+          "queueMs": 2.199999988079071
+        },
+        {
+          "filterMs": 3.699999988079071,
+          "queueMs": 1.800000011920929
+        },
+        {
+          "filterMs": 4,
+          "queueMs": 1.800000011920929
+        },
+        {
+          "filterMs": 3.600000023841858,
+          "queueMs": 1.7999999523162842
+        },
+        {
+          "filterMs": 3.5,
+          "queueMs": 1.9000000357627869
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "attempts": 1,
+      "case": "perf-v2-5000-0-candidate-0",
+      "count": 5000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 157.19999998807907,
+      "graded": {
+        "markdownread": 13,
+        "metadataread": 4,
+        "metadatawrite": 3
+      },
+      "heapBytes": 109786942,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 5339,
+      "scanMs": 310.19999998807907,
+      "seconds": 8.629,
+      "sha256": "2ca75e2dd47b98283df72055d0516a5f4fac2c10766f797c3a244603a8d2d243",
+      "startMs": 7.800000011920929,
+      "started": 1797090758.3498883,
+      "status": "complete",
+      "trial": 0,
+      "warm": [
+        {
+          "filterMs": 6.699999988079071,
+          "queueMs": 1.4000000357627869
+        },
+        {
+          "filterMs": 3.399999976158142,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 3.300000011920929,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 2.399999976158142,
+          "queueMs": 0.20000004768371582
+        },
+        {
+          "filterMs": 2.399999976158142,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 2.699999988079071,
+          "queueMs": 0.09999996423721313
+        },
+        {
+          "filterMs": 3.300000011920929,
+          "queueMs": 0
+        },
+        {
+          "filterMs": 4,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 3.800000011920929,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 3.300000011920929,
+          "queueMs": 0.09999996423721313
+        }
+      ]
+    },
+    {
+      "arm": "redesign",
+      "attempts": 1,
+      "case": "perf-v2-5000-0-redesign-0",
+      "count": 5000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 162.80000001192093,
+      "graded": {
+        "markdownread": 13,
+        "metadatawrite": 2
+      },
+      "heapBytes": 68702193,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 8779,
+      "scanMs": 332.9000000357628,
+      "seconds": 13.34,
+      "sha256": "42617b272cb5744ccd1e961ccfce972055b49b1ee76e3da106fb97e578a405d8",
+      "startMs": 10.300000011920929,
+      "started": 1797090744.7250252,
+      "status": "complete",
+      "trial": 0,
+      "warm": [
+        {
+          "filterMs": 5.300000011920929,
+          "queueMs": 2.099999964237213
+        },
+        {
+          "filterMs": 4.900000035762787,
+          "queueMs": 1.5
+        },
+        {
+          "filterMs": 1.7999999523162842,
+          "queueMs": 0.9000000357627869
+        },
+        {
+          "filterMs": 1.800000011920929,
+          "queueMs": 1
+        },
+        {
+          "filterMs": 2.399999976158142,
+          "queueMs": 1.800000011920929
+        },
+        {
+          "filterMs": 4.899999976158142,
+          "queueMs": 2.400000035762787
+        },
+        {
+          "filterMs": 3.899999976158142,
+          "queueMs": 1.699999988079071
+        },
+        {
+          "filterMs": 3.800000011920929,
+          "queueMs": 1.800000011920929
+        },
+        {
+          "filterMs": 3.300000011920929,
+          "queueMs": 1.699999988079071
+        },
+        {
+          "filterMs": 3.199999988079071,
+          "queueMs": 1.5
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "attempts": 1,
+      "case": "perf-v2-5000-1-candidate-0",
+      "count": 5000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 189.19999998807907,
+      "graded": {
+        "markdownread": 13,
+        "metadataread": 4,
+        "metadatawrite": 3
+      },
+      "heapBytes": 109636066,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 9992,
+      "scanMs": 388.30000001192093,
+      "seconds": 13.955,
+      "sha256": "3b39ad8f7bf2aa8ab26b4c8a98d82fcb14e46f5128592211754aab22bfd638ef",
+      "startMs": 15.899999976158142,
+      "started": 1797090819.921228,
+      "status": "complete",
+      "trial": 1,
+      "warm": [
+        {
+          "filterMs": 7.399999976158142,
+          "queueMs": 1.100000023841858
+        },
+        {
+          "filterMs": 6.5,
+          "queueMs": 0.09999996423721313
+        },
+        {
+          "filterMs": 4.800000011920929,
+          "queueMs": 0.800000011920929
+        },
+        {
+          "filterMs": 4.800000011920929,
+          "queueMs": 1.0999999642372131
+        },
+        {
+          "filterMs": 3.400000035762787,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 2.899999976158142,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 4.800000011920929,
+          "queueMs": 0.09999996423721313
+        },
+        {
+          "filterMs": 4.800000011920929,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 5.699999988079071,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 4.800000011920929,
+          "queueMs": 0.19999998807907104
+        }
+      ]
+    },
+    {
+      "arm": "redesign",
+      "attempts": 1,
+      "case": "perf-v2-5000-1-redesign-0",
+      "count": 5000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 173.60000002384186,
+      "graded": {
+        "markdownread": 13,
+        "metadatawrite": 2
+      },
+      "heapBytes": 65369910,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 13734,
+      "scanMs": 666.6000000238419,
+      "seconds": 18.832,
+      "sha256": "39ff1eba1cedfe8ff5251d3569574f31806bd236275ca5ed2a1a0af9e81d6950",
+      "startMs": 11,
+      "started": 1797090800.7027817,
+      "status": "complete",
+      "trial": 1,
+      "warm": [
+        {
+          "filterMs": 5.5,
+          "queueMs": 3
+        },
+        {
+          "filterMs": 4.800000011920929,
+          "queueMs": 2.199999988079071
+        },
+        {
+          "filterMs": 2.900000035762787,
+          "queueMs": 1.300000011920929
+        },
+        {
+          "filterMs": 2.5,
+          "queueMs": 1.399999976158142
+        },
+        {
+          "filterMs": 2.600000023841858,
+          "queueMs": 1.5
+        },
+        {
+          "filterMs": 3,
+          "queueMs": 1.5999999642372131
+        },
+        {
+          "filterMs": 3.699999988079071,
+          "queueMs": 1.4000000357627869
+        },
+        {
+          "filterMs": 3.599999964237213,
+          "queueMs": 2.400000035762787
+        },
+        {
+          "filterMs": 3.800000011920929,
+          "queueMs": 1.899999976158142
+        },
+        {
+          "filterMs": 2.899999976158142,
+          "queueMs": 1.5
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "attempts": 1,
+      "case": "perf-v2-5000-2-candidate-0",
+      "count": 5000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 196.19999998807907,
+      "graded": {
+        "markdownread": 13,
+        "metadataread": 4,
+        "metadatawrite": 3
+      },
+      "heapBytes": 109325294,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 8646,
+      "scanMs": 422.19999998807907,
+      "seconds": 12.729,
+      "sha256": "42277d0d7343a5470d638e1a1396667bf55614410af6a50a98761fc347a533e9",
+      "startMs": 9.199999988079071,
+      "started": 1797090929.9717991,
+      "status": "complete",
+      "trial": 2,
+      "warm": [
+        {
+          "filterMs": 5.399999976158142,
+          "queueMs": 1
+        },
+        {
+          "filterMs": 6.5,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 3.300000011920929,
+          "queueMs": 0.3999999761581421
+        },
+        {
+          "filterMs": 2.699999988079071,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 3.300000011920929,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 3.5,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 5.600000023841858,
+          "queueMs": 0.09999996423721313
+        },
+        {
+          "filterMs": 4.300000011920929,
+          "queueMs": 0
+        },
+        {
+          "filterMs": 3.399999976158142,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 3.300000011920929,
+          "queueMs": 0.19999998807907104
+        }
+      ]
+    },
+    {
+      "arm": "redesign",
+      "attempts": 1,
+      "case": "perf-v2-5000-2-redesign-0",
+      "count": 5000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 173,
+      "graded": {
+        "markdownread": 13,
+        "metadatawrite": 2
+      },
+      "heapBytes": 65231821,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 9944,
+      "scanMs": 561.8000000119209,
+      "seconds": 14.396,
+      "sha256": "93c509e54f8efef9e1043a7c91fff4c8c5f35f8ff0242840c75866c05eb34181",
+      "startMs": 11.299999952316284,
+      "started": 1797090943.0940173,
+      "status": "complete",
+      "trial": 2,
+      "warm": [
+        {
+          "filterMs": 6.199999988079071,
+          "queueMs": 3.200000047683716
+        },
+        {
+          "filterMs": 6.099999964237213,
+          "queueMs": 2.900000035762787
+        },
+        {
+          "filterMs": 3.399999976158142,
+          "queueMs": 2.100000023841858
+        },
+        {
+          "filterMs": 2.299999952316284,
+          "queueMs": 1.100000023841858
+        },
+        {
+          "filterMs": 2.100000023841858,
+          "queueMs": 1.2999999523162842
+        },
+        {
+          "filterMs": 5.700000047683716,
+          "queueMs": 2.5
+        },
+        {
+          "filterMs": 4.699999988079071,
+          "queueMs": 1.699999988079071
+        },
+        {
+          "filterMs": 4.199999988079071,
+          "queueMs": 2
+        },
+        {
+          "filterMs": 3.800000011920929,
+          "queueMs": 1.899999976158142
+        },
+        {
+          "filterMs": 3.900000035762787,
+          "queueMs": 1.800000011920929
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "attempts": 1,
+      "case": "perf-v2-5000-3-candidate-0",
+      "count": 5000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 188.5,
+      "graded": {
+        "markdownread": 13,
+        "metadataread": 4,
+        "metadatawrite": 3
+      },
+      "heapBytes": 109151377,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 5964,
+      "scanMs": 687.6000000238419,
+      "seconds": 11.091,
+      "sha256": "7b59f8e26c58bbd8eb9427e993cd2a573208002706248edb048f9be7960278df",
+      "startMs": 9.300000011920929,
+      "started": 1797090985.8509564,
+      "status": "complete",
+      "trial": 3,
+      "warm": [
+        {
+          "filterMs": 9.699999988079071,
+          "queueMs": 1.600000023841858
+        },
+        {
+          "filterMs": 3.900000035762787,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 6.300000011920929,
+          "queueMs": 0.699999988079071
+        },
+        {
+          "filterMs": 2.800000011920929,
+          "queueMs": 0.2999999523162842
+        },
+        {
+          "filterMs": 3,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 4.199999988079071,
+          "queueMs": 0.10000002384185791
+        },
+        {
+          "filterMs": 5.300000011920929,
+          "queueMs": 0
+        },
+        {
+          "filterMs": 4.699999988079071,
+          "queueMs": 0.20000004768371582
+        },
+        {
+          "filterMs": 4.799999952316284,
+          "queueMs": 0.20000004768371582
+        },
+        {
+          "filterMs": 6.199999988079071,
+          "queueMs": 0.09999996423721313
+        }
+      ]
+    },
+    {
+      "arm": "redesign",
+      "attempts": 1,
+      "case": "perf-v2-5000-3-redesign-0",
+      "count": 5000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 170.69999998807907,
+      "graded": {
+        "markdownread": 13,
+        "metadatawrite": 2
+      },
+      "heapBytes": 65149514,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 8090,
+      "scanMs": 485.19999998807907,
+      "seconds": 12.197,
+      "sha256": "b0b9e5f1b51f1ba69a192957381264abe1b9f128b99bfe491ac17a2aa8334ffc",
+      "startMs": 18.19999998807907,
+      "started": 1797090997.3262348,
+      "status": "complete",
+      "trial": 3,
+      "warm": [
+        {
+          "filterMs": 7.600000023841858,
+          "queueMs": 5.899999976158142
+        },
+        {
+          "filterMs": 6.699999988079071,
+          "queueMs": 2.900000035762787
+        },
+        {
+          "filterMs": 4.699999988079071,
+          "queueMs": 2.599999964237213
+        },
+        {
+          "filterMs": 4,
+          "queueMs": 2.200000047683716
+        },
+        {
+          "filterMs": 3.699999988079071,
+          "queueMs": 1.899999976158142
+        },
+        {
+          "filterMs": 5.199999988079071,
+          "queueMs": 3.100000023841858
+        },
+        {
+          "filterMs": 5.5,
+          "queueMs": 2.5
+        },
+        {
+          "filterMs": 4.800000011920929,
+          "queueMs": 2.099999964237213
+        },
+        {
+          "filterMs": 4.200000047683716,
+          "queueMs": 2.599999964237213
+        },
+        {
+          "filterMs": 3.600000023841858,
+          "queueMs": 2
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "attempts": 1,
+      "case": "perf-v2-5000-4-candidate-0",
+      "count": 5000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 221.0999999642372,
+      "graded": {
+        "markdownread": 13,
+        "metadataread": 4,
+        "metadatawrite": 3
+      },
+      "heapBytes": 109086404,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 9844,
+      "scanMs": 467,
+      "seconds": 14.077,
+      "sha256": "e5c1940ba67858317d5991ae82b47835abfe593de8bb54ef9904673320318a21",
+      "startMs": 9.900000035762787,
+      "started": 1797091038.6987643,
+      "status": "complete",
+      "trial": 4,
+      "warm": [
+        {
+          "filterMs": 8.199999988079071,
+          "queueMs": 1.5
+        },
+        {
+          "filterMs": 6.400000035762787,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 4.599999964237213,
+          "queueMs": 0.699999988079071
+        },
+        {
+          "filterMs": 4.300000011920929,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 4.699999988079071,
+          "queueMs": 0.09999996423721313
+        },
+        {
+          "filterMs": 3.800000011920929,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 5.100000023841858,
+          "queueMs": 0.30000001192092896
+        },
+        {
+          "filterMs": 6.699999988079071,
+          "queueMs": 0.19999998807907104
+        },
+        {
+          "filterMs": 4.199999988079071,
+          "queueMs": 0.20000004768371582
+        },
+        {
+          "filterMs": 4.399999976158142,
+          "queueMs": 0.10000002384185791
+        }
+      ]
+    },
+    {
+      "arm": "redesign",
+      "attempts": 1,
+      "case": "perf-v2-5000-4-redesign-0",
+      "count": 5000,
+      "dom": 760,
+      "exit": 0,
+      "filtered": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "gradeMs": 180.30000001192093,
+      "graded": {
+        "markdownread": 13,
+        "metadatawrite": 2
+      },
+      "heapBytes": 65190497,
+      "initial": {
+        "markdownread": 10,
+        "metadatawrite": 1
+      },
+      "readyMs": 9636,
+      "scanMs": 494.60000002384186,
+      "seconds": 14.06,
+      "sha256": "7f266f726966d3f7e059d63ec3f37b331107f3fd25ebf449c96ae6701dfeede7",
+      "startMs": 17.19999998807907,
+      "started": 1797091053.2084653,
+      "status": "complete",
+      "trial": 4,
+      "warm": [
+        {
+          "filterMs": 10.600000023841858,
+          "queueMs": 4.699999988079071
+        },
+        {
+          "filterMs": 6.300000011920929,
+          "queueMs": 3.800000011920929
+        },
+        {
+          "filterMs": 3.199999988079071,
+          "queueMs": 1.5
+        },
+        {
+          "filterMs": 3.800000011920929,
+          "queueMs": 2.800000011920929
+        },
+        {
+          "filterMs": 4.599999964237213,
+          "queueMs": 2.800000011920929
+        },
+        {
+          "filterMs": 10.300000011920929,
+          "queueMs": 2.699999988079071
+        },
+        {
+          "filterMs": 4.399999976158142,
+          "queueMs": 1.7000000476837158
+        },
+        {
+          "filterMs": 6.599999964237213,
+          "queueMs": 4.300000011920929
+        },
+        {
+          "filterMs": 4,
+          "queueMs": 2.199999988079071
+        },
+        {
+          "filterMs": 4.300000011920929,
+          "queueMs": 2.5
+        }
+      ]
+    }
+  ],
+  "regressions": [
+    [
+      10000,
+      "filterMs"
+    ],
+    [
+      10000,
+      "gradeMs"
+    ]
+  ],
+  "run": {
+    "adapters": {
+      "measure.mjs": "760f1ab4b7fa90ea9ae95f5a1724192cda00edb1d257ec8a2d2d06c12d300d71",
+      "native.mjs": "45fe2e797dd66434d9969bee6459953ffa5bf9143a51f2afb4d37f49ff23fabf",
+      "offline": "d8269a6cdac5e28ca0f7c9e3f3d84cb3b40138319bf461e82daf68e2602081c1",
+      "run-native": "1ddf51a7000c94b1b88ebc45617a7a61900b3111b90e92c71c932d47ed0da8e2",
+      "tools/scale.py": "07b272c87ccfe0394cc18a98dce928a836b1952b7b637dccf16c62027f8f6eb0"
+    },
+    "assignments": [
+      [
+        1000,
+        0,
+        "candidate"
+      ],
+      [
+        1000,
+        0,
+        "redesign"
+      ],
+      [
+        5000,
+        0,
+        "redesign"
+      ],
+      [
+        5000,
+        0,
+        "candidate"
+      ],
+      [
+        10000,
+        0,
+        "candidate"
+      ],
+      [
+        10000,
+        0,
+        "redesign"
+      ],
+      [
+        5000,
+        1,
+        "redesign"
+      ],
+      [
+        5000,
+        1,
+        "candidate"
+      ],
+      [
+        10000,
+        1,
+        "candidate"
+      ],
+      [
+        10000,
+        1,
+        "redesign"
+      ],
+      [
+        1000,
+        1,
+        "redesign"
+      ],
+      [
+        1000,
+        1,
+        "candidate"
+      ],
+      [
+        10000,
+        2,
+        "candidate"
+      ],
+      [
+        10000,
+        2,
+        "redesign"
+      ],
+      [
+        1000,
+        2,
+        "redesign"
+      ],
+      [
+        1000,
+        2,
+        "candidate"
+      ],
+      [
+        5000,
+        2,
+        "candidate"
+      ],
+      [
+        5000,
+        2,
+        "redesign"
+      ],
+      [
+        1000,
+        3,
+        "redesign"
+      ],
+      [
+        1000,
+        3,
+        "candidate"
+      ],
+      [
+        5000,
+        3,
+        "candidate"
+      ],
+      [
+        5000,
+        3,
+        "redesign"
+      ],
+      [
+        10000,
+        3,
+        "redesign"
+      ],
+      [
+        10000,
+        3,
+        "candidate"
+      ],
+      [
+        5000,
+        4,
+        "candidate"
+      ],
+      [
+        5000,
+        4,
+        "redesign"
+      ],
+      [
+        10000,
+        4,
+        "redesign"
+      ],
+      [
+        10000,
+        4,
+        "candidate"
+      ],
+      [
+        1000,
+        4,
+        "candidate"
+      ],
+      [
+        1000,
+        4,
+        "redesign"
+      ]
+    ],
+    "budgetRUB": 0,
+    "critical": [
+      "readyMs",
+      "scanMs",
+      "filterMs",
+      "queueMs",
+      "startMs",
+      "gradeMs"
+    ],
+    "head": "38607ef261776c3b85eecb2c6987659346695c1d",
+    "maxMedianRatio": 1.2,
+    "runId": "perf-v2",
+    "runtime": {
+      "candidate": {
+        "main.js": "e593b4f5ce1c7cda0b4227229be0e7e7bb7a4e57c1c284285c8444e1813da069",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "a322c2171217d708b8503426ef806135c778c9ab81bc9ed37796c32b9c687af4"
+      },
+      "redesign": {
+        "main.js": "3c7f73b1716ab935741f43b273caff3db41075ca019482a625f40fffb9b03db4",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "1519bbe403bcfdb518da98b20335ac881434dfc94b6feb4e3218d5427c67bb01"
+      }
+    }
+  },
+  "stats": [
+    {
+      "arm": "redesign",
+      "cold": 5,
+      "count": 1000,
+      "dom": [
+        760,
+        760
+      ],
+      "filterMs": [
+        1.2,
+        2
+      ],
+      "gradeMs": [
+        49.5,
+        75.6
+      ],
+      "heapBytes": [
+        63496821,
+        64187773
+      ],
+      "queueMs": [
+        0.55,
+        1.1
+      ],
+      "readyMs": [
+        8471,
+        10450
+      ],
+      "scanMs": [
+        134.2,
+        191.9
+      ],
+      "startMs": [
+        9.3,
+        12.9
+      ],
+      "warm": 50
+    },
+    {
+      "arm": "candidate",
+      "cold": 5,
+      "count": 1000,
+      "dom": [
+        760,
+        760
+      ],
+      "filterMs": [
+        0.8,
+        1.9
+      ],
+      "gradeMs": [
+        53.2,
+        128.5
+      ],
+      "heapBytes": [
+        64783487,
+        64901118
+      ],
+      "queueMs": [
+        0.1,
+        0.5
+      ],
+      "readyMs": [
+        9004,
+        9379
+      ],
+      "scanMs": [
+        113.3,
+        210
+      ],
+      "startMs": [
+        3.4,
+        3.9
+      ],
+      "warm": 50
+    },
+    {
+      "arm": "redesign",
+      "cold": 5,
+      "count": 5000,
+      "dom": [
+        760,
+        760
+      ],
+      "filterMs": [
+        4.0,
+        7.6
+      ],
+      "gradeMs": [
+        173,
+        180.3
+      ],
+      "heapBytes": [
+        65231821,
+        68702193
+      ],
+      "queueMs": [
+        2.05,
+        4.3
+      ],
+      "readyMs": [
+        9636,
+        13734
+      ],
+      "scanMs": [
+        494.6,
+        666.6
+      ],
+      "startMs": [
+        11.3,
+        18.2
+      ],
+      "warm": 50
+    },
+    {
+      "arm": "candidate",
+      "cold": 5,
+      "count": 5000,
+      "dom": [
+        760,
+        760
+      ],
+      "filterMs": [
+        4.35,
+        7.4
+      ],
+      "gradeMs": [
+        189.2,
+        221.1
+      ],
+      "heapBytes": [
+        109325294,
+        109786942
+      ],
+      "queueMs": [
+        0.2,
+        1.4
+      ],
+      "readyMs": [
+        8646,
+        9992
+      ],
+      "scanMs": [
+        422.2,
+        687.6
+      ],
+      "startMs": [
+        9.3,
+        15.9
+      ],
+      "warm": 50
+    },
+    {
+      "arm": "redesign",
+      "cold": 5,
+      "count": 10000,
+      "dom": [
+        760,
+        760
+      ],
+      "filterMs": [
+        5.1,
+        12.2
+      ],
+      "gradeMs": [
+        248.2,
+        291.7
+      ],
+      "heapBytes": [
+        122757028,
+        124013673
+      ],
+      "queueMs": [
+        2.9,
+        6
+      ],
+      "readyMs": [
+        9648,
+        12914
+      ],
+      "scanMs": [
+        779.8,
+        958.1
+      ],
+      "startMs": [
+        19.1,
+        36
+      ],
+      "warm": 50
+    },
+    {
+      "arm": "candidate",
+      "cold": 5,
+      "count": 10000,
+      "dom": [
+        760,
+        760
+      ],
+      "filterMs": [
+        8.65,
+        25.7
+      ],
+      "gradeMs": [
+        326.1,
+        597.4
+      ],
+      "heapBytes": [
+        119719336,
+        123368468
+      ],
+      "queueMs": [
+        0.3,
+        2.6
+      ],
+      "readyMs": [
+        9850,
+        10581
+      ],
+      "scanMs": [
+        737.7,
+        1624
+      ],
+      "startMs": [
+        21.3,
+        39.8
+      ],
+      "warm": 50
+    }
+  ]
+}

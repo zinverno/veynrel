@@ -7,6 +7,7 @@ export async function runSemanticFloating(ctx) {
   const {main,wait,pass,shot,phase,key,focus,providerUrl,report,pause}=ctx;
   if(['before','cap'].includes(phase))return runSemanticLimits(ctx);
   if (phase === 'radial' || phase === 'radial-before') return (await import('./radial-journey.mjs')).runRadial(ctx);
+  if (phase === 'recall-safety') return (await import('./recall-safety-journey.mjs')).runRecallSafety(ctx);
   if(phase==='edges')return runFloatingSource(ctx);
   if(phase==='panel')return runFloatingActions(ctx);
   const mark=async name=>{(report.ioStages??=[]).push({name,time:Date.now()/1000,io:await main.ev('({...uxIO,...stageIO})'),providerCalls:report.providerRequests.length});};
