@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 export async function runFloatingActions({main,wait,pass,shot,key,focus,providerUrl,report,pause,connection,endpoint,pendingReply}) {
   const click = async selector => {
+    if (['style','recall','tag','atomize','search'].some(id=>selector===control(id))) {
+      if (await main.ev("document.querySelector('.veynrel-floating-body').hidden")) await click(control('toggle'));
+      await wait("!document.querySelector('.veynrel-floating-body').hidden && !document.querySelector('.veynrel-floating-body').getAnimations({subtree:true}).length");
+    }
     const point=await main.ev(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)throw Error('Missing native action: '+${JSON.stringify(selector)});e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()`);
     await main.send('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...point});
     await main.send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...point});
@@ -51,7 +55,7 @@ export async function runFloatingActions({main,wait,pass,shot,key,focus,provider
   await pass('One native Undo restores the entire original','ed.getValue()===originalSource');await shotWindow('style-undo');
   await key('z','KeyZ',90,undefined,10);await pass('Style native Redo reapplies the exact range',"ed.getValue()===originalSource.replace('Two facts stay unchanged.','Two facts remain unchanged.')");await key('z','KeyZ',90,undefined,2);
   await main.ev('sourceLeaf.view.save()');
-  await select();await click(control('style'));await escape();await stage('cancel');await pass('Escape closes only modal and restores origin',"!document.querySelector('.modal-container')&&document.activeElement.dataset.floating==='style'");
+  await select();await click(control('style'));await escape();await stage('cancel');await pass('Escape closes only modal and restores the collapsed launcher',"!document.querySelector('.modal-container')&&document.activeElement.dataset.floating==='toggle' && document.querySelector('.veynrel-floating-body').hidden");
   const listeners = () => main.ev('({settings:plugin.languageModelListeners.size, author:plugin.recallAuthoring.listeners.size})');
   const initialListeners = await listeners();
   const closedRecall = async () => assert.deepEqual(await listeners(), initialListeners, 'Recall releases both modal subscriptions');
@@ -76,7 +80,7 @@ export async function runFloatingActions({main,wait,pass,shot,key,focus,provider
   await key('z','KeyZ',90,undefined,2);await main.ev('sourceLeaf.view.save()');
   // Same real transport with controlled synthetic delay/error; no provider stubs in the plugin.
   const draft = async name => {
-    await model(name);await main.ev('app.workspace.setActiveLeaf(sourceLeaf,{focus:true});void 0');if(await main.ev("document.querySelector('.veynrel-floating-body').hidden"))await click(control('toggle'));await select();await click(control('style'));await wait("!!document.querySelector('.veynrel-floating-style')");
+    await model(name);await main.ev('app.workspace.setActiveLeaf(sourceLeaf,{focus:true});void 0');await select();await click(control('style'));await wait("!!document.querySelector('.veynrel-floating-style')");
     await click('.veynrel-floating-consent input');await click(action('float-generate'));
   };
   for(const change of ['cancel','source','provider','switch']) {
@@ -139,8 +143,9 @@ export async function runFloatingActions({main,wait,pass,shot,key,focus,provider
   await wait("!!document.querySelector('.ai-semantic-result-card')||!!document.querySelector('.modal-button-container .mod-cta')");if(await main.ev("!!document.querySelector('.modal-button-container .mod-cta')"))await click('.modal-button-container .mod-cta');await wait("!!document.querySelector('.ai-semantic-result-card')");await shotWindow('panel-search-results');await escape();
   // A separate editor has its own source; the panel never reuses the previous Markdown on Canvas.
   await main.ev("window.panelSplit=app.workspace.getLeaf('split');panelSplit.openFile(app.vault.getFileByPath('Other.md'),{state:{mode:'source'}})");await main.ev('app.workspace.setActiveLeaf(panelSplit,{focus:true});void 0');
+  await click(control('toggle'));
   await pass('Split shows the actual B source',"document.querySelector('.veynrel-floating-context').textContent.includes('Other.md')");await shotWindow('panel-split-B');await main.ev('panelSplit.detach();app.workspace.setActiveLeaf(sourceLeaf,{focus:true});void 0');
-  await main.ev("window.nonMarkdown=app.workspace.getLeaf('tab');nonMarkdown.setViewState({type:'empty',active:true})");await pass('Non-Markdown disables all source actions',"document.querySelector('[data-floating=style]').disabled&&document.querySelector('[data-floating=search]').disabled");await shotWindow('panel-no-source');await main.ev('nonMarkdown.detach();app.workspace.setActiveLeaf(sourceLeaf,{focus:true});void 0');
+  await main.ev("window.nonMarkdown=app.workspace.getLeaf('tab');nonMarkdown.setViewState({type:'empty',active:true})");await click(control('toggle'));await pass('Non-Markdown disables all source actions',"document.querySelector('[data-floating=style]').ariaDisabled==='true'&&document.querySelector('[data-floating=search]').ariaDisabled==='true'");await shotWindow('panel-no-source');await main.ev('nonMarkdown.detach();app.workspace.setActiveLeaf(sourceLeaf,{focus:true});void 0');
   // Popout uses its own document, modal and focus. Main source remains independent.
   const openPopout = async () => {
     await main.ev("window.panelPop=app.workspace.getLeaf('window');panelPop.openFile(app.vault.getFileByPath('Other.md'),{state:{mode:'source'}})");await wait('panelPop.view.containerEl.ownerDocument!==document');await main.ev('app.workspace.setActiveLeaf(panelPop,{focus:true});void 0');
@@ -155,10 +160,10 @@ export async function runFloatingActions({main,wait,pass,shot,key,focus,provider
   report.popoutState=await pop.ev("({clicks:window.popClicks,source:document.querySelector('.veynrel-floating-context')?.textContent,disabled:document.querySelector('[data-floating=style]')?.disabled,modal:!!document.querySelector('.modal-container'),active:document.activeElement?.outerHTML})");await shot('panel-popout-attempt',pop,true);
   await pass('Popout modal is in the source document and panel is inert',"!!document.querySelector('.veynrel-floating-style')&&document.querySelector('.veynrel-floating').inert",pop);await shot('panel-popout-consent',pop,true);
   for(const type of ['keyDown','keyUp'])await pop.send('Input.dispatchKeyEvent',{type,key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await pause(50);
-  await pass('Popout Escape restores exact originating control',"document.activeElement.dataset.floating==='style'",pop);
+  await pass('Popout Escape restores the collapsed launcher',"document.activeElement.dataset.floating==='toggle' && document.querySelector('.veynrel-floating-body').hidden",pop);
   await model('fixture-delay');
   const stylePopCount=report.providerRequests.length;
-  await pop.ev("document.querySelector('[data-floating=style]').click();document.querySelector('.veynrel-floating-consent input').click();document.querySelector('[data-health-action=float-generate]').click();void 0");
+  await pop.ev("document.querySelector('[data-floating=toggle]').click();document.querySelector('[data-floating=style]').click();document.querySelector('.veynrel-floating-consent input').click();document.querySelector('[data-health-action=float-generate]').click();void 0");
   const styleReply=await pendingReply();assert.equal(report.providerRequests.length,stylePopCount+1);await main.ev('panelPop.detach();void 0');await styleReply();
   await pass('Closing pending Style popout preserves main source','ed.getValue()===originalSource');
   pop=await openPopout();await pop.ev("document.querySelector('[data-floating=toggle]').click();void 0");
@@ -173,7 +178,15 @@ export async function runFloatingActions({main,wait,pass,shot,key,focus,provider
   await pass('Closing pending Recall popout preserves main and original popout note',
     "(async()=>ed.getValue()===originalSource&&await app.vault.read(app.vault.getFileByPath('Other.md'))==='# Synthetic second note\\n\\n[[Source]]\\n'&&plugin.recallAuthoring.recall.getSnapshot().summary.active===1)()");
   await focus();await pass('Closing popout preserves one main toolbar',"document.querySelectorAll('.veynrel-floating').length===1");
-  await main.ev("window.electronWindow.setContentSize(390,900);void 0");await wait('innerWidth===390');
+  // The host can report the new innerWidth before ResizeObserver lays out the dock.
+  const resizeWindow = async width => {
+    await main.ev(`window.electronWindow.setContentSize(${width},900);void 0`);
+    await wait(`innerWidth===${width} && innerHeight===900`);
+    await main.ev("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))");
+  };
+  await resizeWindow(390);
+  await click(control('toggle'));
+  await pass('Pointer opens the relocated launcher after resize', "document.querySelector('[data-floating=toggle]').ariaExpanded==='true'");
   await pass('Floating stays inside 390px viewport',"(()=>{const r=document.querySelector('.veynrel-floating').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})()");await shotWindow('panel-390');
   await pass('Panel fits central workspace below tabs and above status bar', "(()=>{const r=document.querySelector('.veynrel-floating').getBoundingClientRect(),root=document.querySelector('.workspace-split.mod-root'),b=root.getBoundingClientRect(),tab=root.querySelector('.workspace-tab-header-container').getBoundingClientRect(),status=document.querySelector('.status-bar').getBoundingClientRect();return r.left>=b.left&&r.right<=b.right&&r.top>=tab.bottom&&r.bottom<=Math.min(b.bottom,status.height?status.top:b.bottom)})()");
   await main.ev("window.electronWindow.webContents.setZoomFactor(1.4);void 0");await pause(100);await pass('Zoom clamps the toolbar',"(()=>{const r=document.querySelector('.veynrel-floating').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight})()");await main.ev("window.electronWindow.webContents.setZoomFactor(1);void 0");
@@ -189,8 +202,9 @@ export async function runFloatingActions({main,wait,pass,shot,key,focus,provider
     for(const theme of ['dark','light']) {
       await main.ev(`app.changeTheme('${theme==='dark'?'obsidian':'moonstone'}');void 0`);await wait(`document.body.classList.contains('theme-${theme}')`);
       for(const width of [1100,390]) {
-        await main.ev(`window.electronWindow.setContentSize(${width},900);app.workspace.leftSplit.collapse();app.workspace.rightSplit.collapse();void 0`);await wait(`innerWidth===${width}`);
-        if(await main.ev("!document.querySelector('.veynrel-floating-body').hidden"))await click(control('collapse'));
+        await main.ev('app.workspace.leftSplit.collapse();app.workspace.rightSplit.collapse();void 0');
+        await resizeWindow(width);
+        if(await main.ev("!document.querySelector('.veynrel-floating-body').hidden"))await click(control('toggle'));
         await shotWindow(`panel-collapsed-${lang}-${theme}-${width}`);await select();await click(control('toggle'));
         await pass(`Toolbar ${lang}/${theme}/${width} fits`,"(()=>{const r=document.querySelector('.veynrel-floating').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})()");
         await shotWindow(`panel-expanded-${lang}-${theme}-${width}`);await click(control('style'));await shotWindow(`style-consent-${lang}-${theme}-${width}`);

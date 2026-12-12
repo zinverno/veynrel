@@ -40,11 +40,13 @@ Semantic similarity is an **invitation to inspect** a pair, not proof of a dupli
 
 ### Work from the note you are editing
 
-Enable the optional **Veynrel floating actions** command to open a movable toolbar inside Obsidian. It includes style suggestions with **preview → apply → native undo**, flashcard generation, tags, atomization and semantic search. The toolbar remembers the originating editor and selection; switching notes does not authorize writing to the new one.
+Run **Veynrel: Show/hide floating actions** to enable the movable toolbar. It offers style suggestions with **preview → apply → native undo**, flashcard generation, tags, atomization and semantic search. Switching notes never authorizes writing to the new one.
 
-![Floating toolbar in Obsidian on a synthetic note](docs/product-ux/semantic-floating/evidence/full/panel-expanded-en-dark-1100.png)
+In the **development build**, hover over a floating action or focus it to check its scope. For example, **Add tag** targets the whole saved file even when text is selected.
 
-The ring-shaped **Tools** selector shows an explanation before opening an operation. Bulk Audit, Deep Audit, atomization and MOC retain distinct execution and confirmation flows; they do **not** all share a universal Undo guarantee.
+![Add tag showing Whole saved file in Obsidian with a synthetic note](docs/product-ux/radial/hover-bottom-right-tag.png)
+
+In **Overview → Tools**, use the wheel or search the list. Select an entry, then choose **Open tool** to review what happens next. Each operation has its own confirmation and recovery options. [See the development build's keyboard controls, examples and action scopes](docs/product-ux/radial/README.md).
 
 ## Get started
 

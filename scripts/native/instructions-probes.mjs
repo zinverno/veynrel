@@ -192,6 +192,7 @@ export async function runProbes({
     await key("Escape", "Escape", 27);
     await set("style");
     await active();
+    await click("[data-floating=toggle]");
     await click("[data-floating=style]");
     await click(".veynrel-floating-consent input");
     await click("[data-health-action=float-generate]");

@@ -121,7 +121,7 @@ function selectScope(content: InstanceType<typeof mocks.Element>, path: string):
   if (route !== "semantic") go(content, route);
 }
 function toolDetails(content: InstanceType<typeof mocks.Element>, action: string): void {
-  go(content, "tools"); content.all().find(e => e.attrs["data-tool-segment"] === `tool-${action}`)!.focus();
+  go(content, "tools"); content.all().find(e => e.attrs["data-tool-segment"] === `tool-${action}`)!.click();
 }
 function confirmTool(): void { mocks.Modal.opened.at(-1)!.contentEl.action("tool-info-open").click(); }
 function currentPage(content: InstanceType<typeof mocks.Element>): string | undefined {
@@ -1211,7 +1211,10 @@ describe("final Tools and Settings IA", () => {
       expect(currentPage(f.content)).toBe(page);
       expect(f.content.ownerDocument.activeElement?.attrs["data-health-heading"]).toBe("true");
       expect(f.content.texts()).not.toMatch(/@(?:tools|settings|deep|semantic|connect)|PRIVATE_ENDPOINT|AI Hub|Vault Audit AI/u);
-      expect(f.content.all().filter((e) => e.attrs["data-health-action"]).every((e) => e.tag === "button" || e.tag === "summary" || e.tag === "select" && e.attrs["data-health-action"] === "scope-picker" && Boolean(e.attrs["aria-label"]))).toBe(true);
+      expect(f.content.all().filter((e) => e.attrs["data-health-action"]).every((e) => e.tag === "button" || e.tag === "summary"
+        || e.tag === "path" && e.attrs.role === "button" && !!e.attrs["aria-labelledby"] && !!e.attrs["data-tool-segment"]
+        || e.tag === "input" && e.attrs["data-health-action"] === "tool-search" && !!e.attrs["aria-label"]
+        || e.tag === "select" && e.attrs["data-health-action"] === "scope-picker" && Boolean(e.attrs["aria-label"]))).toBe(true);
     }
     expect(f.content.texts()).toContain("deep-fixture"); expect(f.content.texts()).toContain("semantic-fixture"); expect(f.content.texts()).toContain("42");
     expect(f.content.texts()).toContain(language === "en" ? "Configured" : "Настроено");
@@ -1219,6 +1222,42 @@ describe("final Tools and Settings IA", () => {
     expect(f.content.texts()).toContain(language === "en" ? "Settings → Community plugins → Veynrel" : "настройки Obsidian → Сторонние плагины → Veynrel");
     expect(f.content.all().some((e) => e.tag === "input")).toBe(false);
     await f.view.onClose(); await f.view.onOpen(); go(f.content, "health", true); expect(currentPage(f.content)).toBe("health");
+    await f.view.onClose(); f.recall.dispose(); f.controller.dispose();
+  });
+  it("previews without dispatch, pins a stable ID and filters labels and descriptions without remapping sectors", async () => {
+    const f = overviewFixture(); await f.view.onOpen(); go(f.content, "tools");
+    const a = f.content.action("segment-tool-openAskVault"), b = f.content.action("segment-tool-openAtomization");
+    const open = f.content.action("tool-open-selected"), query = f.content.action("tool-search");
+    const keys = () => f.content.all().filter(e => e.attrs["data-tool-segment"]).map(e => e.attrs["data-tool-segment"]);
+    const original = keys(), modals = mocks.Modal.opened.length;
+    expect(new Set(original).size).toBe(16);
+    expect(open.disabled).toBe(true);
+    a.focus(); open.click(); expect(open.disabled).toBe(true);
+    a.click(); b.emit("pointermove"); open.click();
+    expect(open.disabled).toBe(true); expect(a.attrs["aria-pressed"]).toBe("true");
+    b.emit("pointerleave"); expect(open.disabled).toBe(false); expect(mocks.Modal.opened).toHaveLength(modals);
+    open.click(); confirmTool();
+    expect(f.tools.openAskVault).toHaveBeenCalledTimes(1); expect(f.tools.openAtomization).not.toHaveBeenCalled();
+    query.input("semantic index");
+    expect(f.content.action("select-tool-openAskVault").parentElement!.hidden).toBe(false);
+    query.input("nothing-matches"); expect(open.disabled).toBe(true);
+    expect(f.content.action("tool-clear").parentElement!.hidden).toBe(false);
+    f.content.action("tool-clear").click(); expect(keys()).toEqual(original);
+    f.content.action("tool-list").click(); f.content.action("select-tool-openAtomization").click();
+    f.content.action("open-tool-openAtomization").click(); confirmTool(); expect(f.tools.openAtomization).toHaveBeenCalledTimes(1);
+    await f.view.onClose(); f.recall.dispose(); f.controller.dispose();
+  });
+  it("describes a missing owner and invalidates a selected route even while the explanation is open", async () => {
+    const f = overviewFixture(); await f.view.onOpen(); go(f.content, "tools");
+    const hit = f.content.action("segment-tools-instructions"), open = f.content.action("tool-open-selected");
+    expect(hit.attrs["aria-disabled"]).toBe("true"); hit.focus(); hit.click(); expect(open.disabled).toBe(true);
+    expect(f.content.texts()).toContain(t("@visual.ring-unavailable"));
+    const mount = vi.fn(); Object.assign(f.tools, { mountInstructions: mount });
+    const refresh = () => (f.view as unknown as { render(): void }).render();
+    refresh(); f.content.action("segment-tools-instructions").click(); f.content.action("tool-open-selected").click();
+    Object.assign(f.tools, { mountInstructions: undefined });
+    refresh(); confirmTool(); expect(mount).not.toHaveBeenCalled(); expect(currentPage(f.content)).toBe("tools");
+    expect(f.content.action("tool-open-selected").disabled).toBe(true);
     await f.view.onClose(); f.recall.dispose(); f.controller.dispose();
   });
   it("each Tools action invokes one host operation and editor entries never guess an editor", async () => {

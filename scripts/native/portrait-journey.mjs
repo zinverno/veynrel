@@ -222,6 +222,7 @@ export async function runPortrait({
   await ev("document.querySelector('[data-tool-segment=tools-portrait]').focus();void 0");
   await shot("ring-portrait");
   await key("Enter", "Enter", 13, "\r");
+  await click("tool-open-selected");
   await wait("!!document.querySelector('.modal-container .modal')");
   await shot("ring-explanation", main, true);
   await pause(1000);

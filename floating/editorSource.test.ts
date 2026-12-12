@@ -2,7 +2,7 @@ import "../tests/protectedMarkdownFixture";
 import { describe, expect, it, vi } from "vitest";
 vi.mock("obsidian", () => ({ MarkdownView: class {}, setIcon: vi.fn(), getLanguage: () => "en" }));
 import { MarkdownView, type App, type WorkspaceLeaf } from "obsidian";
-import { captureEditorSource } from "./editorSource";
+import { captureEditorSource, currentFloatingTarget } from "./editorSource";
 import { floatingPreferences } from "./floatingPanel";
 function fixture() {
   const doc = { defaultView: { closed: false } } as unknown as Document;
@@ -17,6 +17,22 @@ function fixture() {
 }
 describe("document-owned captured source", () => {
   it("captures exact ranges and selection before focus loss without reading the vault", () => { const f = fixture(); expect(f.source.selection).toBe("selected"); expect(f.source.from).toBe(9); expect(f.source.to).toBe(17); expect(f.source.current()).toBe(true); });
+  it("refuses a stale leaf or range at dispatch without changing the later modal snapshot", () => {
+    const { source, leaf, app, doc } = fixture();
+    expect(currentFloatingTarget(source, leaf)).toBe(true);
+    expect(currentFloatingTarget(source, { ...leaf } as WorkspaceLeaf)).toBe(false);
+    for (const [start, end] of [[9, 9], [9, 18], [17, 9]]) {
+      source.editor.listSelections = () => [{ anchor: { line: 0, ch: start }, head: { line: 0, ch: end } }];
+      expect(currentFloatingTarget(source, leaf)).toBe(false);
+      expect(source.current()).toBe(true);
+    }
+    source.editor.listSelections = () => [{ anchor: { line: 0, ch: 1 }, head: { line: 0, ch: 1 } }];
+    const whole = captureEditorSource(app, leaf, doc, () => true)!;
+    expect(whole.selection).toBe("");
+    expect(currentFloatingTarget(whole, leaf)).toBe(true);
+    source.editor.listSelections = () => [];
+    expect(currentFloatingTarget(whole, leaf)).toBe(false);
+  });
   it.each(["edit", "rename", "revision", "closed", "disable", "window", "canvas"])("rejects %s without guessing another file", change => {
     const f = fixture();
     if(change === "edit") f.text("Changed"); else if(change === "rename") f.file.path = "B.md"; else if(change === "revision") f.file.stat.mtime++;

@@ -34,3 +34,14 @@ export function captureEditorSource(app: App, leaf: WorkspaceLeaf | undefined, d
       view.editor === editor && view.getMode() === mode && editor.getValue() === original,
   };
 }
+
+/** Only the launcher depends on the still-current selection. Modal owners use the captured range. */
+export function currentFloatingTarget(source: EditorSource, leaf?: WorkspaceLeaf): boolean {
+  if (source.leaf !== leaf || !source.current()) return false;
+  const ranges = source.editor.listSelections();
+  return ranges.length === source.ranges.length && ranges.every(({ anchor, head }, i) => {
+    const saved = source.ranges[i];
+    return anchor.line === saved.anchor.line && anchor.ch === saved.anchor.ch &&
+      head.line === saved.head.line && head.ch === saved.head.ch;
+  });
+}
