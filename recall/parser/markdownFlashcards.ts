@@ -1,3 +1,4 @@
+import { EXERCISE, exerciseLine, parseExercise } from "../domain/exercise";
 import { commentContinues } from "./markdownSyntax";
 import { vocabularySettings } from "./vocabulary";
 import { isStudyTag, studyTags } from "../domain/topics";
@@ -69,12 +70,20 @@ export async function parseMarkdownFlashcards(path: string, content: string, sig
       index++; continue;
     }
     if (sectionLevel === undefined || !line.trim() || line.trim() === "#flashcards" || /^(?: {4}|\t)/u.test(line)) continue;
-    const separator = line.indexOf("::");
+    let portable: string | undefined;
+    if (kind === "study" && line.startsWith(EXERCISE)) {
+      try {
+        const item = parseExercise(line);
+        portable = EXERCISE + JSON.stringify(item.prompt).replace(/:/gu, "\\u003a") + "::" + exerciseLine(item);
+      } catch { complete = false; diagnostics.add("malformed-card", path, index + 1); continue; }
+    }
+    const cardLine = portable ?? line;
+    const separator = cardLine.indexOf("::");
     if (separator === -1) {
       if (kind === "vocabulary") { complete = false; diagnostics.add("malformed-card", path, index + 1); }
       continue;
     }
-    let question = normalizeCardText(line.slice(0, separator));
+    let question = normalizeCardText(cardLine.slice(0, separator));
     const tags: string[] = [];
     if (kind === "study") {
       while (question.startsWith("#")) {
@@ -83,7 +92,7 @@ export async function parseMarkdownFlashcards(path: string, content: string, sig
         tags.push(tag[1].slice(1)); question = tag[2];
       }
     }
-    const answer = normalizeCardText(line.slice(separator + 2));
+    const answer = normalizeCardText(cardLine.slice(separator + 2));
     if (question.length > MAX_QUESTION_LENGTH || answer.length > MAX_ANSWER_LENGTH) {
       complete = false; diagnostics.add("oversized-card", path, index + 1); continue;
     }

@@ -1,3 +1,4 @@
+import { exerciseOf } from "../../recall/domain/exercise";
 import { localLabel as l } from "../../i18n";
 import type { RecallProductPort } from "../../recall/product/types";
 import { qualityPairs, type Finding } from "../../recall/quality";
@@ -5,6 +6,7 @@ import { healthButton } from "./renderHealthHome";
 
 export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort, open: (path: string) => void) {
   const box = parent.createEl("details", { cls: "veynrel-health-home veynrel-recall-draft" });
+  box.setAttribute("data-recall-panel","library");
   box.createEl("summary", { text: l("Карточки и качество", "Cards and quality") });
   const body = box.createDiv();
   let active: AbortController | undefined;
@@ -15,6 +17,10 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
     const cards = port.library!(), saved = port.history?.();
     const search = body.createEl("input", { type: "search", placeholder: l("Вопрос, ответ, путь", "Question, answer, path"),
       attr: { "aria-label": l("Найти карточки", "Find cards") } });
+    const filter = body.createEl("select",{attr:{"aria-label":l("Состояние и формат","State and format")}});
+    for (const [value,text] of [["",l("Все","All")],["lapses",l("С забываниями","Lapses")],["paused",l("Приостановлены","Suspended")],
+      ["typed",l("Ввод","Typed")],["choice",l("Выбор","Choice")],["cloze",l("Пропуск","Cloze")],["practice",l("Практика","Practice")]]) filter.createEl("option",{value,text});
+    const pausedIds = new Set(saved?.memory.suspended);
     const actions = body.createDiv({ cls: "veynrel-recall-actions" });
     const results = body.createDiv();
     const source = (parent: HTMLElement, path: string) =>
@@ -52,12 +58,15 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
     const browse = (start = 0) => {
       cancel(); results.empty();
       const query = search.value.toLowerCase().trim();
-      const matches = cards.filter(c => !query || [c.question,c.answer,c.path].some(s => s.toLowerCase().includes(query)));
+      const matches = cards.filter(c => (!query || [c.question,c.answer,c.path].some(s => s.toLowerCase().includes(query))) &&
+        (!filter.value || (filter.value === "lapses" ? c.schedule.lapseCount > 0 : filter.value === "paused" ? pausedIds.has(c.id) : exerciseOf(c)?.type === filter.value)));
       results.createEl("p", { text: l("Найдено", "Found") + " · " + matches.length });
       for (const c of matches.slice(start, start + 20)) {
         const row = results.createEl("details");
-        row.createEl("summary", { text: c.question });
-        row.createEl("p", { text: c.answer });
+        const item = exerciseOf(c);
+        row.createEl("summary", { text: item?.prompt ?? c.question });
+        row.createEl("p", { text: item?.answers.join(" · ") ?? c.answer });
+        if (item?.example) row.createEl("p",{text:item.example});
         source(row,c.path);
         row.createEl("p", { text: l("Забываний · ", "Lapses · ") + c.schedule.lapseCount });
         if (saved && port.configureStudy) {
@@ -75,7 +84,7 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
       if (start) healthButton(results, l("Назад", "Previous"), () => browse(start-20), "recall-previous");
       if (start+20 < matches.length) healthButton(results, l("Далее", "Next"), () => browse(start+20), "recall-next");
     };
-    search.oninput = () => browse();
+    filter.onchange = search.oninput = () => browse();
     healthButton(actions, l("Карточки", "Cards"), () => browse(), "recall-library");
     healthButton(actions, l("Проверить повторы", "Check duplicates"), () => void run(signal => qualityPairs(cards,signal)), "recall-quality");
     browse();
