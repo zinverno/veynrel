@@ -1,0 +1,121 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REC-Q · Независимая оценка</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1180px;padding:1rem;font:16px/1.5 system-ui,sans-serif;color:#202b30;background:#f6f7f5}
+header,nav,footer{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+h1{font-size:1.35rem;margin:0 auto 0 0}h2{font-size:1rem;margin:0 0 .6rem}button,select,input,textarea,.file{font:inherit}
+button,select,.file{border:1px solid #aebebd;background:white;border-radius:.45rem;padding:.38em .7em;cursor:pointer}
+button:disabled,select:disabled{opacity:.55;cursor:default}button.primary{color:white;background:#12675b}
+main{display:grid;grid-template-columns:1fr 1.12fr;gap:1rem}article,details{min-width:0;background:white;border:1px solid #dfe4e1;border-radius:.75rem;padding:1rem;margin:0 0 .85rem}
+#source{white-space:pre-wrap;overflow-wrap:anywhere;max-height:58vh;overflow:auto}#cards{overflow-wrap:anywhere}
+blockquote{border-left:3px solid #6e9a90;padding-left:.8rem;margin:.5rem 0;color:#465b5b}
+label{display:block;margin:.5rem 0}label.pick{display:flex;justify-content:space-between;align-items:center;gap:.7rem}
+textarea{width:100%;min-height:6rem}summary{cursor:pointer}progress{width:100%;accent-color:#12675b}
+:focus-visible{outline:3px solid #176aaf;outline-offset:3px}input[type=checkbox]{width:1.15rem;height:1.15rem}
+#state{color:#804114;font-weight:600}small{display:block;color:#465b5b}
+@media(max-width:770px){main{grid-template-columns:1fr}#source{max-height:40vh}}
+</style>
+<header><h1>REC-Q · Независимая оценка</h1><button id="save">Сохранить работу</button>
+<label class="file">Загрузить<input id="open" type="file" accept=".json" style="max-width:12em"></label></header>
+<details><summary>Как оценивать</summary>
+<p>Работайте самостоятельно, без обсуждения с другим оценщиком. Сверяйте карточки только с показанным источником. Сначала прочтите его целиком. Цитата помогает найти место, но сама по себе не доказывает правильность.</p>
+<ol><li>Проверьте все шесть признаков каждой карточки. Если два вопроса проверяют одно знание, оставьте лучшую карточку, при равном качестве первую. Остальным поставьте «Нет» за отсутствие дублирования.</li>
+<li>Отметьте только те важные сведения, которые карточка действительно проверяет. Не засчитывайте простое упоминание в вопросе. Если результат пуст, проверьте, достаточно ли материала для карточек. Укажите замечания, в том числе о спорных отказах.</li>
+<li>Подтвердите проверку каждого задания. Сохраняйте черновик перед закрытием. Для продолжения загрузите файл этого же комплекта. По завершении передайте координатору итоговый JSON. Данные не отправляются страницей и не сохраняются автоматически.</li></ol></details>
+<p id="state" role="status"></p><progress id="progress" aria-label="Завершено"></progress>
+<nav><button id="back">Назад</button><select id="jump" aria-label="Задание"></select><button id="next">Далее</button>
+<button id="todo">К непроверенному</button><span id="counter"></span></nav>
+<main><section><article><h2>Источник</h2><div id="source" tabindex="0"></div></article>
+<article><h2>Важные сведения</h2><ol id="units"></ol></article></section>
+<section><div id="cards"></div><article><label>Комментарий к заданию<textarea maxlength="3000" id="note"></textarea></label>
+<label><input type="checkbox" id="done"> Я проверил всё задание</label></article></section></main>
+<footer><button id="finish" class="primary">Выгрузить итоговые оценки</button><small id="notice" role="status"></small></footer>
+<script>
+"use strict";
+const panel=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("__PANEL__"),c=>c.charCodeAt(0))));
+const criteria={grounded:"Ответ фактически подтверждён",atomic:"Один проверяемый факт",clear:"Вопрос понятен сам по себе",
+  conditions:"Условия, единицы и исключения сохранены",useful:"Полезна для запоминания",nonduplicate:"Отдельная цель без смыслового дубля"};
+const $=id=>document.getElementById(id);
+function el(root,tag,text){const item=document.createElement(tag);item.textContent=text;root.append(item);return item}
+const ready=panel.mode!=="blank",rows=panel.rows;
+let at=0,dirty=false,ratings=rows.map(r=>({id:r.id,done:false,note:"",cards:r.cards.map(()=>({...Object.fromEntries(Object.keys(criteria).map(k=>[k,null])),atom_ids:[]}))}));
+function valid(r,i){
+  const row=rows[i];
+  return r.id===row.id && typeof r.done==="boolean" && typeof r.note==="string" && r.note.length<=3000 &&
+    r.cards.length===row.cards.length && r.cards.every(c=>Object.keys(c).length===7&&Object.keys(criteria).every(k=>
+      typeof c[k]==="boolean" || (!r.done && c[k]===null)) && Array.isArray(c.atom_ids) &&
+      new Set(c.atom_ids).size===c.atom_ids.length && c.atom_ids.every(k=>row.atoms.some(a=>a.atom_id===k)));
+}
+function status(){
+  const n=ratings.filter(r=>r.done).length;
+  $("progress").max=rows.length;$("progress").value=n;
+  $("counter").textContent="Готово "+n+" из "+rows.length;
+  $("finish").disabled=!ready||n!==rows.length;
+  $("done").checked=ratings[at].done;
+  $("done").disabled=!ready||!valid({...ratings[at],done:true},at);
+  $("jump").options[at].textContent=(ratings[at].done?"✓ ":"")+"Задание "+(at+1);
+}
+function change(){dirty=true;ratings[at].done=false;status();$("notice").textContent="Есть несохранённые изменения"}
+function render(i){
+  at=i;
+  const r=rows[i],v=ratings[i];
+  $("jump").value=String(i);$("back").disabled=!i;$("next").disabled=i===rows.length-1;
+  $("source").textContent=r.source;$("source").scrollTop=0;$("units").replaceChildren();$("cards").replaceChildren();
+  r.atoms.forEach(a=>el($("units"),"li",a.evidence));
+  if(!r.atoms.length)el($("units"),"li","Нет выделенных единиц");
+  if(!r.cards.length)el($("cards"),"article",!ready?"Генерация отложена. Ответ ещё не получен.":r.explicit_no_card?"Явное воздержание":"Нет пригодного ответа. Технический пропуск.");
+  r.cards.forEach((card,j)=>{
+    const box=el($("cards"),"article",""),vote=v.cards[j];
+    el(box,"h2","Карточка "+(j+1)+" · "+card.question);el(box,"p",card.answer);
+    el(box,"blockquote",card.quote||"Цитаты нет");
+    for(const [key,text] of Object.entries(criteria)){
+      const label=el(box,"label",text);label.className="pick";
+      const field=el(label,"select","");
+      for(const [id,title] of [["null","Выберите"],["true","Да"],["false","Нет"]])field.add(new Option(title,id));
+      field.value=String(vote[key]);field.onchange=()=>{vote[key]=JSON.parse(field.value);change()};
+    }
+    if(r.atoms.length)el(box,"strong","Что проверяет карточка");
+    r.atoms.forEach((a,k)=>{
+      const label=el(box,"label",""),tick=el(label,"input","");
+      tick.type="checkbox";tick.checked=vote.atom_ids.includes(a.atom_id);
+      label.append(" "+(k+1)+". "+a.evidence);
+      tick.onchange=()=>{vote.atom_ids=tick.checked?[...vote.atom_ids,a.atom_id]:vote.atom_ids.filter(x=>x!==a.atom_id);change()};
+    });
+  });
+  $("note").value=v.note;$("note").disabled=!ready;status();
+}
+function save(final){
+  if(!ready||!ratings.every(valid)||(final&&!ratings.every(r=>r.done)))return;
+  const body=JSON.stringify({form:panel.form,final,at,ratings});
+  const link=document.createElement("a");link.href=URL.createObjectURL(new Blob([body],{type:"application/json"}));
+  link.download="REC-Q-"+panel.form.slice(0,10)+(final?"-final":"-draft")+".json";link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);dirty=false;$("notice").textContent="Проверьте файл в загрузках";
+}
+$("open").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    if(file.size>5000000)throw Error();
+    const d=JSON.parse(await file.text());
+    if(!ready||d.form!==panel.form||!Array.isArray(d.ratings)||d.ratings.length!==rows.length||
+      !d.ratings.every(valid)||!Number.isInteger(d.at)||!rows[d.at])throw Error();
+    if(dirty&&!confirm("Заменить несохранённые изменения?"))return;
+    ratings=d.ratings;dirty=false;
+    ratings.forEach((r,i)=>$("jump").options[i].textContent=(r.done?"✓ ":"")+"Задание "+(i+1));
+    render(d.at);$("notice").textContent="Работа восстановлена";
+  }catch{$("notice").textContent="Файл повреждён или относится к другому комплекту"}
+  e.target.value="";
+};
+$("save").onclick=()=>save(false);$("finish").onclick=()=>save(true);
+$("save").disabled=$("open").disabled=$("todo").disabled=!ready;
+$("note").oninput=e=>{ratings[at].note=e.target.value;change()};
+$("done").onchange=e=>{ratings[at].done=e.target.checked;dirty=true;status()};
+$("back").onclick=()=>render(at-1);$("next").onclick=()=>render(at+1);
+$("todo").onclick=()=>{for(let k=1;k<=ratings.length;k++){const i=(at+k)%ratings.length;if(!ratings[i].done){render(i);break}}};
+$("jump").onchange=e=>render(Number(e.target.value));
+rows.forEach((r,i)=>$("jump").add(new Option("Задание "+(i+1),String(i))));
+$("state").textContent=!ready?"Предпросмотр. 192 назначения без генерации. Оценивание отключено.":panel.mode==="demo"?"Тренировка на четырёх других источниках. Результаты не принимаются в REC-Q.":"Независимая оценка. Сохраняйте черновик перед закрытием.";
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}};
+render(0);
+</script></html>
