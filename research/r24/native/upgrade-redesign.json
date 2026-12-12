@@ -1,0 +1,60 @@
+{
+  "scenario": "upgrade-redesign",
+  "checks": [
+    "Both old study and vocabulary progress, including a retired identity",
+    "V4 opens without a write, invented events or changed settings",
+    "Verified backup and inverse survive a complete process restart",
+    "Old reader refuses v5 without overwriting schedules",
+    "Complete rollback restores all six identities, settings, indexes, hotkeys and Markdown without transport"
+  ],
+  "screenshots": [],
+  "versions": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0"
+  },
+  "artifacts": {
+    "main.js": "775ce6102b6039c65ed1f29b8fae645f72cccbc669df28f220e9d7664c099410",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+  },
+  "modelQuality": "NOT TESTED: synthetic transport",
+  "limits": "Linux desktop only; no physical mobile, screen reader, custom theme or offline/Sync rename inference.",
+  "exceptions": [],
+  "upgrade": {
+    "source": "3d63d9f1a2ce5678a598c844859ecc157bf69628",
+    "old": {
+      "main.js": "3c7f73b1716ab935741f43b273caff3db41075ca019482a625f40fffb9b03db4",
+      "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "styles.css": "1519bbe403bcfdb518da98b20335ac881434dfc94b6feb4e3218d5427c67bb01"
+    },
+    "prior": "ed3bab44de1f7bae8d3b1fbb46ce29b77ce7941bff855d92c3fa1a96503409b5",
+    "before": {
+      "Legacy.md": "0e01704a8e960120b963e330d40094e8a1dd4c2ef11dd7a2eb0b511dfd9a314a",
+      "Words.md": "2e6b3f5cc351852c23c7dba0da7933fbcc88497e66ccd3e9aa9024672599b25d",
+      ".obsidian/hotkeys.json": "ece790dd38d0fe9d87a3c4f988770c23793766eff96a8f05757dd4e602630f4d",
+      ".obsidian/plugins/ai-knowledge-hub/data.json": "1698b0cca909ae6e8c425010adbcee072e3d0a14cb7fc5f5db1d0da73b26841c",
+      ".obsidian/plugins/ai-knowledge-hub/semantic-index/vector-index.bin": "a27adc9eb67e5d5660ea19ebd36663b6c91077b82547bc8e1aa1d093dbf84df9",
+      ".obsidian/plugins/ai-knowledge-hub/semantic-index/vector-manifest.json": "757457c2c2361e0b68421fcf316266668f73d334bbceed4bab31a34328cb5e60"
+    },
+    "after": {
+      "Legacy.md": "0e01704a8e960120b963e330d40094e8a1dd4c2ef11dd7a2eb0b511dfd9a314a",
+      "Words.md": "2e6b3f5cc351852c23c7dba0da7933fbcc88497e66ccd3e9aa9024672599b25d",
+      ".obsidian/hotkeys.json": "ece790dd38d0fe9d87a3c4f988770c23793766eff96a8f05757dd4e602630f4d",
+      ".obsidian/plugins/ai-knowledge-hub/data.json": "1698b0cca909ae6e8c425010adbcee072e3d0a14cb7fc5f5db1d0da73b26841c",
+      ".obsidian/plugins/ai-knowledge-hub/semantic-index/vector-index.bin": "a27adc9eb67e5d5660ea19ebd36663b6c91077b82547bc8e1aa1d093dbf84df9",
+      ".obsidian/plugins/ai-knowledge-hub/semantic-index/vector-manifest.json": "757457c2c2361e0b68421fcf316266668f73d334bbceed4bab31a34328cb5e60"
+    },
+    "v5": "9c03e9314ebabd44fad81c881f9d918ed04e95201daaec349a86b42c104f776c",
+    "rollback": "ed3bab44de1f7bae8d3b1fbb46ce29b77ce7941bff855d92c3fa1a96503409b5"
+  },
+  "providerRequests": 0,
+  "passed": true,
+  "rawSHA256": "cf87e564caffa3ef8d0ed04dcd4f04420471f2dab8907d937745585908027165",
+  "control": {
+    "exitCode": 0,
+    "processGroupClean": true,
+    "cdpClosed": true,
+    "seconds": 8.187,
+    "startedAt": 1797101865.1083603
+  }
+}
