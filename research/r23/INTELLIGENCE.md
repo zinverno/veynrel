@@ -19,3 +19,18 @@ Preview for local model → inspect the destination, exact system message and bo
 ## Assessment
 
 [Prespecified method](PROTOCOL.md), [independent receipt](seal.json). One AI author, 48 English, 48 Russian and 24 mixed pairs. Opaque identifiers. Publication excludes labels, prompts from the sealed cases, hidden links and any unreviewed content. Before scoring, pin runtime bundle, evaluator, seal and development fixture. The [evaluator](../../scripts/r23/pairs.mjs) materializes all decisions on pairs and shuffled collection before accessing labels and links. Unannotated neighbors are unjudged. Treat their count as a review burden. A targeted manual review is still required even if point estimates meet both thresholds.
+
+## Primary independent outcome
+
+[One completed run](independent.json) at 60a939c with [the pinned classifier](freeze.json). A structural error on the first attempt was caught by the production parser. One question used a reserved delimiter. No predictions or labels had been read back. The [evaluator amendment](freeze-admission.json) accounts for rejected input instead of crashing. The byte-identical classifier ran with 239 admitted cards and all 120 original pairs in the denominator. The excluded card was part of a duplicate. The private evidence includes 1,855 distinct candidate pairs, 100 annotated and 1,755 unjudged. No calibration on closed examples.
+
+|Stage|Duplicates|Conflicts|
+|---|---:|---:|
+|Found partner in either top 12|26/30 (86.7%)|27/30 (90%)|
+|Wilson 95% for retrieval|70.3–94.7%|74.4–96.5%|
+|Correct label on supplied pairs|0/30|0/30|
+|Correct after retrieval|0/30|0/30|
+|Classifier recall, 95% Wilson|0% (0–11.4%)|0% (0–11.4%)|
+|Precision|undefined (0 predictions)|undefined (0 predictions)|
+
+The first detector assigned 7 positive duplicate pairs and 13 positive conflict pairs to related. It assigned 22 and 17 respectively to unrelated. This is a material failure in goal and answer recognition after successful retrieval. A normalized goal key is too strict as a prerequisite for a positive decision. The development cases were much easier. The [earlier R21 result](../benchmark-lab/runs/R21/LEADERBOARD.md) used different pairs. There is no paired estimate of a change in recall from that earlier study. R17-10, R17-11 and R17-20 fail. The old R17-19 precision observation cannot transfer to a classifier with zero predictions. No claim for open collection precision or competitive rank.
