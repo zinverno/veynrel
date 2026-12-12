@@ -28,6 +28,13 @@ export async function runRecallSafety({ main, wait, pass, shot, providerUrl, rep
       adapter[k]=(...args)=>{comparisonWrites.push(String(args[0]));return original(...args)};
     }void 0`);
   const before = await main.ev(writes);
+  await pass("Ready index is disclosed on the combined review action",
+    button("recall-neighbors")+".textContent.includes('including local index')");
+  await click("recall-neighbors");
+  await wait("document.querySelectorAll('[data-health-action=recall-defer]').length===2");
+  await pass("Index and lexical review keep two distinct peers and no grades",
+    "study.library().length===3 && !study.history().memory.events.length && !document.querySelector('[data-health-action=recall-cloud-send]')");
+  await click("recall-library");
   await click("recall-local-index");
   await wait("!!" + button("recall-defer"));
   await pass("Note proximity labelled with both sources, no identity decision",

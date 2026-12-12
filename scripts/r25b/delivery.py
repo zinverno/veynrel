@@ -31,7 +31,7 @@ def validate():
     assert read(lab/'independent.json')['compact']['assigned']==190
     assert read(lab/'regression.json')['installerRuntime']==assets['main.js']
     media=read(proof/'media.json')
-    assert len(media['scenarios'])==14 and sum(media['scenarios'].values())==297
+    assert len(media['scenarios'])==14 and sum(media['scenarios'].values())==299
     for scenario,count in media['scenarios'].items():
         r=read(proof/(scenario+'.json'))
         assert r['artifacts']==assets and len(r['checks'])==count and not r['exceptions']
