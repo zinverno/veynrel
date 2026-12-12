@@ -1,0 +1,10 @@
+model,scope,attempts,input_max,output_including_thinking_max,RUB_input_token,RUB_output_token,RUB_at_limits,RUB_with_25pct_round_up
+openai/gpt-5.4,dev pilot,8,4500,1600,0.000269079525,0.00161447715,30.352170420000,38
+openai/gpt-5.4,96 sources x 2 generation systems,192,4500,1600,0.000269079525,0.00161447715,728.452090080000,911
+openai/gpt-5.4,120 new pairs x 1 model pass,120,1200,256,0.000269079525,0.00161447715,88.344189648000,111
+anthropic/claude-sonnet-4.6,dev pilot,8,4500,1600,0.00032289543,0.00161447715,32.28954300000,41
+anthropic/claude-sonnet-4.6,96 sources x 2 generation systems,192,4500,1600,0.00032289543,0.00161447715,774.94903200000,969
+anthropic/claude-sonnet-4.6,120 new pairs x 1 model pass,120,1200,256,0.00032289543,0.00161447715,96.09367996800,121
+google/gemini-3.1-pro-preview,dev pilot,8,4500,1600,0.00021526362,0.00129158172,24.28173633600,31
+google/gemini-3.1-pro-preview,96 sources x 2 generation systems,192,4500,1600,0.00021526362,0.00129158172,582.76167206400,729
+google/gemini-3.1-pro-preview,120 new pairs x 1 model pass,120,1200,256,0.00021526362,0.00129158172,70.67535171840,89

@@ -11,3 +11,7 @@ Base 6b45bbf03aab4e0f0e37d7960bc2250186e56520, Draft #179, three successful chec
 ## 03 · build safety
 
 [24-package assessment](research/r23/BUILD.md). Removed all reported critical and high findings. Seven moderate development rows remain. Production-only audit zero. Retained the failed cross-version install in the external run log. Both scanner installs passed on the repaired lock. Renamed the cached summary field to avoid the Obsidian global-name warning. No changes to official lint checks.
+
+## 04 · pair intelligence and local-only consent
+
+[Mechanism](research/r23/INTELLIGENCE.md). Comparison now separates goal, alternatives and incompatible answers. Reused the ready semantic controller, with local reranking for card peers. Optional Ollama advice uses preview, one-shot consent and revalidation. No automatic changes. First development run 8/10 per class, zero false duplicate/conflict votes. The first UI unit failure was the order of two correct findings. Restored source order. All 76 focused tests passed on the next run. Initial real desktop loopback proof passed, including double click and a changed connection. Added wrapping and a width check after inspecting the preview screenshot. Qwen3 1.7B Q4 on 40 synthetic examples remains exploratory. One private namespace, no outside access, no API spend. [RouterAI estimate](research/r23/ROUTERAI.md) is a proposal only. No independent examples used in development.

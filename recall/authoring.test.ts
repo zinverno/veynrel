@@ -52,11 +52,12 @@ function fixture(raw?: string, body = "# Source\nPRIVATE_SELECTED_BODY") {
     buildFlashcardsContent(content: string, prompt: string, settings: LanguageModelSettingsSnapshot, options?: import("./authoring").RecallGenerationOptions): Promise<{ newContent: string; cardCount: number }>;
   };
   const review = vi.fn(async (_app: unknown, _path: string, _before: string, _after: string, _signal: AbortSignal) => true);
+  const classify=vi.fn(async () => "R");
   const author = new RecallAuthoringAdapter(f.app, settingsPort, f.product,
-    (content, config, options) => producer.buildFlashcardsContent(content, t("@flashcards_prompt"), config, options), undefined, review);
+    (content, config, options) => producer.buildFlashcardsContent(content, t("@flashcards_prompt"), config, options), undefined, review, classify);
   const health = new HealthPluginController(f.app, "ai-knowledge-hub", preferencesFixture({ onboardingCompleted: true }).preferences,
     undefined, new RecallHealthAdapter(f.product));
-  return { ...f, author, review, provider, settings, health, processNote, view, changed: () => changed(),
+  return { ...f, author, classify, review, provider, settings, health, processNote, view, changed: () => changed(),
     clearCurrent: () => { current = null; }, closeNote: () => { open = false; events.get("layout-change")?.(); },
     switchNote: () => {
       const other = Object.assign(new host.TFile(), { ...f.note, path: "B.md" });
@@ -418,4 +419,37 @@ describe("floating captured Recall handoff", () => {
     expect(await pending).toMatchObject({ status: "error" }); expect(editorWrite).not.toHaveBeenCalled(); expect(f.processNote).not.toHaveBeenCalled();
     if (phase === "before-request") expect(f.provider).not.toHaveBeenCalled();
   });
+});
+
+it("pair review requires one-shot local consent, active unchanged public sources and a fixed destination",async()=>{
+  const f=fixture(undefined,"# PRIVATE_CONTEXT\n## Flashcards\nQ::Yes\nQ::No");
+  f.closeNote();
+  await f.product.initialize();
+  await f.product.refreshCards();
+  const ids=f.product.library().map(c=>c.id);
+  expect(ids.length).toBe(2);
+  const prepare=()=>f.author.preparePair(ids);
+  expect(prepare()).toBeUndefined();
+  f.settings.apiKey="";
+  const url=f.settings.baseUrl;
+  for (const endpoint of ["https://example.test/v1","http://127.0.0.1:42@remote/v1","http://127.0.0.1:12/v1?x=1"]) {
+    f.settings.baseUrl=endpoint;
+    expect(prepare()).toBeUndefined();
+  }
+  f.settings.baseUrl=url;
+  const ticket=prepare()!;
+  expect(ticket.material).not.toContain("PRIVATE_CONTEXT");
+  expect(f.classify).not.toHaveBeenCalled();
+  const ac=new AbortController();
+  expect(await ticket.confirm(ac.signal)).toBe("related");
+  await expect(ticket.confirm(ac.signal)).rejects.toThrow();
+  const changed=prepare()!;
+  f.settings.model="different";
+  await expect(changed.confirm(ac.signal)).rejects.toThrow();
+  const stale=prepare()!;
+  f.files.set(f.note.path,"## Flashcards\nQ::Updated");
+  await expect(stale.confirm(ac.signal)).rejects.toThrow();
+  ac.abort();
+  await expect(prepare()!.confirm(ac.signal)).rejects.toThrow();
+  expect(f.classify).toHaveBeenCalledTimes(1);
 });
