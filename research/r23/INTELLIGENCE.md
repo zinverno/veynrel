@@ -34,3 +34,7 @@ Preview for local model → inspect the destination, exact system message and bo
 |Precision|undefined (0 predictions)|undefined (0 predictions)|
 
 The first detector assigned 7 positive duplicate pairs and 13 positive conflict pairs to related. It assigned 22 and 17 respectively to unrelated. This is a material failure in goal and answer recognition after successful retrieval. A normalized goal key is too strict as a prerequisite for a positive decision. The development cases were much easier. The [earlier R21 result](../benchmark-lab/runs/R21/LEADERBOARD.md) used different pairs. There is no paired estimate of a change in recall from that earlier study. R17-10, R17-11 and R17-20 fail. The old R17-19 precision observation cannot transfer to a classifier with zero predictions. No claim for open collection precision or competitive rank.
+
+## Manual fallback
+
+Find pairs to review on any library card exposes its top-12 candidates plus reverse links (combined UI limit 100), including those without a positive or related verdict. Keep the two sources visible for users who wish to compare them or ask a local model. This changes presentation only. The frozen detector, runtime hash and failed result stand. No retest on the closed data. A second, development-only wording experiment was stopped after five completions when model paging exceeded 19 GB of disk reads. The in-flight request returned 503 at shutdown. No usable aggregate or change of production prompt from that experiment. The first 40-row evaluation is complete.

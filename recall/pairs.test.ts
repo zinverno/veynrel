@@ -1,6 +1,6 @@
 import {expect, test} from "vitest";
 import {classifyPair, pairMaterial, pairVote, visitPairs} from "./pairs";
-import {qualityPairs, sourceLeads} from "./quality";
+import {qualityPairs, reviewNeighbors, sourceLeads} from "./quality";
 import {exerciseLine, EXERCISE} from "./domain/exercise";
 import {createRecallCandidate} from "./domain/identity";
 import {createInitialSchedule} from "./scheduler/fsrs6";
@@ -60,4 +60,17 @@ test("a late match survives a common posting and many early review leads",async(
   expect(hits[0].kind).toBe("duplicate");
   expect(hits[0].cards).toContain(cards.at(-1));
   expect(hits.length).toBeLessThanOrEqual(100);
+});
+
+test("selected review exposes a low overlap neighbor without asserting a decision", async()=>{
+  const seed=card("Nearest planet?","Mercury"),peer=card("First world in solar order?","Mercury","Second.md");
+  const cards=[seed,peer],ac=new AbortController();
+  expect(await qualityPairs(cards,ac.signal)).toEqual([]);
+  const leads=await reviewNeighbors(seed,cards,ac.signal);
+  expect(leads).toHaveLength(1);
+  expect(leads[0].kind).toBe("candidate");
+  expect(leads[0].cards).toEqual(cards);
+  await expect(reviewNeighbors(card("Unknown","Unknown"),cards,ac.signal)).rejects.toThrow();
+  ac.abort();
+  await expect(reviewNeighbors(seed,cards,ac.signal)).rejects.toThrow();
 });

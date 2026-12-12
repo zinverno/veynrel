@@ -27,3 +27,7 @@ The first invocation stopped in createRecallCandidate before completing predicti
 ## 07 · independent result
 
 [Aggregate only](research/r23/independent.json). Retrieval reached 26/30 duplicate and 27/30 conflict targets. Both provided and routed decisions had zero true positives and zero false positives, recall 0, precision undefined. R17-10/11/20 FAIL. R17-19 cannot carry its historical PASS. 239 admitted cards, 120 original pairs, no exclusions from the denominators. Seal spent. No further use of these inputs, labels or links. Keep the primary endpoint and frozen detector intact. A review path must expose retrieved candidates even when the rule engine abstains. No automated merges, no API requests to third parties.
+
+## 08 · manual fallback and first complete performance series
+
+[30 cold trials and 300 subsequent grades](research/r23/performance.json) on 60a939c cleared all 24 fixed median gates without changing the +20% limit. The only subsequent product change exposes incoming and outgoing candidates even when the automatic pair label is inconclusive. Confirmed on desktop with 7 pair checks, an exact payload digest, 1 intentional synthetic call, and 12 separate no-call and handover checks. The extra local development prompt trial was interrupted under high memory pressure. Neither this trial nor manual inspection substitutes for the failed blind endpoint. [R24/R25 inventory and contracts](research/r23/ROADMAP.md). Next verify the exact final assets with the same full performance protocol, then the remaining desktop and regression runs.

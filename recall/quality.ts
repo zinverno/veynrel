@@ -7,7 +7,7 @@ import { prepareRecallSource } from "./authoring";
 export interface Finding {
   score?: number;
   exact?: boolean;
-  kind: "similar" | "duplicate" | "conflict" | "related" | "stale" | "missing" | "gap";
+  kind: "candidate" | "similar" | "duplicate" | "conflict" | "related" | "stale" | "missing" | "gap";
   cards: RecallCard[];
   quote?: string;
 }
@@ -34,6 +34,20 @@ export async function qualityPairs(cards: RecallCard[], signal: AbortSignal): Pr
   });
   primary.sort((a,b)=>order.get(a.cards[1])!-order.get(b.cards[1])!);
   return primary.concat(secondary).slice(0,100);
+}
+
+/** Show either-direction retrieval even when the automatic rules abstain. */
+export async function reviewNeighbors(card: RecallCard, cards: RecallCard[], signal: AbortSignal): Promise<Finding[]> {
+  const seed=cards.findIndex(c=>c.id===card.id && c.fingerprint===card.fingerprint);
+  if (seed<0) throw Error("Missing card");
+  const outgoing=new Map<number,Finding>(), incoming=new Map<number,Finding>();
+  await visitPairs(cards,signal,(i,j,kind,exact)=>{
+    if (i!==seed && j!==seed) return;
+    const peer=i===seed ? j : i;
+    const bucket=i===seed ? outgoing : incoming;
+    if (bucket.size<100) bucket.set(peer,{kind:kind==="unrelated" ? "candidate" : kind,exact,cards:[card,cards[peer]]});
+  });
+  return [...new Map([...outgoing,...incoming]).values()].slice(0,100);
 }
 
 /** Inspect only the selected note. Moving the quote intact is not a contradiction. */

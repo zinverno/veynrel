@@ -2,7 +2,7 @@ import { exerciseOf } from "../../recall/domain/exercise";
 import { localLabel as l } from "../../i18n";
 import type { RecallProductPort } from "../../recall/product/types";
 import { classifyPair } from "../../recall/pairs";
-import { sourceLeads, qualityPairs, type Finding } from "../../recall/quality";
+import { sourceLeads, reviewNeighbors, qualityPairs, type Finding } from "../../recall/quality";
 import { healthButton } from "./renderHealthHome";
 
 export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort, open: (path: string) => void, semantic?: import("../semanticIntelligencePort").SemanticIntelligencePort, author?: import("../../recall/product/recallAuthoringPort").RecallAuthoringPort) {
@@ -27,6 +27,7 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
     const source = (parent: HTMLElement, path: string) =>
       healthButton(parent, path, () => open(path), "recall-edit-source").addClass("veynrel-quiet", "veynrel-recall-source");
     const names = {
+      candidate: l("Кандидат поиска. Цель и ответ требуют проверки.", "Search candidate. Check the goal and answer."),
       similar: l("Похожи заметки по локальному индексу. Сверьте цель карточек и актуальность источников.", "Similar notes in the local index. Check card goals and source freshness."),
       duplicate: l("Вероятный повтор цели и ответа", "Likely same goal and answer"),
       conflict: l("Возможное противоречие. Сверьте условия и ответ.", "Possible contradiction. Check conditions and answer."),
@@ -115,6 +116,8 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
             void port.configureStudy!({ ...saved.memory, suspended: paused ? ids.filter(id => id !== c.id) : [...ids,c.id] }, saved.revision);
           }, "recall-suspend");
         }
+        healthButton(row,l("Найти пары для сверки","Find pairs to review"),
+          () => void run(signal=>reviewNeighbors(c,cards,signal)), "recall-neighbors");
         if (semantic?.recallSources && port.verifyStudy && semantic.getSnapshot().state === "ready") {
           healthButton(row, l("Сравнить по локальному индексу", "Compare using local index"), () => void run(async signal => {
             await port.verifyStudy!(c.id,signal);

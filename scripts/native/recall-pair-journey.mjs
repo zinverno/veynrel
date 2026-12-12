@@ -14,6 +14,11 @@ export async function runPair({main,wait,pass,report,requests,shot,pause}) {
   await main.ev("window.study=plugin.recallAuthoring.recall;void 0");
   await pause(500);
   await main.ev("document.querySelector('[data-recall-panel=library]').open=true;void 0");
+  await click("recall-neighbors");
+  await wait("!!"+button("recall-defer"));
+  await pass("Per-card retrieval is available without an index or a model",
+    "document.querySelectorAll('[data-health-action=recall-defer]').length===3");
+  assert.deepEqual(requests,[]);
   await click("recall-quality");
   await wait("!!"+button("recall-pair-preview"));
   await pass("Two equivalent quantities, a conflict, and a distinct version",
