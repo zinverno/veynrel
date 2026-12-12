@@ -2,13 +2,13 @@ id,stage,criterion,pass_condition,required_evidence,status,actual,evidence_path
 R16-01,R16,Baseline frozen,Публичная 2.5.0 и принятый редизайн закреплены отдельно,SHA/build receipts,PASS,"GitHub release assets, manifest, commit, SHA-256",research/benchmark-lab/runs/R16/sources.json
 R16-02,R16,Owner changes preserved,Нет отката локального редизайна или грязного дерева,git status/diff,PASS,"Isolated worktree from clean accepted main, R11 untouched",R16_R22_PROGRESS.md
 R16-03,R16,Competitors pinned,"True Recall, Decks, SR: версии, manifests, лицензии, hashes",competitor registry,PASS,"GitHub release assets, manifest, commit, SHA-256",research/benchmark-lab/runs/R16/sources.json
-R16-04,R16,Native controls,"Реальные isolated installs, общие сценарии",native logs/video,NOT_RUN,,
-R16-05,R16,Scope honesty,Документированные возможности отделены от измеренных,matrix of supported tasks,NOT_RUN,,
-R16-06,R16,Development gold,48/32 fixture labels проверены отдельно,review manifest,NOT_RUN,,
+R16-04,R16,Native controls,"Реальные isolated installs, общие сценарии",native logs/video,PASS,"Nine isolated registrations including both baselines, six Pine reviews, limited scope",research/benchmark-lab/runs/R16/native.json
+R16-05,R16,Scope honesty,Документированные возможности отделены от измеренных,matrix of supported tasks,PASS,"Nine isolated registrations including both baselines, six Pine reviews, limited scope",research/benchmark-lab/runs/R16/native.json
+R16-06,R16,Development gold,48/32 fixture labels проверены отдельно,review manifest,BLOCKED,"Structural checks pass, direction labels require adjudication",research/benchmark-lab/runs/R16/issues.csv
 R16-07,R16,Holdout freeze,"Независимые материалы/пары, хеш, разметка до тюнинга",freeze receipt,NOT_RUN,,
-R16-08,R16,Issue priorities,Доказанный P0/P1/P2 и repro,issue register,NOT_RUN,,
-R16-09,R16,Baseline metrics,"Нативные Recall/ORG/RET/HLT, старые результаты отдельно",per-case metrics,NOT_RUN,,
-R16-10,R16,Lab smoke,"Без сети создаёт vault, собирает и оценивает наблюдения",CLI test,NOT_RUN,,
+R16-08,R16,Issue priorities,Доказанный P0/P1/P2 и repro,issue register,PASS,"Observed risks, no confirmed P0 within subset",research/benchmark-lab/runs/R16/issues.csv
+R16-09,R16,Baseline metrics,"Нативные Recall/ORG/RET/HLT, старые результаты отдельно",per-case metrics,NOT_RUN,"Native Recall measured, other tracks historical only",research/benchmark-lab/runs/R16/EVIDENCE.md
+R16-10,R16,Lab smoke,"Без сети создаёт vault, собирает и оценивает наблюдения",CLI test,PASS,Six offline tests including vault and absence of observations,research/benchmark-lab/tools/test_panels.py
 R17-01,R17,Source scope,"Явно показаны источник, получатель и согласие",native preview/network,NOT_RUN,,
 R17-02,R17,Safe generation,"Строгий bounded result, валидные типы, no fabricated evidence",negative fixtures,NOT_RUN,,
 R17-03,R17,Exact grounding,"Точная цитата/UTF-16, ambiguous/unmatched rejected",oracle tests,NOT_RUN,,

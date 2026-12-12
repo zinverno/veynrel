@@ -1,0 +1,7 @@
+id,severity,subsystem,reproduction,observed,expected,source evidence,proposed repair,status
+1,P1,Recall draft,Generate a card on Pine,Whole read-only insertion only,Select and edit with exact source,recallInsertPreview.ts at 3d63d9f,Editable validated draft,R17
+2,P1,Provenance,Parse a syntactically valid unsupported line,Parser accepts no evidence,Show evidence or explicit manual handling,recall/authoring.ts at 3d63d9f,Bounded structured protocol,R17
+3,P1,Review,Grade once and restart,Only last grade and counters,Event history and guarded inverse,recall/store/types.ts at 3d63d9f,Atomic log,R18
+4,P1,Workload,Open settings for a due queue,Fixed scheduling policy,Preview limits and future policy,recall/scheduler/policy.ts at 3d63d9f,Separate quotas from due,R18
+5,P2,Library,Open Recall after scanning,No card content search,Bounded local library,health/ui/renderRecall.ts at 3d63d9f,Use current navigation,R19
+6,P1,Lab,Compare pair-003 and pair-011,Reversal treated inconsistently,Do not conflate opposite directions,fixtures/pair-gold.jsonl,Keep raw and flag for adjudication,OPEN
