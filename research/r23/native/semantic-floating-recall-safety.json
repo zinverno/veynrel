@@ -1,0 +1,59 @@
+{
+  "scenario": "semantic-floating-recall-safety",
+  "checks": [
+    "Native frame applies only to the disposable host",
+    "Compatible local index already ready",
+    "Independent identities across three notes",
+    "Note proximity labelled with both sources, no identity decision",
+    "Same wording and conflicting answers are separate leads",
+    "Deferring changes only the visible list",
+    "Uncovered exact source excerpt is a scoped lead",
+    "Opening a second leaf removes grading controls from the first without a grade",
+    "Only the second leaf can now grade the same identity",
+    "One committed event after double click following leaf handover",
+    "Zero observed renderer HTTP(S) or fixture requests across the entire scenario",
+    "All Markdown byte-identical"
+  ],
+  "exceptions": [],
+  "versions": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.5.0"
+  },
+  "externalRequests": [],
+  "status": "PASS",
+  "comparison": {
+    "before": {
+      "index": 0,
+      "settings": 1,
+      "host": 2
+    },
+    "after": {
+      "index": 0,
+      "settings": 1,
+      "host": 2
+    },
+    "paths": []
+  },
+  "unchangedMarkdown": 154,
+  "artifacts": {
+    "main.js": "569876e15b70535e06928a560ee49cadf946d0b3070cfb26483e089abd5e83f7",
+    "styles.css": "7600e75f71c1d5b3f99b0c36ea01c6656f2edad4ac25240c75882de7179c18e9",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d"
+  },
+  "fixtureRequests": 0,
+  "harness": {
+    "visual.mjs": "9126026bbf56cb75bf4a791c65f44e6abc00d48f3f4ee434eb404df01128c1a1",
+    "recall-safety-journey.mjs": "607695632106d493b5fbbc485e3ec1053bff495179ad91de7e63c397ee58be1e",
+    "semantic-floating-journey.mjs": "ba8a766f74dd04e8d8364cc263268d012be7d5d08495542ef537d45e21d18474"
+  },
+  "rawSHA256": "67391e71bb977c0d5d4a479e801a4b86b6417807010c000f9e793f92b5ac7ff4",
+  "control": {
+    "exitCode": 0,
+    "processGroupClean": true,
+    "cdpClosed": true,
+    "seconds": 19.364,
+    "startedAt": 1797095920.2486033
+  }
+}

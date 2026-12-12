@@ -25,6 +25,18 @@ const recall = process.argv.includes("--recall");
 assert(!(org && recall), "Select one mutation suite");
 const memoryTest = "recall/store/memory.test.ts";
 const recallCases = [
+  { id: "R23-01", name: "drop the comparison of goals before classification", file: "recall/pairs.ts",
+    from: "if (a.key!==b.key)", to: "if (false)",
+    test: "recall/pairs.test.ts", pattern: "compare both orders" },
+  { id: "R23-02", name: "allow a pair ticket to be reused", file: "recallAuthoring.ts",
+    from: "if (used) throw Error();", to: "",
+    test: "recall/authoring.test.ts", pattern: "pair review requires one-shot" },
+  { id: "R23-03", name: "retain a count at its expiry boundary", file: "recall/services/recallService.ts",
+    from: "at < previous.until", to: "at <= previous.until",
+    test: "recall/services/recallService.test.ts", pattern: "expires cached counts" },
+  { id: "R23-04", name: "reuse an unfrozen schedule", file: "recall/store/codec.ts",
+    from: "Object.freeze(card.schedule);", to: "",
+    test: "recall/store/codec.test.ts", pattern: "reuses only immutable cards" },
   { id: "R17-03", name: "accept ambiguous quote", file: "recall/authoring.ts",
     from: "if (start !== source.lastIndexOf(quote)) throw invalid();", to: "",
     test: "recall/intelligence.test.ts", pattern: "accepts only exact evidence" },
