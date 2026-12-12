@@ -1,3 +1,4 @@
+import { collection, measure } from "./measure.mjs";
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -5,7 +6,9 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { assertNativeRoot, launchObsidian, nativeEndpoint } from '../../scripts/native/session.mjs';
 import sources from './runs/R16/sources.json' with { type: 'json' };
 
-const [, , root, arm] = process.argv;
+const [, , root, arm, size] = process.argv;
+const count=Number(size ?? 0);
+const hashes={};
 assertNativeRoot(root);
 assert.deepEqual(fs.readFileSync('/proc/net/dev','utf8').trim().split('\n').slice(2).map(row=>row.split(':')[0].trim()), ['lo']);
 assert(!fs.existsSync(root));
@@ -14,14 +17,15 @@ const sha = p => createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const json = (p, obj) => fs.writeFileSync(p, JSON.stringify(obj, null, 2) + '\n');
 const plugins = [];
 for (const name of arm === 'ai-flashcard-generator' ? [arm, 'obsidian-spaced-repetition'] : [arm]) {
-  const source = sources.find(s => s.id === name);
+  const source = sources.find(s => s.id === (name==="candidate"?"redesign":name));
   const id = source.manifest.id;
   plugins.push(id);
   const path = vault + '/.obsidian/plugins/' + id;
   fs.mkdirSync(path, {recursive:true});
   for (const file of ['manifest.json','main.js','styles.css']) {
-    fs.copyFileSync('/assets/'+name+'/'+file, path+'/'+file);
-    assert.equal(sha(path+'/'+file), source.hashes[file]);
+    fs.copyFileSync((name==='candidate'?'/work':'/assets/'+name)+'/'+file, path+'/'+file);
+    hashes[name+'/'+file]=sha(path+'/'+file);
+    if(name!=='candidate')assert.equal(sha(path+'/'+file), source.hashes[file]);
   }
 }
 fs.mkdirSync(profile);
@@ -29,10 +33,12 @@ json(profile+'/obsidian.json', {updateDisabled:true,vaults:{lab:{path:vault,ts:D
 json(vault+'/.obsidian/community-plugins.json', plugins);
 json(vault+'/.obsidian/app.json', {checkForUpdates:false});
 const question = 'What is the code of Lake Pine?', answer = 'Violet lantern';
-const file = vault + '/Pine.md';
+const file = vault + (count?'/Unit0.md':'/Pine.md');
+if(count)collection(vault,count);
+else
 fs.writeFileSync(file, arm === 'decks' ? '#decks/lakes\n\n## '+question+'\n\n'+answer+'\n' :
   '#flashcards/lakes\n\n## Flashcards\n'+question+'::'+answer+'\n');
-const result = {arm, plugins, before:sha(file), steps:[], model:'none', network:'loopback only'};
+const result = {arm, hashes, plugins, before:sha(file), steps:[], model:'none', network:'loopback only'};
 const start = Date.now();
 const child = launchObsidian(root);
 let socket, id=0;
@@ -66,7 +72,7 @@ try {
   result.readyMs=Date.now()-start;
   await delay(1400);
   result.registered=await ev('Object.values(app.commands.commands).filter(c=>'+JSON.stringify(plugins)+'.includes(c.id.split(":")[0])).map(c=>c.id)');
-  await ev('app.workspace.getLeaf().openFile(app.vault.getFileByPath("Pine.md"))');
+  if(!count)await ev('app.workspace.getLeaf().openFile(app.vault.getFileByPath("Pine.md"))');
   await delay(450);
   await ev('app.setting.close();void 0');
   await send('Page.bringToFront');
@@ -88,7 +94,8 @@ try {
   const veynrel = plugins[0]==='ai-knowledge-hub';
   const action = id=>click(select('[data-health-action='+id+']'));
   const started=Date.now();
-  if (veynrel) {
+  if(count){assert(veynrel);result.perf=await measure(ev,count);}
+  else if (veynrel) {
     await command('veynrel-open-health');
     await action('overview-recall');
     await action('recall-refresh');
