@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { postToRouterAi } from "./routerAiTransport";
+import { t } from "./i18n";
 vi.mock("obsidian", () => ({ getLanguage: () => "en" }));
 
 const chat = "https://routerai.ru/api/v1/chat/completions";
@@ -64,4 +65,12 @@ it("skips a pre-aborted dispatch and never resends after a connection loss", asy
   await expect(postToRouterAi(chat, "{}", {}, undefined, dispatch)).rejects.toMatchObject({reason:"connection"});
   expect(send).toHaveBeenCalledOnce();
   expect(dispatch).toHaveBeenCalledOnce();
+});
+
+it.each([
+  ["ru", "Текущему способу отправки запросов Veynrel требуется поддержка потоковой передачи тела запроса. Обновите Obsidian или используйте другое устройство. Запрос не отправлен.", "Не удалось получить ответ RouterAI. Проверьте соединение и совместимость транспорта Veynrel с вашей средой. Для этого транспорта нужны HTTP/2 или выше и соответствующие разрешения CORS. Перед повторной отправкой проверьте историю попытки."],
+  ["en", "Veynrel's current request transport requires streamed upload support. Update Obsidian or use another device. No request was sent.", "Could not receive a RouterAI response. Check your connection and whether your environment supports Veynrel's transport. This transport requires HTTP/2 or later and appropriate CORS permissions. Check the attempt history before sending again."],
+] as const)("distinguishes unsupported uploads from an unknown connection outcome in %s", (language, unsupported, connection) => {
+  expect(t("@routerai.transport.unsupported", undefined, language)).toBe(unsupported);
+  expect(t("@routerai.transport.connection", undefined, language)).toBe(connection);
 });

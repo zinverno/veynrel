@@ -200,7 +200,7 @@ The [scoped follow-up](obsidian-review-safe-v1.md) resolves the two reported ass
 
 ### RouterAI transport advisories added in R11
 
-Obsidian 1.13.7 repeated a paid-shaped RouterAI request after the loopback server had read the full body and dropped the connection. The two Fetch references in `routerAiTransport.ts` check engine support and send a single streamed upload. Redirects fail closed. Native fixtures cover JSON, SSE, embeddings and loss of a response. Official RouterAI needs a web engine with streamed upload, HTTP/2 or HTTP/3, and CORS support.
+Obsidian 1.13.7 repeated a paid-shaped RouterAI request after the loopback server had read the full body and dropped the connection. The two Fetch references in `routerAiTransport.ts` check engine support and send a single streamed upload. Redirects fail closed. Native fixtures cover JSON, SSE, embeddings and loss of a response. For RouterAI, Veynrel's transport requires streamed upload support, HTTP/2 or later, and appropriate CORS permissions. The RouterAI API also accepts standard HTTPS requests.
 
 ### Buffered provider transport in R11
 
