@@ -1,0 +1,99 @@
+{
+  "trace-01": [
+    {
+      "dueAt": 1767225660000,
+      "phase": "learning",
+      "step": 0,
+      "difficulty": 6.4133,
+      "stability": 0.212
+    },
+    {
+      "dueAt": 1767226260000,
+      "phase": "learning",
+      "step": 1,
+      "difficulty": 6.402115069296838,
+      "stability": 0.24668918777567272
+    },
+    {
+      "dueAt": 1767312660000,
+      "phase": "review",
+      "step": null,
+      "difficulty": 5.18509795619045,
+      "stability": 0.48892083828453853
+    },
+    {
+      "dueAt": 1767571860000,
+      "phase": "review",
+      "step": null,
+      "difficulty": 5.175141227531098,
+      "stability": 3.2436999603617784
+    },
+    {
+      "dueAt": 1767572460000,
+      "phase": "relearning",
+      "step": 0,
+      "difficulty": 8.399330099825962,
+      "stability": 0.7247319351706472
+    }
+  ],
+  "trace-02": [
+    {
+      "dueAt": 1767916800000,
+      "phase": "review",
+      "step": null,
+      "difficulty": 1.0,
+      "stability": 8.2956
+    },
+    {
+      "dueAt": 1768003199999,
+      "phase": "review",
+      "step": null,
+      "difficulty": 4.010608969296839,
+      "stability": 8.2956
+    },
+    {
+      "dueAt": 1768435199999,
+      "phase": "review",
+      "step": null,
+      "difficulty": 4.00182672962438,
+      "stability": 11.922718343078493
+    },
+    {
+      "dueAt": 1822435199999,
+      "phase": "review",
+      "step": null,
+      "difficulty": 1.9827451068360853,
+      "stability": 272.269086992696
+    }
+  ],
+  "trace-06": [
+    {
+      "dueAt": 1774742940000,
+      "phase": "learning",
+      "step": 1,
+      "difficulty": 2.118103970459016,
+      "stability": 2.3065
+    },
+    {
+      "dueAt": 1774915740000,
+      "phase": "review",
+      "step": null,
+      "difficulty": 2.111214235785395,
+      "stability": 2.3065
+    },
+    {
+      "dueAt": 1774998540000,
+      "phase": "review",
+      "step": null,
+      "difficulty": 2.1043313908464483,
+      "stability": 2.3065
+    },
+    {
+      "dueAt": 1775347740000,
+      "phase": "review",
+      "step": null,
+      "difficulty": 4.743715608383524,
+      "stability": 5.323463734342295
+    }
+  ]
+}
