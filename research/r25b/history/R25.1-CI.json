@@ -1,0 +1,44 @@
+{
+  "pr": "https://github.com/zinverno/veynrel/pull/182",
+  "base": "feat/r24-recall-memory-intelligence",
+  "branch": "feat/r25-1-recall-intelligence-gate",
+  "head": "034018a460e3645d910c4495d52733ca8281c663",
+  "draft": true,
+  "autoMergeEnabled": false,
+  "unresolved": 0,
+  "checks": [
+    {
+      "name": "Scanner install (npm 10.9.2)",
+      "status": "success",
+      "url": "https://github.com/zinverno/veynrel/actions/runs/49019528194/job/150777576144"
+    },
+    {
+      "name": "Scanner install (npm 11.11.0)",
+      "status": "success",
+      "url": "https://github.com/zinverno/veynrel/actions/runs/49019528194/job/150777575924"
+    },
+    {
+      "name": "verify",
+      "status": "success",
+      "url": "https://github.com/zinverno/veynrel/actions/runs/49019528194/job/150777576234"
+    }
+  ],
+  "artifact": {
+    "id": 16635639125,
+    "name": "plugin-review-build",
+    "head": "034018a460e3645d910c4495d52733ca8281c663",
+    "bytes": 800195,
+    "digest": "sha256:f54cfb181b2bff6ef95d7e20075db7d487c639ae90dfd54e4be6a509302b927b",
+    "url": "https://github.com/zinverno/veynrel/actions/runs/49019528194/artifacts/16635639125"
+  },
+  "assets": {
+    "main.js": "7bb630120bb50d42017ea7da12c7a6c94641682e6c933da8907855111295cdb9",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+  },
+  "productionInputs": 454,
+  "checkedAtUTC": "2026-12-12T20:05:12.507995+00:00",
+  "ownerArchive": "Veynrel-2.6.0-R25.1-owner-review.zip",
+  "ownerSHA256": "682823bd5ba8bd1e5fb585afe8498bf7d5f475e11dc03590d3fb426393a4b2fb",
+  "release": false
+}
