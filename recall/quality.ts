@@ -6,7 +6,8 @@ import { prepareRecallSource } from "./authoring";
 const normalized = (s: string) => s.normalize("NFC").trim().replace(/\s+/gu, " ");
 const words = (s: string) => new Set(s.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)?.slice(0, 40));
 export interface Finding {
-  kind: "duplicate" | "conflict" | "related" | "stale" | "missing" | "gap";
+  score?: number;
+  kind: "similar" | "duplicate" | "conflict" | "related" | "stale" | "missing" | "gap";
   cards: RecallCard[];
   quote?: string;
 }
@@ -68,4 +69,15 @@ export function inspectEvidence(content: string, cards: RecallCard[], idea: stri
     findings.push({ kind: "gap", cards: [], quote: idea });
   }
   return findings;
+}
+
+/** Note-level proximity is a review lead, never a judgment about individual answers. */
+export function sourceLeads(card: RecallCard, active: RecallCard[], sources: {path:string;score:number}[]): Finding[] {
+  return sources.slice(0,8).flatMap(({path,score}) => {
+    if (path === card.path || !Number.isFinite(score)) return [];
+    const peers = active.filter(c=>c.path===path && c.kind===card.kind &&
+      c.vocabulary?.direction===card.vocabulary?.direction && c.vocabulary?.language===card.vocabulary?.language &&
+      c.vocabulary?.translationLanguage===card.vocabulary?.translationLanguage).slice(0,3);
+    return peers.length ? [{kind:"similar" as const,score,cards:[card,...peers]}] : [];
+  });
 }

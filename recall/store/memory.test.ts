@@ -18,6 +18,7 @@ test("commit and inverse stay paired after restart without fabricating old grade
   const reopened = new RecallStore(storage);
   await reopened.load();
   const [event] = reopened.memory().events;
+  expect(previewHistory(JSON.stringify({version:1,events:store.memory().events}),[event]).additions).toBe(0);
   expect(event.before).toEqual(before?.schedule);
   expect(remaining(reopened.memory(),200).fresh).toBe(9999);
   expect(remaining(reopened.memory(),86400000).fresh).toBe(10000);

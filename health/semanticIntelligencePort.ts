@@ -40,5 +40,6 @@ export interface SemanticIntelligencePort {
   openSearch(query?: string): void;
   openSimilarNotes(): void;
   openPotentialDuplicates(): void;
+  recallSources?(path:string, allowed:ReadonlySet<string>, signal:AbortSignal): Promise<{path:string;score:number}[]>;
   subscribe(listener: () => void): () => void;
 }

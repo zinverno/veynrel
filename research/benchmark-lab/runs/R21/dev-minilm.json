@@ -1,0 +1,90 @@
+{
+  "accuracy": 0.59375,
+  "assigned": 32,
+  "by_class": {
+    "conflict": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 8
+    },
+    "duplicate": {
+      "f1": 0.2222222222222222,
+      "fn": 7,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.125,
+      "tp": 1
+    },
+    "related": {
+      "f1": 0.6,
+      "fn": 2,
+      "fp": 6,
+      "precision": 0.5,
+      "recall": 0.75,
+      "tp": 6
+    },
+    "unrelated": {
+      "f1": 0.6666666666666666,
+      "fn": 4,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.5,
+      "tp": 4
+    }
+  },
+  "calls": 0,
+  "confusion": [
+    {
+      "actual": "conflict",
+      "n": 8,
+      "predicted": "conflict"
+    },
+    {
+      "actual": "duplicate",
+      "n": 1,
+      "predicted": "duplicate"
+    },
+    {
+      "actual": "duplicate",
+      "n": 6,
+      "predicted": "related"
+    },
+    {
+      "actual": "duplicate",
+      "n": 1,
+      "predicted": "uncertain"
+    },
+    {
+      "actual": "related",
+      "n": 6,
+      "predicted": "related"
+    },
+    {
+      "actual": "related",
+      "n": 2,
+      "predicted": "uncertain"
+    },
+    {
+      "actual": "unrelated",
+      "n": 4,
+      "predicted": "uncertain"
+    },
+    {
+      "actual": "unrelated",
+      "n": 4,
+      "predicted": "unrelated"
+    }
+  ],
+  "correct": 19,
+  "inputSHA256": "c17be56bd14bad97f549921b4bf946c01a9beb5cd29b4ccd6f8c0b5a6a702630",
+  "labelSHA256": "83d2462fe1c99f56f44599e8bf8aae027085a0032b362eac74c75ea573a8debf",
+  "model": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "split": "development",
+  "tokenizer": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+  "tool": "2bdb1c3bc568e3e4d8b9988a3bb1aada39608674c9c4ddb29d002c3b4f47ce62",
+  "unclassified": 7,
+  "weights": "eaa086f0ffee582aeb45b36e34cdd1fe2d6de2bef61f8a559a1bbc9bd955917b"
+}
