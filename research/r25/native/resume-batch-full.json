@@ -1,0 +1,52 @@
+{
+  "scenario": "resume-batch-full",
+  "checks": [
+    "Native frame applies only to the disposable host",
+    "Cold history does not create recovery storage",
+    "Consent gates first dispatch",
+    "Durable stop after one response; two pending, detached view did not dispatch",
+    "Cancelling generated Recall output preserves the Markdown and prepared payload",
+    "Saved payload apply and Recall import produce zero network calls; Markdown is byte-identical across import",
+    "Two separate supplement jobs; exact duplicates filtered, all duplicate response writes zero bytes",
+    "No detail overflow at 390 px",
+    "All Markdown byte-identical"
+  ],
+  "exceptions": [],
+  "versions": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.5.0"
+  },
+  "restart": {
+    "processRestart": true
+  },
+  "externalRequests": [],
+  "schedules": {
+    "beforeCount": 6,
+    "afterCount": 9,
+    "preserved": "3985ab5755a8440bb3d68a0212bc5ea55cc60ee4bb892ad5fd3bdc30b9f0bcfd"
+  },
+  "status": "PASS",
+  "unchangedMarkdown": 155,
+  "artifacts": {
+    "main.js": "7bb630120bb50d42017ea7da12c7a6c94641682e6c933da8907855111295cdb9",
+    "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d"
+  },
+  "fixtureRequests": 9,
+  "harness": {
+    "visual.mjs": "9126026bbf56cb75bf4a791c65f44e6abc00d48f3f4ee434eb404df01128c1a1",
+    "resume-batch.mjs": "a026c1146497c2a8c3617dfdb35beeb6c192077071600eb4b07670b4512717b6",
+    "resume-batch-journey.mjs": "537963f07b67ffbe11faf3c6cfa2d5a6c3ec46dee266b2dfa4bc15d346f4de2f",
+    "resume-batch-probes.mjs": "9f4c3774a1490373e5ec7a2efefbcb1547cb34ce7f90b1fbfe612f5755a0423f"
+  },
+  "rawSHA256": "7ea69f1831213b409d85294258ab131c159e65990f130e3718c9e00215c7e5e0",
+  "control": {
+    "exitCode": 0,
+    "processGroupClean": true,
+    "cdpClosed": true,
+    "seconds": 42.396,
+    "startedAt": 1797104292.450285
+  }
+}

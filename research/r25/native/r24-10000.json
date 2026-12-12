@@ -1,0 +1,41 @@
+{
+  "scenario": "r24-10000",
+  "checks": [
+    "Bounded real DataAdapter restart at 10000",
+    "Real write is acknowledged once",
+    "Grade survives full application restart",
+    "Inverse restores every schedule without truncating the journal"
+  ],
+  "screenshots": [],
+  "versions": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0"
+  },
+  "artifacts": {
+    "main.js": "7bb630120bb50d42017ea7da12c7a6c94641682e6c933da8907855111295cdb9",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+  },
+  "modelQuality": "NOT TESTED: synthetic transport",
+  "limits": "Linux desktop only; no physical mobile, screen reader, custom theme or offline/Sync rename inference.",
+  "exceptions": [],
+  "initialization": {
+    "ms": 36.09999996423721,
+    "n": 12,
+    "units": 272880
+  },
+  "gradeMs": 10.600000023841858,
+  "storeSha256": "0b39af659c22986fe4c251b8042fb01e425c45e0480761bb9cdfb49919ece855",
+  "providerRequests": 0,
+  "passed": true,
+  "initialRootSHA256": "3943a15b100b63d77bc5be54d0b518d5c3ec686908e5cad92a4050303d3653a5",
+  "initialRootBytes": 10433,
+  "rawSHA256": "8d72b7958889d95b63dcaf9071edc3eaa21db49bf377e1585b0732a4db57af5f",
+  "control": {
+    "exitCode": 0,
+    "processGroupClean": true,
+    "cdpClosed": true,
+    "seconds": 8.366,
+    "startedAt": 1797104040.807422
+  }
+}
