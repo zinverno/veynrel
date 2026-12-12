@@ -38,10 +38,12 @@ function fixture(){
       choices:[{finish_reason:"stop",message:{content}}]}),{headers:{"X-Generation-Id":"rai-known"}});
   };
 }
-export async function runScenario({ev,wait,pass,shot,click,openRecall,report,pause,restart}){
-  report.scenario="r25-cloud";
+export async function runScenario({ev,wait,pass,shot,click,openRecall,openNote,report,pause,restart}){
+  const video=process.env.RECALL_VIDEO==="1";
+  report.scenario=video?"r25-cloud-video":"r25-cloud";
   const setup=async()=>{
     await ev("app.setting.close();void 0");
+    if(video)await openNote("Study EN.md");
     await openRecall();
     await ev("recall.refreshCards()");
     await wait("recall.library().some(c=>c.path==='Panel.md')");
@@ -64,7 +66,7 @@ export async function runScenario({ev,wait,pass,shot,click,openRecall,report,pau
   await pass("Unchecked consent blocks submission. No provider traffic or private source in preview",
     "pairRow.querySelector('[data-health-action=recall-cloud-send]').disabled && !/PRIVATE_NOTE_BODY|Panel.md|SYNTHETICKEY/.test(pairRow.querySelector('pre').textContent) && !trace.length");
   await ev("pairRow.querySelector('pre').scrollIntoView({block:'center'})");await pause(300);
-  await shot("01-consent");
+  await shot("01-consent");if(video)await pause(2000);
   await ev("pairRow.querySelector('input[type=checkbox]').click();pairRow.querySelector('[data-health-action=recall-cloud-send]').click();void 0");
   await wait("pairRow.textContent.includes('Model suggestion') || pairRow.textContent.includes('No verified result')");
   report.firstTrace=await ev("trace");
@@ -72,7 +74,7 @@ export async function runScenario({ev,wait,pass,shot,click,openRecall,report,pau
   await pass("One bounded POST, rendered advice and excerpts, no vault metadata or schedule change",
     "pairRow.textContent.includes('Verify question') && trace.filter(x=>x==='/chat/completions').length===1 && pairRow.querySelector('pre').textContent.endsWith(sent) && !recall.history().memory.events.length");
   await ev("pairRow.lastElementChild.scrollIntoView({block:'center'})");await pause(300);
-  await shot("02-result");
+  await shot("02-result");if(video)await pause(2000);
   assert.equal(await ev("window.lose=true;send()"),"blocked");
   await pass("A broken body after headers keeps the generation ID pending","trace.filter(x=>x==='/chat/completions').length===2");
   await restart();await setup();
@@ -87,4 +89,14 @@ export async function runScenario({ev,wait,pass,shot,click,openRecall,report,pau
   assert((await ev(read)).every(r=>r.status==="settled"));
   await pass("Explicit read-only reconciliation releases the hold without replay or grading",
     "trace.length===1 && trace[0]==='/generation' && !recall.history().memory.events.length");
+  if(video){
+    await ev("author.requestGeneration();void 0");
+    const button="document.querySelector('[data-health-action=recall-grounded-instructions]')";
+    await wait("!!"+button);
+    await ev("window.optional="+button+";optional.closest('details').open=true;window.extra=optional.parentElement.querySelector('textarea');extra.value='Use English.';optional.click();optional.click();extra.scrollIntoView({block:'center'});void 0");
+    await pass("Opt-in generation keeps custom text, adds the guard once and makes no request",
+      "extra.value.startsWith('Use English.') && extra.value.split('Plan one question').length===2 && author.getSnapshot().options.instructions===extra.value && trace.length===1");
+    await pause(450);await shot("03-generation");await pause(1500);
+    await ev("author.cancelConfirmation();void 0");
+  }
 }

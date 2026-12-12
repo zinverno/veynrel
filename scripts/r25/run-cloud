@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euC
 [[ $1 =~ ^[a-z0-9-]+$ ]]
-research/benchmark-lab/offline python - >"$BASE/runs/$1.log" 2>&1 <<'PY'
+research/benchmark-lab/offline env RECALL_VIDEO="${2:-0}" python - >"$BASE/runs/$1.log" 2>&1 <<'PY'
 from pathlib import Path
 import sys
 sys.path.insert(0,'scripts/native')
@@ -11,7 +11,7 @@ a=src.index('  if (stableAssets && JSON.parse',src.index('  child = start(); awa
 b=src.index('  report.providerRequests = requests.length; report.passed = true;',a)
 src=src[:a]+"""
   const tool=await import('/work/scripts/r25/cloud.mjs');
-  await tool.runScenario({ev,wait,shot,pass,click,openRecall,report,pause,
+  await tool.runScenario({ev,wait,shot,pass,click,openRecall,openNote,report,pause,
     restart:async()=>{await stop();child=start();await connect();}});
   assert.equal(requests.length,0); assert.deepEqual(report.exceptions,[]);
 """+src[b:]
@@ -19,6 +19,12 @@ src=src.replace("from './native/session.mjs'","from '/work/scripts/native/sessio
 src=src.replace('  child = start(); await connect();\n  report.versions',"""  fs.writeFileSync(vault+'/Panel.md','PRIVATE_NOTE_BODY\\n## Flashcards\\nWhich hour at Aster?::Six\\nWhich hour at Aster?::Seven\\nWhat mineral forms the inlay?::Malachite\\nЧем украшена крышка?::Малахит\\n');
   child = start(); await connect();
   report.versions""")
+src=src.replace("  await cdp('Page.bringToFront');\n}", """  await cdp('Page.bringToFront');
+  if (process.env.RECALL_VIDEO==="1") {
+    await ev('window.moveTo(0,0);window.resizeTo(1600,1000);void 0');
+    await pause(500);
+  }
+}""")
 with Path('/tmp/r25-driver.mjs').open('x') as out:out.write(src)
 root='/tmp/veynrel-recall-native-r25'
 sys.exit(run.run(['node','/tmp/r25-driver.mjs',root,'/work'],root,360))
