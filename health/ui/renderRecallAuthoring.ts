@@ -1,3 +1,4 @@
+import { type Exercise, exerciseLine } from "../../recall/domain/exercise";
 import type { RecallGenerationOptions } from "../../recall/authoring";
 import { localLabel, t } from "../../i18n";
 import type { RecallAuthoringSnapshot } from "../../recall/product/recallAuthoringPort";
@@ -14,7 +15,7 @@ export function recallAuthoringStatus(snapshot: RecallAuthoringSnapshot): string
 }
 
 export function renderRecallAuthoring(parent: HTMLElement, snapshot: RecallAuthoringSnapshot,
-  actions: { openEditor?:()=>void; configureOptions?: (options: Partial<RecallGenerationOptions>) => void; savePrompt?: (prompt?: string) => void; request: () => void; generate: () => void; cancel: () => void; configure: () => void }): void {
+  actions: { manual?:(path:string,line:string)=>void; openEditor?:()=>void; configureOptions?: (options: Partial<RecallGenerationOptions>) => void; savePrompt?: (prompt?: string) => void; request: () => void; generate: () => void; cancel: () => void; configure: () => void }): void {
   const busy = snapshot.state === "generating" || snapshot.state === "reviewing" || snapshot.state === "ingesting";
   const section = parent.createEl("section", { cls: "veynrel-health-home veynrel-recall-authoring",
     attr: { "aria-label": t("@recall.authoring.title"), "aria-busy": String(busy) } });
@@ -62,6 +63,32 @@ export function renderRecallAuthoring(parent: HTMLElement, snapshot: RecallAutho
     return;
   }
   section.createEl("p", { text: t("@recall.authoring.description"), cls: "veynrel-health-muted" });
+  if (actions.manual && snapshot.sourcePath && !busy) {
+    const l = localLabel, box = section.createEl("details",{cls:"veynrel-recall-draft"});
+    box.createEl("summary",{text:l("Добавить вручную без ИИ","Add manually without AI")});
+    const type = box.createEl("select",{attr:{"aria-label":l("Формат","Format")}});
+    for (const [value,text] of [["simple",l("Вопрос и ответ","Question and answer")],["typed",l("Ввод","Typed")],
+      ["cloze",l("Пропуск […]","Cloze […]")],["choice",l("Выбор","Multiple choice")],["practice",l("Объяснение","Explain")]])
+      type.createEl("option",{value,text});
+    const field = (name:string) => box.createEl("textarea",{placeholder:name,attr:{"aria-label":name,rows:"2",maxlength:"8000"}});
+    const q=field(l("Вопрос","Question")), a=field(l("Ответ или критерии. Варианты с новой строки.","Answer or rubric. One alternative per line."));
+    const choices=field(l("Все варианты, по одному в строке. Включите правильный ответ.","All options, one per line. Include the correct answer."));
+    const example=field(l("Пример после раскрытия","Example after reveal"));
+    const toggle=()=>{ choices.hidden=type.value!=="choice"; example.hidden=type.value==="simple"; };
+    type.onchange=toggle; toggle();
+    const status=box.createEl("p",{attr:{role:"status"}});
+    healthButton(box,l("Проверить вставку","Preview insertion"),()=>{
+      const rows=(s:string)=>s.split("\n").map(v=>v.trim()).filter(Boolean);
+      try {
+        const prompt=q.value.trim(), answers=rows(a.value);
+        if (!prompt || !answers.length || (type.value==="simple" && (answers.length!==1 || prompt.includes("::")))) throw Error();
+        const line=type.value==="simple" ? prompt+"::"+answers[0] : exerciseLine({
+          type:type.value as Exercise["type"],prompt,answers,options:type.value==="choice" ? rows(choices.value) : undefined,
+          example:example.value.trim()||undefined});
+        actions.manual!(snapshot.sourcePath!,line);
+      } catch { status.setText(l("Проверьте вопрос, варианты и правильный ответ.","Check the prompt, choices and correct answer.")); }
+    },"recall-manual");
+  }
   if (!snapshot.configured) {
     section.createEl("p", { text: t("@recall.authoring.unconfigured") });
     healthButton(section, t("@recall.authoring.configure"), actions.configure, "recall-authoring-configure");

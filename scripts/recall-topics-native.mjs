@@ -13,6 +13,13 @@ assert(root?.startsWith('/tmp/veynrel-recall-native-') && !root.includes('..') &
 for (const dir of [assets, stableAssets].filter(Boolean)) for (const name of ['main.js', 'manifest.json', 'styles.css']) assert(fs.statSync(`${dir}/${name}`).isFile());
 const vault = `${root}/vault`, pluginDir = `${vault}/.obsidian/plugins/ai-knowledge-hub`;
 fs.mkdirSync(pluginDir, { recursive: true }); fs.mkdirSync(`${root}/profile`);
+if (process.env.UX_THEME_DIR) {
+  const dir=vault+'/.obsidian/themes/Minimal';
+  fs.mkdirSync(dir,{recursive:true});
+  for (const f of ['theme.css','manifest.json'])fs.copyFileSync(process.env.UX_THEME_DIR+'/'+f,dir+'/'+f);
+  assert.equal(createHash('sha256').update(fs.readFileSync(dir+'/theme.css')).digest('hex'),'b63ef8a162529a06a945b51a4dacf73333b1d273660be26c86def455584996a8');
+  fs.writeFileSync(vault+'/.obsidian/appearance.json', JSON.stringify({cssTheme:'Minimal'}));
+}
 const originals = {
   'Study RU.md': '---\ntags: [flashcards/db/transactions]\n---\n# Транзакции\nАтомарность: транзакция выполняется целиком либо её изменения не сохраняются.  \nИзоляция ограничивает взаимное влияние параллельных транзакций.\n',
   'Study EN.md': '# Indexes\nAn index speeds up matching lookups but writes must update the index too.\n',
@@ -290,7 +297,7 @@ try {
   for(const choice of ['cancel','apply']){
     await ev("window.pendingDraft=author.generateForNote(md.file);void 0");
     await wait("!!document.querySelector('[data-recall-preview=apply]:enabled')");
-    await ev("{document.querySelector('[data-recall-include]').click();const field=document.querySelectorAll('.veynrel-recall-draft textarea')[3];field.value='Violet lantern';field.dispatchEvent(new Event('input',{bubbles:true}));}void 0");
+    await ev("{document.querySelector('[data-recall-include]').click();const field=document.querySelectorAll('.modal .veynrel-recall-draft textarea')[3];field.value='Violet lantern';field.dispatchEvent(new Event('input',{bubbles:true}));}void 0");
     await wait("!!document.querySelector('[data-recall-preview=apply]:enabled')");
     await shot('draft-'+choice);
     await ev(`document.querySelector('[data-recall-preview=${choice}]').click();pendingDraft`);
@@ -300,6 +307,58 @@ try {
   }
   report.checks.push('Quoted draft cancel preserves bytes, Apply saves only the edited selection with provenance');
   mode='normal';
+  const noTransport = requests.length;
+  await ev("window.manual=author.addManual('Pine.md','Local manual?::Local answer');void 0");
+  await wait("!!document.querySelector('[data-recall-preview=apply]:enabled')");
+  await ev("document.querySelector('[data-recall-preview=apply]').click();manual");
+  assert(fs.readFileSync(vault+'/Pine.md','utf8').includes('Local manual?::Local answer'));
+  const exercises = [
+    {type:'typed',prompt:'Colour?',answers:['Violet','Purple'],example:'Hidden-example'},
+    {type:'cloze',prompt:'The […] lantern',answers:['violet']},
+    {type:'choice',prompt:'Which lake?',answers:['Pine'],options:['Pine','Cedar']},
+    {type:'practice',prompt:'Explain a lake code',answers:['Rubric-'+ 'example '.repeat(120).trim()]}
+  ];
+  const sample = '## Flashcards\n'+exercises.map(x=>'@veynrel-card-v1 '+JSON.stringify(x)).join('\n')+'\n';
+  await ev("app.vault.create('Exercise.md',"+JSON.stringify(sample)+").then(()=>undefined)");
+  await pause(600); await ev("recall.refreshNote('Exercise.md')");
+  await openRecall();
+  await ev("recall.setScope({path:'Exercise.md'});void 0");
+  await pass('Manual Apply and versioned exercise ingestion work offline', "recall.library().length===4");
+  await ev("recall.startSession()");
+  await ev("for(const type of ['markdown','empty'])for(const leaf of app.workspace.getLeavesOfType(type))leaf.detach();app.workspace.leftSplit.collapse();app.workspace.rightSplit.collapse();void 0");
+  const types = new Set();
+  for (let i=0;i<4;i++) {
+    await wait("!!document.querySelector('[data-health-action=recall-reveal]')");
+    const type = await ev("recall.getSnapshot().session.card.exercise.type");
+    types.add(type);
+    await pass(type+' answer absent until explicit reveal', "(()=>{const s=recall.getSnapshot().session.card;return !('answer' in s)&&!('matched' in s.exercise)&&!('example' in s.exercise)&& !/Hidden-example|Rubric-|@veynrel-card-v1/.test(document.querySelector('.veynrel-recall-review').outerHTML)})()");
+    if(type==='choice') await ev("document.querySelector('.veynrel-recall-review input[type=radio]').click();void 0");
+    else await ev("{const f=document.querySelector('.veynrel-recall-review textarea');f.value=' Purple ';f.dispatchEvent(new Event('input'))}void 0");
+    await click('recall-reveal');
+    if(type==='typed') await pass('Explicit alternate answer is accepted', 'recall.getSnapshot().session.card.exercise.matched===true');
+    if(type==='practice'){
+      await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:900,deviceScaleFactor:1,mobile:false});
+      await pause(300);
+      await pass('Long rubric wraps in a narrow review', "(()=>{const e=document.querySelector('.veynrel-recall-answer');return e.textContent.includes('Rubric-')&&e.scrollWidth<=e.clientWidth+1&&recall.getSnapshot().session.card.exercise.matched===undefined})()");
+      await shot('practice-390');
+      await cdp('Emulation.clearDeviceMetricsOverride');
+    }
+    await click('recall-good');await wait('!recall.getSnapshot().reviewSaving');
+  }
+  assert.equal(types.size,4);
+  await ev('recall.endSession();void 0');
+  await ev("document.querySelector('[data-recall-panel=library]').open=true;void 0");
+  await click('recall-library');
+  await pass('Library filters to four exercises', "!!document.querySelector('[data-health-action=recall-inspect]')");
+  await ev("document.querySelector('[data-health-action=recall-library]').closest('details').open=false;void 0");
+  const openExam = () => ev("document.querySelector('[data-recall-panel=exam]').open=true;void 0");
+  await openExam(); await click('exam-start'); await wait("!!document.querySelector('[data-health-action=exam-check]')");
+  const examRaw = fs.readFileSync(pluginDir+'/recall/cards.json','utf8');
+  await ev("{const f=document.querySelector('[data-health-action=exam-check]').closest('details').querySelector('select,textarea');f.value=f.options?f.options[1].value:'Sample attempt'}void 0");
+  await click('exam-check');await click('exam-next');await wait("!!document.querySelector('[data-health-action=exam-check]')");
+  await pass('Exam saves fixed IDs and progress without answer text', "(()=>{const e=app.loadLocalStorage('ai-knowledge-hub:exam-v1');return e.index===1 && e.ids.length===4 && !JSON.stringify(e).includes('Sample attempt')})()");
+  await shot('exam-progress');
+  assert.equal(requests.length,noTransport);
   // Persist the override through an actual plugin reload; no inference is made by these checks.
   await ev("author.savePrompt('CUSTOM RECALL INSTRUCTION')");
   await ev("app.plugins.disablePlugin('ai-knowledge-hub')"); await ev("app.plugins.enablePlugin('ai-knowledge-hub')");
@@ -317,13 +376,19 @@ try {
   await pass('Full Obsidian process restart preserves vocabulary history and prompt', "plugin.settings.recallPrompt==='CUSTOM RECALL INSTRUCTION'");
   assert.deepEqual(await ev("recall.service.listCards({path:'Reused Words.md'}).map(c=>[c.id,c.schedule])"), JSON.parse(fs.readFileSync(`${root}/reused-word-history.json`)));
   await pass('Reused-path dictionary history survives full process restart independently', "recall.service.listCards({path:'Reused Words.md',state:'active'}).length===4");
-  await openRecall(); await ev("recall.setScope({kind:'vocabulary',tag:'flashcards/languages/en'});void 0");
+  await openRecall();
+  await ev("recall.setScope({path:'Exercise.md'});void 0");
+  await openExam(); await click('exam-resume'); await wait("!!document.querySelector('[data-health-action=exam-check]')");
+  await pass('Exam resumes after process restart on the second prompt', "document.querySelector('[data-health-action=exam-check]').closest('details').textContent.includes('2/4')");
+  assert.equal(fs.readFileSync(pluginDir+'/recall/cards.json','utf8'),examRaw);
+  await ev("recall.setScope({kind:'vocabulary',tag:'flashcards/languages/en'});void 0");
   await ev("for(const type of ['markdown','empty'])for(const leaf of app.workspace.getLeavesOfType(type))leaf.detach();app.workspace.leftSplit.collapse();app.workspace.rightSplit.collapse();void 0");
+  if (process.env.UX_THEME_DIR) await pass('Minimal 9.1.4 loaded', "app.customCss.theme==='Minimal'");
   for (const language of ['en', 'ru']) {
     await ev("app.setting.open();app.setting.openTabById('ai-knowledge-hub');void 0");
     await ev(`{const s=[...app.setting.modalEl.querySelectorAll('select')].find(e=>[...e.options].some(o=>o.value==='ru'));s.value='${language}';s.dispatchEvent(new Event('change'));}void 0`);
     await ev('plugin.settingsSave'); await ev('app.setting.close();void 0'); await openRecall();
-    for (const theme of ['light', 'dark']) for (const width of [320, 390, 1280]) {
+    for (const theme of ['light', 'dark']) for (const width of [320, 390, 768, 1280]) {
       await cdp('Emulation.setDeviceMetricsOverride', { width, height: 950, deviceScaleFactor: 1, mobile: false });
       await ev(`app.changeTheme('${theme === 'light' ? 'moonstone' : 'obsidian'}');void 0`); await pause(300);
       await pass(`${language}/${theme}/${width}: localized Recall without horizontal overflow`, `(()=>{const e=document.querySelector('.veynrel-recall');return e && !e.textContent.includes('@recall.') && e.scrollWidth<=e.clientWidth+1 && document.body.classList.contains('theme-${theme}')})()`);

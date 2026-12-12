@@ -1,10 +1,10 @@
-import { editRecallInsertion } from "./recallInsertPreview";
+import { editRecallInsertion, reviewRecallInsertion } from "./recallInsertPreview";
 import { protectedMarkdownContent } from "./utils/protectedMarkdown";
 import { t } from "./i18n";
 import { registryFor, instructionPath, type PromptTicket } from "./instructions/registry";
 import { sourceLabel, systemWith } from "./instructions/catalog";
 import { insertRecallInEditor } from "./recallEditor";
-import { DEFAULT_GENERATION_OPTIONS, MAX_FLASHCARD_INPUT_LENGTH, RecallGenerationError, generateRecall as generateCards } from "./recall/authoring";
+import { manualInsertion, DEFAULT_GENERATION_OPTIONS, MAX_FLASHCARD_INPUT_LENGTH, RecallGenerationError, generateRecall as generateCards } from "./recall/authoring";
 import type { RecallGenerationOptions } from "./recall/authoring";
 import { isStudyTag } from "./recall/domain/topics";
 import { MarkdownView, TFile } from "obsidian";
@@ -117,6 +117,12 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
     this.captured = source; this.prepareGeneration();
   }
 
+  async addManual(path: string, line: string): Promise<void> {
+    const file = this.captured?.file ?? this.currentNote();
+    if (!file || file.path !== path || this.confirmation || this.busy) return;
+    await this.generateForNote(file, this.captured?.view, undefined, this.captured, undefined, line);
+  }
+
   requestGeneration(): void { this.captured = undefined; this.prepareGeneration(); }
 
   private prepareGeneration(): void {
@@ -163,11 +169,11 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
   }
 
   /** Existing command/context actions already express generation intent. They share this exact write/ingest path. */
-  async generateForNote(file: TFile, capturedView?: MarkdownView, promptOverride?: string, handoff?: RecallSourceHandoff, ticket=registryFor(this.app)?.ticket("recall")): Promise<RecallAuthoringResult | undefined> {
+  async generateForNote(file: TFile, capturedView?: MarkdownView, promptOverride?: string, handoff?: RecallSourceHandoff, ticket=registryFor(this.app)?.ticket("recall"), manual?: string): Promise<RecallAuthoringResult | undefined> {
     if (this.disposed || this.busy) return;
     this.confirmation = undefined;
     this.operationPath = file.path;
-    if (!this.configured()) return this.finish({ status: "error", reason: "unconfigured" });
+    if (manual === undefined && !this.configured()) return this.finish({ status: "error", reason: "unconfigured" });
     const path = file.path;
     if (this.optionsPath !== path) { this.options = { ...DEFAULT_GENERATION_OPTIONS }; this.optionsPath = path; }
     if (this.resolve(path) !== file || !Number.isSafeInteger(file.stat.size) || file.stat.size < 0 || file.stat.size > MAX_NOTE_LENGTH) {
@@ -185,7 +191,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
     const options = { ...this.options, ...(selection ? { selection } : {}) };
     this.state = "generating"; this.result = undefined; this.operationPath = path; this.notify();
     try {
-      if (ticket) {
+      if (ticket && manual === undefined) {
         const text = await ticket.resolve();
         prompt = ticket.legacyRecall ? text : systemWith("recall", t("@flashcards_prompt"), text);
         ticket.assert();
@@ -205,7 +211,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
     if (handoff && !handoff.current()) return this.finish({ status: "error", reason: "conflict" });
     let generated: { newContent: string; cardCount: number; drafts?: import("./recall/authoring").RecallDraft[] };
     try {
-      generated = await this.build(content, settings, options, prompt); }
+      generated = manual === undefined ? await this.build(content, settings, options, prompt) : await manualInsertion(path,content,manual); }
     catch (error) { return this.finish({ status: "error", reason: error instanceof RecallGenerationError ? error.reason : "generation-failed" }); }
     if (this.disposed) return this.finish({ status: "error", reason: "source-unavailable" });
     let editorInserted = false;
@@ -223,7 +229,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
       this.state = "reviewing"; this.notify();
       let approved: boolean;
       try {
-        const reviewed = await this.review(this.app, path, content, generated.newContent, this.preview.signal, generated.drafts, options.tag);
+        const reviewed = manual !== undefined ? await reviewRecallInsertion(this.app,path,content,generated.newContent,this.preview.signal) : await this.review(this.app, path, content, generated.newContent, this.preview.signal, generated.drafts, options.tag);
         approved = !!reviewed;
         if (typeof reviewed === "object") generated = reviewed;
       } finally {
