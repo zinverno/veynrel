@@ -1,5 +1,5 @@
 import type { RecallGenerationOptions } from "../../recall/authoring";
-import { t } from "../../i18n";
+import { localLabel, t } from "../../i18n";
 import type { RecallAuthoringSnapshot } from "../../recall/product/recallAuthoringPort";
 import { healthButton } from "./renderHealthHome";
 
@@ -25,12 +25,12 @@ export function renderRecallAuthoring(parent: HTMLElement, snapshot: RecallAutho
     if(snapshot.instructionSource) section.createEl("p",{text:snapshot.instructionSource});
     if (snapshot.options && actions.configureOptions) {
       const options = snapshot.options, form = section.createDiv({ cls: "veynrel-recall-filters" });
-      const field = (key: "count" | "tag" | "goal", label: string, choices?: [string, string][]) => {
+      const field = (key: "count" | "tag" | "goal" | "language", label: string, choices?: [string, string][]) => {
         const container = form.createEl("label", { text: t(label) });
         const input = choices ? container.createEl("select") : container.createEl("input", { type: "text" });
         input.setAttribute("aria-label", t(label)); input.setAttribute("data-recall-option", key);
         if (choices) for (const [value, text] of choices) input.createEl("option", { value, text });
-        input.value = String(options[key]);
+        input.value = String(options[key] ?? "");
         input.addEventListener("change", () => actions.configureOptions?.({ [key]: key === "count" ? Number(input.value) : input.value.replace(/^#/u, "") }));
         return input;
       };
@@ -39,6 +39,7 @@ export function renderRecallAuthoring(parent: HTMLElement, snapshot: RecallAutho
       const list = form.createEl("datalist"); list.id = `recall-tags-${++recallTagListId}`; tag.setAttribute("list", list.id);
       for (const value of snapshot.tags ?? []) list.createEl("option", { value });
       field("goal", "@recall.topics.goal", [["", t("@recall.topics.default")], ["remember", t("@recall.topics.remember")], ["explain", t("@recall.topics.explain")], ["apply", t("@recall.topics.apply")]]);
+      field("language", localLabel("Язык карточек", "Card language"), [["", localLabel("Как в заметке", "Same as note")], ["ru", "Русский"], ["en", "English"]]);
       if (snapshot.selectionLength) section.createEl("p", { text: t("@recall.topics.selection", { n: snapshot.selectionLength }) });
       const details = section.createEl("details"); details.createEl("summary", { text: t("@recall.topics.instructions") });
       const extra = details.createEl("textarea", { attr: { "aria-label": t("@recall.topics.extra"), maxlength: "4000" } });

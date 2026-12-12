@@ -1,0 +1,72 @@
+{
+  "panel": "R16 REC-Q / REC-A synthetic holdout v1",
+  "status": "FROZEN_PRE_USE",
+  "utc": "2026-12-12T15:09:36.814771+00:00",
+  "provenance": {
+    "author": "Separate AI agent assigned only to holdout authorship and review. No involvement in product development, optimization or candidate evaluation. Authored new synthetic notes and pairs in both languages. Development examples accessed for schema and comparison only.",
+    "reviewers": 1,
+    "human_review": false,
+    "second_review": false,
+    "agreement": null,
+    "adjudication": null,
+    "candidate_runs_by_author": 0,
+    "external_provider_calls_by_author": 0,
+    "spend_rub": 0
+  },
+  "population": {
+    "sources": 96,
+    "domains": 12,
+    "languages": {
+      "ru": {
+        "sufficient": 36,
+        "insufficient": 12
+      },
+      "en": {
+        "sufficient": 36,
+        "insufficient": 12
+      }
+    },
+    "atoms": 216,
+    "pairs": 120,
+    "pairs_per_class": 30,
+    "pair_classes": 4,
+    "pairs_by_language": {
+      "ru": 48,
+      "en": 48,
+      "mixed": 24
+    },
+    "literal_duplicates": 6,
+    "long_sources_ge_5000_characters": 4
+  },
+  "validation": {
+    "method": "Local assert-based reread of the serialized files before freeze. NFKC, casefold and alphanumeric normalization for exact content overlap checks. Eight-token overlap uses normalized word tokens.",
+    "structure_counts_keys_utf16_roundtrip_and_unique_evidence": "PASS",
+    "stratification_unique_sources_pairs_opaque_ids": "PASS",
+    "author_tag_coverage_both_languages": "PASS",
+    "development_normalized_title_source_atom_card_pair_matches": 0,
+    "development_shared_eight_token_source_sequences": 0,
+    "new_assignment_order": "Cryptographic random shuffle and independent opaque UUIDv4 identifiers. Participant arms not assigned."
+  },
+  "limitations": [
+    "Synthetic text-scoped claims only. No human or second reviewer and no independent inter-rater agreement.",
+    "Mechanical validation cannot establish semantic correctness or rule out every paraphrase. Language independence and intended challenge coverage are author judgements. Long cases use tabular filler.",
+    "Local read-only files and hashes are tamper-evident with a separate receipt. No OS identity isolation against other processes under the same UID.",
+    "No claim about earlier activity outside this assignment. No candidate tested here. Blind participant mapping and presentation order remain run-specific. New candidates require fresh holdouts."
+  ],
+  "kit_sha256": {
+    "benchmark/PROTOCOL.md": "0a5f1621ec028f95a10922a93910e10b17757346d67e7c63020feb2efbb09f2f",
+    "specs/R16-audit.md": "49ce10200691de09e8f52cbdae8ab89155ec928f1b883cbd19907a08095e755f",
+    "fixtures/README.md": "7bcfb563093abc5fbd36fa5323a1cd9986f781d4561f4ef79d784cee3e707b72",
+    "fixtures/development-inputs.jsonl": "ef35b84d052dcd72c1ffa004c54d916fefa24d61afc3b6895094e28183fe95dd",
+    "fixtures/pair-inputs.jsonl": "c17be56bd14bad97f549921b4bf946c01a9beb5cd29b4ccd6f8c0b5a6a702630",
+    "fixtures/development-gold.jsonl": "d698acab5f3fbb0ee5bbf1300f3b4839002d2ce695052783e127f67f1ab5b718"
+  },
+  "sha256": {
+    "inputs/pairs.jsonl": "a39d131f567cfe373a3f6c79ab321b08d55c39cff8053884bce245d6a022441c",
+    "inputs/sources.jsonl": "5923ffc2216ce5a36b4fac35147f1109c0dcbddba451b4c47061d195fc8b9628",
+    "reviewer/pair-gold.jsonl": "8596100627d753f654e8a2594adb95e2b51f34ea08535350a427f958c8e38d47",
+    "reviewer/rubric.md": "086aa6064ddc9d56f09db50fbe38b5d90f5aab03bb3b9d08b06b06f261c4dc86",
+    "reviewer/source-gold.jsonl": "50e33c0a7b7e4707fe7323c7ee4eb7d7865fe91a7d7bcbd3b1c1e058976467d9",
+    "reviewer/strata.jsonl": "2f1923052e14996696b2ba38977abc75acd7efaace9703932dbe3b36dfa89058"
+  }
+}

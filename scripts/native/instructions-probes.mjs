@@ -334,6 +334,9 @@ export async function runProbes({
     "window.author=plugin.recallAuthoring;author.requestGeneration();void 0",
   );
   await ev("window.generatingCards=author.generate();void 0");
+  await wait("!!document.querySelector('[data-recall-preview=apply]')");
+  await ev("document.querySelectorAll('[data-recall-include]:not(:checked)').forEach(e=>e.click());void 0");
+  await wait("!!document.querySelector('[data-recall-preview=apply]:enabled')");
   await click("[data-recall-preview=apply]");
   await ev("generatingCards");
   receipt("recall");
@@ -344,6 +347,9 @@ export async function runProbes({
   await exec(
     "await reg.create(reg.ticket('recall',false),'R08 Instructions','R08 Instructions/Recall.md','R08_PROBE_recall-file R08_RECALL_VALID_23');window.recallTarget=await app.vault.create('Recall probe.md','Two synthetic facts about learning and memory.');await scratchLeaf.openFile(recallTarget,{state:{mode:'source'}});window.ed=scratchLeaf.view.editor;app.workspace.setActiveLeaf(scratchLeaf,{focus:true});ed.focus();ed.setSelection({line:0,ch:0},{line:0,ch:19});author.requestGeneration();window.generatingCards=author.generate();",
   );
+  await wait("!!document.querySelector('[data-recall-preview=apply]')");
+  await ev("document.querySelectorAll('[data-recall-include]:not(:checked)').forEach(e=>e.click());void 0");
+  await wait("!!document.querySelector('[data-recall-preview=apply]:enabled')");
   await click("[data-recall-preview=apply]");
   await ev("generatingCards");
   receipt("recall-file");

@@ -35,6 +35,8 @@ export interface RecallProductSnapshot {
 
 /** The workspace consumes product state/actions, never storage, parsing or scheduler internals. */
 export interface RecallProductPort {
+  library?(): import("../domain/card").RecallCard[];
+  inspect?(path: string, idea: string, signal: AbortSignal): Promise<import("../quality").Finding[]>;
   initialize(): Promise<void>;
   getSnapshot(): RecallProductSnapshot;
   containsCards?(path: string, ids: readonly string[]): Promise<boolean>;
