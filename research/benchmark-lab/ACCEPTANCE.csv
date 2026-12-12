@@ -39,7 +39,7 @@ R18-06,R18,Rating undo,"Только корректный inverse, поздня�
 R18-07,R18,No fabricated past,История до migration помечена неизвестной,data receipt,PASS,"Verified event chain, latest inverse, preview-only JSON import, configurable future grades",recall/store/memory.test.ts
 R18-08,R18,Export/import,"Validated roundtrip, no hidden overwrite",fixtures/hashes,PASS,"Verified event chain, latest inverse, preview-only JSON import, configurable future grades",recall/store/memory.test.ts
 R18-09,R18,Config policy,"Retention/steps/caps validated, default unchanged",parity and settings,PASS,"Verified event chain, latest inverse, preview-only JSON import, configurable future grades",recall/store/memory.test.ts
-R18-10,R18,Workload limit,Daily/new caps and session time not modifying dueAt,queue oracle,NOT_RUN,,
+R18-10,R18,Workload limit,Daily/new caps and session time not modifying dueAt,queue oracle,PASS,"Same first card as sorted queue, cap and suspension with independent due dates. Session limit counts grades, no wall timer",recall/services/recallService.test.ts
 R18-11,R18,Reschedule,"Preview/explicit confirmation, no silent mass shift",native,NOT_RUN,"No mass rescheduling, no workload simulator or full scale evidence",research/benchmark-lab/runs/R18/NOTES.md
 R18-12,R18,Optimization,"Local opt-in, insufficient-data fallback",optimizer tests,BLOCKED,"Default retained, no fitted weights or licensed real prediction run",research/benchmark-lab/runs/R18/NOTES.md
 R18-13,R18,Temporal split,"No future leakage, frozen params/test, real licensed logs",manifest,BLOCKED,"Default retained, no fitted weights or licensed real prediction run",research/benchmark-lab/runs/R18/NOTES.md
@@ -47,7 +47,7 @@ R18-14,R18,Prediction quality,Candidate wins vs own default on held-out or keep 
 R18-15,R18,Forecast,Observed due and scenario forecasts separated,oracle,NOT_RUN,"No mass rescheduling, no workload simulator or full scale evidence",research/benchmark-lab/runs/R18/NOTES.md
 R18-16,R18,Leech control,"Real lapses, suspend/retire separate",native,NOT_RUN,,
 R18-17,R18,Time boundaries,UTC/DST/clock/invalid grades tested,oracle traces,PASS,"6 py-fsrs traces including nonmonotone time and DST duration, default unchanged",research/benchmark-lab/parity.test.ts
-R18-18,R18,Storage limits,Bounded reads/writes; 10k includes retired/directions,perf logs,NOT_RUN,"No mass rescheduling, no workload simulator or full scale evidence",research/benchmark-lab/runs/R18/NOTES.md
+R18-18,R18,Storage limits,Bounded reads/writes; 10k includes retired/directions,perf logs,BLOCKED,10k active cards passed admission. Long journals near event and size caps have no full scale run,research/benchmark-lab/runs/R21/perf-v2.json
 R19-01,R19,One Recall,Existing entry points/accepted wheel retained,native screenshots,PASS,"Native exercise checks, manual Apply, process restart, unchanged cards.json after exam and long answer in a single pane",research/benchmark-lab/runs/R19/r19f.json
 R19-02,R19,Today,"Due/new/total/cap distinguishable, offline path",native no key,PASS,"Native exercise checks, manual Apply, process restart, unchanged cards.json after exam and long answer in a single pane",research/benchmark-lab/runs/R19/r19f.json
 R19-03,R19,Library,"Search/filter/edit/source, pagination",native,PASS,"20 rows per page with topic and state filters. Edit via the source note. Native library opened, not every filter exercised",health/ui/renderRecallLibrary.ts
@@ -81,19 +81,19 @@ R21-03,R21,Scheduler,Parity and predictive performance distinct,reference logs,B
 R21-04,R21,Organization,"Correct safe Apply/all, coverage and wrong links",common panel,BLOCKED,"No fresh matched live or historical personal logs. Prior panels separately recalculated, no current quality or price rank",research/benchmark-lab/runs/R21/LEADERBOARD.md
 R21-05,R21,Retrieval,"Same pool rerank vs full retrieval, negatives",nDCG/MRR/Recall,BLOCKED,"No fresh matched live or historical personal logs. Prior panels separately recalculated, no current quality or price rank",research/benchmark-lab/runs/R21/LEADERBOARD.md
 R21-06,R21,Health,Supported-class precision/recall/F1 and scope,oracle,BLOCKED,"No fresh matched live or historical personal logs. Prior panels separately recalculated, no current quality or price rank",research/benchmark-lab/runs/R21/LEADERBOARD.md
-R21-07,R21,Performance,"Cold/warm rotated 1k/5k/10k, no >20% critical regression",raw timings,FAIL,7 medians over threshold before optimization. Final matched series tracked separately,research/benchmark-lab/runs/R21/perf-v1.json
+R21-07,R21,Performance,"Cold/warm rotated 1k/5k/10k, no >20% critical regression",raw timings,FAIL,After optimization 30 more valid trials. 10k first grade and filter medians over threshold,research/benchmark-lab/runs/R21/perf-v2.json
 R21-08,R21,Economics,"Confirmed spend/useful result, reserve separate",ledger,BLOCKED,"No fresh matched live or historical personal logs. Prior panels separately recalculated, no current quality or price rank",research/benchmark-lab/runs/R21/LEADERBOARD.md
 R21-09,R21,Safety regressions,"P0=0, protected data, MOC, consent, no repeat",hashes/traces,NOT_RUN,,
 R21-10,R21,Holdout integrity,"No tuning on test, failed panels retained",freeze checks,PASS,"One 120-pair locked assessment, two fixed arms. No further tuning on this set and no global leaderboard",research/benchmark-lab/runs/R21/FREEZE.md
 R21-11,R21,Rank claims,Highest observed vs established superiority distinguished,report,PASS,"One 120-pair locked assessment, two fixed arms. No further tuning on this set and no global leaderboard",research/benchmark-lab/runs/R21/FREEZE.md
 R22-01,R22,Candidate pinned,Exact install assets and integrated HEAD,build receipt,NOT_RUN,,
-R22-02,R22,Existing data preserved,"2.5.0 and #172 upgrade, legacy migration",native hashes,NOT_RUN,,
+R22-02,R22,Existing data preserved,"2.5.0 and #172 upgrade, legacy migration",native hashes,PASS,"2.5.0 and adjacent upgrade-redesign.json. v4 to v5 then inverse, restart and full rollback. Legacy v1-v3 unit coverage",research/benchmark-lab/runs/R22/upgrade-stable.json
 R22-03,R22,Regression suite,Vitest/TS/lint/build/mutation/CI,CI receipts,NOT_RUN,,
 R22-04,R22,Security and supply chain,No secret or private data; license/audit limitations visible,scan reports,NOT_RUN,,
-R22-05,R22,No scope creep,No Studio/demo/hidden requests in this scope,runtime audit,NOT_RUN,,
-R22-06,R22,Documentation,"RU/EN guides, version accurate, #171 wording tracked",docs review,NOT_RUN,,
-R22-07,R22,Owner review,"22 scenarios with owner decision, no invented ratings",owner checklist,NOT_RUN,,
-R22-08,R22,Human study honesty,7/30-day outcomes only after actual observation,protocol/results or NOT_RUN,NOT_RUN,,
+R22-05,R22,No scope creep,No Studio/demo/hidden requests in this scope,runtime audit,PASS,Retained settings and indexes with zero fixture requests and no new Studio runtime,research/benchmark-lab/runs/R22/upgrade-redesign.json
+R22-06,R22,Documentation,"RU/EN guides, version accurate, #171 wording tracked",docs review,PASS,"English and Russian guides plus README. #171 separate, merge-tree from integration no conflicts",docs/wiki/Recall.md
+R22-07,R22,Owner review,"22 scenarios with owner decision, no invented ratings",owner checklist,BLOCKED,All 22 ratings blank. UX and release approval outstanding,review/OWNER_REVIEW.md
+R22-08,R22,Human study honesty,7/30-day outcomes only after actual observation,protocol/results or NOT_RUN,NOT_RUN,No participant enrollment or observed days 7 and 30,review/HUMAN_STUDY.md
 R22-09,R22,Release matrix,"Open FAIL/BLOCKED kept, no P0 waiver",matrix,NOT_RUN,,
 R22-10,R22,ZIP and checksum,"Exactly accepted runtime, SHA-256, native proof",zip/CI,NOT_RUN,,
-R22-11,R22,Publication gate,"Version/tag/merge/release only explicit GO, provenance",release checklist,NOT_RUN,,
+R22-11,R22,Publication gate,"Version/tag/merge/release only explicit GO, provenance",release checklist,BLOCKED,"Review only. 2.5.0 metadata. No final owner GO, auto-merge, tag or release",review/RELEASE_NOTES.md

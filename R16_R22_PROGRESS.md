@@ -43,3 +43,7 @@ All 30 [initial isolated trials](research/benchmark-lab/runs/R21/perf-v1.json) c
 ## R22a · upgrade and review harness
 
 [English](docs/wiki/Recall.md) and [Russian](docs/wiki/Recall-ru.md) guides, [draft notes](review/RELEASE_NOTES.md), [22 untouched owner scenarios](review/OWNER_REVIEW.md) and [future memory study](review/HUMAN_STUDY.md). Add current v4 upgrade, exact inverse, rollback and opt-in private-display recording to the isolated harness while retaining 2.3.1 coverage. #171 still draft, auto-merge off. Main still 3d63d9f. No production dependencies, npm audit --omit=dev zero, full audit 24 dev findings including critical cross-spawn. Versions, lock and license unchanged. Native candidate checks pending.
+
+## R22b · protected upgrades and performance decision
+
+At source 4036dc8, [public release](research/benchmark-lab/runs/R22/upgrade-stable.json) and [accepted redesign](research/benchmark-lab/runs/R22/upgrade-redesign.json) each passed five Obsidian process launches in isolated profiles, no simulated transport calls, matching protected-file hashes, verified reviewed and retired identities, inverse and full rollback. [Second performance series](research/benchmark-lab/runs/R21/perf-v2.json) completed 30/30. First grade and filtering at 10k remain above the preset limit. NO_GO for performance. No unapproved compromise to readback or backup protection.
