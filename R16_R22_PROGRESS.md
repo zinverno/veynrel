@@ -31,3 +31,7 @@ Scale collection uses 10 synthetic source files and 1k/5k/10k active cards. Five
 ## R20b · reproducible stored controls
 
 [CLI and data policy](research/benchmark-lab/README.md), [pinned result](research/benchmark-lab/runs/R20/replay/metrics.json), [separate proposed cost](research/benchmark-lab/LIVE_ESTIMATE.md). 10 native load paths and 7 review paths observed. Three reviews NOT_RUN. One material gives no comparative quality inference. CI command verified locally with 11 tests. Blinding tooling tested, actual independent product ballots unavailable. 0 ₽ new spend. GO for offline regressions only.
+
+## R21a · development and pre-test freeze
+
+All 30 [initial isolated trials](research/benchmark-lab/runs/R21/perf-v1.json) complete. Seven median regressions exceed 20%, including first grade and queue at all three sizes. Changes target the measured paths. Avoid cloning whole event arrays for queue selection, full sorting for one item, reparsing a validated previous snapshot or rebuilding facets on a single grade. Preserve canonical storage, readback and rollback. Only explicit source comparison may borrow an existing compatible local semantic snapshot. Source proximity remains a lead. TypeScript and 811 focused tests pass. [Historical reanalysis](research/benchmark-lab/runs/R21/history.json) separates correct routes from unchanged content. [Locked REC-A](research/benchmark-lab/runs/R21/FREEZE.md) before the one-shot private test.

@@ -1017,6 +1017,19 @@ export class ObsidianSemanticController {
     };
   }
 
+  /** Explicit comparison of indexed sources. Never initialize, embed, search text or rerank. */
+  async recallSources(path:string, allowed:ReadonlySet<string>, signal:AbortSignal) {
+    const snapshot = this.classificationContext(), slot = this.runtimeSlot;
+    if (!snapshot || !slot || !allowed.has(path)) throw Error("Unavailable");
+    return this.barrier.withShared(async () => {
+      if (!snapshot.current() || signal.aborted) throw Error("Stale");
+      const candidates = await slot.runtime.findSimilarNotes(path, { limit:8, matchesPerDocument:1, allowed:p=>allowed.has(p) });
+      if (!snapshot.current() || signal.aborted) throw Error("Stale");
+      return candidates.filter(c=>c.path!==path && allowed.has(c.path) && Number.isFinite(c.score))
+        .map(({path,score})=>({path,score}));
+    });
+  }
+
   async findSimilarNotes(
     sourcePath: string,
   ): Promise<SemanticDocumentSimilarity[]> {

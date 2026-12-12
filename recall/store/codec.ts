@@ -61,10 +61,18 @@ function migrateV1(value: Record<string, unknown>): ReturnType<typeof decodeReca
   return { status: "loaded", data: { version: RECALL_SCHEMA_VERSION, updatedAt: value.updatedAt, cards } };
 }
 
+// V5 is compact. Sort recursively before stringify so the native encoder can use its fast path.
+function canonical(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (!isRecord(value)) return value;
+  const result: Record<string,unknown> = {};
+  for (const key of Object.keys(value).sort()) result[key] = canonical(value[key]);
+  return result;
+}
+
 export function serializeRecall(snapshot: RecallCardsSnapshot): string {
   if (!isRecallSnapshot(snapshot)) throw new Error("Invalid Recall snapshot.");
-  const raw = JSON.stringify(snapshot, (_key, item: unknown) => isRecord(item)
-    ? Object.fromEntries(Object.keys(item).sort().map((key) => [key, item[key]])) : item, 2) + "\n";
+  const raw = JSON.stringify(canonical(snapshot), null, snapshot.version === 5 ? undefined : 2) + "\n";
   if (raw.length > MAX_RECALL_STORAGE_LENGTH) throw new Error("Recall storage limit exceeded.");
   return raw;
 }

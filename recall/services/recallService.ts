@@ -1,4 +1,4 @@
-import { remaining, type Memory } from "../store/memory";
+import { type Memory } from "../store/memory";
 import { inspectEvidence } from "../quality";
 import { createRecallCandidate } from "../domain/identity";
 import { matchesRecallScope } from "../domain/topics";
@@ -126,11 +126,19 @@ export class RecallService {
   listDue(at: number, limit = MAX_RECALL_CARDS, scope: RecallScope = {}) {
     this.validateQueryTime(at);
     if (!Number.isSafeInteger(limit) || limit < 0 || limit > MAX_RECALL_CARDS) throw new Error("Invalid Recall queue limit.");
-    const memory = this.store.memory(), suspended = new Set(memory.suspended);
-    const quota = remaining(memory, at);
-    return this.activeCards().filter((card) => !suspended.has(card.id) && matchesRecallScope(card, scope) && card.schedule.dueAt <= at)
-      .sort((a, b) => a.schedule.dueAt - b.schedule.dueAt || compareStrings(a.id, b.id))
-      .filter(card => (card.schedule.reviewCount ? quota.reviews-- : quota.fresh--) > 0).slice(0, limit).map(copyRecallCard);
+    if (!limit) return [];
+    const quota = this.store.availability(at);
+    const candidates = this.activeCards();
+    const eligible = (card: typeof candidates[number]) => card.schedule.dueAt <= at && matchesRecallScope(card,scope) &&
+      !quota.suspended.has(card.id) && (card.schedule.reviewCount ? quota.reviews : quota.fresh) > 0;
+    // The active cache is already in ID order, the tie-break for identical due dates.
+    if (limit === 1) {
+      let next: typeof candidates[number] | undefined;
+      for (const card of candidates) if ((!next || card.schedule.dueAt < next.schedule.dueAt) && eligible(card)) next = card;
+      return next ? [copyRecallCard(next)] : [];
+    }
+    return candidates.filter(eligible).sort((a,b) => a.schedule.dueAt-b.schedule.dueAt || compareStrings(a.id,b.id))
+      .filter(card => (card.schedule.reviewCount ? quota.reviews-- : quota.fresh--) > 0).slice(0,limit).map(copyRecallCard);
   }
 
   previewCard(id: string, at: number) {
@@ -139,7 +147,19 @@ export class RecallService {
     return previewRatings(card.schedule, at, this.store.policy());
   }
 
-  reviewCard(id: string, rating: RecallRating, reviewedAt: number, beforeCommit?: () => Promise<void>) { return this.store.reviewCard(id, rating, reviewedAt, { beforeCommit }); }
+  async reviewCard(id: string, rating: RecallRating, reviewedAt: number, beforeCommit?: () => Promise<void>) {
+    const revision = this.cachedRevision;
+    const outcome = await this.store.reviewCard(id, rating, reviewedAt, { beforeCommit });
+    // Only a sole schedule change can reuse topic facets and cached identity order.
+    if (revision === this.cachedRevision && this.store.getRevision() === revision + 1) {
+      const index = this.active.findIndex(c=>c.id===id);
+      if (index >= 0) {
+        this.active[index] = this.store.getCard(id)!;
+        this.cachedRevision++;
+      }
+    }
+    return outcome;
+  }
 
   getRetrievability(id: string, at: number) { return getRetrievability(this.requireCard(id).schedule, at); }
 
