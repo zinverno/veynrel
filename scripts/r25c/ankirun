@@ -1,0 +1,3 @@
+#!/bin/bash
+set -euC
+"$BASE/offline" python3 -I -B scripts/r25c/anki.py >"$BASE/runs/anki.log" 2>&1

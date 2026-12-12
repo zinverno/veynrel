@@ -1,0 +1,89 @@
+{
+  "jobs": [
+    [
+      "REC-S",
+      "stable"
+    ],
+    [
+      "REC-S",
+      "flashcard-studio"
+    ],
+    [
+      "REC-S",
+      "obsidian-spaced-repetition"
+    ],
+    [
+      "REC-S",
+      "decks"
+    ],
+    [
+      "REC-S",
+      "candidate"
+    ],
+    [
+      "REC-S",
+      "true-recall"
+    ],
+    [
+      "REC-S",
+      "ai-flashcard-generator"
+    ],
+    [
+      "REC-S",
+      "spaced-repetition-ai"
+    ],
+    [
+      "REC-S",
+      "pdl-flashcard"
+    ],
+    [
+      "REC-S",
+      "redesign"
+    ],
+    [
+      "RET",
+      "smart-connections"
+    ],
+    [
+      "RET",
+      "copilot"
+    ],
+    [
+      "RET",
+      "host"
+    ],
+    [
+      "HLT",
+      "find-unlinked-files"
+    ],
+    [
+      "HLT",
+      "candidate"
+    ],
+    [
+      "HLT",
+      "obsidian-linter"
+    ]
+  ],
+  "schedule": "2edec16c1cfa59ae9b4cdb2623bf21c7f067adb8c29e1850ea5f995da02e85ab",
+  "assets": {
+    "scripts/benchmark-lab/native.mjs": "51275fef6af7890a56aa230585bdbc11896d997a06094901f74ab68e0fc4a600",
+    "scripts/r25c/compare.py": "b008e915b54cc52a2ee5a9dc451265ef0d99aa93c6164295593b4692aff30e34",
+    "scripts/r25c/participant.mjs": "d907aafae2475e0b90385a5d7e96d5b4808e9ab7dd52e0627d4e4df46c03ef2b",
+    "scripts/r25c/ankirun": "43f9f30ffb29a26df948759fcb8221de64eefa30da4b3f798090d850f434c36f",
+    "scripts/r25c/anki.py": "54ead125c4564fa834ee50080487214d98e3f891021b02b55def9f695d98c6a0",
+    "scripts/r25c/search.mjs": "20e65ff56f34d2784a1a3e8b2c2b573c7f04df40002a7ba463431a59158bc605",
+    "scripts/r25b/embed.py": "197526a7c6c0f6ee9be7c9dec77b8e0767838400b96c1cad6fbd937c0e4ccdd5"
+  },
+  "candidate": {
+    "main.js": "fb3479e6e12a5bc842a51f4ec8cb474d1a20bb46522336fc505d2a5cd2b6eb7e",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+  },
+  "machine": "x86_64",
+  "cpu": "model name\t: AMD Ryzen 5 5500U with Radeon Graphics",
+  "locale": "en_US.UTF-8",
+  "network": "loopback",
+  "rub": 0,
+  "head": "b7915e3aef6e5379decb62e734e83cacbfcc6ed1"
+}

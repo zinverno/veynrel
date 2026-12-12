@@ -1,0 +1,3515 @@
+{
+  "primary": {
+    "assigned": 120,
+    "admitted": 240,
+    "local": {
+      "duplicate": {
+        "precision": {
+          "k": 6,
+          "n": 7,
+          "value": 0.8571428571428571,
+          "wilson95": [
+            0.48686549668097007,
+            0.9743210440510253
+          ]
+        },
+        "recall": {
+          "k": 6,
+          "n": 30,
+          "value": 0.2,
+          "wilson95": [
+            0.09504978102401235,
+            0.37306047381027446
+          ]
+        },
+        "passed": false
+      },
+      "conflict": {
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "recall": {
+          "k": 0,
+          "n": 30,
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.113517091390478
+          ]
+        },
+        "passed": false
+      },
+      "confusion": {
+        "duplicate": {
+          "related": 12,
+          "duplicate": 6,
+          "unrelated": 12
+        },
+        "conflict": {
+          "related": 17,
+          "unrelated": 13
+        },
+        "related": {
+          "related": 19,
+          "unrelated": 10,
+          "duplicate": 1
+        },
+        "unrelated": {
+          "unrelated": 28,
+          "related": 2
+        }
+      }
+    },
+    "direct": {
+      "duplicate": {
+        "precision": {
+          "k": 28,
+          "n": 30,
+          "value": 0.9333333333333333,
+          "wilson95": [
+            0.7867618227892791,
+            0.9815233646723066
+          ]
+        },
+        "recall": {
+          "k": 28,
+          "n": 30,
+          "value": 0.9333333333333333,
+          "wilson95": [
+            0.7867618227892791,
+            0.9815233646723066
+          ]
+        },
+        "passed": false
+      },
+      "conflict": {
+        "precision": {
+          "k": 26,
+          "n": 26,
+          "value": 1.0,
+          "wilson95": [
+            0.8712669561953784,
+            1
+          ]
+        },
+        "recall": {
+          "k": 26,
+          "n": 30,
+          "value": 0.8666666666666667,
+          "wilson95": [
+            0.7031831605558306,
+            0.9469043057578189
+          ]
+        },
+        "passed": true
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 28,
+          "invalid": 2
+        },
+        "conflict": {
+          "conflict": 26,
+          "invalid": 3,
+          "duplicate": 1
+        },
+        "related": {
+          "invalid": 4,
+          "related": 24,
+          "unrelated": 1,
+          "duplicate": 1
+        },
+        "unrelated": {
+          "unrelated": 30
+        }
+      }
+    },
+    "billedSample": {
+      "n": 120,
+      "quality": {
+        "duplicate": {
+          "precision": {
+            "k": 28,
+            "n": 30,
+            "value": 0.9333333333333333,
+            "wilson95": [
+              0.7867618227892791,
+              0.9815233646723066
+            ]
+          },
+          "recall": {
+            "k": 28,
+            "n": 30,
+            "value": 0.9333333333333333,
+            "wilson95": [
+              0.7867618227892791,
+              0.9815233646723066
+            ]
+          },
+          "passed": false
+        },
+        "conflict": {
+          "precision": {
+            "k": 26,
+            "n": 26,
+            "value": 1.0,
+            "wilson95": [
+              0.8712669561953784,
+              1
+            ]
+          },
+          "recall": {
+            "k": 26,
+            "n": 30,
+            "value": 0.8666666666666667,
+            "wilson95": [
+              0.7031831605558306,
+              0.9469043057578189
+            ]
+          },
+          "passed": true
+        },
+        "confusion": {
+          "duplicate": {
+            "duplicate": 28,
+            "invalid": 2
+          },
+          "conflict": {
+            "conflict": 26,
+            "invalid": 3,
+            "duplicate": 1
+          },
+          "related": {
+            "invalid": 4,
+            "related": 24,
+            "unrelated": 1,
+            "duplicate": 1
+          },
+          "unrelated": {
+            "unrelated": 30
+          }
+        }
+      }
+    },
+    "paid": {
+      "correctPositive": 54,
+      "rub": "5.37924506474696145",
+      "rubPerCorrectPositive": "0.09961564934716595277777777778"
+    },
+    "routes": {
+      "full": {
+        "pairs": 1053,
+        "judged": 101,
+        "unjudged": 952,
+        "byClass": {
+          "conflict": 25,
+          "unrelated": 20,
+          "duplicate": 28,
+          "related": 28
+        },
+        "nonTarget": 48,
+        "retrieved": {
+          "duplicate": {
+            "k": 28,
+            "n": 30,
+            "value": 0.9333333333333333,
+            "wilson95": [
+              0.7867618227892791,
+              0.9815233646723066
+            ]
+          },
+          "conflict": {
+            "k": 25,
+            "n": 30,
+            "value": 0.8333333333333334,
+            "wilson95": [
+              0.6643529481431982,
+              0.9266356575964831
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 6,
+              "n": 7,
+              "value": 0.8571428571428571,
+              "wilson95": [
+                0.48686549668097007,
+                0.9743210440510253
+              ]
+            },
+            "recall": {
+              "k": 6,
+              "n": 30,
+              "value": 0.2,
+              "wilson95": [
+                0.09504978102401235,
+                0.37306047381027446
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 30,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.113517091390478
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "related": 12,
+              "duplicate": 6,
+              "unrelated": 10,
+              "missing": 2
+            },
+            "conflict": {
+              "related": 17,
+              "unrelated": 8,
+              "missing": 5
+            },
+            "related": {
+              "related": 19,
+              "missing": 2,
+              "unrelated": 8,
+              "duplicate": 1
+            },
+            "unrelated": {
+              "missing": 10,
+              "unrelated": 18,
+              "related": 2
+            }
+          }
+        },
+        "live": {
+          "duplicate": {
+            "precision": {
+              "k": 26,
+              "n": 28,
+              "value": 0.9285714285714286,
+              "wilson95": [
+                0.7735426157408214,
+                0.9801883525522292
+              ]
+            },
+            "recall": {
+              "k": 26,
+              "n": 30,
+              "value": 0.8666666666666667,
+              "wilson95": [
+                0.7031831605558306,
+                0.9469043057578189
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 21,
+              "n": 21,
+              "value": 1.0,
+              "wilson95": [
+                0.8453561767357979,
+                0.9999999999999999
+              ]
+            },
+            "recall": {
+              "k": 21,
+              "n": 30,
+              "value": 0.7,
+              "wilson95": [
+                0.5212387898833981,
+                0.8333543735604105
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "duplicate": 26,
+              "missing": 2,
+              "invalid": 2
+            },
+            "conflict": {
+              "conflict": 21,
+              "missing": 5,
+              "invalid": 3,
+              "duplicate": 1
+            },
+            "related": {
+              "invalid": 3,
+              "related": 23,
+              "missing": 2,
+              "unrelated": 1,
+              "duplicate": 1
+            },
+            "unrelated": {
+              "missing": 10,
+              "unrelated": 20
+            }
+          }
+        },
+        "observedCost": {
+          "correctPositive": 47,
+          "rub": "4.54114121627348586",
+          "rubPerCorrectPositive": "0.09662002587815927361702127660"
+        },
+        "manualReviews": 1053,
+        "projectedRubAtMean": "47.20287544315458672375"
+      },
+      "focus": {
+        "pairs": 305,
+        "judged": 92,
+        "unjudged": 213,
+        "byClass": {
+          "conflict": 24,
+          "unrelated": 18,
+          "duplicate": 24,
+          "related": 26
+        },
+        "nonTarget": 44,
+        "retrieved": {
+          "duplicate": {
+            "k": 24,
+            "n": 30,
+            "value": 0.8,
+            "wilson95": [
+              0.6269395261897256,
+              0.9049502189759876
+            ]
+          },
+          "conflict": {
+            "k": 24,
+            "n": 30,
+            "value": 0.8,
+            "wilson95": [
+              0.6269395261897256,
+              0.9049502189759876
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 6,
+              "n": 7,
+              "value": 0.8571428571428571,
+              "wilson95": [
+                0.48686549668097007,
+                0.9743210440510253
+              ]
+            },
+            "recall": {
+              "k": 6,
+              "n": 30,
+              "value": 0.2,
+              "wilson95": [
+                0.09504978102401235,
+                0.37306047381027446
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 30,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.113517091390478
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "related": 12,
+              "duplicate": 6,
+              "unrelated": 6,
+              "missing": 6
+            },
+            "conflict": {
+              "related": 17,
+              "unrelated": 7,
+              "missing": 6
+            },
+            "related": {
+              "related": 19,
+              "missing": 4,
+              "duplicate": 1,
+              "unrelated": 6
+            },
+            "unrelated": {
+              "missing": 12,
+              "unrelated": 16,
+              "related": 2
+            }
+          }
+        },
+        "live": {
+          "duplicate": {
+            "precision": {
+              "k": 22,
+              "n": 24,
+              "value": 0.9166666666666666,
+              "wilson95": [
+                0.741507847985494,
+                0.9768416721570266
+              ]
+            },
+            "recall": {
+              "k": 22,
+              "n": 30,
+              "value": 0.7333333333333333,
+              "wilson95": [
+                0.5555169795568831,
+                0.8581750444608938
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 20,
+              "n": 20,
+              "value": 1.0,
+              "wilson95": [
+                0.8388698745050668,
+                0.9999999999999999
+              ]
+            },
+            "recall": {
+              "k": 20,
+              "n": 30,
+              "value": 0.6666666666666666,
+              "wilson95": [
+                0.48779725813830266,
+                0.807697044731538
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "duplicate": 22,
+              "missing": 6,
+              "invalid": 2
+            },
+            "conflict": {
+              "conflict": 20,
+              "missing": 6,
+              "invalid": 3,
+              "duplicate": 1
+            },
+            "related": {
+              "invalid": 2,
+              "related": 22,
+              "missing": 4,
+              "unrelated": 1,
+              "duplicate": 1
+            },
+            "unrelated": {
+              "missing": 12,
+              "unrelated": 18
+            }
+          }
+        },
+        "observedCost": {
+          "correctPositive": 42,
+          "rub": "4.12387430343746459",
+          "rubPerCorrectPositive": "0.09818748341517772833333333333"
+        },
+        "manualReviews": 305,
+        "projectedRubAtMean": "13.67224787289852701875"
+      },
+      "six": {
+        "pairs": 788,
+        "judged": 100,
+        "unjudged": 688,
+        "byClass": {
+          "conflict": 25,
+          "unrelated": 20,
+          "duplicate": 27,
+          "related": 28
+        },
+        "nonTarget": 48,
+        "retrieved": {
+          "duplicate": {
+            "k": 27,
+            "n": 30,
+            "value": 0.9,
+            "wilson95": [
+              0.7437855868473339,
+              0.9654007400402839
+            ]
+          },
+          "conflict": {
+            "k": 25,
+            "n": 30,
+            "value": 0.8333333333333334,
+            "wilson95": [
+              0.6643529481431982,
+              0.9266356575964831
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 6,
+              "n": 7,
+              "value": 0.8571428571428571,
+              "wilson95": [
+                0.48686549668097007,
+                0.9743210440510253
+              ]
+            },
+            "recall": {
+              "k": 6,
+              "n": 30,
+              "value": 0.2,
+              "wilson95": [
+                0.09504978102401235,
+                0.37306047381027446
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 30,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.113517091390478
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "related": 12,
+              "duplicate": 6,
+              "unrelated": 9,
+              "missing": 3
+            },
+            "conflict": {
+              "related": 17,
+              "unrelated": 8,
+              "missing": 5
+            },
+            "related": {
+              "related": 19,
+              "missing": 2,
+              "unrelated": 8,
+              "duplicate": 1
+            },
+            "unrelated": {
+              "missing": 10,
+              "unrelated": 18,
+              "related": 2
+            }
+          }
+        },
+        "live": {
+          "duplicate": {
+            "precision": {
+              "k": 25,
+              "n": 27,
+              "value": 0.9259259259259259,
+              "wilson95": [
+                0.7663002270926937,
+                0.9794457783026165
+              ]
+            },
+            "recall": {
+              "k": 25,
+              "n": 30,
+              "value": 0.8333333333333334,
+              "wilson95": [
+                0.6643529481431982,
+                0.9266356575964831
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 21,
+              "n": 21,
+              "value": 1.0,
+              "wilson95": [
+                0.8453561767357979,
+                0.9999999999999999
+              ]
+            },
+            "recall": {
+              "k": 21,
+              "n": 30,
+              "value": 0.7,
+              "wilson95": [
+                0.5212387898833981,
+                0.8333543735604105
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "duplicate": 25,
+              "missing": 3,
+              "invalid": 2
+            },
+            "conflict": {
+              "conflict": 21,
+              "missing": 5,
+              "invalid": 3,
+              "duplicate": 1
+            },
+            "related": {
+              "invalid": 3,
+              "related": 23,
+              "missing": 2,
+              "unrelated": 1,
+              "duplicate": 1
+            },
+            "unrelated": {
+              "missing": 10,
+              "unrelated": 20
+            }
+          }
+        },
+        "observedCost": {
+          "correctPositive": 46,
+          "rub": "4.50124662518692765",
+          "rubPerCorrectPositive": "0.09785318750406364456521739130"
+        },
+        "manualReviews": 788,
+        "projectedRubAtMean": "35.323709258505046855"
+      },
+      "adaptive": {
+        "pairs": 709,
+        "judged": 96,
+        "unjudged": 613,
+        "byClass": {
+          "conflict": 24,
+          "unrelated": 20,
+          "duplicate": 25,
+          "related": 27
+        },
+        "nonTarget": 47,
+        "retrieved": {
+          "duplicate": {
+            "k": 25,
+            "n": 30,
+            "value": 0.8333333333333334,
+            "wilson95": [
+              0.6643529481431982,
+              0.9266356575964831
+            ]
+          },
+          "conflict": {
+            "k": 24,
+            "n": 30,
+            "value": 0.8,
+            "wilson95": [
+              0.6269395261897256,
+              0.9049502189759876
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 6,
+              "n": 7,
+              "value": 0.8571428571428571,
+              "wilson95": [
+                0.48686549668097007,
+                0.9743210440510253
+              ]
+            },
+            "recall": {
+              "k": 6,
+              "n": 30,
+              "value": 0.2,
+              "wilson95": [
+                0.09504978102401235,
+                0.37306047381027446
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 30,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.113517091390478
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "related": 12,
+              "duplicate": 6,
+              "unrelated": 7,
+              "missing": 5
+            },
+            "conflict": {
+              "related": 17,
+              "unrelated": 7,
+              "missing": 6
+            },
+            "related": {
+              "related": 19,
+              "missing": 3,
+              "duplicate": 1,
+              "unrelated": 7
+            },
+            "unrelated": {
+              "missing": 10,
+              "unrelated": 18,
+              "related": 2
+            }
+          }
+        },
+        "live": {
+          "duplicate": {
+            "precision": {
+              "k": 23,
+              "n": 25,
+              "value": 0.92,
+              "wilson95": [
+                0.7503348787704218,
+                0.977780066308908
+              ]
+            },
+            "recall": {
+              "k": 23,
+              "n": 30,
+              "value": 0.7666666666666667,
+              "wilson95": [
+                0.5907132766967574,
+                0.8820776078949878
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 20,
+              "n": 20,
+              "value": 1.0,
+              "wilson95": [
+                0.8388698745050668,
+                0.9999999999999999
+              ]
+            },
+            "recall": {
+              "k": 20,
+              "n": 30,
+              "value": 0.6666666666666666,
+              "wilson95": [
+                0.48779725813830266,
+                0.807697044731538
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "duplicate": 23,
+              "missing": 5,
+              "invalid": 2
+            },
+            "conflict": {
+              "conflict": 20,
+              "missing": 6,
+              "invalid": 3,
+              "duplicate": 1
+            },
+            "related": {
+              "invalid": 3,
+              "related": 22,
+              "missing": 3,
+              "unrelated": 1,
+              "duplicate": 1
+            },
+            "unrelated": {
+              "missing": 10,
+              "unrelated": 20
+            }
+          }
+        },
+        "observedCost": {
+          "correctPositive": 43,
+          "rub": "4.30494802631166875",
+          "rubPerCorrectPositive": "0.1001150703793411337209302326"
+        },
+        "manualReviews": 709,
+        "projectedRubAtMean": "31.78237292421329723375"
+      },
+      "semantic": {
+        "pairs": 151,
+        "judged": 92,
+        "unjudged": 59,
+        "byClass": {
+          "conflict": 28,
+          "duplicate": 30,
+          "related": 29,
+          "unrelated": 5
+        },
+        "nonTarget": 34,
+        "retrieved": {
+          "duplicate": {
+            "k": 30,
+            "n": 30,
+            "value": 1.0,
+            "wilson95": [
+              0.8864829086095221,
+              1
+            ]
+          },
+          "conflict": {
+            "k": 28,
+            "n": 30,
+            "value": 0.9333333333333333,
+            "wilson95": [
+              0.7867618227892791,
+              0.9815233646723066
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 6,
+              "n": 7,
+              "value": 0.8571428571428571,
+              "wilson95": [
+                0.48686549668097007,
+                0.9743210440510253
+              ]
+            },
+            "recall": {
+              "k": 6,
+              "n": 30,
+              "value": 0.2,
+              "wilson95": [
+                0.09504978102401235,
+                0.37306047381027446
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 30,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.113517091390478
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "related": 12,
+              "duplicate": 6,
+              "unrelated": 12
+            },
+            "conflict": {
+              "related": 17,
+              "unrelated": 11,
+              "missing": 2
+            },
+            "related": {
+              "related": 19,
+              "unrelated": 9,
+              "duplicate": 1,
+              "missing": 1
+            },
+            "unrelated": {
+              "missing": 25,
+              "unrelated": 4,
+              "related": 1
+            }
+          }
+        },
+        "live": {
+          "duplicate": {
+            "precision": {
+              "k": 28,
+              "n": 30,
+              "value": 0.9333333333333333,
+              "wilson95": [
+                0.7867618227892791,
+                0.9815233646723066
+              ]
+            },
+            "recall": {
+              "k": 28,
+              "n": 30,
+              "value": 0.9333333333333333,
+              "wilson95": [
+                0.7867618227892791,
+                0.9815233646723066
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 24,
+              "n": 24,
+              "value": 1.0,
+              "wilson95": [
+                0.8620194241710247,
+                1
+              ]
+            },
+            "recall": {
+              "k": 24,
+              "n": 30,
+              "value": 0.8,
+              "wilson95": [
+                0.6269395261897256,
+                0.9049502189759876
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "duplicate": 28,
+              "invalid": 2
+            },
+            "conflict": {
+              "conflict": 24,
+              "missing": 2,
+              "invalid": 3,
+              "duplicate": 1
+            },
+            "related": {
+              "invalid": 4,
+              "related": 23,
+              "missing": 1,
+              "unrelated": 1,
+              "duplicate": 1
+            },
+            "unrelated": {
+              "missing": 25,
+              "unrelated": 5
+            }
+          }
+        },
+        "observedCost": {
+          "correctPositive": 52,
+          "rub": "4.12446554615173479",
+          "rubPerCorrectPositive": "0.07931664511830259211538461538"
+        },
+        "manualReviews": 151,
+        "projectedRubAtMean": "6.76888337313992649125"
+      },
+      "indexed": {
+        "pairs": 372,
+        "judged": 106,
+        "unjudged": 266,
+        "byClass": {
+          "conflict": 28,
+          "unrelated": 18,
+          "duplicate": 30,
+          "related": 30
+        },
+        "nonTarget": 48,
+        "retrieved": {
+          "duplicate": {
+            "k": 30,
+            "n": 30,
+            "value": 1.0,
+            "wilson95": [
+              0.8864829086095221,
+              1
+            ]
+          },
+          "conflict": {
+            "k": 28,
+            "n": 30,
+            "value": 0.9333333333333333,
+            "wilson95": [
+              0.7867618227892791,
+              0.9815233646723066
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 6,
+              "n": 7,
+              "value": 0.8571428571428571,
+              "wilson95": [
+                0.48686549668097007,
+                0.9743210440510253
+              ]
+            },
+            "recall": {
+              "k": 6,
+              "n": 30,
+              "value": 0.2,
+              "wilson95": [
+                0.09504978102401235,
+                0.37306047381027446
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 30,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.113517091390478
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "related": 12,
+              "duplicate": 6,
+              "unrelated": 12
+            },
+            "conflict": {
+              "related": 17,
+              "unrelated": 11,
+              "missing": 2
+            },
+            "related": {
+              "related": 19,
+              "unrelated": 10,
+              "duplicate": 1
+            },
+            "unrelated": {
+              "missing": 12,
+              "unrelated": 16,
+              "related": 2
+            }
+          }
+        },
+        "live": {
+          "duplicate": {
+            "precision": {
+              "k": 28,
+              "n": 30,
+              "value": 0.9333333333333333,
+              "wilson95": [
+                0.7867618227892791,
+                0.9815233646723066
+              ]
+            },
+            "recall": {
+              "k": 28,
+              "n": 30,
+              "value": 0.9333333333333333,
+              "wilson95": [
+                0.7867618227892791,
+                0.9815233646723066
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 24,
+              "n": 24,
+              "value": 1.0,
+              "wilson95": [
+                0.8620194241710247,
+                1
+              ]
+            },
+            "recall": {
+              "k": 24,
+              "n": 30,
+              "value": 0.8,
+              "wilson95": [
+                0.6269395261897256,
+                0.9049502189759876
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "duplicate": 28,
+              "invalid": 2
+            },
+            "conflict": {
+              "conflict": 24,
+              "missing": 2,
+              "invalid": 3,
+              "duplicate": 1
+            },
+            "related": {
+              "invalid": 4,
+              "related": 24,
+              "unrelated": 1,
+              "duplicate": 1
+            },
+            "unrelated": {
+              "missing": 12,
+              "unrelated": 18
+            }
+          }
+        },
+        "observedCost": {
+          "correctPositive": 52,
+          "rub": "4.74233975794868892",
+          "rubPerCorrectPositive": "0.09119884149901324846153846154"
+        },
+        "manualReviews": 372,
+        "projectedRubAtMean": "16.675659700715580495"
+      },
+      "deep": {
+        "pairs": 772,
+        "judged": 108,
+        "unjudged": 664,
+        "byClass": {
+          "conflict": 28,
+          "unrelated": 20,
+          "duplicate": 30,
+          "related": 30
+        },
+        "nonTarget": 50,
+        "retrieved": {
+          "duplicate": {
+            "k": 30,
+            "n": 30,
+            "value": 1.0,
+            "wilson95": [
+              0.8864829086095221,
+              1
+            ]
+          },
+          "conflict": {
+            "k": 28,
+            "n": 30,
+            "value": 0.9333333333333333,
+            "wilson95": [
+              0.7867618227892791,
+              0.9815233646723066
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 6,
+              "n": 7,
+              "value": 0.8571428571428571,
+              "wilson95": [
+                0.48686549668097007,
+                0.9743210440510253
+              ]
+            },
+            "recall": {
+              "k": 6,
+              "n": 30,
+              "value": 0.2,
+              "wilson95": [
+                0.09504978102401235,
+                0.37306047381027446
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 30,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.113517091390478
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "related": 12,
+              "duplicate": 6,
+              "unrelated": 12
+            },
+            "conflict": {
+              "related": 17,
+              "unrelated": 11,
+              "missing": 2
+            },
+            "related": {
+              "related": 19,
+              "unrelated": 10,
+              "duplicate": 1
+            },
+            "unrelated": {
+              "missing": 10,
+              "unrelated": 18,
+              "related": 2
+            }
+          }
+        },
+        "live": {
+          "duplicate": {
+            "precision": {
+              "k": 28,
+              "n": 30,
+              "value": 0.9333333333333333,
+              "wilson95": [
+                0.7867618227892791,
+                0.9815233646723066
+              ]
+            },
+            "recall": {
+              "k": 28,
+              "n": 30,
+              "value": 0.9333333333333333,
+              "wilson95": [
+                0.7867618227892791,
+                0.9815233646723066
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 24,
+              "n": 24,
+              "value": 1.0,
+              "wilson95": [
+                0.8620194241710247,
+                1
+              ]
+            },
+            "recall": {
+              "k": 24,
+              "n": 30,
+              "value": 0.8,
+              "wilson95": [
+                0.6269395261897256,
+                0.9049502189759876
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "duplicate": 28,
+              "invalid": 2
+            },
+            "conflict": {
+              "conflict": 24,
+              "missing": 2,
+              "invalid": 3,
+              "duplicate": 1
+            },
+            "related": {
+              "invalid": 4,
+              "related": 24,
+              "unrelated": 1,
+              "duplicate": 1
+            },
+            "unrelated": {
+              "missing": 10,
+              "unrelated": 20
+            }
+          }
+        },
+        "observedCost": {
+          "correctPositive": 52,
+          "rub": "4.83204617160391529",
+          "rubPerCorrectPositive": "0.0929239648385368325"
+        },
+        "manualReviews": 772,
+        "projectedRubAtMean": "34.606476583205451995"
+      },
+      "all": {
+        "pairs": 1112,
+        "judged": 109,
+        "unjudged": 1003,
+        "byClass": {
+          "conflict": 29,
+          "unrelated": 20,
+          "duplicate": 30,
+          "related": 30
+        },
+        "nonTarget": 50,
+        "retrieved": {
+          "duplicate": {
+            "k": 30,
+            "n": 30,
+            "value": 1.0,
+            "wilson95": [
+              0.8864829086095221,
+              1
+            ]
+          },
+          "conflict": {
+            "k": 29,
+            "n": 30,
+            "value": 0.9666666666666667,
+            "wilson95": [
+              0.8332924860304112,
+              0.9940915620051425
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 6,
+              "n": 7,
+              "value": 0.8571428571428571,
+              "wilson95": [
+                0.48686549668097007,
+                0.9743210440510253
+              ]
+            },
+            "recall": {
+              "k": 6,
+              "n": 30,
+              "value": 0.2,
+              "wilson95": [
+                0.09504978102401235,
+                0.37306047381027446
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 30,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.113517091390478
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "related": 12,
+              "duplicate": 6,
+              "unrelated": 12
+            },
+            "conflict": {
+              "related": 17,
+              "unrelated": 12,
+              "missing": 1
+            },
+            "related": {
+              "related": 19,
+              "unrelated": 10,
+              "duplicate": 1
+            },
+            "unrelated": {
+              "missing": 10,
+              "unrelated": 18,
+              "related": 2
+            }
+          }
+        },
+        "live": {
+          "duplicate": {
+            "precision": {
+              "k": 28,
+              "n": 30,
+              "value": 0.9333333333333333,
+              "wilson95": [
+                0.7867618227892791,
+                0.9815233646723066
+              ]
+            },
+            "recall": {
+              "k": 28,
+              "n": 30,
+              "value": 0.9333333333333333,
+              "wilson95": [
+                0.7867618227892791,
+                0.9815233646723066
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 25,
+              "n": 25,
+              "value": 1.0,
+              "wilson95": [
+                0.8668035060468213,
+                1
+              ]
+            },
+            "recall": {
+              "k": 25,
+              "n": 30,
+              "value": 0.8333333333333334,
+              "wilson95": [
+                0.6643529481431982,
+                0.9266356575964831
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "duplicate": 28,
+              "invalid": 2
+            },
+            "conflict": {
+              "conflict": 25,
+              "missing": 1,
+              "invalid": 3,
+              "duplicate": 1
+            },
+            "related": {
+              "invalid": 4,
+              "related": 24,
+              "unrelated": 1,
+              "duplicate": 1
+            },
+            "unrelated": {
+              "missing": 10,
+              "unrelated": 20
+            }
+          }
+        },
+        "observedCost": {
+          "correctPositive": 53,
+          "rub": "4.88062285354048208",
+          "rubPerCorrectPositive": "0.09208722365170720905660377358"
+        },
+        "manualReviews": 1112,
+        "projectedRubAtMean": "49.84767093332184277"
+      }
+    }
+  },
+  "dense": {
+    "assigned": 190,
+    "admitted": 20,
+    "local": {
+      "duplicate": {
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "recall": {
+          "k": 0,
+          "n": 4,
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.48990002040399916
+          ]
+        },
+        "passed": false
+      },
+      "conflict": {
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "recall": {
+          "k": 0,
+          "n": 7,
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.35433884297520657
+          ]
+        },
+        "passed": false
+      },
+      "confusion": {
+        "duplicate": {
+          "unrelated": 4
+        },
+        "conflict": {
+          "unrelated": 5,
+          "related": 2
+        },
+        "related": {
+          "related": 38,
+          "unrelated": 77
+        },
+        "unrelated": {
+          "unrelated": 64
+        }
+      }
+    },
+    "billedSample": {
+      "n": 0,
+      "quality": {
+        "duplicate": {
+          "precision": {
+            "k": 0,
+            "n": 0,
+            "value": null,
+            "wilson95": null
+          },
+          "recall": {
+            "k": 0,
+            "n": 0,
+            "value": null,
+            "wilson95": null
+          },
+          "passed": false
+        },
+        "conflict": {
+          "precision": {
+            "k": 0,
+            "n": 0,
+            "value": null,
+            "wilson95": null
+          },
+          "recall": {
+            "k": 0,
+            "n": 0,
+            "value": null,
+            "wilson95": null
+          },
+          "passed": false
+        },
+        "confusion": {
+          "duplicate": {},
+          "conflict": {},
+          "related": {},
+          "unrelated": {}
+        }
+      }
+    },
+    "paid": {
+      "correctPositive": 0,
+      "rub": "0",
+      "rubPerCorrectPositive": null
+    },
+    "routes": {
+      "full": {
+        "pairs": 67,
+        "judged": 67,
+        "unjudged": 0,
+        "byClass": {
+          "related": 59,
+          "conflict": 3,
+          "unrelated": 4,
+          "duplicate": 1
+        },
+        "nonTarget": 63,
+        "retrieved": {
+          "duplicate": {
+            "k": 1,
+            "n": 4,
+            "value": 0.25,
+            "wilson95": [
+              0.045586062644636216,
+              0.6993639475573634
+            ]
+          },
+          "conflict": {
+            "k": 3,
+            "n": 7,
+            "value": 0.42857142857142855,
+            "wilson95": [
+              0.15821692226262685,
+              0.7495457695909742
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 7,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.35433884297520657
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "missing": 3,
+              "unrelated": 1
+            },
+            "conflict": {
+              "unrelated": 1,
+              "missing": 4,
+              "related": 2
+            },
+            "related": {
+              "related": 38,
+              "unrelated": 21,
+              "missing": 56
+            },
+            "unrelated": {
+              "missing": 60,
+              "unrelated": 4
+            }
+          }
+        },
+        "live": null,
+        "observedCost": {
+          "correctPositive": 0,
+          "rub": "0",
+          "rubPerCorrectPositive": null
+        },
+        "manualReviews": 67,
+        "projectedRubAtMean": "3.00341182781705347625"
+      },
+      "focus": {
+        "pairs": 28,
+        "judged": 28,
+        "unjudged": 0,
+        "byClass": {
+          "related": 23,
+          "unrelated": 3,
+          "conflict": 2
+        },
+        "nonTarget": 26,
+        "retrieved": {
+          "duplicate": {
+            "k": 0,
+            "n": 4,
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.48990002040399916
+            ]
+          },
+          "conflict": {
+            "k": 2,
+            "n": 7,
+            "value": 0.2857142857142857,
+            "wilson95": [
+              0.0822171657090155,
+              0.6410709098517873
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 7,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.35433884297520657
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "missing": 4
+            },
+            "conflict": {
+              "missing": 5,
+              "related": 2
+            },
+            "related": {
+              "missing": 92,
+              "unrelated": 2,
+              "related": 21
+            },
+            "unrelated": {
+              "missing": 61,
+              "unrelated": 3
+            }
+          }
+        },
+        "live": null,
+        "observedCost": {
+          "correctPositive": 0,
+          "rub": "0",
+          "rubPerCorrectPositive": null
+        },
+        "manualReviews": 28,
+        "projectedRubAtMean": "1.255157181774291005"
+      },
+      "six": {
+        "pairs": 55,
+        "judged": 55,
+        "unjudged": 0,
+        "byClass": {
+          "related": 48,
+          "conflict": 3,
+          "unrelated": 4
+        },
+        "nonTarget": 52,
+        "retrieved": {
+          "duplicate": {
+            "k": 0,
+            "n": 4,
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.48990002040399916
+            ]
+          },
+          "conflict": {
+            "k": 3,
+            "n": 7,
+            "value": 0.42857142857142855,
+            "wilson95": [
+              0.15821692226262685,
+              0.7495457695909742
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 7,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.35433884297520657
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "missing": 4
+            },
+            "conflict": {
+              "unrelated": 1,
+              "missing": 4,
+              "related": 2
+            },
+            "related": {
+              "related": 36,
+              "missing": 67,
+              "unrelated": 12
+            },
+            "unrelated": {
+              "missing": 60,
+              "unrelated": 4
+            }
+          }
+        },
+        "live": null,
+        "observedCost": {
+          "correctPositive": 0,
+          "rub": "0",
+          "rubPerCorrectPositive": null
+        },
+        "manualReviews": 55,
+        "projectedRubAtMean": "2.46548732134235733125"
+      },
+      "adaptive": {
+        "pairs": 66,
+        "judged": 66,
+        "unjudged": 0,
+        "byClass": {
+          "related": 59,
+          "conflict": 3,
+          "unrelated": 3,
+          "duplicate": 1
+        },
+        "nonTarget": 62,
+        "retrieved": {
+          "duplicate": {
+            "k": 1,
+            "n": 4,
+            "value": 0.25,
+            "wilson95": [
+              0.045586062644636216,
+              0.6993639475573634
+            ]
+          },
+          "conflict": {
+            "k": 3,
+            "n": 7,
+            "value": 0.42857142857142855,
+            "wilson95": [
+              0.15821692226262685,
+              0.7495457695909742
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 7,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.35433884297520657
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "missing": 3,
+              "unrelated": 1
+            },
+            "conflict": {
+              "unrelated": 1,
+              "missing": 4,
+              "related": 2
+            },
+            "related": {
+              "related": 38,
+              "unrelated": 21,
+              "missing": 56
+            },
+            "unrelated": {
+              "missing": 61,
+              "unrelated": 3
+            }
+          }
+        },
+        "live": null,
+        "observedCost": {
+          "correctPositive": 0,
+          "rub": "0",
+          "rubPerCorrectPositive": null
+        },
+        "manualReviews": 66,
+        "projectedRubAtMean": "2.9585847856108287975"
+      },
+      "semantic": {
+        "pairs": 16,
+        "judged": 16,
+        "unjudged": 0,
+        "byClass": {
+          "related": 14,
+          "conflict": 2
+        },
+        "nonTarget": 14,
+        "retrieved": {
+          "duplicate": {
+            "k": 0,
+            "n": 4,
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.48990002040399916
+            ]
+          },
+          "conflict": {
+            "k": 2,
+            "n": 7,
+            "value": 0.2857142857142857,
+            "wilson95": [
+              0.0822171657090155,
+              0.6410709098517873
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 7,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.35433884297520657
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "missing": 4
+            },
+            "conflict": {
+              "missing": 5,
+              "related": 2
+            },
+            "related": {
+              "missing": 101,
+              "unrelated": 5,
+              "related": 9
+            },
+            "unrelated": {
+              "missing": 64
+            }
+          }
+        },
+        "live": null,
+        "observedCost": {
+          "correctPositive": 0,
+          "rub": "0",
+          "rubPerCorrectPositive": null
+        },
+        "manualReviews": 16,
+        "projectedRubAtMean": "0.71723267529959486"
+      },
+      "indexed": {
+        "pairs": 32,
+        "judged": 32,
+        "unjudged": 0,
+        "byClass": {
+          "related": 27,
+          "unrelated": 3,
+          "conflict": 2
+        },
+        "nonTarget": 30,
+        "retrieved": {
+          "duplicate": {
+            "k": 0,
+            "n": 4,
+            "value": 0.0,
+            "wilson95": [
+              0,
+              0.48990002040399916
+            ]
+          },
+          "conflict": {
+            "k": 2,
+            "n": 7,
+            "value": 0.2857142857142857,
+            "wilson95": [
+              0.0822171657090155,
+              0.6410709098517873
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 7,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.35433884297520657
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "missing": 4
+            },
+            "conflict": {
+              "missing": 5,
+              "related": 2
+            },
+            "related": {
+              "missing": 88,
+              "unrelated": 6,
+              "related": 21
+            },
+            "unrelated": {
+              "missing": 61,
+              "unrelated": 3
+            }
+          }
+        },
+        "live": null,
+        "observedCost": {
+          "correctPositive": 0,
+          "rub": "0",
+          "rubPerCorrectPositive": null
+        },
+        "manualReviews": 32,
+        "projectedRubAtMean": "1.43446535059918972"
+      },
+      "deep": {
+        "pairs": 92,
+        "judged": 92,
+        "unjudged": 0,
+        "byClass": {
+          "related": 83,
+          "conflict": 4,
+          "unrelated": 3,
+          "duplicate": 2
+        },
+        "nonTarget": 86,
+        "retrieved": {
+          "duplicate": {
+            "k": 2,
+            "n": 4,
+            "value": 0.5,
+            "wilson95": [
+              0.15003570882017148,
+              0.8499642911798285
+            ]
+          },
+          "conflict": {
+            "k": 4,
+            "n": 7,
+            "value": 0.5714285714285714,
+            "wilson95": [
+              0.2504542304090258,
+              0.8417830777373732
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 7,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.35433884297520657
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "missing": 2,
+              "unrelated": 2
+            },
+            "conflict": {
+              "unrelated": 2,
+              "missing": 3,
+              "related": 2
+            },
+            "related": {
+              "related": 38,
+              "unrelated": 45,
+              "missing": 32
+            },
+            "unrelated": {
+              "missing": 61,
+              "unrelated": 3
+            }
+          }
+        },
+        "live": null,
+        "observedCost": {
+          "correctPositive": 0,
+          "rub": "0",
+          "rubPerCorrectPositive": null
+        },
+        "manualReviews": 92,
+        "projectedRubAtMean": "4.124087882972670445"
+      },
+      "all": {
+        "pairs": 93,
+        "judged": 93,
+        "unjudged": 0,
+        "byClass": {
+          "related": 83,
+          "conflict": 4,
+          "unrelated": 4,
+          "duplicate": 2
+        },
+        "nonTarget": 87,
+        "retrieved": {
+          "duplicate": {
+            "k": 2,
+            "n": 4,
+            "value": 0.5,
+            "wilson95": [
+              0.15003570882017148,
+              0.8499642911798285
+            ]
+          },
+          "conflict": {
+            "k": 4,
+            "n": 7,
+            "value": 0.5714285714285714,
+            "wilson95": [
+              0.2504542304090258,
+              0.8417830777373732
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 7,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.35433884297520657
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "missing": 2,
+              "unrelated": 2
+            },
+            "conflict": {
+              "unrelated": 2,
+              "missing": 3,
+              "related": 2
+            },
+            "related": {
+              "related": 38,
+              "unrelated": 45,
+              "missing": 32
+            },
+            "unrelated": {
+              "missing": 60,
+              "unrelated": 4
+            }
+          }
+        },
+        "live": null,
+        "observedCost": {
+          "correctPositive": 0,
+          "rub": "0",
+          "rubPerCorrectPositive": null
+        },
+        "manualReviews": 93,
+        "projectedRubAtMean": "4.16891492517889512375"
+      }
+    },
+    "notes": 6
+  },
+  "mixed": {
+    "assigned": 210,
+    "admitted": 21,
+    "local": {
+      "duplicate": {
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "recall": {
+          "k": 0,
+          "n": 4,
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.48990002040399916
+          ]
+        },
+        "passed": false
+      },
+      "conflict": {
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "wilson95": null
+        },
+        "recall": {
+          "k": 0,
+          "n": 4,
+          "value": 0.0,
+          "wilson95": [
+            0,
+            0.48990002040399916
+          ]
+        },
+        "passed": false
+      },
+      "confusion": {
+        "duplicate": {
+          "unrelated": 4
+        },
+        "conflict": {
+          "unrelated": 4
+        },
+        "related": {
+          "unrelated": 20,
+          "related": 6
+        },
+        "unrelated": {
+          "unrelated": 176
+        }
+      }
+    },
+    "billedSample": {
+      "n": 0,
+      "quality": {
+        "duplicate": {
+          "precision": {
+            "k": 0,
+            "n": 0,
+            "value": null,
+            "wilson95": null
+          },
+          "recall": {
+            "k": 0,
+            "n": 0,
+            "value": null,
+            "wilson95": null
+          },
+          "passed": false
+        },
+        "conflict": {
+          "precision": {
+            "k": 0,
+            "n": 0,
+            "value": null,
+            "wilson95": null
+          },
+          "recall": {
+            "k": 0,
+            "n": 0,
+            "value": null,
+            "wilson95": null
+          },
+          "passed": false
+        },
+        "confusion": {
+          "duplicate": {},
+          "conflict": {},
+          "related": {},
+          "unrelated": {}
+        }
+      }
+    },
+    "paid": {
+      "correctPositive": 0,
+      "rub": "0",
+      "rubPerCorrectPositive": null
+    },
+    "routes": {
+      "full": {
+        "pairs": 49,
+        "judged": 49,
+        "unjudged": 0,
+        "byClass": {
+          "unrelated": 35,
+          "related": 10,
+          "conflict": 2,
+          "duplicate": 2
+        },
+        "nonTarget": 45,
+        "retrieved": {
+          "duplicate": {
+            "k": 2,
+            "n": 4,
+            "value": 0.5,
+            "wilson95": [
+              0.15003570882017148,
+              0.8499642911798285
+            ]
+          },
+          "conflict": {
+            "k": 2,
+            "n": 4,
+            "value": 0.5,
+            "wilson95": [
+              0.15003570882017148,
+              0.8499642911798285
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "missing": 2,
+              "unrelated": 2
+            },
+            "conflict": {
+              "unrelated": 2,
+              "missing": 2
+            },
+            "related": {
+              "missing": 16,
+              "unrelated": 4,
+              "related": 6
+            },
+            "unrelated": {
+              "missing": 141,
+              "unrelated": 35
+            }
+          }
+        },
+        "live": null,
+        "observedCost": {
+          "correctPositive": 0,
+          "rub": "0",
+          "rubPerCorrectPositive": null
+        },
+        "manualReviews": 49,
+        "projectedRubAtMean": "2.19652506810500925875"
+      },
+      "focus": {
+        "pairs": 26,
+        "judged": 26,
+        "unjudged": 0,
+        "byClass": {
+          "related": 10,
+          "unrelated": 12,
+          "conflict": 2,
+          "duplicate": 2
+        },
+        "nonTarget": 22,
+        "retrieved": {
+          "duplicate": {
+            "k": 2,
+            "n": 4,
+            "value": 0.5,
+            "wilson95": [
+              0.15003570882017148,
+              0.8499642911798285
+            ]
+          },
+          "conflict": {
+            "k": 2,
+            "n": 4,
+            "value": 0.5,
+            "wilson95": [
+              0.15003570882017148,
+              0.8499642911798285
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "missing": 2,
+              "unrelated": 2
+            },
+            "conflict": {
+              "unrelated": 2,
+              "missing": 2
+            },
+            "related": {
+              "missing": 16,
+              "unrelated": 4,
+              "related": 6
+            },
+            "unrelated": {
+              "missing": 164,
+              "unrelated": 12
+            }
+          }
+        },
+        "live": null,
+        "observedCost": {
+          "correctPositive": 0,
+          "rub": "0",
+          "rubPerCorrectPositive": null
+        },
+        "manualReviews": 26,
+        "projectedRubAtMean": "1.1655030973618416475"
+      },
+      "six": {
+        "pairs": 48,
+        "judged": 48,
+        "unjudged": 0,
+        "byClass": {
+          "unrelated": 34,
+          "related": 10,
+          "conflict": 2,
+          "duplicate": 2
+        },
+        "nonTarget": 44,
+        "retrieved": {
+          "duplicate": {
+            "k": 2,
+            "n": 4,
+            "value": 0.5,
+            "wilson95": [
+              0.15003570882017148,
+              0.8499642911798285
+            ]
+          },
+          "conflict": {
+            "k": 2,
+            "n": 4,
+            "value": 0.5,
+            "wilson95": [
+              0.15003570882017148,
+              0.8499642911798285
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "missing": 2,
+              "unrelated": 2
+            },
+            "conflict": {
+              "unrelated": 2,
+              "missing": 2
+            },
+            "related": {
+              "missing": 16,
+              "unrelated": 4,
+              "related": 6
+            },
+            "unrelated": {
+              "missing": 142,
+              "unrelated": 34
+            }
+          }
+        },
+        "live": null,
+        "observedCost": {
+          "correctPositive": 0,
+          "rub": "0",
+          "rubPerCorrectPositive": null
+        },
+        "manualReviews": 48,
+        "projectedRubAtMean": "2.15169802589878458"
+      },
+      "adaptive": {
+        "pairs": 40,
+        "judged": 40,
+        "unjudged": 0,
+        "byClass": {
+          "unrelated": 26,
+          "related": 10,
+          "conflict": 2,
+          "duplicate": 2
+        },
+        "nonTarget": 36,
+        "retrieved": {
+          "duplicate": {
+            "k": 2,
+            "n": 4,
+            "value": 0.5,
+            "wilson95": [
+              0.15003570882017148,
+              0.8499642911798285
+            ]
+          },
+          "conflict": {
+            "k": 2,
+            "n": 4,
+            "value": 0.5,
+            "wilson95": [
+              0.15003570882017148,
+              0.8499642911798285
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "missing": 2,
+              "unrelated": 2
+            },
+            "conflict": {
+              "unrelated": 2,
+              "missing": 2
+            },
+            "related": {
+              "missing": 16,
+              "unrelated": 4,
+              "related": 6
+            },
+            "unrelated": {
+              "missing": 150,
+              "unrelated": 26
+            }
+          }
+        },
+        "live": null,
+        "observedCost": {
+          "correctPositive": 0,
+          "rub": "0",
+          "rubPerCorrectPositive": null
+        },
+        "manualReviews": 40,
+        "projectedRubAtMean": "1.79308168824898715"
+      },
+      "semantic": {
+        "pairs": 17,
+        "judged": 17,
+        "unjudged": 0,
+        "byClass": {
+          "related": 11,
+          "unrelated": 2,
+          "duplicate": 2,
+          "conflict": 2
+        },
+        "nonTarget": 13,
+        "retrieved": {
+          "duplicate": {
+            "k": 2,
+            "n": 4,
+            "value": 0.5,
+            "wilson95": [
+              0.15003570882017148,
+              0.8499642911798285
+            ]
+          },
+          "conflict": {
+            "k": 2,
+            "n": 4,
+            "value": 0.5,
+            "wilson95": [
+              0.15003570882017148,
+              0.8499642911798285
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "unrelated": 2,
+              "missing": 2
+            },
+            "conflict": {
+              "unrelated": 2,
+              "missing": 2
+            },
+            "related": {
+              "unrelated": 10,
+              "missing": 15,
+              "related": 1
+            },
+            "unrelated": {
+              "missing": 174,
+              "unrelated": 2
+            }
+          }
+        },
+        "live": null,
+        "observedCost": {
+          "correctPositive": 0,
+          "rub": "0",
+          "rubPerCorrectPositive": null
+        },
+        "manualReviews": 17,
+        "projectedRubAtMean": "0.76205971750581953875"
+      },
+      "indexed": {
+        "pairs": 38,
+        "judged": 38,
+        "unjudged": 0,
+        "byClass": {
+          "related": 19,
+          "unrelated": 14,
+          "duplicate": 3,
+          "conflict": 2
+        },
+        "nonTarget": 33,
+        "retrieved": {
+          "duplicate": {
+            "k": 3,
+            "n": 4,
+            "value": 0.75,
+            "wilson95": [
+              0.3006360524426366,
+              0.9544139373553637
+            ]
+          },
+          "conflict": {
+            "k": 2,
+            "n": 4,
+            "value": 0.5,
+            "wilson95": [
+              0.15003570882017148,
+              0.8499642911798285
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "unrelated": 3,
+              "missing": 1
+            },
+            "conflict": {
+              "unrelated": 2,
+              "missing": 2
+            },
+            "related": {
+              "unrelated": 13,
+              "missing": 7,
+              "related": 6
+            },
+            "unrelated": {
+              "missing": 162,
+              "unrelated": 14
+            }
+          }
+        },
+        "live": null,
+        "observedCost": {
+          "correctPositive": 0,
+          "rub": "0",
+          "rubPerCorrectPositive": null
+        },
+        "manualReviews": 38,
+        "projectedRubAtMean": "1.7034276038365377925"
+      },
+      "deep": {
+        "pairs": 65,
+        "judged": 65,
+        "unjudged": 0,
+        "byClass": {
+          "related": 25,
+          "unrelated": 33,
+          "duplicate": 4,
+          "conflict": 3
+        },
+        "nonTarget": 58,
+        "retrieved": {
+          "duplicate": {
+            "k": 4,
+            "n": 4,
+            "value": 1.0,
+            "wilson95": [
+              0.5100999795960008,
+              1
+            ]
+          },
+          "conflict": {
+            "k": 3,
+            "n": 4,
+            "value": 0.75,
+            "wilson95": [
+              0.3006360524426366,
+              0.9544139373553637
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "unrelated": 4
+            },
+            "conflict": {
+              "unrelated": 3,
+              "missing": 1
+            },
+            "related": {
+              "unrelated": 19,
+              "related": 6,
+              "missing": 1
+            },
+            "unrelated": {
+              "missing": 143,
+              "unrelated": 33
+            }
+          }
+        },
+        "live": null,
+        "observedCost": {
+          "correctPositive": 0,
+          "rub": "0",
+          "rubPerCorrectPositive": null
+        },
+        "manualReviews": 65,
+        "projectedRubAtMean": "2.91375774340460411875"
+      },
+      "all": {
+        "pairs": 73,
+        "judged": 73,
+        "unjudged": 0,
+        "byClass": {
+          "related": 25,
+          "unrelated": 41,
+          "duplicate": 4,
+          "conflict": 3
+        },
+        "nonTarget": 66,
+        "retrieved": {
+          "duplicate": {
+            "k": 4,
+            "n": 4,
+            "value": 1.0,
+            "wilson95": [
+              0.5100999795960008,
+              1
+            ]
+          },
+          "conflict": {
+            "k": 3,
+            "n": 4,
+            "value": 0.75,
+            "wilson95": [
+              0.3006360524426366,
+              0.9544139373553637
+            ]
+          }
+        },
+        "local": {
+          "duplicate": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "conflict": {
+            "precision": {
+              "k": 0,
+              "n": 0,
+              "value": null,
+              "wilson95": null
+            },
+            "recall": {
+              "k": 0,
+              "n": 4,
+              "value": 0.0,
+              "wilson95": [
+                0,
+                0.48990002040399916
+              ]
+            },
+            "passed": false
+          },
+          "confusion": {
+            "duplicate": {
+              "unrelated": 4
+            },
+            "conflict": {
+              "unrelated": 3,
+              "missing": 1
+            },
+            "related": {
+              "unrelated": 19,
+              "related": 6,
+              "missing": 1
+            },
+            "unrelated": {
+              "missing": 135,
+              "unrelated": 41
+            }
+          }
+        },
+        "live": null,
+        "observedCost": {
+          "correctPositive": 0,
+          "rub": "0",
+          "rubPerCorrectPositive": null
+        },
+        "manualReviews": 73,
+        "projectedRubAtMean": "3.27237408105440154875"
+      }
+    },
+    "notes": 9
+  },
+  "languages": {
+    "ru": {
+      "duplicate": {
+        "precision": {
+          "k": 11,
+          "n": 12,
+          "value": 0.9166666666666666,
+          "wilson95": [
+            0.6461140782014047,
+            0.9851352905492264
+          ]
+        },
+        "recall": {
+          "k": 11,
+          "n": 12,
+          "value": 0.9166666666666666,
+          "wilson95": [
+            0.6461140782014047,
+            0.9851352905492264
+          ]
+        },
+        "passed": false
+      },
+      "conflict": {
+        "precision": {
+          "k": 10,
+          "n": 10,
+          "value": 1.0,
+          "wilson95": [
+            0.7224598312333834,
+            1
+          ]
+        },
+        "recall": {
+          "k": 10,
+          "n": 12,
+          "value": 0.8333333333333334,
+          "wilson95": [
+            0.5519636426153274,
+            0.9530358523851776
+          ]
+        },
+        "passed": false
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 11,
+          "invalid": 1
+        },
+        "conflict": {
+          "conflict": 10,
+          "invalid": 1,
+          "missing": 1
+        },
+        "related": {
+          "related": 9,
+          "invalid": 1,
+          "unrelated": 1,
+          "duplicate": 1
+        },
+        "unrelated": {
+          "missing": 3,
+          "unrelated": 9
+        }
+      }
+    },
+    "en": {
+      "duplicate": {
+        "precision": {
+          "k": 11,
+          "n": 12,
+          "value": 0.9166666666666666,
+          "wilson95": [
+            0.6461140782014047,
+            0.9851352905492264
+          ]
+        },
+        "recall": {
+          "k": 11,
+          "n": 12,
+          "value": 0.9166666666666666,
+          "wilson95": [
+            0.6461140782014047,
+            0.9851352905492264
+          ]
+        },
+        "passed": false
+      },
+      "conflict": {
+        "precision": {
+          "k": 9,
+          "n": 9,
+          "value": 1.0,
+          "wilson95": [
+            0.7008472464490407,
+            1
+          ]
+        },
+        "recall": {
+          "k": 9,
+          "n": 12,
+          "value": 0.75,
+          "wilson95": [
+            0.46768966087934005,
+            0.9110599603710386
+          ]
+        },
+        "passed": false
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 11,
+          "invalid": 1
+        },
+        "conflict": {
+          "conflict": 9,
+          "invalid": 2,
+          "duplicate": 1
+        },
+        "related": {
+          "invalid": 1,
+          "related": 11
+        },
+        "unrelated": {
+          "unrelated": 9,
+          "missing": 3
+        }
+      }
+    },
+    "mixed": {
+      "duplicate": {
+        "precision": {
+          "k": 6,
+          "n": 6,
+          "value": 1.0,
+          "wilson95": [
+            0.6096569663469354,
+            0.9999999999999999
+          ]
+        },
+        "recall": {
+          "k": 6,
+          "n": 6,
+          "value": 1.0,
+          "wilson95": [
+            0.6096569663469354,
+            0.9999999999999999
+          ]
+        },
+        "passed": true
+      },
+      "conflict": {
+        "precision": {
+          "k": 5,
+          "n": 5,
+          "value": 1.0,
+          "wilson95": [
+            0.5655085052479191,
+            1
+          ]
+        },
+        "recall": {
+          "k": 5,
+          "n": 6,
+          "value": 0.8333333333333334,
+          "wilson95": [
+            0.43649056343635395,
+            0.9699474141282697
+          ]
+        },
+        "passed": false
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 6
+        },
+        "conflict": {
+          "missing": 1,
+          "conflict": 5
+        },
+        "related": {
+          "invalid": 2,
+          "related": 4
+        },
+        "unrelated": {
+          "missing": 6
+        }
+      }
+    }
+  }
+}
