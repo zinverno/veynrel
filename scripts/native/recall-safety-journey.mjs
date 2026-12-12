@@ -29,7 +29,8 @@ export async function runRecallSafety({ main, wait, pass, shot, providerUrl, rep
     }void 0`);
   const before = await main.ev(writes);
   await pass("Ready index is disclosed on the combined review action",
-    button("recall-neighbors")+".textContent.includes('including local index')");
+    button("recall-neighbors")+".textContent==='Quick review with local index' && "+
+    button("recall-neighbors-deep")+".textContent==='Deep review'");
   await click("recall-neighbors");
   await wait("document.querySelectorAll('[data-health-action=recall-defer]').length===2");
   await pass("Index and lexical review keep two distinct peers and no grades",

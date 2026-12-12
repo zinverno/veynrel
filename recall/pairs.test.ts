@@ -197,3 +197,21 @@ test.each([0,5])("priority from either direction keeps distinct results within t
   expect(result).toHaveLength(100);
   expect(result.map(f=>cards.indexOf(f.cards[1]))).toEqual([...new Set([...first,...all])].slice(0,100));
 });
+
+test("deep review expands dense evidence while retaining quick findings and the same manual verdicts",async()=>{
+  const cards=Array.from({length:10},(_,i)=>card("Reading room policy section "+i+"?","See chapter "+i,i+".md"));
+  const signal=new AbortController().signal;
+  const seed=cards.at(-1)!;
+  const fast=await reviewNeighbors(seed,cards,signal);
+  const expanded=await reviewNeighbors(seed,cards,signal,undefined,true);
+  expect(expanded.filter(v=>v.priority).length).toBeGreaterThan(fast.filter(v=>v.priority).length);
+  for(const item of fast)expect(expanded.find(v=>v.cards[1]===item.cards[1])).toMatchObject({
+    kind:item.kind,...item.priority?{priority:true}:{}
+  });
+  const sparse=[card("What gas?", "Neon"),card("Тип облака?", "Перистое")];
+  expect(await reviewNeighbors(sparse[0],sparse,signal,undefined,true)).toMatchObject([{kind:"candidate",priority:true}]);
+  const peers=cards.slice(0,3).map(c=>({...c,path:"Other.md"}));
+  const lead=sourceLeads(seed,[seed,...peers],[{path:"Other.md",score:.7}])[0];
+  const items=await reviewNeighbors(seed,[seed,...peers],signal,lead,true);
+  expect(items.map(f=>f.score)).toEqual([.7,.7,.7]);
+});

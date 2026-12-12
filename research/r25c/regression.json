@@ -1,0 +1,94 @@
+{
+  "series": "ea0252d2be575c61f3cb4f4d7c9e1c1be7a361f860cd8a6b2d3d3e0a83a3a286",
+  "verifiedLogs": {
+    "lab": {
+      "exitCode": 0,
+      "logSHA256": "3c4546d50591d7d5a1cbab25e6594ac67d09d6805af2912fa404d95a69217349",
+      "observed": "Ran 11 tests"
+    },
+    "isolation": {
+      "exitCode": 0,
+      "logSHA256": "719779ac2603d6491aa7f4885b1306dad2e8b49639d237304fc115dc08b09f16",
+      "observed": "pass 2"
+    },
+    "full": {
+      "exitCode": 0,
+      "logSHA256": "c5cbbb9382dd598a3f6eef27577f7cc6615e53cd149b2953ae9f4897a7745e44",
+      "observed": "5953 passed (5953)"
+    },
+    "recall-mut": {
+      "exitCode": 0,
+      "logSHA256": "cf4600f81adcb307921aa14c259b3b5694ccf89332bc0c9733aafe7690561a4f",
+      "observed": "11/11 Recall mutations killed"
+    },
+    "proposals-mut": {
+      "exitCode": 0,
+      "logSHA256": "27e62728cb150824a768a50a11945b5ef7c7f005f6c828190b696727eea961a0",
+      "observed": "5/5 Stage 11 mutations killed"
+    },
+    "org-mut": {
+      "exitCode": 0,
+      "logSHA256": "6e6a4476f96af8b352ce20730e685a9c3e207897bda7e0d292e836079dd00552",
+      "observed": "5/5 organization mutations killed"
+    },
+    "full-lint": {
+      "exitCode": 0,
+      "logSHA256": "79228ad4d6c721699c7efabef1a3055b939fd3c5ceee7aa2261461acba92a6bc",
+      "observed": "0 errors, 6 warnings"
+    }
+  },
+  "testFiles": 247,
+  "installerRuntime": "fb3479e6e12a5bc842a51f4ec8cb474d1a20bb46522336fc505d2a5cd2b6eb7e",
+  "launcherSHA256": "546b2f9b5d689db78761321db1edc2ca52bc743097c307bc80121fff3660c5f3",
+  "journeySHA256": "18a268cf527d4ea0cd70ce5073263c3c5c5ede76b2f2f923c257355e183dea4e",
+  "reviewedWarnings": "Six pre-existing fetch advisories. No changed rule or warning budget.",
+  "firstAttempts": {
+    "verification.log": "3e4cb713d44522e87de9fa88668c56b4993465c902bb6d92d3fd7579b79a80b7",
+    "safety-summary.log": "b1ebe6fb30274a444bf25542b55b7cedc1789546f991811d82d864deb98028f7",
+    "safety-final.log": "ba0f03816e1339022cd501278098e2cab2b2e8e351d4de7e4ebb8afca8347d0c",
+    "full-lint.log": "a82779049e662c2224a0b6d4fff7a0bb4cdf50204ee83de95b119ab07557e1d7",
+    "full-interrupted.log": "5563e52e50a63d0d492e40c806164bb9464a64d79295cf4707a38490664d92c0"
+  },
+  "exits": [
+    "23:01:41 full-lint exit 1",
+    "23:02:01 history-10000 exit 0",
+    "23:02:06 history-50000 exit 0",
+    "23:02:10 history-100000 exit 0",
+    "23:02:44 feature-video exit 0",
+    "23:03:18 fresh-summary exit 0",
+    "23:03:54 minimal-summary exit 0",
+    "23:04:02 stable-summary exit 0",
+    "23:04:11 redesign-summary exit 0",
+    "23:04:51 radial-summary exit 0",
+    "23:05:17 batch-summary exit 0",
+    "23:05:24 safety-summary exit 1",
+    "23:05:31 pair-summary exit 0",
+    "23:05:31 lab exit 0",
+    "23:05:31 isolation exit 0",
+    "23:06:23 safety-summary exit 0",
+    "23:08:01 full exit 143",
+    "23:10:31 full exit 0",
+    "23:11:01 recall-mut exit 0",
+    "23:11:09 proposals-mut exit 0",
+    "23:11:32 org-mut exit 0",
+    "23:13:23 full-lint exit 0"
+  ],
+  "nativeCounts": {
+    "fresh2": 64,
+    "minimal": 65,
+    "r24-10000": 4,
+    "r24-100000": 4,
+    "r24-50000": 4,
+    "r24-workshop": 27,
+    "r25c-cloud-video": 13,
+    "r25c-cloud": 12,
+    "resume-batch-full": 9,
+    "semantic-floating-radial": 68,
+    "semantic-floating-recall-pair": 7,
+    "semantic-floating-recall-safety": 14,
+    "upgrade-redesign": 5,
+    "upgrade-stable": 5
+  },
+  "paidInsideObsidian": 0,
+  "filesChangedAfterFreeze": "Type assertions after array validation, test mock binding and safety journey labels. Frozen runtime byte equality checked."
+}

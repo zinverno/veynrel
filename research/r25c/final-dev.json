@@ -1,0 +1,157 @@
+{
+  "results": [
+    {
+      "expected": "conflict",
+      "actual": "conflict",
+      "sha": "7b868de21f66eed6975e1253cf22a23444ec1b6efc0ec24805ea7133158596b7"
+    },
+    {
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "sha": "29d71624b593266a3d328e4f1e974c20653639ad8a98546f0eb8250690f5a6d1"
+    },
+    {
+      "expected": "related",
+      "actual": "conflict",
+      "sha": "f466400e7a014a38b7fed0eb2876d7882d17efef57772a013765423d2ba9211b"
+    },
+    {
+      "expected": "related",
+      "actual": "related",
+      "sha": "a2ee8303e207c6a0ccb57a6241e4a1ab202f7b92c3e5a3ab7282450a312f3d55"
+    },
+    {
+      "expected": "conflict",
+      "actual": "conflict",
+      "sha": "7cca4bdc45015f4dd53d17a467142fadf2497fe213156f3df1269c8ad1bb23fc"
+    },
+    {
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "sha": "f17bc3a1179b916df609799df078d62e58fbebd859a38137b807ee37da6bce26"
+    },
+    {
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "sha": "3bb8df35192104be1a82e749e4f6c9b334a64571302a5169ddd571fd03c9c15a"
+    },
+    {
+      "expected": "related",
+      "actual": "related",
+      "sha": "6916936d0a424e95c301f8bbe4d70e650b4fbd6d4d2ae7f68ad02b6e3ed24a40"
+    },
+    {
+      "expected": "conflict",
+      "actual": "conflict",
+      "sha": "e8bd9f02efd21a76e23d1d1670e5b0a89b8034283596ee0f6ac1f59d84d9c67a"
+    },
+    {
+      "expected": "related",
+      "actual": "related",
+      "sha": "f780474b6108ad622bfd754c21aa7974fc8abf8d080d63af78006ec31d433132"
+    },
+    {
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "sha": "3f4ea3a2505ae2b7b8bb18461f2bad683019766994f43c82f4f9bd3e1765c0da"
+    },
+    {
+      "expected": "conflict",
+      "actual": "related",
+      "sha": "639709766b8b578360b823d25a4f05b11be5c247e50b8f94c4d0ae0ef5bf500a"
+    },
+    {
+      "expected": "related",
+      "actual": "related",
+      "sha": "42a22f50944f4e4f7f4d87581c000963380a7b237bd81d802716b4971a55dab7"
+    },
+    {
+      "expected": "related",
+      "actual": "duplicate",
+      "sha": "b09bc8765c604a317211466f9ecaadfde44ba37c8dbfc03e9009e4c957c1231d"
+    },
+    {
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "sha": "d8e90efc2b533a3d2a462cec725945cc6f1f32c9b5ed30af67301587110dadf9"
+    },
+    {
+      "expected": "conflict",
+      "actual": "conflict",
+      "sha": "c484ecb7ac990be7bdcf5bfbcd3f97f526574b4130845583057866b25882c141"
+    },
+    {
+      "expected": "related",
+      "actual": "related",
+      "sha": "3d46d71c421b55aa35eb3343dfe9f7c3a9e2c1c89d3d62839dbae2621641b3f3"
+    },
+    {
+      "expected": "conflict",
+      "actual": "conflict",
+      "sha": "13297d39e667be17a30fe971332716da01a3f3ad9a2e27753f164a18cc7b078f"
+    },
+    {
+      "expected": "related",
+      "actual": "related",
+      "sha": "e85fe77225275b67669fdd71b658caddebd7a1fbae878e9b293fbcad740d5978"
+    },
+    {
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "sha": "0079bbd888f78c99339f5f55072eff16ed7e72994ac70ac36a9d210d9540de32"
+    },
+    {
+      "expected": "related",
+      "actual": "related",
+      "sha": "33d1f2872b3608bd66a117da454d1fd9e4ee01ea887943feb3641909667c802d"
+    },
+    {
+      "expected": "conflict",
+      "actual": "conflict",
+      "sha": "7bb468b76529a5e76023c9e64a10b950f6b758140beca1730dfb6cb76e96cb81"
+    },
+    {
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "sha": "b9216fdeb5d72449974ac999f139d7e1f4f3f91ce897e1bf761967b343f02010"
+    },
+    {
+      "expected": "related",
+      "actual": "related",
+      "sha": "e63ef2feaae279799c606447d1bd5406f24bb6a99540633949aae785a2668806"
+    },
+    {
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "sha": "3936e358000bfaba86e50342b215face991c2030c4e6f3aca94cacd301d697af"
+    },
+    {
+      "expected": "related",
+      "actual": "related",
+      "sha": "feec828c066102de4ccaf9507f7f7a2680ce5252851679a7234fcbff81d68ec7"
+    },
+    {
+      "expected": "conflict",
+      "actual": "conflict",
+      "sha": "6421f72f367edcd5e4359a1c23dd433c948892d9be2010a8dae39fbe75a02580"
+    },
+    {
+      "expected": "related",
+      "actual": "related",
+      "sha": "faf0ac4795f49b7479ff512f74b88dac320e8391742c549647ab6313a0895d27"
+    }
+  ],
+  "gates": [
+    {
+      "label": "duplicate",
+      "tp": 8,
+      "fp": 1
+    },
+    {
+      "label": "conflict",
+      "tp": 7,
+      "fp": 1
+    }
+  ],
+  "admit": false
+}

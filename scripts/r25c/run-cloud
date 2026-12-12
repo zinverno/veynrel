@@ -1,0 +1,32 @@
+#!/bin/bash
+set -euC
+[[ $1 =~ ^[a-z0-9-]+$ ]]
+research/benchmark-lab/offline env RECALL_VIDEO="${2:-0}" python - >"$BASE/runs/$1.log" 2>&1 <<'PY'
+from pathlib import Path
+import sys
+sys.path.insert(0,'scripts/native')
+import run
+src=Path('scripts/recall-topics-native.mjs').read_text()
+a=src.index('  if (stableAssets && JSON.parse',src.index('  child = start(); await connect();\n  report.versions'))
+b=src.index('  report.providerRequests = requests.length; report.passed = true;',a)
+src=src[:a]+"""
+  const tool=await import('/work/scripts/r25c/cloud.mjs');
+  await tool.runScenario({ev,wait,shot,pass,click,openRecall,openNote,report,pause,
+    restart:async()=>{await stop();child=start();await connect();}});
+  assert.equal(requests.length,0); assert.deepEqual(report.exceptions,[]);
+"""+src[b:]
+src=src.replace("from './native/session.mjs'","from '/work/scripts/native/session.mjs'").replace("const ROOT = fileURLToPath(new URL('../', import.meta.url));","const ROOT='/work/';")
+src=src.replace('  child = start(); await connect();\n  report.versions',"""  fs.writeFileSync(vault+'/Panel.md','PRIVATE_NOTE_BODY\\n## Flashcards\\nWhich port at Aster?::Six\\nWhich port at Aster?::Seven\\nWhat mineral forms the inlay?::Malachite\\nЧем украшена крышка?::Малахит\\n');
+  fs.writeFileSync(vault+'/Rank.md', '## Flashcards'+Array.from({length:10},(_,i)=>'\\nReading room policy section '+i+'?::See chapter '+i).join('')+'\\n');
+  child = start(); await connect();
+  report.versions""")
+src=src.replace("  await cdp('Page.bringToFront');\n}", """  await cdp('Page.bringToFront');
+  if (process.env.RECALL_VIDEO==="1") {
+    await ev('window.moveTo(0,0);window.resizeTo(1600,1000);void 0');
+    await pause(500);
+  }
+}""")
+with Path('/tmp/r25-driver.mjs').open('x') as out:out.write(src)
+root='/tmp/veynrel-recall-native-r25'
+sys.exit(run.run(['node','/tmp/r25-driver.mjs',root,'/work'],root,360))
+PY

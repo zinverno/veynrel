@@ -106,6 +106,7 @@ export class VeynrelHealthView extends ItemView {
   private knowledgeConfirmation?: DeepKnowledgeConsent;
   private cleanupRecall?: () => void;
   private recallFocusKey?: string;
+  private authoringContext?: { sourcePath?: string; selectionLength?: number };
   private dueWakeup?: number;
   private dueWindow?: Window;
   private semanticSetup?: SemanticSetupState;
@@ -201,7 +202,16 @@ export class VeynrelHealthView extends ItemView {
       this.unsubscribeDeep?.();
       this.unsubscribeDeep = this.deep?.subscribe(() => this.render());
       this.unsubscribeAuthoring?.();
-      this.unsubscribeAuthoring = this.authoring?.subscribe(() => this.render());
+      this.unsubscribeAuthoring = this.authoring?.subscribe(cause => {
+        // Activating the workspace can echo an unchanged layout after initial focus.
+        // Never skip settings, confirmation, generation or controller notifications.
+        if (cause === "workspace" && this.route.page === "recall" && !this.focusDestination && this.authoringContext) {
+          const next = this.authoring!.getSnapshot();
+          if (next.state === "idle" && next.sourcePath === this.authoringContext.sourcePath &&
+            next.selectionLength === this.authoringContext.selectionLength) return;
+        }
+        this.render();
+      });
       this.unsubscribeConnect?.();
       this.unsubscribeConnect = this.connect?.subscribe(() => { this.connectResult = undefined; this.render(); });
       this.unsubscribeComparison?.();
@@ -261,7 +271,7 @@ export class VeynrelHealthView extends ItemView {
     this.leaveRecall(); this.dueWindow = undefined;
     this.unsubscribeSemantic?.(); this.unsubscribeSemantic = undefined; this.semanticSetup = undefined;
     this.unsubscribeDeep?.(); this.unsubscribeDeep = undefined; this.deepSetup = undefined;
-    this.unsubscribeAuthoring?.(); this.unsubscribeAuthoring = undefined;
+    this.unsubscribeAuthoring?.(); this.unsubscribeAuthoring = undefined; this.authoringContext = undefined;
     this.unsubscribeConnect?.(); this.unsubscribeConnect = undefined;
     this.connectSetup = undefined; this.connectConfirmation = undefined; this.connectResult = undefined;
     this.knowledgeConfirmation = undefined;
@@ -278,7 +288,7 @@ export class VeynrelHealthView extends ItemView {
     if (!this.body || !this.status || !this.areaIndex) return;
     this.clearKnowledgeElapsedTimer();
     const state = this.controller.getState();
-    const model = healthHomeViewModel(state, Boolean(resolveHealthNote(this.app, this.controller.getRecommendationPath())));
+    const model = healthHomeViewModel(state, Boolean(resolveHealthNote(this.app, state.recommendationFinding?.notePaths[0])));
     const onboarding = healthOnboardingViewModel(state, model);
     const active = this.contentEl.ownerDocument.activeElement;
     const hadFocus = active && this.contentEl.contains(active);
@@ -373,6 +383,7 @@ export class VeynrelHealthView extends ItemView {
     const recallSnapshot = normal && this.route.page === "recall" ? this.recall?.getSnapshot() : undefined;
     const recall = recallSnapshot ? recallViewModel(recallSnapshot) : undefined;
     const authoring = recall && !recallSnapshot?.session ? this.authoring?.getSnapshot() : undefined;
+    this.authoringContext = authoring?.state === "idle" ? { sourcePath:authoring.sourcePath, selectionLength:authoring.selectionLength } : undefined;
     const connectSnapshot = normal && this.route.page === "connect" ? this.connect?.getSnapshot() : undefined;
     if (scope.selection.kind === "folder" && scope.selection.missing && ["health", "findings", "discover"].includes(this.route.page)) {
       surface.createEl("p", { text: t("@workspace.missing"), attr: { role: "alert" } });

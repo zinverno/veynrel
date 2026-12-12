@@ -1,0 +1,264 @@
+{
+  "assets": {
+    "main.js": "fb3479e6e12a5bc842a51f4ec8cb474d1a20bb46522336fc505d2a5cd2b6eb7e",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+  },
+  "rows": [
+    {
+      "openMs": 19.100000000093132,
+      "sha": "f4407efb10ea1d79e0858918f0e004bc62639e382138127d36ec5e7b1acce8df",
+      "calls": {
+        "render": 1,
+        "navigate": 1,
+        "getSnapshot": 5,
+        "initialize": 1,
+        "library": 0,
+        "history": 0,
+        "fullHistory": 0,
+        "recallSources": 0,
+        "activate": 1,
+        "getState": 2,
+        "focus": 1
+      },
+      "ms": {
+        "render": 16.899999999906868,
+        "navigate": 18.5999999998603,
+        "getSnapshot": 1.8000000000465661,
+        "initialize": 0,
+        "library": 0,
+        "history": 0,
+        "fullHistory": 0,
+        "recallSources": 0,
+        "activate": 0.4000000001396984,
+        "getState": 0.8999999999068677,
+        "focus": 11.699999999953434
+      },
+      "events": [
+        [
+          "focus",
+          7,
+          11.699999999953434,
+          "recall"
+        ],
+        [
+          "render",
+          1.8999999999068677,
+          16.899999999906868,
+          "recall"
+        ],
+        [
+          "navigate",
+          0.19999999995343387,
+          18.5999999998603,
+          "recall"
+        ]
+      ],
+      "sync": 19
+    },
+    {
+      "openMs": 20.300000000046566,
+      "sha": "4a7561b62d0c488c690944f41c5e708225335af6795d164ca2f251bb828b26c1",
+      "calls": {
+        "render": 1,
+        "navigate": 1,
+        "getSnapshot": 5,
+        "initialize": 1,
+        "library": 0,
+        "history": 0,
+        "fullHistory": 0,
+        "recallSources": 0,
+        "activate": 1,
+        "getState": 2,
+        "focus": 1
+      },
+      "ms": {
+        "render": 18.399999999906868,
+        "navigate": 19.699999999953434,
+        "getSnapshot": 1.7000000001862645,
+        "initialize": 0,
+        "library": 0,
+        "history": 0,
+        "fullHistory": 0,
+        "recallSources": 0,
+        "activate": 0.10000000009313226,
+        "getState": 0.6999999999534339,
+        "focus": 12
+      },
+      "events": [
+        [
+          "focus",
+          7.7999999998137355,
+          12,
+          "recall"
+        ],
+        [
+          "render",
+          1.5,
+          18.399999999906868,
+          "recall"
+        ],
+        [
+          "navigate",
+          0.19999999995343387,
+          19.699999999953434,
+          "recall"
+        ]
+      ],
+      "sync": 20.200000000186265
+    },
+    {
+      "openMs": 19.299999999813735,
+      "sha": "64f95bd590eee4db377f37907158e44318a87f04f118c0cdf0cb16b10cf42493",
+      "calls": {
+        "render": 1,
+        "navigate": 1,
+        "getSnapshot": 5,
+        "initialize": 1,
+        "library": 0,
+        "history": 0,
+        "fullHistory": 0,
+        "recallSources": 0,
+        "activate": 1,
+        "getState": 2,
+        "focus": 1
+      },
+      "ms": {
+        "render": 17.5,
+        "navigate": 18.800000000046566,
+        "getSnapshot": 1.6000000000931323,
+        "initialize": 0,
+        "library": 0,
+        "history": 0,
+        "fullHistory": 0,
+        "recallSources": 0,
+        "activate": 0.30000000004656613,
+        "getState": 0.7000000001862645,
+        "focus": 11.800000000046566
+      },
+      "events": [
+        [
+          "focus",
+          7,
+          11.800000000046566,
+          "recall"
+        ],
+        [
+          "render",
+          1.5,
+          17.5,
+          "recall"
+        ],
+        [
+          "navigate",
+          0.19999999995343387,
+          18.800000000046566,
+          "recall"
+        ]
+      ],
+      "sync": 19.199999999953434
+    },
+    {
+      "openMs": 24.199999999953434,
+      "sha": "3dd21a4e1aaa13024af8ac36a488c6f524a92816ebc143bb82a35f53f01dc427",
+      "calls": {
+        "render": 1,
+        "navigate": 1,
+        "getSnapshot": 5,
+        "initialize": 1,
+        "library": 0,
+        "history": 0,
+        "fullHistory": 0,
+        "recallSources": 0,
+        "activate": 1,
+        "getState": 2,
+        "focus": 1
+      },
+      "ms": {
+        "render": 22.5,
+        "navigate": 23.799999999813735,
+        "getSnapshot": 1.8000000000465661,
+        "initialize": 0,
+        "library": 0,
+        "history": 0,
+        "fullHistory": 0,
+        "recallSources": 0,
+        "activate": 0.19999999995343387,
+        "getState": 0.8000000000465661,
+        "focus": 16
+      },
+      "events": [
+        [
+          "focus",
+          7.800000000046566,
+          16,
+          "recall"
+        ],
+        [
+          "render",
+          1.5,
+          22.5,
+          "recall"
+        ],
+        [
+          "navigate",
+          0.20000000018626451,
+          23.799999999813735,
+          "recall"
+        ]
+      ],
+      "sync": 24.199999999953434
+    },
+    {
+      "openMs": 22.699999999953434,
+      "sha": "eace451488b6e6149d135c997a1994c13a42bbaffb47954ec5539fb6b326f0a9",
+      "calls": {
+        "render": 1,
+        "navigate": 1,
+        "getSnapshot": 5,
+        "initialize": 1,
+        "library": 0,
+        "history": 0,
+        "fullHistory": 0,
+        "recallSources": 0,
+        "activate": 1,
+        "getState": 2,
+        "focus": 1
+      },
+      "ms": {
+        "render": 19.699999999953434,
+        "navigate": 21.899999999906868,
+        "getSnapshot": 1.8999999999068677,
+        "initialize": 0,
+        "library": 0,
+        "history": 0,
+        "fullHistory": 0,
+        "recallSources": 0,
+        "activate": 0.39999999990686774,
+        "getState": 1,
+        "focus": 12.899999999906868
+      },
+      "events": [
+        [
+          "focus",
+          9.5,
+          12.899999999906868,
+          "recall"
+        ],
+        [
+          "render",
+          2.699999999953434,
+          19.699999999953434,
+          "recall"
+        ],
+        [
+          "navigate",
+          0.5,
+          21.899999999906868,
+          "recall"
+        ]
+      ],
+      "sync": 22.699999999953434
+    }
+  ]
+}

@@ -48,7 +48,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
   private captured?: RecallSourceHandoff;
   private disposed = false;
   private preview?: AbortController;
-  private readonly listeners = new Set<() => void>();
+  private readonly listeners = new Set<(cause?: "workspace") => void>();
   private readonly cleanup: (() => void)[];
 
   constructor(private readonly app: App, private readonly settings: LanguageModelSettingsPort,
@@ -63,7 +63,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
     })];
     const changed = () => {
       if (this.confirmation && !this.captured && this.currentNote() !== this.confirmation.file) this.cancelConfirmation();
-      this.notify();
+      this.notify("workspace");
     };
     const refs = [app.workspace.on("active-leaf-change", changed), app.workspace.on("file-open", changed), app.workspace.on("layout-change", changed)];
     this.cleanup.push(() => refs.forEach((ref) => app.workspace.offref(ref)));
@@ -346,9 +346,9 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
     this.result = result; this.state = result.status === "error" ? "error" : "success";
     this.notify(); return { ...result };
   }
-  subscribe(listener: () => void): () => void { this.listeners.add(listener); return () => { this.listeners.delete(listener); }; }
+  subscribe(listener: (cause?: "workspace") => void): () => void { this.listeners.add(listener); return () => { this.listeners.delete(listener); }; }
   dispose(): void { this.disposed = true; this.closePortability?.(); this.preview?.abort(); this.confirmation = undefined; this.cleanup.forEach((cleanup) => cleanup()); this.listeners.clear(); }
-  private notify(): void { if (!this.disposed) for (const listener of [...this.listeners]) { try { listener(); } catch { /* Presentation cannot fail writes. */ } } }
+  private notify(cause?: "workspace"): void { if (!this.disposed) for (const listener of [...this.listeners]) { try { listener(cause); } catch { /* Presentation cannot fail writes. */ } } }
 }
 
 /** Also protect programmatic generation before the domain parser strips frontmatter or selects a fragment. */
