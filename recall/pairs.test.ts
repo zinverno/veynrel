@@ -159,3 +159,24 @@ test("cross-script leads and rare terms recover candidates without changing thei
   expect(leads[0]?.kind).toBe("candidate");
   expect(await qualityPairs(cards,new AbortController().signal)).toEqual([]);
 });
+
+test("focus preserves either direction and makes the long tail available without duplicate suggestions",async()=>{
+  const cards=Array.from({length:10},(_,i)=>card("Reading room policy section "+i+"?","See chapter "+i,i+".md"));
+  const signal=new AbortController().signal;
+  const seed=cards.at(-1)!;
+  const items=await reviewNeighbors(seed,cards,signal);
+  expect(items.length).toBeGreaterThan(2);
+  expect(items.some(f=>!f.priority)).toBe(true);
+  const peer=items.find(f=>!f.priority)!.cards[1];
+  const leads=sourceLeads(seed,cards,[{path:peer.path,score:0.93}]);
+  const focused=await reviewNeighbors(seed,cards,signal,leads[0]);
+  expect(focused[0]).toMatchObject({priority:true,cards:[seed,peer],score:.93});
+  expect(new Set(focused.map(f=>f.cards[1])).size).toBe(items.length);
+  expect(focused.find(f=>f.cards[1]===peer)?.kind).toBe(items.find(f=>f.cards[1]===peer)?.kind);
+  const reverse=await reviewNeighbors(peer,cards,signal);
+  expect(reverse.find(f=>f.cards[1]===seed)?.priority).toBe(false);
+  const other=card("Независимый вопрос?","Совет","Note.md");
+  const extra=sourceLeads(seed,[seed,other],[{path:other.path,score:.85}])[0];
+  expect(await reviewNeighbors(seed,[seed,other],signal,extra)).toEqual([{...extra,priority:true}]);
+  expect(await reviewNeighbors(seed,cards,signal,extra)).toEqual(items);
+});
