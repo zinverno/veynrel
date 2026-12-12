@@ -1715,9 +1715,9 @@ export default class AIHubPlugin extends Plugin {
     settings: AIHubSettings = this.settings,
     options: RecallGenerationOptions = DEFAULT_GENERATION_OPTIONS,
   ): Promise<{ newContent: string; cardCount: number }> {
-    const { newContent, cardCount } = await generateRecall(content, prompt, options, (system, source) =>
+    const { newContent, cardCount, drafts } = await generateRecall(content, prompt, options, (system, source) =>
       callOpenRouter(settings, system, source, { requireFinishReason: true }));
-    return { newContent, cardCount };
+    return { newContent, cardCount, ...(drafts[0]?.evidence ? { drafts } : {}) };
   }
 
   async generateFlashcardsForNote(file: TFile) {

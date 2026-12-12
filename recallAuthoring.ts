@@ -1,4 +1,4 @@
-import { reviewRecallInsertion } from "./recallInsertPreview";
+import { editRecallInsertion } from "./recallInsertPreview";
 import { protectedMarkdownContent } from "./utils/protectedMarkdown";
 import { t } from "./i18n";
 import { registryFor, instructionPath, type PromptTicket } from "./instructions/registry";
@@ -49,9 +49,9 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
 
   constructor(private readonly app: App, private readonly settings: LanguageModelSettingsPort,
     private readonly recall: RecallProductPort,
-    private readonly build: (content: string, settings: LanguageModelSettingsSnapshot, options?: RecallGenerationOptions, prompt?: string) => Promise<{ newContent: string; cardCount: number }>,
+    private readonly build: (content: string, settings: LanguageModelSettingsSnapshot, options?: RecallGenerationOptions, prompt?: string) => Promise<{ newContent: string; cardCount: number; drafts?: import("./recall/authoring").RecallDraft[] }>,
     private readonly prompts?: { get(): string; save(prompt?: string): Promise<void> },
-    private readonly review = reviewRecallInsertion) {
+    private readonly review = editRecallInsertion) {
     this.cleanup = [settings.subscribe(() => {
       if (!this.captured || this.confirmation && !this.captured.current()) this.cancelConfirmation();
       this.notify();
@@ -203,7 +203,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
     if (view && !currentViews.includes(view)) return this.finish({ status: "error", reason: "conflict" });
     if (currentViews.some(view => view.editor && view.editor.getValue() !== content)) return this.finish({ status: "error", reason: "source-unsaved" });
     if (handoff && !handoff.current()) return this.finish({ status: "error", reason: "conflict" });
-    let generated: { newContent: string; cardCount: number };
+    let generated: { newContent: string; cardCount: number; drafts?: import("./recall/authoring").RecallDraft[] };
     try {
       generated = await this.build(content, settings, options, prompt); }
     catch (error) { return this.finish({ status: "error", reason: error instanceof RecallGenerationError ? error.reason : "generation-failed" }); }
@@ -223,7 +223,9 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
       this.state = "reviewing"; this.notify();
       let approved: boolean;
       try {
-        approved = await this.review(this.app, path, content, generated.newContent, this.preview.signal);
+        const reviewed = await this.review(this.app, path, content, generated.newContent, this.preview.signal, generated.drafts, options.tag);
+        approved = !!reviewed;
+        if (typeof reviewed === "object") generated = reviewed;
       } finally {
         this.preview = undefined;
       }

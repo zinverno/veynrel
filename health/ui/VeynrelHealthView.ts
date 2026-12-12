@@ -45,6 +45,7 @@ import type { DiscoverAction } from "./discoverViewModel";
 import { renderDiscover } from "./renderDiscover";
 import type { RecallProductPort } from "../../recall/product/types";
 import { recallViewModel } from "./recallViewModel";
+import { renderRecallLibrary } from "./renderRecallLibrary";
 import { renderRecall } from "./renderRecall";
 import type { RecallAuthoringPort } from "../../recall/product/recallAuthoringPort";
 import { recallAuthoringStatus, renderRecallAuthoring } from "./renderRecallAuthoring";
@@ -517,6 +518,11 @@ export class VeynrelHealthView extends ItemView {
         retry: () => { void port.retryLoad(); }, recover: () => port.requestRecovery(), cancelRecovery: () => port.cancelRecovery(),
         confirmRecovery: () => { void port.recoverStorage(); },
       });
+      if (port.library && recallSnapshot?.loadState === "ready" && !recallSnapshot.session && !recall.busy) {
+        const cleanup = this.cleanupRecall;
+        const closeLibrary = renderRecallLibrary(surface, port, path => { void this.openNote(path); });
+        this.cleanupRecall = () => { closeLibrary(); cleanup(); };
+      }
       if (authoring && this.authoring && recall.mode !== "confirm" && recall.mode !== "loading") {
         const author = this.authoring;
         renderRecallAuthoring(surface, authoring, {

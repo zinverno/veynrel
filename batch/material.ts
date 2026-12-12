@@ -2,7 +2,7 @@ import { parseYaml } from "obsidian";
 import {
   DEFAULT_GENERATION_OPTIONS,
   flashcardSections,
-  parseRecallOutput,
+  readDrafts, evidenceLine,
   prepareRecallSource,
   recallRoles,
   serializeRecallInsertion,
@@ -64,9 +64,10 @@ export async function recallRequest(
     .join("\n");
   if (supplement)
     ensure(existing.length && reference.length <= 16000, "card-limit");
+  const source = prepareRecallSource(content);
   const roles = recallRoles(
     prompt,
-    prepareRecallSource(content),
+    source,
     DEFAULT_GENERATION_OPTIONS,
   );
   if (supplement)
@@ -75,9 +76,9 @@ export async function recallRequest(
   return {
     roles,
     async finish(raw: string) {
-      const lines = await parseRecallOutput(
+      const drafts = await readDrafts(
         raw,
-        DEFAULT_GENERATION_OPTIONS.count,
+        DEFAULT_GENERATION_OPTIONS.count, source,
       );
       const known = new Set(existing.map((c) => c.id));
       const questions = new Map<string, Set<string>>();
@@ -88,7 +89,8 @@ export async function recallRequest(
       }
       const add: string[] = [],
         ids: string[] = [];
-      for (const line of lines) {
+      for (const draft of drafts) {
+        const { line } = draft;
         const [question, answer] = line.split("::"),
           c = createRecallCandidate({ path, question, answer });
         if (known.has(c.id)) continue;
@@ -100,7 +102,7 @@ export async function recallRequest(
           throw Error("question-conflict");
         questions.set(c.question, new Set([c.answer]));
         known.add(c.id);
-        add.push(line);
+        add.push(evidenceLine(draft, line, content.includes("\r\n") ? "\r\n" : "\n"));
         ids.push(c.id);
       }
       if (!add.length) return { text: content, cards: ids };

@@ -4039,3 +4039,15 @@
 .veynrel-organization-apply details pre { max-height: 16rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 .oa-progress-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--size-4-2); padding: var(--size-4-2) 0; border-top: 1px solid var(--background-modifier-border); }
 .oa-progress-row small { color: var(--text-muted); }
+
+.veynrel-recall-draft {
+  padding-block: var(--size-4-3);
+  border-top: 1px solid var(--background-modifier-border);
+  overflow-wrap: anywhere;
+}
+.veynrel-recall-draft textarea {
+  display: block;
+  width: 100%;
+  margin-top: var(--size-4-2);
+  resize: vertical;
+}

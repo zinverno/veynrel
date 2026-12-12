@@ -96,6 +96,9 @@ export async function runInstructions({
     await ev(
       `(async()=>{Object.assign(plugin.settings,{provider:'ollama',baseUrl:${JSON.stringify(providerUrl + "/v1")},model:'fixture-recall',apiKey:''});plugin.notifyLanguageModelSettingsChanged();const note=await app.vault.create('Upgrade selection.md','Two synthetic facts about learning and memory.');const leaf=app.workspace.getLeaf('tab');await leaf.openFile(note,{state:{mode:'source'}});app.workspace.setActiveLeaf(leaf,{focus:true});window.upgradeEditor=leaf.view.editor;upgradeEditor.focus();upgradeEditor.setSelection({line:0,ch:0},{line:0,ch:19});plugin.recallAuthoring.requestGeneration();window.generatedCards=plugin.recallAuthoring.generate()})()`,
     );
+  await wait("!!document.querySelector('[data-recall-preview=apply]')");
+  await ev("document.querySelectorAll('[data-recall-include]:not(:checked)').forEach(e=>e.click());void 0");
+  await wait("!!document.querySelector('[data-recall-preview=apply]:enabled')");
     await click("[data-recall-preview=apply]");
     await ev("generatedCards");
     assert(report.providerRequests.at(-1)?.legacyRecall);

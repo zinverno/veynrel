@@ -1,3 +1,4 @@
+import { inspectEvidence } from "../quality";
 import { createRecallCandidate } from "../domain/identity";
 import { matchesRecallScope } from "../domain/topics";
 import type { RecallScope } from "../domain/topics";
@@ -56,6 +57,17 @@ export class RecallService {
     }
     return this.active;
   }
+  library(scope: RecallScope) { return this.activeCards().filter(card => matchesRecallScope(card, scope)).map(copyRecallCard); }
+
+  async inspect(path: string, idea: string, scope: RecallScope, signal: AbortSignal) {
+    const capture = await this.source.captureNote(path, signal);
+    const cards = this.library(scope).filter(card => card.path === path);
+    if (!capture.complete || !capture.isCurrent() || capture.content === undefined) throw new RecallFreshnessError("stale-inventory");
+    const fresh = new Set(capture.cards.filter(c => matchesRecallScope(c, scope)).map(c => JSON.stringify([c.question, c.answer])));
+    if (cards.length !== fresh.size || cards.some(c => !fresh.has(JSON.stringify([c.question, c.answer])))) throw new RecallFreshnessError("stale-inventory");
+    return inspectEvidence(capture.content, cards, idea);
+  }
+
   getFacets() { this.activeCards(); return { tags: [...this.facets.tags], languages: [...this.facets.languages], paths: [...this.facets.paths] }; }
   getActiveCount() { return this.activeCards().length; }
 

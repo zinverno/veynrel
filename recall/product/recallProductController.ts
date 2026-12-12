@@ -146,6 +146,13 @@ export class RecallProductController implements RecallProductPort {
     if (this.session?.card?.path === path) { this.session = undefined; this.error = "source"; this.notify(); }
   }
 
+  library() { return this.ready && !this.session ? this.service!.library(this.scope) : []; }
+
+  async inspect(path: string, idea: string, signal: AbortSignal) {
+    if (!this.ready || this.session) throw Error();
+    return this.service!.inspect(path, idea, this.scope, signal);
+  }
+
   async startSession(): Promise<void> {
     if (!this.ready || this.session) return;
     this.error = undefined; const session: Session = { reviewed: 0 }; this.session = session;
