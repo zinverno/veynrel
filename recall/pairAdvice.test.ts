@@ -40,7 +40,7 @@ test("every positive needs consistent scope, direction, precision and entailment
     expect(()=>check({[field]:value})).toThrow();
     expect(()=>readAdvice(JSON.stringify({...vote,[field]:value}),material)).toThrow();
   }
-  for(const patch of [{targets:["quantity"]},{coexist:"unclear"},{targets:["ok",1]},{coexist:"no"}])
+  for(const patch of [{targets:["title","author"]},{targets:["quantity"]},{coexist:"unclear"},{targets:["ok",1]},{coexist:"no"}])
     expect(()=>check(patch)).toThrow();
   for(const patch of [{coexist:"yes"},{coexist:"unclear"},{choice:"open"},{choice:"unclear"},{targets:["",""]}])
     expect(()=>readAdvice(JSON.stringify({...vote,...patch}),material)).toThrow();

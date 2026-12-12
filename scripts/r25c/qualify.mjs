@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {api,card,write,sha} from '../r25/api.mjs';
-const phase=process.argv[3]??'qualification';assert(['qualification','final-dev'].includes(phase));
+const phase=process.argv[3]??'qualification';assert(['qualification','final-dev','property'].includes(phase));
 const root='research/r25c/',dir=process.env.BASE+'/secure/';
 const read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
 const dev=read(root+phase+'.tsv').trim().split('\n').map(r=>r.split('\t'));
@@ -12,7 +12,8 @@ const queue=dev.map(([,q,a,r,b],i)=>{
   return {id:'q'+i,messages,input:Buffer.byteLength(JSON.stringify(messages))+192,max_tokens:256};
 });
 assert.equal(queue.length,28);
-const previous=new Set([...json(dir+'dev.json'),...phase==='final-dev'?json(dir+'qualification.json'):[]].map(r=>r.messages[1].content));
+const past=['dev','qualification','final-dev','property'];
+const previous=new Set(past.slice(0,past.indexOf(phase)).flatMap(p=>json(dir+p+'.json').map(r=>r.messages[1].content)));
 assert(queue.every(r=>!previous.has(r.messages[1].content)));
 assert(labels.every(l=>dev.filter(r=>r[0]===l).length===8));
 const upper=queue.reduce((s,r)=>s+1.25*(r.input*.00008274389131008+256*.00024823167393024),0);
