@@ -7,3 +7,7 @@ Base 6b45bbf03aab4e0f0e37d7960bc2250186e56520, Draft #179, three successful chec
 ## 02 · storage and development performance
 
 [Development observations, v5 boundaries and prototype](research/r23/STORAGE.md). Cold and ten warm grades recorded independently at 1k/5k/10k across four configurations. TypeScript passed both projects. 584 focused checks passed. The first new test omitted a required AbortSignal and correctly failed to admit the fixture. The corrected test now requires a successful scan and checks crossing a due boundary, time reversal and a changed schedule. Journal stress verified 10k, 50k and 100k, including refused writes and a restored inverse. The segmented Node prototype remains outside production. One [independent seal](research/r23/seal.json) verified before audit development, no content opened. Performance gate awaits the full matched series.
+
+## 03 · build safety
+
+[24-package assessment](research/r23/BUILD.md). Removed all reported critical and high findings. Seven moderate development rows remain. Production-only audit zero. Retained the failed cross-version install in the external run log. Both scanner installs passed on the repaired lock. Renamed the cached summary field to avoid the Obsidian global-name warning. No changes to official lint checks.

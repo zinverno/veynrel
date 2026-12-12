@@ -167,7 +167,7 @@ export class RecallService {
     return this.overview(at,scope).summary;
   }
 
-  private global?: { revision: number; at: number; until: number; nextDueAt?: number;
+  private cachedGlobal?: { revision: number; at: number; until: number; nextDueAt?: number;
     summary: { active: number; due: number; new: number; learning: number; review: number; relearning: number } };
 
   overview(at: number, scope: RecallScope = {}) {
@@ -175,7 +175,7 @@ export class RecallService {
     const summary = { active: 0, due: 0, new: 0, learning: 0, review: 0, relearning: 0 };
     let nextDueAt: number | undefined;
     const scoped = scope.kind !== undefined || scope.tag !== undefined || scope.path !== undefined || scope.language !== undefined;
-    const previous = this.global;
+    const previous = this.cachedGlobal;
     if (!scoped && previous && previous.revision === this.store.getRevision() && at >= previous.at && at < previous.until) {
       return { summary: { ...previous.summary }, nextDueAt: previous.nextDueAt };
     }
@@ -190,7 +190,7 @@ export class RecallService {
       else if (schedule.dueAt < until) until = schedule.dueAt;
       if (nextDueAt === undefined || schedule.dueAt < nextDueAt) nextDueAt = schedule.dueAt;
     }
-    if (!scoped) this.global = { revision: this.cachedRevision, at, until, summary: { ...summary }, nextDueAt };
+    if (!scoped) this.cachedGlobal = { revision: this.cachedRevision, at, until, summary: { ...summary }, nextDueAt };
     return {summary,nextDueAt};
   }
 
