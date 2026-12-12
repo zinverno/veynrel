@@ -180,3 +180,19 @@ test("focus preserves either direction and makes the long tail available without
   expect(await reviewNeighbors(seed,[seed,other],signal,extra)).toEqual([{...extra,priority:true}]);
   expect(await reviewNeighbors(seed,cards,signal,extra)).toEqual(items);
 });
+
+test.each([0,5])("priority from either direction keeps distinct results within the limit, seed %i",async seed=>{
+  const cards=Array.from({length:118},(_,i)=>card("Which example is allowed?","Section "+i,i+".md"));
+  const signal=new AbortController().signal;
+  const first=new Set<number>(),all=new Set<number>();
+  await visitPairs(cards,signal,(i,j,_kind,_exact,promote)=>{
+    if(i!==seed && j!==seed)return;
+    const peer=i===seed ? j : i;
+    all.add(peer);
+    if(promote)first.add(peer);
+  });
+  const result=await reviewNeighbors(cards[seed],cards,signal);
+  expect(all.size).toBe(117);
+  expect(result).toHaveLength(100);
+  expect(result.map(f=>cards.indexOf(f.cards[1]))).toEqual([...new Set([...first,...all])].slice(0,100));
+});

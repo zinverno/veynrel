@@ -52,11 +52,15 @@ export async function reviewNeighbors(card: RecallCard, cards: RecallCard[], sig
     const promote=priority || first.has(peer);
     const bucket=promote ? first : other;
     if (bucket.size>=100 && !bucket.has(peer)) return;
-    if(promote)other.delete(peer);
     bucket.set(peer,{kind:kind==="unrelated" ? "candidate" : kind,exact,cards:[card,cards[peer]],
       priority:promote,score:peer===indexed ? lead?.score : undefined});
   });
-  return [...first.values(),...other.values()].slice(0,100);
+  const findings=[...first.values()];
+  for(const [peer,item] of other) {
+    if(findings.length===100)break;
+    if(!first.has(peer))findings.push(item);
+  }
+  return findings;
 }
 
 /** Inspect only the selected note. Moving the quote intact is not a contradiction. */
