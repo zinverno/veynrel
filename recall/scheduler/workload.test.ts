@@ -113,6 +113,19 @@ describe("Scenario and reschedule data", () => {
     expect(missed.days.slice(0,2).map(d => d.median)).toEqual([0,2]);
   });
 
+  it("allows all 90 days under default limits and can stop between batches", async () => {
+    const empty = await forecastLoad([], [], DEFAULT_STUDY, start, 90);
+    expect(empty.days.every(day => day.high === 0)).toBe(true);
+    const cards = Array.from({ length: 100 }, (_, i) => card(String(i)));
+    const full = await forecastLoad(cards, [], DEFAULT_STUDY, start, 90);
+    expect(full.days).toHaveLength(90);
+    expect(full.days[0]).toMatchObject({ median: 200, actual: 0 });
+    const abort = new AbortController();
+    await expect(forecastLoad(cards, [], DEFAULT_STUDY, start, 90, {
+      signal: abort.signal, yieldControl: () => { abort.abort(); return Promise.resolve(); },
+    })).rejects.toThrow("cancelled");
+  });
+
   it("respects active time, partial-day quotas and refuses an invalid or cancelled scenario", async () => {
     const policy = { ...DEFAULT_STUDY, dailyMinutes: 1 };
     const result = await forecastLoad([card("new")], [], policy, start, 90,
