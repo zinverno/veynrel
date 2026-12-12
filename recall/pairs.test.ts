@@ -4,6 +4,7 @@ import {qualityPairs, reviewNeighbors, sourceLeads} from "./quality";
 import {exerciseLine, EXERCISE} from "./domain/exercise";
 import {WORD,wordCards} from "./domain/word";
 import {createRecallCandidate} from "./domain/identity";
+import type {RecallCard} from "./domain/card";
 import {createInitialSchedule} from "./scheduler/fsrs6";
 
 function card(question:string,answer:string,path="Lesson.md"){
@@ -182,7 +183,7 @@ test("focus preserves either direction and makes the long tail available without
 });
 
 test.each([0,5])("priority from either direction keeps distinct results within the limit, seed %i",async seed=>{
-  const cards=Array.from({length:118},(_,i)=>card("Which example is allowed?","Section "+i,i+".md"));
+  const cards:RecallCard[]=Array.from({length:118},(_,i)=>card("Which example is allowed?","Section "+i,i+".md"));
   const signal=new AbortController().signal;
   const first=new Set<number>(),all=new Set<number>();
   await visitPairs(cards,signal,(i,j,_kind,_exact,promote)=>{
