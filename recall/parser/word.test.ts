@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { exerciseOf, matchesAnswer } from "../domain/exercise";
 import { readWord, WORD, type Word } from "../domain/word";
 import { parseMarkdownFlashcards } from "./markdownFlashcards";
+import { memoryStorage } from "../testSupport";
+import { RecallStore } from "../store/recallStore";
 import { sourceLine, WORD_TAG } from "./portable";
 
 const word: Word = {
@@ -47,6 +49,26 @@ describe("multisense vocabulary", () => {
     const mismatch = await parseMarkdownFlashcards(path,source+line({...word,language:"fr"}),undefined,decode);
     expect(mismatch.complete).toBe(false);
     expect(mismatch.cards).toEqual(oldDictionary.cards);
+  });
+  it("keeps graded old cards and sibling directions independent through reorder, disable and restart",async()=>{
+    const disk=memoryStorage();
+    const store=new RecallStore(disk);
+    await store.load();
+    const before=(await parse(word)).cards;
+    await store.reconcileNote("W.md",before,true,100);
+    await store.reviewCard(before[0].id,"good",200);
+    await store.reviewCard(before[1].id,"easy",201);
+    await store.reviewCard(before[2].id,"again",202);
+    const saved=store.listCards().map(c=>[c.id,c.schedule]);
+    const changed=await parse({...word,senses:[word.senses[1],{...word.senses[0],direction:"forward"}]});
+    await store.reconcileNote("W.md",changed.cards,changed.complete,300);
+    expect(store.getCard(before[2].id)?.state).toBe("retired");
+    expect(store.getCard(before[1].id)?.state).toBe("active");
+    const restart=new RecallStore(disk);
+    await restart.load();
+    await restart.reconcileNote("W.md",before,true,400);
+    expect(restart.listCards().map(c=>[c.id,c.schedule])).toEqual(saved);
+    expect(restart.getCard(before[1].id)?.schedule).not.toEqual(restart.getCard(before[2].id)?.schedule);
   });
   it("matches within the answer locale and never strips accents, marks or punctuation",async()=>{
     const tr = {...word,term:"IŞIK",forms:[],language:"tr",translationLanguage:"ar",senses:[{...word.senses[0],answers:["ضوء"]}]};

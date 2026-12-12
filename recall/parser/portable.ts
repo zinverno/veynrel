@@ -50,7 +50,7 @@ export function sourceLine(data: RecordData) {
     const c = json[i];
     if (c === "\\") { result += c + json[++i]; continue; }
     if (c === '"') inString = !inString;
-    result += inString && /[<>!\[\](){`}%#:$|]/u.test(c) ? "\\u" + json.charCodeAt(i).toString(16).padStart(4,"0") : c;
+    result += inString && "<>![](){`}%#:$|".includes(c) ? "\\u" + json.charCodeAt(i).toString(16).padStart(4,"0") : c;
   }
   return result;
 }

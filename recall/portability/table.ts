@@ -13,6 +13,7 @@ export interface Mapping {
   delimiter: "," | ";" | "\t";
   header: boolean;
   swap: boolean;
+  include?: readonly number[];
 }
 
 export type Problem = "size" | "csv" | "anki" | "schema" | "record" | "media" | "repeat" | "conflict" | "capacity" | "stale" | "target" | "partial";
@@ -94,6 +95,8 @@ function table(raw:string, mapping:Mapping) {
     if (rows.shift()?.cells.join(",") !== "veynrel-v1,record") throw new ImportError("schema",1);
   } else if (mapping.mode === "csv" && mapping.header) {
     if (!columns(rows.shift()?.cells ?? [])) throw new ImportError("schema",1);
+  } else if (rows[0] && (columns(rows[0].cells) || rows[0].cells[0] === "veynrel-v1")) {
+    throw new ImportError("schema",rows[0].line);
   }
   if (!rows.length) throw new ImportError("schema");
   if (rows.length>MAX_RECORDS) throw new ImportError("size");
@@ -148,6 +151,9 @@ export interface ImportRow {
 export async function inspectTable(raw:string, mapping:Mapping, inventory:readonly RecallCardCandidate[], signal?:AbortSignal, units=0) {
   if (!raw || raw.startsWith("PK\u0003\u0004") || raw.length>MAX_IMPORT_BYTES || size(raw)>MAX_IMPORT_BYTES || raw.includes("\0")) throw new ImportError("size");
   const source=table(raw,mapping);
+  const pick=mapping.include && new Set(mapping.include);
+  if (pick && (!pick.size || pick.size!==mapping.include?.length ||
+      source.filter(row=>pick.has(row.line)).length!==pick.size)) throw new ImportError("schema");
   const taken = new Map<string,{ value:string;path?:string }>();
   for (let i=0;i<inventory.length;i++) {
     await recallCheckpoint(signal,i+1);
@@ -157,6 +163,7 @@ export async function inspectTable(raw:string, mapping:Mapping, inventory:readon
   const rows:ImportRow[] = [], lines:string[]=[];
   let count=0;
   for (const row of source) {
+    if (pick && !pick.has(row.line)) continue;
     await recallCheckpoint(signal,rows.length+1);
     const outcome:ImportRow={line:row.line,cards:[]};
     rows.push(outcome);
@@ -186,7 +193,7 @@ export async function inspectTable(raw:string, mapping:Mapping, inventory:readon
   // Reserve the generated path, new schedule and lifecycle fields before touching Markdown.
   const projected = rows.reduce((total,row) => total + row.cards.reduce((n,c)=>n+JSON.stringify(c).length+1024,0),units);
   if (projected>MAX_RECALL_STORAGE_LENGTH || inventory.length + count>MAX_RECALL_CARDS || size(content)>MAX_NOTE_LENGTH) throw new ImportError("capacity");
-  return {rows,content,count};
+  return {rows,content,count,excluded:source.length-rows.length};
 }
 
 /** Each data cell is a JSON object; even formula-like fields are nested behind a literal '{'. */
@@ -200,7 +207,8 @@ export function exportTable(cards:readonly RecallCardCandidate[]) {
       const [copy]=materialize(card.sourceKey,data);
       if (copy.fingerprint !== card.fingerprint) throw new ImportError("record");
       checkText(data);
-      const payload=JSON.stringify({tags:data.tags,value:data.value});
+      // Also prevent a spreadsheet configured for semicolons from seeing a second formula cell.
+      const payload=JSON.stringify({tags:data.tags,value:data.value}).replace(/;/gu,"\\u003b");
       lines.push(data.type+',"'+payload.replace(/"/gu,'""')+'"');
     } catch (error) { throw new ImportError(error instanceof ImportError ? error.problem : "record",line); }
   }

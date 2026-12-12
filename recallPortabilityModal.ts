@@ -78,7 +78,7 @@ function wordEditor(parent:HTMLElement,invalidate:()=>void) {
 }
 
 function textInput(parent:HTMLElement,mode:string) {
-  const file=parent.createEl("label",{text:l("Локальный файл UTF-8","Local UTF-8 file")})
+  const file=parent.createDiv("veynrel-recall-filters").createEl("label",{text:l("Локальный файл UTF-8","Local UTF-8 file")})
     .createEl("input",{type:"file",attr:{accept:".csv,.txt,.tsv","data-recall-import":"file"}});
   const source=parent.createEl("label",{text:l("Или вставьте текст","Or paste text")})
     .createEl("textarea",{attr:{"data-recall-import":"source"}});
@@ -147,6 +147,10 @@ export function openRecallPortability(app:App,port:RecallProductPort) {
     if (selected==="anki" && delimiter) delimiter.value="\t";
     const header=selected==="csv" && toggle(editor,l("Заголовок Front,Back или Question,Answer","Front,Back or Question,Answer header"),"header");
     const swap=plain && toggle(editor,l("Поменять вопрос и ответ местами","Swap question and answer"),"swap");
+    const subset=selected!=="word" && editor.createEl("details");
+    if (subset) subset.createEl("summary",{text:l("Выбрать строки для импорта","Choose rows to import")});
+    const numbers=subset && subset.createEl("label",{text:l("Начальные номера строк через запятую. Пусто — все строки.","First line numbers separated by commas. Leave blank for all rows.")})
+      .createEl("input",{type:"text",attr:{"data-recall-import":"lines",placeholder:"2, 4, 8"}});
     if (plain) editor.createEl("p",{text:l("Два поля обычного текста. Нужен экспорт заметок Anki без HTML. Колоды, медиа и расписания не переносятся.",
       "Two plain text fields. Use an Anki notes export without HTML. Decks, media and schedules stay out.")});
     editor.createEl("p",{text:l("Локально, до 500 записей и 256 КиБ. Будет создана новая заметка с новыми расписаниями.",
@@ -154,13 +158,15 @@ export function openRecallPortability(app:App,port:RecallProductPort) {
     const preview=async()=>{
       invalidate(); const token=current=new AbortController();
       const mapping:Mapping={mode:selected as Mapping["mode"],delimiter:delimiter?delimiter.value as Mapping["delimiter"]:",",
-        header:header && header.checked,swap:swap && swap.checked};
+        header:header && header.checked,swap:swap && swap.checked,
+        include:numbers && numbers.value.trim()?numbers.value.split(",").map(n=>Number(n.trim())):undefined};
       status.setText(l("Проверка…","Checking…"));
       try {
         const plan=await inspectRecallImport(app,port,await reader(),mapping,token.signal);
         if (token.signal.aborted) return;
         const issues=plan.rows.filter(r=>r.problem);
-        status.setText(l("Новых карточек · ","New cards · ")+plan.count+l(" · ошибок и совпадений · "," · errors and collisions · ")+issues.length);
+        status.setText(l("Новых карточек · ","New cards · ")+plan.count+l(" · ошибок и совпадений · "," · errors and collisions · ")+issues.length+
+          (plan.excluded?l(" · исключено строк · "," · excluded rows · ")+plan.excluded:""));
         const summary=plan.rows.flatMap(row=>{
           const prefix=String(row.line)+" · ";
           if (row.problem) return [prefix+problem(row.problem)+(row.path?" "+row.path:"")];

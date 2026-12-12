@@ -93,6 +93,19 @@ describe("owner-mediated Recall import",()=>{
     await expect(undo()).rejects.toThrow("stale");
     expect(f.trashFile).not.toHaveBeenCalled();
   });
+  it("withholds Undo on an intervening grade and flags uncertain trash acknowledgement",async()=>{
+    const changed=fixture(), review=await changed.ready();
+    const refresh=changed.refreshNote.getMockImplementation()!;
+    changed.refreshNote.mockImplementationOnce(async path=>{const value=await refresh(path);changed.bump();return value;});
+    await expect(review.apply(raw)).rejects.toThrow("partial");
+    expect(changed.trashFile).not.toHaveBeenCalled();
+    const failed=fixture(),created=await failed.ready();
+    const undo=await created.apply(raw);
+    failed.trashFile.mockRejectedValueOnce(Error());
+    await expect(undo()).rejects.toThrow("partial");
+    await expect(undo()).rejects.toThrow("stale");
+    expect(failed.trashFile).toHaveBeenCalledOnce();
+  });
   it.each(["read","ingestion","ack"])("reports partial %s failure and does not retry or remove the note",async cause=>{
     const f=fixture(),plan=await f.ready();
     if(cause==="read") f.vault.read.mockRejectedValueOnce(Error());

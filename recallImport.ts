@@ -62,7 +62,7 @@ export async function inspectRecallImport(app:App,port:RecallProductPort,raw:str
         if (!file || await vault.read(path)!==content || await port.refreshNote(path)!=="updated" ||
             !await port.containsCards?.(path,ids) || app.vault.getFileByPath(path)!==file || await vault.read(path)!==content) throw Error();
         const after=port.importInventory?.();
-        if (!after || after.cards.filter(c=>c.path===path && c.state==="active").length!==count) throw Error();
+        if (!after || after.revision!==initial.revision+1 || after.cards.filter(c=>c.path===path && c.state==="active").length!==count) throw Error();
         let consumed=false;
         return async function undo() {
           if (consumed || writing.has(app.vault)) throw new ImportError("stale");
@@ -76,6 +76,9 @@ export async function inspectRecallImport(app:App,port:RecallProductPort,raw:str
             });
             if (await vault.read(path)!==null || await port.refreshNote(path)!=="updated" ||
                 port.importInventory?.()?.cards.some(c=>c.path===path && c.state==="active")!==false) throw new ImportError("partial");
+          } catch (e) {
+            if (e instanceof ImportError) throw e;
+            throw new ImportError("partial");
           } finally { writing.delete(app.vault); }
         };
       } catch {

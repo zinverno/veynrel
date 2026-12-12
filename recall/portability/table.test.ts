@@ -54,15 +54,25 @@ describe("portable text",()=>{
     const changed={...word,term:"changed"};
     expect((await inspectTable(JSON.stringify(changed),{...csv,mode:"word"},prior)).rows[0].problem).toBe("conflict");
   });
+  it("requires an explicit selection to omit a collision and never counts a header as a card",async()=>{
+    const raw='Front,Back\nA,B\nA,C\n"D\nE",F';
+    await expect(inspectTable(raw,csv,[])).rejects.toThrow("schema");
+    const plan=await inspectTable(raw,{...csv,header:true,include:[3,4]},[]);
+    expect(plan.excluded).toBe(1);
+    expect(plan.rows.map(r=>r.line)).toEqual([3,4]);
+    expect((await parse(plan.content)).cards.map(c=>c.answer)).toEqual(["C","F"]);
+    for (const include of [[1],[5],[2,2],[],[0],[NaN]]) await expect(inspectTable(raw,{...csv,header:true,include},[])).rejects.toThrow("schema");
+  });
   it("round-trips approved fields, tags and direction while excluding source paths, schedules and spreadsheet formulas",async()=>{
     const words=(await parse((await inspectTable(JSON.stringify(word),{...csv,mode:"word"},[])).content)).cards;
     const exercises=(await parse("## Flashcards\n"+exerciseLine({type:"typed",prompt:"A::B?",answers:["C","D"],example:"example"}))).cards;
-    const cards=[...words,...exercises,createRecallCandidate({path:"Secret.md",question:"=1+1",answer:"+SUM(A1)",studyTags:["flashcards/topic"]}),
+    const cards=[...words,...exercises,createRecallCandidate({path:"Secret.md",question:"=1+1",answer:"+SUM(A1);=2+2",studyTags:["flashcards/topic"]}),
       createRecallCandidate({path:"Old.md",question:"day",answer:"день",kind:"vocabulary",studyTags:["flashcards/lang"],
         vocabulary:{direction:"forward",language:"en",translationLanguage:"ru"}})];
     const text=exportTable(cards);
     expect(text).not.toContain("Secret.md");
     expect(text).not.toContain("schedule");
+    expect(text).not.toContain(";=");
     for (const row of text.trim().split("\r\n").slice(1)) expect(row).toMatch(/^(?:pair|word|exercise),"\{/u);
     const plan=await inspectTable(text,format,[]);
     expect(plan.count).toBe(cards.length);
