@@ -1,0 +1,61 @@
+{
+  "scenario": "semantic-floating-recall-safety",
+  "checks": [
+    "Native frame applies only to the disposable host",
+    "Compatible local index already ready",
+    "Independent identities across three notes",
+    "Ready index is disclosed on the combined review action",
+    "Index and lexical review keep two distinct peers and no grades",
+    "Note proximity labelled with both sources, no identity decision",
+    "Same wording and conflicting answers are separate leads",
+    "Deferring changes only the visible list",
+    "Uncovered exact source excerpt is a scoped lead",
+    "Opening a second leaf removes grading controls from the first without a grade",
+    "Only the second leaf can now grade the same identity",
+    "One committed event after double click following leaf handover",
+    "Zero observed renderer HTTP(S) or fixture requests across the entire scenario",
+    "All Markdown byte-identical"
+  ],
+  "exceptions": [],
+  "versions": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.5.0"
+  },
+  "externalRequests": [],
+  "status": "PASS",
+  "comparison": {
+    "before": {
+      "index": 0,
+      "settings": 1,
+      "host": 3
+    },
+    "after": {
+      "index": 0,
+      "settings": 1,
+      "host": 3
+    },
+    "paths": []
+  },
+  "unchangedMarkdown": 154,
+  "artifacts": {
+    "main.js": "fb3479e6e12a5bc842a51f4ec8cb474d1a20bb46522336fc505d2a5cd2b6eb7e",
+    "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d"
+  },
+  "fixtureRequests": 0,
+  "harness": {
+    "visual.mjs": "9126026bbf56cb75bf4a791c65f44e6abc00d48f3f4ee434eb404df01128c1a1",
+    "recall-safety-journey.mjs": "de65eeade4ace28409b0ec226e2f2a160f48990ceb4255426aef26108818981d",
+    "semantic-floating-journey.mjs": "ba8a766f74dd04e8d8364cc263268d012be7d5d08495542ef537d45e21d18474"
+  },
+  "rawSHA256": "63a62d88dcad611272e0bdbc1e14531d35f07292bb0dadcf8d02c149281a4ffd",
+  "control": {
+    "exitCode": 0,
+    "processGroupClean": true,
+    "cdpClosed": true,
+    "seconds": 9.803,
+    "startedAt": 1797116773.5824876
+  }
+}
