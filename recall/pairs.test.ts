@@ -1,7 +1,8 @@
 import {expect, test} from "vitest";
-import {classifyPair, pairMaterial, pairVote, visitPairs} from "./pairs";
+import {classifyPair, explainPair, pairMaterial, pairVote, visitPairs} from "./pairs";
 import {qualityPairs, reviewNeighbors, sourceLeads} from "./quality";
 import {exerciseLine, EXERCISE} from "./domain/exercise";
+import {WORD,wordCards} from "./domain/word";
 import {createRecallCandidate} from "./domain/identity";
 import {createInitialSchedule} from "./scheduler/fsrs6";
 
@@ -73,4 +74,80 @@ test("selected review exposes a low overlap neighbor without asserting a decisio
   await expect(reviewNeighbors(card("Unknown","Unknown"),cards,ac.signal)).rejects.toThrow();
   ac.abort();
   await expect(reviewNeighbors(seed,cards,ac.signal)).rejects.toThrow();
+});
+
+test("a shared answer cannot replace evidence for the same study goal",()=>{
+  const a=card("Fuel source?","Water"),b=card("Boiling test liquid?","Water");
+  expect(explainPair(a,b)).toEqual({kind:"unrelated",basis:"goal",shared:[]});
+});
+
+test.each([
+  ["What is the timeout for queue Aspen?","1.005 seconds","Для Aspen какой таймаут очереди?","1005 мс","duplicate","quantity"],
+  ["At what speed does R67 run?","140 km/h","Скорость поезда R67?","100 km/h","conflict","quantity"],
+  ["Which port receives TLS requests on Oak?","5001","For Oak, what is the TLS port?","6000","conflict","quantity"],
+  ["Can the user see the dashboard?","Yes","Is the dashboard visible to the user?","No","conflict","polarity"],
+  ["Name the capital of Italy.","Rome","What is Italy's capital?","The capital is Rome.","duplicate","answer"],
+  ["Is offline mode disabled?","Yes","Is offline mode disabled?","Disabled","duplicate","polarity"],
+  ["Is offline mode disabled?","No","Is offline mode disabled?","Disabled","conflict","polarity"],
+  ["Кто написал роман «Парус»?","Иван Орлов","Автор романа «Парус»?","Иван Орлов","duplicate","answer"],
+])("a paraphrase keeps separate question and answer evidence for %s", (q,a,r,b,kind,basis)=>{
+  const left=card(q,a),right=card(r,b);
+  for(const [x,y] of [[left,right],[right,left]]){
+    const reason=explainPair(x,y);
+    expect(reason.kind).toBe(kind);
+    expect(reason.basis).toBe(basis);
+    expect(reason.shared.length).toBeGreaterThan(0);
+    expect(reason.shared.length).toBeLessThanOrEqual(6);
+  }
+});
+
+test.each([
+  ["What is the speed limit for Atlas in dry weather?","60 km/h","On Atlas what is the speed limit in wet weather?","80 km/h"],
+  ["What is the speed limit for Atlas?","60 km/h","On Atlas what is the speed limit in wet weather?","80 km/h"],
+  ["How much does ticket X for children cost?","5 EUR","Ticket X, how much is it for adults?","10 EUR"],
+  ["What powers the feed from alpha to beta?","nylon","What powers feed from beta to alpha?","nylon"],
+  ["Which client authorizes the server?","Azure","Which server authorizes the client?","Azure"],
+  ["Is the time trial compulsory if the test is passed?","Yes","If the test is failed, is the time trial compulsory?","No"],
+  ["When is the Atlas channel ready?","October","Where is the Atlas channel ready?","October"],
+  ["Can members edit a record?","Yes","Can members edit a record anonymously?","No"],
+  ["Какая норма времени у ребёнка на экзамене?","15 минут","Норма времени на экзамене для взрослых?","25 минут"],
+  ["Что видят пользователи при включённом фильтре?","Все","Что видят пользователи при выключенном фильтре?","Все"],
+  ["Срок хранения у Mercury v2?","10 дней","Срок хранения у Mercury v3?","30 дней"],
+  ["Which files can I sign?","Local only","Which files can I not sign?","Local only"],
+  ["Name one prime number.","17","Name one prime number.","31"],
+  ["What is the capital of Bavaria?","Мюнхен","What is the capital of Bavaria?","Munich"],
+  ["Archive size?","8 MB","Archive size?","8 Mb"],
+  ["How long?","2 ms or more","How long?","5 ms"],
+  ["Forecast?","In 2020","Forecast?","By 2021, if approved"],
+  ["Time limit?","1,000 ms","Time limit?","1 second"],
+  ["Time limit?","1-3 days","Time limit?","2 days"],
+  ["Release tag?","v1.1","Release tag?","v1.10"],
+  ["Activation?","Yes, in May","Activation?","No, in June"],
+])("abstains across scopes, alternatives and ambiguity for %s", (q,a,r,b)=>{
+  const left=card(q,a),right=card(r,b);
+  expect(["related","unrelated"]).toContain(classifyPair(left,right));
+  expect(classifyPair(right,left)).toBe(classifyPair(left,right));
+});
+
+test("directional words share neither internal identifiers nor example text with a model",()=>{
+  const words=(exact:boolean,answer:string)=>wordCards("secret-note.md",{
+    id:"secret-entry",language:"en",translationLanguage:"tr",term:"light",exact,
+    senses:[{id:"secret-sense",hint:"noun",answers:[answer],example:"private example",direction:"both"}],
+  },[]).map(c=>({...card("Example","Answer"),...c}));
+  const [a,r]=words(false,"IŞIK"),[b]=words(false,"ışık");
+  expect(classifyPair(a,b)).toBe("duplicate");
+  expect(classifyPair(a,r)).toBe("unrelated");
+  expect(classifyPair(words(true,"IŞIK")[0],words(true,"ışık")[0])).not.toBe("duplicate");
+  const material=pairMaterial([a,r]);
+  expect(material).toContain("noun");
+  expect(material).not.toMatch(/secret|private|veynrel|\.md/u);
+  expect(()=>pairMaterial([card(WORD+"broken",WORD+"private"),a])).toThrow("Invalid exercise");
+  expect(()=>pairMaterial([card(EXERCISE+"broken","unexpected"),a])).toThrow("Invalid exercise");
+});
+
+test("quantity postings retrieve compatible units without asserting identical goals",async()=>{
+  const one=card("Unrelated monitor?","1.005 seconds");
+  const two=card("Other task?","1005 ms");
+  const results=await reviewNeighbors(one,[one,two],new AbortController().signal);
+  expect(results.map(x=>x.kind)).toEqual(["candidate"]);
 });
