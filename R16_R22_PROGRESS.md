@@ -35,3 +35,7 @@ Scale collection uses 10 synthetic source files and 1k/5k/10k active cards. Five
 ## R21a · development and pre-test freeze
 
 All 30 [initial isolated trials](research/benchmark-lab/runs/R21/perf-v1.json) complete. Seven median regressions exceed 20%, including first grade and queue at all three sizes. Changes target the measured paths. Avoid cloning whole event arrays for queue selection, full sorting for one item, reparsing a validated previous snapshot or rebuilding facets on a single grade. Preserve canonical storage, readback and rollback. Only explicit source comparison may borrow an existing compatible local semantic snapshot. Source proximity remains a lead. TypeScript and 811 focused tests pass. [Historical reanalysis](research/benchmark-lab/runs/R21/history.json) separates correct routes from unchanged content. [Locked REC-A](research/benchmark-lab/runs/R21/FREEZE.md) before the one-shot private test.
+
+## R21b · locked assessment
+
+[Board](research/benchmark-lab/runs/R21/LEADERBOARD.md). One sealed pair run after 38607ef. Both arms failed recall. Keep automatic merges disabled and MiniLM out of the bundle. SHA-256 verified, no test-set tuning, no author ratings invented. NO_GO for leadership and release. A second paired performance series on the optimized JS e593b4f5 is running separately with the same protocol. No changes to the classifier after opening the panel. Proceed to independent R22 checks.
