@@ -1,0 +1,325 @@
+{
+  "head": "f50e36721770f49fb56466f706ba605917002f4a",
+  "fingerprint": {
+    "runtime": "52af398ba3902c2fc0065b5df90a11ee0142f68de54a6b1155e26d0526afb3a4",
+    "runner": "5fff47db252143ab61486431a7fcc46ba330129694b3f24ca792139e61aab3c0",
+    "seal": "671825bdb3283e4c16f52f113ab36b4c137180cc1ed0061bf04933dc643d56cb",
+    "dev": "a254cd93661031152cc7c4d3840ad90471a3b9f42f99df9035a7d4ccd0817963"
+  },
+  "blind": false,
+  "cards": 1080,
+  "pairs": 40,
+  "candidates": {
+    "unique": 139,
+    "maxDirected": 9,
+    "unjudged": {
+      "duplicate": 0,
+      "conflict": 0,
+      "related": 34,
+      "unrelated": 71
+    },
+    "ms": 71.13882900000002,
+    "recall": {
+      "duplicate": {
+        "k": 10,
+        "n": 10,
+        "value": 1,
+        "ci95": [
+          0.7224671969739421,
+          0.9999999999999999
+        ]
+      },
+      "conflict": {
+        "k": 10,
+        "n": 10,
+        "value": 1,
+        "ci95": [
+          0.7224671969739421,
+          0.9999999999999999
+        ]
+      },
+      "related": {
+        "k": 10,
+        "n": 10,
+        "value": 1,
+        "ci95": [
+          0.7224671969739421,
+          0.9999999999999999
+        ]
+      },
+      "unrelated": {
+        "k": 4,
+        "n": 10,
+        "value": 0.4,
+        "ci95": [
+          0.1681803285264069,
+          0.6873262320788047
+        ]
+      }
+    }
+  },
+  "provided": {
+    "confusion": {
+      "duplicate": {
+        "duplicate": 10,
+        "conflict": 0,
+        "related": 0,
+        "unrelated": 0,
+        "miss": 0,
+        "invalid": 0
+      },
+      "conflict": {
+        "duplicate": 0,
+        "conflict": 9,
+        "related": 1,
+        "unrelated": 0,
+        "miss": 0,
+        "invalid": 0
+      },
+      "related": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 10,
+        "unrelated": 0,
+        "miss": 0,
+        "invalid": 0
+      },
+      "unrelated": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 1,
+        "unrelated": 9,
+        "miss": 0,
+        "invalid": 0
+      }
+    },
+    "metrics": {
+      "duplicate": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": {
+          "k": 10,
+          "n": 10,
+          "value": 1,
+          "ci95": [
+            0.7224671969739421,
+            0.9999999999999999
+          ]
+        },
+        "recall": {
+          "k": 10,
+          "n": 10,
+          "value": 1,
+          "ci95": [
+            0.7224671969739421,
+            0.9999999999999999
+          ]
+        },
+        "f1": 1,
+        "pass": true
+      },
+      "conflict": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 1,
+        "precision": {
+          "k": 9,
+          "n": 9,
+          "value": 1,
+          "ci95": [
+            0.700854948272956,
+            1
+          ]
+        },
+        "recall": {
+          "k": 9,
+          "n": 10,
+          "value": 0.9,
+          "ci95": [
+            0.5958499704752278,
+            0.9821237871039261
+          ]
+        },
+        "f1": 0.9473684210526315,
+        "pass": true
+      }
+    }
+  },
+  "routed": {
+    "confusion": {
+      "duplicate": {
+        "duplicate": 10,
+        "conflict": 0,
+        "related": 0,
+        "unrelated": 0,
+        "miss": 0,
+        "invalid": 0
+      },
+      "conflict": {
+        "duplicate": 0,
+        "conflict": 9,
+        "related": 1,
+        "unrelated": 0,
+        "miss": 0,
+        "invalid": 0
+      },
+      "related": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 10,
+        "unrelated": 0,
+        "miss": 0,
+        "invalid": 0
+      },
+      "unrelated": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 1,
+        "unrelated": 3,
+        "miss": 6,
+        "invalid": 0
+      }
+    },
+    "metrics": {
+      "duplicate": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": {
+          "k": 10,
+          "n": 10,
+          "value": 1,
+          "ci95": [
+            0.7224671969739421,
+            0.9999999999999999
+          ]
+        },
+        "recall": {
+          "k": 10,
+          "n": 10,
+          "value": 1,
+          "ci95": [
+            0.7224671969739421,
+            0.9999999999999999
+          ]
+        },
+        "f1": 1,
+        "pass": true
+      },
+      "conflict": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 1,
+        "precision": {
+          "k": 9,
+          "n": 9,
+          "value": 1,
+          "ci95": [
+            0.700854948272956,
+            1
+          ]
+        },
+        "recall": {
+          "k": 9,
+          "n": 10,
+          "value": 0.9,
+          "ci95": [
+            0.5958499704752278,
+            0.9821237871039261
+          ]
+        },
+        "f1": 0.9473684210526315,
+        "pass": true
+      }
+    }
+  },
+  "developmentOnlyModel": {
+    "confusion": {
+      "duplicate": {
+        "duplicate": 8,
+        "conflict": 1,
+        "related": 1,
+        "unrelated": 0,
+        "miss": 0,
+        "invalid": 0
+      },
+      "conflict": {
+        "duplicate": 0,
+        "conflict": 3,
+        "related": 2,
+        "unrelated": 5,
+        "miss": 0,
+        "invalid": 0
+      },
+      "related": {
+        "duplicate": 3,
+        "conflict": 2,
+        "related": 4,
+        "unrelated": 1,
+        "miss": 0,
+        "invalid": 0
+      },
+      "unrelated": {
+        "duplicate": 1,
+        "conflict": 1,
+        "related": 0,
+        "unrelated": 8,
+        "miss": 0,
+        "invalid": 0
+      }
+    },
+    "metrics": {
+      "duplicate": {
+        "tp": 8,
+        "fp": 4,
+        "fn": 2,
+        "precision": {
+          "k": 8,
+          "n": 12,
+          "value": 0.6666666666666666,
+          "ci95": [
+            0.3906220869404939,
+            0.86187990987514
+          ]
+        },
+        "recall": {
+          "k": 8,
+          "n": 10,
+          "value": 0.8,
+          "ci95": [
+            0.4901624691221323,
+            0.9433178490622331
+          ]
+        },
+        "f1": 0.7272727272727273,
+        "pass": false
+      },
+      "conflict": {
+        "tp": 3,
+        "fp": 4,
+        "fn": 7,
+        "precision": {
+          "k": 3,
+          "n": 7,
+          "value": 0.42857142857142855,
+          "ci95": [
+            0.15821985399244537,
+            0.7495416372469643
+          ]
+        },
+        "recall": {
+          "k": 3,
+          "n": 10,
+          "value": 0.3,
+          "ci95": [
+            0.10779126655639398,
+            0.6032218546540291
+          ]
+        },
+        "f1": 0.35294117647058826,
+        "pass": false
+      }
+    }
+  }
+}

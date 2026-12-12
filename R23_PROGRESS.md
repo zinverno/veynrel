@@ -15,3 +15,7 @@ Base 6b45bbf03aab4e0f0e37d7960bc2250186e56520, Draft #179, three successful chec
 ## 04 · pair intelligence and local-only consent
 
 [Mechanism](research/r23/INTELLIGENCE.md). Comparison now separates goal, alternatives and incompatible answers. Reused the ready semantic controller, with local reranking for card peers. Optional Ollama advice uses preview, one-shot consent and revalidation. No automatic changes. First development run 8/10 per class, zero false duplicate/conflict votes. The first UI unit failure was the order of two correct findings. Restored source order. All 76 focused tests passed on the next run. Initial real desktop loopback proof passed, including double click and a changed connection. Added wrapping and a width check after inspecting the preview screenshot. Qwen3 1.7B Q4 on 40 synthetic examples remains exploratory. One private namespace, no outside access, no API spend. [RouterAI estimate](research/r23/ROUTERAI.md) is a proposal only. No independent examples used in development.
+
+## 05 · freeze before scoring
+
+Product source f50e367. [Runtime and runner hashes](research/r23/freeze.json). [Development](research/r23/dev-final.json) has 10/10 duplicates and 9/10 conflicts, both with zero FP on the annotated pairs after rule development. Retain the failed initial pass. No thresholds, labels or model tuning on the independent test. One blind run now authorized by the predeclared protocol. Predictions are created exclusively in an external directory before opening labels. No model or personal notes in the held-out comparison.
