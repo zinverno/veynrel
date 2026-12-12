@@ -1,5 +1,12 @@
 # Veynrel changelog
 
+## Unreleased
+
+- **Tools** shows all 16 entries on a labeled wheel or in a searchable list. Hover or focus to preview a tool, select it, then use **Open tool** to review its scope before continuing.
+- **Floating Actions** opens around a fixed button, uses two arcs in corners and switches to a scrollable list in tight spaces. Each action identifies what it will use. Changing the editor or selection closes the menu so the next action cannot silently target a different note or range.
+
+[Keyboard controls, action scopes and native examples](../docs/product-ux/radial/README.md)
+
 ## 2.5.0
 
 - RouterAI support for chat, embeddings and opt-in manual rerank with independent settings and keys.

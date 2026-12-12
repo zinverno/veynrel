@@ -186,6 +186,7 @@ export async function runOrganization({
       "document.querySelector('[data-tool-segment=tool-openTagTaxonomy]').focus();void 0",
     );
     await key("Enter", "Enter", 13, "\r");
+    await click("[data-health-action=tool-open-selected]");
     await click("[data-health-action=tool-info-open]");
     await visible(".or-body");
     await ev("hv.navigate({page:'tools'});void 0");

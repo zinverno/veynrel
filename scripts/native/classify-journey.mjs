@@ -140,6 +140,7 @@ export async function runClassify({
       "document.querySelector('[data-tool-segment=tools-classify]').focus();void 0",
     );
     await key("Enter", "Enter", 13);
+    await ev("document.querySelector('[data-health-action=tool-open-selected]').click();void 0");
     await vis("[data-health-action=tool-info-open]");
     await picture("ring-entry");
     await ev(

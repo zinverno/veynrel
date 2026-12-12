@@ -48,6 +48,7 @@ export async function runInstructions({
       "document.querySelector('[data-tool-segment=tools-instructions]').focus();void 0",
     );
     await key("Enter", "Enter", 13, "\r");
+    await click("[data-health-action=tool-open-selected]");
     await wait("!!document.querySelector('.veynrel-tool-explanation')");
     await picture("explanation");
     await key("Escape", "Escape", 27);

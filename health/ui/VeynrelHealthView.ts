@@ -60,7 +60,7 @@ import type { ConnectSetupState } from "./renderConnect";
 import { connectResultMessage, connectViewModel } from "./connectViewModel";
 import type { VeynrelToolsPort, VeynrelToolAction } from "../toolsPort";
 import { toolsViewModel } from "./toolsViewModel";
-import { renderTools } from "./renderTools";
+import { renderTools, type ToolsState } from "./renderTools";
 import { renderActionPanel } from "./renderActionPanel";
 import { renderProcessing, type ProcessingClusters } from "./renderProcessing";
 import { settingsViewModel } from "./settingsViewModel";
@@ -144,7 +144,7 @@ export class VeynrelHealthView extends ItemView {
   private pendingTool?: VeynrelToolAction;
   private processingClusters: ProcessingClusters = "loading";
   private processingRevision = 0;
-  private toolSelection: { selected?: string } = {};
+  private toolSelection: ToolsState = {};
   private searchQuery = { value: "" };
   private noteQuery = "";
   private noteLimit = 80;
@@ -309,7 +309,7 @@ export class VeynrelHealthView extends ItemView {
     if (this.dueWakeup !== undefined) this.dueWindow?.clearTimeout(this.dueWakeup);
     this.dueWakeup = undefined;
     const enteringPage = this.body.getAttribute("data-page") !== this.route.page;
-    const searchSelection = (focusKey === "scope-search" || focusKey === "finding-search" || focusKey === "overview-query") ? [(active as HTMLInputElement).selectionStart, (active as HTMLInputElement).selectionEnd] : undefined;
+    const searchSelection = (focusKey === "scope-search" || focusKey === "finding-search" || focusKey === "overview-query" || focusKey === "tool-search") ? [(active as HTMLInputElement).selectionStart, (active as HTMLInputElement).selectionEnd] : undefined;
     const scrollTop = this.contentEl.scrollTop;
     const scrollLeft = this.contentEl.scrollLeft;
     const disclosures = new Map<string, boolean>();
@@ -479,7 +479,17 @@ export class VeynrelHealthView extends ItemView {
       else { surface.appendChild(this.portrait.element); this.portrait.updateProfile(state.preferences.profile); }
     } else if (normal && this.route.page === "tools") {
       const route = this.route;
-      renderTools(surface, toolsViewModel(), (action) => { void this.launchTool(action, route); }, (page) => this.navigate({ page }), this.toolSelection, this.app);
+      renderTools(surface, toolsViewModel(), (action) => { void this.launchTool(action, route); }, (page) => this.navigate({ page }), this.toolSelection, this.app, tool => {
+        if (tool.action) return typeof this.tools[tool.action] === "function";
+        switch (tool.page) {
+          case "instructions": return !!this.tools.mountInstructions;
+          case "material-inbox": return !!this.tools.mountInbox;
+          case "classify": return !!this.tools.mountClassify;
+          case "recall": return !!this.recall;
+          case "connect": return !!this.connect;
+          default: return !!tool.page;
+        }
+      });
     } else if (normal && this.route.page === "settings") {
       if (this.semanticReturn) healthButton(surface, "← " + t("@routes.return"), () => { const target = this.semanticReturn; this.semanticReturn = undefined; if (target) this.navigate(target); }, "semantic-setup-return");
       const route = this.route;
