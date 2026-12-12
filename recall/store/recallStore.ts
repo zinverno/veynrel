@@ -208,6 +208,7 @@ export class RecallStore {
       if (!this.journal && memory.events.length >= MAX_REVIEW_EVENTS) throw new RecallCapacityError();
       const inverse: ReviewEvent = { ...event, mode:"undo", reverses:id, id:crypto.randomUUID(), at,
         before:card.schedule, prior:event.after, after:event.prior };
+      delete inverse.result;
       if (this.journal) memory.events=[inverse]; else memory.events.push(inverse);
       await this.persist({ ...this.snapshot, version: 5, memory, updatedAt: Math.max(at, this.snapshot.updatedAt),
         cards: { ...this.snapshot.cards, [card.id]: { ...card, schedule:event.before } } }, options,inverse);
@@ -228,6 +229,7 @@ export class RecallStore {
       const outcome = rateSchedule(card.schedule, rating, reviewedAt, memory.policy);
       const event: ReviewEvent={ id:crypto.randomUUID(), card:id, mode:"review", at:reviewedAt, rating, policy:memory.policy,
         before:card.schedule, prior:stateHash(card.schedule), after:stateHash(outcome.schedule),
+        result:{stability:outcome.schedule.stability!,difficulty:outcome.schedule.difficulty!},
         ...(options.activeMs!==undefined ? {activeMs:options.activeMs} : {}) };
       if (this.journal) memory.events=[event]; else memory.events.push(event);
       const next: RecallCardsSnapshot = { ...this.snapshot, version:5, memory, updatedAt: Math.max(this.snapshot.updatedAt, reviewedAt),

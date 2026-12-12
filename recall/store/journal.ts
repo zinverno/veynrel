@@ -1,7 +1,6 @@
 import { hasOnlyKeys, isRecord, isTimestamp } from "../../health/domain/validation";
-import { rateSchedule } from "../scheduler/fsrs6";
 import { decodeRecall, serializeRecall } from "./codec";
-import { addUsage, emptyMemory, stateHash, validAdjustment, validEvent, validTimeline } from "./memory";
+import { addUsage, emptyMemory, replayReview, stateHash, validAdjustment, validEvent, validTimeline } from "./memory";
 import type { Adjustment, DayUsage, ReviewEvent } from "./memory";
 import { MAX_RECALL_STORAGE_LENGTH, RecallCapacityError } from "./types";
 import type { JournalPort, RecallCardsSnapshot } from "./types";
@@ -50,8 +49,8 @@ async function block<T>(port:JournalPort,id:string):Promise<T> {
 function apply(snapshot: RecallCardsSnapshot, e: ReviewEvent) {
   const m=snapshot.memory!, last=m.events[0], card=snapshot.cards[e.card];
   check(card?.state==="active" && validEvent(e,last) && e.id!==last?.id && stateHash(card.schedule)===e.prior);
-  const schedule=e.mode==="review" ? rateSchedule(card.schedule,e.rating,e.at,e.policy).schedule : last.before;
-  check(stateHash(schedule)===e.after);
+  const schedule=e.mode==="review" ? replayReview(card.schedule,e.rating,e.at,e.policy,e.after,e.result) : last.before;
+  check(schedule && stateHash(schedule)===e.after);
   snapshot.cards[e.card]={...card,schedule};
   m.events=[e];
   snapshot.updatedAt=Math.max(snapshot.updatedAt,e.at);

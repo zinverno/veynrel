@@ -18,6 +18,8 @@ export interface ReviewEvent {
   before: RecallSchedule;
   prior: string;
   after: string;
+  /** Original binary64 outputs of runtime-specific exp/pow. Never round a saved rating. */
+  result?: { stability:number; difficulty:number };
   reverses?: string;
   /** Present only when measured in the active study view. */
   activeMs?: number;
@@ -53,18 +55,45 @@ export function validAdjustment(a: Adjustment) {
     new Set(a.changes.map(c=>c.id)).size===a.changes.length;
 }
 
+// Different versions of V8 can disagree in the last bits of exp/pow. Recover only the
+// exact saved hash, never adjust due dates, policy, counters or any other schedule field.
+export function replayReview(before:RecallSchedule,rating:RecallRating,at:number,policy:StudyPolicy,after:string,result:unknown) {
+  const local=rateSchedule(before,rating,at,policy).schedule;
+  if (result!==undefined) {
+    if (!isRecord(result) || !hasOnlyKeys(result,["stability","difficulty"])) return;
+    const {stability,difficulty}=result;
+    if (typeof stability!=="number" || typeof difficulty!=="number" ||
+        Math.abs(stability-local.stability!)>32*Number.EPSILON*local.stability! ||
+        Math.abs(difficulty-local.difficulty!)>32*Number.EPSILON*local.difficulty!) return;
+    const exact={...local,stability,difficulty};
+    if (isRecallSchedule(exact) && stateHash(exact)===after) return exact;
+    return;
+  }
+  if (stateHash(local)===after) return local;
+  // Legacy v5 stored only the digest. Test a bounded neighborhood of positive doubles.
+  const neighbors=(n:number)=>{
+    const values=new Float64Array([n]),bits=new BigUint64Array(values.buffer),base=bits[0];
+    return [0n,1n,-1n,2n,-2n,3n,-3n,4n,-4n].map(delta=>{bits[0]=base+delta;return values[0];});
+  };
+  const difficulties=neighbors(local.difficulty!);
+  for(const stability of neighbors(local.stability!)) for(const difficulty of difficulties) {
+    const exact={...local,stability,difficulty};
+    if (stateHash(exact)===after && isRecallSchedule(exact)) return exact;
+  }
+}
+
 export function validEvent(e: unknown, prev?: ReviewEvent): e is ReviewEvent {
-  if (!isRecord(e) || !hasOnlyKeys(e, ["id","card","at","rating","mode","policy","before","prior","after","reverses","activeMs"]) ||
+  if (!isRecord(e) || !hasOnlyKeys(e, ["id","card","at","rating","mode","policy","before","prior","after","reverses","activeMs","result"]) ||
       typeof e.id !== "string" || !/^[0-9a-f-]{36}$/u.test(e.id) || !isRecallId(e.card) ||
       !isTimestamp(e.at) || (prev && e.at < prev.at) || !isRecallRating(e.rating) ||
       !validPolicy(e.policy) || !isRecallSchedule(e.before) || e.prior !== stateHash(e.before) ||
       (e.activeMs!==undefined && (!isTimestamp(e.activeMs) || e.activeMs>86400000)) || typeof e.after !== "string") return false;
   if (e.mode === "review" && e.reverses === undefined) {
     try {
-      return stateHash(rateSchedule(e.before,e.rating,e.at,e.policy).schedule) === e.after;
+      return !!replayReview(e.before,e.rating,e.at,e.policy,e.after,e.result);
     } catch { return false; }
   }
-  return e.mode === "undo" && prev?.mode === "review" && e.card === prev.card && e.reverses === prev.id &&
+  return e.mode === "undo" && e.result===undefined && prev?.mode === "review" && e.card === prev.card && e.reverses === prev.id &&
       e.rating === prev.rating && e.after === prev.prior && e.prior===prev.after;
 }
 
@@ -155,7 +184,7 @@ export function previewHistory(raw: string, local: readonly ReviewEvent[]) {
     !validTimeline(data.events,(data.adjustments??[]) as Adjustment[])) throw Error("Invalid history");
   const ids = new Map(local.map(e => [e.id,e]));
   // Compare validated flat records including nested policy/schedule keys independent of disk key order.
-  const signature = (e: ReviewEvent) => JSON.stringify(e,[...new Set([...Object.keys(e),...Object.keys(e.before),...Object.keys(e.policy)])].sort());
+  const signature = (e: ReviewEvent) => JSON.stringify(e,[...new Set([...Object.keys(e),...Object.keys(e.before),...Object.keys(e.result??{}),...Object.keys(e.policy)])].sort());
   for (const e of data.events) {
     const existing = ids.get(e.id);
     if (existing && signature(existing) !== signature(e)) throw Error("Event collision");

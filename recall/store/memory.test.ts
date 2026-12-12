@@ -46,3 +46,21 @@ test("policy, suspension and stale preview never rewrite due dates", async () =>
   expect((await store.reviewCard(id,"good",200)).intervalMs).toBe(1200000);
   expect(() => rateSchedule(s,"good",200,{...policy,retention:1})).toThrow();
 });
+
+test("Node and Electron exponential rounding recovers exact legacy bytes only",async()=>{
+  const { replayReview,stateHash }=await import("./memory");
+  const input={algorithm:"fsrs-6",policyVersion:1,phase:"review",dueAt:668400000,lastReviewAt:582000000,
+    stability:0.1985103082853164,difficulty:9.933100176916325,reviewCount:97,lapseCount:23,lastRating:"hard"} as const;
+  const local=rateSchedule(input,"again",588000000).schedule;
+  for(const value of [0.07839106760775445,0.07839106760775447]) {
+    const result={stability:value,difficulty:9.96323885236803};
+    const expected={...local,...result};
+    const replay=(hash:string,saved?:unknown)=>replayReview(input,"again",588000000,DEFAULT_STUDY,hash,saved);
+    expect(replay(stateHash(expected))).toEqual(expected);
+    expect(replay(stateHash(expected),result)).toEqual(expected);
+    expect(replay(stateHash({...expected,dueAt:local.dueAt+1}),result)).toBeUndefined();
+    const wrong={...result,stability:value+0.001};
+    expect(replay(stateHash({...expected,...wrong}),wrong)).toBeUndefined();
+    expect(replay(stateHash(expected),{...result,dueAt:local.dueAt})).toBeUndefined();
+  }
+});

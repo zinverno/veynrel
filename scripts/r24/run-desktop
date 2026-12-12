@@ -32,6 +32,13 @@ src=src.replace('  child = start(); await connect();\n  report.versions',"""
   }
   child = start(); await connect();
   report.versions""")
+src=src.replace("  await cdp('Page.bringToFront');\n}", """  await cdp('Page.bringToFront');
+  if (process.env.RECALL_VIDEO==="1") {
+    const {windowId}=await cdp('Browser.getWindowForTarget');
+    await cdp('Browser.setWindowBounds',{windowId,bounds:{windowState:"maximized"}});
+    await pause(500);
+  }
+}""")
 with Path('/tmp/r24-driver.mjs').open('x') as out:out.write(src)
 root='/tmp/veynrel-recall-native-r24'
 sys.exit(run.run(['node','/tmp/r24-driver.mjs',root,'/work','',sys.argv[1]],root,480))

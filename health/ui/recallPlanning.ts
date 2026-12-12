@@ -163,7 +163,7 @@ export function renderPlanning(parent:HTMLElement,port:RecallProductPort,memory:
             const tr=table.createEl("tr");
             for (const text of [names.get(row.id)??row.id,iso(row.before.dueAt),iso(row.after.dueAt)])tr.createEl("td",{text});
           }
-          offset+=50;more.disabled=offset>=changes.length;
+          offset+=50;more.hidden=offset>=changes.length;
         }
         show();
         healthButton(preview,rollback?l("Восстановить даты и политику","Restore dates and policy"):l("Применить даты и политику","Apply dates and policy"),()=>{
