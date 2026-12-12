@@ -34,8 +34,7 @@ src=src.replace('  child = start(); await connect();\n  report.versions',"""
   report.versions""")
 src=src.replace("  await cdp('Page.bringToFront');\n}", """  await cdp('Page.bringToFront');
   if (process.env.RECALL_VIDEO==="1") {
-    const {windowId}=await cdp('Browser.getWindowForTarget');
-    await cdp('Browser.setWindowBounds',{windowId,bounds:{windowState:"maximized"}});
+    await ev('window.moveTo(0,0);window.resizeTo(1600,1000);void 0');
     await pause(500);
   }
 }""")
