@@ -39,3 +39,7 @@ The first invocation stopped in createRecallCandidate before completing predicti
 ## 10 · installer performance
 
 [Complete record](research/r23/PERFORMANCE.md). The initial delivery run has 29 full observations plus an interrupted host with exit 143. No substitution or PASS. Fresh full 30-process verification on identical files passed 23/24 gates. At 10k readyMs grew 26.9% versus #172. The diagnostic launch-to-port interval exposes host variance. The end-to-end +20% gate stays FAIL. At 10k, first grade 178.9 ms, later grades 141 ms, filter 2.95 ms, next due lookup 0.4 ms, view opening 87.9 ms. Earlier series retained. No further remeasurement for acceptance. Fresh desktop proof completed.
+
+## 11 · native receipts and review package
+
+Eight independent [desktop receipts](research/r23/native) verified against the installer including fresh, Minimal, upgrade from both baselines, batch restart, radial, shared review and consent. Synthetic endpoints only. Archive dd63c45a0cad16b452c32356e2b8bdf86ebb18b250881103d3989f7c32105414, exactly three files. Both offline suites passed. First optional capture and an overlapping full Vitest invocation ended 143, both invalid. New isolated video completed 64 checks and clean shutdown. [Review status](research/r23/VERIFICATION.md) and [98 original definitions](research/r23/ACCEPTANCE.csv) before CI. The three blocked rows beyond the received matrix are R17-19 (no predictions), R18-10 (missing session time limit), R22-03 (pending checks for R23). NO_GO.

@@ -1,0 +1,19 @@
+{
+  "scenario": "fresh-install",
+  "checks": 64,
+  "passed": true,
+  "artifacts": {
+    "main.js": "569876e15b70535e06928a560ee49cadf946d0b3070cfb26483e089abd5e83f7",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "styles.css": "7600e75f71c1d5b3f99b0c36ea01c6656f2edad4ac25240c75882de7179c18e9"
+  },
+  "videoSHA256": "094e15437618f64bd85c5ad42c7d73471fc6674c0b221534116bc0259abe0786",
+  "reportSHA256": "1ac4b16d948e194322a0a0ed0f6bc3be7b05daf8cdce0a5ae133ff149e3b6834",
+  "control": {
+    "exitCode": 0,
+    "processGroupClean": true,
+    "cdpClosed": true,
+    "seconds": 66.273,
+    "startedAt": 1797097337.1124783
+  }
+}

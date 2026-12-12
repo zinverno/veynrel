@@ -1,0 +1,14 @@
+{
+  "commit": "9f048a253fb0ead34f3d673ea99d7209a0c6a6b1",
+  "metadata": "2.5.0",
+  "release": false,
+  "archive": "Veynrel-2.6.0-R23-owner-review.zip",
+  "sha256": "dd63c45a0cad16b452c32356e2b8bdf86ebb18b250881103d3989f7c32105414",
+  "assets": {
+    "main.js": "569876e15b70535e06928a560ee49cadf946d0b3070cfb26483e089abd5e83f7",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "styles.css": "7600e75f71c1d5b3f99b0c36ea01c6656f2edad4ac25240c75882de7179c18e9"
+  },
+  "lock": "dbbefa1dce72d57e44a0edf45707c2c5e6f90c6291347ab16792367ea3efa3af",
+  "tree": "8146759ddbf671f4c4e20c6c52f5ecec8d31e661"
+}
