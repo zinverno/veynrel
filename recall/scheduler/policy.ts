@@ -31,6 +31,7 @@ export interface StudyPolicy {
   relearningMinutes?: readonly number[];
   /** Active time per UTC day. Zero or absent means no time cap. */
   dailyMinutes?: number;
+  sessionMinutes?: number;
   weights?: readonly number[];
 }
 export const DEFAULT_STUDY: Readonly<StudyPolicy> = Object.freeze({
@@ -39,7 +40,7 @@ export const DEFAULT_STUDY: Readonly<StudyPolicy> = Object.freeze({
 });
 
 export const MAX_STEPS = 16;
-const POLICY_KEYS = [...Object.keys(DEFAULT_STUDY), "learningMinutes", "relearningMinutes", "dailyMinutes", "weights"];
+const POLICY_KEYS = [...Object.keys(DEFAULT_STUDY), "learningMinutes", "relearningMinutes", "dailyMinutes", "sessionMinutes", "weights"];
 const range = (n: number, min: number, max: number) => Number.isSafeInteger(n) && n >= min && n <= max;
 
 // Bounds for FSRS-6 from the pinned py-fsrs reference. No FSRS-7 or inferred legacy vectors.
@@ -73,6 +74,7 @@ export function validPolicy(input: unknown): input is StudyPolicy {
     range(p.firstMinutes,1,1439) && range(p.secondMinutes,p.firstMinutes+1,1440) && range(p.relearnMinutes,1,1440) &&
     range(p.maximumDays,1,36500) && range(p.newLimit,0,10000) && range(p.reviewLimit,0,10000) && range(p.sessionLimit,1,10000) &&
     (p.dailyMinutes === undefined || range(p.dailyMinutes,0,1440)) &&
+    (p.sessionMinutes === undefined || range(p.sessionMinutes,0,1440)) &&
     (p.learningMinutes === undefined || validSteps(p.learningMinutes)) &&
     (p.relearningMinutes === undefined || validSteps(p.relearningMinutes)) &&
     (p.weights === undefined || validWeights(p.weights));

@@ -45,11 +45,12 @@ describe("Extended FSRS-6 policy", () => {
     const copy = copyPolicy(mutable);
     mutable.learningMinutes[1] = 666;
     mutable.weights[0] = NaN;
+    expect(validPolicy({ ...copy, sessionMinutes: 0, dailyMinutes: 1440 })).toBe(true);
     expect(copy.learningMinutes![1]).toBe(5);
     expect(copy.weights).toEqual(FSRS6_PARAMETERS);
     expect(Object.isFrozen(copy.weights)).toBe(true);
     for (const patch of [
-      { dailyMinutes: -1 }, { dailyMinutes: 1441 }, { dailyMinutes: 1.1 }, { newField: 1 },
+      { sessionMinutes: -1 }, { sessionMinutes: 1441 }, { sessionMinutes: 0.1 }, { dailyMinutes: -1 }, { dailyMinutes: 1441 }, { dailyMinutes: 1.1 }, { newField: 1 },
       { weights: [] }, { weights: [...FSRS6_PARAMETERS, 0] }, { weights: [NaN, ...FSRS6_PARAMETERS.slice(1)] },
       { weights: [10, ...FSRS6_PARAMETERS.slice(1)] }, { weights: [...FSRS6_PARAMETERS.slice(0,20), 0] },
       { weights: new Array<number>(21) }, { relearningMinutes: [1,1] }, { learningMinutes: [10,5] },
