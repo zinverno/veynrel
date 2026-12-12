@@ -1,0 +1,246 @@
+[
+  {
+    "id": "ai-flashcard-generator",
+    "repo": "tajk19/ai-flashcard-generator",
+    "tag": "0.3.6",
+    "sha": "136d64e438bf29ab7c6982f3d9a672fbba8f994c",
+    "license": "MIT",
+    "manifest": {
+      "id": "ai-flashcard-generator",
+      "name": "AI Flashcard Generator",
+      "version": "0.3.6",
+      "minAppVersion": "1.13.0",
+      "description": "Generate customizable Spaced Repetition flashcards from notes with Gemini.",
+      "author": "Ramazan",
+      "isDesktopOnly": false
+    },
+    "hashes": {
+      "main.js": "1adce2585d81e3a95ffbee2cf1fd82a413a2b442f75607ec07ec7bbd42bd8171",
+      "manifest.json": "d0149df92831705dddcc9467a01bcb4cc97c8bbe17d12aab0ccdd29a715ad7db",
+      "styles.css": "d9af516bec38c7709dca429ae1f17dedea0cd30f12a7f4c6bdb93eea8a6facc5",
+      "README.md": "9151c787453eab07f665233764cabe8637d3ca9c5555901733869962a9c36bf9",
+      "LICENSE": "52a7d217ddd97a626c3321770bf8b097ff34768a7480e50d0cdc1bd0956998ec"
+    }
+  },
+  {
+    "id": "anki",
+    "repo": "ankitects/anki",
+    "tag": "26.11",
+    "sha": "3bd448040c3dd432134fa2e0284dd9a703b0b726",
+    "license": "AGPL-3.0-or-later with exceptions (see LICENSE)",
+    "manifest": {},
+    "hashes": {
+      "README.md": "6d91f862c8a32ee0772d793d54eafe12f165f8a8bc12a4f949cb56b00d74e4fe",
+      "LICENSE": "bde7d05790a05f1d1776b77a93ac32765310c8e6e578136183c2560475c500ef"
+    }
+  },
+  {
+    "id": "decks",
+    "repo": "dscherdi/decks",
+    "tag": "2.15.7",
+    "sha": "e137f5743c9053791c03db80038a1b4f95db2b4d",
+    "license": "AGPL-3.0-or-later",
+    "manifest": {
+      "id": "decks",
+      "name": "Decks",
+      "version": "2.15.7",
+      "minAppVersion": "1.8.10",
+      "description": "DecksMD — spaced repetition flashcards from your notes, with FSRS. Cloze deletions, tables and image occlusion in native markdown. No special syntax.",
+      "author": "Xherdi Lika",
+      "authorUrl": "https://decksmd.app",
+      "isDesktopOnly": false,
+      "fundingUrl": "https://buymeacoffee.com/dscherdil0"
+    },
+    "hashes": {
+      "main.js": "63ac44ebb27d134347aafe51b672a2c01cfe97bd787c82d62acc78a1dae1f893",
+      "manifest.json": "ce9c8b58dc81ae2fa6abf2fa6bad72e48d6c9231e8bbf4c0dceaa2ab73c4a066",
+      "styles.css": "1d03f3b44983765aa0ae8b3e52cbf2fd7755cf7959ce1cfb9d9fd63ff8b5e30f",
+      "README.md": "ba37db952bc70b227844fc3bc97b1843cc69bda9b39347767585825a5d978541",
+      "LICENSE": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    }
+  },
+  {
+    "id": "flashcard-studio",
+    "repo": "almalkiid/flashcard-studio",
+    "tag": "0.26.0",
+    "sha": "d5ad13a599db3cfeb1342a395e87dc78c56643d1",
+    "license": "MIT",
+    "manifest": {
+      "id": "flashcard-studio",
+      "name": "Flashcard Studio",
+      "version": "0.26.0",
+      "minAppVersion": "1.13.1",
+      "description": "Turn notes into flashcards and review them with FSRS scheduling, daily limits, statistics and an exam mode, on desktop and mobile.",
+      "author": "Almalkiid",
+      "authorUrl": "https://github.com/Almalkiid",
+      "isDesktopOnly": false
+    },
+    "hashes": {
+      "main.js": "764ddabd05f2fba9d5222ff0549801231928e26bc61ff286ef713e686e86fc95",
+      "manifest.json": "1d993513e6d7b2bd9ae6d2ca386d73d935a7c99bc185c60a49154fa6e4d68361",
+      "styles.css": "9288abe4cb8c404534599524e74637bf2297ee58ae37b37a037ecc034fb9188e",
+      "README.md": "7c38036723e8ffa503f5afe814453bdf4439a089a89726f777b1afbe3386b3ce",
+      "LICENSE": "3593f33db18ecc8b82e81753d5824a8dae4336c4d4e83e9305607aa116398698"
+    }
+  },
+  {
+    "id": "obsidian-spaced-repetition",
+    "repo": "st3v3nmw/obsidian-spaced-repetition",
+    "tag": "1.15.4",
+    "sha": "22fbea0a71ebd39fe29e0bc2d571aea4c42e10e4",
+    "license": "MIT",
+    "manifest": {
+      "id": "obsidian-spaced-repetition",
+      "name": "Spaced Repetition",
+      "version": "1.15.4",
+      "minAppVersion": "1.2.8",
+      "description": "Fight the forgetting curve by reviewing flashcards & entire notes using spaced repetition. Organize your flashcards into decks and learn only the cards you need to recall.",
+      "author": "Stephen Mwangi",
+      "authorUrl": "https://github.com/st3v3nmw",
+      "helpUrl": "https://stephenmwangi.com/obsidian-spaced-repetition/",
+      "isDesktopOnly": false,
+      "fundingUrl": "https://ko-fi.com/M4M44DEN6"
+    },
+    "hashes": {
+      "main.js": "e2af1a3477ad54bf063ee8787a465661cf6725d88394e9f2f15e78e0bc29993b",
+      "manifest.json": "6b4bf78256cd0ef8816fa2cf4f00248c01b18066f8e69fee969d48a3791bcd65",
+      "styles.css": "c62ae5fab547d74d8446e05aa20cb55efebbfa7cd0e0743c951dcc2b77b49abd",
+      "README.md": "3ffe123e22b5247447c7f3ff3560f1d7e881044db264e59da8bd9a31d7531ce3",
+      "LICENSE": "0a84e8f385c6ef6570a4b856db305445f6ab857786ae3ee20f7d2adedb0b713a"
+    }
+  },
+  {
+    "id": "pdl-flashcard",
+    "repo": "luongpham16/pdl-flashcard",
+    "tag": "1.1.2",
+    "sha": "2c1c087d79e01cb732ac9b8758a06fc49e6dc03d",
+    "license": "MIT",
+    "manifest": {
+      "id": "pdl-flashcard",
+      "name": "PDL Flashcard",
+      "version": "1.1.2",
+      "minAppVersion": "1.13.0",
+      "description": "AI-assisted flashcards for active recall: generate decks from notes or highlighted text, review with adaptive scheduling.",
+      "author": "PDL",
+      "authorUrl": "https://github.com/LuongPham16",
+      "isDesktopOnly": false
+    },
+    "hashes": {
+      "main.js": "43f3048f968bb4c2b753216d6dcef4878a38574dd4e621e721d0f7ad17229a77",
+      "manifest.json": "20528368ef1d65bd7512fd13ebd9a19d3add1b26b11c99c7a6737a8c6696d64d",
+      "styles.css": "12209680fa4b9596484bc454da7c1b69573d9398551c0385163a328527de117e",
+      "README.md": "cfef7dedd8487ffbc6ab03c24220275a2335f9db63f9edc58984d48d6a9a2549",
+      "LICENSE": "f61921559dae3be9ee53ecc9aea45e54c66df73b05d0e322b6995affd099b0e0"
+    }
+  },
+  {
+    "id": "py-fsrs",
+    "repo": "open-spaced-repetition/py-fsrs",
+    "tag": "v6.3.4",
+    "sha": "cb8b14e5157d14e7f8e448be2e5cbb933197ff6c",
+    "license": "MIT",
+    "manifest": {},
+    "hashes": {
+      "README.md": "8524b619b8a2d3c289795e7e64a76d58e00591350eec49080b137e3f1173adfd",
+      "LICENSE": "021bff58ad2685d7e5b30d307429bc7cfdca108ad620ce889abb38d7acd89ace"
+    }
+  },
+  {
+    "id": "spaced-repetition-ai",
+    "repo": "ai-learning-tools/obsidian-spaced-repetition-ai",
+    "tag": "1.0.1",
+    "sha": "d1005f7e56421aa696013f6f4fbcdfd5fc2781f0",
+    "license": "MIT",
+    "manifest": {
+      "id": "spaced-repetition-ai",
+      "name": "Spaced Repetition AI",
+      "version": "1.0.1",
+      "minAppVersion": "0.15.0",
+      "description": "Review, generate, and add flashcards for your notes using AI",
+      "author": "Belinda Mo, Athena Leong",
+      "authorUrl": "https://obsidian-spaced-repetition-ai.vercel.app/",
+      "fundingUrl": "https://buymeacoffee.com/obsidianlearn",
+      "isDesktopOnly": true
+    },
+    "hashes": {
+      "main.js": "f8147b62f3e0631ac9a511ef8c141415b03fa662504fad233edbad37eb0b7aaa",
+      "manifest.json": "4bd43ef16f2f73d2a654651566de25e5dd0addf8883d4e6e4f046a23d8bf13db",
+      "styles.css": "f9d9c89c2ac99f9590840d6e09535b07f909f26a7d470a1cf6e43deec0b0c784",
+      "README.md": "b46591ca44c829d7973f40e24c4ff4e0194db2af008171557e2f37ed9118854a",
+      "LICENSE": "c99c0829d988c5c2e9aedc9f00285d3d01b9cdee42604a0e40e7c1ccd7db6455"
+    }
+  },
+  {
+    "id": "stable",
+    "repo": "zinverno/veynrel",
+    "tag": "2.5.0",
+    "sha": "5b08eb97adb64ce917f1d144b1be350a8f0bd3d1",
+    "license": "MIT",
+    "manifest": {
+      "id": "ai-knowledge-hub",
+      "name": "Veynrel",
+      "version": "2.5.0",
+      "minAppVersion": "1.13.7",
+      "description": "Review vault health, search notes by meaning, explore connections, and practise spaced repetition.",
+      "author": "Zinvernix",
+      "fundingUrl": "https://boosty.to/veynrel",
+      "isDesktopOnly": false
+    },
+    "hashes": {
+      "main.js": "6cadd1daba82e551c3edbcbaf34146da41d72bc94cc34404925f28b538a23c24",
+      "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "SHA256SUMS": "8eb145a1936de42f41f0d95cd9a84e2095ddd408871ca114836c60e12fb5afa9",
+      "SOURCE_COMMIT": "cddcebca99992f61ec4bd032312d2b8a175e42d8ac58bd8ff5ae61c4d8894ec4",
+      "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8",
+      "README.md": "817bc78f7b8c280f382bf969016c3630c06484fcf6640929667eeeff98691a32",
+      "LICENSE": "8f88c0a38c06a77ac232a0ae1779cb341ee010092933ab3955c90c2a8ac02d0c"
+    }
+  },
+  {
+    "id": "true-recall",
+    "repo": "pieralukasz/true-recall",
+    "tag": "2.12.1",
+    "sha": "beade15b8608fded4ae8bce75e34c2c29479f0ce",
+    "license": "MIT",
+    "manifest": {
+      "id": "true-recall",
+      "name": "True Recall",
+      "minAppVersion": "1.13.0",
+      "description": "Review flashcards with FSRS spaced repetition. Supports Anki import/export, projects, and detailed statistics.",
+      "author": "Lucas Piera",
+      "authorUrl": "https://www.truerecall.app/",
+      "fundingUrl": "https://github.com/sponsors/pieralukasz",
+      "isDesktopOnly": false,
+      "version": "2.12.1"
+    },
+    "hashes": {
+      "main.js": "213ac8b2beee97745d32e715dee914eec6df7fd572583563c2e57aa3f04c5a40",
+      "manifest.json": "f88e4b30ddb5754dd5dbac680927fb58f50cbe35d010cfaecba92b3c5bd63173",
+      "styles.css": "3f3d2f0027356d51e404f524c5b94aefbb2ed042c0754998c8703e3ddda0347c",
+      "README.md": "4183eb4fa34c017c4c66eee6944e86f4c09ac697c127aab60429989286931cd3",
+      "LICENSE": "23444362494b9e61be08ed181eee14c624511a854f3bef6504f57c21d6fd2673"
+    }
+  },
+  {
+    "id": "redesign",
+    "repo": "zinverno/veynrel",
+    "sha": "3d63d9f1a2ce5678a598c844859ecc157bf69628",
+    "tag": "#172",
+    "license": "MIT",
+    "manifest": {
+      "id": "ai-knowledge-hub",
+      "name": "Veynrel",
+      "version": "2.5.0",
+      "minAppVersion": "1.13.7",
+      "description": "Review vault health, search notes by meaning, explore connections, and practise spaced repetition.",
+      "author": "Zinvernix",
+      "fundingUrl": "https://boosty.to/veynrel",
+      "isDesktopOnly": false
+    },
+    "hashes": {
+      "main.js": "3c7f73b1716ab935741f43b273caff3db41075ca019482a625f40fffb9b03db4",
+      "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "styles.css": "1519bbe403bcfdb518da98b20335ac881434dfc94b6feb4e3218d5427c67bb01"
+    }
+  }
+]

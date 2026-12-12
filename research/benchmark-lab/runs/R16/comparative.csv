@@ -1,0 +1,10 @@
+arm,opened,reviewed,actions,good_label,automation_ms,markdown_changed
+stable,True,True,6,Good 3 10 min,2886,False
+redesign,True,True,6,Good 3 10 min,3165,False
+true-recall,True,True,6,Good 10m,3162,True
+decks,True,True,4,Good 3d 3,2449,True
+obsidian-spaced-repetition,True,True,3,Good - 3 day(s),1800,True
+flashcard-studio,True,True,3,Good 10m,1460,True
+ai-flashcard-generator,True,False,0,,,False
+pdl-flashcard,True,False,0,,,False
+spaced-repetition-ai,True,False,0,,,False

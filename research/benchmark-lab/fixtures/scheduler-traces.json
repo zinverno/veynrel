@@ -1,0 +1,123 @@
+{
+  "kind": "synthetic plumbing/parity inputs; elapsed_ms is gap from prior event, not predicted memory; derive oracle separately",
+  "traces": [
+    {
+      "case_id": "trace-01",
+      "start_at_ms": 1767225600000,
+      "events": [
+        {
+          "elapsed_ms": 0,
+          "rating": "again"
+        },
+        {
+          "elapsed_ms": 60000,
+          "rating": "good"
+        },
+        {
+          "elapsed_ms": 600000,
+          "rating": "easy"
+        },
+        {
+          "elapsed_ms": 86400000,
+          "rating": "good"
+        },
+        {
+          "elapsed_ms": 259200000,
+          "rating": "again"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "case_id": "trace-02",
+      "start_at_ms": 1767225600000,
+      "events": [
+        {
+          "elapsed_ms": 0,
+          "rating": "easy"
+        },
+        {
+          "elapsed_ms": 86399999,
+          "rating": "hard"
+        },
+        {
+          "elapsed_ms": 86400000,
+          "rating": "good"
+        },
+        {
+          "elapsed_ms": 31536000000,
+          "rating": "easy"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "case_id": "trace-03",
+      "start_at_ms": 1767225600000,
+      "events": [
+        {
+          "elapsed_ms": 0,
+          "rating": "good"
+        },
+        {
+          "elapsed_ms": 0,
+          "rating": "hard"
+        }
+      ],
+      "valid": false,
+      "reason": "second event same time; product requires strictly later"
+    },
+    {
+      "case_id": "trace-04",
+      "start_at_ms": 1767225600000,
+      "events": [
+        {
+          "elapsed_ms": 0,
+          "rating": "good"
+        },
+        {
+          "elapsed_ms": -100,
+          "rating": "again"
+        }
+      ],
+      "valid": false,
+      "reason": "negative elapsed"
+    },
+    {
+      "case_id": "trace-05",
+      "start_at_ms": 1767225600000,
+      "events": [
+        {
+          "elapsed_ms": 0,
+          "rating": "unknown"
+        }
+      ],
+      "valid": false,
+      "reason": "invalid grade"
+    },
+    {
+      "case_id": "trace-06",
+      "start_at_ms": 1774742340000,
+      "events": [
+        {
+          "elapsed_ms": 0,
+          "rating": "good"
+        },
+        {
+          "elapsed_ms": 600000,
+          "rating": "good"
+        },
+        {
+          "elapsed_ms": 82800000,
+          "rating": "good"
+        },
+        {
+          "elapsed_ms": 90000000,
+          "rating": "hard"
+        }
+      ],
+      "valid": true,
+      "note": "UTC duration; compare local timezone display separately"
+    }
+  ]
+}

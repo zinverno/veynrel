@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+d=$(mktemp -d "$BASE/runs/profile-XXXXXX")
+echo "$d"
+exec bwrap --unshare-net --unshare-ipc --unshare-pid --die-with-parent --ro-bind /usr /usr --ro-bind /etc /etc --ro-bind /sys /sys --dev /dev --proc /proc --symlink usr/lib /lib --symlink usr/lib /lib64 --symlink usr/bin /bin --bind "$d" /tmp --dir /home/test --ro-bind "$PWD" /work --chdir /work --ro-bind "$BASE/assets" /assets --ro-bind "$(dirname $(which node))" /node --clearenv --setenv LANG en_US.UTF-8 --setenv HOME /home/test --setenv PATH /node:/usr/bin "$@"
