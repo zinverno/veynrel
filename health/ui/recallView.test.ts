@@ -541,3 +541,19 @@ describe("Recall recovery and presentation", () => {
     setLanguage("ru"); expect(formatRecallInterval(Number(days) * 86_400_000)).toBe(expected);
   });
 });
+
+it("keeps the active Recall controls across identical workspace events and refreshes a changed source", async () => {
+  const f=fixture(undefined,true,true);
+  await f.view.onOpen();
+  go(f.content,"recall");
+  await flush();
+  const button=f.action("recall-authoring-create");
+  expect(button).toBeDefined();
+  const changed=(vi.mocked(f.app.workspace.on).mock.calls as unknown as [string,()=>void][]).find(([key])=>key==="layout-change")![1];
+  changed();
+  expect(f.action("recall-authoring-create")).toBe(button);
+  vi.spyOn(f.app.workspace,"getActiveFile").mockReturnValue(null);
+  changed();
+  expect(f.content.action("recall-authoring-create")).not.toBe(button);
+  await f.view.onClose();
+});

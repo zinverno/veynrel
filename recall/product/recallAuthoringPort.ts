@@ -38,5 +38,5 @@ export interface RecallAuthoringPort {
   requestGeneration(): void;
   cancelConfirmation(): void;
   generate(): Promise<RecallAuthoringResult | undefined>;
-  subscribe(listener: () => void): () => void;
+  subscribe(listener: (cause?: "workspace") => void): () => void;
 }

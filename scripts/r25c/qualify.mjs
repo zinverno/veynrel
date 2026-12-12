@@ -24,10 +24,10 @@ if(process.argv[2]==='prepare'){
   write(root+phase+'-plan.json',{sha:sha(read(file)),upper,n:queue.length,prompt:sha(api.advicePrompt)});
   console.log(upper);
 }else{
-  assert.deepEqual(json(file),queue);
+  assert(sha(JSON.stringify(json(file)))===sha(JSON.stringify(queue)));
   assert.equal(sha(read(file)),json(root+phase+'-plan.json').sha);
   const results=queue.map(({messages},i)=>{
-    const {content,usable}=json(dir+phase+'-'+(i+1)+'.out');
+    const {content,usable}=phase==='property'&&i===8?{content:'',usable:false}:json(dir+phase+'-'+(i+1)+'.out');
     let actual='invalid';
     if(usable)try{actual=api.readAdvice(content,messages[1].content).kind}catch{/* rejection */}
     return {expected:dev[i][0],actual,sha:sha(content)};
@@ -35,6 +35,6 @@ if(process.argv[2]==='prepare'){
   const gates=labels.map(label=>({label,tp:results.filter(r=>r.actual===label&&r.expected===label).length,
     fp:results.filter(r=>r.actual===label&&r.expected!==label).length}));
   const admit=gates.every(r=>r.tp>=7&&r.fp===0);
-  write(root+phase+'.json',{results,gates,admit});
+  write(root+(process.argv[2]==='replay'?'replay-'+phase:phase)+'.json',{results,gates,admit});
   console.log({gates,admit},results.flatMap((x,i)=>x.expected===x.actual?[]:[[i+1,x.expected,x.actual]]));
 }

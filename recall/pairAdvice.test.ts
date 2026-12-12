@@ -25,7 +25,7 @@ test("opposite recall directions veto a positive vote, never decide a relation",
   expect(()=>check("D","equivalent","Who drew Map B?","Оля.","Что нарисовала Оля?","Map B.")).toThrow();
   expect(()=>check("C","exclusive","Tag for New Bay?","X8","City with tag X8?","New Bay")).toThrow();
   expect(check("R","compatible","Tag for New Bay?","X8","City with tag X8?","New Bay").kind).toBe("related");
-  expect(check("C","exclusive","Which value follows red?","Blue","Which value follows blue?","Green").kind).toBe("conflict");
+  expect(check("C","exclusive","Which value follows red?","Blue","Which value follows blue?","5").kind).toBe("conflict");
   expect(()=>check("C","exclusive","Which value after 15?","12","Which value after 12?","5")).toThrow();
   expect(check("C","exclusive","Which value after 15?","12","Which value after 15?","5").kind).toBe("conflict");
   expect(check("D","equivalent","Who signs for Ada?","Ada","Who signs for Ada?","Ada").kind).toBe("duplicate");
@@ -44,4 +44,15 @@ test("every positive needs consistent scope, direction, precision and entailment
     expect(()=>check(patch)).toThrow();
   for(const patch of [{coexist:"yes"},{coexist:"unclear"},{choice:"open"},{choice:"unclear"},{targets:["",""]}])
     expect(()=>readAdvice(JSON.stringify({...vote,...patch}),material)).toThrow();
+});
+
+test("a category mistake or an unsupported pair of bare names cannot establish incompatibility",()=>{
+  function voteOn(q:string,a:string,r:string,b:string) {
+    return readAdvice(JSON.stringify({...vote,quotes:[q,a,r,b]}),JSON.stringify([
+      {question:q,answers:[a]},{question:r,answers:[b]}]));
+  }
+  expect(()=>voteOn("Name a mammal","Otter","Give a mammal","Hare")).toThrow();
+  expect(()=>voteOn("Gate v1","123","Gate v2","456")).toThrow();
+  expect(voteOn("Admission allowed?","Да","May we enter?","No").kind).toBe("conflict");
+  expect(()=>voteOn("Code of Nova?","Луна","Site named Luna?","Нова")).toThrow();
 });

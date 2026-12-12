@@ -164,8 +164,7 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
           }, "recall-suspend");
         }
         const indexed=semantic?.recallSources && port.verifyStudy && semantic.getSnapshot().state === "ready";
-        healthButton(row,indexed ? l("Найти пары с учётом локального индекса","Find pairs including local index") :
-          l("Найти пары для сверки","Find pairs to review"), () => void run(async signal=>{
+        const findNeighbors=(deep:boolean)=>void run(async signal=>{
             let lead:Finding|undefined;
             if(indexed){
               await port.verifyStudy!(c.id,signal);
@@ -173,10 +172,14 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
               const sources=await semantic.recallSources!(c.path,new Set(cards.map(other=>other.path)),signal).catch(()=>[]);
               if(signal.aborted)return [];
               lead=sourceLeads(c,cards,sources.slice(0,1))[0];
-              if(lead)await port.verifyStudy!(lead.cards[1].id,signal);
+              if(lead)for(const peer of lead.cards.slice(1,deep ? 4 : 2))await port.verifyStudy!(peer.id,signal);
             }
-            return reviewNeighbors(c,cards,signal,lead);
-          }), "recall-neighbors");
+            return reviewNeighbors(c,cards,signal,lead,deep);
+          });
+        healthButton(row,indexed ? l("Быстрая сверка по индексу","Quick review with local index") :
+          l("Быстрая сверка","Quick review"), () => findNeighbors(false), "recall-neighbors");
+        healthButton(row,l("Глубокая сверка","Deep review"), () => findNeighbors(true), "recall-neighbors-deep")
+          .addClass("veynrel-quiet");
         if (indexed) {
           healthButton(row, l("Сравнить по локальному индексу", "Compare using local index"), () => void run(async signal => {
             await port.verifyStudy!(c.id,signal);

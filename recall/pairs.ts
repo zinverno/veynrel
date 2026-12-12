@@ -73,12 +73,13 @@ export function rankPeers(card:RecallCard,peers:RecallCard[]) {
 
 // Only for retrieval. Script folding never decides equivalence or changes a card.
 const roman="a b v g d e zh z i y k l m n o p r s t u f h ts ch sh sch - y - e yu ya".split(" ");
+export function foldScript(word:string) { return word.replace(/[а-я]/gu,ch=>roman[ch.charCodeAt(0)-1072]).replace(/c/gu,"k"); }
 function leads(d:Description) {
   const text=lower(d.question.slice(0,512)+" "+d.answers.slice(0,2).map(s=>s.slice(0,128)).join(" "));
   const words=text.match(/[\p{L}\p{N}]+/gu) ?? [];
   const prefixes=new Set<string>();
   for (const word of words.slice(0,64)) {
-    const folded=word.replace(/[а-я]/gu,ch=>roman[ch.charCodeAt(0)-1072]).replace(/c/gu,"k");
+    const folded=foldScript(word);
     if (folded.length>=4) prefixes.add(":"+folded.slice(0,4));
     if (/^[a-z]$/u.test(word)) prefixes.add(":"+word);
   }
@@ -87,7 +88,7 @@ function leads(d:Description) {
 
 /** Ephemeral postings for one audit. The semantic runtime alone owns note vectors. */
 export async function visitPairs(cards:RecallCard[],signal:AbortSignal,
-  visit:(i:number,j:number,kind:PairKind,exact:boolean,priority:boolean)=>void) {
+  visit:(i:number,j:number,kind:PairKind,exact:boolean,priority:boolean,expanded:boolean)=>void) {
   const rows:Description[]=[], postings=new Map<string,number[]>();
   const keys=(d:Description)=>new Set(["="+d.exact,"?"+d.key,...d.terms,...leads(d),
     ...(d.amount ? ["#"+d.amount] : []),
@@ -117,9 +118,13 @@ export async function visitPairs(cards:RecallCard[],signal:AbortSignal,
     }
     const best=Array.from(candidates,([j,weight])=>({j,score:rank(d,rows[j])+Math.min(1,weight)*0.45}))
       .filter(x=>x.score>=0.2).sort((a,b)=>b.score-a.score || a.j-b.j).slice(0,12);
-    for (const [position,{j}] of best.entries()) {
+    // Keep ties and close neighbors together in dense regions. Never discard the fast queue.
+    const floor=best.length>2 ? Math.max(0.3,Math.min(best[1].score,1)*0.75) : Infinity;
+    const dense=best.length>=6 && best[5].score>=Math.max(0.3,Math.min(best[1].score,1)*0.5);
+    for (const [position,{j,score}] of best.entries()) {
       const {kind}=classify(d,rows[j]);
-      visit(i,j,kind,d.exact===rows[j].exact,position<2 || kind==="duplicate" || kind==="conflict");
+      const priority=position<2 || kind==="duplicate" || kind==="conflict";
+      visit(i,j,kind,d.exact===rows[j].exact,priority,priority || dense || (position<6 && score>=floor));
     }
   }
 }

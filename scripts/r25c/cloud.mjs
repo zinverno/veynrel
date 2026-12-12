@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 
 function fixture(){
   Object.assign(plugin.settings,{model:"deepseek/deepseek-v4-pro-0813",baseUrl:"https://routerai.ru/api/v1",provider:"routerai",apiKey:"SYNTHETICKEY"});
-  window.ids=recall.library().filter(c=>c.question==="Which hour at Aster?").map(c=>c.id);
+  window.ids=recall.library().filter(c=>c.question==="Which port at Aster?").map(c=>c.id);
   window.send=async()=>{
     const t=author.preparePair(ids,true);
     try{return await t.confirm(new AbortController().signal,t.reserve);}catch{return "blocked";}
@@ -40,7 +40,7 @@ function fixture(){
 }
 export async function runScenario({ev,wait,pass,shot,click,openRecall,openNote,report,pause,restart}){
   const video=process.env.RECALL_VIDEO==="1";
-  report.scenario=video?"r25b-cloud-video":"r25b-cloud";
+  report.scenario=video?"r25c-cloud-video":"r25c-cloud";
   const setup=async()=>{
     await ev("app.setting.close();void 0");
     if(video)await openNote("Study EN.md");
@@ -70,6 +70,11 @@ export async function runScenario({ev,wait,pass,shot,click,openRecall,openNote,r
   await shot("00-ranked");if(video)await pause(1600);
   await click("recall-more-neighbors");
   await pass("Reviewers can recover every secondary candidate without network or grades",visible+"===9 && !trace.length && !recall.history().memory.events.length");
+  await ev(`(()=>{const e=${panel}.querySelector('input[type=search]');e.dispatchEvent(new Event('input'))})()`);
+  await click("recall-neighbors-deep");
+  await wait(visible+">"+report.priority);
+  report.deep=await ev(visible);
+  await pass("Deep review widens the local set only on request",visible+"===9 && !trace.length && !recall.history().memory.events.length");
   await click("recall-quality");
   await wait("!!document.querySelector('[data-health-action=recall-cloud-preview]')");
   await ev("window.pairRow=[...document.querySelectorAll('[data-health-action=recall-cloud-preview]')].find(x=>x.closest('details').textContent.includes('Aster')).closest('details');pairRow.open=true;pairRow.querySelector('[data-health-action=recall-cloud-preview]').click();void 0");

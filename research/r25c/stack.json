@@ -1,0 +1,191 @@
+{
+  "hashes": {
+    "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "candidate/main.js": "ca01e116d86d33df5c71e403e3f7d3b4251dfed774e06b2a60e160a2d26411f7",
+    "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+  },
+  "sha": "795248a0459f9d597ee747e3868a1a6640491f9e4324ae9d28027a59182cbdca",
+  "probe": {
+    "calls": {
+      "render": 2,
+      "navigate": 1,
+      "getSnapshot": 9,
+      "initialize": 1,
+      "library": 0,
+      "history": 0,
+      "fullHistory": 0,
+      "recallSources": 0,
+      "activate": 1,
+      "getState": 5,
+      "focus": 2
+    },
+    "ms": {
+      "render": 24,
+      "navigate": 20.400000000023283,
+      "getSnapshot": 5.900000000023283,
+      "initialize": 0.10000000009313226,
+      "library": 0,
+      "history": 0,
+      "fullHistory": 0,
+      "recallSources": 0,
+      "activate": 0.09999999997671694,
+      "getState": 4.599999999976717,
+      "focus": 14.099999999976717
+    },
+    "events": [
+      [
+        "getSnapshot",
+        [
+          "    at RecallHealthAdapter.getSnapshot (693:42228)",
+          "    at HealthPluginController.getState (673:23625)",
+          "    at target.<computed> [as getState] (<anonymous>:41:23)",
+          "    at zs.navigate (691:63779)",
+          "    at target.<computed> [as navigate] (<anonymous>:41:23)"
+        ]
+      ],
+      [
+        "getSnapshot",
+        0.5999999999767169,
+        2.900000000023283,
+        "home"
+      ],
+      [
+        "getState",
+        0.5999999999767169,
+        3,
+        "home"
+      ],
+      [
+        "render",
+        [
+          "    at zs.navigate (691:66157)",
+          "    at target.<computed> [as navigate] (<anonymous>:41:23)",
+          "    at Object.navigate (691:42239)",
+          "    at HTMLAnchorElement.eval (673:175026)",
+          "    at daily (<anonymous>:55:13)"
+        ]
+      ],
+      [
+        "getSnapshot",
+        [
+          "    at RecallHealthAdapter.getSnapshot (693:42228)",
+          "    at HealthPluginController.getState (673:23625)",
+          "    at target.<computed> [as getState] (<anonymous>:41:23)",
+          "    at zs.render (691:35800)",
+          "    at target.<computed> [as render] (<anonymous>:41:23)"
+        ]
+      ],
+      [
+        "getSnapshot",
+        [
+          "    at RecallHealthAdapter.getSnapshot (693:42228)",
+          "    at HealthPluginController.getState (673:23625)",
+          "    at target.<computed> [as getState] (<anonymous>:41:23)",
+          "    at HealthPluginController.getRecommendationPath (673:24642)",
+          "    at zs.render (691:35848)"
+        ]
+      ],
+      [
+        "getSnapshot",
+        [
+          "    at zs.render (691:41246)",
+          "    at target.<computed> [as render] (<anonymous>:41:23)",
+          "    at zs.navigate (691:66157)",
+          "    at target.<computed> [as navigate] (<anonymous>:41:23)",
+          "    at Object.navigate (691:42239)"
+        ]
+      ],
+      [
+        "getSnapshot",
+        [
+          "    at RecallAuthoringAdapter.getSnapshot (760:4226)",
+          "    at zs.render (691:41318)",
+          "    at target.<computed> [as render] (<anonymous>:41:23)",
+          "    at zs.navigate (691:66157)",
+          "    at target.<computed> [as navigate] (<anonymous>:41:23)"
+        ]
+      ],
+      [
+        "focus",
+        9.5,
+        11.099999999976717,
+        "recall"
+      ],
+      [
+        "render",
+        4.200000000069849,
+        16.399999999906868,
+        "recall"
+      ],
+      [
+        "navigate",
+        0.30000000004656613,
+        20.400000000023283,
+        "recall"
+      ],
+      [
+        "render",
+        [
+          "    at eval (691:32395)",
+          "    at RecallAuthoringAdapter.notify (760:13191)",
+          "    at changed (760:3025)",
+          "    at e.tryTrigger (app://obsidian.md/app.js:1:1377698)",
+          "    at e.trigger (app://obsidian.md/app.js:1:1377631)"
+        ]
+      ],
+      [
+        "getSnapshot",
+        [
+          "    at RecallHealthAdapter.getSnapshot (693:42228)",
+          "    at HealthPluginController.getState (673:23625)",
+          "    at target.<computed> [as getState] (<anonymous>:41:23)",
+          "    at zs.render (691:35800)",
+          "    at target.<computed> [as render] (<anonymous>:41:23)"
+        ]
+      ],
+      [
+        "getSnapshot",
+        [
+          "    at RecallHealthAdapter.getSnapshot (693:42228)",
+          "    at HealthPluginController.getState (673:23625)",
+          "    at target.<computed> [as getState] (<anonymous>:41:23)",
+          "    at HealthPluginController.getRecommendationPath (673:24642)",
+          "    at zs.render (691:35848)"
+        ]
+      ],
+      [
+        "getSnapshot",
+        [
+          "    at zs.render (691:41246)",
+          "    at target.<computed> [as render] (<anonymous>:41:23)",
+          "    at eval (691:32395)",
+          "    at RecallAuthoringAdapter.notify (760:13191)",
+          "    at changed (760:3025)"
+        ]
+      ],
+      [
+        "getSnapshot",
+        [
+          "    at RecallAuthoringAdapter.getSnapshot (760:4226)",
+          "    at zs.render (691:41318)",
+          "    at target.<computed> [as render] (<anonymous>:41:23)",
+          "    at eval (691:32395)",
+          "    at RecallAuthoringAdapter.notify (760:13191)"
+        ]
+      ],
+      [
+        "focus",
+        29.70000000006985,
+        3,
+        "recall"
+      ],
+      [
+        "render",
+        25.099999999976717,
+        7.600000000093132,
+        "recall"
+      ]
+    ],
+    "sync": 20.70000000006985
+  }
+}
