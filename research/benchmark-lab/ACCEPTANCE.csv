@@ -64,16 +64,16 @@ R19-13,R19,Portability,"Safe import/export preview, unsupported fields reported"
 R19-14,R19,Accessibility,"Keyboard, focus, reveal protection, reduced motion",native DOM/key tests,BLOCKED,"Independent old directions and examples on typed cards, no extended dictionary or external format migration. Focus and screen reader matrix incomplete",research/benchmark-lab/runs/R19/NOTES.md
 R19-15,R19,Themes,RU/EN light/dark/Minimal 390/768/1280,native media,PASS,"Both locales, light/dark with and without Minimal on Linux desktop, 320 390 768 1280",research/benchmark-lab/runs/R19/r19-minimal.json
 R19-16,R19,Long answers,No clipping; scroll and return focus,native,PASS,"Native exercise checks, manual Apply, process restart, unchanged cards.json after exam and long answer in a single pane",research/benchmark-lab/runs/R19/r19f.json
-R20-01,R20,Freeze,"Dataset, split, adapter, model, scoring hashes",run manifest,NOT_RUN,,
-R20-02,R20,Isolation,"Disposable vaults, network deny, no gold in payload",trace,NOT_RUN,,
-R20-03,R20,Assignments,"Each assigned case explicit, no cherry-picking",JSONL coverage,NOT_RUN,,
-R20-04,R20,Observations,Complete/invalid/unknown/not_run distinct,schema,NOT_RUN,,
-R20-05,R20,Blind scoring,Independent reviewer and disagreement record,adjudication,NOT_RUN,,
-R20-06,R20,Paired comparison,"Matching case IDs, uncertainty and n",CI/paired table,NOT_RUN,,
-R20-07,R20,Safety gate,No arbitrary composite rank or unsafe winner,leaderboard,NOT_RUN,,
-R20-08,R20,Financial gate,"Decimal receipts and unknown reserve, no paid auto retry",ledger,NOT_RUN,,
-R20-09,R20,Replay vs live,Physical calls and stored results distinguished,provenance,NOT_RUN,,
-R20-10,R20,Reproducibility,"Offline CLI reruns baseline, CI never paid",reproduction log,NOT_RUN,,
+R20-01,R20,Freeze,"Dataset, split, adapter, model, scoring hashes",run manifest,PASS,"Immutable offline Pine replay manifest, 20 assigned path observations. No live quality ranking",research/benchmark-lab/runs/R20/replay/run.json
+R20-02,R20,Isolation,"Disposable vaults, network deny, no gold in payload",trace,PASS,Isolated loopback and disposable synthetic vault. Private reviewer gold outside mounts,research/benchmark-lab/offline
+R20-03,R20,Assignments,"Each assigned case explicit, no cherry-picking",JSONL coverage,PASS,"Immutable offline Pine replay manifest, 20 assigned path observations. No live quality ranking",research/benchmark-lab/runs/R20/replay/run.json
+R20-04,R20,Observations,Complete/invalid/unknown/not_run distinct,schema,PASS,"Immutable offline Pine replay manifest, 20 assigned path observations. No live quality ranking",research/benchmark-lab/runs/R20/replay/run.json
+R20-05,R20,Blind scoring,Independent reviewer and disagreement record,adjudication,BLOCKED,"Blinding and disagreement tools tested, no independent judgments on product outputs yet",research/benchmark-lab/holdout-receipt.json
+R20-06,R20,Paired comparison,"Matching case IDs, uncertainty and n",CI/paired table,PASS,"11 offline checks including deterministic replay, exact paired test, clustered CI, Decimal receipts and held unknown",research/benchmark-lab/tools/test_lab.py
+R20-07,R20,Safety gate,No arbitrary composite rank or unsafe winner,leaderboard,PASS,"Immutable offline Pine replay manifest, 20 assigned path observations. No live quality ranking",research/benchmark-lab/runs/R20/replay/run.json
+R20-08,R20,Financial gate,"Decimal receipts and unknown reserve, no paid auto retry",ledger,PASS,"11 offline checks including deterministic replay, exact paired test, clustered CI, Decimal receipts and held unknown",research/benchmark-lab/tools/test_lab.py
+R20-09,R20,Replay vs live,Physical calls and stored results distinguished,provenance,PASS,"Immutable offline Pine replay manifest, 20 assigned path observations. No live quality ranking",research/benchmark-lab/runs/R20/replay/run.json
+R20-10,R20,Reproducibility,"Offline CLI reruns baseline, CI never paid",reproduction log,PASS,"11 offline checks including deterministic replay, exact paired test, clustered CI, Decimal receipts and held unknown",research/benchmark-lab/tools/test_lab.py
 R20-11,R20,Public sanitization,No secret/private notes/restricted dataset,scan,NOT_RUN,,
 R21-01,R21,Recall matched,"Same model, source and budget vs native controls",paired metrics,NOT_RUN,,
 R21-02,R21,Recall best configs,Separate best supported settings,full-stack table,NOT_RUN,,

@@ -27,3 +27,7 @@ Offline manual creation and four explicit Markdown exercise formats, alternative
 ## R20a · native adapter freeze
 
 Scale collection uses 10 synthetic source files and 1k/5k/10k active cards. Five fresh processes per build and size, ten warm topic changes and due queries each. Rotated order on the same host, first grade including the backup, actual IO counters. Compare each critical median to #172 with a 1.20 threshold and show p95. No claim for 10k files or a 10k-event history. One unranked candidate development smoke (1k) validated the driver. Source runtime afb46ea. Trial failures retained. [Driver](research/benchmark-lab/tools/scale.py).
+
+## R20b · reproducible stored controls
+
+[CLI and data policy](research/benchmark-lab/README.md), [pinned result](research/benchmark-lab/runs/R20/replay/metrics.json), [separate proposed cost](research/benchmark-lab/LIVE_ESTIMATE.md). 10 native load paths and 7 review paths observed. Three reviews NOT_RUN. One material gives no comparative quality inference. CI command verified locally with 11 tests. Blinding tooling tested, actual independent product ballots unavailable. 0 ₽ new spend. GO for offline regressions only.
