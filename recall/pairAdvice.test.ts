@@ -2,7 +2,7 @@ import {expect,test} from "vitest";
 import {readAdvice} from "./pairAdvice";
 import {readDrafts} from "./authoring";
 const material=JSON.stringify([{question:"Port v1?",answers:["Three"]},{question:"Port v1?",answers:["Five"]}]);
-const vote={label:"C",goal:"same",direction:"same",detail:"same",forward:false,backward:false,coexist:"no",scope:"same",answers:"exclusive",quotes:["Port v1","Three","v1","Five"]};
+const vote={label:"C",target1:"property",target2:"property",choice:"fixed",goal:"same",direction:"same",detail:"same",forward:false,backward:false,coexist:"no",scope:"same",answers:"exclusive",quotes:["Port v1","Three","v1","Five"]};
 test("grounded advice requires consistent judgments and evidence from both sides in order",()=>{
   expect(readAdvice(JSON.stringify(vote),material).kind).toBe("conflict");
   for(const change of [{label:"D"},{label:"R"},{goal:"unclear"},{scope:"different"},{answers:"compatible"},
@@ -40,6 +40,6 @@ test("every positive needs consistent scope, direction, precision and entailment
   }
   for(const patch of [{forward:false},{backward:false},{coexist:"unclear"},{forward:1},{coexist:"no"}])
     expect(()=>check(patch)).toThrow();
-  for(const patch of [{forward:true},{backward:true},{coexist:"yes"},{coexist:"unclear"},{detail:undefined}])
+  for(const patch of [{forward:true},{backward:true},{coexist:"yes"},{coexist:"unclear"},{detail:undefined},{target2:"other"},{choice:"open"},{choice:"unclear"},{target1:""}])
     expect(()=>readAdvice(JSON.stringify({...vote,...patch}),material)).toThrow();
 });

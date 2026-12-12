@@ -30,7 +30,7 @@ if(process.argv[2]==='prepare'){
   console.log(json(root+'dev-plan.json'));
 }else{
   const {buildSync}=await import("esbuild");
-  const code=buildSync({stdin:{contents:old,resolveDir:process.cwd()+"/recall"},bundle:true,format:"esm",platform:"node",write:false}).outputFiles[0].contents;
+  const code=buildSync({stdin:{contents:old,loader:"ts",resolveDir:process.cwd()+"/recall"},bundle:true,format:"esm",platform:"node",write:false}).outputFiles[0].contents;
   const previous=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
   assert.deepEqual(json(path),rows);assert.equal(sha(read(path)),json(root+'dev-plan.json').sha);
   const results=rows.map(({messages},i)=>{

@@ -33,7 +33,7 @@ function fixture(){
     window.sent=material;
     if(window.lose)return new Response("broken",{headers:{"X-Generation-Id":"rai-unknown"}});
     const quotes=JSON.parse(material).flatMap(c=>[c.question,c.answers[0]]);
-    const content=JSON.stringify({label:"C",goal:"same",direction:"same",detail:"same",forward:false,backward:false,coexist:"no",scope:"same",answers:"exclusive",quotes});
+    const content=JSON.stringify({label:"C",target1:"property",target2:"property",choice:"fixed",goal:"same",direction:"same",detail:"same",forward:false,backward:false,coexist:"no",scope:"same",answers:"exclusive",quotes});
     return new Response(JSON.stringify({id:"rai-known",model,usage:{cost:.04,prompt_tokens:208,completion_tokens:55},
       choices:[{finish_reason:"stop",message:{content}}]}),{headers:{"X-Generation-Id":"rai-known"}});
   };

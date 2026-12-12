@@ -1,0 +1,38 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {api,card,write,sha} from '../r25/api.mjs';
+const root='research/r25c/',dir=process.env.BASE+'/secure/';
+const read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
+const dev=read(root+'qualification.tsv').trim().split('\n').map(r=>r.split('\t'));
+const labels=['duplicate','conflict'];
+const queue=dev.map(([,q,a,r,b],i)=>{
+  const content=api.pairMaterial([{question:q,answer:a},{question:r,answer:b}].map(card));
+  const messages=[{role:'system',content:api.advicePrompt},{role:'user',content}];
+  return {id:'q'+i,messages,input:Buffer.byteLength(JSON.stringify(messages))+192,max_tokens:256};
+});
+assert.equal(queue.length,28);
+const previous=new Set(json(dir+'dev.json').map(r=>r.messages[1].content));
+assert(queue.every(r=>!previous.has(r.messages[1].content)));
+assert(labels.every(l=>dev.filter(r=>r[0]===l).length===8));
+const upper=queue.reduce((s,r)=>s+1.25*(r.input*.00008274389131008+256*.00024823167393024),0);
+const file=dir+'qualification.json';
+if(process.argv[2]==='prepare'){
+  assert(upper<=12);
+  write(file,queue);
+  write(root+'qualification-plan.json',{sha:sha(read(file)),upper,n:queue.length,prompt:sha(api.advicePrompt)});
+  console.log(upper);
+}else{
+  assert.deepEqual(json(file),queue);
+  assert.equal(sha(read(file)),json(root+'qualification-plan.json').sha);
+  const results=queue.map(({messages},i)=>{
+    const {content,usable}=json(dir+'qualification-'+(i+1)+'.out');
+    let actual='invalid';
+    if(usable)try{actual=api.readAdvice(content,messages[1].content).kind}catch{/* rejection */}
+    return {expected:dev[i][0],actual,sha:sha(content)};
+  });
+  const gates=labels.map(label=>({label,tp:results.filter(r=>r.actual===label&&r.expected===label).length,
+    fp:results.filter(r=>r.actual===label&&r.expected!==label).length}));
+  const admit=gates.every(r=>r.tp>=7&&r.fp===0);
+  write(root+'qualification.json',{results,gates,admit});
+  console.log({gates,admit},results.flatMap((x,i)=>x.expected===x.actual?[]:[[i+1,x.expected,x.actual]]));
+}
