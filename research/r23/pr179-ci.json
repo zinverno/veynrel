@@ -1,0 +1,102 @@
+{
+  "pr": "https://github.com/zinverno/veynrel/pull/179",
+  "base": "feat/r21-recall-comparison",
+  "head": "feat/r22-recall-readiness",
+  "commit": "6b45bbf03aab4e0f0e37d7960bc2250186e56520",
+  "draft": true,
+  "autoMergeEnabled": false,
+  "checks": [
+    {
+      "name": "Scanner install (npm 10.9.2)",
+      "status": "success",
+      "url": "https://github.com/zinverno/veynrel/actions/runs/48997487387/job/150706052660"
+    },
+    {
+      "name": "Scanner install (npm 11.11.0)",
+      "status": "success",
+      "url": "https://github.com/zinverno/veynrel/actions/runs/48997487387/job/150706052698"
+    },
+    {
+      "name": "verify",
+      "status": "success",
+      "url": "https://github.com/zinverno/veynrel/actions/runs/48997487387/job/150706052465"
+    }
+  ],
+  "artifact": {
+    "id": 16627145511,
+    "run": 48997487387,
+    "head": "6b45bbf03aab4e0f0e37d7960bc2250186e56520",
+    "name": "plugin-review-build",
+    "digest": "sha256:09f568de6e28689a5092d04b11035beae737aa528ccce3b8a6170be27d47ebd7",
+    "bytes": 758637,
+    "url": "https://github.com/zinverno/veynrel/actions/runs/48997487387/artifacts/16627145511"
+  },
+  "checkedAtUTC": "2026-12-12T16:31:47.291110+00:00",
+  "localZip": {
+    "name": "Veynrel-2.6.0-owner-review.zip",
+    "sha256": "a79b6b3e5e6443c1657328f90be31fbdf27164196a2d82aeb6ca64a238f73aae",
+    "metadataVersion": "2.5.0",
+    "buildSource": "aa147cd37e6fcd92d101cb1bb0532cb0f0d2ba55"
+  },
+  "assets": {
+    "main.js": {
+      "sha256": "d0c9f1ecb44fa8c271a2c104dd5ca3836ebae721874e25168636a370003d8256",
+      "bytes": 3068557,
+      "byteIdentical": true
+    },
+    "manifest.json": {
+      "sha256": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "bytes": 310,
+      "byteIdentical": true
+    },
+    "styles.css": {
+      "sha256": "a322c2171217d708b8503426ef806135c778c9ab81bc9ed37796c32b9c687af4",
+      "bytes": 250911,
+      "byteIdentical": true
+    }
+  },
+  "ciOnly": [
+    ".esbuild/meta.json"
+  ],
+  "nativeReports": [
+    {
+      "path": "research/benchmark-lab/runs/R22/candidate/fresh2.json",
+      "sha256": "4eb20a649eb5e4d8cbb396e977f8385fd676ec0da42c7428b5cc5e226e0bbb08"
+    },
+    {
+      "path": "research/benchmark-lab/runs/R22/candidate/minimal.json",
+      "sha256": "2f3d416f38a562d6c67b25123a9ac2f7ad0e3e41fd856635f9adaee1070de38d"
+    },
+    {
+      "path": "research/benchmark-lab/runs/R22/candidate/resume-batch-full.json",
+      "sha256": "1d5aea875abc8b7d0d0c97f29e956fff2241b177641c555184cbc1a4c5f0859e"
+    },
+    {
+      "path": "research/benchmark-lab/runs/R22/candidate/semantic-floating-radial.json",
+      "sha256": "3d3d3752f2dee9f706aab2a8012e0c623d8145fe35d177f14ee7ccde2e6fe914"
+    },
+    {
+      "path": "research/benchmark-lab/runs/R22/candidate/semantic-floating-recall-safety.json",
+      "sha256": "3e94aaf35b0f6cfeabbb036b82d7f7817372aceb9f20aa3a0749e2ef00088e74"
+    },
+    {
+      "path": "research/benchmark-lab/runs/R22/candidate/upgrade-redesign.json",
+      "sha256": "92cf863f3d83e4eb8b41a9fcc8f766ef2b19d2bde5e2b36b5368477e20903c66"
+    },
+    {
+      "path": "research/benchmark-lab/runs/R22/candidate/upgrade-stable.json",
+      "sha256": "4309ff337bc13574eb19f2879ee73cbbdf8989855f36f4837baeb7ea1ad646d2"
+    }
+  ],
+  "scope": "Draft PR 179 only. CI assets match the reviewed local ZIP and all seven native reports. No publication provenance, owner acceptance or approval to release. NO_GO.",
+  "postCiMatrix": {
+    "file": "ACCEPTANCE-after-179-CI.csv",
+    "changedCriterion": "R22-03",
+    "status": {
+      "PASS": 66,
+      "BLOCKED": 24,
+      "NOT_RUN": 4,
+      "FAIL": 4
+    }
+  }
+}
