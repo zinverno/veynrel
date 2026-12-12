@@ -1,5 +1,6 @@
 import { hasOnlyKeys, isRecord } from "../../health/domain/validation";
 import { stableHash } from "../../utils/stableHash";
+import { WORD, wordExercise, wordKey } from "./word";
 import { isCardText } from "./identity";
 
 export const EXERCISE = "@veynrel-card-v1 ";
@@ -9,6 +10,8 @@ export interface Exercise {
   answers: string[];
   options?: string[];
   example?: string;
+  /** Derived only from directional vocabulary. Not accepted on a v1 source exercise. */
+  match?: { lang: string; exact: boolean };
 }
 
 export const answerKey = (text: string) => text.normalize("NFC").trim().replace(/\s+/gu, " ").toLowerCase();
@@ -36,8 +39,15 @@ export function exerciseLine(e: Exercise) {
 
 /** Keep the portable record on the answer side. Only an explicit pair of markers opts in. */
 export function exerciseOf(card: {question:string;answer:string}): Exercise | undefined {
+  if (card.question.startsWith(WORD)) return wordExercise(card);
   if (!card.question.startsWith(EXERCISE) || !card.answer.startsWith(EXERCISE)) return;
   try { return parseExercise(card.answer); } catch { return; }
+}
+
+export function matchesAnswer(item: Exercise, response: string): boolean {
+  const key = (s: string) => item.match ? wordKey(s,item.match) : answerKey(s);
+  const expected = key(response);
+  return item.answers.some(v => key(v) === expected);
 }
 
 export function orderedChoices(options: string[], seed: string) {

@@ -22,6 +22,7 @@ export interface RecallAuthoringSnapshot {
 }
 
 export interface RecallAuthoringPort {
+  openPortability?(): void;
   preparePair?(ids: readonly string[]): {
     destination: string;
     instruction: string;

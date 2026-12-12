@@ -23,7 +23,7 @@ import { renderSemanticGlobalMap, globalSemanticMapStatus } from "./renderSemant
 import { newSemanticGlobalMapViewState } from "./renderSemanticGlobalMapGraph";
 import { ItemView } from "obsidian";
 import type { WorkspaceLeaf } from "obsidian";
-import { t, currentLanguage } from "../../i18n";
+import { t, currentLanguage, localLabel } from "../../i18n";
 import type { HealthPluginController } from "../obsidian/healthPluginController";
 import { VEYNREL_HEALTH_VIEW_TYPE } from "../obsidian/openHealthView";
 import { openHealthNote, openHealthNotePair, resolveHealthNote } from "../obsidian/openHealthNote";
@@ -525,6 +525,10 @@ export class VeynrelHealthView extends ItemView {
         const cleanup = this.cleanupRecall;
         const closeLibrary = renderRecallLibrary(surface, port, path => { void this.openNote(path); }, this.semantic, this.authoring);
         const closeExam = port.verifyStudy && renderExam(surface, this.app, port, path => { void this.openNote(path); });
+        if (this.authoring?.openPortability && port.importInventory) {
+          healthButton(surface,localLabel("Словарь и перенос карточек","Vocabulary and card transfer"),
+            () => this.authoring?.openPortability?.(),"recall-portability").addClass("veynrel-quiet");
+        }
         this.cleanupRecall = () => { closeExam?.(); closeLibrary(); cleanup(); };
       }
       if (authoring && this.authoring && recall.mode !== "confirm" && recall.mode !== "loading") {

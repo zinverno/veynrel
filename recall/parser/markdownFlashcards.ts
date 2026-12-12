@@ -1,4 +1,6 @@
 import { EXERCISE, exerciseLine, parseExercise } from "../domain/exercise";
+import { WORD, readWord, wordCards } from "../domain/word";
+import { PORTABLE, WORD_TAG, materialize } from "./portable";
 import { commentContinues } from "./markdownSyntax";
 import { vocabularySettings } from "./vocabulary";
 import { isStudyTag, studyTags } from "../domain/topics";
@@ -13,6 +15,7 @@ export async function parseMarkdownFlashcards(path: string, content: string, sig
   throwIfAborted(signal);
   const diagnostics = new RecallDiagnostics();
   const cards = new Map<string, RecallCardCandidate>();
+  const wordIds = new Set<string>();
   let complete = true;
   const result = (): RecallExtraction => Object.freeze({ cards: Object.freeze([...cards.values()]), complete, ...diagnostics.result() });
   if (!isRecallPath(path) || typeof content !== "string") {
@@ -70,6 +73,27 @@ export async function parseMarkdownFlashcards(path: string, content: string, sig
       index++; continue;
     }
     if (sectionLevel === undefined || !line.trim() || line.trim() === "#flashcards" || /^(?: {4}|\t)/u.test(line)) continue;
+    if (line.startsWith(WORD + "{") || (kind === "study" && line.startsWith(PORTABLE + "{"))) {
+      try {
+        const word = line.startsWith(WORD) ? readWord(JSON.parse(line.slice(WORD.length))) : undefined;
+        const dictionary = kind === "vocabulary" ? vocabulary : undefined;
+        if (word && dictionary && (dictionary.language !== word.language || dictionary.translationLanguage !== word.translationLanguage)) throw Error();
+        const built = word ? wordCards(path,word,dictionary?.studyTags ?? [WORD_TAG]) : materialize(path,JSON.parse(line.slice(PORTABLE.length)));
+        if (cards.size + built.length > MAX_RECALL_CARDS) {
+          complete = false; diagnostics.add("card-limit",path); break;
+        }
+        const keys = built.filter(c => c.question.startsWith(WORD)).map(c => {
+          const entry = readWord(JSON.parse(c.answer.slice(WORD.length)));
+          return JSON.stringify([entry.id,entry.senses[0].id,c.vocabulary?.direction]);
+        });
+        if (keys.some(key => wordIds.has(key)) || built.some(c => cards.has(c.fingerprint))) {
+          complete = false; diagnostics.add("duplicate-card",path,index+1); continue;
+        }
+        for (const key of keys) wordIds.add(key);
+        for (const candidate of built) cards.set(candidate.fingerprint,candidate);
+      } catch { complete = false; diagnostics.add("malformed-card",path,index+1); }
+      continue;
+    }
     let portable: string | undefined;
     if (kind === "study" && line.startsWith(EXERCISE)) {
       try {
