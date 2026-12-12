@@ -1,0 +1,39 @@
+{
+  "head": "9750f61389f05221a2ba3a7bbfaae02b0704d98d",
+  "proof": {
+    "receipt": "5887003187db218c67034fbd4dc65fa4401efdf9595ee813560335667b6fb659",
+    "hashes": {
+      "collection.json": "8fca594f654116f383d50348e8d5069320f2af2ea8485071547add49870e0825",
+      "compact-gold.json": "8c7208075905e39d8a0d8bf1127a14430cdf8fa923c21fbad94e9ec9932b3ab4",
+      "compact.json": "84ad83cbbebce5aeb677d9404f794cb27eabcbd2229d149c6794fb28d1b9cd34",
+      "gold.json": "ba220913cbb36cb9c028d4e426bcfe0aa2655c9cd0fd5c852facd0e506f67cc5",
+      "inputs.json": "b82095cad1e3e9ce845122fc3e948f887d9124ccce8789ec5fa3b6a443d2e3a3",
+      "links.json": "aa2d4fee350a7b893ff29a3c89a3d8ba16e2babb07382c8bda3801804fdf6798"
+    },
+    "files": {
+      "scripts/r25/api.mjs": "6c7dfd5e523aa7a704283df9c9339013cc7b2018eea9c2b171a0db3f2614191f",
+      "scripts/r25b/control.mjs": "dc5672181f9bffba40441c917f960e6c076c46d8efab73b8b0e2174a66f088c7",
+      "scripts/r25b/score.py": "93c950fff81b0c019269f34699af59b0dc5c9e9e489a9b1d3fa812f581d61f08",
+      "scripts/r25b/embed.py": "197526a7c6c0f6ee9be7c9dec77b8e0767838400b96c1cad6fbd937c0e4ccdd5",
+      "scripts/r25b/semantic.mjs": "7682c2c84cdf44dae7978f79286b6d139296083a7bc9b1f65d68fd186a13db7f",
+      "recallPairCloud.ts": "d0748847c1acff2bd7a89ad6f36a82fd95171d5cc10fede4462874d3bfc78271",
+      "recallPairLedger.ts": "7478d0dbf8d9528fa19d73ed1af0599ad18c830a496adb9c833b385f7a587157",
+      "health/ui/renderRecallLibrary.ts": "cabdd271f5de6b924c8b93c01bc10483f1db99f2c48e1b94f1835c773a13e6b5",
+      "research/r25b/PROTOCOL.md": "cd2c26964e47b6a2c29530b6b8c0781a1dd03c4f67b1dfd70b39d1942bde08f7",
+      "research/r25b/admission.json": "b93780e654e56356c4d232995e1515ae8750768fe69123f6a19521182723504b"
+    },
+    "engine": "83ae3046bb700fc0d70ca45893eaf37cb0850e770c3dcfc0249f8556d1dcdd5c",
+    "runtime": "04f9811c636d5585b3958c598d3567fe17c132f95e64bc712341edf770e44359",
+    "weights": "eaa086f0ffee582aeb45b36e34cdd1fe2d6de2bef61f8a559a1bbc9bd955917b",
+    "prompt": "5f601cd6d7cf80090893b15a92512f5a652c621993d3925615c1a36ebfdbe2fa",
+    "build": "970b4fa83a95208eaefa3017e90ff07756a3fbf852e13b61a88132111a11fea8",
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "only": [
+      "baidu"
+    ],
+    "temperature": 0,
+    "output": 256,
+    "precision": 0.95,
+    "recall": 0.85
+  }
+}
