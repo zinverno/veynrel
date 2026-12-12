@@ -1,0 +1,176 @@
+{
+  "gates": [
+    {
+      "label": "duplicate",
+      "tp": 4,
+      "fp": 1
+    },
+    {
+      "label": "conflict",
+      "tp": 4,
+      "fp": 0
+    }
+  ],
+  "audit": false,
+  "format": true,
+  "results": [
+    {
+      "slot": 1,
+      "sha": "7aeca2c93b24974e12c853b58fa29948fcad1b70d2d75df110866c1f09daf800",
+      "expected": "duplicate",
+      "actual": "duplicate"
+    },
+    {
+      "slot": 2,
+      "sha": "b238449ec38497bfb605f9afde05e0a2615a7586ce843792b045a80e8f21697f",
+      "expected": "duplicate",
+      "actual": "duplicate"
+    },
+    {
+      "slot": 3,
+      "sha": "dbcb41e60ba2e206612679b0a8bac17a690c7b29fdd3c41bef520b27c3a1f437",
+      "expected": "duplicate",
+      "actual": "duplicate"
+    },
+    {
+      "slot": 4,
+      "sha": "73ef5ec7cdbc94473e4f1f955faec993203df3bbab344b701deced33e1824d0e",
+      "expected": "duplicate",
+      "actual": "duplicate"
+    },
+    {
+      "slot": 5,
+      "sha": "a937dee18a2c6f49d92f189ff4a951b31f49f69441e5d77aa2d9649c0a8ed193",
+      "expected": "conflict",
+      "actual": "conflict"
+    },
+    {
+      "slot": 6,
+      "sha": "a6afa31634d559fcbdacc8aab90f3a238f9001e4d19fa71ac7b37838c8541129",
+      "expected": "conflict",
+      "actual": "conflict"
+    },
+    {
+      "slot": 7,
+      "sha": "3305fe0a7744d8010ad093f7a6cc56d228bfce8e861e5a6dca55c23a57308151",
+      "expected": "conflict",
+      "actual": "conflict"
+    },
+    {
+      "slot": 8,
+      "sha": "7d50df86cc3e5ae3f382e89e97e88743420fd013ae7341c2556dde8ef2aee8ec",
+      "expected": "conflict",
+      "actual": "conflict"
+    },
+    {
+      "slot": 9,
+      "sha": "8043a2307abb5d4bf21fb538df783578c9db53072fbf98980aff46e22c6bf2a6",
+      "expected": "related",
+      "actual": "related"
+    },
+    {
+      "slot": 10,
+      "sha": "67a56a10372a745330a91d44ad925405c0340f13f7fe86681daef7c6638fb873",
+      "expected": "related",
+      "actual": "related"
+    },
+    {
+      "slot": 11,
+      "sha": "d4ddd7137c871df185571571ea6dbf2aa0020286253b98f882c70e951a797491",
+      "expected": "related",
+      "actual": "invalid"
+    },
+    {
+      "slot": 12,
+      "sha": "9b7c59ee7759126272cb3102c2baa18ccb794e930710f556a49ba127a6c01fb1",
+      "expected": "related",
+      "actual": "duplicate"
+    },
+    {
+      "slot": 13,
+      "sha": "473bf48e4e8c2c43b90054ff548b23acfd9399aa82589b0b943862ea44ec4541",
+      "expected": "unrelated",
+      "actual": "unrelated"
+    },
+    {
+      "slot": 14,
+      "sha": "eb56a3de079092c90293167407a882a35acaef99b361a46beb10df1ddb2c9c6c",
+      "expected": "unrelated",
+      "actual": "unrelated"
+    },
+    {
+      "slot": 15,
+      "sha": "f2d945553b7e0e29f13c60e7f51a7a93fcaf838cfd266d73c97128a15f94f5cc",
+      "expected": "unrelated",
+      "actual": "unrelated"
+    },
+    {
+      "slot": 16,
+      "sha": "5d9a30472e769bea24565a65c7750dd909cba4b6d5bb01e500cbd3565ecc1ded",
+      "expected": "unrelated",
+      "actual": "unrelated"
+    },
+    {
+      "slot": 17,
+      "sha": "e60da171d8cbf349cb611beda23f38a45ab5024338694e4b2af0eae73462570c",
+      "actual": "anchored",
+      "cards": [
+        {
+          "line": "What area does a Hazel permit cover?::The upper gallery only.",
+          "quote": "A Hazel permit covers the upper gallery only."
+        },
+        {
+          "line": "What must the holder of a Hazel permit do on entry?::Show photo ID.",
+          "quote": "The holder must show photo ID on entry."
+        },
+        {
+          "line": "When does a Hazel permit expire?::At noon on the day of issue.",
+          "quote": "The permit expires at noon on the day of issue."
+        }
+      ]
+    },
+    {
+      "slot": 18,
+      "sha": "13b127872f503082a8dbc021d4b42d3e4530992ca1ae7190f09f51ff8da5b132",
+      "actual": "anchored",
+      "cards": [
+        {
+          "line": "Когда в клубе Ирис поступают новые книги?::По вторникам.",
+          "quote": "В клубе Ирис новые книги поступают по вторникам."
+        },
+        {
+          "line": "Сколько книг в клубе Ирис выдают на дом?::До трёх книг.",
+          "quote": "На дом выдают до трёх книг."
+        },
+        {
+          "line": "Где в клубе Ирис доступны справочники?::Только в зале.",
+          "quote": "Справочники доступны только в зале."
+        }
+      ]
+    },
+    {
+      "slot": 19,
+      "sha": "77f564edcd1a811bce26d8c62d0fad538bff55ceab3483cf3c432941c7dfeb9a",
+      "actual": "anchored",
+      "cards": [
+        {
+          "line": "How did Marlin store charts before version 8?::In a single file.",
+          "quote": "Before version 8, Marlin stores charts in a single file."
+        },
+        {
+          "line": "How does Marlin version 8 store charts?::It splits charts by date.",
+          "quote": "Version 8 splits charts by date."
+        },
+        {
+          "line": "What is the benefit of Marlin version 8 splitting charts by date?::It reduces the time to open a single day.",
+          "quote": "This reduces the time to open a single day."
+        }
+      ]
+    },
+    {
+      "slot": 20,
+      "sha": "86a0bea35f8d7d1ddf1a9e38de16ea3d73159ab521182bf0299d9ce221ba4252",
+      "actual": "abstain"
+    }
+  ]
+}
