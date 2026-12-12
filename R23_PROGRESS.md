@@ -35,3 +35,7 @@ The first invocation stopped in createRecallCandidate before completing predicti
 ## 09 · review and verification safeguards
 
 [Russian guide](docs/wiki/Recall-ru.md), [English guide](docs/wiki/Recall.md), [data disclosure](docs/wiki/Providers-and-privacy.md) and [owner scenarios](review/R23_OWNER_REVIEW.md). The [pair preview](research/r23/native/semantic-floating-recall-pair.json) and [separate zero-call study](research/r23/native/semantic-floating-recall-safety.json) match the final JS 569876e15b70. Added four mutation probes for goal mismatch, consent reuse, expiry at due time and frozen schedule reuse. Added the archive verifier with an explicit one-request exception for the synthetic consent scenario only. No owner rating inferred.
+
+## 10 · installer performance
+
+[Complete record](research/r23/PERFORMANCE.md). The initial delivery run has 29 full observations plus an interrupted host with exit 143. No substitution or PASS. Fresh full 30-process verification on identical files passed 23/24 gates. At 10k readyMs grew 26.9% versus #172. The diagnostic launch-to-port interval exposes host variance. The end-to-end +20% gate stays FAIL. At 10k, first grade 178.9 ms, later grades 141 ms, filter 2.95 ms, next due lookup 0.4 ms, view opening 87.9 ms. Earlier series retained. No further remeasurement for acceptance. Fresh desktop proof completed.
