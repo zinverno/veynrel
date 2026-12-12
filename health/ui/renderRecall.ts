@@ -8,6 +8,7 @@ const VOCABULARY_TEMPLATE = "---\nveynrel-recall: vocabulary\nrecall-language: e
 
 export interface RecallActions {
   scope?: (scope: RecallScope) => void;
+  activity?:(id:string,active:boolean)=>void;
   refresh: () => void; start: () => void; reveal: (response?: string) => void; rate: (rating: RecallRating) => void;
   back: () => void; source: () => void; retry: () => void;
   recover: () => void; cancelRecovery: () => void; confirmRecovery: () => void;
@@ -20,7 +21,8 @@ export function renderRecall(parent: HTMLElement, model: RecallViewModel, action
   if (model.mode === "loading") { section.createEl("p", { text: t("@recall.loading") }); return () => {}; }
   if (model.mode === "confirm") {
     section.createEl("h2", { text: t("@recall.confirm-title") });
-    section.createEl("p", { text: t("@recall.confirm-description") });
+    section.createEl("p", { text: model.confirmedRecovery ? l("Восстановить последнюю проверенную копию журнала? Повреждённые данные сохранятся отдельно. Последнее неподтверждённое действие могло не сохраниться.",
+      "Restore the last verified journal copy? Damaged data will be preserved separately. The last unconfirmed action may be absent.") : t("@recall.confirm-description") });
     const controls = section.createDiv({ cls: "veynrel-recall-actions" });
     healthButton(controls, t("@health.cancel"), actions.cancelRecovery, "recall-cancel-recovery", model.busy);
     healthButton(controls, t("@recall.confirm"), actions.confirmRecovery, "recall-confirm-recovery", model.busy).addClass("mod-warning");
@@ -29,7 +31,7 @@ export function renderRecall(parent: HTMLElement, model: RecallViewModel, action
   if (model.mode === "recovery") {
     const recovery = section.createEl("section", { cls: "veynrel-health-recovery" });
     recovery.createEl("h2", { text: model.recoveryTitle });
-    recovery.createEl("p", { text: t("@recall.recovery-description") });
+    recovery.createEl("p", { text: model.confirmedRecovery ? l("Доступна проверенная копия журнала.", "A verified copy of the journal is available.") : t("@recall.recovery-description") });
     const controls = recovery.createDiv({ cls: "veynrel-recall-actions" });
     if (model.retry) healthButton(controls, t("@recall.retry"), actions.retry, "recall-retry", model.busy);
     if (model.canRecover) healthButton(controls, t("@recall.recover"), actions.recover, "recall-recover", model.busy);
@@ -116,7 +118,9 @@ export function renderRecall(parent: HTMLElement, model: RecallViewModel, action
       if (button && !button.disabled) { event.preventDefault(); button.click(); }
     };
     review.addEventListener("keydown", keydown);
-    return () => review.removeEventListener("keydown", keydown);
+    const stop = !session.revealed && !model.busy && actions.activity && review.ownerDocument.defaultView ?
+      trackAnswer(review,card.id,actions.activity) : undefined;
+    return () => {stop?.();review.removeEventListener("keydown", keydown);};
   }
   if (model.mode === "complete") {
     section.createEl("h2", { text: model.completion });
@@ -157,4 +161,39 @@ export function renderRecall(parent: HTMLElement, model: RecallViewModel, action
   }
   if (!model.inventoryEstablished && model.mode !== "first-run") section.createEl("p", { text: t("@recall.inventory-not-established"), cls: "veynrel-health-muted" });
   return () => {};
+}
+
+function trackAnswer(review:HTMLElement,id:string,signal:(id:string,active:boolean)=>void) {
+  const doc=review.ownerDocument,win=doc.defaultView!;
+  let paused=false, closed=false;
+  const pulse=()=>{if (!closed) signal(id,!paused && !doc.hidden && doc.hasFocus() && review.isShown() &&
+    (doc.activeElement===doc.body || review.contains(doc.activeElement)));};
+  const stop=()=>signal(id,false);
+  const control=healthButton(review,l("Пауза","Pause"),()=>{
+    paused=!paused;
+    control.setText(paused?l("Продолжить","Resume"):l("Пауза","Pause"));
+    control.setAttribute("aria-pressed",String(paused));
+    const reveal=review.querySelector<HTMLButtonElement>('[data-health-action="recall-reveal"]');
+    if (reveal) reveal.disabled=paused;
+    pulse();
+  },"recall-answer-pause");
+  control.addClass("veynrel-quiet");
+  review.createEl("p",{cls:"veynrel-health-muted",text:l(
+    "Время до показа ответа хранится локально. Паузы и простой свыше 30 с не считаются.",
+    "Answer time stays local. Pauses and idle time beyond 30 seconds are excluded.")});
+  const events=["pointerdown","input","keydown","focusin"] as const;
+  for(const name of events) review.addEventListener(name,pulse);
+  review.addEventListener("focusout",stop);
+  doc.addEventListener("visibilitychange",pulse);
+  win.addEventListener("blur",stop);
+  win.addEventListener("focus",pulse);
+  pulse();
+  return ()=>{
+    closed=true;stop();
+    for(const name of events) review.removeEventListener(name,pulse);
+    review.removeEventListener("focusout",stop);
+    doc.removeEventListener("visibilitychange",pulse);
+    win.removeEventListener("blur",stop);
+    win.removeEventListener("focus",pulse);
+  };
 }

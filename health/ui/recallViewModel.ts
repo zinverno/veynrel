@@ -27,7 +27,7 @@ export function recallViewModel(snapshot: RecallProductSnapshot) {
       ? snapshot.inventoryResult.complete && snapshot.inventoryResult.committed ? t("@recall.found", { n: snapshot.summary?.active ?? 0 })
         : t("@recall.incomplete") : undefined;
   return {
-    sourceIssue: snapshot.sourceIssue, scope: snapshot.scope, facets: snapshot.facets,
+    confirmedRecovery:snapshot.confirmedRecovery, sourceIssue: snapshot.sourceIssue, scope: snapshot.scope, facets: snapshot.facets,
     mode, busy, status, completion, policy: snapshot.policy, error: Boolean(snapshot.error), title: t("@recall.title"), introduction: t("@recall.introduction"),
     retry: snapshot.loadState === "unavailable", canRecover: snapshot.canRecover,
     recoveryTitle: t(snapshot.loadState === "unavailable" ? "@recall.unavailable" : "@recall.recovery-title"),

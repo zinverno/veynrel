@@ -1,5 +1,6 @@
+import { AnswerTime } from "./answerTime";
 import { RecallCapacityError } from "../store/types";
-import { answerKey, exerciseOf, orderedChoices } from "../domain/exercise";
+import { matchesAnswer, exerciseOf, orderedChoices } from "../domain/exercise";
 import type { RecallScope } from "../domain/topics";
 import { isStudyTag } from "../domain/topics";
 import { createRecallCandidate, isRecallPath } from "../domain/identity";
@@ -11,6 +12,9 @@ import type { RecallProductPort, RecallProductSnapshot, RecallRecoveryPort, Reca
 
 interface Session {
   seed: string;
+  timer?: AnswerTime;
+  elapsed?:number;
+  activeMs?: number;
   response?: string;
   reviewed: number;
   card?: RecallCard;
@@ -65,7 +69,7 @@ export class RecallProductController implements RecallProductPort {
     const load = this.service!.getLoadResult();
     this.loadState = load.writable ? "ready" : load.status as "invalid" | "unsupported" | "unavailable";
     this.firstRun = load.status === "missing";
-    this.canRecover = !load.writable && (load.status !== "unavailable" || await this.recovery.canRecover());
+    this.canRecover = !load.writable && (this.service!.journalInfo().recoverable || load.status !== "unavailable" || await this.recovery.canRecover());
   }
 
   getSnapshot(): RecallProductSnapshot {
@@ -75,7 +79,7 @@ export class RecallProductController implements RecallProductPort {
     const at = this.clock();
     const global = ready ? ready.overview(at) : undefined;
     const selected = ready && Object.keys(this.scope).length ? ready.overview(at,this.scope) : global;
-    return { policy: ready ? ready.policy() : undefined, undoId: ready ? ready.undoId() : undefined, scope: { ...this.scope }, totalActive: ready ? ready.getActiveCount() : 0,
+    return { confirmedRecovery:this.service?.journalInfo().recoverable, policy: ready ? ready.policy() : undefined, undoId: ready ? ready.undoId() : undefined, scope: { ...this.scope }, totalActive: ready ? ready.getActiveCount() : 0,
       facets: ready ? ready.getFacets() : undefined, loadState: this.loadState, firstRun: this.firstRun, refreshing: this.refreshing, reviewSaving: this.reviewSaving,
       inventoryEstablished: Boolean(ready && ready.hasFullInventory()), ingesting: this.ingestions > 0,
       recovering: this.recovering, canRecover: this.canRecover, confirmingRecovery: this.confirmingRecovery,
@@ -87,7 +91,7 @@ export class RecallProductController implements RecallProductPort {
         card: session.card ? { id: session.card.id, path: session.card.path, question: item?.prompt ?? session.card.question,
           ...(item ? { exercise: { type:item.type, options:item.options && orderedChoices(item.options, session.seed + session.card.id),
             ...(session.decisionAt === undefined ? {} : { response:session.response, example:item.example,
-              matched: item.type !== "practice" && session.response ? item.answers.some(v => answerKey(v) === answerKey(session.response!)) : undefined }) } } : {}),
+              matched: item.type !== "practice" && session.response ? matchesAnswer(item,session.response) : undefined }) } } : {}),
           vocabulary: session.card.vocabulary ? { ...session.card.vocabulary } : undefined,
           ...(session.decisionAt === undefined ? {} : { answer: item?.answers.join(" · ") ?? session.card.answer }) } : undefined,
         previews: session.previews?.map((preview) => ({ ...preview })) } : undefined };
@@ -158,7 +162,23 @@ export class RecallProductController implements RecallProductPort {
     if (this.session?.card?.path === path) { this.session = undefined; this.error = "source"; this.notify(); }
   }
 
+  importInventory() {return this.ready && !this.session ? this.service!.importInventory() : undefined;}
   history() { return this.service!.history(); }
+  fullHistory() {return this.service!.fullHistory();}
+  async enableJournal(revision:number) {
+    if (this.ready && !this.session) await this.updateStudy(()=>this.service!.enableJournal(revision));
+  }
+  async previewDates(policy:import("../scheduler/policy").StudyPolicy,revision:number,rollback:boolean) {
+    if (!this.ready || this.session) throw Error("Busy");
+    return this.service!.previewDates(policy,revision,this.admissionAbort.signal,rollback);
+  }
+  async confirmDates(id:string) {
+    if (this.ready && !this.session) await this.updateStudy(()=>this.service!.confirmDates(id,this.admissionAbort.signal));
+  }
+  answerActivity(id:string,active:boolean) {
+    const s=this.session;
+    if (s?.card?.id===id && s.decisionAt===undefined && !this.disposed) s.timer?.pulse(active);
+  }
 
   async configureStudy(memory: import("../store/memory").Memory, revision: number) {
     if (!this.ready || this.session) return;
@@ -199,10 +219,12 @@ export class RecallProductController implements RecallProductPort {
   }
 
   private async selectNext(session: Session): Promise<void> {
-    const card = session.reviewed >= this.service!.policy().sessionLimit ? undefined :
+    const policy=this.service!.policy();
+    const card = session.reviewed >= policy.sessionLimit || (policy.sessionMinutes && (session.elapsed??0)>=policy.sessionMinutes*60000) ? undefined :
       this.service!.listDue(this.clock(), 1, this.scope)[0];
     if (card) await this.service!.verifyCard(card.id, this.admissionAbort.signal, this.scope);
     if (this.disposed || this.session !== session) return;
+    session.timer=card ? new AnswerTime(()=>performance.now()) : undefined; session.activeMs=undefined;
     session.card = card; session.response = undefined; session.decisionAt = undefined; session.previews = undefined;
   }
 
@@ -213,6 +235,7 @@ export class RecallProductController implements RecallProductPort {
       const decisionAt = this.clock();
       const previews = this.service!.previewCard(session.card.id, decisionAt);
       session.previews = RECALL_RATINGS.map((rating) => ({ rating, intervalMs: previews[rating].intervalMs }));
+      session.activeMs=session.timer?.finish();
       session.response = response?.slice(0,2000); session.decisionAt = decisionAt; this.error = undefined;
     } catch { this.error = "session"; }
     this.notify();
@@ -226,13 +249,13 @@ export class RecallProductController implements RecallProductPort {
     try {
       const current = await this.service!.verifyCard(session.card.id, this.admissionAbort.signal, this.scope);
       if (this.disposed || this.session !== session) return;
-      await this.service!.reviewCard(session.card.id, rating, session.decisionAt, current); committed = true;
+      await this.service!.reviewCard(session.card.id, rating, session.decisionAt, current, ...(session.activeMs===undefined ? [] : [session.activeMs])); committed = true;
     }
     catch (error) { if (this.session === session) this.error = error instanceof RecallCapacityError ? "capacity" : "review"; await this.updateLoadState(); }
     finally {
       // Navigation/close invalidates the object identity, but never cancels an issued write or resurrects its UI.
       if (committed && this.session === session && !this.disposed) {
-        session.reviewed++;
+        session.reviewed++; session.elapsed=(session.elapsed??0)+(session.activeMs??0);
         try { await this.selectNext(session); } catch { this.session = undefined; this.error = "session"; }
       }
       this.reviewSaving = false; this.notify();
@@ -268,7 +291,8 @@ export class RecallProductController implements RecallProductPort {
     if (this.disposed || this.busy || !this.canRecover || !this.confirmingRecovery) return;
     this.recovering = true; this.error = undefined; this.notify();
     try {
-      await this.recovery.recover();
+      if (this.service?.journalInfo().recoverable) await this.service.restoreConfirmed();
+      else await this.recovery.recover();
       this.session = undefined; this.inventoryResult = undefined; this.confirmingRecovery = false;
       await this.loadOwner();
     } catch { this.error = "recovery"; }

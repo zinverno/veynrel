@@ -514,6 +514,7 @@ export class VeynrelHealthView extends ItemView {
     } else if (recall && this.recall) {
       const port = this.recall;
       this.cleanupRecall = renderRecall(surface, recall, {
+        activity: (id,active) => port.answerActivity?.(id,active),
         scope: scope => port.setScope?.(scope),
         refresh: () => { void port.refreshCards(); }, start: () => { this.authoring?.cancelConfirmation(); void port.startSession(); }, reveal: response => port.revealAnswer(response),
         rate: (rating) => { void port.rate(rating); }, back: () => port.endSession(), source: () => { void port.openSourceNote(); },
