@@ -1,3 +1,4 @@
+import { openRecallPortability } from "./recallPortabilityModal";
 import { editRecallInsertion, reviewRecallInsertion } from "./recallInsertPreview";
 import { protectedMarkdownContent } from "./utils/protectedMarkdown";
 import { t } from "./i18n";
@@ -99,6 +100,13 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
       tags: this.recall.getSnapshot().facets?.tags,
       selectionLength: this.captured ? this.captured.selection.length : this.currentEditor()?.editor?.getSelection().length ?? 0,
       result: result ? { ...result } : undefined };
+  }
+
+  private closePortability?: () => void;
+  openPortability() {
+    if (this.disposed || this.busy) return;
+    this.closePortability?.();
+    this.closePortability = openRecallPortability(this.app,this.recall);
   }
 
   preparePair(ids:readonly string[]) {
@@ -319,7 +327,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
     this.notify(); return { ...result };
   }
   subscribe(listener: () => void): () => void { this.listeners.add(listener); return () => { this.listeners.delete(listener); }; }
-  dispose(): void { this.disposed = true; this.preview?.abort(); this.confirmation = undefined; this.cleanup.forEach((cleanup) => cleanup()); this.listeners.clear(); }
+  dispose(): void { this.disposed = true; this.closePortability?.(); this.preview?.abort(); this.confirmation = undefined; this.cleanup.forEach((cleanup) => cleanup()); this.listeners.clear(); }
   private notify(): void { if (!this.disposed) for (const listener of [...this.listeners]) { try { listener(); } catch { /* Presentation cannot fail writes. */ } } }
 }
 
