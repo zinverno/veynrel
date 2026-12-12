@@ -66,3 +66,21 @@ describe("Recall v4 codec and poisoning", () => {
     await expect(store.reconcile(request([]))).rejects.toThrow("write-blocked"); expect(storage.bytes()).toBe("PRIVATE");
   });
 });
+
+it("reuses only immutable cards and preserves canonical output and cross-record checks", async () => {
+  const { RecallEncoder } = await import("./codec");
+  const { emptyMemory } = await import("./memory");
+  const encoder = new RecallEncoder(), data = snapshot();
+  const id = Object.keys(data.cards)[0], card = data.cards[id];
+  expect(encoder.serialize(data)).toBe(serializeRecall(data));
+  expect(Object.isFrozen(card.studyTags)).toBe(true);
+  expect(Object.isFrozen(card.schedule)).toBe(true);
+  expect(() => Object.assign(card, {answer:"mutated"})).toThrow();
+  const next = { ...data,version:5 as const,memory:emptyMemory() };
+  expect(encoder.serialize(next)).toBe(serializeRecall(next));
+  for (const change of [{ updatedAt:99 }, { cards:{wrong:card} }, { cards:{[id]:{...card,question:"changed"}} },
+    { memory:{...emptyMemory(),suspended:["unknown"]} }]) {
+    expect(() => encoder.serialize({...next,...change})).toThrow("Invalid Recall snapshot");
+  }
+  expect(encoder.serialize(next)).toBe(serializeRecall(next));
+});

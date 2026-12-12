@@ -1,4 +1,4 @@
-import { remaining, emptyMemory, stateHash, type Memory, type ReviewEvent } from "./memory";
+import { MAX_REVIEW_EVENTS, remaining, emptyMemory, stateHash, type Memory, type ReviewEvent } from "./memory";
 import type { StudyPolicy } from "../scheduler/policy";
 import { compareStrings, isTimestamp } from "../../health/domain/validation";
 import { stableHash } from "../../utils/stableHash";
@@ -9,13 +9,14 @@ import { isRecallCandidate } from "../domain/validation";
 import { throwIfAborted } from "../cancellation";
 import { createInitialSchedule, rateSchedule } from "../scheduler/fsrs6";
 import type { RecallRating, RecallRatingOutcome } from "../scheduler/types";
-import { decodeRecall, serializeRecall } from "./codec";
-import { RECALL_SCHEMA_VERSION, RecallStorageBlockedError, RecallStorageWriteError } from "./types";
+import { decodeRecall, RecallEncoder } from "./codec";
+import { RecallCapacityError, RECALL_SCHEMA_VERSION, RecallStorageBlockedError, RecallStorageWriteError } from "./types";
 import type { RecallCardsSnapshot, RecallCardFilter, RecallCommitOptions, RecallLoadResult, RecallReconcileRequest,
   RecallReconcileResult, RecallStoragePort } from "./types";
 
 /** One owner per storage root. Only successfully persisted snapshots become visible. */
 export class RecallStore {
+  private readonly encoder = new RecallEncoder();
   private revision = 0;
   getRevision(): number { return this.revision; }
   private snapshot: RecallCardsSnapshot = { version: RECALL_SCHEMA_VERSION, updatedAt: 0, cards: {} };
@@ -77,11 +78,17 @@ export class RecallStore {
   }
   memory(): Memory { return structuredClone(this.snapshot.memory ?? emptyMemory()); }
 
+  /** Review events are append-only and private. Public history still returns a deep copy. */
+  private nextMemory(): Memory {
+    const current = this.snapshot.memory ?? emptyMemory();
+    return { ...current, events: current.events.slice() };
+  }
+
   configure(policy: StudyPolicy, suspended: string[], revision: number) {
     return this.enqueue(async () => {
       this.requireWritable();
       if (revision !== this.revision) throw Error("Recall changed");
-      const memory = this.memory();
+      const memory = this.nextMemory();
       await this.persist({ ...this.snapshot, version: 5, memory: { ...memory, policy: { ...policy }, suspended: [...suspended] } });
     });
   }
@@ -89,10 +96,11 @@ export class RecallStore {
   undo(id: string, at: number, options: RecallCommitOptions = {}) {
     return this.enqueue(async () => {
       this.requireWritable();
-      const memory = this.memory(), event = memory.events[memory.events.length-1];
+      const memory = this.nextMemory(), event = memory.events[memory.events.length-1];
       if (!event || event.mode !== "review" || event.id !== id || !isTimestamp(at) || at < event.at) throw Error("Stale grade");
       const card = this.getCard(event.card);
       if (!card || card.state !== "active" || stateHash(card.schedule) !== event.after) throw Error("Stale card");
+      if (memory.events.length >= MAX_REVIEW_EVENTS) throw new RecallCapacityError();
       const inverse: ReviewEvent = { ...event, mode:"undo", reverses:id, id:crypto.randomUUID(), at,
         before:card.schedule, prior:event.after, after:event.prior };
       memory.events.push(inverse);
@@ -108,8 +116,10 @@ export class RecallStore {
       if (!card) throw new Error("Recall card does not exist.");
       if (card.state !== "active") throw new Error("Retired Recall cards cannot be reviewed.");
       // Compute inside the shared queue against the latest durable memory state, including double-review validation.
-      const memory = this.memory();
+      const memory = this.nextMemory();
       if (memory.suspended.includes(id)) throw Error("Suspended card");
+      // Keep one event available for undo. Full legacy logs are always readable and exportable.
+      if (memory.events.length >= MAX_REVIEW_EVENTS - 1) throw new RecallCapacityError();
       const outcome = rateSchedule(card.schedule, rating, reviewedAt, memory.policy);
       memory.events.push({ id:crypto.randomUUID(), card:id, mode:"review", at:reviewedAt, rating, policy:memory.policy,
         before:card.schedule, prior:stateHash(card.schedule), after:stateHash(outcome.schedule) });
@@ -199,7 +209,7 @@ export class RecallStore {
   }
 
   private async persist(next: RecallCardsSnapshot, options: RecallCommitOptions = {}): Promise<void> {
-    const raw = serializeRecall(next);
+    const raw = this.encoder.serialize(next);
     await options.beforeCommit?.();
     throwIfAborted(options.signal);
     try {
@@ -246,7 +256,7 @@ function resolveSources(cards: Record<string, RecallCard>, candidates: readonly 
     const exclusive = keys.filter(key => owners.get(key)!.size === 1);
     // A pre-fix v4 source can share one legacy anchor; do not guess among unrelated histories.
     if (exclusive.length > 1 || keys.length > 2) throw new Error("Ambiguous Recall source.");
-    const matches = keys.map(sourceKey => createRecallCandidate({ ...input, sourceKey }))
+    const matches = keys.map(sourceKey => sourceKey === input.sourceKey ? input : createRecallCandidate({ ...input, sourceKey }))
       .filter(card => cards[card.id]?.path === input.path && cards[card.id].fingerprint === card.fingerprint);
     if (matches.length > 1) throw new Error("Ambiguous Recall source.");
     if (matches.length === 1) return matches[0];
@@ -259,6 +269,6 @@ function resolveSources(cards: Record<string, RecallCard>, candidates: readonly 
       }
       allocated.set(input.path, sourceKey); reserved.add(sourceKey);
     }
-    return createRecallCandidate({ ...input, sourceKey });
+    return sourceKey === input.sourceKey ? input : createRecallCandidate({ ...input, sourceKey });
   });
 }

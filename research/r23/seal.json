@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "cards": 240,
+    "gold": 120,
+    "labels": {
+      "conflict": 30,
+      "duplicate": 30,
+      "related": 30,
+      "unrelated": 30
+    },
+    "languages": {
+      "en": 48,
+      "mixed": 24,
+      "ru": 48
+    },
+    "links": 120,
+    "pairs": 120
+  },
+  "humanAgreement": false,
+  "receiptSHA256": "56587a81dc23dc9ef2a580bb31c2a5045e11ce8e344d8755774fd88212f18278",
+  "reviewers": 1,
+  "sha256": {
+    "collection.json": "c24d956699575646879b36a68a12d0f81df7f53da6d445bb3e0d6768224663d3",
+    "gold.json": "97cca930c94d617bf1342066063120cbe69393ae042d4659662d24124c69885e",
+    "inputs.json": "f12c2200320ceecec7a8cc31a4ff5706ea62ad04f4e1a5ebba527c0c9ca3a140",
+    "links.json": "23ab72e8d0ffa05f49dfa58fe44e181ad6483ca9a756207d1c1457736585f5ea",
+    "rubric.md": "47af2811d0de2502312d56056fad469421a581a7a730bf2b36e5c6a49c67b0e6"
+  }
+}

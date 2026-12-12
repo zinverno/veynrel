@@ -3,3 +3,7 @@
 ## 01 · Starting point and evaluation design
 
 Base 6b45bbf03aab4e0f0e37d7960bc2250186e56520, Draft #179, three successful checks, no auto-merge. Original chain, redesign #172, closed R21 panel and archived R16–R22 evidence stay untouched. Starting matrix after [PR evidence](research/r23/pr179-ci.json) has 66 PASS, 4 FAIL, 24 BLOCKED, 4 NOT_RUN. New branch, no version change, publication, paid attempts or access to personal notes. Budget 0 RUB. [Protocol](research/r23/PROTOCOL.md). New holdout assigned to an independent author. NO_GO until evidence supports each gate.
+
+## 02 · storage and development performance
+
+[Development observations, v5 boundaries and prototype](research/r23/STORAGE.md). Cold and ten warm grades recorded independently at 1k/5k/10k across four configurations. TypeScript passed both projects. 584 focused checks passed. The first new test omitted a required AbortSignal and correctly failed to admit the fixture. The corrected test now requires a successful scan and checks crossing a due boundary, time reversal and a changed schedule. Journal stress verified 10k, 50k and 100k, including refused writes and a restored inverse. The segmented Node prototype remains outside production. One [independent seal](research/r23/seal.json) verified before audit development, no content opened. Performance gate awaits the full matched series.

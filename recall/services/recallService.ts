@@ -101,14 +101,13 @@ export class RecallService {
     const card = this.requireCard(id);
     const note = await this.source.captureNote(card.path, signal);
     if (card.state !== "active" || !note.isCurrent() || !note.cards.some(candidate =>
-      createRecallCandidate({ ...candidate, sourceKey: card.sourceKey }).id === id && matchesRecallScope(candidate, scope))) throw new RecallFreshnessError("stale-inventory");
+      candidate.question === card.question && candidate.answer === card.answer &&
+      createRecallCandidate({ ...candidate, sourceKey: card.sourceKey }).fingerprint === card.fingerprint && matchesRecallScope(candidate, scope))) throw new RecallFreshnessError("stale-inventory");
     return async () => { if (!note.isCurrent()) throw new RecallFreshnessError("stale-inventory"); };
   }
 
   getNextDueAt(scope: RecallScope = {}): number | undefined {
-    let next: number | undefined;
-    for (const card of this.activeCards()) if (matchesRecallScope(card, scope) && (next === undefined || card.schedule.dueAt < next)) next = card.schedule.dueAt;
-    return next;
+    return this.overview(0,scope).nextDueAt;
   }
 
   policy() { return this.store.policy(); }
@@ -165,16 +164,34 @@ export class RecallService {
 
   /** New is a subset of Learning; phase counts include all active cards in that phase. */
   getSummary(at: number, scope: RecallScope = {}) {
+    return this.overview(at,scope).summary;
+  }
+
+  private global?: { revision: number; at: number; until: number; nextDueAt?: number;
+    summary: { active: number; due: number; new: number; learning: number; review: number; relearning: number } };
+
+  overview(at: number, scope: RecallScope = {}) {
     this.validateQueryTime(at);
     const summary = { active: 0, due: 0, new: 0, learning: 0, review: 0, relearning: 0 };
-    for (const card of this.activeCards()) {
-      if (!matchesRecallScope(card, scope)) continue;
-      summary.active++;
-      summary[card.schedule.phase]++;
-      if (card.schedule.reviewCount === 0) summary.new++;
-      if (card.schedule.dueAt <= at) summary.due++;
+    let nextDueAt: number | undefined;
+    const scoped = scope.kind !== undefined || scope.tag !== undefined || scope.path !== undefined || scope.language !== undefined;
+    const previous = this.global;
+    if (!scoped && previous && previous.revision === this.store.getRevision() && at >= previous.at && at < previous.until) {
+      return { summary: { ...previous.summary }, nextDueAt: previous.nextDueAt };
     }
-    return summary;
+    let until = Infinity;
+    for (const card of this.activeCards()) {
+      if (scoped && !matchesRecallScope(card,scope)) continue;
+      summary.active++;
+      const schedule = card.schedule;
+      summary[schedule.phase]++;
+      if (schedule.reviewCount === 0) summary.new++;
+      if (schedule.dueAt <= at) summary.due++;
+      else if (schedule.dueAt < until) until = schedule.dueAt;
+      if (nextDueAt === undefined || schedule.dueAt < nextDueAt) nextDueAt = schedule.dueAt;
+    }
+    if (!scoped) this.global = { revision: this.cachedRevision, at, until, summary: { ...summary }, nextDueAt };
+    return {summary,nextDueAt};
   }
 
   private requireCard(id: string) {

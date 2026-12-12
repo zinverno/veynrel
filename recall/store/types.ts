@@ -43,3 +43,7 @@ export class RecallStorageBlockedError extends Error {
 export class RecallStorageWriteError extends Error {
   constructor() { super("Recall storage could not be saved. Reload metadata before retrying."); }
 }
+
+export class RecallCapacityError extends Error {
+  constructor() { super("Recall storage limit exceeded."); }
+}
