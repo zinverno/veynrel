@@ -92,7 +92,10 @@ async function openRecall(loadState = 'ready') {
   await click("overview-recall");
   await wait(`recall.getSnapshot().loadState===${JSON.stringify(loadState)}`);
 }
-async function click(action) { await wait(`!!document.querySelector('[data-health-action=${action}]')`); await ev(`document.querySelector('[data-health-action=${action}]').click();void 0`); }
+async function click(action) {
+  // A debounced note refresh can replace the element between two separate CDP calls.
+  await wait("(()=>{const e=document.querySelector('[data-health-action="+action+"]');if(!e||e.disabled)return false;e.click();return true})()");
+}
 function retainedBytes() {
   return Object.fromEntries(['Native.excalidraw.md', '.obsidian/hotkeys.json', ...['semantic-index/vector-index.bin', 'semantic-index/vector-manifest.json', 'studio/recipes.json', 'studio/diagrams/synthetic/intent.json', 'studio/diagrams/synthetic/receipt.json'].map(p => '.obsidian/plugins/ai-knowledge-hub/' + p)].map(p => [p, createHash('sha256').update(fs.readFileSync(vault + '/' + p)).digest('hex')]));
 }
@@ -387,6 +390,7 @@ try {
   report.checks.push('Quoted draft cancel preserves bytes, Apply saves only the edited selection with provenance');
   mode='normal';
   const noTransport = requests.length;
+  await pause(750); await wait("!recall.getSnapshot().ingesting");
   await openRecall();
   await ev("recall.setScope({path:'Pine.md'});void 0");
   const library = () => ev("document.querySelector('[data-recall-panel=library]').open=true;void 0");
@@ -427,7 +431,9 @@ try {
     await pass(type+' answer absent until explicit reveal', "(()=>{const s=recall.getSnapshot().session.card;return !('answer' in s)&&!('matched' in s.exercise)&&!('example' in s.exercise)&& !/Hidden-example|Rubric-|@veynrel-card-v1/.test(document.querySelector('.veynrel-recall-review').outerHTML)})()");
     if(type==='choice') await ev("document.querySelector('.veynrel-recall-review input[type=radio]').click();void 0");
     else await ev("{const f=document.querySelector('.veynrel-recall-review textarea');f.value=' Purple ';f.dispatchEvent(new Event('input'))}void 0");
+    if(capture) await pause(800);
     await click('recall-reveal');
+    if(capture) await pause(800);
     if(type==='typed') await pass('Explicit alternate answer is accepted', 'recall.getSnapshot().session.card.exercise.matched===true');
     if(type==='practice'){
       await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:900,deviceScaleFactor:1,mobile:false});

@@ -47,3 +47,7 @@ All 30 [initial isolated trials](research/benchmark-lab/runs/R21/perf-v1.json) c
 ## R22b · protected upgrades and performance decision
 
 At source 4036dc8, [public release](research/benchmark-lab/runs/R22/upgrade-stable.json) and [accepted redesign](research/benchmark-lab/runs/R22/upgrade-redesign.json) each passed five Obsidian process launches in isolated profiles, no simulated transport calls, matching protected-file hashes, verified reviewed and retired identities, inverse and full rollback. [Second performance series](research/benchmark-lab/runs/R21/perf-v2.json) completed 30/30. First grade and filtering at 10k remain above the preset limit. NO_GO for performance. No unapproved compromise to readback or backup protection.
+
+## R22c · fresh candidate and UI
+
+[Default 64](research/benchmark-lab/runs/R22/fresh2.json) and [Minimal 65](research/benchmark-lab/runs/R22/minimal.json) passed on identical runtime bytes. 10 synthetic loopback calls per harness, zero external calls, zero renderer exceptions. The initial recording hit a stale CDP reference after a debounced refresh. Atomic lookup and click after ingestion fixed the harness without weakening assertions. Recorded 49.58 seconds on isolated Xvfb with no personal windows. The raw report for Minimal used the old generic no-theme disclaimer. Corrected the published limitation to match the verified CSS hash and active theme assertion. No physical device or screen reader claim.
