@@ -32,8 +32,10 @@ describe("Recall product ownership and lazy inventory", () => {
     hold.release(); await scan;
     expect(f.product.getSnapshot()).toMatchObject({ refreshing: false, summary: { active: 1 }, inventoryResult: { complete: false } });
     await f.product.startSession(); f.product.revealAnswer(); await f.product.rate("good");
-    expect([...f.files].filter(([path]) => path !== cardsPath)).toEqual(others);
-    expect(f.adapter.write.mock.calls.every(([path]) => path === cardsPath)).toBe(true);
+    const backup = [...f.files.keys()].find(path => path.includes("/recall/cards.pre-v5-"))!;
+    expect(JSON.parse(f.files.get(backup)!)).toMatchObject({ version:4 });
+    expect([...f.files].filter(([path]) => path !== cardsPath && path !== backup)).toEqual(others);
+    expect(f.adapter.write.mock.calls.map(([path]) => path)).toEqual([cardsPath, cardsPath, backup, cardsPath]);
     expect(JSON.stringify(f.product.getSnapshot())).not.toContain("PRIVATE");
   });
 });
@@ -161,14 +163,14 @@ describe("Recall product recovery and migrated inventory", () => {
     expect(f.vault.read).not.toHaveBeenCalled(); expect(f.adapter.write).not.toHaveBeenCalled();
   });
 
-  it("loads v1 as due/new with no migration write and writes v3 on the first rating", async () => {
+  it("loads v1 as due/new with no migration write and writes v5 on the first rating", async () => {
     const card = legacyCandidate();
     const f = productFixture(JSON.stringify({ version: 1, updatedAt: 10, cards: { [card.id]: { ...card, firstSeenAt: 10, lastSeenAt: 10, state: "active" } } }));
     f.vault.read.mockResolvedValue("## Flashcards\nQ::A");
     await f.product.initialize(); expect(f.product.getSnapshot().summary).toMatchObject({ due: 1, new: 1 });
     expect(f.product.getSnapshot().inventoryEstablished).toBe(false);
     expect(f.adapter.write).not.toHaveBeenCalled(); await f.product.startSession(); f.product.revealAnswer(); await f.product.rate("easy");
-    expect(JSON.parse(f.files.get(cardsPath)!) as unknown).toMatchObject({ version: 4 });
+    expect(JSON.parse(f.files.get(cardsPath)!) as unknown).toMatchObject({ version: 5 });
     expect(f.vault.read).toHaveBeenCalledTimes(2); expect(f.vault.getMarkdownFiles).not.toHaveBeenCalled();
   });
 });

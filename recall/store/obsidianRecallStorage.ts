@@ -28,15 +28,15 @@ export class ObsidianRecallStorage implements RecallStoragePort {
     return this.adapter.read(this.path);
   }
 
-  async backupOriginal(contents: string): Promise<void> {
+  async backupOriginal(contents: string, target = 4): Promise<void> {
     if (await this.read() !== contents) throw new Error("Recall changed before migration.");
-    const backup = `${this.root}/cards.pre-v4-${Date.now()}-${crypto.randomUUID()}.json`;
+    const backup = `${this.root}/cards.pre-v${target}-${Date.now()}-${crypto.randomUUID()}.json`;
     if (await this.adapter.exists(backup)) throw new Error("Recall backup collision.");
     await this.adapter.write(backup, contents);
     if (await this.adapter.read(backup) !== contents) throw new Error("Recall backup verification failed.");
   }
 
-  async write(contents: string): Promise<void> {
+  async write(contents: string, previous?: string | null, guard?: () => Promise<void>): Promise<void> {
     let path = "";
     for (const segment of this.root.split("/")) {
       path = path ? `${path}/${segment}` : segment;
@@ -46,7 +46,16 @@ export class ObsidianRecallStorage implements RecallStoragePort {
       }
       if ((await this.adapter.stat(path))?.type !== "folder") throw new Error("Recall storage parent is not a directory.");
     }
-    // ponytail: one serialized DataAdapter write; add journaling if power-loss atomicity becomes a requirement.
+    if (previous !== undefined) {
+      if (previous !== await this.read()) throw Error("Recall changed outside this owner");
+      if (previous !== null && JSON.parse(previous).version === 5) {
+        const rollback = this.root + "/cards.previous.json";
+        await this.adapter.write(rollback, previous);
+        if (await this.adapter.read(rollback) !== previous || previous !== await this.read()) throw Error("Recall backup mismatch");
+      }
+      await guard?.();
+    }
     await this.adapter.write(this.path, contents);
+    if (previous !== undefined && await this.read() !== contents) throw Error("Recall write mismatch");
   }
 }

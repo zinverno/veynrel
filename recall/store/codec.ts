@@ -1,3 +1,4 @@
+import { validMemory } from "./memory";
 import { createRecallCandidate } from "../domain/identity";
 import { hasOnlyKeys, isRecord, isTimestamp } from "../../health/domain/validation";
 import { MAX_RECALL_CARDS } from "../domain/card";
@@ -8,10 +9,12 @@ import { MAX_RECALL_STORAGE_LENGTH, RECALL_SCHEMA_VERSION } from "./types";
 import type { RecallCardsSnapshot, RecallLoadStatus } from "./types";
 
 export function isRecallSnapshot(value: unknown): value is RecallCardsSnapshot {
-  if (!isRecord(value) || !hasOnlyKeys(value, ["version", "updatedAt", "cards", "inventoryCompletedAt"]) ||
-      value.version !== RECALL_SCHEMA_VERSION || !isTimestamp(value.updatedAt) || !isRecord(value.cards)) return false;
+  if (!isRecord(value) || !hasOnlyKeys(value, ["version", "updatedAt", "cards", "inventoryCompletedAt", "memory"]) ||
+      !isTimestamp(value.updatedAt) || !isRecord(value.cards)) return false;
   if (value.inventoryCompletedAt !== undefined && (!isTimestamp(value.inventoryCompletedAt) || value.inventoryCompletedAt > value.updatedAt)) return false;
   const updatedAt = value.updatedAt;
+  if (value.version === 5 ? !validMemory(value.memory, value.cards, updatedAt) :
+    value.version !== RECALL_SCHEMA_VERSION || value.memory !== undefined) return false;
   return Object.keys(value.cards).length <= MAX_RECALL_CARDS && Object.entries(value.cards).every(([id, card]) =>
     isRecallCard(card) && id === card.id && card.lastSeenAt <= updatedAt &&
     (card.schedule.lastReviewAt === undefined || card.schedule.lastReviewAt <= updatedAt));
@@ -23,11 +26,11 @@ export function decodeRecall(raw: string | null): { status: RecallLoadStatus; da
   if (raw.length > MAX_RECALL_STORAGE_LENGTH) return { status: "invalid" };
   let value: unknown;
   try { value = JSON.parse(raw) as unknown; } catch { return { status: "invalid" }; }
-  if (isRecord(value) && typeof value.version === "number" && Number.isSafeInteger(value.version) && value.version > RECALL_SCHEMA_VERSION) {
+  if (isRecord(value) && typeof value.version === "number" && Number.isSafeInteger(value.version) && value.version > RECALL_SCHEMA_VERSION && !(value.version === 5 && value.memory !== undefined)) {
     return { status: "unsupported" };
   }
   if (isRecord(value) && value.version === 1) return migrateV1(value);
-  if (isRecord(value) && (value.version === 2 || value.version === 3 || value.version === RECALL_SCHEMA_VERSION) && isRecord(value.cards) && Object.keys(value.cards).length <= MAX_RECALL_CARDS &&
+  if (isRecord(value) && (value.version === 2 || value.version === 3 || value.version === 5 || value.version === RECALL_SCHEMA_VERSION) && isRecord(value.cards) && Object.keys(value.cards).length <= MAX_RECALL_CARDS &&
       Object.values(value.cards).some((card) => isRecord(card) && isRecord(card.schedule) && unsupportedScheduler(card.schedule))) {
     return { status: "unsupported" };
   }

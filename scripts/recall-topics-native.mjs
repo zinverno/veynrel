@@ -231,6 +231,14 @@ try {
   for (const type of ['keyDown', 'keyUp']) await cdp('Input.dispatchKeyEvent', { type, key: '3', code: 'Digit3', windowsVirtualKeyCode: 51 });
   await wait('!recall.getSnapshot().reviewSaving && recall.getSnapshot().session.reviewed===1');
   await pass('Native rating key 3 commits one review in the selected topic', 'recall.getSnapshot().session.reviewed===1'); await ev('recall.endSession();void 0');
+  await ev("window.graded=recall.history().memory.events.at(-1);void 0");
+  await click('recall-undo');
+  await wait("!recall.getSnapshot().reviewSaving");
+  await pass('Undo appends an inverse and restores exact previous schedule', "recall.history().memory.events.at(-1).reverses===graded.id && JSON.stringify(recall.service.getCard(graded.card).schedule)===JSON.stringify(graded.before)");
+  await ev("document.querySelector('.veynrel-recall-draft').open=true;void 0");
+  await wait("!!document.querySelector('[data-health-action=recall-save-policy]')");
+  await shot('progress');
+  await ev("recall.startSession()"); await click('recall-reveal'); await click('recall-good'); await wait('!recall.getSnapshot().reviewSaving'); await ev('recall.endSession();void 0');
   await ev("recall.setScope({kind:'vocabulary',language:'en',path:'Words.md'});recall.startSession()");
   await pass('Vocabulary hides translation until reveal and shows language direction', "!recall.getSnapshot().session.card.answer && !!document.querySelector('.veynrel-recall-review').textContent.match(/en → ru|ru → en/)");
   await shot('vocabulary-question');

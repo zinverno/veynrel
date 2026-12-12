@@ -67,7 +67,7 @@ export class RecallProductController implements RecallProductPort {
   getSnapshot(): RecallProductSnapshot {
     const session = this.session;
     const ready = this.loadState === "ready" && this.service;
-    return { scope: { ...this.scope }, totalActive: ready ? ready.getActiveCount() : 0,
+    return { policy: ready ? ready.policy() : undefined, undoId: ready ? ready.undoId() : undefined, scope: { ...this.scope }, totalActive: ready ? ready.getActiveCount() : 0,
       facets: ready ? ready.getFacets() : undefined, loadState: this.loadState, firstRun: this.firstRun, refreshing: this.refreshing, reviewSaving: this.reviewSaving,
       inventoryEstablished: Boolean(ready && ready.hasFullInventory()), ingesting: this.ingestions > 0,
       recovering: this.recovering, canRecover: this.canRecover, confirmingRecovery: this.confirmingRecovery,
@@ -146,6 +146,25 @@ export class RecallProductController implements RecallProductPort {
     if (this.session?.card?.path === path) { this.session = undefined; this.error = "source"; this.notify(); }
   }
 
+  history() { return this.service!.history(); }
+
+  async configureStudy(memory: import("../store/memory").Memory, revision: number) {
+    if (!this.ready || this.session) return;
+    await this.updateStudy(() => this.service!.configure(memory, revision));
+  }
+
+  async undoRating(eventId: string) {
+    if (!this.ready) return;
+    await this.updateStudy(() => this.service!.undo(eventId, this.admissionAbort.signal));
+  }
+
+  private async updateStudy(commit: () => Promise<void>) {
+    this.reviewSaving = true; this.error = undefined; this.notify();
+    try { await commit(); this.session = undefined; }
+    catch { this.error = "review"; await this.updateLoadState(); }
+    finally { this.reviewSaving = false; this.notify(); }
+  }
+
   library() { return this.ready && !this.session ? this.service!.library(this.scope) : []; }
 
   async inspect(path: string, idea: string, signal: AbortSignal) {
@@ -163,7 +182,8 @@ export class RecallProductController implements RecallProductPort {
   }
 
   private async selectNext(session: Session): Promise<void> {
-    const card = this.service!.listDue(this.clock(), 1, this.scope)[0];
+    const card = session.reviewed >= this.service!.policy().sessionLimit ? undefined :
+      this.service!.listDue(this.clock(), 1, this.scope)[0];
     if (card) await this.service!.verifyCard(card.id, this.admissionAbort.signal, this.scope);
     if (this.disposed || this.session !== session) return;
     session.card = card; session.decisionAt = undefined; session.previews = undefined;
