@@ -1,0 +1,64 @@
+duplicate	Which town is the capital of Lyndon?	Port Oak	Name Lyndon's capital city.	Port Oak
+duplicate	In how many minutes does the Alder lease expire?	10 min	How long until the Alder lease expires?	600 seconds
+duplicate	How much is the introductory fee at the Rowan museum?	12 EUR	What fee does Rowan museum charge for admission?	12 EUR
+duplicate	What is Tau's configured retry count?	5	For Tau, how many retries are configured?	5
+duplicate	Under the pilot plan which terminal handles Mars arrivals?	South	Which terminal handles arrivals from Mars under the pilot plan?	South
+duplicate	When does the Copper Hill tour begin?	08:30	Copper Hill tour start time?	08:30
+duplicate	Какова площадь парка «Аврора»?	2 га	Сколько гектаров занимает парк «Аврора»?	2 га
+duplicate	Сколько времени работает лампа Zeno без зарядки?	3 часа	Как долго лампа Zeno работает без зарядки?	180 минут
+duplicate	Сколько мест в зале Лотос?	72	Назовите вместимость зала Лотос.	72 места
+duplicate	Кто написал роман «Блики»?	Мария Степанова	Автор романа «Блики»?	Мария Степанова
+duplicate	На каком порту слушает сервис Kerio?	6041	Порт сервиса Kerio?	6041
+duplicate	Разрешён ли вход в зал с билетом?	Да	Можно войти в зал с билетом?	Вход разрешён
+duplicate	Какая частота у датчика Z14?	50 Hz	At what frequency does sensor Z14 run?	50 Hz
+duplicate	What is the maximum size for transfer Sigma?	3 MB	Для Sigma каков максимальный размер передачи?	3 MB
+duplicate	How long is the Quartz timeout?	1.5 s	Таймаут Quartz?	1500 мс
+duplicate	В каком году открыли музей Пушкина?	1912	Год открытия музея Пушкина?	В 1912 году
+conflict	How many minutes does the Mica pass last?	24 minutes	How long is the Mica pass valid?	30 minutes
+conflict	Which city is the capital of Lalande?	Brighton	Name Lalande's capital.	Afton
+conflict	When was the First Canal inaugurated?	1886	In what year did they inaugurate the First Canal?	1890
+conflict	Which port receives TLS requests on Cedar?	443	For Cedar, what is the TLS port?	8443
+conflict	Is public access allowed on the Umber dataset?	Yes	Can the public access the Umber dataset?	No
+conflict	What happens to pressure when temperature rises in a sealed tank?	It increases	When temperature rises in a sealed tank, what happens to pressure?	It decreases
+conflict	What is the delay in the LK-8 circuit?	0.2 ms	Delay of the LK-8 circuit?	200 ms
+conflict	Какая высота башни Меридиан?	96 м	Укажите высоту башни Меридиан.	Высота — 86 м
+conflict	Какой срок хранения у ключа Iris?	14 дней	Сколько дней хранится ключ Iris?	30 дней
+conflict	Сколько сотрудников в смене Вега?	Там 35 сотрудников	Количество сотрудников смены Вега?	28
+conflict	Должен ли оператор подтверждать каждый запрос?	Да	Обязательно ли оператору подтверждать каждый запрос?	Нет
+conflict	В какую сторону повернуть от маяка Зета?	Влево	Куда повернуть от маяка Зета?	Вправо
+conflict	В каком году состоялся запуск проекта Янтарь?	2008	Год запуска проекта Янтарь?	2010
+conflict	What is the timeout for queue Pearl?	45 sec	Для Pearl какой таймаут очереди?	30 секунд
+conflict	Какая скорость у поезда K10?	120 km/h	What speed does K10 reach?	160 km/h
+conflict	What is the maximum height at Gate 2?	5 m	Максимальная высота у Gate 2?	6 m
+related	In schema v2 when do items expire?	5 days	When do items expire in schema v3?	7 days
+related	What is the feed port for LogHost in staging?	5432	What is the feed port for LogHost in production?	5433
+related	What is a possible entry point into sector M?	Platform	What is one possible entry point into sector M?	East gate
+related	Does Luna release the payload before sunrise?	Yes	Is the Luna payload released after sunrise?	No
+related	Which protocol transfers data from Rack7 to Rack8?	SCTP	Which protocol transfers data from Rack8 to Rack7?	SCTP
+related	How many visits at most are allowed?	4	How many visits at least are required?	4
+related	Which city serves as the capital of Qara?	Jara	Which city is the largest in Qara?	Jara
+related	Is the cache enabled on reboot?	Yes	Is the cache disabled on reboot?	No
+related	Назовите пример птицы севера.	Снегирь	Приведите пример птицы севера.	Клёст
+related	Меняется ли лимит в ночное время?	Да	Меняется ли лимит в дневное время?	Нет
+related	Когда запустили Лугу?	2005	В каком году запустили Лугу?	В январе 2005
+related	Сколько мест на рейсе Т24 при полной загрузке?	185	Сколько мест на рейсе Т24 при половинной загрузке?	92
+related	За сколько придёт ответ при низкой нагрузке?	8 ms	За сколько придёт ответ при высокой нагрузке?	32 ms
+related	Какой цвет у внешней крышки устройства F?	Белый	Какой цвет у внутренней крышки устройства F?	Белый
+related	What is the timeout if queue J is empty?	4 min	Таймаут J при заполненной очереди?	5 minutes
+related	Port on Sigma?	4000	Количество потоков Sigma?	4000
+unrelated	When was the coast road opened?	1954	When did the west pier close?	1954
+unrelated	What signal opens the door?	Red	Which colour is forbidden on this flag?	Red
+unrelated	What is the code for Wren?	A44	What is the code for Delta?	A44
+unrelated	Is a bee an insect?	Yes	Is a stone alive?	No
+unrelated	How long is the rain cycle?	30 minutes	What is the duration of a class?	30 minutes
+unrelated	Which bird swims?	Penguin	What animal did the author adopt?	Dog
+unrelated	Where is Zulu airport?	Paris	What is the capital of France?	Paris
+unrelated	Solar sensor display unit?	K	Is ammonia dangerous?	Yes
+unrelated	В какой стране находится Ницца?	Франция	Где построили мост?	Париж
+unrelated	Какой цвет у папки Лес?	Красный	Какой цвет у файла Осень?	Красный
+unrelated	Сколько длится смена?	8 часов	Сколько часов сна рекомендуют?	8 часов
+unrelated	Где лежит книга Марии?	На столе	Кто такая Мария?	Актриса
+unrelated	Можно ли ходить по траве?	Нет	Разрешено ли курить в вагоне?	Нет
+unrelated	Частота колебаний лазера?	260 THz	Что значит обозначение К?	Номер отдела
+unrelated	Код города Орион?	12	What is the status code in replay mode?	12
+unrelated	Какая скорость у спутника Маяк?	7 km/s	How long is the K2 return?	7 seconds
