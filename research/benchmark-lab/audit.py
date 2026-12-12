@@ -31,7 +31,7 @@ if __name__=='__main__':
     cases=load(inputs)
     assert len(index(cases))==n
     binary=destination/'adapter.mjs'
-    subprocess.run(['node_modules/esbuild/bin/esbuild',lab/'pairs.mjs','--bundle','--platform=node','--format=esm',
+    subprocess.run(['node_modules/esbuild/bin/esbuild',lab.parents[1]/'scripts/benchmark-lab/pairs.mjs','--bundle','--platform=node','--format=esm',
                     '--outfile='+str(binary)],check=True)
     write('assignments.json',dict(split=split,assigned=[r['case_id'] for r in cases],inputs=sha(inputs),gold=sha(gold),
          tool=sha(binary),scoring=sha(lab/'tools/score.py'),budgetRUB=0))

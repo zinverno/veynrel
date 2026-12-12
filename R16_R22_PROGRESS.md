@@ -51,3 +51,7 @@ At source 4036dc8, [public release](research/benchmark-lab/runs/R22/upgrade-stab
 ## R22c · fresh candidate and UI
 
 [Default 64](research/benchmark-lab/runs/R22/fresh2.json) and [Minimal 65](research/benchmark-lab/runs/R22/minimal.json) passed on identical runtime bytes. 10 synthetic loopback calls per harness, zero external calls, zero renderer exceptions. The initial recording hit a stale CDP reference after a debounced refresh. Atomic lookup and click after ingestion fixed the harness without weakening assertions. Recorded 49.58 seconds on isolated Xvfb with no personal windows. The raw report for Minimal used the old generic no-theme disclaimer. Corrected the published limitation to match the verified CSS hash and active theme assertion. No physical device or screen reader claim.
+
+## R22d · regression repair
+
+First full run had 5809/5810 tests pass. The integrated passive-entry test observed the new exact pre-v5 copy. It now requires both writes in sequence, exact old bytes, one event and unchanged IO protection. 131 focused checks passed. Initial lint reported unsafe type boundaries and Node script project membership. Hardened malformed exam and evidence reads, used typed oracle access and moved offline Node drivers beside existing harnesses. Added v2 replay after path changes, retaining v1. Only the manifests and their checksums differ. The quality classifier and frozen results are unchanged. The holdout was not rerun. Initial clean npm ci, native isolation and both mutation audits passed. Repeat full suite and re-pin new runtime.

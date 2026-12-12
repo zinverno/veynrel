@@ -37,7 +37,7 @@ class Lab(unittest.TestCase):
         self.assertEqual(judgments([uid],{'absent':[]})[0]['missing'],1)
 
     def test_replay(self):
-        pinned=ROOT/'runs/R20/replay'
+        pinned=ROOT/'runs/R20/replay-v2'
         verify(pinned)
         with tempfile.TemporaryDirectory() as d:
             output=Path(d)/'replay'

@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
 import { assertNativeRoot, launchObsidian, nativeEndpoint } from '../../scripts/native/session.mjs';
-import sources from './runs/R16/sources.json' with { type: 'json' };
+import sources from '../../research/benchmark-lab/runs/R16/sources.json' with { type: 'json' };
 
 const [, , root, arm, size] = process.argv;
 const count=Number(size ?? 0);

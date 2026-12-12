@@ -20,7 +20,7 @@ export function readExam(raw: unknown): Exam | undefined {
       !Array.isArray(raw.mistakes) || raw.mistakes.length !== raw.objective - raw.correct ||
       new Set(raw.mistakes).size !== raw.mistakes.length) return;
   const done = raw.ids.slice(0,raw.index);
-  if (!raw.mistakes.every(id => done.includes(id))) return;
+  if (!raw.mistakes.every(id => isRecallId(id) && done.includes(id))) return;
   return raw as unknown as Exam;
 }
 

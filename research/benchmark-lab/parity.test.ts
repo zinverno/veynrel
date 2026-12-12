@@ -13,10 +13,10 @@ for (const trace of traces) test(trace.case_id, () => {
     if (!trace.valid && i === trace.events.length - 1) return expect(apply).toThrow();
     state = apply();
     if (!trace.valid) return;
-    const expected = oracle[trace.case_id][i];
+    const expected = oracle[trace.case_id as keyof typeof oracle][i];
     expect(state.dueAt).toBe(expected.dueAt);
     expect(state.phase).toBe(expected.phase);
     expect(state.step ?? null).toBe(expected.step);
-    for (const key of ["difficulty", "stability"]) expect(Math.abs(state[key] - expected[key])).toBeLessThan(1e-10);
+    for (const key of ["difficulty", "stability"] as const) expect(Math.abs(state[key]! - expected[key])).toBeLessThan(1e-10);
   });
 });

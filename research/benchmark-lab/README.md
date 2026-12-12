@@ -7,12 +7,12 @@ lab=research/benchmark-lab
 python3 -B -m unittest discover -s "$lab/tools"
 out=$(mktemp -d)
 python3 -B "$lab/tools/lab.py" prepare "$out/vault"
-python3 -B "$lab/tools/lab.py" replay "$out/replay" "$lab/runs/R20/replay/run.json"
+python3 -B "$lab/tools/lab.py" replay "$out/replay" "$lab/runs/R20/replay-v2/run.json"
 python3 -B "$lab/tools/lab.py" verify "$out/replay"
-diff -ru "$lab/runs/R20/replay" "$out/replay"
+diff -ru "$lab/runs/R20/replay-v2" "$out/replay"
 ```
 
-The replay is retrospective and intentionally pinned. Its original 9 observations and candidate are development traces. Two assignments per participant cover startup and the Pine review path. The unit is a single material, unfit for generalization. Identical artifacts must compare byte for byte. To establish a new series, change the panel ID and input paths in a separate adapter revision, freeze a new manifest with `lab.py freeze NEW` and preserve old evidence at its commit. Never compare across a changed panel. SHA256SUMS detects damage, it cannot authenticate its own origin.
+Replay v2 uses the same observations after moving the Node harnesses into scripts/benchmark-lab. For the historical v1 layout, use commit f5a2d4d. No observation was regenerated. The replay is retrospective and intentionally pinned. Its original 9 observations and candidate are development traces. Two assignments per participant cover startup and the Pine review path. The unit is a single material, unfit for generalization. Identical artifacts must compare byte for byte. To establish a new series, change the panel ID and input paths in a separate adapter revision, freeze a new manifest with `lab.py freeze NEW` and preserve old evidence at its commit. Never compare across a changed panel. SHA256SUMS detects damage, it cannot authenticate its own origin.
 
 ## Physical desktop adapter
 

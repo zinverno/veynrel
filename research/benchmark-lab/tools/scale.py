@@ -25,7 +25,7 @@ def run(name):
                   for f in ('main.js','manifest.json','styles.css')} for a in arms}
     write(output/'run.json',dict(runId=name, assignments=cases, runtime=runtime, budgetRUB=0,
           head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
-          adapters={f:sha(LAB/f) for f in ('offline','native.mjs','measure.mjs','tools/scale.py','run-native')},
+          adapters={f:sha(LAB/f) for f in ('offline','../../scripts/benchmark-lab/native.mjs','../../scripts/benchmark-lab/measure.mjs','tools/scale.py','run-native')},
           critical=['readyMs','scanMs','filterMs','queueMs','startMs','gradeMs'],maxMedianRatio=1.20))
     for n,k,arm in cases:
         for attempt in range(3):

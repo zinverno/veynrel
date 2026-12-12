@@ -2441,10 +2441,15 @@ describe("MVP integrated durable domains", () => {
     await f.recall.refreshCards(); expect(f.recall.getSnapshot().summary?.active).toBe(1);
     expect(f.bytes(`${pluginRoot}/health/`)).toEqual(healthBytes); expect(f.bytes(BASE_PATH)).toEqual(vectors);
     f.plugin.app.vault.cachedRead.mockClear(); f.plugin.app.vault.getMarkdownFiles.mockClear(); f.write.mockClear();
+    const preUpgrade = f.adapter.files.get(cardsPath);
+    expect(preUpgrade?.kind).toBe("text");
     await f.recall.startSession(); expect(JSON.stringify(f.recall.getSnapshot())).not.toContain("PRIVATE RECALL ANSWER");
     expect(JSON.stringify(f.health.getState())).not.toContain("PRIVATE RECALL ANSWER");
     f.recall.revealAnswer(); await f.recall.rate("again"); f.recall.endSession();
-    expect(f.write.mock.calls.map(([path]) => path)).toEqual([cardsPath]);
+    const writes = f.write.mock.calls.map(([path]) => path);
+    expect(writes).toEqual([expect.stringMatching(/^\.obsidian\/plugins\/ai-knowledge-hub\/recall\/cards\.pre-v5-\d+-[a-f0-9-]{36}\.json$/u),cardsPath]);
+    expect(f.adapter.files.get(writes[0])).toEqual(preUpgrade);
+    expect(f.recall.history().memory.events).toHaveLength(1);
     expect(f.plugin.app.vault.cachedRead).toHaveBeenCalledTimes(2); expect(embeddingCalls).toEqual([]);
     expect(f.health.getState().snapshot?.dimensions.recall.state).toBe("good");
     expect(f.health.getState().snapshot?.recommendation).toEqual(before.recommendation);
