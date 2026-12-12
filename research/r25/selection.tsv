@@ -1,0 +1,16 @@
+duplicate	What is the Juniper locker fee per day?	Two credits.	How much does one day in a Juniper locker cost?	2 credits.
+duplicate	Кому выдают карту Ясеня?	Всем стажёрам.	Кто получает карту Ясеня?	Каждый стажёр.
+duplicate	Which side of Velo opens at dusk?	The western side.	Какая сторона Вело открывается в сумерках?	Западная.
+duplicate	Can ice leave the Delta lab without a seal?	No.	Is a seal required to remove ice from Delta lab?	Yes.
+conflict	How many tiles fit in a Dune box?	Ten.	Capacity of a Dune box in tiles?	Eleven.
+conflict	Пускают ли на маяк Фара после заката?	Да.	Вход на маяк Фара после заката разрешён?	Нет.
+conflict	Which direction is the sole Orin exit?	East.	В какую сторону ведёт единственный выход Орин?	На запад.
+conflict	Does the cedar desk close before noon on Friday?	Yes.	Is the cedar desk still open at noon on Friday?	Yes, it closes at 14:00.
+related	When does Zale v1 expire?	Monday.	When does Zale v2 expire?	Tuesday.
+related	Кто может пройти в зал в выходной?	Гости.	Кому можно войти в зал в будни?	Сотрудникам.
+related	Give one shade allowed on the Lira roof.	Blue.	Назовите допустимый цвет крыши Лира.	Белый.
+related	Who wrote the Vale suite?	Orr.	What did Orr compose?	The Vale suite.
+unrelated	When is the Dawn express due?	Monday.	What powers a wax lamp?	Wax.
+unrelated	Какой цвет у флага Сосны?	Белый.	Чем измеряют температуру?	Термометром.
+unrelated	What is the weight of the orb?	2 kg.	Кто ведёт курс латыни?	Лея.
+unrelated	What is a fold in paper called?	A crease.	Which harbor issues passes?	Echo.

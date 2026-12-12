@@ -1,0 +1,7 @@
+stage,model,only,slots,max_input_sum,max_output_sum,estimate_rub,with_margin_rub,authorized_rub
+selection,qwen/qwen3.5-flash-02-23,alibaba,20,37200,10496,0.55397662079760,0.70,0
+REC-A,qwen/qwen3.5-flash-02-23,alibaba,120,151189,30720,1.91740526476785,2.40,0
+REC-Q paired,qwen/qwen3.5-flash-02-23,alibaba,192,911234,307200,14.97182263730010,18.72,0
+selection,deepseek/deepseek-v4-pro-0813,baidu,20,37200,10496,5.68351240630677504,7.11,0
+REC-A,deepseek/deepseek-v4-pro-0813,baidu,120,151189,30720,20.13564320641665792,25.17,0
+REC-Q paired,deepseek/deepseek-v4-pro-0813,baidu,192,911234,307200,151.65581728541916672,189.57,0
