@@ -56,7 +56,7 @@ export function readAdvice(raw:string, material:string) {
   });
   // Models can return full paraphrases despite the noun instruction.
   // Compare category names only if both are single terms.
-  const differentTypes=data.targets.every(t=>!t.trim().includes(" ")) && lower(data.targets[0])!==lower(data.targets[1]);
+  const differentTypes=(data.targets as string[]).every(t=>!t.trim().includes(" ")) && lower((data.targets as string[])[0])!==lower((data.targets as string[])[1]);
   const same=!differentTypes && [data.goal,data.scope].every(x=>x==="same");
   if((data.answers==="exclusive" && (data.choice!=="fixed" || data.coexist!=="no")) ||
     (data.answers==="equivalent" && data.coexist!=="yes") ||
