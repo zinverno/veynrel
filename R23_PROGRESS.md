@@ -19,3 +19,7 @@ Base 6b45bbf03aab4e0f0e37d7960bc2250186e56520, Draft #179, three successful chec
 ## 05 · freeze before scoring
 
 Product source f50e367. [Runtime and runner hashes](research/r23/freeze.json). [Development](research/r23/dev-final.json) has 10/10 duplicates and 9/10 conflicts, both with zero FP on the annotated pairs after rule development. Retain the failed initial pass. No thresholds, labels or model tuning on the independent test. One blind run now authorized by the predeclared protocol. Predictions are created exclusively in an external directory before opening labels. No model or personal notes in the held-out comparison.
+
+## 06 · structural admission failure before scoring
+
+The first invocation stopped in createRecallCandidate before completing predictions, writing predictions or loading labels and links. Aggregate input validation found one of 240 questions containing the forbidden double-colon separator. No example was viewed. Preserve all 120 denominators and original inputs. The amended evaluator treats an inadmissible pair as invalid, keeps the other valid cards in the pool and counts a missed link against recall. No rewriting or dropping gold. The initial local lint flagged inferred any in the token helper. An explicit string-array return type leaves the compiled classifier SHA-256 identical. [Revised evaluator hash](research/r23/freeze-admission.json) checked against [original](research/r23/freeze.json). Development confusion matrices unchanged. One completed scoring run allowed.

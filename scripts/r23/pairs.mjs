@@ -21,13 +21,13 @@ assert(["dev","blind","freeze"].includes(mode));
 const fingerprint={runtime:sha(code),runner:sha(fs.readFileSync("scripts/r23/pairs.mjs")),
   seal:sha(fs.readFileSync(root+"seal.json")),dev:sha(fs.readFileSync(root+"dev.tsv"))};
 if(mode==="freeze"){
-  write(root+"freeze.json",fingerprint);
+  write(root+"freeze-admission.json",fingerprint);
   process.exit();
 }
 const blind=mode==="blind";
 const base=process.env.BASE;
 const directory=path.join(base,"independent");
-const store=path.join(base,"runs","r23-sealed");
+const store=path.join(base,"runs","r23-admission");
 function verified(file) {
   const bytes=fs.readFileSync(path.join(directory,file));
   assert.equal(sha(bytes),file==="receipt.json" ? seal.receiptSHA256 : seal.sha256[file]);
@@ -36,7 +36,9 @@ function verified(file) {
 let inputs,collection,gold,links;
 if(blind) {
   assert.equal(git("status","--porcelain"),"");
-  assert.deepEqual(fingerprint,JSON.parse(fs.readFileSync(root+"freeze.json")));
+  assert.equal(fingerprint.runtime,JSON.parse(fs.readFileSync(root+"freeze.json")).runtime);
+  assert(!fs.existsSync(path.join(base,"runs","r23-sealed","predictions.json")));
+  assert.deepEqual(fingerprint,JSON.parse(fs.readFileSync(root+"freeze-admission.json")));
   verified("receipt.json");
   inputs=verified("inputs.json");
   collection=verified("collection.json");
@@ -58,15 +60,25 @@ if(blind) {
   collection.sort((a,b)=>a.id.localeCompare(b.id));
 }
 function card({question,answer},i) {
-  return {...createRecallCandidate({path:"Index"+i+".md",question,answer}),state:"active",schedule:createInitialSchedule(1),firstSeenAt:1,lastSeenAt:1};
+  try {
+    return {...createRecallCandidate({path:"Index"+i+".md",question,answer}),state:"active",schedule:createInitialSchedule(1),firstSeenAt:1,lastSeenAt:1};
+  } catch(error) {
+    if(error.message!=="Invalid Recall card text.") throw error;
+    return undefined;
+  }
 }
 function pair(i,j){return Math.min(i,j)+":"+Math.max(i,j);}
 const ids=new Map(collection.map(({id},i)=>[id,i]));
 assert.equal(ids.size,collection.length);
-const predicted=new Map(inputs.map(({id,left,right})=>[id,classifyPair(card(left,0),card(right,1))]));
+const predicted=new Map(inputs.map(({id,left,right})=>{
+  const a=card(left,0),b=card(right,1);
+  return [id,a && b ? classifyPair(a,b) : "invalid"];
+}));
+const accepted=collection.map(card).flatMap((c,i)=>c ? [{c,i}] : []);
 const matches=new Map(), counts=Array(collection.length).fill(0);
 const started=performance.now();
-await visitPairs(collection.map(card),new AbortController().signal,(i,j,kind)=>{
+await visitPairs(accepted.map(v=>v.c),new AbortController().signal,(x,y,kind)=>{
+  const i=accepted[x].i,j=accepted[y].i;
   assert(i!==j && ++counts[i]<=12);
   const k=pair(i,j);
   if(matches.has(k)) assert.equal(matches.get(k),kind);
@@ -110,7 +122,7 @@ function report(predict){
   }
   return {confusion,metrics};
 }
-const result={head:git("rev-parse","HEAD"),fingerprint,blind,cards:collection.length,pairs:inputs.length,
+const result={head:git("rev-parse","HEAD"),fingerprint,blind,cards:collection.length,admitted:accepted.length,pairs:inputs.length,
   candidates:{unique:matches.size,maxDirected:Math.max(...counts),unjudged:extra,ms,recall:{}},
   provided:report(id=>predicted.get(id)),routed:report(id=>matches.get(truth.get(id)) ?? "miss")};
 for(const c of classes){

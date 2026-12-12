@@ -26,7 +26,7 @@ const families = [
 ];
 const concepts = new Map(families.flatMap(group => group.split(" ").map(w => [w, group.split(" ")[0]] as const)));
 const fillers = new Set("what which is are the an does do for of please specify tell какой какая какие каков какова каково какое чему равен равна равно укажите назовите ли для".split(" "));
-const tokens = (s: string) => lower(s).match(/[\p{L}\p{N}_]+(?:[.-][\p{L}\p{N}_]+)*|[^\s]/gu) ?? [];
+const tokens = (s: string): string[] => lower(s).match(/[\p{L}\p{N}_]+(?:[.-][\p{L}\p{N}_]+)*|[^\s]/gu) ?? [];
 function goal(prompt: string) {
   const text=prompt.replace(/[?？.]$/u,"").replace(/^name the /iu,"")
     .replace(/^which (?:city|place|town|location) is (.+)['’]s (capital|origin|destination|headquarters)$/iu,"$2 $1")
