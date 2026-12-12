@@ -1,6 +1,6 @@
 import { localLabel as l } from "../../i18n";
 import type { RecallProductPort, RecallProductSnapshot } from "../../recall/product/types";
-import { completed, day, previewHistory, remaining } from "../../recall/store/memory";
+import { MAX_REVIEW_EVENTS, completed, day, previewHistory, remaining } from "../../recall/store/memory";
 import { getRetrievability, nextIntervalDays } from "../../recall/scheduler/fsrs6";
 import { validPolicy, type StudyPolicy } from "../../recall/scheduler/policy";
 import { healthButton } from "./renderHealthHome";
@@ -23,6 +23,10 @@ export function renderMemory(parent: HTMLElement, port: RecallProductPort, snaps
     const line = (text: string) => body.createEl("p", { text });
     line(l("Текущая выборка · оценки ", "Current selection · grades ") + selected.length +
       l(". До начала журнала данные неизвестны.", ". Earlier history is unknown."));
+    if (memory.events.length >= MAX_REVIEW_EVENTS * 0.9) {
+      line(l("Журнал почти заполнен. Экспортируйте историю. Одно место отведено для отмены.",
+        "History nearly full. Export the log. One slot is reserved for undo.") + " " + memory.events.length + "/" + MAX_REVIEW_EVENTS);
+    }
     if (memory.events.length) line(l("Начало журнала · ", "Log starts · ") + new Date(memory.events[0].at).toISOString());
     line(l("Вспомнили при повторении · ", "Recalled during review · ") + (observed.length ?
       successes + "/" + observed.length + " (" + Math.round(100 * successes / observed.length) + "%)" : l("нет оценок", "no reviews")));

@@ -6,6 +6,8 @@ import { DAY_MS, DEFAULT_STUDY, validPolicy, type StudyPolicy } from "../schedul
 import type { RecallRating, RecallSchedule } from "../scheduler/types";
 import { isRecallRating, isRecallSchedule } from "../scheduler/validation";
 
+export const MAX_REVIEW_EVENTS = 10000;
+
 export interface ReviewEvent {
   id: string;
   card: string;
@@ -30,7 +32,7 @@ export const stateHash = (s: RecallSchedule) => stableHash(JSON.stringify(s, Obj
 export const day = (ms: number) => Math.floor(ms / DAY_MS);
 
 export function validEvents(value: unknown): value is ReviewEvent[] {
-  if (!Array.isArray(value) || value.length > 10000) return false;
+  if (!Array.isArray(value) || value.length > MAX_REVIEW_EVENTS) return false;
   const ids = new Set<string>(), last = new Map<string,string>();
   let prev: ReviewEvent | undefined;
   for (const e of value) {

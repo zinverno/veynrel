@@ -1,0 +1,3 @@
+#!/bin/bash
+set -eu
+exec bwrap --unshare-net --unshare-ipc --unshare-pid --die-with-parent --ro-bind /usr /usr --ro-bind /sys /sys --dev /dev --proc /proc --symlink usr/lib /lib --symlink usr/lib /lib64 --symlink usr/bin /bin --tmpfs /tmp --ro-bind "$BASE/model" /lab --ro-bind "$PWD/scripts/r23" /scripts --ro-bind "$PWD/research/r23/dev.tsv" /research/r23/dev.tsv --ro-bind "$PWD/recall/pairs.ts" /recall/pairs.ts --chdir / --clearenv --setenv LD_LIBRARY_PATH /lab/server/llama-b13171 --setenv HOME /tmp --setenv PATH /usr/bin --setenv LANG C.UTF-8 python /scripts/local.py

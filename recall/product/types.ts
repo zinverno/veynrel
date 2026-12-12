@@ -34,7 +34,7 @@ export interface RecallProductSnapshot {
   readonly sourceIssue?: { readonly path: string; readonly line?: number };
   readonly session?: RecallSessionSnapshot;
   readonly inventoryResult?: { readonly complete: boolean; readonly committed: boolean; readonly active: number };
-  readonly error?: "load" | "inventory" | "review" | "session" | "recovery" | "source";
+  readonly error?: "capacity" | "load" | "inventory" | "review" | "session" | "recovery" | "source";
 }
 
 /** The workspace consumes product state/actions, never storage, parsing or scheduler internals. */

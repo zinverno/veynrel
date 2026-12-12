@@ -13,11 +13,12 @@ export function normalizeCardText(value: string): string {
 }
 
 export function isCardText(value: unknown, max: number): value is string {
-  return typeof value === "string" && value.length > 0 && value.length <= max &&
-    value === normalizeCardText(value) && !Array.from(value).some((char) => {
-      const code = char.charCodeAt(0);
-      return (code < 32 && code !== 9) || code === 127 || code === 0x2028 || code === 0x2029;
-    });
+  if (typeof value !== "string" || !value.length || value.length > max || value !== normalizeCardText(value)) return false;
+  for (let i=0;i<value.length;i++) {
+    const code = value.charCodeAt(i);
+    if ((code < 32 && code !== 9) || code === 127 || code === 0x2028 || code === 0x2029) return false;
+  }
+  return true;
 }
 
 /** Exact canonical vault path; deliberately reject aliases instead of repairing them. */

@@ -310,3 +310,19 @@ it("selects the same first card as the full sorted queue after grades, caps and 
   await s.configure({...update.memory,suspended:[first.id]},update.revision);
   expect(s.listDue(1e7,1)).toEqual([]);
 });
+
+it("expires cached counts on the exact due boundary, a backward clock or a committed review",async()=>{
+  const f=fixture();
+  await f.service.initialize();
+  expect(await f.service.scan(signal())).toMatchObject({created:1,committed:true});
+  const first=f.service.overview(100);
+  first.summary.due=0;
+  expect(f.service.overview(100).summary.due).toBe(1);
+  await f.service.reviewCard(candidate().id,"good",200);
+  const due=f.service.getCard(candidate().id)!.schedule.dueAt;
+  expect(f.service.overview(200).nextDueAt).toBe(due);
+  expect(f.service.getSummary(due-1).due).toBe(0);
+  expect(f.service.getSummary(due).due).toBe(1);
+  expect(f.service.getSummary(due-1).due).toBe(0);
+  expect(f.service.getSummary(due,{tag:"flashcards/missing"}).active).toBe(0);
+});

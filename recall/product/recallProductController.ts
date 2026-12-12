@@ -1,3 +1,4 @@
+import { RecallCapacityError } from "../store/types";
 import { answerKey, exerciseOf, orderedChoices } from "../domain/exercise";
 import type { RecallScope } from "../domain/topics";
 import { isStudyTag } from "../domain/topics";
@@ -71,12 +72,15 @@ export class RecallProductController implements RecallProductPort {
     const session = this.session;
     const item = session?.card && exerciseOf(session.card);
     const ready = this.loadState === "ready" && this.service;
+    const at = this.clock();
+    const global = ready ? ready.overview(at) : undefined;
+    const selected = ready && Object.keys(this.scope).length ? ready.overview(at,this.scope) : global;
     return { policy: ready ? ready.policy() : undefined, undoId: ready ? ready.undoId() : undefined, scope: { ...this.scope }, totalActive: ready ? ready.getActiveCount() : 0,
       facets: ready ? ready.getFacets() : undefined, loadState: this.loadState, firstRun: this.firstRun, refreshing: this.refreshing, reviewSaving: this.reviewSaving,
       inventoryEstablished: Boolean(ready && ready.hasFullInventory()), ingesting: this.ingestions > 0,
       recovering: this.recovering, canRecover: this.canRecover, confirmingRecovery: this.confirmingRecovery,
-      summary: ready ? ready.getSummary(this.clock(), this.scope) : undefined, nextDueAt: ready ? ready.getNextDueAt(this.scope) : undefined,
-      globalSummary: ready ? ready.getSummary(this.clock()) : undefined, globalNextDueAt: ready ? ready.getNextDueAt() : undefined,
+      summary: selected ? { ...selected.summary } : undefined, nextDueAt: selected?.nextDueAt,
+      globalSummary: global?.summary, globalNextDueAt: global?.nextDueAt,
       sourceIssue: this.sourceIssue ? { ...this.sourceIssue } : undefined,
       inventoryResult: this.inventoryResult ? { ...this.inventoryResult } : undefined, error: this.error,
       session: session ? { reviewed: session.reviewed, complete: !session.card && !this.reviewSaving, revealed: session.decisionAt !== undefined,
@@ -169,7 +173,7 @@ export class RecallProductController implements RecallProductPort {
   private async updateStudy(commit: () => Promise<void>) {
     this.reviewSaving = true; this.error = undefined; this.notify();
     try { await commit(); this.session = undefined; }
-    catch { this.error = "review"; await this.updateLoadState(); }
+    catch (error) { this.error = error instanceof RecallCapacityError ? "capacity" : "review"; await this.updateLoadState(); }
     finally { this.reviewSaving = false; this.notify(); }
   }
 
@@ -224,7 +228,7 @@ export class RecallProductController implements RecallProductPort {
       if (this.disposed || this.session !== session) return;
       await this.service!.reviewCard(session.card.id, rating, session.decisionAt, current); committed = true;
     }
-    catch { if (this.session === session) this.error = "review"; await this.updateLoadState(); }
+    catch (error) { if (this.session === session) this.error = error instanceof RecallCapacityError ? "capacity" : "review"; await this.updateLoadState(); }
     finally {
       // Navigation/close invalidates the object identity, but never cancels an issued write or resurrects its UI.
       if (committed && this.session === session && !this.disposed) {

@@ -378,7 +378,9 @@ export default class AIHubPlugin extends Plugin {
               const registry=registryFor(this.app);
               if (!registry) throw Error("Instruction registry unavailable.");
               await registry.set(registry.ticket("recall",false),prompt===undefined ? undefined : {kind:"local",text:prompt},false);
-            } });
+            } }, undefined, (settings, system, user, signal) =>
+              callOpenRouter(settings, system, user, { signal, temperature: 0, maxTokens: 16,
+                timeoutMs: 30000, maxResponseBytes: 8192, requireFinishReason: true }));
           this.batch = new BatchCoordinator(this.app, this.manifest.id, () => this.getLanguageModelSettingsPort().get(), () => recall);
           this.register(() => this.batch.dispose());
           this.recallAuthoring = authoring;

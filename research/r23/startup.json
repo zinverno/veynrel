@@ -1,0 +1,295 @@
+{
+  "series": "delivery-performance.json",
+  "summary": [
+    {
+      "size": 1000,
+      "arm": "redesign",
+      "n": 5,
+      "total": 10145,
+      "launchToPort": 8603.4,
+      "remainder": 2229.6
+    },
+    {
+      "size": 1000,
+      "arm": "candidate",
+      "n": 5,
+      "total": 8955,
+      "launchToPort": 6430.0,
+      "remainder": 2449.9
+    },
+    {
+      "size": 5000,
+      "arm": "redesign",
+      "n": 5,
+      "total": 9291,
+      "launchToPort": 6810.0,
+      "remainder": 2360.0
+    },
+    {
+      "size": 5000,
+      "arm": "candidate",
+      "n": 5,
+      "total": 8781,
+      "launchToPort": 6636.7,
+      "remainder": 2144.3
+    },
+    {
+      "size": 10000,
+      "arm": "redesign",
+      "n": 5,
+      "total": 7874,
+      "launchToPort": 5420.0,
+      "remainder": 2454.0
+    },
+    {
+      "size": 10000,
+      "arm": "candidate",
+      "n": 5,
+      "total": 9994,
+      "launchToPort": 7880.0,
+      "remainder": 2168.0
+    }
+  ],
+  "rows": [
+    {
+      "case": "final-1000-0-candidate-0",
+      "size": 1000,
+      "arm": "candidate",
+      "total": 11820,
+      "launchToPort": 9370.1,
+      "remainder": 2449.9
+    },
+    {
+      "case": "final-1000-0-redesign-0",
+      "size": 1000,
+      "arm": "redesign",
+      "total": 10833,
+      "launchToPort": 8603.4,
+      "remainder": 2229.6
+    },
+    {
+      "case": "final-1000-1-candidate-0",
+      "size": 1000,
+      "arm": "candidate",
+      "total": 8955,
+      "launchToPort": 6070.0,
+      "remainder": 2885.0
+    },
+    {
+      "case": "final-1000-1-redesign-0",
+      "size": 1000,
+      "arm": "redesign",
+      "total": 10145,
+      "launchToPort": 7840.0,
+      "remainder": 2305.0
+    },
+    {
+      "case": "final-1000-2-candidate-0",
+      "size": 1000,
+      "arm": "candidate",
+      "total": 7694,
+      "launchToPort": 6430.0,
+      "remainder": 1264.0
+    },
+    {
+      "case": "final-1000-2-redesign-0",
+      "size": 1000,
+      "arm": "redesign",
+      "total": 9940,
+      "launchToPort": 8643.4,
+      "remainder": 1296.6
+    },
+    {
+      "case": "final-1000-3-candidate-0",
+      "size": 1000,
+      "arm": "candidate",
+      "total": 6035,
+      "launchToPort": 4016.7,
+      "remainder": 2018.3
+    },
+    {
+      "case": "final-1000-3-redesign-0",
+      "size": 1000,
+      "arm": "redesign",
+      "total": 6443,
+      "launchToPort": 4320.0,
+      "remainder": 2123.0
+    },
+    {
+      "case": "final-1000-4-candidate-0",
+      "size": 1000,
+      "arm": "candidate",
+      "total": 14788,
+      "launchToPort": 9710.0,
+      "remainder": 5078.0
+    },
+    {
+      "case": "final-1000-4-redesign-0",
+      "size": 1000,
+      "arm": "redesign",
+      "total": 17353,
+      "launchToPort": 12176.7,
+      "remainder": 5176.3
+    },
+    {
+      "case": "final-10000-0-candidate-0",
+      "size": 10000,
+      "arm": "candidate",
+      "total": 8712,
+      "launchToPort": 7216.7,
+      "remainder": 1495.3
+    },
+    {
+      "case": "final-10000-0-redesign-0",
+      "size": 10000,
+      "arm": "redesign",
+      "total": 5975,
+      "launchToPort": 3910.0,
+      "remainder": 2065.0
+    },
+    {
+      "case": "final-10000-1-candidate-0",
+      "size": 10000,
+      "arm": "candidate",
+      "total": 10525,
+      "launchToPort": 7880.0,
+      "remainder": 2645.0
+    },
+    {
+      "case": "final-10000-1-redesign-0",
+      "size": 10000,
+      "arm": "redesign",
+      "total": 12816,
+      "launchToPort": 8833.4,
+      "remainder": 3982.6
+    },
+    {
+      "case": "final-10000-2-candidate-0",
+      "size": 10000,
+      "arm": "candidate",
+      "total": 9994,
+      "launchToPort": 7986.7,
+      "remainder": 2007.3
+    },
+    {
+      "case": "final-10000-2-redesign-0",
+      "size": 10000,
+      "arm": "redesign",
+      "total": 7874,
+      "launchToPort": 5420.0,
+      "remainder": 2454.0
+    },
+    {
+      "case": "final-10000-3-candidate-0",
+      "size": 10000,
+      "arm": "candidate",
+      "total": 9188,
+      "launchToPort": 7020.0,
+      "remainder": 2168.0
+    },
+    {
+      "case": "final-10000-3-redesign-0",
+      "size": 10000,
+      "arm": "redesign",
+      "total": 5860,
+      "launchToPort": 3673.3,
+      "remainder": 2186.7
+    },
+    {
+      "case": "final-10000-4-candidate-0",
+      "size": 10000,
+      "arm": "candidate",
+      "total": 18580,
+      "launchToPort": 15250.0,
+      "remainder": 3330.0
+    },
+    {
+      "case": "final-10000-4-redesign-0",
+      "size": 10000,
+      "arm": "redesign",
+      "total": 10143,
+      "launchToPort": 7286.7,
+      "remainder": 2856.3
+    },
+    {
+      "case": "final-5000-0-candidate-0",
+      "size": 5000,
+      "arm": "candidate",
+      "total": 9020,
+      "launchToPort": 7460.0,
+      "remainder": 1560.0
+    },
+    {
+      "case": "final-5000-0-redesign-0",
+      "size": 5000,
+      "arm": "redesign",
+      "total": 9205,
+      "launchToPort": 7680.0,
+      "remainder": 1525.0
+    },
+    {
+      "case": "final-5000-1-candidate-0",
+      "size": 5000,
+      "arm": "candidate",
+      "total": 8781,
+      "launchToPort": 6636.7,
+      "remainder": 2144.3
+    },
+    {
+      "case": "final-5000-1-redesign-0",
+      "size": 5000,
+      "arm": "redesign",
+      "total": 10973,
+      "launchToPort": 8966.7,
+      "remainder": 2006.3
+    },
+    {
+      "case": "final-5000-2-candidate-0",
+      "size": 5000,
+      "arm": "candidate",
+      "total": 7874,
+      "launchToPort": 6120.0,
+      "remainder": 1754.0
+    },
+    {
+      "case": "final-5000-2-redesign-0",
+      "size": 5000,
+      "arm": "redesign",
+      "total": 9952,
+      "launchToPort": 6810.0,
+      "remainder": 3142.0
+    },
+    {
+      "case": "final-5000-3-candidate-0",
+      "size": 5000,
+      "arm": "candidate",
+      "total": 6912,
+      "launchToPort": 4216.7,
+      "remainder": 2695.3
+    },
+    {
+      "case": "final-5000-3-redesign-0",
+      "size": 5000,
+      "arm": "redesign",
+      "total": 7850,
+      "launchToPort": 5490.0,
+      "remainder": 2360.0
+    },
+    {
+      "case": "final-5000-4-candidate-0",
+      "size": 5000,
+      "arm": "candidate",
+      "total": 9463,
+      "launchToPort": 7003.4,
+      "remainder": 2459.6
+    },
+    {
+      "case": "final-5000-4-redesign-0",
+      "size": 5000,
+      "arm": "redesign",
+      "total": 9291,
+      "launchToPort": 6806.7,
+      "remainder": 2484.3
+    }
+  ]
+}

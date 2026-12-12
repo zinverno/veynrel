@@ -523,7 +523,7 @@ export class VeynrelHealthView extends ItemView {
       if (recallSnapshot?.loadState === "ready" && !recall.busy && port.history) renderMemory(surface, port, recallSnapshot);
       if (port.library && recallSnapshot?.loadState === "ready" && !recallSnapshot.session && !recall.busy) {
         const cleanup = this.cleanupRecall;
-        const closeLibrary = renderRecallLibrary(surface, port, path => { void this.openNote(path); }, this.semantic);
+        const closeLibrary = renderRecallLibrary(surface, port, path => { void this.openNote(path); }, this.semantic, this.authoring);
         const closeExam = port.verifyStudy && renderExam(surface, this.app, port, path => { void this.openNote(path); });
         this.cleanupRecall = () => { closeExam?.(); closeLibrary(); cleanup(); };
       }
