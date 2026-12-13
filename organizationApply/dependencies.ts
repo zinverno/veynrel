@@ -460,7 +460,7 @@ export async function moveLinked(
         return;
       } catch (e) {
         if (i >= 50) throw e;
-        await new Promise((resolve) => setTimeout(resolve, 40));
+        await new Promise((resolve) => window.setTimeout(resolve, 40));
       }
     }
   }

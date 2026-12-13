@@ -536,7 +536,7 @@ export class OrganizationApply {
         "collision",
       );
     guard();
-    let linked;
+    let linked: Awaited<ReturnType<typeof moveLinked>> | undefined;
     if (p.dependencies) {
       let writes = 0;
       linked = await moveLinked(
