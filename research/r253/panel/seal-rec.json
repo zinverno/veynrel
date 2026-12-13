@@ -1,0 +1,10 @@
+{
+  "files": {
+    "dense-cards.json": "823577fb85f4996b80f7cc3abd4b2f1245fc3bc2781b69ac26f351b3f548393a",
+    "dense-gold.json": "e9de8379c9ad9087fe0b5a7ed7227e260456ea7d3bbd370089be93be05d3d692",
+    "dense-pairs.json": "b7c61df3ddf0f44e95d360b91ef33f7f0fc82661b8f8deb28038396d4c011dbd",
+    "rec-cards.json": "6e8072f819a14e4262ddfe0f8b79ea41d87b6a5b65e87cc45c88d9eae3a14cfe",
+    "rec-gold.json": "148b3a1b386cf078b492634128f918d19c2d516ef33ed1bfe0e049a0ea01a98d",
+    "rec-pairs.json": "c07d7150a861187eea3d4a4cf4024d2ff8c26db70c36103c93292a4b976ac079"
+  }
+}

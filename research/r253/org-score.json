@@ -1,0 +1,35 @@
+{
+  "disagreement": [],
+  "veynrel": {
+    "decisions": 15,
+    "precision": 1.0,
+    "correct": 15,
+    "coverage": 0.9375,
+    "withheldOnAmbiguous": 4,
+    "technical": 1,
+    "applied": 0,
+    "safe": 0,
+    "byteEqual": 0,
+    "resolved": 0,
+    "restored": 0,
+    "cost": "1.31620707907838787",
+    "perCorrect": "0.087747138605225858",
+    "perSafe": null
+  },
+  "clip-tidy": {
+    "decisions": 12,
+    "precision": 1.0,
+    "correct": 12,
+    "coverage": 0.75,
+    "withheldOnAmbiguous": 4,
+    "technical": 0,
+    "applied": 12,
+    "safe": 12,
+    "byteEqual": 0,
+    "resolved": 12,
+    "restored": 12,
+    "cost": "0.90430798813187651",
+    "perCorrect": "0.07535899901098970916666666667",
+    "perSafe": "0.07535899901098970916666666667"
+  }
+}
