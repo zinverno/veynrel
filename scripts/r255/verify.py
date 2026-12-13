@@ -1,8 +1,9 @@
 """Recompute the disclosed comparisons without a key, a network call or a new sample."""
 from pathlib import Path
 from decimal import Decimal
-import csv,hashlib,importlib.util,json,subprocess
+import csv,hashlib,json,subprocess
 import ratings
+subprocess.run(['node','scripts/r255/baseline.mjs'],check=True)
 assert __debug__
 root=Path("research/r255")
 def read(name):return json.loads((root/(name+".json")).read_bytes())
@@ -29,7 +30,9 @@ for phase,config in ledger['phases'].items():
     for r in rr:
         assert r['provider']==plan['provider'] and r['model']==plan['model']
         assert 0<r['input']<=r['inputLimit']<=plan['maxInput'] and 0<r['output']<=r['outputLimit']<=plan['maxOutput']
-        cost=max(Decimal(r[k]) for k in ('debit','cost','billed'))
+        if r.get('missingBody'):
+            assert phase=='org0' and r['slot']==25 and r['cost'] is None and r['ms'] is None
+        cost=max(Decimal(r[k]) for k in ('debit','cost','billed') if r[k] is not None)
         assert Decimal(r['exposure'])==cost<=Decimal(r['reserve'])
         used+=cost
     assert used==Decimal(config['spent'])<=Decimal(plan['upper'])

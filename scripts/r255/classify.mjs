@@ -31,7 +31,13 @@ for(const {path,id,input} of rows){
   const messages=arm==='veynrel'?[{role:'system',content:system},{role:'user',content:api.userRole(text,catalog,[])}]:input;
   queue.push({messages,input:Buffer.byteLength(JSON.stringify(messages))+192,max_tokens:512,arm,id,format:'object'});
   if(process.argv[2]==='results'){
-    const {content,usable}=read(base+'../secure/'+phase+'-'+queue.length+'.out');
+    const file=base+'../secure/'+phase+'-'+queue.length+'.out';
+    if(phase==='org0'&&queue.length===25){
+      assert(!fs.existsSync(file)&&arm==='veynrel');
+      decisions.push({id,path,status:'invalid',reason:'missing-body'});
+      continue;
+    }
+    const {content,usable}=read(file);
     if(arm==='clip-tidy'){answers[id]={messages,content:usable?content:'{}'};continue}
     const row={id,path,status:'invalid'};
     try{

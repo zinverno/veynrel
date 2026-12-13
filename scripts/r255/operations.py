@@ -15,14 +15,14 @@ for i in range(4):
         row=record('apply-'+arm,'records')
         assert len(row['records']) in range(1,25) and not row.get('modified')
         out[k]=row
-logs(base/'fault')
+logs(base/'fault-final')
 out['twin']=record('fault-twin-candidate','short','explicit','same','restored')
 assert out['twin']['short']['error']=='links' and out['twin']['same'] and out['twin']['restored']
 out['fault']=record('fault-restore-candidate','fullPreview','pathsChecked','ambiguous','fragment','preview','stale','writes','stopped','after','restore','restored','text')
 f=out['fault']
 assert f['fullPreview'] and f['pathsChecked'] and f['restored'] and f['stopped']=='interrupted' and f['stale']=='stale'
 assert f['ambiguous']['error'] and f['fragment']['error']
-logs(base)
+logs(base/'verified')
 out['desktop']={'ux':record('ux-driver','actionsToGrade','unchanged','undoClicks'),'moc':record('moc-driver','checks')}
 raw=json.dumps(out,ensure_ascii=False,indent=2)
 assert not any(k in raw for k in ('/home/','Bearer ','"input":','sk-or-'))

@@ -45,16 +45,22 @@ for e in map(json.loads,file.read_bytes().splitlines()):
     elif event=='metadata_timeout':
         notes.append({'phase':phase,'slot':e['slot'],'event':event})
     elif event=='continuation':
-        assert not pending and phase==e['phase']=='conflict' and phases[phase]['n']==e['completed']==73 and e['start']==74
+        assert not pending and phase==e['phase'] and phases[phase]['n']==e['completed']=={'conflict':73,'org0':25}[phase]
+        assert e['start']==e['completed']+1
         notes.append({k:e[k] for k in ('event','phase','completed','start','reason')})
     elif event=='receipt':
         if e.get('recovered'):
-            assert phase=='conflict' and e['slot']==73
-            notes.append(dict(phase=phase,slot=73,event='recovered receipt'))
+            assert e['slot']=={'conflict':73,'org0':25}[phase]
+            notes.append(dict(phase=phase,slot=e['slot'],event='recovered receipt'))
+        if e.get('missingBody'):
+            assert phase=='org0' and e['slot']==25 and e['cost'] is None and e['ms'] is None
+            assert not (secure/'org0-25.out').exists()
+            pending['missingBody']=True
         assert written and pending and 'debit' not in pending and e['provider_ok'] and e['model_ok'] and gid and pending
         pending.update({k:e[k] for k in ['input','output','cost','billed','debit','ms','cached']})
     elif event=='settled':
-        bill=[D(pending[k]) for k in ('cost','billed','debit')]
+        fields=('billed','debit') if pending.get('missingBody') else ('cost','billed','debit')
+        bill=[D(pending[k]) for k in fields]
         c=pending['cached']
         assert 0<=c<=pending['input']<=pending['inputLimit'] and 0<pending['output']<=pending['outputLimit']
         theoretical=D(pricing['prompt'])*(pending['input']-c)+c*D(pricing['input_cache_read'])+pending['output']*D(pricing['completion'])
@@ -73,6 +79,6 @@ aggregate=D('70.2369913820210377911')+total
 assert total<=100 and aggregate<=250 and phases['gen']['n']==60
 data=dict(prior=sha(prior),source=sha(file),phases=phases,verified=len(ids),heldBefore=str(held),priorWithin250='70.2369913820210377911',
  includedHolds=['0.2592986693929632','0.2888796105363168'],newExposure=str(total),aggregate=str(aggregate),availableWithin250=str(250-aggregate),
- singleWrites=len(receipts),retries=0,unresolvedNew=0,metadata=notes,rows=receipts)
+ missingBodies=sum(bool(r.get("missingBody")) for r in receipts),singleWrites=len(receipts),retries=0,unresolvedNew=0,metadata=notes,rows=receipts)
 with (root/'ledger.json').open('x') as out:json.dump(data,out,indent=2)
 print(total,aggregate)
