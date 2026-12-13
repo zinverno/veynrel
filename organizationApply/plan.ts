@@ -344,7 +344,7 @@ export async function buildPlan(
         ...(source !== dst ? ["rename" as const] : []),
         ...(after !== content ? ["format" as const] : []),
       ];
-  if (dependencies) for (const _ of dependencies) steps.push("links");
+  if (dependencies) steps.push(...dependencies.map(() => "links" as const));
   return {
     ...(dependencies ? { dependencies } : {}),
     version: 1,

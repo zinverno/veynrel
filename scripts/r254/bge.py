@@ -40,5 +40,5 @@ class Local(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 src=Path('scripts/r25c/ret-native.py').read_text()
-try:exec(src[src.index('server=HTTPServer'):].replace('paraphrase-multilingual-MiniLM-L12-v2','bge-m3').replace('r25c/ret-native.mjs','r254/bge.mjs').replace('exec(driver.replace(hook,extra+hook))','exec(driver.replace(hook,extra+hook).replace(",200))",",3000))"))'))
+try:exec(src[src.index('server=HTTPServer'):].replace('paraphrase-multilingual-MiniLM-L12-v2','bge-m3').replace('r25c/ret-native.mjs','r254/bge.mjs').replace('exec(driver.replace(hook,extra+hook))','exec(driver.replace(hook,extra+hook).replace(",200))",",900))"))'))
 finally:proc.terminate();proc.wait(timeout=12)

@@ -113,6 +113,11 @@ export async function validateDependencies(p: Plan) {
   for (const d of deps) {
     insist(
       validPath(d.path) &&
+        Number.isSafeInteger(d.identity) &&
+        Number.isFinite(d.created) &&
+        Number.isFinite(d.modified) &&
+        typeof d.before === "string" &&
+        typeof d.after === "string" &&
         !used.has(atomKey(d.path)) &&
         Array.isArray(d.edits) &&
         d.edits.length > 0 &&
@@ -214,11 +219,13 @@ function scan(
         out.add(actual.path);
         continue;
       }
+      const short = !raw.includes("/");
+      const stableShort = short && stem(current) === stem(other);
+      const resolving = !waiting || stableShort;
       insist(
         pointsAt(f.path, raw, waiting ? other : current) &&
-          (raw.includes("/") ||
-            (waiting ? !counts.has(stem(raw)) : counts.get(stem(raw)) === 1)) &&
-          (waiting ? !actual : actual === active),
+          (!short || (counts.get(stem(raw)) ?? 0) === (resolving ? 1 : 0)) &&
+          (resolving ? actual === active : !actual),
         "links",
       );
       fragment(app, active, l.link);
@@ -258,7 +265,12 @@ function scan(
           insist(
             edits &&
               (resolved
-                ? path === current && edits.length === n
+                ? path === current &&
+                  (pending.has(from)
+                    ? edits.filter(
+                        (e) => !parseLinktext(e.link).path.includes("/"),
+                      ).length
+                    : edits.length) === n
                 : pending.has(from) &&
                   edits.filter(
                     (e) => stem(parseLinktext(e.link).path) === stem(path),
@@ -344,6 +356,7 @@ export async function revisions(
       "undo-conflict",
     );
     const identity = atomIdentity(n.file);
+    insist(n.file.stat.ctime === d.created, "stale");
     if (!moved)
       insist(
         identity === d.identity &&
@@ -401,7 +414,7 @@ export async function moveLinked(
   p: Plan,
   undo: boolean,
   dirty: ReadonlySet<string>,
-  gate: (completed?:boolean) => void,
+  gate: (completed?: boolean) => void,
   checkPaths: () => Promise<void>,
   expected?: Revision[],
 ) {
@@ -486,7 +499,12 @@ export async function moveLinked(
     });
     gate(true);
     const check = await saved(app, r.path);
-    insist(check.file === n.file && check.content === after, "recovery");
+    insist(
+      check.file === n.file &&
+        check.content === after &&
+        check.file.stat.ctime === d.created,
+      "recovery",
+    );
     r.modified = check.modified;
     r.changed = !undo;
     await settled(false);
@@ -500,4 +518,8 @@ export async function moveLinked(
     );
   guard();
   verifyGraph(app, p, moved, rows, dirty);
+  return rows.map((r, i) => ({
+    created: p.dependencies![i].created,
+    modified: r.modified,
+  }));
 }

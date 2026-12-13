@@ -312,15 +312,20 @@ export class OrganizationApply {
       let allBefore = true,
         allAfter = true,
         known = true;
-      for (const d of p.dependencies ?? []) {
+      for (const [i, d] of (p.dependencies ?? []).entries()) {
         const n = await this.contentAt(d.path);
         row.observed.push({
           path: d.path,
           hash: n ? await checksum(n.content) : null,
         });
+        const receipt = applied?.linked?.[i];
+        const stamp =
+          !receipt ||
+          (n?.modified === receipt.modified &&
+            n.file.stat.ctime === receipt.created);
         allBefore &&= n?.content === d.before;
-        allAfter &&= n?.content === d.after;
-        known &&= n?.content === d.before || n?.content === d.after;
+        allAfter &&= n?.content === d.after && stamp;
+        known &&= n?.content === d.before || (n?.content === d.after && stamp);
       }
       const before =
         p.action === "create"
@@ -531,14 +536,23 @@ export class OrganizationApply {
         "collision",
       );
     guard();
+    let linked;
     if (p.dependencies) {
-      let writes=0;
-      await moveLinked(this.app,p,undo,this.dirty, (completed=false)=>{
-        this.alive(current);
-        const now=this.registry().generation;
-        if(completed && now===generation+writes+1)writes++;
-        insist(generation+writes===now,"stale");
-      },()=>this.pathsNow(p),expected);
+      let writes = 0;
+      linked = await moveLinked(
+        this.app,
+        p,
+        undo,
+        this.dirty,
+        (completed = false) => {
+          this.alive(current);
+          const now = this.registry().generation;
+          if (completed && now === generation + writes + 1) writes++;
+          insist(generation + writes === now, "stale");
+        },
+        () => this.pathsNow(p),
+        expected,
+      );
     } else {
       const targets = linkProof(this.app, src, dst || src, p.after, this.dirty);
       insist(JSON.stringify(targets) === JSON.stringify(p.links), "links");
@@ -586,7 +600,7 @@ export class OrganizationApply {
       "recovery",
     );
     return result
-      ? { ...result, created: result.file.stat.ctime }
+      ? { ...result, created: result.file.stat.ctime, linked }
       : { modified: Date.now(), bytes: 0, created: 0, content: "" };
   }
   async apply(

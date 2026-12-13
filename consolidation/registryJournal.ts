@@ -12,7 +12,8 @@ export interface RegistryRecord {
   plan: RegistryPlan; hashes: { before: string; after: string };
 }
 export type RegistryMark = "applied" | "undo_intent" | "undone";
-export interface RegistryReceipt { created?:number; state: RegistryMark; modified: number; bytes: number; hash: string }
+export type LinkWrite = {created:number;modified:number};
+export interface RegistryReceipt { linked?: LinkWrite[]; created?:number; state: RegistryMark; modified: number; bytes: number; hash: string }
 export interface PlanEntry<R> {
   id: string; record?: R; damaged: boolean; scope: "none" | "local" | "global";
   receipts: RegistryReceipt[]; issues: string[];
@@ -41,7 +42,7 @@ export async function registryRecord(plan: RegistryPlan): Promise<RegistryRecord
 type Adapter = Pick<DataAdapter, "exists" | "stat" | "mkdir" | "write" | "read" | "list" | "copy">;
 const uuid = "[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}";
 /** Append-only evidence in its own directory. No repair, deletion or startup writes. */
-export class VerifiedPlanJournal<R extends {id: string; operation: string; plan: {source: {content:string}; after:string}; hashes:{before:string;after:string}}> {
+export class VerifiedPlanJournal<R extends {id: string; operation: string; plan: {source: {content:string}; after:string; dependencies?:readonly unknown[]}; hashes:{before:string;after:string}}> {
   readonly root: string;
   constructor(private readonly adapter: Adapter, configDir: string, pluginId: string, family: "registry" | "organization", private readonly validate: (v:unknown,id:string)=>Promise<R>) {
     requireSafe(isVaultPath(configDir) && isIdentifier(pluginId) && isVaultPath(pluginId), "storage");
@@ -65,10 +66,12 @@ export class VerifiedPlanJournal<R extends {id: string; operation: string; plan:
     await this.adapter.copy(`${dir}/record.json`, `${dir}/backup.json`); requireSafe(await this.read(`${dir}/backup.json`) === raw, "storage");
     requireSafe(await this.read(`${dir}/record.json`) === raw, "storage");
   }
-  async mark(r: R, state: RegistryMark, note: Pick<SavedNote,"modified"|"bytes"|"content"> & {created?:number}): Promise<void> {
+  async mark(r: R, state: RegistryMark, note: Pick<SavedNote,"modified"|"bytes"|"content"> & {created?:number;linked?:LinkWrite[]}): Promise<void> {
+    const linked = state==="applied" && r.operation==="organize_material" && r.plan.dependencies;
+    if(linked)requireSafe(note.linked?.length===linked.length,"storage");
     const attempt = crypto.randomUUID(), path = `${this.dir(r.id)}/mark-${attempt}.json`;
     const raw = JSON.stringify({ version: 1, operation: r.operation, id: r.id, attempt, state, recordHash: await checksum(JSON.stringify(r)),
-      ...(r.operation==="organize_material"?{created:note.created}:{}),modified: note.modified, bytes: note.bytes, hash: await checksum(note.content) });
+      ...(linked?{linked:note.linked}:{}),...(r.operation==="organize_material"?{created:note.created}:{}),modified: note.modified, bytes: note.bytes, hash: await checksum(note.content) });
     requireSafe(!await this.adapter.exists(path), "storage"); await this.adapter.write(path, raw); requireSafe(await this.read(path) === raw, "storage");
   }
   async entries(): Promise<PlanEntry<R>[]> {
@@ -98,12 +101,15 @@ export class VerifiedPlanJournal<R extends {id: string; operation: string; plan:
           if (!match || file !== `${dir}/mark-${match[1]}.json`) { row.scope = "global"; row.issues.push("structure"); continue; }
           try {
             const m: unknown = JSON.parse(await this.read(file)), r = row.record;
-            requireSafe(r && isRecord(m) && hasOnlyKeys(m, ["version", "operation", "id", "attempt", "state", "recordHash", "modified", "bytes", "hash", ...(r.operation==="organize_material"?["created"]:[])]) &&
+            const linked = r?.operation==="organize_material" && r.plan.dependencies && isRecord(m) && m.state==="applied" ? r.plan.dependencies.length : 0;
+            requireSafe(r && isRecord(m) && hasOnlyKeys(m, [...(linked?["linked"]:[]),"version", "operation", "id", "attempt", "state", "recordHash", "modified", "bytes", "hash", ...(r.operation==="organize_material"?["created"]:[])]) &&
               m.version === 1 && m.operation === r.operation && m.id === id && m.attempt === match[1] &&
               ["applied", "undo_intent", "undone"].includes(m.state as string) && m.recordHash === await checksum(JSON.stringify(r)) &&
               (r.operation!=="organize_material"||isTimestamp(m.created)) && isTimestamp(m.modified) && m.bytes === bytes(m.state === "undone" ? r.plan.source.content : r.plan.after) &&
               m.hash === (m.state === "undone" ? r.hashes.before : r.hashes.after), "storage");
-            row.receipts.push({ ...(typeof m.created==="number"?{created:m.created}:{}),state: m.state as RegistryMark, modified: m.modified, bytes: m.bytes, hash: m.hash });
+            if(linked) requireSafe(Array.isArray(m.linked) && m.linked.length===linked &&
+              m.linked.every(d=>isRecord(d) && hasOnlyKeys(d,["created","modified"]) && isTimestamp(d.created) && isTimestamp(d.modified)), "storage");
+            row.receipts.push({ ...(linked?{linked:m.linked as LinkWrite[]}:{}), ...(typeof m.created==="number"?{created:m.created}:{}),state: m.state as RegistryMark, modified: m.modified, bytes: m.bytes, hash: m.hash });
           } catch { row.issues.push(file.slice(dir.length + 1)); }
         }
       } catch { row.scope = "global"; row.issues.push("structure"); }

@@ -524,6 +524,48 @@ describe("Explicit inbound move plan", () => {
     expect(f.contents.get("First.md")).toBe("Note [[Source]]!");
     expect(f.vault.process).toHaveBeenCalledTimes(3);
   });
+  it("refuses a rewritten dependency even when a later save restored the same bytes", async () => {
+    const f = await linked();
+    await f.apply(await f.prepare());
+    const [row] = await f.service.history();
+    await f.vault.process(f.files.get("First.md")!, (s) => s);
+    await expect(f.attach().undoReview(row.id, () => true)).rejects.toThrow(
+      "undo-conflict",
+    );
+    expect(f.contents.get(f.target)).toBe(f.original);
+  });
+  it("keeps the inverse recoverable when restoring a prefix is interrupted", async () => {
+    const f = await linked();
+    await f.apply(await f.prepare());
+    const [row] = await f.service.history();
+    const inverse = await f.service.undoReview(row.id, () => true);
+    f.vault.process
+      .mockImplementationOnce(f.vault.process.getMockImplementation()!)
+      .mockRejectedValueOnce(Error("offline"));
+    await expect(f.service.undo(inverse)).rejects.toThrow("offline");
+    const fresh = f.attach(),
+      [recovered] = await fresh.history();
+    expect(recovered).toMatchObject({
+      state: "mixed",
+      undo: true,
+      pending: true,
+    });
+    const next = await fresh.undoReview(row.id, () => true);
+    expect(next.restore).toEqual(["Second.md"]);
+    await fresh.undo(next);
+    expect(f.contents.get(f.source)).toBe(f.original);
+  });
+  it("rejects forged replacement text even with recomputed hashes", async () => {
+    const f = await linked();
+    await f.apply(await f.prepare());
+    const [row] = await f.service.history(),
+      r = structuredClone(row.record!);
+    const d = r.plan.dependencies![0];
+    d.after += " unplanned";
+    d.afterHash = await checksum(d.after);
+    r.id = await checksum(JSON.stringify({ ...r, id: "" }));
+    await expect(validateRecord(r, r.id)).rejects.toThrow("storage");
+  });
   it("never overwrites a late edit during an inverse or a new incoming link", async () => {
     const f = await linked();
     await f.apply(await f.prepare());
