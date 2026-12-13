@@ -72,3 +72,17 @@ test("numerical evidence vetoes an impossible vote without inferring the goal",(
   expect(()=>check("C","1,000 m","1 km")).toThrow();
   expect(()=>check("D","12 kg","12 m")).toThrow();
 });
+
+test("unit equality is exact across decimal scales, locale forms and written simple fractions",async()=>{
+  const {contradictsQuantities:veto}=await import("./pairEvidence");
+  for(const [a,b] of [["six millimetres","0.6 cm"],["три килограмма","3000 g"],["half a metre","500 mm"],["0.25 kg","четверть килограмма"],["0,005 seconds","5 мс"],["-0 m","0 mm"]]){
+    expect(veto("D",a,b)).toBe(false);
+    expect(veto("C",a,b)).toBe(true);
+    expect(veto("C",b,a)).toBe(true);
+  }
+  expect(veto("D","Ten centimetres.","1 metre.")).toBe(true);
+  expect(veto("D","Половина килограмма.","400 grams.")).toBe(true);
+  expect(veto("D","0.00013 km","13 mm")).toBe(true);
+  expect(veto("C","1 widget","one widget")).toBe(false);
+  expect(veto("C","The delay was 2 s","2 s")).toBe(false);
+});

@@ -7,7 +7,7 @@ base=Path(os.environ['BASE'])
 dest=base/'secure'
 root=Path('research/r254')
 phase,=sys.argv[1:]
-count,cap={'gen':(84,72),'dev':(120,65),'glm':(24,36),'kimi':(24,30),'audit':(120,70),'org':(40,28)}[phase]
+count,cap={'gen':(84,72),'dev':(120,65),'schema':(120,60),'glm':(24,36),'kimi':(24,30),'audit':(120,70),'org':(40,28)}[phase]
 model,tag={'kimi':('moonshotai/kimi-k2.6','digitalocean'),'glm':('z-ai/glm-5.4','primeintellect')}.get(phase,('deepseek/deepseek-v4-pro-0813','baidu'))
 e,=[x for x in json.load(open(root/'catalog.json'))[model] if x['tag']==tag]
 p=D(e['pricing']['prompt']);q=D(e['pricing']['completion'])

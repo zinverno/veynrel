@@ -1,0 +1,12 @@
+{
+  "n": 24,
+  "model": "z-ai/glm-5.4",
+  "provider": "PrimeIntellect",
+  "country": "us",
+  "promptRate": "0.000129158172",
+  "completionRate": "0.00043052724",
+  "maxInput": 2238,
+  "maxOutput": 256,
+  "upper": "11.23869833658000",
+  "sha": "288b707756e89faf8bfd90c1f301e51a1da53d14fa10aaddb49bfb0a7fd53cd3"
+}

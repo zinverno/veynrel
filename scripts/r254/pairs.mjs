@@ -1,14 +1,16 @@
 import fs from 'node:fs';
+import {readNamed} from "./named.mjs";
 import assert from 'node:assert/strict';
 import {api,card,write,sha} from '../r25/api.mjs';
 const [phase,mode]=process.argv.slice(2);
-assert(['dev','glm','audit'].includes(phase));
+assert(['dev','glm','schema','audit'].includes(phase));
 const root='research/r254/',dir=process.env.BASE+'/';
 const read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
 const dev=phase!=='audit',panel=dev?'research/r253/panel/':dir+'inputs/';
 const cards=new Map(json(panel+'rec-cards.json').map(c=>[c.id,c]));
 let pairs=json(panel+'rec-pairs.json');
-const prompt=read('scripts/r254/contract.txt').trim();
+const named=['schema','audit'].includes(phase);
+const prompt=read('scripts/r254/'+(named?'schema':'contract')+'.txt').trim();
 if(!dev)assert.equal(prompt,api.advicePrompt);
 const gold=dev?json(panel+'rec-gold.json'):[];
 const labels=new Map(gold.map(r=>[r.id,r.label]));
@@ -41,10 +43,11 @@ if(mode==='plan'){
 }else{
  assert.equal(sha(read(file)),json(plan).sha);
  assert.deepEqual(json(file),queue);
+ const validate=phase==='schema'?readNamed:dev?(await import(dir+'pre-schema.mjs')).readAdvice:api.readAdvice;
  const out=queue.map(({id,messages},i)=>{
    const {content,usable}=json(dir+'secure/'+phase+'-'+(i+1)+'.out');
    let label='invalid';
-   if(usable)try{label=api.readAdvice(content,messages[1].content).kind}catch{/* refusal */}
+   if(usable)try{label=validate(content,messages[1].content).kind}catch{/* refusal */}
    return {id,label,sha:sha(content)};
  });
  const result={out};
@@ -53,7 +56,7 @@ if(mode==='plan'){
    result.prior=summarize(prior.filter(r=>phase!=='glm'||selected(r)));
    result.candidate=summarize(out);
    result.common=summarize(out.filter(selected));
-   result.pass=phase==='dev'&&result.candidate.every(x=>x.n===30&&x.tp/x.n>=.85&&x.tp/(x.tp+x.fp)>=.95);
+   result.pass=phase!=='glm'&&result.candidate.every(x=>x.n===30&&x.tp/x.n>=.85&&x.tp/(x.tp+x.fp)>=.95);
    console.log(result.prior,result.candidate,result.common,result.pass);
  }
  write(root+phase+'-outputs.json',result);

@@ -162,26 +162,61 @@ export function support(a:Goal,b:Goal) {
 }
 
 const quantity=/^([+-]?\d+(?:[.,]\d+)?)\s*([\p{L}%°]+(?:\/[\p{L}]+)?)?$/u;
-// A veto for fully numeric cloud votes only. Decimal shifts preserve every digit.
-// Unit symbols are case-sensitive. Ambiguous separators and unknown scales abstain.
-const metric = new Map<string,[string,number]>([
-  ["mm",["length",0]],["мм",["length",0]],["cm",["length",1]],["см",["length",1]],
-  ["m",["length",3]],["м",["length",3]],["km",["length",6]],["км",["length",6]],
-  ["ms",["time",0]],["мс",["time",0]],["s",["time",3]],["с",["time",3]],
-]);
-export function contradictsQuantities(label:string,a:string,b:string) {
-  const x=quantity.exec(clean(a)),y=quantity.exec(clean(b));
-  if(!x||!y||!x[2]||!y[2])return false;
-  const u=metric.get(x[2]),v=metric.get(y[2]);
-  if(!u||!v)return x[2]!==y[2] || (label==="C" && x[1]===y[1]);
-  if(u[0]!==v[0] || [x,y].some(m=>/^[+-]?[1-9]\d{0,2},\d{3}$/u.test(m[1])))return true;
-  function decimal(value:string,power:number) {
-    const [whole,fraction=""]=value.replace(/^[+-]/u,"").split(/[.,]/u);
-    const digits=(whole+fraction).replace(/^0+/u,"");
-    if(!digits)return "0";
-    return (value.startsWith("-")?"-":"")+digits.replace(/0+$/u,"")+"e"+(digits.length+power-fraction.length);
+// These comparisons only veto inconsistent votes. Never infer a common goal from a number.
+const measures: [string,number,string,string,string][] = [
+  ["length",0,"millimeter","mm","мм"],["length",1,"centimeter","cm","см"],
+  ["length",3,"meter","m","м"],["length",6,"kilometer","km","км"],
+  ["mass",0,"gram","g","г"],["mass",3,"kilogram","kg","кг"],
+  ["time",0,"millisecond","ms","мс"],["time",3,"second","s","с"],
+];
+const symbols = new Map<string,[string,number]>();
+for(const [kind,power,,en,ru] of measures) {
+  symbols.set(en,[kind,power]);
+  symbols.set(ru,[kind,power]);
+}
+let names: Map<string,[string,number]>|undefined;
+function scale(unit:string) {
+  if(symbols.has(unit))return symbols.get(unit);
+  if(!names) {
+    names=new Map();
+    for(const [kind,power,unit] of measures)for(const locale of ["en","en-GB","ru"]) {
+      // Obtain inflections from the host locale data. Symbols remain case-sensitive.
+      try {
+        const format=new Intl.NumberFormat(locale,{style:"unit",unit,unitDisplay:"long"});
+        for(const n of [1,2,5]) {
+          const label=format.formatToParts(n).find(p=>p.type==="unit");
+          if(label)names.set(label.value,[kind,power]);
+        }
+      } catch { /* Runtime without unit data retains explicit symbols. */ }
+    }
   }
-  return (label==="D")!==(decimal(x[1],u[1])===decimal(y[1],v[1]));
+  return names.get(lower(unit));
+}
+const simpleNumbers=new Map<string,string>([["half","0.5"],["половина","0.5"],["quarter","0.25"],["четверть","0.25"],["одна","1"],["две","2"]]);
+for(const list of ["zero one two three four five six seven eight nine ten","ноль один два три четыре пять шесть семь восемь девять десять"])
+  list.split(" ").forEach((word,n)=>simpleNumbers.set(word,String(n)));
+function measured(s:string) {
+  const value=clean(s).replace(/\.$/u,"");
+  const x=quantity.exec(value);
+  if(x?.[2])return {number:x[1],unit:x[2]};
+  const words=value.split(" ");
+  const number=simpleNumbers.get(lower(words[0])),unit=words[words.length-1];
+  if(number&&scale(unit)&&(words.length===2||(words.length===3&&words[1]==="a"&&["0.5","0.25"].includes(number))))return {number,unit};
+}
+// Compare decimal shifts as strings to preserve every significant digit.
+function decimal(value:string,power:number) {
+  const [whole,fraction=""]=value.replace(/^[+-]/u,"").split(/[.,]/u);
+  const digits=(whole+fraction).replace(/^0+/u,"");
+  if(!digits)return "0";
+  return (value.startsWith("-")?"-":"")+digits.replace(/0+$/u,"")+"e"+(digits.length+power-fraction.length);
+}
+export function contradictsQuantities(label:string,a:string,b:string) {
+  const x=measured(a),y=measured(b);
+  if(!x||!y)return false;
+  const u=scale(x.unit),v=scale(y.unit);
+  if(!u||!v)return x.unit!==y.unit || (label==="C" && x.number===y.number);
+  if(u[0]!==v[0] || [x,y].some(m=>/^[+-]?[1-9]\d{0,2},\d{3}$/u.test(m.number)))return true;
+  return (label==="D")!==(decimal(x.number,u[1])===decimal(y.number,v[1]));
 }
 const units=new Map<string,number>([["ms",1],["s",1000],["с",1000],["second",1000],["minute",60000],["hour",3600000]]);
 const numeric=(s:string)=>{
