@@ -1,4 +1,4 @@
-import { advicePrompt, checkedPairVote } from "./recall/pairAdvice";
+import { advicePrompt, checkedPairVote, type PairInput } from "./recall/pairAdvice";
 import { cloudConnection, PairBilling } from "./recallPairCloud";
 import { openRecallPortability } from "./recallPortabilityModal";
 import { editRecallInsertion, reviewRecallInsertion } from "./recallInsertPreview";
@@ -170,7 +170,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
         }
         const raw=await classify!(settings,pairInstruction,material,signal);
         await verify(signal);
-        return checkedPairVote(raw,JSON.parse(material));
+        return checkedPairVote(raw,JSON.parse(material) as PairInput[]);
       },
     };
   }
