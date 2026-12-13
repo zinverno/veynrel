@@ -1,0 +1,218 @@
+[
+  {
+    "id": "6bf7af841fb55d6d",
+    "path": "Inbox/Late pears.md",
+    "status": "resolved",
+    "folder": "Botany",
+    "fields": {
+      "typeId": "botany",
+      "title": "pear-fruiting-wood-notes",
+      "projectId": null
+    }
+  },
+  {
+    "id": "c4ba2b4d44a09b73",
+    "path": "Inbox/Next semester.md",
+    "status": "resolved",
+    "folder": "Design",
+    "fields": {
+      "typeId": "design",
+      "title": "enrollment-button-visibility-fix",
+      "projectId": null
+    }
+  },
+  {
+    "id": "e4bc6279461d4ac8",
+    "path": "Inbox/На время ремонта.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "most-perekryt-obezdnaya",
+      "projectId": null
+    }
+  },
+  {
+    "id": "c8ae334e56caa652",
+    "path": "Inbox/Low water.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "grain-shipment-sailings",
+      "projectId": null
+    }
+  },
+  {
+    "id": "23305dac6adda929",
+    "path": "Inbox/До завтрака.md",
+    "status": "resolved",
+    "folder": "Botany",
+    "fields": {
+      "typeId": "botany",
+      "title": "rhododendron-leaf-rolling",
+      "projectId": null
+    }
+  },
+  {
+    "id": "c618107c789d71e2",
+    "path": "Inbox/At the pressing shed.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "harvest-song-pickup-count",
+      "projectId": null
+    }
+  },
+  {
+    "id": "e383d4cdcbacbe1e",
+    "path": "Inbox/After tea.md",
+    "status": "ambiguous"
+  },
+  {
+    "id": "ef1ee7ab2ac6c7f2",
+    "path": "Inbox/Вторая партия.md",
+    "status": "unclassified"
+  },
+  {
+    "id": "4c88dd32bf037ecd",
+    "path": "Inbox/Пока все спят.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "bass-note-shortening-note",
+      "projectId": null
+    }
+  },
+  {
+    "id": "51b46f38fb70f504",
+    "path": "Inbox/The long way round.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "coach-dropoff-pickup-note",
+      "projectId": null
+    }
+  },
+  {
+    "id": "fa6b62880a7cac8a",
+    "path": "Inbox/A closer look.md",
+    "status": "invalid"
+  },
+  {
+    "id": "fe18ccc64bf9b2a2",
+    "path": "Inbox/Среди банок.md",
+    "status": "invalid"
+  },
+  {
+    "id": "cb945ec866ae0698",
+    "path": "Inbox/Чужая тень.md",
+    "status": "resolved",
+    "folder": "Design",
+    "fields": {
+      "typeId": "design",
+      "title": "vitrina-podpis-vyravnivanie",
+      "projectId": null
+    }
+  },
+  {
+    "id": "f65fb4d52aefc9af",
+    "path": "Inbox/Room for twelve.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "second-pickup-library",
+      "projectId": null
+    }
+  },
+  {
+    "id": "2514d9baca86c82e",
+    "path": "Inbox/Маленькие ладони.md",
+    "status": "unclassified"
+  },
+  {
+    "id": "a4d4cc8c2c153ae5",
+    "path": "Inbox/Cold hands.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "piano-study-practice-notes",
+      "projectId": null
+    }
+  },
+  {
+    "id": "b03f57b4d294b55e",
+    "path": "Inbox/Пустой рейс.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "barge-canal-cargo",
+      "projectId": null
+    }
+  },
+  {
+    "id": "9684784c6a78161e",
+    "path": "Inbox/South wall.md",
+    "status": "resolved",
+    "folder": "Botany",
+    "fields": {
+      "typeId": "botany",
+      "title": "crocus-observation-south-wall",
+      "projectId": null
+    }
+  },
+  {
+    "id": "7c14a7dce5ec1954",
+    "path": "Inbox/A cooler way across.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "shaded-bike-route-commute",
+      "projectId": null
+    }
+  },
+  {
+    "id": "8c6e03a382809b6a",
+    "path": "Inbox/Письмо из детства.md",
+    "status": "unclassified"
+  },
+  {
+    "id": "33718b5b3f939c2e",
+    "path": "Inbox/Rust and cream.md",
+    "status": "resolved",
+    "folder": "Design",
+    "fields": {
+      "typeId": "design",
+      "title": "autumn-menu-color-sample",
+      "projectId": null
+    }
+  },
+  {
+    "id": "e09562ad8061260f",
+    "path": "Inbox/Без мыши.md",
+    "status": "resolved",
+    "folder": "Design",
+    "fields": {
+      "typeId": "design",
+      "title": "focus-ring-gray-buttons",
+      "projectId": null
+    }
+  },
+  {
+    "id": "b948b7a3afdd8a45",
+    "path": "Inbox/Полдень во дворе.md",
+    "status": "unclassified"
+  },
+  {
+    "id": "45dcccc2c0e7b418",
+    "path": "Inbox/Длинная пружина.md",
+    "status": "unclassified"
+  }
+]

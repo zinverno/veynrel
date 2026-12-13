@@ -23,7 +23,7 @@ f=out['fault']
 assert f['fullPreview'] and f['pathsChecked'] and f['restored'] and f['stopped']=='interrupted' and f['stale']=='stale'
 assert f['ambiguous']['error'] and f['fragment']['error']
 logs(base/'verified')
-out['desktop']={'ux':record('ux-driver','actionsToGrade','unchanged','undoClicks'),'moc':record('moc-driver','checks')}
+out['desktop']={'ux':record('ux-driver','actionsToGrade','unchanged','undoClicks'),'moc':record('moc2-driver','checks')}
 raw=json.dumps(out,ensure_ascii=False,indent=2)
 assert not any(k in raw for k in ('/home/','Bearer ','"input":','sk-or-'))
 with (root/'operations.json').open('x') as stream:stream.write(raw+'\n')

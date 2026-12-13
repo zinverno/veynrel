@@ -13,7 +13,7 @@ def report(name):
     assert control['processGroupClean'] and control['cdpClosed']
     return control['exitCode'],sha(path),json.loads(path.read_bytes())
 exits={r[1]:int(r[3]) for line in (logs/'verification.log').read_text().splitlines() if (r:=line.split())[2]=='exit'}
-assert {k:v for k,v in exits.items() if v}=={'full':1,'full-lint':1}
+assert {k:v for k,v in exits.items() if v}=={'full':1,'full-lint':1,'moc':1}
 proof={}
 for name,expected in [('full2',['250 passed (250)','5978 passed (5978)']),('lint2',['0 errors, 6 warnings']),('recall-mut',['11/11 Recall mutations killed']),('org-mut',['5/5 organization mutations killed']),('proposals-mut',['5/5 Stage 11 mutations killed']),('lab',['Ran 11 tests','OK']),('isolation',['pass 2','fail 0'])]:
     log=logs/(name+'.log')
@@ -37,6 +37,8 @@ assert 'Test timed out in 5000ms' in first and 'rolls back triggerMode' in first
 early['full']=dict(exit=1,cause='triggerMode rollback timed out at 5000 ms',log=sha(logs/'full.log'))
 assert 'no-unsafe-argument' in (logs/'full-lint.log').read_text()
 early['full-lint']=dict(exit=1,cause='Untyped JSON.parse of internally produced card pair',log=sha(logs/'full-lint.log'))
+early['moc']=dict(exit=1,cause='Openbox could not start before Obsidian, no application session',log=sha(logs/'moc-driver.log'))
+assert exits['moc2']==0
 assert '1 passed (1)' in (logs/'trigger.log').read_text()
 for check in ['typecheck','build','guard-green','trigger']:
     proof[check]=dict(sha256=sha(logs/(check+'.log')))

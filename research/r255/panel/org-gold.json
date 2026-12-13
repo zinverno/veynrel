@@ -1,0 +1,578 @@
+[
+  {
+    "id": "f65fb4d52aefc9af",
+    "target": "Transport",
+    "topic": "2a0506d0d0a80717",
+    "why": "Group and equipment transfer planning."
+  },
+  {
+    "id": "378944f38d325998",
+    "target": "Botany",
+    "topic": "18a69994b6593a28",
+    "why": "Сезонное изменение окраски листвы."
+  },
+  {
+    "id": "b8c587309d57d61c",
+    "target": "Botany",
+    "topic": "d79ca7f9f6e869c7",
+    "why": "Наблюдение за развитием корней черенков."
+  },
+  {
+    "id": "e383d4cdcbacbe1e",
+    "target": "Design",
+    "topic": "d79ca7f9f6e869c7",
+    "why": "Shape and comfort of a mug handle."
+  },
+  {
+    "id": "8e8c26698b85404c",
+    "target": "Music",
+    "topic": "47cc2f9fa200bdf4",
+    "why": "Balancing voices in a chamber performance."
+  },
+  {
+    "id": "a4d4cc8c2c153ae5",
+    "target": "Music",
+    "topic": "28fde9eff41a2beb",
+    "why": "Piano warmup and technique."
+  },
+  {
+    "id": "45dcccc2c0e7b418",
+    "target": null,
+    "topic": "6c319bdf22864963",
+    "why": "Измерение механических колебаний."
+  },
+  {
+    "id": "72c4c8431d78d1e3",
+    "target": "Transport",
+    "topic": "99083d28b6b57cc5",
+    "why": "Rules for passenger and baggage carriage."
+  },
+  {
+    "id": "f101699d4518d517",
+    "target": "Transport",
+    "topic": "18a69994b6593a28",
+    "why": "Влияние светофорного цикла на дорожное движение."
+  },
+  {
+    "id": "13ceeabb9e9d6ffa",
+    "target": "Botany",
+    "topic": "5ae64d8b95034f4c",
+    "why": "Сравнение реакции трав на засуху."
+  },
+  {
+    "id": "fe18ccc64bf9b2a2",
+    "target": "Design",
+    "topic": "7db1b0e522b63dfe",
+    "why": "Макет и читаемость упаковки."
+  },
+  {
+    "id": "33718b5b3f939c2e",
+    "target": "Design",
+    "topic": "18a69994b6593a28",
+    "why": "Palette and legibility of a printed menu."
+  },
+  {
+    "id": "a4458bcd07dbc0b9",
+    "target": "Botany",
+    "topic": "aae2976d288d89a2",
+    "why": "Timing and duration of flowering."
+  },
+  {
+    "id": "2514d9baca86c82e",
+    "target": "Design",
+    "topic": "2a0506d0d0a80717",
+    "why": "Проверка формы ручного инструмента."
+  },
+  {
+    "id": "8322093e9df2fa1c",
+    "target": "Botany",
+    "topic": "c5b18ef23ba26a1a",
+    "why": "Сопоставление всхожести семян."
+  },
+  {
+    "id": "cb945ec866ae0698",
+    "target": "Design",
+    "topic": "db35129f83792f21",
+    "why": "Расположение текста на экспозиционной панели."
+  },
+  {
+    "id": "b948b7a3afdd8a45",
+    "target": null,
+    "topic": "5e45a1304fdd3008",
+    "why": "Измерение движения солнечной тени."
+  },
+  {
+    "id": "4dc04a55a9560eb6",
+    "target": null,
+    "topic": "07ec779f17ec4bfa",
+    "why": "Организация доступного общения в группе."
+  },
+  {
+    "id": "3447aa5ebd60721b",
+    "target": null,
+    "topic": "128d23d526941b30",
+    "why": "Приёмы ведения интервью."
+  },
+  {
+    "id": "763e51d34478f856",
+    "target": "Music",
+    "topic": "0f3b2e9fb1df5012",
+    "why": "Rhythmic treatment of instrumental parts."
+  },
+  {
+    "id": "de3791f52567876f",
+    "target": null,
+    "topic": "9936519509b57807",
+    "why": "Определение животного по следам."
+  },
+  {
+    "id": "34c6f708accc63d1",
+    "target": "Music",
+    "topic": "6c319bdf22864963",
+    "why": "Melodic sequence over a pedal tone."
+  },
+  {
+    "id": "e10d55a9585118c0",
+    "target": "Music",
+    "topic": "878e0d600aa16895",
+    "why": "План вступления на выступлении."
+  },
+  {
+    "id": "1c4c8bb29a0df5da",
+    "target": "Music",
+    "topic": "5ae64d8b95034f4c",
+    "why": "Выбор тембра ударных для песни."
+  },
+  {
+    "id": "b22cbbc35f9218b3",
+    "target": "Design",
+    "topic": "28fde9eff41a2beb",
+    "why": "Clock face contrast and spacing."
+  },
+  {
+    "id": "ef1ee7ab2ac6c7f2",
+    "target": null,
+    "topic": "7f72b4f7911ab712",
+    "why": "Кулинарный приём при выпечке."
+  },
+  {
+    "id": "595d48ea1d7213aa",
+    "target": "Botany",
+    "topic": "5e45a1304fdd3008",
+    "why": "Effect of light on internode length."
+  },
+  {
+    "id": "4c88dd32bf037ecd",
+    "target": "Music",
+    "topic": "aae2976d288d89a2",
+    "why": "Работа над ритмом и звучанием куплета."
+  },
+  {
+    "id": "463ed6487f7ca82f",
+    "target": "Music",
+    "topic": "99083d28b6b57cc5",
+    "why": "Имитация в двух хоровых партиях."
+  },
+  {
+    "id": "0c02348e2b241986",
+    "target": "Design",
+    "topic": "da82d7159b02fd12",
+    "why": "Interior layout and furniture proportions."
+  },
+  {
+    "id": "8584807e8209521d",
+    "target": "Transport",
+    "topic": "084e5ea03ed4ee96",
+    "why": "Выбор городского маршрута."
+  },
+  {
+    "id": "44f7d2b35c559c7b",
+    "target": "Music",
+    "topic": "c5b18ef23ba26a1a",
+    "why": "Расшифровка мелодии и метра песни."
+  },
+  {
+    "id": "1945e878c7bcdaef",
+    "target": "Transport",
+    "topic": "7db1b0e522b63dfe",
+    "why": "Scheduling freight deliveries."
+  },
+  {
+    "id": "f36e04d168a356e1",
+    "target": "Botany",
+    "topic": "7db1b0e522b63dfe",
+    "why": "Seed germination and root development."
+  },
+  {
+    "id": "3499c5f25642521a",
+    "target": "Botany",
+    "topic": "6c319bdf22864963",
+    "why": "Arrangement of florets in a composite flower head."
+  },
+  {
+    "id": "2e51eeb41b4c058a",
+    "target": null,
+    "topic": "c5b18ef23ba26a1a",
+    "why": "Poster design and musical composition share the same priority."
+  },
+  {
+    "id": "2a8ceff3f6aea515",
+    "target": "Botany",
+    "topic": "128d23d526941b30",
+    "why": "Explanation of fruit and seed anatomy."
+  },
+  {
+    "id": "45560eae816a35b1",
+    "target": "Design",
+    "topic": "084e5ea03ed4ee96",
+    "why": "Choosing and testing a visual cue."
+  },
+  {
+    "id": "cb55a935e456b9f7",
+    "target": null,
+    "topic": "d79ca7f9f6e869c7",
+    "why": "Material drying and cracking without a visual or functional brief."
+  },
+  {
+    "id": "c8ae334e56caa652",
+    "target": "Transport",
+    "topic": "5ae64d8b95034f4c",
+    "why": "Reduced freight capacity and sailing plan."
+  },
+  {
+    "id": "9684784c6a78161e",
+    "target": "Botany",
+    "topic": "9936519509b57807",
+    "why": "Flowering stages at two exposures."
+  },
+  {
+    "id": "846af717cfa1ed61",
+    "target": null,
+    "topic": "18a69994b6593a28",
+    "why": "Plant observations and lettering work are equally prominent."
+  },
+  {
+    "id": "6fde8a27e5363109",
+    "target": "Music",
+    "topic": "da82d7159b02fd12",
+    "why": "Drum tone adjustment during recording."
+  },
+  {
+    "id": "39cd7404ae7376fa",
+    "target": "Design",
+    "topic": "fc90aee51a4a861e",
+    "why": "Accessible encoding of map categories."
+  },
+  {
+    "id": "9ca2a969d10c6569",
+    "target": "Music",
+    "topic": "db35129f83792f21",
+    "why": "Хоровое исполнение с учётом акустики."
+  },
+  {
+    "id": "b3ffc672fdae9872",
+    "target": "Transport",
+    "topic": "9936519509b57807",
+    "why": "Замена сезонной переправы автобусом."
+  },
+  {
+    "id": "23305dac6adda929",
+    "target": "Botany",
+    "topic": "28fde9eff41a2beb",
+    "why": "Реакция листьев на холод."
+  },
+  {
+    "id": "9855c97e64d6f55c",
+    "target": "Transport",
+    "topic": "47cc2f9fa200bdf4",
+    "why": "Сравнение маршрутов велопоездки."
+  },
+  {
+    "id": "8c6e03a382809b6a",
+    "target": null,
+    "topic": "084e5ea03ed4ee96",
+    "why": "Наблюдение за переключением языков в семье."
+  },
+  {
+    "id": "c0d092c1bac947d9",
+    "target": "Transport",
+    "topic": "cc83b51758952100",
+    "why": "Railway capacity and train scheduling."
+  },
+  {
+    "id": "048b60ec30feedae",
+    "target": "Transport",
+    "topic": "aae2976d288d89a2",
+    "why": "Overnight public transit connection."
+  },
+  {
+    "id": "6c0de273cfe3726b",
+    "target": "Design",
+    "topic": "6c319bdf22864963",
+    "why": "Упрощение графического знака для малых размеров."
+  },
+  {
+    "id": "a1ec96ffa70d5a12",
+    "target": "Design",
+    "topic": "c5b18ef23ba26a1a",
+    "why": "Furniture prototyping under space constraints."
+  },
+  {
+    "id": "8ef086e641438af1",
+    "target": "Music",
+    "topic": "af859d3a013a3729",
+    "why": "Using found pitches in a song arrangement."
+  },
+  {
+    "id": "009d9000b860d474",
+    "target": "Botany",
+    "topic": "07ec779f17ec4bfa",
+    "why": "Distribution and form of plants under foot traffic."
+  },
+  {
+    "id": "51b46f38fb70f504",
+    "target": "Transport",
+    "topic": "db35129f83792f21",
+    "why": "Coach pickup and drop-off logistics."
+  },
+  {
+    "id": "bfa5eecfbdf85cab",
+    "target": null,
+    "topic": "99083d28b6b57cc5",
+    "why": "Mountain weather observation outside the four subjects."
+  },
+  {
+    "id": "e74ff125064f25e3",
+    "target": "Design",
+    "topic": "878e0d600aa16895",
+    "why": "Иерархия текста на плакате."
+  },
+  {
+    "id": "6a35866b1d0c9e20",
+    "target": "Music",
+    "topic": "084e5ea03ed4ee96",
+    "why": "Transposing a melody to suit a singer."
+  },
+  {
+    "id": "076e569b2a82b1e0",
+    "target": "Design",
+    "topic": "0f3b2e9fb1df5012",
+    "why": "Shape coding for directional signage."
+  },
+  {
+    "id": "d399b1df04428dd8",
+    "target": "Botany",
+    "topic": "47cc2f9fa200bdf4",
+    "why": "Сравнение морфологии листьев сеянцев."
+  },
+  {
+    "id": "ab0b7dafab75af99",
+    "target": "Design",
+    "topic": "5e45a1304fdd3008",
+    "why": "Улучшение разборчивости указателя."
+  },
+  {
+    "id": "0e2bc229687e7afa",
+    "target": "Transport",
+    "topic": "7f72b4f7911ab712",
+    "why": "Организация перевозки урожая."
+  },
+  {
+    "id": "6f8d33aa70de1bb4",
+    "target": "Design",
+    "topic": "99083d28b6b57cc5",
+    "why": "Эргономика дверной фурнитуры."
+  },
+  {
+    "id": "66638a9a103b60b4",
+    "target": "Transport",
+    "topic": "07ec779f17ec4bfa",
+    "why": "Finding an accessible public transport connection."
+  },
+  {
+    "id": "88b7a6bfe2b58a5b",
+    "target": "Music",
+    "topic": "cc83b51758952100",
+    "why": "Ритмическая аранжировка на основе звука поезда."
+  },
+  {
+    "id": "6bf7af841fb55d6d",
+    "target": "Botany",
+    "topic": "7f72b4f7911ab712",
+    "why": "Flowering and fruiting on different growth ages."
+  },
+  {
+    "id": "a4cc106457c884df",
+    "target": null,
+    "topic": "fc90aee51a4a861e",
+    "why": "Geographic measurement across map scales."
+  },
+  {
+    "id": "5dfc3429d84a8272",
+    "target": "Music",
+    "topic": "128d23d526941b30",
+    "why": "Revising the harmony and duration of a jingle."
+  },
+  {
+    "id": "d5fec13b517c741c",
+    "target": "Transport",
+    "topic": "878e0d600aa16895",
+    "why": "Temporary tram and shuttle routes."
+  },
+  {
+    "id": "a3e879d4b82c98e1",
+    "target": null,
+    "topic": "5ae64d8b95034f4c",
+    "why": "Water level and pond area measurements."
+  },
+  {
+    "id": "3c8bfd36b77f8ad4",
+    "target": "Botany",
+    "topic": "cc83b51758952100",
+    "why": "Видовой состав растений на насыпи."
+  },
+  {
+    "id": "e09562ad8061260f",
+    "target": "Design",
+    "topic": "07ec779f17ec4bfa",
+    "why": "Визуальный индикатор клавиатурного фокуса."
+  },
+  {
+    "id": "3c4ad33ac023780e",
+    "target": "Design",
+    "topic": "128d23d526941b30",
+    "why": "Визуальное разделение элементов приложения."
+  },
+  {
+    "id": "c4ba2b4d44a09b73",
+    "target": "Design",
+    "topic": "47cc2f9fa200bdf4",
+    "why": "Improving the enrollment interface."
+  },
+  {
+    "id": "b03f57b4d294b55e",
+    "target": "Transport",
+    "topic": "0f3b2e9fb1df5012",
+    "why": "Планирование обратной загрузки судна."
+  },
+  {
+    "id": "95a90c6f472db7ed",
+    "target": "Botany",
+    "topic": "0f3b2e9fb1df5012",
+    "why": "Наблюдение за размножением ряски."
+  },
+  {
+    "id": "04edc0d4d2e278a3",
+    "target": "Music",
+    "topic": "2a0506d0d0a80717",
+    "why": "Обучение детей ритму."
+  },
+  {
+    "id": "ddd6cc35a3856475",
+    "target": "Design",
+    "topic": "af859d3a013a3729",
+    "why": "Composition of a printed cover."
+  },
+  {
+    "id": "01b291553b83a411",
+    "target": null,
+    "topic": "da82d7159b02fd12",
+    "why": "Датировка ремонта по случайной находке."
+  },
+  {
+    "id": "e4bc6279461d4ac8",
+    "target": "Transport",
+    "topic": "da82d7159b02fd12",
+    "why": "Задержка грузовых рейсов из-за объезда."
+  },
+  {
+    "id": "7c14a7dce5ec1954",
+    "target": "Transport",
+    "topic": "5e45a1304fdd3008",
+    "why": "Comparing bicycle commuting routes."
+  },
+  {
+    "id": "f79bbb9470c87e7d",
+    "target": null,
+    "topic": "cc83b51758952100",
+    "why": "Equal records of train service and flowering with no main purpose."
+  },
+  {
+    "id": "99ab9ecc2bd4db45",
+    "target": "Botany",
+    "topic": "af859d3a013a3729",
+    "why": "Форма роста кустарника при разной ветровой нагрузке."
+  },
+  {
+    "id": "fa6b62880a7cac8a",
+    "target": "Botany",
+    "topic": "db35129f83792f21",
+    "why": "Reproductive structures in ferns."
+  },
+  {
+    "id": "4cefcffdbf2d6160",
+    "target": "Music",
+    "topic": "9936519509b57807",
+    "why": "Creating a pitched instrument for a score."
+  },
+  {
+    "id": "c2d1f84e7e013e4b",
+    "target": "Transport",
+    "topic": "af859d3a013a3729",
+    "why": "Правила перевозки велосипеда на пароме."
+  },
+  {
+    "id": "ade0715317aa8a36",
+    "target": null,
+    "topic": "2a0506d0d0a80717",
+    "why": "Participation and group dynamics without a subject-specific task."
+  },
+  {
+    "id": "8b1e60f85a32e4ee",
+    "target": "Botany",
+    "topic": "fc90aee51a4a861e",
+    "why": "Распределение папоротника по влажным участкам."
+  },
+  {
+    "id": "cb713d0b0d286a0d",
+    "target": "Music",
+    "topic": "7db1b0e522b63dfe",
+    "why": "Анализ высоты и ритма напева."
+  },
+  {
+    "id": "e3ab41f05d7af2e0",
+    "target": "Music",
+    "topic": "d79ca7f9f6e869c7",
+    "why": "Подбор звучащих чаш и порядок исполнения."
+  },
+  {
+    "id": "9bf1e3b678f73a1b",
+    "target": "Transport",
+    "topic": "fc90aee51a4a861e",
+    "why": "Доступная пересадка на автобусный экспресс."
+  },
+  {
+    "id": "c618107c789d71e2",
+    "target": "Music",
+    "topic": "7f72b4f7911ab712",
+    "why": "Coordinating a vocal pickup."
+  },
+  {
+    "id": "e557b10276d0a06a",
+    "target": "Botany",
+    "topic": "878e0d600aa16895",
+    "why": "Observing grass recovery and growth."
+  },
+  {
+    "id": "b623140a65f3e874",
+    "target": "Transport",
+    "topic": "28fde9eff41a2beb",
+    "why": "Несогласованное расписание пересадки."
+  },
+  {
+    "id": "fa4301de43158244",
+    "target": "Design",
+    "topic": "aae2976d288d89a2",
+    "why": "Контраст и цвета интерфейса."
+  }
+]
