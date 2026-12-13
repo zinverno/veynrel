@@ -20,7 +20,7 @@ upper=D(0)
 for x in rows:
  m=x['input'];t=x['max_tokens']
  assert m==192+len(json.dumps(x['messages'],ensure_ascii=False,separators=(',',':')).encode())
- assert 0<m<=(11000 if phase in ('gen','org') else 3500) and t==(768 if phase=='gen' else 512 if phase=='org' else 384)
+ assert 0<m<=(11000 if phase in ('gen','org') else 3500) and t==(768 if phase=='gen' else 512 if phase=='org' else 256)
  upper+=(m*p+t*q)*D('1.25')
 assert upper<cap,upper
 sha=hashlib.sha256(src.read_bytes()).hexdigest()

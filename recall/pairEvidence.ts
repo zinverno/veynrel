@@ -162,6 +162,27 @@ export function support(a:Goal,b:Goal) {
 }
 
 const quantity=/^([+-]?\d+(?:[.,]\d+)?)\s*([\p{L}%°]+(?:\/[\p{L}]+)?)?$/u;
+// A veto for fully numeric cloud votes only. Decimal shifts preserve every digit.
+// Unit symbols are case-sensitive. Ambiguous separators and unknown scales abstain.
+const metric = new Map<string,[string,number]>([
+  ["mm",["length",0]],["мм",["length",0]],["cm",["length",1]],["см",["length",1]],
+  ["m",["length",3]],["м",["length",3]],["km",["length",6]],["км",["length",6]],
+  ["ms",["time",0]],["мс",["time",0]],["s",["time",3]],["с",["time",3]],
+]);
+export function contradictsQuantities(label:string,a:string,b:string) {
+  const x=quantity.exec(clean(a)),y=quantity.exec(clean(b));
+  if(!x||!y||!x[2]||!y[2])return false;
+  const u=metric.get(x[2]),v=metric.get(y[2]);
+  if(!u||!v)return x[2]!==y[2] || (label==="C" && x[1]===y[1]);
+  if(u[0]!==v[0] || [x,y].some(m=>/^[+-]?[1-9]\d{0,2},\d{3}$/u.test(m[1])))return true;
+  function decimal(value:string,power:number) {
+    const [whole,fraction=""]=value.replace(/^[+-]/u,"").split(/[.,]/u);
+    const digits=(whole+fraction).replace(/^0+/u,"");
+    if(!digits)return "0";
+    return (value.startsWith("-")?"-":"")+digits.replace(/0+$/u,"")+"e"+(digits.length+power-fraction.length);
+  }
+  return (label==="D")!==(decimal(x[1],u[1])===decimal(y[1],v[1]));
+}
 const units=new Map<string,number>([["ms",1],["s",1000],["с",1000],["second",1000],["minute",60000],["hour",3600000]]);
 const numeric=(s:string)=>{
   const match=quantity.exec(s);

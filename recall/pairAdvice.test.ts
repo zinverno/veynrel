@@ -56,3 +56,19 @@ test("a category mistake or an unsupported pair of bare names cannot establish i
   expect(voteOn("Admission allowed?","Да","May we enter?","No").kind).toBe("conflict");
   expect(()=>voteOn("Code of Nova?","Луна","Site named Luna?","Нова")).toThrow();
 });
+
+test("numerical evidence vetoes an impossible vote without inferring the goal",()=>{
+  function check(label:"D"|"C",x:string,y:string) {
+    const question="What size?";
+    const obj={...vote,label,answers:label==="D"?"equivalent":"exclusive",coexist:label==="D"?"yes":"no",quotes:[question,x,question,y]};
+    return readAdvice(JSON.stringify(obj),JSON.stringify([x,y].map(a=>({question,answers:[a]}))));
+  }
+  expect(check("D","0.8 m","80 см").kind).toBe("duplicate");
+  expect(check("C","0.8 m","8 cm").kind).toBe("conflict");
+  expect(()=>check("D","0.8 m","8 cm")).toThrow();
+  expect(()=>check("C","2000 ms","2 s")).toThrow();
+  expect(()=>check("D","20 MB","20 Mb")).toThrow();
+  expect(()=>check("D","30 mg","30 ml")).toThrow();
+  expect(()=>check("C","1,000 m","1 km")).toThrow();
+  expect(()=>check("D","12 kg","12 m")).toThrow();
+});
