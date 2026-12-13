@@ -81,6 +81,8 @@ Expand a card and choose **Quick review**. The first group includes the top two 
 
 For temporary card search, configure a keyless OpenAI-compatible embedding service at `http://127.0.0.1:port/v1`. In **Cards and quality**, narrow the results to 2–256 cards and expand **Compare cards locally**. Check the endpoint, model and complete list of questions and answers before sending. Use a trusted offline server. Select a card to view up to eight neighbors. The plugin discards the vectors when you leave this comparison. The server may keep logs.
 
+With more than 32 cards, the first view shows five neighbors and any of the next three within 0.06 of the highest similarity. Use **Show remaining pairs** to see the rest without sending the cards again. Similarity alone cannot establish a duplicate or conflict.
+
 Both modes run locally. **Show remaining pairs** reveals weaker matches. Check both sources for interchangeable questions, matching conditions and whether multiple answers can be correct. **Defer** hides a row for this run only. The cards and schedules stay separate.
 
 For a separate opinion, choose **Preview for local model**. This requires an Ollama profile at an HTTP address on 127.0.0.1 with an explicit port, /v1 path and no key. Verify that your server does not forward data. **Send this pair** sends the displayed instruction and two cards to the displayed model. Card text may contain private information. Cancelling stops the wait and cannot recall data already sent. The model may be wrong. Its response does not change sources, grades or schedules.

@@ -1,0 +1,30 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+export async function run({ev,wait,result,root,send,command,click}){
+  const shot=async n=>fs.writeFileSync(root+'/'+n+'.png',Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+  await wait('app.vault.getMarkdownFiles().length===5');
+  await ev('window.sc=app.plugins.plugins["ai-knowledge-hub"].semanticController;window.idx=sc.indexVault();void 0');
+  await wait('!!document.querySelector(".modal-button-container button.mod-cta")');
+  await click('document.querySelector(".modal-button-container button.mod-cta")');
+  await ev('idx.then(()=>true)');
+  assert.equal(await ev('sc.getCachedIndexState().kind'),'ready');
+  await command('ai-semantic-search');
+  const btn='document.querySelector("[data-rerank-action=refine]")';
+  await ev('document.querySelector(".ai-semantic-search-input-row input").value="How do we check tile caches?";document.querySelector(".ai-semantic-search-input-row button").click()');
+  await wait('!!'+btn);
+  const calls=()=>fs.readFileSync('/tmp/batches.ndjson','utf8').trim().split('\n').length;
+  result.before=calls();
+  await click(btn);
+  await wait('!!document.querySelector(".ai-semantic-refinement pre")');
+  result.preview=calls();
+  assert.equal(result.preview,result.before);
+  await shot('review-local');
+  await click(btn);
+  await wait('!!document.querySelector("[data-rerank-action=refined]")');
+  result.approved=calls();
+  assert(result.approved>result.before);
+  await shot('order-local');
+  await click('document.querySelector("[data-rerank-action=original]")');
+  result.revert=calls();
+  assert.equal(result.approved,result.revert);
+}

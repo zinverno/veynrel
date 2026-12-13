@@ -1,0 +1,15 @@
+{
+  "n": 32,
+  "upper": 17.04524160987648,
+  "sha": "cb1f40b3cb8c73cc480114446790a77f761f6357797f5d57416fa19e4a0b4b6a",
+  "arms": [
+    "ai-flashcard-generator",
+    "decks",
+    "true-recall",
+    "veynrel"
+  ],
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "route": "Baidu",
+  "temperature": 0,
+  "reasoning": false
+}

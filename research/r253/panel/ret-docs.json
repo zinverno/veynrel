@@ -1,0 +1,242 @@
+[
+  {
+    "path": "Next reading evening.md",
+    "text": "Bring one translation of the agreed passage, prepared independently before seeing any others. A reader will present the versions aloud without names. Discuss the differences first and reveal the translators at the end. Reserve the last ten minutes for choosing the next chapter."
+  },
+  {
+    "path": "Tile cache review.md",
+    "text": "# Notes from a train ride\n\nThe offline atlas worked nicely in the station. By the time the train reached open fields, half of the place names had switched back to last winter's spelling. Zooming in made them current again. The old names were especially obvious along the river, where the west bank kept a spelling we had removed months ago.\n\n## What was on disk\n\nThe download was complete. Checking a single tile with an ordinary vector viewer showed the new labels, and disabling the network made no difference. On the other hand, clearing just the rendered image cache made everything agree until the next package update. Most winter tiles had been viewed at one zoom level during a classroom demonstration. That explained the curious jump when zooming.\n\nWe had keyed the rendered images by level, column and row. Both winter and summer packages use the same grid. The renderer therefore accepted a finished winter image even when it had just opened summer vectors. The new key starts with the package digest and style revision, followed by the three coordinates. A mere change of directory name would have fixed the demonstration and left the next style edit broken.\n\n## A practical compromise\n\nThe small tablets don't have space for two complete rendered caches. We evict images by last use across revisions and let the current view pin what it needs. Vector packages have a different lifetime. A staged package needs to pass its digest check and a sample decode before the active pointer moves. The previous pack stays available until a successful reopen. If a staged file is incomplete we keep the old pointer and discard the temporary file.\n\nThere was also a request to put a scale on the printed field sheet. The narrow margin already has a compass rose and room for observations is more useful on this particular sheet. We tried a plain strip across the bottom and found we could tuck a scale into the blank water without touching the grid. It still needs a proof at the small page size.\n\nOne last reminder for the next field exercise. Keep the tablets offline through the whole test and revisit the same river bend at adjacent zoom levels. The original issue was almost invisible when we panned into a fresh area."
+  },
+  {
+    "path": "Drawing language fixtures.md",
+    "text": "The compiler regression pack keeps a golden sequence of turtle commands for each successful program. Compare the output of the two interpreters against that sequence. For malformed input the useful part is where the diagnostic lands. A diagnostic on the closing brace is too late."
+  },
+  {
+    "path": "Names along the river.md",
+    "text": "I could reproduce the winter labels in the offline map only where the image cache had entries for that zoom. New vector data looked fine. The cache appeared to distinguish coordinates but had no notion of which map edition it was drawing."
+  },
+  {
+    "path": "Смотровая кабина.md",
+    "text": "Сравниваем открытки через сутки в кабине D50 на общем нейтральном фоне. Проверяем оттенок серых полей и детали зелёной листвы. Попросили приносить пробы без цветных конвертов."
+  },
+  {
+    "path": "Пометки на полях.md",
+    "text": "В общем издании каждая пометка получает постоянный ключ. При сведении правок смотрим, какой была запись у общего предка. Разные тексты под одним ключом, если оба менялись, сохраняем как две версии для ручного выбора. Даты на часах планшета могут отставать."
+  },
+  {
+    "path": "Схемы без цвета.md",
+    "text": "На копии для мастерской лодочек движение показываем широкой сплошной стрелкой, сгиб пунктиром. Первые рисунки путали участников, особенно на шаге с дугой."
+  },
+  {
+    "path": "Прогон в маленьком зале.md",
+    "text": "Первый ряд стульев занял часть площадки. Все пары оставили, второй ряд сдвинули на половину интервала. На видео у танцующих из дальнего ряда ноги загораживает передний, снимать ритм удобнее по одной паре."
+  },
+  {
+    "path": "Ровное поле.md",
+    "text": "Пятно от пыли в углу кадра звёздного поля осталось после деления на старый плоский кадр. Между сериями мы повернули камеру. Отметили положение на кольце. Новые плоские кадры снимаем без поворота камеры и без изменения фокусировки относительно основной серии."
+  },
+  {
+    "path": "Вид с балкона.md",
+    "text": "Пока у пекаря и гостя были похожие плечи, издали легко было спутать роли. У гостя появились высокая мягкая шляпа и короткая накидка. При прежнем янтарном свете силуэты теперь разные. На быстром переодевании дольше всего возились с рукавами, шляпу едва успевали найти к выходу."
+  },
+  {
+    "path": "За кулисами.md",
+    "text": "На переодевании пекаря в гостя узкие манжеты тормозили смену костюма. Расширили их и добавили гладкую подкладку. Левый рукав подают первым. Запас на поиск шляпы теперь есть, но длительность прогона у меня не записана."
+  },
+  {
+    "path": "Обмен у окна.md",
+    "text": "Вместо того чтобы сразу высыпать семена из похожих пакетиков в одну банку, сначала разделяем их по сезону сбора и сорту. Год сбора иногда забывают написать. Для выдачи сделали узкие бумажные конверты. Утром желающих взять бархатцы было особенно много, а позже люди приходят ещё и после работы."
+  },
+  {
+    "path": "Foot ring photographs.md",
+    "text": "A stand can move independently of the pot it once supported. Check the label number against the base mark in the photograph. Leave unreadable marks unnumbered until we can consult the workshop ledger."
+  },
+  {
+    "path": "Пересчёт реплик.md",
+    "text": "Титры размечали на копии с 24 кадрами в секунду, а в форме импорта выбрали 23,976. Отсюда нарастающее запаздывание. Вернули частоту исходной разметки 24 и пересчитали каждую границу от начала по номеру кадра."
+  },
+  {
+    "path": "Formation grid.md",
+    "text": "The dance hall lost a strip of usable floor to a row of chairs. Instead of dropping a couple we staggered the two lines by half a place and shortened the diagonal after the turn from four steps to two. The weight change on beat four still happens in place before moving."
+  },
+  {
+    "path": "Трек над скоплением.md",
+    "text": "Кадр с полосой от самолёта оставили в серии. После совмещения по звёздам след выделялся на каждом затронутом пикселе лишь в одной экспозиции. В стеке отбросили выбросы по сигме перед усреднением. Маска отбраковки показывает полосу, яркие центры звёзд остались."
+  },
+  {
+    "path": "Table test.md",
+    "text": "The cloud couriers get a single shared wind exchange each round now. Four people used to make their own little trades in parallel and bypass the interesting route decisions. We also ran short of sky tiles. With the new ending, finish the current round when the last sky tile is drawn, then count delivered letters. The player drawing the last tile gets no extra turn."
+  },
+  {
+    "path": "Семь минут на фасад.md",
+    "text": "На быстрый рисунок круглого склада отводим семь минут. На маленьком листе берём только силуэт и три тёмных пятна. Кладку оставляем для крошечного отдельного фрагмента. В прошлый раз из-за неё до панорамы почти не дошли."
+  },
+  {
+    "path": "The ferry chapter.md",
+    "text": "In the ferry scene one translator used the same word for the call across the water and its echo. Another varied it for elegance. We kept the repetition because a later passenger mistakes the echo for an answer. The plot depends on that confusion."
+  },
+  {
+    "path": "Вдоль старого канала.md",
+    "text": "# Пробная прогулка с альбомами\n\nВ маршруте всего три остановки, но на каждой хочется задержаться. У круглого склада хорошо видно, как кладка поворачивает за угол. Под аркой можно нарисовать сразу два берега в одной рамке. С верхней площадки моста в ясный день виден весь ряд крыш. На первом проходе потратили почти половину времени на склад, потому что начали с подробного рисунка каждого кирпича.\n\n## Перемена направления\n\nПосле полудня на обратном пути арка оказалась в глубокой тени, а на воде было сплошное белое пятно. Пришлось выбирать, что вообще попадёт в рисунок. Для утренней группы решили начать с арки на восточном берегу, потом перейти к складу, закончить на мосту. До десяти свет идёт сбоку и в проёме читается дальний берег. От склада к мосту удобно идти по верхней террасе, на нижней дорожке в выходной стоят торговые ряды.\n\n## На что уходит время\n\nУ склада выдаём по маленькому листку и оставляем ровно семь минут. Сначала отмечаем только внешний контур и три тёмных пятна. Кирпичи добавляем на отдельном фрагменте размером с почтовую марку после общего наброска. Дальше можно сравнить, как одна дуга крыши выглядит с близкого расстояния и с моста. В пробной группе после такого ограничения на панораму осталось двадцать минут вместо прежних пяти.\n\n## Материалы для выставки\n\nГоризонтальные листы удобно собирать в длинный ряд по линии воды. У двух участников горизонт оказался очень низко. Если поднять эти листы чуть выше, дома снова оказываются на одной высоте. Одинаковые рамки этому мешают, поэтому пока разложили всё на длинной бумажной полосе без жёстких границ.\n\nСпорили, стоит ли включать в показ черновые листки со склада. Рядом с законченными рисунками особенно хорошо видно, как мало линий нужно для узнаваемого поворота стены. Договорились оставить разворот с разными стадиями. Отдельно подпишем время, отведённое на каждый набросок. Лист с общей схемой пути повесим в самом начале, чтобы посетители могли пройти этот маршрут со своим альбомом."
+  },
+  {
+    "path": "Парные вещи.md",
+    "text": "Белые рельефные чашки на разных полках выглядели повтором. Соседство на низкой полке с разворотом ручек наружу показывает разную ширину венчика. Порядок двух профилей на общей этикетке совпадает с витриной."
+  },
+  {
+    "path": "Проба на матовой бумаге.md",
+    "text": "# Оттиск для осенней серии\n\nПринесли два набора открыток. На одном тёмно-зелёные участки стали почти чёрными, хотя на мониторе в них видны отдельные листья. На другом листва читается, зато серый край похож на сиреневый. За соседним столом при свете окна карточки выглядят иначе, чем под лампой у принтера. Сравнивать их так дальше бесполезно.\n\n## Сначала убрать переменные\n\nДля обеих стопок взяли листы из одной пачки и отметили рабочую сторону маленькой точкой на обороте. Взяли один и тот же исходник со встроенным профилем. На полях оставили нейтральную шкалу и три зелёных фрагмента, на которых хорошо заметна потеря деталей. В журнале сохраняем название бумаги, режим подачи, дату прогона и название профиля. При смене плотности у этой машины меняется и допустимое количество краски.\n\n## Что было с серым\n\nРедактор уже переводил изображение в профиль пары принтер и бумага, а драйвер затем ещё раз пытался скорректировать цвет. Оставили преобразование редактору, в драйвере отключили управление цветом. Это убрало сиреневый оттенок на нейтральном поле. Для зелёного отдельно подготовили светлую версию теней. Такой приём изменяет сам рисунок, поэтому её пока показываем рядом с оригиналом и не заменяем им мастер.\n\n## Просмотр и развеска\n\nСразу после печати верхнее поле блестит, и самые тёмные квадраты шкалы кажутся одинаковыми. Дали открыткам сутки, разложили их в смотровой кабине при D50 на одном нейтральном фоне и только тогда оценили серую шкалу и различимость листьев. Сдвиг даже на полтона легче заметить, если закрыть рукой яркую красную рамку вокруг изображения.\n\nДля стойки на ярмарке заказаны низкие деревянные бортики. У тестовой стойки передний край закрывал выходные данные, так что размер поля снизу стоит согласовать до следующего тиража. На пробных экземплярах карандашом отмечено, где заканчивается видимая часть. У вертикальных карточек это почти не мешает, а горизонтальная панорама теряет весь берег."
+  },
+  {
+    "path": "The quick change.md",
+    "text": "# A comedy in one room\n\nThere is barely enough time for the baker to exit through the painted door and reappear as a guest at the inn. From the front row the turn looks leisurely. Behind the curtain the actor has eighteen seconds, and three of them go on finding the right sleeve. The wardrobe team asked for a dress run with the actual coat instead of the rehearsal jacket.\n\n## Where the seconds went\n\nThe fitted cuffs caught on the shirt under the baker's apron. We let out both cuffs and stitched a strip of smooth lining down the inside of each sleeve. The dresser now offers the coat open with the left sleeve first, because the actor carries a wooden loaf in the right hand until the very last moment. The loaf goes in a basket on the way out. After the alterations the change took twelve seconds on three runs. That leaves a little time to find the hat.\n\n## A problem in the last row\n\nThe guest was still being mistaken for the baker in the balcony. Both costumes had the same shoulder line and a dark collar. A paler trim helped close up but disappeared under the amber lighting. We gave the guest a tall soft hat and a short cape that breaks up the shoulder line. Two people who had missed the earlier rehearsals watched from the back and could tell the characters apart before the first line. Keep the amber wash for the inn scene.\n\n## Props and timing\n\nThe big ledger on the table makes a very satisfying sound when it closes. It also covers a quiet reply. The actor is trying a slower close on the end of the following laugh. If the audience laughs for longer than expected, the reply remains the cue. Please keep the felt insert as an option for the small room, where the table is almost on top of the audience.\n\nOne more observation from the dress run. The two baskets beside the painted door look identical in the dark. We tied a scrap of checked cloth around the one that takes the loaf. The other holds the guest's gloves for the later scene. Moving it to the opposite wing would add a crossing at the busiest point in the show."
+  },
+  {
+    "path": "Пакеты атласа.md",
+    "text": "Перед переключением карты сверить хеш загрузки и пробно декодировать тайл. Если файл оборван, удалить временную копию, оставив активную ссылку на прежний пакет. Перед выездом проверить свободное место под полную копию."
+  },
+  {
+    "path": "Разбор мест хранения.md",
+    "text": "Пустая полка в файле минералов пока не проверена. Существующее место сохраняется. Чтобы снять привязку, пишем «свободно» в поле полки и считаем такие операции отдельно. Не путать с пустым описанием."
+  },
+  {
+    "path": "Конец партии.md",
+    "text": "Если вытянута последняя плитка неба, доигрываем текущий раунд. Затем считаем доставленные письма. На пробе партии вчетвером чаще всего забывали, что взявшему последнюю плитку дополнительный ход не положен."
+  },
+  {
+    "path": "Morning route.md",
+    "text": "For the canal sketch walk start at the east-bank arch, continue to the round warehouse and finish on the bridge. We need the low side light on the far bank through the arch before ten. Save a good stretch of time for the roof panorama."
+  },
+  {
+    "path": "Фонд минералов.md",
+    "text": "# Две выгрузки учебной коллекции\n\nЧасть коллекции переехала из высокой витрины в плоские ящики. Заодно понадобилось свести две табличные выгрузки. В старой карточке в одном поле написано всё, от названия до полки. В новой название отделено, а номер ящика можно менять, не перепечатывая этикетку. Цветные точки на бумаге показывают только последовательность обхода, в электронный каталог их переносить не нужно.\n\n## Неожиданное совпадение\n\nПервую пробу открыли в табличном редакторе и получили на один образец меньше. Старый инвентарный код с двумя нулями в начале автоматически превратился в число и совпал с коротким кодом другого камня. Повторный импорт из исходного CSV сделали со строковым типом кода ещё на этапе чтения и с проверкой уникальности до записи. Если нули уже исчезли из файла, по длине их не дорисовываем. В разных залах длина кода разная.\n\n## Пустые ячейки\n\nВ новой выгрузке пустое значение полки означает, что место ещё не сверили. При обновлении такой ячейкой не трогаем старое значение. Для намеренного снятия привязки договорились о специальном слове «свободно» в колонке полки. Его обрабатываем отдельно и пишем в журнал, сколько раз очистили поле. В колонке описания это обычное слово и особого смысла не имеет.\n\n## Сверка на месте\n\nУ ящиков для крупных образцов узкое окно в крышке. Если наклеить карточку точно по центру, номер читается только стоя. Тестовую полоску сдвинули к ближней стороне, после чего её видно и с низкой скамьи. Для постоянных табличек ещё надо выбрать между тёмной и светлой рамкой.\n\nНа последнем обходе нашли три камня с одинаковой подписью породы, все из разных коробок. Бросается в глаза, насколько легко было бы слить их при поиске повторов по названию. Для контрольного списка используем пары из инвентарного кода и названия. Количество пар сверяем с исходной описью до раскладки. Содержимое ящиков меняется чаще, чем названия коллекций, и годовой фотографии здесь недостаточно."
+  },
+  {
+    "path": "Paper boat prototype.md",
+    "text": "The heavy squares give the bow a sideways bend where the side folds overlap. Bring both edges just short of the centre line with equal gaps. The thin stock was more forgiving, which is why we missed it in the first workshop."
+  },
+  {
+    "path": "Первые полчаса.md",
+    "text": "К открытию музея рядом с кассой стояли и те, кому ещё нужен билет, и целые группы с готовыми ваучерами. Ваучеры теперь проверяют у бокового столика. После разделения очередь в кассу стала короче, но у гардероба скопились сразу три группы."
+  },
+  {
+    "path": "Spreadsheet rehearsal.md",
+    "text": "The mineral catalogue lost a specimen when a spreadsheet turned padded accession codes into numbers. Import the original column as text before any inference. Lengths vary, so guessing the lost zeros from a fixed width is unsafe."
+  },
+  {
+    "path": "Two pedal tests.md",
+    "text": "The stage piano interpreted a released sustain pedal as held after power-up. Its controller reads the resting state on startup. Reconnect with the pedal released and restart with the foot off it. That restores the expected polarity on this keyboard."
+  },
+  {
+    "path": "Разговор о переводах.md",
+    "text": "Повтор в сцене с паромом нужен по сюжету. Пассажир принимает эхо за ответ, если оклик возвращается дословно. Для встречи каждый перевёл короткую сцену заранее, без доступа к чужим версиям. Затем читали варианты вслух без имён и лишь после обсуждения открыли авторство."
+  },
+  {
+    "path": "Разбор по фазам.md",
+    "text": "У учебного компилятора с большим числом вложенных процедур время разбора осталось ровным. Выросло разрешение имён. На записи профиля хорошо видно выделение строк для длинных цепочек имён. Цифры с настольного компьютера с ноутбуком не сравнивать."
+  },
+  {
+    "path": "Приёмка плеера.md",
+    "text": "Утром сбрасываем кэш обложек. В течение десяти минут слушаем тихую петлю при блоке 128, раз в минуту листаем две страницы. Для зачёта требуются и ноль новых недогрузок, и чистая запись выхода без разрывов."
+  },
+  {
+    "path": "Colour boundaries.md",
+    "text": "We changed scarf colours on alternating edges and got an untidy stair step. Starting each new stripe on the same selvedge and weaving an even number of picks per stripe kept all the joins on one side. A small pencil tick on the gauge marks that side."
+  },
+  {
+    "path": "Караван облаков.md",
+    "text": "В настольном прототипе про летающую почту игроки в конце раунда могли обменять два жетона ветра на любой один. Без ограничения числа обменов удачный старт позволял провести весь караван без обсуждения маршрута. Оставили один общий обмен за раунд. Вдвоём это почти ничего не изменило, а вчетвером снова стали договариваться."
+  },
+  {
+    "path": "Returns at the seed shelf.md",
+    "text": "Two envelopes of marigold seeds came back from the same bed. We sort by harvest season, then by variety. A packet without a harvest year goes in the undated tray, even when it arrived with a dated one. The return date alone tells us little."
+  },
+  {
+    "path": "Live set.md",
+    "text": "The bass patch was getting sustain messages intended for the organ. Filtered them out of the lower zone. Bass sends on channel 2 and organ on 5. The pedal still worked backwards in both solo patches whenever someone held it down through startup. The polarity is learned at boot, so start with it released."
+  },
+  {
+    "path": "Arrival counts.md",
+    "text": "The ticket queue looked better once the voucher holders moved to the side desk. Our old count stopped at the till and missed the cloakroom wait. For the new measure, start a timer as the group crosses the outside threshold and stop it when the last person enters the first gallery. Record the median for the first half hour separately from the rest of the day."
+  },
+  {
+    "path": "Витрина на втором этаже.md",
+    "text": "# Примерка керамики\n\nМакет полки сделали из картона, обвели донышки чашек и подписали их карандашом. На настоящей полке края выглядят толще из-за отражения в стекле. Если ставить сосуды ровным рядом, в дальней части зала они сливаются в одну светлую полоску. Поворот каждой второй чашки ручкой в сторону окна помог различить силуэты, но одна пара всё равно терялась за стойкой.\n\n## Почему переставили пары\n\nДве белые чашки с одинаковым рельефом по отдельности почти не отличить. Их разнесли по разным полкам из-за высоты ручек, а зрители приняли их за две фотографии одной вещи. Теперь они стоят рядом на низкой полке ручками наружу. Между ними видна разница в ширине венчика. К ним сделали одну общую подпись с двумя профилями в том же порядке, что и сами чашки.\n\n## Откуда берутся номера\n\nПосле перестановки одна карточка уехала вместе с подставкой и на час оказалась под чужой работой. Номер для подписи теперь сверяем с клеймом на донышке по фотографии основания. На снимке обязательно виден и маленький скол на ножке, если он есть. У двух сосудов клеймо нечитаемо, их оставляем без номера и откладываем окончательную подпись до сверки с книгой мастерской. По месту на полке номер не восстанавливаем.\n\n## Подготовка экскурсии\n\nДля разговора о ручной работе пригодится необожжённый образец ручки. Его лучше показывать за большим столом, где можно положить рядом рисунок сечения. На узком подоконнике половина группы видит только затылки, а за столом до рисунка легко дотянуться с обеих сторон. Нужна ещё одна пробная карточка крупным шрифтом, потому что последняя строка старой попадает за нижний край рамы.\n\nДля буклета выбрали фотографии на тёплом сером фоне. У белой пары одинаковый масштаб важнее красивого кадрирования. Если растянуть меньшую чашку на весь кадр, сравнение снова потеряет смысл. Общий вид сделали с расстояния, на котором края полки остаются прямыми."
+  },
+  {
+    "path": "Лодочки для окна.md",
+    "text": "# Воскресная мастерская\n\nПробовали сложить целый флот из квадратов разного размера. Большие лодочки нужны на подоконник в читальном зале, маленькие пойдут на открытки. Бумага с рисунком волн выглядит занятно, пока лежит на столе. На просвет рисунок с обратной стороны начинает спорить со сгибами. Для окна оставили однотонные листы, а узорные забрали за стол с открытками.\n\n## Крен на левый борт\n\nУ нескольких лодочек нос уходил в сторону, хотя все углы на первом шаге совпадали. Развернули одну до половины и увидели, что вторая боковая складка лежит поверх первой. На плотном листе получился заметный валик. Теперь оба края подводим к оси с крошечным одинаковым зазором, без нахлёста. Перед тем как раскрыть корпус, смотрим на заготовку с торца. Центральная щель должна быть ровной от носа до кормы. Если её перекрывает один край, легче сразу переложить складку.\n\n## Как объяснять без слов\n\nСтрелки для движения руки и линии уже готовых сгибов на первом рисунке были одинаково синими. Люди пытались согнуть лист по дуге. Для следующей карточки оставили сгибы пунктиром, а движение показали сплошной стрелкой с широким наконечником. Проверили на чёрно-белой копии. Новая группа дошла до раскрытия корпуса без устной подсказки. У раскрытия всё ещё нужен вид сбоку, сверху оба слоя сливаются.\n\n## Окно и свет\n\nНа дальнем окне рамы делят композицию на три почти равные части. Лодочки одного размера образовали длинную скучную полосу. Поставили крупные у крайних рам и собрали мелкие в центре. Во второй половине дня на стене появляется ещё один флот из теней. Ради этого стоит оставить между рядами больше места.\n\nОткрытки пока не подписаны. Короткая строка вдоль нижнего края смотрится лучше длинной истории на обороте. Для тех, кто захочет повторить работу дома, рядом с коробкой оставим стопку пробных схем на обычной бумаге. На обороте схемы хватит места для рисунка сбоку и двух вариантов оформления."
+  },
+  {
+    "path": "Cold builds.md",
+    "text": "# A small compiler diary\n\nI keep a copy of the interpreter and a tiny set of example programs next to the compiler. This turned out to matter more than expected when I started timing builds. It was tempting to count the time until a little turtle drew the first line. That includes VM startup, a font lookup and a rather unpredictable wait for the display. The harness now stops when it has a byte array in memory. Rendering is measured elsewhere.\n\n## Two sorts of cold\n\nA new process can still get a warm filesystem. I leave the filesystem alone and explicitly say that these are fresh compiler instances on warmed input. Reading files isn't in the timed interval. For editing runs the source tree is already in memory and I replace one leaf. This answers a different question from the fresh runs, so the two series have separate medians.\n\n## The long tail\n\nThe parser was high on my list of suspects, mostly because the grammar had doubled in size. Its band on the timeline hardly moved. The long pause came later, inside name resolution. Each dotted reference walked up the scope tree, allocated strings for every prefix, and then threw them away. The stress example with nested drawing routines contains a remarkable number of almost identical paths. Interning the individual pieces and looking up tuples of small integers took the fresh build from 820 to 310 milliseconds on the bench laptop. This says nothing about the shorter examples where a table has a cost of its own.\n\nAfter lunch I reviewed the little turtle gallery. The landscape example still had the old square canvas and clipped the moon. Changing the canvas also changes the exported thumbnail, so I put that work in another branch. No example was edited between timing runs.\n\n## Checks worth keeping\n\nFor each program in the suite I save the bytecode before and after the resolver change and compare the bytes. This caught a change in traversal order that a screenshot would never have revealed. We also interpret both versions and compare the drawing commands, since a future instruction layout change may make a direct byte comparison less useful. A small negative suite covers shadowed names and incomplete paths. The line and column of the error should stay put."
+  },
+  {
+    "path": "Репетиционная петля.md",
+    "text": "# Заметки после прогона\n\nВ центре композиции есть восемь тактов с одним коротким ударом и длинным хвостом реверберации. Именно там впервые услышали редкий сухой щелчок. На громком вступлении его легко пропустить. Сначала переставили границы петли на целое число периодов, но щелчок всё равно иногда приходился на середину такта. В экспортированном звуке тишина на этом месте была чистой.\n\n## Что удалось повторить\n\nЕсли свернуть панель с обложками, часами ничего не происходит. Открываю её, быстро листаю вниз, и в журнале счётчик пустых чтений подскакивает одновременно со щелчком. Размер блока у звукового устройства не менялся. Оказалось, что поток подготовки превью и тот, что читает сэмплы с диска, делят одну очередь. Пока считались миниатюры, запас готовых сэмплов в кольцевом буфере заканчивался. Для звука завели отдельную очередь чтения с приоритетом перед картинками. Скролл после этого иногда отстаёт, звук остаётся ровным.\n\n## Воспроизводимый прогон\n\nОдин и тот же проект открываем с чистым кэшем картинок. Оставляем блок в 128 отсчётов. Десять минут крутим тихий фрагмент, в начале каждой минуты перелистываем сразу две страницы каталога. Условие приёмки двойное. Счётчик недогрузок не изменился и на контрольной записи нет коротких разрывов. На старой сборке записали шесть недогрузок за первый проход. Удвоенный блок помогал, но ощущение запаздывания при игре на клавишах стало заметным.\n\n## Заодно про оформление\n\nНа маленьком экране подпись альбома занимала почти столько же места, сколько картинка. Пробовали перенос на две строки, затем вернули одну и добавили полное название в карточку, которую можно открыть с клавиатуры. Сетка при этом не прыгает, когда появляются картинки. Для следующей встречи нужны обложки с разной долей светлого поля. Сейчас почти все тёмные, и плохо видно, где заканчивается одна плитка и начинается следующая.\n\nВышла ещё путаница при сдаче записи. Звук с выхода устройства нужно подписывать отдельно от внутреннего экспорта, иначе по двум внешне одинаковым файлам невозможно понять, какой путь проверяли."
+  },
+  {
+    "path": "A month of margin notes.md",
+    "text": "# Reading room notebook\n\nThe first reading group tried the shared edition with a printed glossary. People liked having a glossary even though most of the entries were one click away. The printout also became a convenient place for scribbled page references. On the digital side we saw several notes apparently drift to the following paragraph after a copy edit.\n\n## Finding a passage again\n\nA range of character offsets is handy inside a single revision. It becomes a guess once a paragraph moves. We save the short quotation along with a few words on both sides. During an update we look for the quotation, use the surrounding words to resolve duplicates and offer the match only if it is unique. Where the same line and context occur twice, the note goes to a tray for manual placement. Picking the first occurrence made two comments about the closing refrain show up on the opening page.\n\n## Separate problem with two copies\n\nThe tablets can each keep an edition over a weekend. An edit on one and a correction on another used to race, with the most recent timestamp winning. The clocks disagree even in the same room. We now line up annotations by stable key and compare each side with the last common copy. If only one text changed, use that edit. If both changed to the same words, keep one. If both changed differently, retain both versions for a reader to reconcile. The quotation is useful for placement and has no role in deciding whether two notes are the same annotation.\n\n## Reading group logistics\n\nThe folding tables are wide enough for a tablet, a printout and an open book only if they face the window. We should keep the middle seat free for the spare stand. The long version of the glossary can stay with the lending copy. What people actually took home was the one-page index of unusual words.\n\nFor the next session I want a sample chapter with a stanza copied in full, including its neighbours. That should exercise the manual tray every time. A second copy with one stanza moved intact will test the ordinary update path. Neither exercise requires live readers' comments."
+  },
+  {
+    "path": "Gallery load.md",
+    "text": "A trace of the rehearsal player shows artwork jobs blocking sample reads. The audio ring runs dry whenever we page rapidly through uncached covers. Try prioritising reads. The offline bounce was clean, so listening to it alone is a poor test."
+  },
+  {
+    "path": "Прыгающий заголовок.md",
+    "text": "На медленном соединении заголовок афиши после появления шрифта переходил с двух строк на три. Подогнали размер резервной гарнитуры через size-adjust под ширину букв основной. Для одинаковой высоты строки задали явный line-height. Проверяли с пустым кэшем."
+  },
+  {
+    "path": "Caption bench.md",
+    "text": "# A short documentary with a long credit roll\n\nWe borrowed the projection room for an afternoon to get the timing right. Dialogue is sparse until the final interview. That made it easy to think everything was fine after checking only the opening. The sound of a cup touching the table is a much better reference than someone's mouth in a wide shot. I wrote down a few sharp sounds before attempting any correction.\n\n## Drift\n\nThe cue sheet was made on a true 24 fps copy and expressed every boundary as a frame number. The import form had remembered 23.976 from another project. At that rate the same count describes a longer interval, so lines got later throughout the screening. We restored the original rate and computed every boundary from the absolute frame count at 24 frames per second. Moving all cues by a constant amount would have spoiled the beginning. We tested the first cup, a door in the middle and a clap at the end on a fresh export.\n\n## Flashes\n\nAfter timing was fixed there were still a handful of one-frame subtitles. They were leftovers from splitting a longer sentence at a cut. Our screening copy folds such a fragment into the preceding cue only if it is the same speaker and the combined cue stays within two lines. Otherwise we flag it for an editor. The original transcript remains intact, including the little interjections. A flag is preferable to making a second speaker appear to finish the first one's thought.\n\n## A room issue\n\nThe bottom row of seats gives a good view of the picture but loses the bottom of the letters behind a low rail. A quick experiment raising the caption band helped. We also tried making the end credits smaller. That simply gave us more text that nobody could read, so we kept the size and let them run longer. The music has an instrumental tail that covers the extra time.\n\nBefore the next preview check the film at ordinary speed and keep a list of the flashes still awaiting an editor. The frame stepper is useful for diagnosis but gives a misleading impression of how much can be read in a second."
+  },
+  {
+    "path": "Поворот в паре.md",
+    "text": "На выходе из поворота расходились по темпу, когда аккордеон замолкал. Условились отмечать четвёртую долю коротким переносом веса на месте, затем вместе шагать по диагонали. Для проверки сыграли связку без музыки три раза и сняли ноги с уровня пола. В двух первых дублях шаг был ранним."
+  },
+  {
+    "path": "Festival landing page.md",
+    "text": "The Russian schedule looked like a different site. Our first font file had Latin glyphs only. Serve a Cyrillic subset in a separate @font-face declaration with the same family and a distinct unicode-range.\n\nCold loads also moved the programme down when the title wrapped again. Matching the fallback widths with size-adjust and fixing the line-height kept it still. The banner photo now has a much wider crop on phones."
+  },
+  {
+    "path": "Утренние группы.md",
+    "text": "Пока гардероб занят, ведущий следующей группы успевает показать во дворе план музея. Замер общей задержки всё равно начинается у входа с улицы. Концом считаем проход последнего участника в первый зал."
+  },
+  {
+    "path": "Driver settings.md",
+    "text": "For the matte postcards the editor owns the printer and paper conversion. Turn off driver colour management. The purple cast on our grey strip came from applying a second conversion. Use the same input file for comparisons."
+  },
+  {
+    "path": "Раскладка клавиш.md",
+    "text": "Граница между басом и органом проходит по ноте до малой октавы. Все клавиши ниже неё управляют басом по второму каналу. Само до и ноты выше него идут на орган по пятому. Педаль удержания оставили только органу."
+  },
+  {
+    "path": "Back garden stack.md",
+    "text": "# A clear night after the rain\n\nI planned a wide field with a faint cluster on the left and a pair of brighter stars on the right. The neatest crop turned out to be slightly tilted. The garden wall hides the lower corner until late in the evening, so the first few frames are mostly useful for checking the spacing. The blue channel picked up a surprising gradient once the neighbours switched on their garden lamps.\n\n## Bad corrections\n\nA pale ring beside a dark blob in the corner looked like a new dust spot. It was actually a displaced correction for an old one. I had rotated the camera to fit the cluster and reused flat frames from the previous orientation. The dust pattern no longer lined up. A new flat series at the exact science orientation and focus removed the pair. For the next outing I will take those frames before touching the focusing ring or turning the camera.\n\n## What to do with trails\n\nThe plane went straight across the upper half of the cluster. We had enough overlapping exposures to keep that frame. First I registered the images on stars. In the aligned stack the streak occupies any given pixel in only one exposure. A sigma-clipped mean then excluded those bright outliers while keeping the clean parts of the frame. I checked the rejected-pixel map against the original. The line was there, with no cluster cores. I would hesitate to use those settings on a much smaller stack.\n\n## Preparing a print for the club\n\nThere is a large blank area beside the bright pair. We tried placing a constellation outline there and then tried a tiny finder chart in the margin. The outline fought with the image. A separate chart lets people match the naked-eye pattern to the photograph without masking faint stars. The wall display needs enough room on the right to put both sheets at the same height.\n\nRemember that the working crop has a little less sky at the top than the original. The stack is full size and the chart should be based on the crop we actually hang. Last year the north arrow lined up with a star just outside the picture."
+  },
+  {
+    "path": "Screening room.md",
+    "text": "A line that disappears after a single frame is enough to distract the whole room. Several flashes sit right on cuts between speakers, where it is easy to lose track of who is talking. The old subtitles stayed in sync near the opening and arrived roughly a second late toward the last song. All the source cues were frame counts, not measured seconds."
+  },
+  {
+    "path": "Первые полосы.md",
+    "text": "Края шарфа стягивались, когда уток шёл внатяжку. Перед прибивкой оставляем нить лёгкой дугой. С бумажной меркой проще видеть, где полотно начало сужаться. На синей полосе дополнительно заметна ступенька в месте смены цвета."
+  },
+  {
+    "path": "Цитата пережила вёрстку.md",
+    "text": "Для примечаний после правки абзацев ищем цитату, при повторе сравниваем по нескольку соседних слов до и после. К единственному совпадению можно привязать заметку. При двух одинаковых контекстах она ждёт ручной привязки в лотке."
+  },
+  {
+    "path": "Selvedge sampling.md",
+    "text": "The woven scarf narrowed because I pulled the weft straight across before beating. Leaving a shallow arc of yarn gives it room to travel over and under the warp. I measured the width every five picks against the paper gauge. The last three samples held their width."
+  },
+  {
+    "path": "Type specimen.md",
+    "text": "The heading font for the festival site is a Latin subset. Cyrillic was falling all the way through to the system face. The design team sent a separate file for the missing letters. It looks fine in the specimen viewer."
+  },
+  {
+    "path": "Воскресная выдача.md",
+    "text": "Бархатцы разобрали к полудню, до вечерней группы ничего не дошло. На следующей встрече оставляем треть конвертов на вечер. В первые два часа выдаём по одному пакетику сорта на человека. Если на возврате не указан год урожая, пакет идёт в лоток без даты."
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "n": 120,
+  "upper": 32.934137338694576,
+  "sha": "f3923a9131f557c7d7e456b9e88a9a2afc5b73a04053f6a19cf26c216eed2524",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "route": "Baidu",
+  "prompt": "bb9b070b3949a9f137fb592375b585dccc41efdbd67c83c2c3b417d878f50e77",
+  "baseline": "bb9b070b3949a9f137fb592375b585dccc41efdbd67c83c2c3b417d878f50e77"
+}

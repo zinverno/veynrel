@@ -21,6 +21,41 @@ describe("Recall product ownership and lazy inventory", () => {
     expect(f.factory).toHaveBeenCalledTimes(1); expect(f.vault.read).toHaveBeenCalledTimes(1);
   });
 
+  it("does not lose an immediate inventory request during retry after a failed write", async () => {
+    const f = await discovered();
+    const before = f.service().listCards()[0];
+    f.vault.read.mockResolvedValue("## Flashcards\nQuestion::SECRET ANSWER\nNew::Answer");
+    f.adapter.write.mockRejectedValueOnce(new Error("PRIVATE"));
+    expect(await f.product.refreshNote(f.note.path)).toBe("failed");
+    expect(f.product.getSnapshot().loadState).toBe("unavailable");
+    const retry = f.product.retryLoad();
+    const scan = f.product.refreshCards();
+    await Promise.all([retry, scan, f.product.retryLoad(), f.product.refreshCards()]);
+    expect(f.factory).toHaveBeenCalledTimes(2);
+    expect(f.product.getSnapshot()).toMatchObject({ loadState: "ready", inventoryEstablished: true,
+      inventoryResult: { complete: true, committed: true, active: 2 } });
+    expect(f.service().getCard(before.id)?.schedule).toEqual(before.schedule);
+    expect(f.adapter.write).toHaveBeenCalledTimes(3);
+  });
+
+  it.each([false, true])("waits for a delayed note admission and honours disposal (%s)", async dispose => {
+    const f = await discovered();
+    const started = gate(), release = gate();
+    const inventory = vi.spyOn(f.service(), "scan");
+    f.vault.read.mockImplementationOnce(async () => { started.release(); await release.promise; return "## Flashcards\nQuestion::SECRET ANSWER"; });
+    const admission = f.product.refreshNote(f.note.path);
+    await started.promise;
+    const pending = f.product.refreshCards();
+    await f.product.refreshCards();
+    expect(f.product.getSnapshot()).toMatchObject({ refreshing: true, ingesting: true });
+    expect(inventory).not.toHaveBeenCalled();
+    if (dispose) f.product.dispose();
+    release.release();
+    await Promise.all([admission, pending]);
+    expect(inventory).toHaveBeenCalledTimes(dispose ? 0 : 1);
+    expect(f.product.getSnapshot().refreshing).toBe(false);
+  });
+
   it("single-flights refresh, preserves partial inventory and isolates all other persisted data", async () => {
     const f = await discovered();
     for (const path of ["health/findings.json", "health/scan-runs.json", "semantic/index.json", "data.json"]) f.files.set(path, `PRIVATE:${path}`);

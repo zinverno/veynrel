@@ -67,6 +67,7 @@ export interface ManualRerankSession {
   id: number;
   configured: boolean;
   provider?: RerankSettings["provider"];
+  local?: { endpoint: string; preview(): Promise<string> };
   refine(): Promise<RefinedSearchUpdate>;
 }
 

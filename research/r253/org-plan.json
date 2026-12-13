@@ -1,0 +1,13 @@
+{
+  "n": 40,
+  "upper": 12.03758130779044,
+  "sha": "951a0b9b2549fe7b29a1940d5d43eac1bb2f99802cc0ae0d0916f977fc0673af",
+  "arms": [
+    "clip-tidy",
+    "veynrel"
+  ],
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "route": "Baidu",
+  "temperature": 0,
+  "reasoning": false
+}

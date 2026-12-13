@@ -1,0 +1,6127 @@
+{
+  "miyo": {
+    "model": "daec91ffb5dd0c27411bd71f29932917c49cf529a641d0168496c3a501e3062c",
+    "indexMs": 117090.32350600137,
+    "indexed": 60,
+    "queries": [
+      {
+        "id": "3e1f402516f68acdeb9f",
+        "paths": [
+          "Вдоль старого канала.md",
+          "Лодочки для окна.md",
+          "Семь минут на фасад.md",
+          "Вид с балкона.md",
+          "Morning route.md",
+          "Трек над скоплением.md",
+          "Фонд минералов.md",
+          "Витрина на втором этаже.md",
+          "Репетиционная петля.md",
+          "Table test.md"
+        ],
+        "ms": 494.33908200080623,
+        "limited": [
+          "Вдоль старого канала.md",
+          "Семь минут на фасад.md",
+          "Вид с балкона.md",
+          "Morning route.md",
+          "Cold builds.md",
+          "Смотровая кабина.md",
+          "Приёмка плеера.md",
+          "Цитата пережила вёрстку.md",
+          "Пакеты атласа.md",
+          "Foot ring photographs.md"
+        ],
+        "poolMs": 477.70502300045337
+      },
+      {
+        "id": "305ea993af29a9d05a0b",
+        "paths": [
+          "Morning route.md",
+          "Cold builds.md",
+          "Вдоль старого канала.md",
+          "Arrival counts.md",
+          "Утренние группы.md",
+          "Back garden stack.md",
+          "Первые полчаса.md",
+          "Витрина на втором этаже.md",
+          "Tile cache review.md",
+          "Лодочки для окна.md"
+        ],
+        "ms": 469.26860799976566,
+        "limited": [
+          "Morning route.md",
+          "Вдоль старого канала.md",
+          "Back garden stack.md",
+          "Вид с балкона.md",
+          "Конец партии.md",
+          "Names along the river.md",
+          "Приёмка плеера.md",
+          "Returns at the seed shelf.md",
+          "Colour boundaries.md",
+          "Караван облаков.md"
+        ],
+        "poolMs": 386.7380530009541
+      },
+      {
+        "id": "6ab398008a0fa24e1ea7",
+        "paths": [
+          "Репетиционная петля.md",
+          "Formation grid.md",
+          "Поворот в паре.md",
+          "Пакеты атласа.md",
+          "Прогон в маленьком зале.md",
+          "Первые полосы.md",
+          "Live set.md",
+          "Трек над скоплением.md",
+          "Фонд минералов.md",
+          "Проба на матовой бумаге.md"
+        ],
+        "ms": 367.80631100009487,
+        "limited": [
+          "Пакеты атласа.md",
+          "Первые полосы.md",
+          "Трек над скоплением.md",
+          "The quick change.md",
+          "Пересчёт реплик.md",
+          "Схемы без цвета.md",
+          "Screening room.md",
+          "Пометки на полях.md",
+          "Two pedal tests.md",
+          "Разбор по фазам.md"
+        ],
+        "poolMs": 383.9666389994818
+      },
+      {
+        "id": "6baa04c0757d570a9e86",
+        "paths": [
+          "Foot ring photographs.md",
+          "Colour boundaries.md",
+          "Driver settings.md",
+          "Витрина на втором этаже.md",
+          "Back garden stack.md",
+          "Cold builds.md",
+          "Tile cache review.md",
+          "Проба на матовой бумаге.md",
+          "Names along the river.md",
+          "Spreadsheet rehearsal.md"
+        ],
+        "ms": 466.0544010002923,
+        "limited": [
+          "Foot ring photographs.md",
+          "Витрина на втором этаже.md",
+          "Two pedal tests.md",
+          "Table test.md",
+          "Returns at the seed shelf.md",
+          "Цитата пережила вёрстку.md",
+          "Next reading evening.md",
+          "Раскладка клавиш.md",
+          "Type specimen.md",
+          "Selvedge sampling.md"
+        ],
+        "poolMs": 440.181873000256
+      },
+      {
+        "id": "7138b895216768ccc3f5",
+        "paths": [
+          "Drawing language fixtures.md",
+          "Cold builds.md",
+          "Caption bench.md",
+          "Tile cache review.md",
+          "Two pedal tests.md",
+          "A month of margin notes.md",
+          "Разбор по фазам.md",
+          "Back garden stack.md",
+          "The quick change.md",
+          "Foot ring photographs.md"
+        ],
+        "ms": 445.2310939996096,
+        "limited": [
+          "Drawing language fixtures.md",
+          "Cold builds.md",
+          "Caption bench.md",
+          "Tile cache review.md",
+          "A month of margin notes.md",
+          "Разбор по фазам.md",
+          "Прыгающий заголовок.md",
+          "Пакеты атласа.md",
+          "Поворот в паре.md",
+          "Colour boundaries.md"
+        ],
+        "poolMs": 457.5063169995701
+      },
+      {
+        "id": "ec136c130e2c34df71c1",
+        "paths": [
+          "Tile cache review.md",
+          "Morning route.md",
+          "Next reading evening.md",
+          "Утренние группы.md",
+          "Arrival counts.md",
+          "Table test.md",
+          "Paper boat prototype.md",
+          "Вдоль старого канала.md",
+          "A month of margin notes.md",
+          "Back garden stack.md"
+        ],
+        "ms": 356.6657600003964,
+        "limited": [
+          "Утренние группы.md",
+          "Table test.md",
+          "Вдоль старого канала.md",
+          "Selvedge sampling.md",
+          "Two pedal tests.md",
+          "Пакеты атласа.md",
+          "Прогон в маленьком зале.md",
+          "За кулисами.md",
+          "Caption bench.md",
+          "Схемы без цвета.md"
+        ],
+        "poolMs": 355.8864219994575
+      },
+      {
+        "id": "7f16cbffa1f8427a6812",
+        "paths": [
+          "Фонд минералов.md",
+          "Разбор мест хранения.md",
+          "Вдоль старого канала.md",
+          "Пакеты атласа.md",
+          "Лодочки для окна.md",
+          "Ровное поле.md",
+          "Конец партии.md",
+          "Пометки на полях.md",
+          "Приёмка плеера.md",
+          "Витрина на втором этаже.md"
+        ],
+        "ms": 411.9225890008238,
+        "limited": [
+          "Фонд минералов.md",
+          "Разбор мест хранения.md",
+          "Вдоль старого канала.md",
+          "Пакеты атласа.md",
+          "Пометки на полях.md",
+          "Репетиционная петля.md",
+          "Table test.md",
+          "Смотровая кабина.md",
+          "Разбор по фазам.md",
+          "Next reading evening.md"
+        ],
+        "poolMs": 410.71700700013025
+      },
+      {
+        "id": "14300f56c285ecfeb25b",
+        "paths": [
+          "Репетиционная петля.md",
+          "Type specimen.md",
+          "Festival landing page.md",
+          "Лодочки для окна.md",
+          "Прыгающий заголовок.md",
+          "Фонд минералов.md",
+          "Вдоль старого канала.md",
+          "Поворот в паре.md",
+          "Проба на матовой бумаге.md",
+          "Разговор о переводах.md"
+        ],
+        "ms": 418.3505689998128,
+        "limited": [
+          "Tile cache review.md",
+          "Первые полчаса.md",
+          "Пометки на полях.md",
+          "Воскресная выдача.md",
+          "Утренние группы.md",
+          "Arrival counts.md",
+          "Прогон в маленьком зале.md",
+          "Cold builds.md",
+          "Трек над скоплением.md",
+          "Table test.md"
+        ],
+        "poolMs": 393.17259000017657
+      },
+      {
+        "id": "1c4fa1048113ac3685de",
+        "paths": [
+          "Tile cache review.md",
+          "Names along the river.md",
+          "Cold builds.md",
+          "Пакеты атласа.md",
+          "Back garden stack.md",
+          "Colour boundaries.md",
+          "Фонд минералов.md",
+          "Drawing language fixtures.md",
+          "Table test.md",
+          "Caption bench.md"
+        ],
+        "ms": 443.49860200054536,
+        "limited": [
+          "Tile cache review.md",
+          "Пакеты атласа.md",
+          "Caption bench.md",
+          "Воскресная выдача.md",
+          "Проба на матовой бумаге.md",
+          "Live set.md",
+          "Разбор по фазам.md",
+          "Two pedal tests.md",
+          "Первые полосы.md",
+          "Пересчёт реплик.md"
+        ],
+        "poolMs": 637.4190870010352
+      },
+      {
+        "id": "b9d3f0c727a9146aa68d",
+        "paths": [
+          "Разговор о переводах.md",
+          "Пометки на полях.md",
+          "Репетиционная петля.md",
+          "Caption bench.md",
+          "Утренние группы.md",
+          "Next reading evening.md",
+          "Проба на матовой бумаге.md",
+          "The ferry chapter.md",
+          "Лодочки для окна.md",
+          "За кулисами.md"
+        ],
+        "ms": 497.19505999928515,
+        "limited": [
+          "Утренние группы.md",
+          "Next reading evening.md",
+          "Конец партии.md",
+          "Пересчёт реплик.md",
+          "Drawing language fixtures.md",
+          "Разбор по фазам.md",
+          "Table test.md",
+          "Spreadsheet rehearsal.md",
+          "Festival landing page.md",
+          "Driver settings.md"
+        ],
+        "poolMs": 418.5899130006874
+      },
+      {
+        "id": "a095d65aa2d1cf5521ac",
+        "paths": [
+          "Обмен у окна.md",
+          "Воскресная выдача.md",
+          "Returns at the seed shelf.md",
+          "Пакеты атласа.md",
+          "Витрина на втором этаже.md",
+          "Проба на матовой бумаге.md",
+          "Смотровая кабина.md",
+          "Фонд минералов.md",
+          "Вдоль старого канала.md",
+          "Back garden stack.md"
+        ],
+        "ms": 492.3941790002573,
+        "limited": [
+          "Обмен у окна.md",
+          "Воскресная выдача.md",
+          "Returns at the seed shelf.md",
+          "Лодочки для окна.md",
+          "Live set.md",
+          "Раскладка клавиш.md",
+          "Первые полчаса.md",
+          "Цитата пережила вёрстку.md",
+          "Next reading evening.md",
+          "Festival landing page.md"
+        ],
+        "poolMs": 420.0782600000821
+      },
+      {
+        "id": "185f668f9a813cdb9558",
+        "paths": [
+          "За кулисами.md",
+          "Вид с балкона.md",
+          "Лодочки для окна.md",
+          "Витрина на втором этаже.md",
+          "The quick change.md",
+          "Первые полчаса.md",
+          "Вдоль старого канала.md",
+          "Arrival counts.md",
+          "Обмен у окна.md",
+          "Фонд минералов.md"
+        ],
+        "ms": 472.9595499993593,
+        "limited": [
+          "За кулисами.md",
+          "Вид с балкона.md",
+          "The quick change.md",
+          "Фонд минералов.md",
+          "Цитата пережила вёрстку.md",
+          "Ровное поле.md",
+          "Прыгающий заголовок.md",
+          "Driver settings.md",
+          "Paper boat prototype.md",
+          "Караван облаков.md"
+        ],
+        "poolMs": 435.10731700007454
+      },
+      {
+        "id": "2aa8872b5416d81cc861",
+        "paths": [
+          "Вдоль старого канала.md",
+          "Type specimen.md",
+          "Прыгающий заголовок.md",
+          "Festival landing page.md",
+          "Лодочки для окна.md",
+          "Фонд минералов.md",
+          "Репетиционная петля.md",
+          "Витрина на втором этаже.md",
+          "Проба на матовой бумаге.md",
+          "За кулисами.md"
+        ],
+        "ms": 516.4598350002052,
+        "limited": [
+          "Вдоль старого канала.md",
+          "Type specimen.md",
+          "Лодочки для окна.md",
+          "Festival landing page.md",
+          "Пометки на полях.md",
+          "Вид с балкона.md",
+          "Caption bench.md",
+          "Поворот в паре.md",
+          "Разбор по фазам.md",
+          "Воскресная выдача.md"
+        ],
+        "poolMs": 489.27506300060486
+      },
+      {
+        "id": "f8d10849c92f2bd09d04",
+        "paths": [
+          "Репетиционная петля.md",
+          "Two pedal tests.md",
+          "Проба на матовой бумаге.md",
+          "Live set.md",
+          "Прогон в маленьком зале.md",
+          "Раскладка клавиш.md",
+          "Пометки на полях.md",
+          "Фонд минералов.md",
+          "Поворот в паре.md",
+          "Formation grid.md"
+        ],
+        "ms": 490.8356559990352,
+        "limited": [
+          "Two pedal tests.md",
+          "Live set.md",
+          "Ровное поле.md",
+          "Парные вещи.md",
+          "Пакеты атласа.md",
+          "Tile cache review.md",
+          "Трек над скоплением.md",
+          "Colour boundaries.md",
+          "Arrival counts.md",
+          "Table test.md"
+        ],
+        "poolMs": 426.08102100166434
+      },
+      {
+        "id": "eefe36a23e246f0f6a2c",
+        "paths": [
+          "Прогон в маленьком зале.md",
+          "Фонд минералов.md",
+          "Formation grid.md",
+          "Репетиционная петля.md",
+          "Витрина на втором этаже.md",
+          "The quick change.md",
+          "Вдоль старого канала.md",
+          "Поворот в паре.md",
+          "Лодочки для окна.md",
+          "Arrival counts.md"
+        ],
+        "ms": 501.09552100002475,
+        "limited": [
+          "Прогон в маленьком зале.md",
+          "Formation grid.md",
+          "The quick change.md",
+          "Поворот в паре.md",
+          "Раскладка клавиш.md",
+          "Ровное поле.md",
+          "Разбор по фазам.md",
+          "Разбор мест хранения.md",
+          "Colour boundaries.md",
+          "Driver settings.md"
+        ],
+        "poolMs": 523.0320800001209
+      },
+      {
+        "id": "a96740d0be4bea09947a",
+        "paths": [
+          "Live set.md",
+          "Two pedal tests.md",
+          "The quick change.md",
+          "Caption bench.md",
+          "Раскладка клавиш.md",
+          "Formation grid.md",
+          "Back garden stack.md",
+          "Drawing language fixtures.md",
+          "Table test.md",
+          "Screening room.md"
+        ],
+        "ms": 406.6788039999665,
+        "limited": [
+          "Live set.md",
+          "Раскладка клавиш.md",
+          "Screening room.md",
+          "Next reading evening.md",
+          "Tile cache review.md",
+          "Первые полосы.md",
+          "Приёмка плеера.md",
+          "Ровное поле.md",
+          "Spreadsheet rehearsal.md",
+          "Foot ring photographs.md"
+        ],
+        "poolMs": 391.3720849996025
+      },
+      {
+        "id": "e820cfee1d0dab19f183",
+        "paths": [
+          "Репетиционная петля.md",
+          "Приёмка плеера.md",
+          "Gallery load.md",
+          "Лодочки для окна.md",
+          "Прыгающий заголовок.md",
+          "Screening room.md",
+          "Вдоль старого канала.md",
+          "Caption bench.md",
+          "Tile cache review.md",
+          "Пометки на полях.md"
+        ],
+        "ms": 445.1175960002729,
+        "limited": [
+          "Репетиционная петля.md",
+          "Приёмка плеера.md",
+          "Gallery load.md",
+          "Festival landing page.md",
+          "Проба на матовой бумаге.md",
+          "Разговор о переводах.md",
+          "Смотровая кабина.md",
+          "Разбор по фазам.md",
+          "The quick change.md",
+          "Two pedal tests.md"
+        ],
+        "poolMs": 413.83586899974034
+      },
+      {
+        "id": "b31bd6463463eb63552c",
+        "paths": [
+          "Caption bench.md",
+          "Screening room.md",
+          "Back garden stack.md",
+          "The quick change.md",
+          "За кулисами.md",
+          "Colour boundaries.md",
+          "Прыгающий заголовок.md",
+          "Tile cache review.md",
+          "Drawing language fixtures.md",
+          "A month of margin notes.md"
+        ],
+        "ms": 416.0748699996475,
+        "limited": [
+          "Caption bench.md",
+          "Screening room.md",
+          "Прыгающий заголовок.md",
+          "Drawing language fixtures.md",
+          "Next reading evening.md",
+          "Пересчёт реплик.md",
+          "Вид с балкона.md",
+          "Репетиционная петля.md",
+          "Names along the river.md",
+          "Formation grid.md"
+        ],
+        "poolMs": 401.60221599944634
+      },
+      {
+        "id": "312da3368aa348d03182",
+        "paths": [
+          "Разговор о переводах.md",
+          "The ferry chapter.md",
+          "Проба на матовой бумаге.md",
+          "Фонд минералов.md",
+          "Лодочки для окна.md",
+          "Tile cache review.md",
+          "Вдоль старого канала.md",
+          "Цитата пережила вёрстку.md",
+          "Трек над скоплением.md",
+          "Next reading evening.md"
+        ],
+        "ms": 403.77747699858446,
+        "limited": [
+          "Разговор о переводах.md",
+          "The ferry chapter.md",
+          "Проба на матовой бумаге.md",
+          "Витрина на втором этаже.md",
+          "Караван облаков.md",
+          "Раскладка клавиш.md",
+          "Type specimen.md",
+          "Live set.md",
+          "Прыгающий заголовок.md",
+          "Paper boat prototype.md"
+        ],
+        "poolMs": 408.05845899922133
+      },
+      {
+        "id": "7df1346b72384552fe2d",
+        "paths": [
+          "Фонд минералов.md",
+          "Ровное поле.md",
+          "Проба на матовой бумаге.md",
+          "Back garden stack.md",
+          "Репетиционная петля.md",
+          "Трек над скоплением.md",
+          "Витрина на втором этаже.md",
+          "Вдоль старого канала.md",
+          "Вид с балкона.md",
+          "Screening room.md"
+        ],
+        "ms": 425.5906430007599,
+        "limited": [
+          "Ровное поле.md",
+          "Back garden stack.md",
+          "The quick change.md",
+          "За кулисами.md",
+          "Tile cache review.md",
+          "Раскладка клавиш.md",
+          "Разбор мест хранения.md",
+          "Поворот в паре.md",
+          "Type specimen.md",
+          "Live set.md"
+        ],
+        "poolMs": 454.29173599950445
+      },
+      {
+        "id": "32cd030d0b63cd3d3ab2",
+        "paths": [
+          "Returns at the seed shelf.md",
+          "Back garden stack.md",
+          "Screening room.md",
+          "Обмен у окна.md",
+          "Воскресная выдача.md",
+          "Table test.md",
+          "Two pedal tests.md",
+          "Arrival counts.md",
+          "Selvedge sampling.md",
+          "Formation grid.md"
+        ],
+        "ms": 411.66840699952445,
+        "limited": [
+          "Screening room.md",
+          "Обмен у окна.md",
+          "Воскресная выдача.md",
+          "Selvedge sampling.md",
+          "За кулисами.md",
+          "Витрина на втором этаже.md",
+          "Смотровая кабина.md",
+          "Names along the river.md",
+          "Type specimen.md",
+          "Разбор мест хранения.md"
+        ],
+        "poolMs": 459.4305360005819
+      },
+      {
+        "id": "ce8efed90414e837c0ba",
+        "paths": [
+          "Фонд минералов.md",
+          "Names along the river.md",
+          "Проба на матовой бумаге.md",
+          "Tile cache review.md",
+          "Витрина на втором этаже.md",
+          "Репетиционная петля.md",
+          "За кулисами.md",
+          "Пакеты атласа.md",
+          "Вдоль старого канала.md",
+          "Festival landing page.md"
+        ],
+        "ms": 475.92482499931066,
+        "limited": [
+          "Names along the river.md",
+          "Tile cache review.md",
+          "Витрина на втором этаже.md",
+          "Раскладка клавиш.md",
+          "Трек над скоплением.md",
+          "Цитата пережила вёрстку.md",
+          "Конец партии.md",
+          "Разбор мест хранения.md",
+          "The ferry chapter.md",
+          "Первые полосы.md"
+        ],
+        "poolMs": 440.0169549990096
+      },
+      {
+        "id": "9167e24f378ba683be06",
+        "paths": [
+          "Цитата пережила вёрстку.md",
+          "Вдоль старого канала.md",
+          "Фонд минералов.md",
+          "Витрина на втором этаже.md",
+          "Лодочки для окна.md",
+          "Пометки на полях.md",
+          "Прыгающий заголовок.md",
+          "Трек над скоплением.md",
+          "За кулисами.md",
+          "Семь минут на фасад.md"
+        ],
+        "ms": 389.6293970010447,
+        "limited": [
+          "Фонд минералов.md",
+          "Трек над скоплением.md",
+          "Разбор по фазам.md",
+          "Проба на матовой бумаге.md",
+          "Поворот в паре.md",
+          "Spreadsheet rehearsal.md",
+          "Первые полчаса.md",
+          "Festival landing page.md",
+          "Formation grid.md",
+          "Type specimen.md"
+        ],
+        "poolMs": 337.4108749994775
+      },
+      {
+        "id": "ea90497f3a38ffa18fdd",
+        "paths": [
+          "Paper boat prototype.md",
+          "Caption bench.md",
+          "Лодочки для окна.md",
+          "Selvedge sampling.md",
+          "The quick change.md",
+          "Tile cache review.md",
+          "Первые полосы.md",
+          "A month of margin notes.md",
+          "Back garden stack.md",
+          "Driver settings.md"
+        ],
+        "ms": 428.9565440012666,
+        "limited": [
+          "Paper boat prototype.md",
+          "Лодочки для окна.md",
+          "Foot ring photographs.md",
+          "Проба на матовой бумаге.md",
+          "Прыгающий заголовок.md",
+          "Обмен у окна.md",
+          "Вид с балкона.md",
+          "Воскресная выдача.md",
+          "Смотровая кабина.md",
+          "Type specimen.md"
+        ],
+        "poolMs": 446.8993650007178
+      },
+      {
+        "id": "2515295903ed2008b286",
+        "paths": [
+          "Table test.md",
+          "Репетиционная петля.md",
+          "Caption bench.md",
+          "Two pedal tests.md",
+          "Cold builds.md",
+          "Tile cache review.md",
+          "Arrival counts.md",
+          "Gallery load.md",
+          "Приёмка плеера.md",
+          "Screening room.md"
+        ],
+        "ms": 379.0013600009843,
+        "limited": [
+          "Репетиционная петля.md",
+          "Gallery load.md",
+          "Приёмка плеера.md",
+          "Screening room.md",
+          "Live set.md",
+          "Поворот в паре.md",
+          "The quick change.md",
+          "The ferry chapter.md",
+          "Караван облаков.md",
+          "Фонд минералов.md"
+        ],
+        "poolMs": 371.91265700130316
+      },
+      {
+        "id": "d29ff908035a72b4ff46",
+        "paths": [
+          "Driver settings.md",
+          "Live set.md",
+          "Проба на матовой бумаге.md",
+          "За кулисами.md",
+          "Смотровая кабина.md",
+          "Drawing language fixtures.md",
+          "Back garden stack.md",
+          "The quick change.md",
+          "Colour boundaries.md",
+          "Cold builds.md"
+        ],
+        "ms": 394.3320060006954,
+        "limited": [
+          "Driver settings.md",
+          "Live set.md",
+          "Проба на матовой бумаге.md",
+          "Смотровая кабина.md",
+          "Ровное поле.md",
+          "Фонд минералов.md",
+          "Разговор о переводах.md",
+          "Пересчёт реплик.md",
+          "Two pedal tests.md",
+          "Поворот в паре.md"
+        ],
+        "poolMs": 395.4841589984426
+      },
+      {
+        "id": "c9a7ec04879b3d16c8e1",
+        "paths": [
+          "Пометки на полях.md",
+          "Фонд минералов.md",
+          "Цитата пережила вёрстку.md",
+          "Вдоль старого канала.md",
+          "Витрина на втором этаже.md",
+          "A month of margin notes.md",
+          "Репетиционная петля.md",
+          "Лодочки для окна.md",
+          "Пакеты атласа.md",
+          "Приёмка плеера.md"
+        ],
+        "ms": 462.41873700091674,
+        "limited": [
+          "Пометки на полях.md",
+          "Фонд минералов.md",
+          "A month of margin notes.md",
+          "Вид с балкона.md",
+          "Воскресная выдача.md",
+          "Разбор мест хранения.md",
+          "Первые полчаса.md",
+          "Утренние группы.md",
+          "Cold builds.md",
+          "Караван облаков.md"
+        ],
+        "poolMs": 433.8853509998444
+      },
+      {
+        "id": "6339de23add5db31efdc",
+        "paths": [
+          "Tile cache review.md",
+          "A month of margin notes.md",
+          "Names along the river.md",
+          "Caption bench.md",
+          "Back garden stack.md",
+          "Cold builds.md",
+          "Morning route.md",
+          "Вдоль старого канала.md",
+          "Пакеты атласа.md",
+          "The quick change.md"
+        ],
+        "ms": 355.63846600052784,
+        "limited": [
+          "Caption bench.md",
+          "Drawing language fixtures.md",
+          "Festival landing page.md",
+          "The ferry chapter.md",
+          "Table test.md",
+          "Разговор о переводах.md",
+          "Type specimen.md",
+          "Gallery load.md",
+          "Приёмка плеера.md",
+          "Утренние группы.md"
+        ],
+        "poolMs": 344.53527299956477
+      },
+      {
+        "id": "23d2aeb56a4ff2e44e3a",
+        "paths": [
+          "Arrival counts.md",
+          "Первые полчаса.md",
+          "A month of margin notes.md",
+          "The quick change.md",
+          "Cold builds.md",
+          "Morning route.md",
+          "Утренние группы.md",
+          "Formation grid.md",
+          "Caption bench.md",
+          "Tile cache review.md"
+        ],
+        "ms": 442.89216400102305,
+        "limited": [
+          "Arrival counts.md",
+          "Первые полчаса.md",
+          "Утренние группы.md",
+          "Tile cache review.md",
+          "Прыгающий заголовок.md",
+          "Table test.md",
+          "Фонд минералов.md",
+          "The ferry chapter.md",
+          "Returns at the seed shelf.md",
+          "Караван облаков.md"
+        ],
+        "poolMs": 404.619195000123
+      },
+      {
+        "id": "cb15c42268bb08da079f",
+        "paths": [
+          "Next reading evening.md",
+          "A month of margin notes.md",
+          "Cold builds.md",
+          "Tile cache review.md",
+          "The ferry chapter.md",
+          "Разговор о переводах.md",
+          "Names along the river.md",
+          "Caption bench.md",
+          "Gallery load.md",
+          "За кулисами.md"
+        ],
+        "ms": 424.4960310006718,
+        "limited": [
+          "Next reading evening.md",
+          "Разговор о переводах.md",
+          "The quick change.md",
+          "Первые полчаса.md",
+          "Screening room.md",
+          "Витрина на втором этаже.md",
+          "Прыгающий заголовок.md",
+          "Drawing language fixtures.md",
+          "Парные вещи.md",
+          "Пересчёт реплик.md"
+        ],
+        "poolMs": 412.2975430000224
+      },
+      {
+        "id": "357690c00a08945a549f",
+        "paths": [
+          "Table test.md",
+          "Cold builds.md",
+          "Конец партии.md",
+          "Caption bench.md",
+          "Tile cache review.md",
+          "The quick change.md",
+          "Караван облаков.md",
+          "Back garden stack.md",
+          "Arrival counts.md",
+          "Воскресная выдача.md"
+        ],
+        "ms": 386.6554479991464,
+        "limited": [
+          "Table test.md",
+          "Конец партии.md",
+          "Arrival counts.md",
+          "Трек над скоплением.md",
+          "Пакеты атласа.md",
+          "Первые полосы.md",
+          "За кулисами.md",
+          "Next reading evening.md",
+          "Two pedal tests.md",
+          "Разбор мест хранения.md"
+        ],
+        "poolMs": 389.1259860010905
+      },
+      {
+        "id": "9efb95c83acb62617fab",
+        "paths": [
+          "Selvedge sampling.md",
+          "Colour boundaries.md",
+          "Первые полосы.md",
+          "The quick change.md",
+          "За кулисами.md",
+          "Вид с балкона.md",
+          "Воскресная выдача.md",
+          "Проба на матовой бумаге.md",
+          "Paper boat prototype.md",
+          "Парные вещи.md"
+        ],
+        "ms": 335.8030930012319,
+        "limited": [
+          "Selvedge sampling.md",
+          "Paper boat prototype.md",
+          "Вдоль старого канала.md",
+          "Караван облаков.md",
+          "Spreadsheet rehearsal.md",
+          "Driver settings.md",
+          "Прыгающий заголовок.md",
+          "Ровное поле.md",
+          "Прогон в маленьком зале.md",
+          "Раскладка клавиш.md"
+        ],
+        "poolMs": 328.6701630004245
+      },
+      {
+        "id": "ba0cae295b8b6b5b9067",
+        "paths": [
+          "Пересчёт реплик.md",
+          "Фонд минералов.md",
+          "Caption bench.md",
+          "Витрина на втором этаже.md",
+          "Проба на матовой бумаге.md",
+          "Репетиционная петля.md",
+          "Screening room.md",
+          "Прыгающий заголовок.md",
+          "За кулисами.md",
+          "Лодочки для окна.md"
+        ],
+        "ms": 392.72620500014455,
+        "limited": [
+          "Пересчёт реплик.md",
+          "Caption bench.md",
+          "Screening room.md",
+          "Прыгающий заголовок.md",
+          "Приёмка плеера.md",
+          "Утренние группы.md",
+          "Схемы без цвета.md",
+          "Пакеты атласа.md",
+          "Трек над скоплением.md",
+          "Смотровая кабина.md"
+        ],
+        "poolMs": 500.0043590007408
+      },
+      {
+        "id": "1fae4c0dc614ca04ba3a",
+        "paths": [
+          "Смотровая кабина.md",
+          "Проба на матовой бумаге.md",
+          "Лодочки для окна.md",
+          "Вдоль старого канала.md",
+          "Back garden stack.md",
+          "Репетиционная петля.md",
+          "Фонд минералов.md",
+          "Обмен у окна.md",
+          "Table test.md",
+          "Приёмка плеера.md"
+        ],
+        "ms": 545.7425430013245,
+        "limited": [
+          "Смотровая кабина.md",
+          "Проба на матовой бумаге.md",
+          "Приёмка плеера.md",
+          "Вид с балкона.md",
+          "Витрина на втором этаже.md",
+          "Первые полчаса.md",
+          "Поворот в паре.md",
+          "Tile cache review.md",
+          "Раскладка клавиш.md",
+          "Names along the river.md"
+        ],
+        "poolMs": 403.8359739988664
+      },
+      {
+        "id": "b624805af9b8b8721d62",
+        "paths": [
+          "The quick change.md",
+          "Caption bench.md",
+          "Поворот в паре.md",
+          "Screening room.md",
+          "A month of margin notes.md",
+          "Tile cache review.md",
+          "Two pedal tests.md",
+          "Cold builds.md",
+          "Table test.md",
+          "Прогон в маленьком зале.md"
+        ],
+        "ms": 382.8662569994776,
+        "limited": [
+          "Поворот в паре.md",
+          "Table test.md",
+          "Прогон в маленьком зале.md",
+          "Drawing language fixtures.md",
+          "Morning route.md",
+          "Back garden stack.md",
+          "Formation grid.md",
+          "Раскладка клавиш.md",
+          "Прыгающий заголовок.md",
+          "За кулисами.md"
+        ],
+        "poolMs": 394.98202100003255
+      },
+      {
+        "id": "cd77a803df19e2c7630f",
+        "paths": [
+          "The quick change.md",
+          "Tile cache review.md",
+          "Caption bench.md",
+          "Arrival counts.md",
+          "Back garden stack.md",
+          "Первые полчаса.md",
+          "Вид с балкона.md",
+          "Returns at the seed shelf.md",
+          "A month of margin notes.md",
+          "Foot ring photographs.md"
+        ],
+        "ms": 399.19019599983585,
+        "limited": [
+          "The quick change.md",
+          "Вид с балкона.md",
+          "Foot ring photographs.md",
+          "Two pedal tests.md",
+          "Смотровая кабина.md",
+          "Paper boat prototype.md",
+          "Конец партии.md",
+          "Type specimen.md",
+          "Drawing language fixtures.md",
+          "Трек над скоплением.md"
+        ],
+        "poolMs": 420.0195280009211
+      },
+      {
+        "id": "ec7750a3a78ecd152149",
+        "paths": [
+          "Трек над скоплением.md",
+          "Вдоль старого канала.md",
+          "Ровное поле.md",
+          "Прогон в маленьком зале.md",
+          "Витрина на втором этаже.md",
+          "Back garden stack.md",
+          "Репетиционная петля.md",
+          "Лодочки для окна.md",
+          "Пометки на полях.md",
+          "Проба на матовой бумаге.md"
+        ],
+        "ms": 436.20345199997246,
+        "limited": [
+          "Трек над скоплением.md",
+          "Прогон в маленьком зале.md",
+          "Back garden stack.md",
+          "Проба на матовой бумаге.md",
+          "Смотровая кабина.md",
+          "Воскресная выдача.md",
+          "Поворот в паре.md",
+          "Arrival counts.md",
+          "Разбор по фазам.md",
+          "Formation grid.md"
+        ],
+        "poolMs": 426.83260400008294
+      },
+      {
+        "id": "4e7ed19b0ab016864af8",
+        "paths": [
+          "Вдоль старого канала.md",
+          "Утренние группы.md",
+          "Первые полчаса.md",
+          "Arrival counts.md",
+          "Лодочки для окна.md",
+          "Витрина на втором этаже.md",
+          "Приёмка плеера.md",
+          "Фонд минералов.md",
+          "Разбор по фазам.md",
+          "Пометки на полях.md"
+        ],
+        "ms": 494.0213339996262,
+        "limited": [
+          "Утренние группы.md",
+          "Первые полчаса.md",
+          "Лодочки для окна.md",
+          "Arrival counts.md",
+          "Приёмка плеера.md",
+          "Фонд минералов.md",
+          "Пометки на полях.md",
+          "Воскресная выдача.md",
+          "Spreadsheet rehearsal.md",
+          "Type specimen.md"
+        ],
+        "poolMs": 548.0961379998917
+      },
+      {
+        "id": "7c9449d6118aa8ee0e03",
+        "paths": [
+          "Первые полосы.md",
+          "Selvedge sampling.md",
+          "Пометки на полях.md",
+          "Вдоль старого канала.md",
+          "Лодочки для окна.md",
+          "Colour boundaries.md",
+          "За кулисами.md",
+          "Вид с балкона.md",
+          "Репетиционная петля.md",
+          "Проба на матовой бумаге.md"
+        ],
+        "ms": 452.83881000068504,
+        "limited": [
+          "Первые полосы.md",
+          "Selvedge sampling.md",
+          "Репетиционная петля.md",
+          "Проба на матовой бумаге.md",
+          "Парные вещи.md",
+          "Прыгающий заголовок.md",
+          "Paper boat prototype.md",
+          "Раскладка клавиш.md",
+          "Пересчёт реплик.md",
+          "Воскресная выдача.md"
+        ],
+        "poolMs": 556.7638920001627
+      },
+      {
+        "id": "abae7cebd6ba91f240af",
+        "paths": [
+          "Лодочки для окна.md",
+          "Схемы без цвета.md",
+          "Вдоль старого канала.md",
+          "Первые полосы.md",
+          "Paper boat prototype.md",
+          "Разговор о переводах.md",
+          "Поворот в паре.md",
+          "Витрина на втором этаже.md",
+          "Смотровая кабина.md",
+          "Ровное поле.md"
+        ],
+        "ms": 446.87737099957303,
+        "limited": [
+          "Лодочки для окна.md",
+          "Схемы без цвета.md",
+          "Первые полосы.md",
+          "Tile cache review.md",
+          "Фонд минералов.md",
+          "Раскладка клавиш.md",
+          "The ferry chapter.md",
+          "Первые полчаса.md",
+          "Обмен у окна.md",
+          "Drawing language fixtures.md"
+        ],
+        "poolMs": 431.3308689997939
+      },
+      {
+        "id": "a4a58d92b0b5b434eade",
+        "paths": [
+          "Караван облаков.md",
+          "Table test.md",
+          "Проба на матовой бумаге.md",
+          "Конец партии.md",
+          "Лодочки для окна.md",
+          "Поворот в паре.md",
+          "Вдоль старого канала.md",
+          "Репетиционная петля.md",
+          "За кулисами.md",
+          "Обмен у окна.md"
+        ],
+        "ms": 427.6096250014234,
+        "limited": [
+          "Караван облаков.md",
+          "Table test.md",
+          "Обмен у окна.md",
+          "Трек над скоплением.md",
+          "Back garden stack.md",
+          "Разбор по фазам.md",
+          "The quick change.md",
+          "Пакеты атласа.md",
+          "Cold builds.md",
+          "Tile cache review.md"
+        ],
+        "poolMs": 393.5836019991257
+      },
+      {
+        "id": "be710addfca6a885acf8",
+        "paths": [
+          "Spreadsheet rehearsal.md",
+          "Tile cache review.md",
+          "Caption bench.md",
+          "Фонд минералов.md",
+          "Formation grid.md",
+          "Cold builds.md",
+          "Returns at the seed shelf.md",
+          "Разбор мест хранения.md",
+          "Drawing language fixtures.md",
+          "A month of margin notes.md"
+        ],
+        "ms": 393.8210500000423,
+        "limited": [
+          "Spreadsheet rehearsal.md",
+          "Фонд минералов.md",
+          "Разбор мест хранения.md",
+          "Foot ring photographs.md",
+          "Table test.md",
+          "Витрина на втором этаже.md",
+          "Приёмка плеера.md",
+          "Первые полчаса.md",
+          "Прогон в маленьком зале.md",
+          "Paper boat prototype.md"
+        ],
+        "poolMs": 392.2113150001678
+      },
+      {
+        "id": "3d2a527e37cadb754d9a",
+        "paths": [
+          "Разбор по фазам.md",
+          "Пересчёт реплик.md",
+          "Витрина на втором этаже.md",
+          "Cold builds.md",
+          "Репетиционная петля.md",
+          "Семь минут на фасад.md",
+          "Drawing language fixtures.md",
+          "Проба на матовой бумаге.md",
+          "За кулисами.md",
+          "Приёмка плеера.md"
+        ],
+        "ms": 472.69997100011096,
+        "limited": [
+          "Разбор по фазам.md",
+          "Cold builds.md",
+          "За кулисами.md",
+          "Вид с балкона.md",
+          "Первые полчаса.md",
+          "Трек над скоплением.md",
+          "Screening room.md",
+          "Formation grid.md",
+          "A month of margin notes.md",
+          "The ferry chapter.md"
+        ],
+        "poolMs": 572.7909960005491
+      },
+      {
+        "id": "8f840a5ba9dbb0948080",
+        "paths": [
+          "Пометки на полях.md",
+          "Утренние группы.md",
+          "Вдоль старого канала.md",
+          "Первые полчаса.md",
+          "Фонд минералов.md",
+          "Смотровая кабина.md",
+          "Репетиционная петля.md",
+          "Лодочки для окна.md",
+          "Воскресная выдача.md",
+          "Проба на матовой бумаге.md"
+        ],
+        "ms": 403.74824900027306,
+        "limited": [
+          "Воскресная выдача.md",
+          "Приёмка плеера.md",
+          "Поворот в паре.md",
+          "Схемы без цвета.md",
+          "The quick change.md",
+          "Разговор о переводах.md",
+          "Arrival counts.md",
+          "Ровное поле.md",
+          "Formation grid.md",
+          "Two pedal tests.md"
+        ],
+        "poolMs": 408.82913899986306
+      },
+      {
+        "id": "5cd025074a07ebbc684f",
+        "paths": [
+          "Colour boundaries.md",
+          "A month of margin notes.md",
+          "Paper boat prototype.md",
+          "Selvedge sampling.md",
+          "Первые полосы.md",
+          "The quick change.md",
+          "Morning route.md",
+          "Tile cache review.md",
+          "Cold builds.md",
+          "Arrival counts.md"
+        ],
+        "ms": 465.7297119993018,
+        "limited": [
+          "Colour boundaries.md",
+          "Первые полосы.md",
+          "Live set.md",
+          "Проба на матовой бумаге.md",
+          "Парные вещи.md",
+          "Festival landing page.md",
+          "Смотровая кабина.md",
+          "Прыгающий заголовок.md",
+          "Конец партии.md",
+          "Пересчёт реплик.md"
+        ],
+        "poolMs": 520.0719519998529
+      },
+      {
+        "id": "ff4c782852dde06d8b80",
+        "paths": [
+          "Витрина на втором этаже.md",
+          "Парные вещи.md",
+          "Вид с балкона.md",
+          "Проба на матовой бумаге.md",
+          "Вдоль старого канала.md",
+          "The quick change.md",
+          "Лодочки для окна.md",
+          "Смотровая кабина.md",
+          "Обмен у окна.md",
+          "Фонд минералов.md"
+        ],
+        "ms": 534.7094500011735,
+        "limited": [
+          "Витрина на втором этаже.md",
+          "Парные вещи.md",
+          "Обмен у окна.md",
+          "Фонд минералов.md",
+          "Раскладка клавиш.md",
+          "Воскресная выдача.md",
+          "Первые полосы.md",
+          "Table test.md",
+          "Foot ring photographs.md",
+          "Screening room.md"
+        ],
+        "poolMs": 500.3350599999976
+      },
+      {
+        "id": "4117fed57646959f1371",
+        "paths": [
+          "A month of margin notes.md",
+          "Tile cache review.md",
+          "Разговор о переводах.md",
+          "Cold builds.md",
+          "Formation grid.md",
+          "Цитата пережила вёрстку.md",
+          "Next reading evening.md",
+          "Back garden stack.md",
+          "The quick change.md",
+          "Caption bench.md"
+        ],
+        "ms": 556.3677179998194,
+        "limited": [
+          "A month of margin notes.md",
+          "Цитата пережила вёрстку.md",
+          "The quick change.md",
+          "Arrival counts.md",
+          "Прыгающий заголовок.md",
+          "Фонд минералов.md",
+          "Drawing language fixtures.md",
+          "Конец партии.md",
+          "Лодочки для окна.md",
+          "Table test.md"
+        ],
+        "poolMs": 503.49939900115714
+      },
+      {
+        "id": "0294c47aab89d6da4a25",
+        "paths": [
+          "Прыгающий заголовок.md",
+          "Репетиционная петля.md",
+          "Festival landing page.md",
+          "Фонд минералов.md",
+          "Type specimen.md",
+          "Проба на матовой бумаге.md",
+          "Цитата пережила вёрстку.md",
+          "Пересчёт реплик.md",
+          "Приёмка плеера.md",
+          "Caption bench.md"
+        ],
+        "ms": 548.6377039997024,
+        "limited": [
+          "Прыгающий заголовок.md",
+          "Festival landing page.md",
+          "Фонд минералов.md",
+          "Проба на матовой бумаге.md",
+          "Приёмка плеера.md",
+          "Трек над скоплением.md",
+          "Лодочки для окна.md",
+          "The quick change.md",
+          "The ferry chapter.md",
+          "Караван облаков.md"
+        ],
+        "poolMs": 566.9117610013927
+      }
+    ],
+    "diskBytes": 813700141
+  },
+  "bge": {
+    "arm": "candidate",
+    "track": "RET",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "1431c11e6303fc4a459cfad8174e7eeb1cd01a4e0bf32323203687abf6c24865",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 7904,
+    "modified": [],
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "queries": [
+      {
+        "id": "3e1f402516f68acdeb9f",
+        "paths": [
+          "Вдоль старого канала.md",
+          "Семь минут на фасад.md",
+          "Лодочки для окна.md",
+          "Morning route.md",
+          "Paper boat prototype.md",
+          "Caption bench.md",
+          "Gallery load.md",
+          "Table test.md",
+          "Cold builds.md",
+          "Проба на матовой бумаге.md"
+        ],
+        "limited": [
+          "Вдоль старого канала.md",
+          "Семь минут на фасад.md",
+          "Morning route.md",
+          "Cold builds.md",
+          "Вид с балкона.md",
+          "Пакеты атласа.md",
+          "Цитата пережила вёрстку.md",
+          "Foot ring photographs.md",
+          "Смотровая кабина.md",
+          "Приёмка плеера.md"
+        ],
+        "ms": 263,
+        "poolMs": 12,
+        "refineMs": 11505,
+        "detail": {
+          "size": 33,
+          "stage": "reranked",
+          "order": [
+            "Вдоль старого канала.md",
+            "Семь минут на фасад.md",
+            "Лодочки для окна.md",
+            "Morning route.md",
+            "Проба на матовой бумаге.md",
+            "Table test.md",
+            "Paper boat prototype.md",
+            "Caption bench.md",
+            "Gallery load.md",
+            "Cold builds.md"
+          ]
+        }
+      },
+      {
+        "id": "305ea993af29a9d05a0b",
+        "paths": [
+          "Morning route.md",
+          "Вдоль старого канала.md",
+          "Arrival counts.md",
+          "Утренние группы.md",
+          "Back garden stack.md",
+          "Первые полчаса.md",
+          "Лодочки для окна.md",
+          "The quick change.md",
+          "Paper boat prototype.md",
+          "Проба на матовой бумаге.md"
+        ],
+        "limited": [
+          "Morning route.md",
+          "Вдоль старого канала.md",
+          "Back garden stack.md",
+          "Вид с балкона.md",
+          "Names along the river.md",
+          "Конец партии.md",
+          "Приёмка плеера.md",
+          "Returns at the seed shelf.md",
+          "Type specimen.md",
+          "Караван облаков.md"
+        ],
+        "ms": 162,
+        "poolMs": 13,
+        "refineMs": 4238,
+        "detail": {
+          "size": 31,
+          "stage": "reranked",
+          "order": [
+            "Morning route.md",
+            "Вдоль старого канала.md",
+            "Arrival counts.md",
+            "Утренние группы.md",
+            "Back garden stack.md",
+            "Первые полчаса.md",
+            "Лодочки для окна.md",
+            "The quick change.md",
+            "Paper boat prototype.md",
+            "Проба на матовой бумаге.md"
+          ]
+        }
+      },
+      {
+        "id": "6ab398008a0fa24e1ea7",
+        "paths": [
+          "Formation grid.md",
+          "Поворот в паре.md",
+          "Репетиционная петля.md",
+          "Прогон в маленьком зале.md",
+          "Live set.md",
+          "Caption bench.md",
+          "Проба на матовой бумаге.md",
+          "Arrival counts.md",
+          "Festival landing page.md",
+          "The quick change.md"
+        ],
+        "limited": [
+          "The quick change.md",
+          "Screening room.md",
+          "Two pedal tests.md",
+          "Tile cache review.md",
+          "Пересчёт реплик.md",
+          "Первые полосы.md",
+          "A month of margin notes.md",
+          "Трек над скоплением.md",
+          "Пакеты атласа.md",
+          "Разбор по фазам.md"
+        ],
+        "ms": 171,
+        "poolMs": 8,
+        "refineMs": 4325,
+        "detail": {
+          "size": 28,
+          "stage": "reranked",
+          "order": [
+            "Formation grid.md",
+            "Поворот в паре.md",
+            "Caption bench.md",
+            "Репетиционная петля.md",
+            "Прогон в маленьком зале.md",
+            "Live set.md",
+            "Arrival counts.md",
+            "Проба на матовой бумаге.md",
+            "Festival landing page.md",
+            "The quick change.md"
+          ]
+        }
+      },
+      {
+        "id": "6baa04c0757d570a9e86",
+        "paths": [
+          "Foot ring photographs.md",
+          "Витрина на втором этаже.md",
+          "Фонд минералов.md",
+          "Driver settings.md",
+          "A month of margin notes.md",
+          "Back garden stack.md",
+          "Проба на матовой бумаге.md",
+          "Tile cache review.md",
+          "Парные вещи.md",
+          "Names along the river.md"
+        ],
+        "limited": [
+          "Foot ring photographs.md",
+          "Витрина на втором этаже.md",
+          "Two pedal tests.md",
+          "Returns at the seed shelf.md",
+          "Цитата пережила вёрстку.md",
+          "Selvedge sampling.md",
+          "Type specimen.md",
+          "Next reading evening.md",
+          "Раскладка клавиш.md",
+          "Table test.md"
+        ],
+        "ms": 385,
+        "poolMs": 66,
+        "refineMs": 12404,
+        "detail": {
+          "size": 37,
+          "stage": "reranked",
+          "order": [
+            "Foot ring photographs.md",
+            "Витрина на втором этаже.md",
+            "Driver settings.md",
+            "Фонд минералов.md",
+            "A month of margin notes.md",
+            "Tile cache review.md",
+            "Back garden stack.md",
+            "Проба на матовой бумаге.md",
+            "Парные вещи.md",
+            "Names along the river.md"
+          ]
+        }
+      },
+      {
+        "id": "7138b895216768ccc3f5",
+        "paths": [
+          "Cold builds.md",
+          "Drawing language fixtures.md",
+          "Tile cache review.md",
+          "Разбор по фазам.md",
+          "Caption bench.md",
+          "Пересчёт реплик.md",
+          "Приёмка плеера.md",
+          "A month of margin notes.md",
+          "Two pedal tests.md",
+          "Репетиционная петля.md"
+        ],
+        "limited": [
+          "Cold builds.md",
+          "Drawing language fixtures.md",
+          "Tile cache review.md",
+          "Разбор по фазам.md",
+          "Caption bench.md",
+          "A month of margin notes.md",
+          "Screening room.md",
+          "Прыгающий заголовок.md",
+          "Пакеты атласа.md",
+          "Colour boundaries.md"
+        ],
+        "ms": 265,
+        "poolMs": 5,
+        "refineMs": 2668,
+        "detail": {
+          "size": 35,
+          "stage": "reranked",
+          "order": [
+            "Cold builds.md",
+            "Drawing language fixtures.md",
+            "Разбор по фазам.md",
+            "Tile cache review.md",
+            "Пересчёт реплик.md",
+            "Caption bench.md",
+            "A month of margin notes.md",
+            "Приёмка плеера.md",
+            "Two pedal tests.md",
+            "Репетиционная петля.md"
+          ]
+        }
+      },
+      {
+        "id": "ec136c130e2c34df71c1",
+        "paths": [
+          "Вдоль старого канала.md",
+          "Morning route.md",
+          "Tile cache review.md",
+          "Утренние группы.md",
+          "Arrival counts.md",
+          "Table test.md",
+          "The quick change.md",
+          "Разговор о переводах.md",
+          "Back garden stack.md",
+          "Next reading evening.md"
+        ],
+        "limited": [
+          "Вдоль старого канала.md",
+          "Утренние группы.md",
+          "Table test.md",
+          "Caption bench.md",
+          "Пакеты атласа.md",
+          "Two pedal tests.md",
+          "За кулисами.md",
+          "Витрина на втором этаже.md",
+          "Прогон в маленьком зале.md",
+          "Цитата пережила вёрстку.md"
+        ],
+        "ms": 166,
+        "poolMs": 297,
+        "refineMs": 1447,
+        "detail": {
+          "size": 28,
+          "stage": "reranked",
+          "order": [
+            "Вдоль старого канала.md",
+            "Morning route.md",
+            "Tile cache review.md",
+            "Arrival counts.md",
+            "Утренние группы.md",
+            "Table test.md",
+            "Разговор о переводах.md",
+            "The quick change.md",
+            "Back garden stack.md",
+            "Next reading evening.md"
+          ]
+        }
+      },
+      {
+        "id": "7f16cbffa1f8427a6812",
+        "paths": [
+          "Фонд минералов.md",
+          "Разбор мест хранения.md",
+          "Пакеты атласа.md",
+          "Лодочки для окна.md",
+          "Конец партии.md",
+          "Репетиционная петля.md",
+          "Tile cache review.md",
+          "Приёмка плеера.md",
+          "Names along the river.md",
+          "Cold builds.md"
+        ],
+        "limited": [
+          "Фонд минералов.md",
+          "Разбор мест хранения.md",
+          "Пакеты атласа.md",
+          "Репетиционная петля.md",
+          "Table test.md",
+          "Вдоль старого канала.md",
+          "Разбор по фазам.md",
+          "Next reading evening.md",
+          "Пометки на полях.md",
+          "Смотровая кабина.md"
+        ],
+        "ms": 286,
+        "poolMs": 52,
+        "refineMs": 1417,
+        "detail": {
+          "size": 33,
+          "stage": "reranked",
+          "order": [
+            "Фонд минералов.md",
+            "Разбор мест хранения.md",
+            "Пакеты атласа.md",
+            "Конец партии.md",
+            "Репетиционная петля.md",
+            "Лодочки для окна.md",
+            "Приёмка плеера.md",
+            "Tile cache review.md",
+            "Names along the river.md",
+            "Cold builds.md"
+          ]
+        }
+      },
+      {
+        "id": "14300f56c285ecfeb25b",
+        "paths": [
+          "Type specimen.md",
+          "Festival landing page.md",
+          "Прыгающий заголовок.md",
+          "Caption bench.md",
+          "Репетиционная петля.md",
+          "Cold builds.md",
+          "Вдоль старого канала.md",
+          "Приёмка плеера.md",
+          "Tile cache review.md",
+          "Gallery load.md"
+        ],
+        "limited": [
+          "Cold builds.md",
+          "Tile cache review.md",
+          "Пометки на полях.md",
+          "Воскресная выдача.md",
+          "Arrival counts.md",
+          "Первые полчаса.md",
+          "Table test.md",
+          "Drawing language fixtures.md",
+          "Foot ring photographs.md",
+          "Прогон в маленьком зале.md"
+        ],
+        "ms": 194,
+        "poolMs": 7,
+        "refineMs": 1250,
+        "detail": {
+          "size": 34,
+          "stage": "reranked",
+          "order": [
+            "Type specimen.md",
+            "Festival landing page.md",
+            "Прыгающий заголовок.md",
+            "Caption bench.md",
+            "Репетиционная петля.md",
+            "Cold builds.md",
+            "Gallery load.md",
+            "Вдоль старого канала.md",
+            "Приёмка плеера.md",
+            "Tile cache review.md"
+          ]
+        }
+      },
+      {
+        "id": "1c4fa1048113ac3685de",
+        "paths": [
+          "Пакеты атласа.md",
+          "Tile cache review.md",
+          "Names along the river.md",
+          "Фонд минералов.md",
+          "Караван облаков.md",
+          "Table test.md",
+          "Drawing language fixtures.md",
+          "Пометки на полях.md",
+          "A month of margin notes.md",
+          "Back garden stack.md"
+        ],
+        "limited": [
+          "Пакеты атласа.md",
+          "Tile cache review.md",
+          "Воскресная выдача.md",
+          "Проба на матовой бумаге.md",
+          "Live set.md",
+          "Caption bench.md",
+          "Two pedal tests.md",
+          "Разбор по фазам.md",
+          "Пересчёт реплик.md",
+          "Первые полосы.md"
+        ],
+        "ms": 347,
+        "poolMs": 8,
+        "refineMs": 1731,
+        "detail": {
+          "size": 29,
+          "stage": "reranked",
+          "order": [
+            "Пакеты атласа.md",
+            "Tile cache review.md",
+            "Names along the river.md",
+            "Фонд минералов.md",
+            "Table test.md",
+            "Караван облаков.md",
+            "Пометки на полях.md",
+            "Drawing language fixtures.md",
+            "A month of margin notes.md",
+            "Back garden stack.md"
+          ]
+        }
+      },
+      {
+        "id": "b9d3f0c727a9146aa68d",
+        "paths": [
+          "Разговор о переводах.md",
+          "Caption bench.md",
+          "Next reading evening.md",
+          "The ferry chapter.md",
+          "The quick change.md",
+          "Drawing language fixtures.md",
+          "За кулисами.md",
+          "Screening room.md",
+          "Cold builds.md",
+          "A month of margin notes.md"
+        ],
+        "limited": [
+          "Next reading evening.md",
+          "Drawing language fixtures.md",
+          "Table test.md",
+          "Конец партии.md",
+          "Festival landing page.md",
+          "Driver settings.md",
+          "Пересчёт реплик.md",
+          "Spreadsheet rehearsal.md",
+          "Утренние группы.md",
+          "Formation grid.md"
+        ],
+        "ms": 343,
+        "poolMs": 35,
+        "refineMs": 2292,
+        "detail": {
+          "size": 30,
+          "stage": "reranked",
+          "order": [
+            "Разговор о переводах.md",
+            "Next reading evening.md",
+            "Caption bench.md",
+            "A month of margin notes.md",
+            "The ferry chapter.md",
+            "The quick change.md",
+            "Drawing language fixtures.md",
+            "За кулисами.md",
+            "Cold builds.md",
+            "Screening room.md"
+          ]
+        }
+      },
+      {
+        "id": "a095d65aa2d1cf5521ac",
+        "paths": [
+          "Returns at the seed shelf.md",
+          "Воскресная выдача.md",
+          "Обмен у окна.md",
+          "Смотровая кабина.md",
+          "Проба на матовой бумаге.md",
+          "Ровное поле.md",
+          "Витрина на втором этаже.md",
+          "Cold builds.md",
+          "Back garden stack.md",
+          "Tile cache review.md"
+        ],
+        "limited": [
+          "Returns at the seed shelf.md",
+          "Воскресная выдача.md",
+          "Обмен у окна.md",
+          "Live set.md",
+          "Лодочки для окна.md",
+          "Next reading evening.md",
+          "Festival landing page.md",
+          "Цитата пережила вёрстку.md",
+          "Первые полчаса.md",
+          "Разбор по фазам.md"
+        ],
+        "ms": 384,
+        "poolMs": 38,
+        "refineMs": 4827,
+        "detail": {
+          "size": 33,
+          "stage": "reranked",
+          "order": [
+            "Returns at the seed shelf.md",
+            "Воскресная выдача.md",
+            "Обмен у окна.md",
+            "Смотровая кабина.md",
+            "Проба на матовой бумаге.md",
+            "Ровное поле.md",
+            "Витрина на втором этаже.md",
+            "Tile cache review.md",
+            "Cold builds.md",
+            "Back garden stack.md"
+          ]
+        }
+      },
+      {
+        "id": "185f668f9a813cdb9558",
+        "paths": [
+          "За кулисами.md",
+          "Вид с балкона.md",
+          "The quick change.md",
+          "Arrival counts.md",
+          "Первые полчаса.md",
+          "Утренние группы.md",
+          "Витрина на втором этаже.md",
+          "Formation grid.md",
+          "Cold builds.md",
+          "Обмен у окна.md"
+        ],
+        "limited": [
+          "За кулисами.md",
+          "Вид с балкона.md",
+          "The quick change.md",
+          "Paper boat prototype.md",
+          "Фонд минералов.md",
+          "Next reading evening.md",
+          "Driver settings.md",
+          "Прыгающий заголовок.md",
+          "Караван облаков.md",
+          "Two pedal tests.md"
+        ],
+        "ms": 269,
+        "poolMs": 83,
+        "refineMs": 868,
+        "detail": {
+          "size": 24,
+          "stage": "reranked",
+          "order": [
+            "За кулисами.md",
+            "Вид с балкона.md",
+            "The quick change.md",
+            "Arrival counts.md",
+            "Первые полчаса.md",
+            "Formation grid.md",
+            "Обмен у окна.md",
+            "Утренние группы.md",
+            "Витрина на втором этаже.md",
+            "Cold builds.md"
+          ]
+        }
+      },
+      {
+        "id": "2aa8872b5416d81cc861",
+        "paths": [
+          "Type specimen.md",
+          "Festival landing page.md",
+          "Репетиционная петля.md",
+          "Прыгающий заголовок.md",
+          "Tile cache review.md",
+          "The quick change.md",
+          "Cold builds.md",
+          "Проба на матовой бумаге.md",
+          "Screening room.md",
+          "Names along the river.md"
+        ],
+        "limited": [
+          "Type specimen.md",
+          "Festival landing page.md",
+          "Caption bench.md",
+          "Вид с балкона.md",
+          "Вдоль старого канала.md",
+          "Лодочки для окна.md",
+          "Разбор по фазам.md",
+          "Colour boundaries.md",
+          "Пометки на полях.md",
+          "Трек над скоплением.md"
+        ],
+        "ms": 329,
+        "poolMs": 16,
+        "refineMs": 132,
+        "detail": {
+          "size": 33,
+          "stage": "reranked",
+          "order": [
+            "Type specimen.md",
+            "Festival landing page.md",
+            "Прыгающий заголовок.md",
+            "Репетиционная петля.md",
+            "Tile cache review.md",
+            "Cold builds.md",
+            "The quick change.md",
+            "Names along the river.md",
+            "Проба на матовой бумаге.md",
+            "Screening room.md"
+          ]
+        }
+      },
+      {
+        "id": "f8d10849c92f2bd09d04",
+        "paths": [
+          "Two pedal tests.md",
+          "Live set.md",
+          "Caption bench.md",
+          "Репетиционная петля.md",
+          "Прогон в маленьком зале.md",
+          "Раскладка клавиш.md",
+          "Formation grid.md",
+          "Back garden stack.md",
+          "Screening room.md",
+          "Витрина на втором этаже.md"
+        ],
+        "limited": [
+          "Two pedal tests.md",
+          "Live set.md",
+          "Tile cache review.md",
+          "Colour boundaries.md",
+          "Ровное поле.md",
+          "Парные вещи.md",
+          "Arrival counts.md",
+          "Трек над скоплением.md",
+          "Пакеты атласа.md",
+          "Table test.md"
+        ],
+        "ms": 248,
+        "poolMs": 37,
+        "refineMs": 557,
+        "detail": {
+          "size": 28,
+          "stage": "reranked",
+          "order": [
+            "Two pedal tests.md",
+            "Live set.md",
+            "Прогон в маленьком зале.md",
+            "Раскладка клавиш.md",
+            "Formation grid.md",
+            "Caption bench.md",
+            "Репетиционная петля.md",
+            "Screening room.md",
+            "Back garden stack.md",
+            "Витрина на втором этаже.md"
+          ]
+        }
+      },
+      {
+        "id": "eefe36a23e246f0f6a2c",
+        "paths": [
+          "Прогон в маленьком зале.md",
+          "Formation grid.md",
+          "Поворот в паре.md",
+          "The quick change.md",
+          "Arrival counts.md",
+          "Caption bench.md",
+          "Прыгающий заголовок.md",
+          "Screening room.md",
+          "Back garden stack.md",
+          "Table test.md"
+        ],
+        "limited": [
+          "Прогон в маленьком зале.md",
+          "Formation grid.md",
+          "Поворот в паре.md",
+          "The quick change.md",
+          "Раскладка клавиш.md",
+          "Ровное поле.md",
+          "Colour boundaries.md",
+          "Разбор по фазам.md",
+          "Driver settings.md",
+          "Drawing language fixtures.md"
+        ],
+        "ms": 249,
+        "poolMs": 6,
+        "refineMs": 62,
+        "detail": {
+          "size": 24,
+          "stage": "reranked",
+          "order": [
+            "Прогон в маленьком зале.md",
+            "Formation grid.md",
+            "Caption bench.md",
+            "Поворот в паре.md",
+            "Arrival counts.md",
+            "The quick change.md",
+            "Прыгающий заголовок.md",
+            "Screening room.md",
+            "Back garden stack.md",
+            "Table test.md"
+          ]
+        }
+      },
+      {
+        "id": "a96740d0be4bea09947a",
+        "paths": [
+          "Live set.md",
+          "Раскладка клавиш.md",
+          "Caption bench.md",
+          "Two pedal tests.md",
+          "Screening room.md",
+          "Репетиционная петля.md",
+          "Formation grid.md",
+          "Вдоль старого канала.md",
+          "The quick change.md",
+          "Morning route.md"
+        ],
+        "limited": [
+          "Live set.md",
+          "Раскладка клавиш.md",
+          "Screening room.md",
+          "Первые полосы.md",
+          "Приёмка плеера.md",
+          "Tile cache review.md",
+          "Foot ring photographs.md",
+          "Next reading evening.md",
+          "Spreadsheet rehearsal.md",
+          "Ровное поле.md"
+        ],
+        "ms": 367,
+        "poolMs": 8,
+        "refineMs": 57,
+        "detail": {
+          "size": 28,
+          "stage": "reranked",
+          "order": [
+            "Live set.md",
+            "Раскладка клавиш.md",
+            "Screening room.md",
+            "Caption bench.md",
+            "Two pedal tests.md",
+            "Formation grid.md",
+            "Репетиционная петля.md",
+            "Morning route.md",
+            "Вдоль старого канала.md",
+            "The quick change.md"
+          ]
+        }
+      },
+      {
+        "id": "e820cfee1d0dab19f183",
+        "paths": [
+          "Репетиционная петля.md",
+          "Gallery load.md",
+          "Screening room.md",
+          "Cold builds.md",
+          "Tile cache review.md",
+          "Caption bench.md",
+          "Прыгающий заголовок.md",
+          "Приёмка плеера.md",
+          "Festival landing page.md",
+          "Пересчёт реплик.md"
+        ],
+        "limited": [
+          "Репетиционная петля.md",
+          "Gallery load.md",
+          "Приёмка плеера.md",
+          "Festival landing page.md",
+          "The quick change.md",
+          "Разбор по фазам.md",
+          "Разговор о переводах.md",
+          "Проба на матовой бумаге.md",
+          "Two pedal tests.md",
+          "Смотровая кабина.md"
+        ],
+        "ms": 238,
+        "poolMs": 12,
+        "refineMs": 166,
+        "detail": {
+          "size": 30,
+          "stage": "reranked",
+          "order": [
+            "Репетиционная петля.md",
+            "Gallery load.md",
+            "Screening room.md",
+            "Cold builds.md",
+            "Tile cache review.md",
+            "Прыгающий заголовок.md",
+            "Caption bench.md",
+            "Пересчёт реплик.md",
+            "Приёмка плеера.md",
+            "Festival landing page.md"
+          ]
+        }
+      },
+      {
+        "id": "b31bd6463463eb63552c",
+        "paths": [
+          "Caption bench.md",
+          "Screening room.md",
+          "The quick change.md",
+          "Прыгающий заголовок.md",
+          "A month of margin notes.md",
+          "Drawing language fixtures.md",
+          "За кулисами.md",
+          "Tile cache review.md",
+          "Цитата пережила вёрстку.md",
+          "Foot ring photographs.md"
+        ],
+        "limited": [
+          "Caption bench.md",
+          "Screening room.md",
+          "Прыгающий заголовок.md",
+          "Drawing language fixtures.md",
+          "Репетиционная петля.md",
+          "Next reading evening.md",
+          "Пересчёт реплик.md",
+          "Formation grid.md",
+          "Names along the river.md",
+          "Вид с балкона.md"
+        ],
+        "ms": 213,
+        "poolMs": 6,
+        "refineMs": 622,
+        "detail": {
+          "size": 30,
+          "stage": "reranked",
+          "order": [
+            "Caption bench.md",
+            "Screening room.md",
+            "The quick change.md",
+            "Прыгающий заголовок.md",
+            "A month of margin notes.md",
+            "Drawing language fixtures.md",
+            "Foot ring photographs.md",
+            "Цитата пережила вёрстку.md",
+            "За кулисами.md",
+            "Tile cache review.md"
+          ]
+        }
+      },
+      {
+        "id": "312da3368aa348d03182",
+        "paths": [
+          "The ferry chapter.md",
+          "Разговор о переводах.md",
+          "Caption bench.md",
+          "A month of margin notes.md",
+          "Cold builds.md",
+          "Tile cache review.md",
+          "Вдоль старого канала.md",
+          "Репетиционная петля.md",
+          "Цитата пережила вёрстку.md",
+          "Festival landing page.md"
+        ],
+        "limited": [
+          "The ferry chapter.md",
+          "Разговор о переводах.md",
+          "Витрина на втором этаже.md",
+          "Type specimen.md",
+          "Live set.md",
+          "Paper boat prototype.md",
+          "Проба на матовой бумаге.md",
+          "Spreadsheet rehearsal.md",
+          "Караван облаков.md",
+          "Formation grid.md"
+        ],
+        "ms": 262,
+        "poolMs": 5,
+        "refineMs": 67,
+        "detail": {
+          "size": 39,
+          "stage": "reranked",
+          "order": [
+            "The ferry chapter.md",
+            "Разговор о переводах.md",
+            "A month of margin notes.md",
+            "Caption bench.md",
+            "Cold builds.md",
+            "Tile cache review.md",
+            "Festival landing page.md",
+            "Вдоль старого канала.md",
+            "Репетиционная петля.md",
+            "Цитата пережила вёрстку.md"
+          ]
+        }
+      },
+      {
+        "id": "7df1346b72384552fe2d",
+        "paths": [
+          "Ровное поле.md",
+          "Back garden stack.md",
+          "The quick change.md",
+          "Трек над скоплением.md",
+          "Проба на матовой бумаге.md",
+          "Screening room.md",
+          "Caption bench.md",
+          "Репетиционная петля.md",
+          "Festival landing page.md",
+          "Table test.md"
+        ],
+        "limited": [
+          "Ровное поле.md",
+          "Back garden stack.md",
+          "The quick change.md",
+          "Tile cache review.md",
+          "Type specimen.md",
+          "Live set.md",
+          "За кулисами.md",
+          "Names along the river.md",
+          "Поворот в паре.md",
+          "Разбор мест хранения.md"
+        ],
+        "ms": 261,
+        "poolMs": 14,
+        "refineMs": 655,
+        "detail": {
+          "size": 32,
+          "stage": "reranked",
+          "order": [
+            "Ровное поле.md",
+            "Back garden stack.md",
+            "Трек над скоплением.md",
+            "The quick change.md",
+            "Проба на матовой бумаге.md",
+            "Screening room.md",
+            "Festival landing page.md",
+            "Table test.md",
+            "Репетиционная петля.md",
+            "Caption bench.md"
+          ]
+        }
+      },
+      {
+        "id": "32cd030d0b63cd3d3ab2",
+        "paths": [
+          "Returns at the seed shelf.md",
+          "Обмен у окна.md",
+          "Воскресная выдача.md",
+          "Table test.md",
+          "Back garden stack.md",
+          "Проба на матовой бумаге.md",
+          "За кулисами.md",
+          "Formation grid.md",
+          "Фонд минералов.md",
+          "Spreadsheet rehearsal.md"
+        ],
+        "limited": [
+          "Обмен у окна.md",
+          "Воскресная выдача.md",
+          "За кулисами.md",
+          "Витрина на втором этаже.md",
+          "Selvedge sampling.md",
+          "Смотровая кабина.md",
+          "Names along the river.md",
+          "Screening room.md",
+          "Type specimen.md",
+          "Разбор мест хранения.md"
+        ],
+        "ms": 222,
+        "poolMs": 9,
+        "refineMs": 596,
+        "detail": {
+          "size": 23,
+          "stage": "reranked",
+          "order": [
+            "Returns at the seed shelf.md",
+            "Обмен у окна.md",
+            "Воскресная выдача.md",
+            "Table test.md",
+            "Back garden stack.md",
+            "Проба на матовой бумаге.md",
+            "За кулисами.md",
+            "Formation grid.md",
+            "Spreadsheet rehearsal.md",
+            "Фонд минералов.md"
+          ]
+        }
+      },
+      {
+        "id": "ce8efed90414e837c0ba",
+        "paths": [
+          "Names along the river.md",
+          "Tile cache review.md",
+          "Festival landing page.md",
+          "Репетиционная петля.md",
+          "Пакеты атласа.md",
+          "Фонд минералов.md",
+          "Table test.md",
+          "Cold builds.md",
+          "Проба на матовой бумаге.md",
+          "Пометки на полях.md"
+        ],
+        "limited": [
+          "Names along the river.md",
+          "Tile cache review.md",
+          "Screening room.md",
+          "Витрина на втором этаже.md",
+          "The ferry chapter.md",
+          "Разбор мест хранения.md",
+          "Трек над скоплением.md",
+          "Two pedal tests.md",
+          "Конец партии.md",
+          "Цитата пережила вёрстку.md"
+        ],
+        "ms": 244,
+        "poolMs": 6,
+        "refineMs": 73,
+        "detail": {
+          "size": 33,
+          "stage": "reranked",
+          "order": [
+            "Names along the river.md",
+            "Festival landing page.md",
+            "Tile cache review.md",
+            "Репетиционная петля.md",
+            "Пакеты атласа.md",
+            "Фонд минералов.md",
+            "Table test.md",
+            "Cold builds.md",
+            "Пометки на полях.md",
+            "Проба на матовой бумаге.md"
+          ]
+        }
+      },
+      {
+        "id": "9167e24f378ba683be06",
+        "paths": [
+          "Фонд минералов.md",
+          "Цитата пережила вёрстку.md",
+          "Репетиционная петля.md",
+          "Витрина на втором этаже.md",
+          "Прыгающий заголовок.md",
+          "Проба на матовой бумаге.md",
+          "Drawing language fixtures.md",
+          "Разбор мест хранения.md",
+          "Cold builds.md",
+          "Трек над скоплением.md"
+        ],
+        "limited": [
+          "Фонд минералов.md",
+          "Проба на матовой бумаге.md",
+          "Трек над скоплением.md",
+          "Разбор по фазам.md",
+          "Spreadsheet rehearsal.md",
+          "Festival landing page.md",
+          "Type specimen.md",
+          "Первые полчаса.md",
+          "Formation grid.md",
+          "Поворот в паре.md"
+        ],
+        "ms": 199,
+        "poolMs": 12,
+        "refineMs": 88,
+        "detail": {
+          "size": 32,
+          "stage": "reranked",
+          "order": [
+            "Цитата пережила вёрстку.md",
+            "Фонд минералов.md",
+            "Репетиционная петля.md",
+            "Витрина на втором этаже.md",
+            "Прыгающий заголовок.md",
+            "Drawing language fixtures.md",
+            "Проба на матовой бумаге.md",
+            "Cold builds.md",
+            "Разбор мест хранения.md",
+            "Трек над скоплением.md"
+          ]
+        }
+      },
+      {
+        "id": "ea90497f3a38ffa18fdd",
+        "paths": [
+          "Paper boat prototype.md",
+          "Лодочки для окна.md",
+          "Первые полосы.md",
+          "Selvedge sampling.md",
+          "Back garden stack.md",
+          "Витрина на втором этаже.md",
+          "Вдоль старого канала.md",
+          "Caption bench.md",
+          "The quick change.md",
+          "Проба на матовой бумаге.md"
+        ],
+        "limited": [
+          "Paper boat prototype.md",
+          "Лодочки для окна.md",
+          "Проба на матовой бумаге.md",
+          "Foot ring photographs.md",
+          "Обмен у окна.md",
+          "Прыгающий заголовок.md",
+          "Вид с балкона.md",
+          "Type specimen.md",
+          "Смотровая кабина.md",
+          "Воскресная выдача.md"
+        ],
+        "ms": 366,
+        "poolMs": 8,
+        "refineMs": 1608,
+        "detail": {
+          "size": 40,
+          "stage": "reranked",
+          "order": [
+            "Paper boat prototype.md",
+            "Лодочки для окна.md",
+            "Selvedge sampling.md",
+            "Первые полосы.md",
+            "Back garden stack.md",
+            "Витрина на втором этаже.md",
+            "Вдоль старого канала.md",
+            "Caption bench.md",
+            "The quick change.md",
+            "Проба на матовой бумаге.md"
+          ]
+        }
+      },
+      {
+        "id": "2515295903ed2008b286",
+        "paths": [
+          "Приёмка плеера.md",
+          "Two pedal tests.md",
+          "Репетиционная петля.md",
+          "Tile cache review.md",
+          "Drawing language fixtures.md",
+          "Live set.md",
+          "Gallery load.md",
+          "Пакеты атласа.md",
+          "Caption bench.md",
+          "Screening room.md"
+        ],
+        "limited": [
+          "Приёмка плеера.md",
+          "Репетиционная петля.md",
+          "Live set.md",
+          "Gallery load.md",
+          "Screening room.md",
+          "The quick change.md",
+          "Поворот в паре.md",
+          "Фонд минералов.md",
+          "The ferry chapter.md",
+          "Караван облаков.md"
+        ],
+        "ms": 186,
+        "poolMs": 5,
+        "refineMs": 41,
+        "detail": {
+          "size": 25,
+          "stage": "reranked",
+          "order": [
+            "Приёмка плеера.md",
+            "Two pedal tests.md",
+            "Репетиционная петля.md",
+            "Caption bench.md",
+            "Пакеты атласа.md",
+            "Drawing language fixtures.md",
+            "Tile cache review.md",
+            "Gallery load.md",
+            "Live set.md",
+            "Screening room.md"
+          ]
+        }
+      },
+      {
+        "id": "d29ff908035a72b4ff46",
+        "paths": [
+          "Driver settings.md",
+          "Проба на матовой бумаге.md",
+          "Back garden stack.md",
+          "Drawing language fixtures.md",
+          "Live set.md",
+          "Смотровая кабина.md",
+          "Репетиционная петля.md",
+          "За кулисами.md",
+          "Фонд минералов.md",
+          "Cold builds.md"
+        ],
+        "limited": [
+          "Driver settings.md",
+          "Проба на матовой бумаге.md",
+          "Live set.md",
+          "Смотровая кабина.md",
+          "Фонд минералов.md",
+          "Ровное поле.md",
+          "Разговор о переводах.md",
+          "Two pedal tests.md",
+          "Пересчёт реплик.md",
+          "Screening room.md"
+        ],
+        "ms": 198,
+        "poolMs": 5,
+        "refineMs": 54,
+        "detail": {
+          "size": 32,
+          "stage": "reranked",
+          "order": [
+            "Driver settings.md",
+            "Смотровая кабина.md",
+            "Проба на матовой бумаге.md",
+            "Back garden stack.md",
+            "Live set.md",
+            "Drawing language fixtures.md",
+            "Репетиционная петля.md",
+            "За кулисами.md",
+            "Фонд минералов.md",
+            "Cold builds.md"
+          ]
+        }
+      },
+      {
+        "id": "c9a7ec04879b3d16c8e1",
+        "paths": [
+          "Пометки на полях.md",
+          "A month of margin notes.md",
+          "Цитата пережила вёрстку.md",
+          "Tile cache review.md",
+          "Витрина на втором этаже.md",
+          "Проба на матовой бумаге.md",
+          "Фонд минералов.md",
+          "Репетиционная петля.md",
+          "Cold builds.md",
+          "Вдоль старого канала.md"
+        ],
+        "limited": [
+          "Пометки на полях.md",
+          "A month of margin notes.md",
+          "Фонд минералов.md",
+          "Cold builds.md",
+          "Разбор мест хранения.md",
+          "Spreadsheet rehearsal.md",
+          "Воскресная выдача.md",
+          "Караван облаков.md",
+          "Live set.md",
+          "Утренние группы.md"
+        ],
+        "ms": 214,
+        "poolMs": 7,
+        "refineMs": 86,
+        "detail": {
+          "size": 46,
+          "stage": "reranked",
+          "order": [
+            "Пометки на полях.md",
+            "A month of margin notes.md",
+            "Цитата пережила вёрстку.md",
+            "Tile cache review.md",
+            "Витрина на втором этаже.md",
+            "Проба на матовой бумаге.md",
+            "Фонд минералов.md",
+            "Репетиционная петля.md",
+            "Cold builds.md",
+            "Вдоль старого канала.md"
+          ]
+        }
+      },
+      {
+        "id": "6339de23add5db31efdc",
+        "paths": [
+          "Names along the river.md",
+          "Пакеты атласа.md",
+          "Tile cache review.md",
+          "Вдоль старого канала.md",
+          "Festival landing page.md",
+          "Gallery load.md",
+          "A month of margin notes.md",
+          "Back garden stack.md",
+          "Morning route.md",
+          "Репетиционная петля.md"
+        ],
+        "limited": [
+          "Festival landing page.md",
+          "Gallery load.md",
+          "Drawing language fixtures.md",
+          "Caption bench.md",
+          "Разговор о переводах.md",
+          "Type specimen.md",
+          "Приёмка плеера.md",
+          "Утренние группы.md",
+          "Караван облаков.md",
+          "The ferry chapter.md"
+        ],
+        "ms": 240,
+        "poolMs": 6,
+        "refineMs": 51,
+        "detail": {
+          "size": 33,
+          "stage": "reranked",
+          "order": [
+            "Names along the river.md",
+            "Пакеты атласа.md",
+            "Tile cache review.md",
+            "A month of margin notes.md",
+            "Вдоль старого канала.md",
+            "Festival landing page.md",
+            "Gallery load.md",
+            "Репетиционная петля.md",
+            "Back garden stack.md",
+            "Morning route.md"
+          ]
+        }
+      },
+      {
+        "id": "23d2aeb56a4ff2e44e3a",
+        "paths": [
+          "Первые полчаса.md",
+          "Arrival counts.md",
+          "Утренние группы.md",
+          "The quick change.md",
+          "Вдоль старого канала.md",
+          "Caption bench.md",
+          "За кулисами.md",
+          "Gallery load.md",
+          "Morning route.md",
+          "Cold builds.md"
+        ],
+        "limited": [
+          "Первые полчаса.md",
+          "Arrival counts.md",
+          "Утренние группы.md",
+          "Table test.md",
+          "Tile cache review.md",
+          "Лодочки для окна.md",
+          "Фонд минералов.md",
+          "The ferry chapter.md",
+          "Прыгающий заголовок.md",
+          "Returns at the seed shelf.md"
+        ],
+        "ms": 264,
+        "poolMs": 5,
+        "refineMs": 51,
+        "detail": {
+          "size": 29,
+          "stage": "reranked",
+          "order": [
+            "Первые полчаса.md",
+            "Arrival counts.md",
+            "Утренние группы.md",
+            "The quick change.md",
+            "Вдоль старого канала.md",
+            "Caption bench.md",
+            "За кулисами.md",
+            "Gallery load.md",
+            "Morning route.md",
+            "Cold builds.md"
+          ]
+        }
+      },
+      {
+        "id": "cb15c42268bb08da079f",
+        "paths": [
+          "Next reading evening.md",
+          "Разговор о переводах.md",
+          "A month of margin notes.md",
+          "Cold builds.md",
+          "Tile cache review.md",
+          "Screening room.md",
+          "The quick change.md",
+          "Caption bench.md",
+          "Names along the river.md",
+          "Table test.md"
+        ],
+        "limited": [
+          "Next reading evening.md",
+          "Разговор о переводах.md",
+          "Screening room.md",
+          "The quick change.md",
+          "Первые полчаса.md",
+          "Витрина на втором этаже.md",
+          "Drawing language fixtures.md",
+          "Прыгающий заголовок.md",
+          "Пометки на полях.md",
+          "Парные вещи.md"
+        ],
+        "ms": 234,
+        "poolMs": 6,
+        "refineMs": 56,
+        "detail": {
+          "size": 35,
+          "stage": "reranked",
+          "order": [
+            "Next reading evening.md",
+            "Cold builds.md",
+            "A month of margin notes.md",
+            "Разговор о переводах.md",
+            "Tile cache review.md",
+            "Screening room.md",
+            "The quick change.md",
+            "Caption bench.md",
+            "Names along the river.md",
+            "Table test.md"
+          ]
+        }
+      },
+      {
+        "id": "357690c00a08945a549f",
+        "paths": [
+          "Table test.md",
+          "Конец партии.md",
+          "Проба на матовой бумаге.md",
+          "Вдоль старого канала.md",
+          "Караван облаков.md",
+          "Arrival counts.md",
+          "Воскресная выдача.md",
+          "Лодочки для окна.md",
+          "Back garden stack.md",
+          "A month of margin notes.md"
+        ],
+        "limited": [
+          "Table test.md",
+          "Конец партии.md",
+          "Arrival counts.md",
+          "Трек над скоплением.md",
+          "Первые полосы.md",
+          "Пакеты атласа.md",
+          "Next reading evening.md",
+          "За кулисами.md",
+          "Two pedal tests.md",
+          "Разбор мест хранения.md"
+        ],
+        "ms": 206,
+        "poolMs": 6,
+        "refineMs": 46,
+        "detail": {
+          "size": 32,
+          "stage": "reranked",
+          "order": [
+            "Table test.md",
+            "Конец партии.md",
+            "Проба на матовой бумаге.md",
+            "Вдоль старого канала.md",
+            "Караван облаков.md",
+            "Arrival counts.md",
+            "Воскресная выдача.md",
+            "A month of margin notes.md",
+            "Лодочки для окна.md",
+            "Back garden stack.md"
+          ]
+        }
+      },
+      {
+        "id": "9efb95c83acb62617fab",
+        "paths": [
+          "Selvedge sampling.md",
+          "Colour boundaries.md",
+          "Первые полосы.md",
+          "The quick change.md",
+          "Back garden stack.md",
+          "За кулисами.md",
+          "Воскресная выдача.md",
+          "Вид с балкона.md",
+          "Проба на матовой бумаге.md",
+          "Paper boat prototype.md"
+        ],
+        "limited": [
+          "Selvedge sampling.md",
+          "Paper boat prototype.md",
+          "Вдоль старого канала.md",
+          "Караван облаков.md",
+          "Spreadsheet rehearsal.md",
+          "Driver settings.md",
+          "Прыгающий заголовок.md",
+          "Ровное поле.md",
+          "Прогон в маленьком зале.md",
+          "Раскладка клавиш.md"
+        ],
+        "ms": 101,
+        "poolMs": 4,
+        "refineMs": 599,
+        "detail": {
+          "size": 23,
+          "stage": "reranked",
+          "order": [
+            "Selvedge sampling.md",
+            "Colour boundaries.md",
+            "Первые полосы.md",
+            "The quick change.md",
+            "За кулисами.md",
+            "Back garden stack.md",
+            "Вид с балкона.md",
+            "Paper boat prototype.md",
+            "Воскресная выдача.md",
+            "Проба на матовой бумаге.md"
+          ]
+        }
+      },
+      {
+        "id": "ba0cae295b8b6b5b9067",
+        "paths": [
+          "Screening room.md",
+          "Пересчёт реплик.md",
+          "Caption bench.md",
+          "Прыгающий заголовок.md",
+          "Cold builds.md",
+          "Gallery load.md",
+          "The quick change.md",
+          "За кулисами.md",
+          "Прогон в маленьком зале.md",
+          "Репетиционная петля.md"
+        ],
+        "limited": [
+          "Screening room.md",
+          "Пересчёт реплик.md",
+          "Caption bench.md",
+          "Прыгающий заголовок.md",
+          "Трек над скоплением.md",
+          "Приёмка плеера.md",
+          "Утренние группы.md",
+          "Names along the river.md",
+          "Пакеты атласа.md",
+          "Схемы без цвета.md"
+        ],
+        "ms": 200,
+        "poolMs": 5,
+        "refineMs": 45,
+        "detail": {
+          "size": 29,
+          "stage": "reranked",
+          "order": [
+            "Пересчёт реплик.md",
+            "Screening room.md",
+            "Caption bench.md",
+            "Прыгающий заголовок.md",
+            "Cold builds.md",
+            "Gallery load.md",
+            "Прогон в маленьком зале.md",
+            "The quick change.md",
+            "За кулисами.md",
+            "Репетиционная петля.md"
+          ]
+        }
+      },
+      {
+        "id": "1fae4c0dc614ca04ba3a",
+        "paths": [
+          "Проба на матовой бумаге.md",
+          "Смотровая кабина.md",
+          "Cold builds.md",
+          "Вдоль старого канала.md",
+          "Table test.md",
+          "Back garden stack.md",
+          "Tile cache review.md",
+          "Вид с балкона.md",
+          "Репетиционная петля.md",
+          "Лодочки для окна.md"
+        ],
+        "limited": [
+          "Проба на матовой бумаге.md",
+          "Смотровая кабина.md",
+          "Tile cache review.md",
+          "Вид с балкона.md",
+          "Витрина на втором этаже.md",
+          "Names along the river.md",
+          "A month of margin notes.md",
+          "Приёмка плеера.md",
+          "Driver settings.md",
+          "Первые полчаса.md"
+        ],
+        "ms": 173,
+        "poolMs": 4,
+        "refineMs": 69,
+        "detail": {
+          "size": 41,
+          "stage": "reranked",
+          "order": [
+            "Проба на матовой бумаге.md",
+            "Смотровая кабина.md",
+            "Лодочки для окна.md",
+            "Cold builds.md",
+            "Вдоль старого канала.md",
+            "Вид с балкона.md",
+            "Репетиционная петля.md",
+            "Table test.md",
+            "Back garden stack.md",
+            "Tile cache review.md"
+          ]
+        }
+      },
+      {
+        "id": "b624805af9b8b8721d62",
+        "paths": [
+          "Поворот в паре.md",
+          "The quick change.md",
+          "Caption bench.md",
+          "Репетиционная петля.md",
+          "Screening room.md",
+          "Live set.md",
+          "Table test.md",
+          "Back garden stack.md",
+          "Drawing language fixtures.md",
+          "Two pedal tests.md"
+        ],
+        "limited": [
+          "Поворот в паре.md",
+          "Table test.md",
+          "Back garden stack.md",
+          "Drawing language fixtures.md",
+          "Прогон в маленьком зале.md",
+          "Formation grid.md",
+          "Раскладка клавиш.md",
+          "Прыгающий заголовок.md",
+          "За кулисами.md",
+          "Первые полчаса.md"
+        ],
+        "ms": 173,
+        "poolMs": 5,
+        "refineMs": 40,
+        "detail": {
+          "size": 28,
+          "stage": "reranked",
+          "order": [
+            "Поворот в паре.md",
+            "The quick change.md",
+            "Screening room.md",
+            "Caption bench.md",
+            "Репетиционная петля.md",
+            "Live set.md",
+            "Two pedal tests.md",
+            "Table test.md",
+            "Back garden stack.md",
+            "Drawing language fixtures.md"
+          ]
+        }
+      },
+      {
+        "id": "cd77a803df19e2c7630f",
+        "paths": [
+          "The quick change.md",
+          "Arrival counts.md",
+          "Первые полчаса.md",
+          "Вид с балкона.md",
+          "Caption bench.md",
+          "За кулисами.md",
+          "Утренние группы.md",
+          "Screening room.md",
+          "Tile cache review.md",
+          "Разговор о переводах.md"
+        ],
+        "limited": [
+          "The quick change.md",
+          "Вид с балкона.md",
+          "Two pedal tests.md",
+          "Foot ring photographs.md",
+          "Смотровая кабина.md",
+          "Конец партии.md",
+          "Paper boat prototype.md",
+          "Drawing language fixtures.md",
+          "Type specimen.md",
+          "Трек над скоплением.md"
+        ],
+        "ms": 207,
+        "poolMs": 9,
+        "refineMs": 37,
+        "detail": {
+          "size": 25,
+          "stage": "reranked",
+          "order": [
+            "The quick change.md",
+            "Arrival counts.md",
+            "Первые полчаса.md",
+            "Вид с балкона.md",
+            "Утренние группы.md",
+            "Caption bench.md",
+            "Разговор о переводах.md",
+            "За кулисами.md",
+            "Screening room.md",
+            "Tile cache review.md"
+          ]
+        }
+      },
+      {
+        "id": "ec7750a3a78ecd152149",
+        "paths": [
+          "Трек над скоплением.md",
+          "Back garden stack.md",
+          "Ровное поле.md",
+          "Вдоль старого канала.md",
+          "Проба на матовой бумаге.md",
+          "Tile cache review.md",
+          "Репетиционная петля.md",
+          "Витрина на втором этаже.md",
+          "The quick change.md",
+          "Лодочки для окна.md"
+        ],
+        "limited": [
+          "Трек над скоплением.md",
+          "Back garden stack.md",
+          "Проба на матовой бумаге.md",
+          "Arrival counts.md",
+          "Смотровая кабина.md",
+          "Прогон в маленьком зале.md",
+          "Formation grid.md",
+          "Gallery load.md",
+          "Поворот в паре.md",
+          "Spreadsheet rehearsal.md"
+        ],
+        "ms": 196,
+        "poolMs": 9,
+        "refineMs": 94,
+        "detail": {
+          "size": 44,
+          "stage": "reranked",
+          "order": [
+            "Трек над скоплением.md",
+            "Back garden stack.md",
+            "Ровное поле.md",
+            "Вдоль старого канала.md",
+            "Витрина на втором этаже.md",
+            "Tile cache review.md",
+            "Проба на матовой бумаге.md",
+            "Репетиционная петля.md",
+            "Лодочки для окна.md",
+            "The quick change.md"
+          ]
+        }
+      },
+      {
+        "id": "4e7ed19b0ab016864af8",
+        "paths": [
+          "Утренние группы.md",
+          "Arrival counts.md",
+          "Первые полчаса.md",
+          "Вдоль старого канала.md",
+          "Приёмка плеера.md",
+          "Morning route.md",
+          "Caption bench.md",
+          "The quick change.md",
+          "Cold builds.md",
+          "Репетиционная петля.md"
+        ],
+        "limited": [
+          "Утренние группы.md",
+          "Arrival counts.md",
+          "Первые полчаса.md",
+          "Приёмка плеера.md",
+          "Фонд минералов.md",
+          "Пометки на полях.md",
+          "Воскресная выдача.md",
+          "Лодочки для окна.md",
+          "Spreadsheet rehearsal.md",
+          "Names along the river.md"
+        ],
+        "ms": 410,
+        "poolMs": 65,
+        "refineMs": 230,
+        "detail": {
+          "size": 33,
+          "stage": "reranked",
+          "order": [
+            "Arrival counts.md",
+            "Утренние группы.md",
+            "Первые полчаса.md",
+            "Вдоль старого канала.md",
+            "Приёмка плеера.md",
+            "Caption bench.md",
+            "Morning route.md",
+            "The quick change.md",
+            "Cold builds.md",
+            "Репетиционная петля.md"
+          ]
+        }
+      },
+      {
+        "id": "7c9449d6118aa8ee0e03",
+        "paths": [
+          "Первые полосы.md",
+          "Selvedge sampling.md",
+          "The quick change.md",
+          "Colour boundaries.md",
+          "Cold builds.md",
+          "За кулисами.md",
+          "Paper boat prototype.md",
+          "Вид с балкона.md",
+          "Spreadsheet rehearsal.md",
+          "Витрина на втором этаже.md"
+        ],
+        "limited": [
+          "Первые полосы.md",
+          "Selvedge sampling.md",
+          "Paper boat prototype.md",
+          "Репетиционная петля.md",
+          "Парные вещи.md",
+          "Проба на матовой бумаге.md",
+          "Воскресная выдача.md",
+          "Прыгающий заголовок.md",
+          "Caption bench.md",
+          "Схемы без цвета.md"
+        ],
+        "ms": 302,
+        "poolMs": 5,
+        "refineMs": 51,
+        "detail": {
+          "size": 24,
+          "stage": "reranked",
+          "order": [
+            "Первые полосы.md",
+            "Selvedge sampling.md",
+            "Colour boundaries.md",
+            "The quick change.md",
+            "За кулисами.md",
+            "Cold builds.md",
+            "Paper boat prototype.md",
+            "Вид с балкона.md",
+            "Spreadsheet rehearsal.md",
+            "Витрина на втором этаже.md"
+          ]
+        }
+      },
+      {
+        "id": "abae7cebd6ba91f240af",
+        "paths": [
+          "Схемы без цвета.md",
+          "Лодочки для окна.md",
+          "Paper boat prototype.md",
+          "Вдоль старого канала.md",
+          "Foot ring photographs.md",
+          "Tile cache review.md",
+          "Colour boundaries.md",
+          "Витрина на втором этаже.md",
+          "Names along the river.md",
+          "Проба на матовой бумаге.md"
+        ],
+        "limited": [
+          "Схемы без цвета.md",
+          "Лодочки для окна.md",
+          "Tile cache review.md",
+          "Первые полосы.md",
+          "The ferry chapter.md",
+          "Фонд минералов.md",
+          "Drawing language fixtures.md",
+          "Table test.md",
+          "Раскладка клавиш.md",
+          "Arrival counts.md"
+        ],
+        "ms": 251,
+        "poolMs": 4,
+        "refineMs": 423,
+        "detail": {
+          "size": 32,
+          "stage": "reranked",
+          "order": [
+            "Схемы без цвета.md",
+            "Лодочки для окна.md",
+            "Tile cache review.md",
+            "Paper boat prototype.md",
+            "Foot ring photographs.md",
+            "Colour boundaries.md",
+            "Вдоль старого канала.md",
+            "Витрина на втором этаже.md",
+            "Names along the river.md",
+            "Проба на матовой бумаге.md"
+          ]
+        }
+      },
+      {
+        "id": "a4a58d92b0b5b434eade",
+        "paths": [
+          "Table test.md",
+          "Караван облаков.md",
+          "Конец партии.md",
+          "Formation grid.md",
+          "Live set.md",
+          "Поворот в паре.md",
+          "Cold builds.md",
+          "Вдоль старого канала.md",
+          "Tile cache review.md",
+          "Репетиционная петля.md"
+        ],
+        "limited": [
+          "Table test.md",
+          "Караван облаков.md",
+          "Cold builds.md",
+          "Tile cache review.md",
+          "The quick change.md",
+          "Back garden stack.md",
+          "Трек над скоплением.md",
+          "A month of margin notes.md",
+          "Selvedge sampling.md",
+          "Разбор по фазам.md"
+        ],
+        "ms": 236,
+        "poolMs": 7,
+        "refineMs": 64,
+        "detail": {
+          "size": 29,
+          "stage": "reranked",
+          "order": [
+            "Table test.md",
+            "Караван облаков.md",
+            "Formation grid.md",
+            "Конец партии.md",
+            "Поворот в паре.md",
+            "Live set.md",
+            "Cold builds.md",
+            "Вдоль старого канала.md",
+            "Tile cache review.md",
+            "Репетиционная петля.md"
+          ]
+        }
+      },
+      {
+        "id": "be710addfca6a885acf8",
+        "paths": [
+          "Spreadsheet rehearsal.md",
+          "Фонд минералов.md",
+          "Витрина на втором этаже.md",
+          "Разбор мест хранения.md",
+          "Formation grid.md",
+          "Cold builds.md",
+          "Tile cache review.md",
+          "A month of margin notes.md",
+          "Names along the river.md",
+          "Drawing language fixtures.md"
+        ],
+        "limited": [
+          "Spreadsheet rehearsal.md",
+          "Фонд минералов.md",
+          "Витрина на втором этаже.md",
+          "Разбор мест хранения.md",
+          "Table test.md",
+          "Foot ring photographs.md",
+          "Приёмка плеера.md",
+          "Paper boat prototype.md",
+          "Первые полчаса.md",
+          "Прогон в маленьком зале.md"
+        ],
+        "ms": 252,
+        "poolMs": 6,
+        "refineMs": 89,
+        "detail": {
+          "size": 34,
+          "stage": "reranked",
+          "order": [
+            "Spreadsheet rehearsal.md",
+            "Фонд минералов.md",
+            "Разбор мест хранения.md",
+            "Витрина на втором этаже.md",
+            "Formation grid.md",
+            "Cold builds.md",
+            "Names along the river.md",
+            "Tile cache review.md",
+            "Drawing language fixtures.md",
+            "A month of margin notes.md"
+          ]
+        }
+      },
+      {
+        "id": "3d2a527e37cadb754d9a",
+        "paths": [
+          "Разбор по фазам.md",
+          "Cold builds.md",
+          "Репетиционная петля.md",
+          "Tile cache review.md",
+          "Drawing language fixtures.md",
+          "Фонд минералов.md",
+          "Пересчёт реплик.md",
+          "Семь минут на фасад.md",
+          "Утренние группы.md",
+          "Screening room.md"
+        ],
+        "limited": [
+          "Разбор по фазам.md",
+          "Cold builds.md",
+          "Screening room.md",
+          "Трек над скоплением.md",
+          "За кулисами.md",
+          "Formation grid.md",
+          "Первые полчаса.md",
+          "A month of margin notes.md",
+          "The ferry chapter.md",
+          "Вид с балкона.md"
+        ],
+        "ms": 225,
+        "poolMs": 5,
+        "refineMs": 49,
+        "detail": {
+          "size": 29,
+          "stage": "reranked",
+          "order": [
+            "Cold builds.md",
+            "Разбор по фазам.md",
+            "Пересчёт реплик.md",
+            "Репетиционная петля.md",
+            "Drawing language fixtures.md",
+            "Tile cache review.md",
+            "Фонд минералов.md",
+            "Семь минут на фасад.md",
+            "Утренние группы.md",
+            "Screening room.md"
+          ]
+        }
+      },
+      {
+        "id": "8f840a5ba9dbb0948080",
+        "paths": [
+          "Утренние группы.md",
+          "Первые полчаса.md",
+          "Gallery load.md",
+          "Вдоль старого канала.md",
+          "Смотровая кабина.md",
+          "Фонд минералов.md",
+          "Воскресная выдача.md",
+          "Проба на матовой бумаге.md",
+          "Arrival counts.md",
+          "The quick change.md"
+        ],
+        "limited": [
+          "Воскресная выдача.md",
+          "Arrival counts.md",
+          "The quick change.md",
+          "Приёмка плеера.md",
+          "Caption bench.md",
+          "Ровное поле.md",
+          "Разговор о переводах.md",
+          "Formation grid.md",
+          "Two pedal tests.md",
+          "Поворот в паре.md"
+        ],
+        "ms": 143,
+        "poolMs": 4,
+        "refineMs": 41,
+        "detail": {
+          "size": 27,
+          "stage": "reranked",
+          "order": [
+            "Утренние группы.md",
+            "Первые полчаса.md",
+            "Gallery load.md",
+            "Вдоль старого канала.md",
+            "Смотровая кабина.md",
+            "Arrival counts.md",
+            "Воскресная выдача.md",
+            "Фонд минералов.md",
+            "Проба на матовой бумаге.md",
+            "The quick change.md"
+          ]
+        }
+      },
+      {
+        "id": "5cd025074a07ebbc684f",
+        "paths": [
+          "Colour boundaries.md",
+          "Первые полосы.md",
+          "Selvedge sampling.md",
+          "The quick change.md",
+          "Проба на матовой бумаге.md",
+          "За кулисами.md",
+          "Caption bench.md",
+          "Back garden stack.md",
+          "Paper boat prototype.md",
+          "Вдоль старого канала.md"
+        ],
+        "limited": [
+          "Colour boundaries.md",
+          "Первые полосы.md",
+          "Проба на матовой бумаге.md",
+          "Festival landing page.md",
+          "Live set.md",
+          "Парные вещи.md",
+          "Конец партии.md",
+          "Прыгающий заголовок.md",
+          "Смотровая кабина.md",
+          "Пересчёт реплик.md"
+        ],
+        "ms": 191,
+        "poolMs": 5,
+        "refineMs": 53,
+        "detail": {
+          "size": 32,
+          "stage": "reranked",
+          "order": [
+            "Colour boundaries.md",
+            "Первые полосы.md",
+            "Selvedge sampling.md",
+            "The quick change.md",
+            "Paper boat prototype.md",
+            "Проба на матовой бумаге.md",
+            "За кулисами.md",
+            "Back garden stack.md",
+            "Caption bench.md",
+            "Вдоль старого канала.md"
+          ]
+        }
+      },
+      {
+        "id": "ff4c782852dde06d8b80",
+        "paths": [
+          "Витрина на втором этаже.md",
+          "Парные вещи.md",
+          "The quick change.md",
+          "Проба на матовой бумаге.md",
+          "Первые полчаса.md",
+          "Вид с балкона.md",
+          "Back garden stack.md",
+          "Фонд минералов.md",
+          "Смотровая кабина.md",
+          "A month of margin notes.md"
+        ],
+        "limited": [
+          "Витрина на втором этаже.md",
+          "Парные вещи.md",
+          "Фонд минералов.md",
+          "Screening room.md",
+          "Names along the river.md",
+          "Обмен у окна.md",
+          "Table test.md",
+          "Foot ring photographs.md",
+          "Воскресная выдача.md",
+          "Cold builds.md"
+        ],
+        "ms": 210,
+        "poolMs": 7,
+        "refineMs": 69,
+        "detail": {
+          "size": 36,
+          "stage": "reranked",
+          "order": [
+            "Витрина на втором этаже.md",
+            "Парные вещи.md",
+            "The quick change.md",
+            "Проба на матовой бумаге.md",
+            "Первые полчаса.md",
+            "Вид с балкона.md",
+            "Смотровая кабина.md",
+            "Back garden stack.md",
+            "Фонд минералов.md",
+            "A month of margin notes.md"
+          ]
+        }
+      },
+      {
+        "id": "4117fed57646959f1371",
+        "paths": [
+          "A month of margin notes.md",
+          "Caption bench.md",
+          "Пометки на полях.md",
+          "Цитата пережила вёрстку.md",
+          "Разговор о переводах.md",
+          "Cold builds.md",
+          "Screening room.md",
+          "Formation grid.md",
+          "Репетиционная петля.md",
+          "Tile cache review.md"
+        ],
+        "limited": [
+          "A month of margin notes.md",
+          "Цитата пережила вёрстку.md",
+          "Прыгающий заголовок.md",
+          "Фонд минералов.md",
+          "Arrival counts.md",
+          "The quick change.md",
+          "Drawing language fixtures.md",
+          "Лодочки для окна.md",
+          "Конец партии.md",
+          "Table test.md"
+        ],
+        "ms": 201,
+        "poolMs": 8,
+        "refineMs": 91,
+        "detail": {
+          "size": 35,
+          "stage": "reranked",
+          "order": [
+            "A month of margin notes.md",
+            "Цитата пережила вёрстку.md",
+            "Caption bench.md",
+            "Пометки на полях.md",
+            "Разговор о переводах.md",
+            "Formation grid.md",
+            "Cold builds.md",
+            "Tile cache review.md",
+            "Screening room.md",
+            "Репетиционная петля.md"
+          ]
+        }
+      },
+      {
+        "id": "0294c47aab89d6da4a25",
+        "paths": [
+          "Прыгающий заголовок.md",
+          "Festival landing page.md",
+          "Type specimen.md",
+          "Репетиционная петля.md",
+          "Screening room.md",
+          "Caption bench.md",
+          "Cold builds.md",
+          "Tile cache review.md",
+          "Gallery load.md",
+          "Проба на матовой бумаге.md"
+        ],
+        "limited": [
+          "Прыгающий заголовок.md",
+          "Festival landing page.md",
+          "Проба на матовой бумаге.md",
+          "The quick change.md",
+          "Фонд минералов.md",
+          "Приёмка плеера.md",
+          "Трек над скоплением.md",
+          "Лодочки для окна.md",
+          "The ferry chapter.md",
+          "Foot ring photographs.md"
+        ],
+        "ms": 200,
+        "poolMs": 6,
+        "refineMs": 49,
+        "detail": {
+          "size": 34,
+          "stage": "reranked",
+          "order": [
+            "Прыгающий заголовок.md",
+            "Festival landing page.md",
+            "Type specimen.md",
+            "Репетиционная петля.md",
+            "Screening room.md",
+            "Caption bench.md",
+            "Cold builds.md",
+            "Tile cache review.md",
+            "Gallery load.md",
+            "Проба на матовой бумаге.md"
+          ]
+        }
+      }
+    ],
+    "model": "BGE-M3 CPU exact input cache",
+    "heap": 62598122,
+    "indexMs": 73711,
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 157.464
+    },
+    "rawHash": "f0efd16aa92c3de73d3effa9613fd3ba8871089d42dfe3ebc8a8c8fd352f607c",
+    "indexBytes": 459062,
+    "batches": [
+      [
+        1,
+        1,
+        373
+      ],
+      [
+        32,
+        32,
+        22977
+      ],
+      [
+        32,
+        32,
+        25655
+      ],
+      [
+        31,
+        31,
+        22436
+      ],
+      [
+        1,
+        1,
+        226
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        3,
+        2190
+      ],
+      [
+        8,
+        5,
+        3030
+      ],
+      [
+        8,
+        5,
+        2789
+      ],
+      [
+        8,
+        4,
+        2603
+      ],
+      [
+        1,
+        1,
+        810
+      ],
+      [
+        1,
+        1,
+        154
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        1,
+        505
+      ],
+      [
+        8,
+        4,
+        2198
+      ],
+      [
+        8,
+        1,
+        706
+      ],
+      [
+        7,
+        1,
+        794
+      ],
+      [
+        1,
+        1,
+        163
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        4,
+        2484
+      ],
+      [
+        8,
+        2,
+        1070
+      ],
+      [
+        8,
+        1,
+        721
+      ],
+      [
+        4,
+        0,
+        4
+      ],
+      [
+        1,
+        1,
+        278
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        3,
+        2478
+      ],
+      [
+        8,
+        4,
+        3586
+      ],
+      [
+        8,
+        3,
+        1713
+      ],
+      [
+        8,
+        2,
+        1423
+      ],
+      [
+        5,
+        5,
+        3040
+      ],
+      [
+        1,
+        1,
+        251
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        1,
+        601
+      ],
+      [
+        8,
+        1,
+        505
+      ],
+      [
+        8,
+        2,
+        991
+      ],
+      [
+        8,
+        1,
+        452
+      ],
+      [
+        3,
+        0,
+        13
+      ],
+      [
+        1,
+        1,
+        155
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        8,
+        0,
+        13
+      ],
+      [
+        8,
+        0,
+        8
+      ],
+      [
+        8,
+        1,
+        596
+      ],
+      [
+        4,
+        1,
+        536
+      ],
+      [
+        1,
+        1,
+        239
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        2,
+        937
+      ],
+      [
+        8,
+        1,
+        420
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        188
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        2,
+        1022
+      ],
+      [
+        8,
+        0,
+        5
+      ],
+      [
+        8,
+        0,
+        4
+      ],
+      [
+        8,
+        0,
+        4
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        285
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        1,
+        786
+      ],
+      [
+        8,
+        1,
+        784
+      ],
+      [
+        5,
+        0,
+        6
+      ],
+      [
+        1,
+        1,
+        327
+      ],
+      [
+        1,
+        0,
+        3
+      ],
+      [
+        8,
+        0,
+        5
+      ],
+      [
+        8,
+        1,
+        525
+      ],
+      [
+        8,
+        2,
+        1556
+      ],
+      [
+        6,
+        0,
+        4
+      ],
+      [
+        1,
+        1,
+        378
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        4,
+        3972
+      ],
+      [
+        8,
+        1,
+        561
+      ],
+      [
+        8,
+        0,
+        5
+      ],
+      [
+        8,
+        0,
+        8
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        259
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        1,
+        581
+      ],
+      [
+        8,
+        0,
+        23
+      ],
+      [
+        8,
+        0,
+        177
+      ],
+      [
+        1,
+        1,
+        323
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        12
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        234
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        11
+      ],
+      [
+        8,
+        1,
+        489
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        4,
+        0,
+        3
+      ],
+      [
+        1,
+        1,
+        239
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        8
+      ],
+      [
+        8,
+        0,
+        8
+      ],
+      [
+        1,
+        1,
+        358
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        10
+      ],
+      [
+        4,
+        0,
+        5
+      ],
+      [
+        1,
+        1,
+        233
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        128
+      ],
+      [
+        8,
+        0,
+        5
+      ],
+      [
+        8,
+        0,
+        5
+      ],
+      [
+        6,
+        0,
+        4
+      ],
+      [
+        1,
+        1,
+        205
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        9
+      ],
+      [
+        8,
+        0,
+        9
+      ],
+      [
+        6,
+        1,
+        566
+      ],
+      [
+        1,
+        1,
+        255
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        10
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        7,
+        0,
+        5
+      ],
+      [
+        1,
+        1,
+        236
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        9
+      ],
+      [
+        8,
+        1,
+        587
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        1,
+        1,
+        209
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        7,
+        1,
+        558
+      ],
+      [
+        1,
+        1,
+        237
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        8
+      ],
+      [
+        8,
+        0,
+        8
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        193
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        10
+      ],
+      [
+        8,
+        0,
+        8
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        8
+      ],
+      [
+        1,
+        1,
+        358
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        1,
+        945
+      ],
+      [
+        8,
+        1,
+        595
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        10
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        1,
+        1,
+        180
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        193
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        8
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        1,
+        1,
+        206
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        10
+      ],
+      [
+        8,
+        0,
+        12
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        6,
+        0,
+        4
+      ],
+      [
+        1,
+        1,
+        229
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        5
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        258
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        8
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        5,
+        0,
+        4
+      ],
+      [
+        1,
+        1,
+        219
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        3,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        201
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        1,
+        1,
+        96
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        1,
+        561
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        7,
+        0,
+        5
+      ],
+      [
+        1,
+        1,
+        195
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        5,
+        0,
+        4
+      ],
+      [
+        1,
+        1,
+        167
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        169
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        5
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        4,
+        0,
+        3
+      ],
+      [
+        1,
+        1,
+        203
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        5
+      ],
+      [
+        8,
+        0,
+        5
+      ],
+      [
+        8,
+        0,
+        5
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        192
+      ],
+      [
+        1,
+        0,
+        3
+      ],
+      [
+        8,
+        0,
+        10
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        8
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        4,
+        0,
+        3
+      ],
+      [
+        1,
+        1,
+        401
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        9
+      ],
+      [
+        8,
+        0,
+        8
+      ],
+      [
+        8,
+        0,
+        8
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        293
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        1,
+        1,
+        243
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        1,
+        370
+      ],
+      [
+        8,
+        0,
+        9
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        1,
+        1,
+        229
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        5,
+        0,
+        4
+      ],
+      [
+        1,
+        1,
+        247
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        219
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        5,
+        0,
+        5
+      ],
+      [
+        1,
+        1,
+        132
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        3,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        187
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        5
+      ],
+      [
+        1,
+        1,
+        202
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        8,
+        0,
+        8
+      ],
+      [
+        8,
+        0,
+        8
+      ],
+      [
+        8,
+        0,
+        7
+      ],
+      [
+        4,
+        0,
+        4
+      ],
+      [
+        1,
+        1,
+        194
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        13
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        3,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        197
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        8,
+        0,
+        6
+      ],
+      [
+        8,
+        0,
+        5
+      ],
+      [
+        8,
+        0,
+        5
+      ],
+      [
+        8,
+        0,
+        5
+      ],
+      [
+        2,
+        0,
+        1
+      ]
+    ]
+  },
+  "smart-lookup": {
+    "arm": "smart-lookup",
+    "track": "RET",
+    "hashes": {
+      "smart-lookup/manifest.json": "8c78973561b99bfac97b0b921b23d6a4876d3d4c989e4b4c584a040d444ddc9e",
+      "smart-lookup/main.js": "1cabdeb055835322fa7a8fd4a9a1c2dfd43262433dd22f74098d15c9ba3756c7",
+      "smart-lookup/styles.css": "c57deb6da0a64aa15c9ea8ca12347688a2aceaba854c603fe9ebaea752b86a48"
+    },
+    "plugins": [
+      "smart-lookup"
+    ],
+    "readyMs": 6495,
+    "modified": [],
+    "registered": [
+      "smart-lookup:smart-lookup-view",
+      "smart-lookup:smart-lookup-selection",
+      "smart-lookup:browse-smart-plugins",
+      "smart-lookup:env-status-view",
+      "smart-lookup:release-notes"
+    ],
+    "queries": [
+      {
+        "id": "3e1f402516f68acdeb9f",
+        "paths": [
+          "Вдоль старого канала.md",
+          "Первые полчаса.md",
+          "Караван облаков.md",
+          "Пометки на полях.md",
+          "Лодочки для окна.md",
+          "Воскресная выдача.md",
+          "Прогон в маленьком зале.md",
+          "Пакеты атласа.md",
+          "Обмен у окна.md",
+          "Раскладка клавиш.md"
+        ],
+        "ms": 468
+      },
+      {
+        "id": "305ea993af29a9d05a0b",
+        "paths": [
+          "Morning route.md",
+          "Tile cache review.md",
+          "Caption bench.md",
+          "Paper boat prototype.md",
+          "Arrival counts.md",
+          "Table test.md",
+          "Spreadsheet rehearsal.md",
+          "Names along the river.md",
+          "Next reading evening.md",
+          "Back garden stack.md"
+        ],
+        "ms": 454
+      },
+      {
+        "id": "6ab398008a0fa24e1ea7",
+        "paths": [
+          "Ровное поле.md",
+          "Поворот в паре.md",
+          "Прогон в маленьком зале.md",
+          "Пакеты атласа.md",
+          "Разбор мест хранения.md",
+          "За кулисами.md",
+          "Конец партии.md",
+          "Разговор о переводах.md",
+          "Трек над скоплением.md",
+          "Вдоль старого канала.md"
+        ],
+        "ms": 449
+      },
+      {
+        "id": "6baa04c0757d570a9e86",
+        "paths": [
+          "Foot ring photographs.md",
+          "Spreadsheet rehearsal.md",
+          "Selvedge sampling.md",
+          "Names along the river.md",
+          "Caption bench.md",
+          "A month of margin notes.md",
+          "Cold builds.md",
+          "Tile cache review.md",
+          "Drawing language fixtures.md",
+          "Back garden stack.md"
+        ],
+        "ms": 447
+      },
+      {
+        "id": "7138b895216768ccc3f5",
+        "paths": [
+          "Cold builds.md",
+          "Drawing language fixtures.md",
+          "Tile cache review.md",
+          "Caption bench.md",
+          "Spreadsheet rehearsal.md",
+          "A month of margin notes.md",
+          "Two pedal tests.md",
+          "Type specimen.md",
+          "Screening room.md",
+          "Names along the river.md"
+        ],
+        "ms": 448
+      },
+      {
+        "id": "ec136c130e2c34df71c1",
+        "paths": [
+          "Tile cache review.md",
+          "Morning route.md",
+          "Caption bench.md",
+          "Next reading evening.md",
+          "Back garden stack.md",
+          "Table test.md",
+          "Screening room.md",
+          "The quick change.md",
+          "Arrival counts.md",
+          "Names along the river.md"
+        ],
+        "ms": 450
+      },
+      {
+        "id": "7f16cbffa1f8427a6812",
+        "paths": [
+          "Вдоль старого канала.md",
+          "Пометки на полях.md",
+          "Воскресная выдача.md",
+          "Фонд минералов.md",
+          "Лодочки для окна.md",
+          "Семь минут на фасад.md",
+          "Первые полчаса.md",
+          "За кулисами.md",
+          "Караван облаков.md",
+          "Пакеты атласа.md"
+        ],
+        "ms": 451
+      },
+      {
+        "id": "14300f56c285ecfeb25b",
+        "paths": [
+          "Первые полосы.md",
+          "Парные вещи.md",
+          "Вдоль старого канала.md",
+          "Разбор по фазам.md",
+          "Проба на матовой бумаге.md",
+          "Прогон в маленьком зале.md",
+          "Пакеты атласа.md",
+          "Фонд минералов.md",
+          "Караван облаков.md",
+          "Витрина на втором этаже.md"
+        ],
+        "ms": 453
+      },
+      {
+        "id": "1c4fa1048113ac3685de",
+        "paths": [
+          "Tile cache review.md",
+          "Names along the river.md",
+          "Table test.md",
+          "Caption bench.md",
+          "Arrival counts.md",
+          "Spreadsheet rehearsal.md",
+          "Drawing language fixtures.md",
+          "Gallery load.md",
+          "Cold builds.md",
+          "A month of margin notes.md"
+        ],
+        "ms": 498
+      },
+      {
+        "id": "b9d3f0c727a9146aa68d",
+        "paths": [
+          "Фонд минералов.md",
+          "Пакеты атласа.md",
+          "Воскресная выдача.md",
+          "Лодочки для окна.md",
+          "Пометки на полях.md",
+          "Проба на матовой бумаге.md",
+          "Парные вещи.md",
+          "Вдоль старого канала.md",
+          "Вид с балкона.md",
+          "За кулисами.md"
+        ],
+        "ms": 454
+      },
+      {
+        "id": "a095d65aa2d1cf5521ac",
+        "paths": [
+          "За кулисами.md",
+          "Первые полчаса.md",
+          "Вдоль старого канала.md",
+          "Воскресная выдача.md",
+          "Пакеты атласа.md",
+          "Обмен у окна.md",
+          "Первые полосы.md",
+          "Витрина на втором этаже.md",
+          "Трек над скоплением.md",
+          "Прогон в маленьком зале.md"
+        ],
+        "ms": 458
+      },
+      {
+        "id": "185f668f9a813cdb9558",
+        "paths": [
+          "За кулисами.md",
+          "Разбор мест хранения.md",
+          "Утренние группы.md",
+          "Раскладка клавиш.md",
+          "Вдоль старого канала.md",
+          "Прогон в маленьком зале.md",
+          "Пакеты атласа.md",
+          "Пометки на полях.md",
+          "Витрина на втором этаже.md",
+          "Вид с балкона.md"
+        ],
+        "ms": 449
+      },
+      {
+        "id": "2aa8872b5416d81cc861",
+        "paths": [
+          "Пометки на полях.md",
+          "Первые полчаса.md",
+          "Воскресная выдача.md",
+          "Вдоль старого канала.md",
+          "Фонд минералов.md",
+          "Лодочки для окна.md",
+          "Пакеты атласа.md",
+          "Семь минут на фасад.md",
+          "Караван облаков.md",
+          "Пересчёт реплик.md"
+        ],
+        "ms": 480
+      },
+      {
+        "id": "f8d10849c92f2bd09d04",
+        "paths": [
+          "Вдоль старого канала.md",
+          "Караван облаков.md",
+          "Фонд минералов.md",
+          "Первые полчаса.md",
+          "Воскресная выдача.md",
+          "Пометки на полях.md",
+          "Лодочки для окна.md",
+          "Витрина на втором этаже.md",
+          "За кулисами.md",
+          "Прогон в маленьком зале.md"
+        ],
+        "ms": 449
+      },
+      {
+        "id": "eefe36a23e246f0f6a2c",
+        "paths": [
+          "Вдоль старого канала.md",
+          "Прогон в маленьком зале.md",
+          "Трек над скоплением.md",
+          "Раскладка клавиш.md",
+          "Фонд минералов.md",
+          "Воскресная выдача.md",
+          "За кулисами.md",
+          "Витрина на втором этаже.md",
+          "Поворот в паре.md",
+          "Ровное поле.md"
+        ],
+        "ms": 450
+      },
+      {
+        "id": "a96740d0be4bea09947a",
+        "paths": [
+          "Live set.md",
+          "Two pedal tests.md",
+          "Screening room.md",
+          "Paper boat prototype.md",
+          "Back garden stack.md",
+          "Drawing language fixtures.md",
+          "Tile cache review.md",
+          "Cold builds.md",
+          "Caption bench.md",
+          "Morning route.md"
+        ],
+        "ms": 446
+      },
+      {
+        "id": "e820cfee1d0dab19f183",
+        "paths": [
+          "Лодочки для окна.md",
+          "Прыгающий заголовок.md",
+          "Воскресная выдача.md",
+          "Приёмка плеера.md",
+          "Первые полчаса.md",
+          "Пометки на полях.md",
+          "Вид с балкона.md",
+          "Пакеты атласа.md",
+          "Проба на матовой бумаге.md",
+          "Обмен у окна.md"
+        ],
+        "ms": 448
+      },
+      {
+        "id": "b31bd6463463eb63552c",
+        "paths": [
+          "Caption bench.md",
+          "Screening room.md",
+          "A month of margin notes.md",
+          "The quick change.md",
+          "Drawing language fixtures.md",
+          "Cold builds.md",
+          "Back garden stack.md",
+          "Selvedge sampling.md",
+          "Paper boat prototype.md",
+          "Tile cache review.md"
+        ],
+        "ms": 447
+      },
+      {
+        "id": "312da3368aa348d03182",
+        "paths": [
+          "Первые полчаса.md",
+          "Воскресная выдача.md",
+          "Вид с балкона.md",
+          "Лодочки для окна.md",
+          "Утренние группы.md",
+          "Пакеты атласа.md",
+          "Первые полосы.md",
+          "Разговор о переводах.md",
+          "Парные вещи.md",
+          "Пометки на полях.md"
+        ],
+        "ms": 466
+      },
+      {
+        "id": "7df1346b72384552fe2d",
+        "paths": [
+          "Первые полчаса.md",
+          "Семь минут на фасад.md",
+          "Проба на матовой бумаге.md",
+          "Парные вещи.md",
+          "Поворот в паре.md",
+          "Прогон в маленьком зале.md",
+          "Воскресная выдача.md",
+          "Лодочки для окна.md",
+          "Вдоль старого канала.md",
+          "Пометки на полях.md"
+        ],
+        "ms": 449
+      },
+      {
+        "id": "32cd030d0b63cd3d3ab2",
+        "paths": [
+          "Returns at the seed shelf.md",
+          "Table test.md",
+          "Back garden stack.md",
+          "Tile cache review.md",
+          "Foot ring photographs.md",
+          "Cold builds.md",
+          "The quick change.md",
+          "Spreadsheet rehearsal.md",
+          "A month of margin notes.md",
+          "The ferry chapter.md"
+        ],
+        "ms": 448
+      },
+      {
+        "id": "ce8efed90414e837c0ba",
+        "paths": [
+          "Пометки на полях.md",
+          "Караван облаков.md",
+          "Вдоль старого канала.md",
+          "Проба на матовой бумаге.md",
+          "Пакеты атласа.md",
+          "Воскресная выдача.md",
+          "Витрина на втором этаже.md",
+          "Лодочки для окна.md",
+          "Фонд минералов.md",
+          "Парные вещи.md"
+        ],
+        "ms": 450
+      },
+      {
+        "id": "9167e24f378ba683be06",
+        "paths": [
+          "Семь минут на фасад.md",
+          "Ровное поле.md",
+          "Пакеты атласа.md",
+          "Фонд минералов.md",
+          "Трек над скоплением.md",
+          "Разбор по фазам.md",
+          "Репетиционная петля.md",
+          "Вдоль старого канала.md",
+          "Проба на матовой бумаге.md",
+          "Витрина на втором этаже.md"
+        ],
+        "ms": 456
+      },
+      {
+        "id": "ea90497f3a38ffa18fdd",
+        "paths": [
+          "Paper boat prototype.md",
+          "Selvedge sampling.md",
+          "Spreadsheet rehearsal.md",
+          "Tile cache review.md",
+          "Back garden stack.md",
+          "Caption bench.md",
+          "A month of margin notes.md",
+          "Colour boundaries.md",
+          "Formation grid.md",
+          "Gallery load.md"
+        ],
+        "ms": 537
+      },
+      {
+        "id": "2515295903ed2008b286",
+        "paths": [
+          "Gallery load.md",
+          "Caption bench.md",
+          "Tile cache review.md",
+          "Screening room.md",
+          "A month of margin notes.md",
+          "Selvedge sampling.md",
+          "Two pedal tests.md",
+          "Cold builds.md",
+          "Live set.md",
+          "Spreadsheet rehearsal.md"
+        ],
+        "ms": 480
+      },
+      {
+        "id": "d29ff908035a72b4ff46",
+        "paths": [
+          "Driver settings.md",
+          "Colour boundaries.md",
+          "Cold builds.md",
+          "Tile cache review.md",
+          "Back garden stack.md",
+          "Table test.md",
+          "Type specimen.md",
+          "Foot ring photographs.md",
+          "Names along the river.md",
+          "Festival landing page.md"
+        ],
+        "ms": 455
+      },
+      {
+        "id": "c9a7ec04879b3d16c8e1",
+        "paths": [
+          "Воскресная выдача.md",
+          "Фонд минералов.md",
+          "Пакеты атласа.md",
+          "Поворот в паре.md",
+          "Проба на матовой бумаге.md",
+          "Ровное поле.md",
+          "Караван облаков.md",
+          "Прогон в маленьком зале.md",
+          "Витрина на втором этаже.md",
+          "Пометки на полях.md"
+        ],
+        "ms": 575
+      },
+      {
+        "id": "6339de23add5db31efdc",
+        "paths": [
+          "Names along the river.md",
+          "Tile cache review.md",
+          "Back garden stack.md",
+          "A month of margin notes.md",
+          "Caption bench.md",
+          "Foot ring photographs.md",
+          "Spreadsheet rehearsal.md",
+          "Morning route.md",
+          "Table test.md",
+          "Cold builds.md"
+        ],
+        "ms": 496
+      },
+      {
+        "id": "23d2aeb56a4ff2e44e3a",
+        "paths": [
+          "Arrival counts.md",
+          "Caption bench.md",
+          "The quick change.md",
+          "Table test.md",
+          "Formation grid.md",
+          "Tile cache review.md",
+          "Gallery load.md",
+          "Screening room.md",
+          "A month of margin notes.md",
+          "Back garden stack.md"
+        ],
+        "ms": 451
+      },
+      {
+        "id": "cb15c42268bb08da079f",
+        "paths": [
+          "Next reading evening.md",
+          "A month of margin notes.md",
+          "Gallery load.md",
+          "Back garden stack.md",
+          "Names along the river.md",
+          "Cold builds.md",
+          "Spreadsheet rehearsal.md",
+          "Caption bench.md",
+          "The ferry chapter.md",
+          "Tile cache review.md"
+        ],
+        "ms": 451
+      },
+      {
+        "id": "357690c00a08945a549f",
+        "paths": [
+          "Table test.md",
+          "Tile cache review.md",
+          "Back garden stack.md",
+          "Returns at the seed shelf.md",
+          "Caption bench.md",
+          "Gallery load.md",
+          "Formation grid.md",
+          "Arrival counts.md",
+          "Live set.md",
+          "Names along the river.md"
+        ],
+        "ms": 450
+      },
+      {
+        "id": "9efb95c83acb62617fab",
+        "paths": [
+          "Selvedge sampling.md",
+          "Colour boundaries.md",
+          "Paper boat prototype.md",
+          "Returns at the seed shelf.md",
+          "Cold builds.md",
+          "Caption bench.md",
+          "Tile cache review.md",
+          "Spreadsheet rehearsal.md",
+          "Back garden stack.md",
+          "Type specimen.md"
+        ],
+        "ms": 460
+      },
+      {
+        "id": "ba0cae295b8b6b5b9067",
+        "paths": [
+          "Пакеты атласа.md",
+          "Фонд минералов.md",
+          "Репетиционная петля.md",
+          "Прогон в маленьком зале.md",
+          "Разбор по фазам.md",
+          "Поворот в паре.md",
+          "Конец партии.md",
+          "Проба на матовой бумаге.md",
+          "Воскресная выдача.md",
+          "Витрина на втором этаже.md"
+        ],
+        "ms": 453
+      },
+      {
+        "id": "1fae4c0dc614ca04ba3a",
+        "paths": [
+          "Трек над скоплением.md",
+          "Вдоль старого канала.md",
+          "Разговор о переводах.md",
+          "Витрина на втором этаже.md",
+          "Прогон в маленьком зале.md",
+          "Первые полосы.md",
+          "Воскресная выдача.md",
+          "Ровное поле.md",
+          "Пометки на полях.md",
+          "Обмен у окна.md"
+        ],
+        "ms": 522
+      },
+      {
+        "id": "b624805af9b8b8721d62",
+        "paths": [
+          "Gallery load.md",
+          "Caption bench.md",
+          "Screening room.md",
+          "The quick change.md",
+          "Selvedge sampling.md",
+          "Live set.md",
+          "A month of margin notes.md",
+          "Two pedal tests.md",
+          "Tile cache review.md",
+          "Drawing language fixtures.md"
+        ],
+        "ms": 461
+      },
+      {
+        "id": "cd77a803df19e2c7630f",
+        "paths": [
+          "The quick change.md",
+          "Caption bench.md",
+          "Screening room.md",
+          "Next reading evening.md",
+          "Arrival counts.md",
+          "A month of margin notes.md",
+          "Formation grid.md",
+          "Tile cache review.md",
+          "Two pedal tests.md",
+          "Gallery load.md"
+        ],
+        "ms": 454
+      },
+      {
+        "id": "ec7750a3a78ecd152149",
+        "paths": [
+          "Трек над скоплением.md",
+          "Вдоль старого канала.md",
+          "Караван облаков.md",
+          "Ровное поле.md",
+          "Обмен у окна.md",
+          "Пометки на полях.md",
+          "Прогон в маленьком зале.md",
+          "Витрина на втором этаже.md",
+          "Разбор мест хранения.md",
+          "Репетиционная петля.md"
+        ],
+        "ms": 448
+      },
+      {
+        "id": "4e7ed19b0ab016864af8",
+        "paths": [
+          "Первые полчаса.md",
+          "Пометки на полях.md",
+          "За кулисами.md",
+          "Вдоль старого канала.md",
+          "Семь минут на фасад.md",
+          "Воскресная выдача.md",
+          "Трек над скоплением.md",
+          "Лодочки для окна.md",
+          "Пакеты атласа.md",
+          "Фонд минералов.md"
+        ],
+        "ms": 451
+      },
+      {
+        "id": "7c9449d6118aa8ee0e03",
+        "paths": [
+          "Первые полосы.md",
+          "Витрина на втором этаже.md",
+          "Парные вещи.md",
+          "Проба на матовой бумаге.md",
+          "Схемы без цвета.md",
+          "Лодочки для окна.md",
+          "Пометки на полях.md",
+          "Первые полчаса.md",
+          "Вдоль старого канала.md",
+          "Поворот в паре.md"
+        ],
+        "ms": 449
+      },
+      {
+        "id": "abae7cebd6ba91f240af",
+        "paths": [
+          "Схемы без цвета.md",
+          "Лодочки для окна.md",
+          "Цитата пережила вёрстку.md",
+          "Разбор по фазам.md",
+          "Первые полчаса.md",
+          "Проба на матовой бумаге.md",
+          "Фонд минералов.md",
+          "Пометки на полях.md",
+          "Первые полосы.md",
+          "Обмен у окна.md"
+        ],
+        "ms": 452
+      },
+      {
+        "id": "a4a58d92b0b5b434eade",
+        "paths": [
+          "Вдоль старого канала.md",
+          "Караван облаков.md",
+          "Пометки на полях.md",
+          "Витрина на втором этаже.md",
+          "Обмен у окна.md",
+          "Смотровая кабина.md",
+          "Пакеты атласа.md",
+          "Поворот в паре.md",
+          "Лодочки для окна.md",
+          "Проба на матовой бумаге.md"
+        ],
+        "ms": 448
+      },
+      {
+        "id": "be710addfca6a885acf8",
+        "paths": [
+          "Spreadsheet rehearsal.md",
+          "Cold builds.md",
+          "A month of margin notes.md",
+          "Tile cache review.md",
+          "Returns at the seed shelf.md",
+          "Caption bench.md",
+          "Selvedge sampling.md",
+          "Back garden stack.md",
+          "Names along the river.md",
+          "Foot ring photographs.md"
+        ],
+        "ms": 448
+      },
+      {
+        "id": "3d2a527e37cadb754d9a",
+        "paths": [
+          "Конец партии.md",
+          "Утренние группы.md",
+          "Разговор о переводах.md",
+          "Репетиционная петля.md",
+          "Ровное поле.md",
+          "Трек над скоплением.md",
+          "За кулисами.md",
+          "Пакеты атласа.md",
+          "Витрина на втором этаже.md",
+          "Пометки на полях.md"
+        ],
+        "ms": 448
+      },
+      {
+        "id": "8f840a5ba9dbb0948080",
+        "paths": [
+          "За кулисами.md",
+          "Семь минут на фасад.md",
+          "Вдоль старого канала.md",
+          "Проба на матовой бумаге.md",
+          "Поворот в паре.md",
+          "Обмен у окна.md",
+          "Фонд минералов.md",
+          "Воскресная выдача.md",
+          "Прогон в маленьком зале.md",
+          "Лодочки для окна.md"
+        ],
+        "ms": 447
+      },
+      {
+        "id": "5cd025074a07ebbc684f",
+        "paths": [
+          "Colour boundaries.md",
+          "Selvedge sampling.md",
+          "Back garden stack.md",
+          "Paper boat prototype.md",
+          "Table test.md",
+          "A month of margin notes.md",
+          "Caption bench.md",
+          "Formation grid.md",
+          "Gallery load.md",
+          "Tile cache review.md"
+        ],
+        "ms": 446
+      },
+      {
+        "id": "ff4c782852dde06d8b80",
+        "paths": [
+          "Витрина на втором этаже.md",
+          "Парные вещи.md",
+          "Прогон в маленьком зале.md",
+          "Разговор о переводах.md",
+          "Вдоль старого канала.md",
+          "Воскресная выдача.md",
+          "Разбор по фазам.md",
+          "Репетиционная петля.md",
+          "Трек над скоплением.md",
+          "Пакеты атласа.md"
+        ],
+        "ms": 448
+      },
+      {
+        "id": "4117fed57646959f1371",
+        "paths": [
+          "A month of margin notes.md",
+          "The ferry chapter.md",
+          "Caption bench.md",
+          "Next reading evening.md",
+          "Formation grid.md",
+          "Tile cache review.md",
+          "Cold builds.md",
+          "Drawing language fixtures.md",
+          "Arrival counts.md",
+          "Gallery load.md"
+        ],
+        "ms": 449
+      },
+      {
+        "id": "0294c47aab89d6da4a25",
+        "paths": [
+          "Парные вещи.md",
+          "Витрина на втором этаже.md",
+          "Проба на матовой бумаге.md",
+          "Схемы без цвета.md",
+          "Первые полосы.md",
+          "Разбор по фазам.md",
+          "Лодочки для окна.md",
+          "Вдоль старого канала.md",
+          "Поворот в паре.md",
+          "Пакеты атласа.md"
+        ],
+        "ms": 446
+      }
+    ],
+    "model": "TaylorAI/bge-micro-v2",
+    "indexed": 60,
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 59.216
+    },
+    "rawHash": "d3b48ba8b2caaf33b257dd336a308771808666b069f1bb901ddef6aeb001c580",
+    "envBytes": 325414
+  },
+  "smart-connections": {
+    "arm": "smart-connections",
+    "track": "RET",
+    "hashes": {
+      "smart-connections/manifest.json": "781506575bc026f94923789b0377214908889e4ae13289391d0e94c58727fa32",
+      "smart-connections/main.js": "f5b1e045e9427a7b7ffc43cd46ba7e0b9223adcc856037d4e0571dc7a9c08083",
+      "smart-connections/styles.css": "5892f589156b29078642513ae56ed1e513eb9b04b6ce4fd89fbacdd395bf6580"
+    },
+    "plugins": [
+      "smart-connections"
+    ],
+    "readyMs": 5299,
+    "modified": [],
+    "registered": [
+      "smart-connections:smart-connections-getting-started",
+      "smart-connections:smart-connections-random",
+      "smart-connections:smart-connections-view",
+      "smart-connections:toggle-footer-connections",
+      "smart-connections:insert-connections-codeblock",
+      "smart-connections:browse-smart-plugins",
+      "smart-connections:env-status-view",
+      "smart-connections:release-notes"
+    ],
+    "model": "TaylorAI/bge-micro-v2",
+    "indexed": 60,
+    "related": [
+      "Caption bench.md",
+      "Tile cache review.md",
+      "Next reading evening.md",
+      "Spreadsheet rehearsal.md",
+      "Back garden stack.md",
+      "Gallery load.md",
+      "Cold builds.md",
+      "Screening room.md",
+      "Selvedge sampling.md",
+      "The quick change.md",
+      "Names along the river.md",
+      "Drawing language fixtures.md",
+      "Arrival counts.md",
+      "The ferry chapter.md",
+      "Table test.md",
+      "Foot ring photographs.md",
+      "Colour boundaries.md",
+      "Paper boat prototype.md",
+      "Formation grid.md",
+      "Driver settings.md"
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 30.53
+    },
+    "rawHash": "04480771b9aaed341a225aafba121ffa294b65f919a86d054461435308d854a3",
+    "envBytes": 326119
+  },
+  "copilot": {
+    "arm": "copilot",
+    "track": "RET",
+    "hashes": {
+      "copilot/manifest.json": "3dc8882cbc0a2fe6940e1de9304aa7cf023bbaabd6b92cfb7d62402879d2692e",
+      "copilot/main.js": "d6f88a23c01f76d07cc91183781449a42420e6367be4df0bdc4a1ab05bc1d61e",
+      "copilot/styles.css": "93e94151631486f28b383cd4bd8bf5f325c07e2cce410b6bd18b696a05f0733b"
+    },
+    "plugins": [
+      "copilot"
+    ],
+    "readyMs": 3222,
+    "modified": [],
+    "registered": [
+      "copilot:turn-diff-next-change",
+      "copilot:turn-diff-previous-change",
+      "copilot:publish-file-to-symposium",
+      "copilot:count-word-and-tokens-selection",
+      "copilot:count-total-vault-tokens",
+      "copilot:chat-toggle-window",
+      "copilot:chat-open-window",
+      "copilot:open-relevant-notes-view",
+      "copilot:new-chat",
+      "copilot:agent-chat-open-window",
+      "copilot:agent-sessions-sidebar-open",
+      "copilot:agent-chat-toggle-window",
+      "copilot:new-agent-chat",
+      "copilot:trigger-quick-command",
+      "copilot:load-copilot-chat-conversation",
+      "copilot:clear-copilot-cache",
+      "copilot:open-log-file",
+      "copilot:clear-log-file",
+      "copilot:add-selection-to-chat-context",
+      "copilot:add-web-selection-to-chat-context",
+      "copilot:add-custom-command",
+      "copilot:apply-custom-command",
+      "copilot:download-youtube-script",
+      "copilot:trigger-quick-ask"
+    ],
+    "model": "none",
+    "related": "nning. The clocks disagree even in the same room. We now line up annotations by stable key and compare each side with the last common copy. If only one text changed, use that edit. If both changed to the same words, keep one. If both changed differently, retain both versions for a reader to reconcile. The quotation is useful for placement and has no role in deciding whether two notes are the same annotation.\n0 backlinks\n364 words\n2,093 characters",
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 10.349
+    },
+    "rawHash": "06cdf2f7b6f568023192472070d6de960b4102b23cea3dda329a9c4f64213dec"
+  }
+}

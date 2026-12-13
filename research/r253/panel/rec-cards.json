@@ -1,0 +1,1442 @@
+[
+  {
+    "id": "b6fd54ae4f0ee9b7",
+    "note": "Café menu and service",
+    "question": "Which cold drink at Teakettle Café is made with pear juice?",
+    "answer": "The Orchard Cooler."
+  },
+  {
+    "id": "73c46689b25b51aa",
+    "note": "Правила «Тихой бухты»",
+    "question": "На что меняют тройку жетонов ветра в игре «Тихая бухта»?",
+    "answer": "На карту паруса."
+  },
+  {
+    "id": "3ec702bfaed6c433",
+    "note": "Teakettle Café",
+    "question": "When does breakfast service end on weekdays at Teakettle Café?",
+    "answer": "At 11 am."
+  },
+  {
+    "id": "316672ac0f163380",
+    "note": "Pebble Planetarium",
+    "question": "How wide is the Sun on the Pebble Planetarium scale model?",
+    "answer": "Thirty centimetres."
+  },
+  {
+    "id": "69d7c6b5eb7db168",
+    "note": "Cloud Museum visit",
+    "question": "What symbol marks hands-on exhibits on the Cloud Museum map?",
+    "answer": "A palm print."
+  },
+  {
+    "id": "6a5073e5496be607",
+    "note": "Maplewood model railway",
+    "question": "Which colour covers the entire roof of the lone mail van on the Maplewood train set?",
+    "answer": "Bright red."
+  },
+  {
+    "id": "49238be9e35d640f",
+    "note": "Stargazing club notebook",
+    "question": "When does the autumn observing season begin at Pebble Planetarium?",
+    "answer": "In September."
+  },
+  {
+    "id": "893e226a1f29c354",
+    "note": "Киноклуб «Луна»",
+    "question": "Какова точная длина перерыва между фильмами на двойном сеансе «Луны»?",
+    "answer": "Четверть часа."
+  },
+  {
+    "id": "3b105cd41832aa09",
+    "note": "Pebble Planetarium",
+    "question": "What is the horizontal angular width of one square on the winter grid at Pebble Planetarium?",
+    "answer": "Five degrees."
+  },
+  {
+    "id": "b5686a96c611c6d3",
+    "note": "Мастерская «Палитра»",
+    "question": "Какой ширины в миллиметрах должен быть этюд под малую раму мастерской «Палитра»?",
+    "answer": "200 мм."
+  },
+  {
+    "id": "f56e5547af92488b",
+    "note": "Мастерская «Палитра»",
+    "question": "Где на учебном рисунке «Палитры» сходятся линии уходящих вдаль рельсов?",
+    "answer": "В точке схода на горизонте."
+  },
+  {
+    "id": "8611cd2a781892e2",
+    "note": "Indigo Art Residency",
+    "question": "Где проходит итоговая выставка резиденции Indigo?",
+    "answer": "В старой мельнице."
+  },
+  {
+    "id": "7f6eb322a4dd7574",
+    "note": "Хор «Лира»",
+    "question": "На чём хор «Лира» едет на фестиваль «Струны»?",
+    "answer": "На автобусе."
+  },
+  {
+    "id": "d19fda8c8a335a2f",
+    "note": "Заметки за май",
+    "question": "В каком размере хор «Лира» поёт вальс «Сумерки»?",
+    "answer": "Три четверти."
+  },
+  {
+    "id": "3481fd928ad78b62",
+    "note": "Clover Toy Workshop",
+    "question": "Сколько весит стандартный деревянный кит мастерской Clover без коробки?",
+    "answer": "Четверть килограмма."
+  },
+  {
+    "id": "2628dc137f93d9e8",
+    "note": "Киноклуб «Луна»",
+    "question": "Как в «Луне» перед показом немой ленты без переведённых титров зрителям дают перевод?",
+    "answer": "Раздают печатные листки."
+  },
+  {
+    "id": "e93a281051baf106",
+    "note": "Занятия по живописи",
+    "question": "Где после занятия в «Палитре» оставляют сухие веерные кисти?",
+    "answer": "В верхнем ящике комода."
+  },
+  {
+    "id": "a31a61edd424b46a",
+    "note": "Teakettle Café",
+    "question": "Which pickup point does Teakettle Café use for orders to go?",
+    "answer": "The window on the side."
+  },
+  {
+    "id": "0cb36ef5349ae859",
+    "note": "Cloud Museum visit",
+    "question": "Which fibre is used in the Cloud Museum’s oldest scarf?",
+    "answer": "Linen."
+  },
+  {
+    "id": "ad34ceba5baa55ae",
+    "note": "Teakettle Café",
+    "question": "Are refills free for a small pot of mint tea at Teakettle Café?",
+    "answer": "Yes, the first refill is free."
+  },
+  {
+    "id": "63597d5cd22d92e2",
+    "note": "Библиотека «Клён»",
+    "question": "Что изображено на экслибрисе «Клёна»?",
+    "answer": "Летящий лист."
+  },
+  {
+    "id": "2fa78ea5d1aec176",
+    "note": "Настольные игры по четвергам",
+    "question": "Кто ходит первым в обычной партии «Тихой бухты», если все участники разного возраста?",
+    "answer": "Старший из игроков."
+  },
+  {
+    "id": "d40ceea7fd46490a",
+    "note": "Orbit Trail rulebook",
+    "question": "When the two top scores in Orbit Trail match but moon totals differ, which leader wins?",
+    "answer": "The one with fewer moons."
+  },
+  {
+    "id": "e318ed06c74de24f",
+    "note": "Хор «Лира»",
+    "question": "Какая песня стоит последней в основной программе «Лиры» на концерте «Лето»?",
+    "answer": "«Тёплый ветер»."
+  },
+  {
+    "id": "73e7deae96ad3527",
+    "note": "Orbit Trail rulebook",
+    "question": "What happens to an eclipse card once played in Orbit Trail?",
+    "answer": "It goes into the discard pile."
+  },
+  {
+    "id": "c58e321fe91cde93",
+    "note": "Сад Sparrow",
+    "question": "When does Sparrow Garden open to the public on Saturdays in July?",
+    "answer": "At nine in the morning."
+  },
+  {
+    "id": "5294a3b82dc28513",
+    "note": "Выставка «Вереск»",
+    "question": "Когда в пятницу заканчивается приём школьных заявок на выставку «Вереск»?",
+    "answer": "В пять часов вечера."
+  },
+  {
+    "id": "cbf21d155e3182c2",
+    "note": "Indigo Art Residency",
+    "question": "Who selects the works for Indigo Art Residency’s final exhibition?",
+    "answer": "The resident artists."
+  },
+  {
+    "id": "8a2e1c62166a9e36",
+    "note": "Выставка «Вереск»",
+    "question": "Из какого материала сплетены корзины в центральной композиции «Вереска»?",
+    "answer": "Из ивовой лозы."
+  },
+  {
+    "id": "59779d22c121da66",
+    "note": "Maplewood model railway",
+    "question": "How many wagons can the Maplewood model engine pull uphill?",
+    "answer": "Three wagons."
+  },
+  {
+    "id": "f6d2c203e08a1fe3",
+    "note": "Показы и обсуждения фильмов",
+    "question": "Сколько длится антракт на двойном показе клуба «Луна»?",
+    "answer": "20 минут."
+  },
+  {
+    "id": "c90c4cbb27200d59",
+    "note": "Maplewood model railway",
+    "question": "What do the hands of the stationary clock at the Maplewood model station read?",
+    "answer": "7:45."
+  },
+  {
+    "id": "b760714dd6da4482",
+    "note": "Stargazing club notebook",
+    "question": "Where does the Pebble Planetarium club meet on cloudy Fridays?",
+    "answer": "In the map room."
+  },
+  {
+    "id": "ab391b61ec8c1455",
+    "note": "Orbit Trail rulebook",
+    "question": "How many complete orbits trigger the final round of Orbit Trail?",
+    "answer": "Three."
+  },
+  {
+    "id": "33da9988844e308e",
+    "note": "Библиотека «Клён»",
+    "question": "Какой раздел в библиотеке «Клён» обозначен на корешках буквой С?",
+    "answer": "Сборники стихов."
+  },
+  {
+    "id": "271aa379b1c97837",
+    "note": "Lantern Gazette",
+    "question": "What is the column count across the standard front page of the Lantern Gazette?",
+    "answer": "Four."
+  },
+  {
+    "id": "27cb9d1525471a45",
+    "note": "Playing Mist",
+    "question": "Which role in Mist gets an extra move on the first turn?",
+    "answer": "The scout."
+  },
+  {
+    "id": "3c90bbc84b58ce62",
+    "note": "Абонемент и читальный зал",
+    "question": "В каком формате «Клён» хранит сканы старых открыток?",
+    "answer": "В формате TIFF."
+  },
+  {
+    "id": "15272b55a8da366f",
+    "note": "Café menu and service",
+    "question": "Where do guests collect takeaway orders at Teakettle Café?",
+    "answer": "At the side window."
+  },
+  {
+    "id": "1fb54c6921410b29",
+    "note": "Архив Nacre",
+    "question": "Сколько времени архив Nacre хранит временные копии снимков?",
+    "answer": "Двое суток."
+  },
+  {
+    "id": "82c872f17585d3d5",
+    "note": "Teakettle Café",
+    "question": "How far ahead can diners reserve a table at Teakettle Café?",
+    "answer": "Up to four weeks ahead."
+  },
+  {
+    "id": "9dbcf6da0f14cdff",
+    "note": "Cloud Museum galleries",
+    "question": "Can visitors sketch in pencil in the Cloud Museum textile gallery?",
+    "answer": "Yes, pencil sketching is allowed."
+  },
+  {
+    "id": "253513c075a0263e",
+    "note": "Игрушки Clover",
+    "question": "Из какой древесины Clover делает игрушечных уток?",
+    "answer": "Из бука."
+  },
+  {
+    "id": "1277fe87c19c9cf6",
+    "note": "Занятия по живописи",
+    "question": "Какой материал в «Палитре» выбирают для первого этюда маслом?",
+    "answer": "Грунтованный картон."
+  },
+  {
+    "id": "d4143313bc431d42",
+    "note": "Playing Mist",
+    "question": "Сколько очков в игре Mist даёт полная башня?",
+    "answer": "Восемь."
+  },
+  {
+    "id": "6f72569c65b09605",
+    "note": "Lantern Gazette",
+    "question": "On what day does the Lantern Gazette publish its one printed edition each week?",
+    "answer": "On Wednesday."
+  },
+  {
+    "id": "0bea8a9e97ea32d9",
+    "note": "Игра Mist",
+    "question": "Сколько карт в Mist берут за одну янтарную фишку при обычном обмене?",
+    "answer": "Одну карту."
+  },
+  {
+    "id": "ed1e846eb2ae9c3e",
+    "note": "Игрушки Clover",
+    "question": "Во что мастерская Clover заворачивает деревянных зверей перед отправкой?",
+    "answer": "В льняную ткань."
+  },
+  {
+    "id": "760045f4ef4bc4d6",
+    "note": "Clover Toy Workshop",
+    "question": "How many wheels does Clover Toy Workshop put on its wooden cart?",
+    "answer": "Four."
+  },
+  {
+    "id": "92140dd941b9ca8e",
+    "note": "Выставка «Вереск»",
+    "question": "Чем на выставке «Вереск» помечают растения, цветущие ночью?",
+    "answer": "Значком полумесяца."
+  },
+  {
+    "id": "180e3ca7eb7c7ec0",
+    "note": "Заметки за май",
+    "question": "На каком языке снята комедия «Лестница» из программы «Луны»?",
+    "answer": "На итальянском."
+  },
+  {
+    "id": "4187c3fbca940c40",
+    "note": "Playing Mist",
+    "question": "How many cards does one amber chip buy in a standard trade in Mist?",
+    "answer": "Two cards."
+  },
+  {
+    "id": "b71d58249ed4d349",
+    "note": "Teakettle Café",
+    "question": "How many scones come with a cream tea at Teakettle Café?",
+    "answer": "Two."
+  },
+  {
+    "id": "32051a3600828ced",
+    "note": "Библиотека «Клён»",
+    "question": "Что нужно принести школьнику для записи в «Клён»?",
+    "answer": "Ученический билет."
+  },
+  {
+    "id": "b6249368445f0884",
+    "note": "Выставка «Вереск»",
+    "question": "Что жюри «Вереска» оценивает помимо цветовой гармонии?",
+    "answer": "Ритм и пропорции."
+  },
+  {
+    "id": "5056618b2a85e991",
+    "note": "Мастерская «Палитра»",
+    "question": "Какой оттенок стоит между охрой и умброй на учебной шкале «Палитры»?",
+    "answer": "Сиена."
+  },
+  {
+    "id": "4e4c6603928a88b2",
+    "note": "Мастерская «Палитра»",
+    "question": "Из скольких тюбиков красок состоит стандартный ученический комплект в «Палитре»?",
+    "answer": "Из 12 тюбиков."
+  },
+  {
+    "id": "192eacbd199f7850",
+    "note": "Фестиваль Fox Ridge",
+    "question": "Сколько всего музыкальных сцен работает на фестивале Fox Ridge в день открытия?",
+    "answer": "Две сцены."
+  },
+  {
+    "id": "e11cfb658afe05ca",
+    "note": "Orbit Trail rulebook",
+    "question": "What do two silver chips buy in Orbit Trail?",
+    "answer": "One fuel token."
+  },
+  {
+    "id": "2c13cb387bc35485",
+    "note": "Lantern Gazette",
+    "question": "Which day of the week is the single weekly print issue of the Lantern Gazette released?",
+    "answer": "Friday."
+  },
+  {
+    "id": "34eb43105086732d",
+    "note": "Библиотека «Клён»",
+    "question": "Через сколько дней взрослый читатель «Клёна» обязан вернуть новый роман без продления?",
+    "answer": "Через 21 день."
+  },
+  {
+    "id": "a591f6838af46799",
+    "note": "Pebble Planetarium",
+    "question": "What shape is the main lobby window at Pebble Planetarium?",
+    "answer": "A circle."
+  },
+  {
+    "id": "5dec90a03e3d0c77",
+    "note": "Киноклуб «Луна»",
+    "question": "Чья очередь первой высказаться на разборе документальной ленты в «Луне»?",
+    "answer": "Первым говорит ведущий сеанса."
+  },
+  {
+    "id": "dabc5f3a7bc16fcf",
+    "note": "Хор «Лира»",
+    "question": "Для чего хор «Лира» расставляет ширмы в большом зале?",
+    "answer": "Чтобы уменьшить эхо."
+  },
+  {
+    "id": "6d02d2c2f0e3196c",
+    "note": "Настольные игры по четвергам",
+    "question": "Какой формы жетон шкипера в «Тихой бухте»?",
+    "answer": "В форме якоря."
+  },
+  {
+    "id": "eb9ab0958f3dabc7",
+    "note": "Board game club",
+    "question": "Where does an unused eclipse card go at the end of an Orbit Trail round?",
+    "answer": "To the bottom of the deck."
+  },
+  {
+    "id": "2198b24161cb0a09",
+    "note": "Мастерская «Палитра»",
+    "question": "Сколько тюбиков краски входит в базовый набор ученика «Палитры»?",
+    "answer": "Ровно восемь."
+  },
+  {
+    "id": "a45c9327ddc87673",
+    "note": "Sparrow Garden",
+    "question": "Where does Willow Walk lead in Sparrow Garden?",
+    "answer": "To the pond."
+  },
+  {
+    "id": "93044cbd8bc92c49",
+    "note": "Фестиваль Fox Ridge",
+    "question": "Сколько длится детский урок плетения корзин на фестивале Fox Ridge?",
+    "answer": "Тридцать минут."
+  },
+  {
+    "id": "5fe5b9223307899c",
+    "note": "Правила «Тихой бухты»",
+    "question": "Что в «Тихой бухте» запускает последний круг?",
+    "answer": "Появление пятого корабля."
+  },
+  {
+    "id": "e9a7c3829d82d3c5",
+    "note": "Clover Toy Workshop",
+    "question": "How many cubes come in the large set from Clover Toy Workshop?",
+    "answer": "Forty."
+  },
+  {
+    "id": "56d138066cda4b72",
+    "note": "Киноклуб «Луна»",
+    "question": "Где «Луна» публикует расписание на месяц?",
+    "answer": "На доске у кассы."
+  },
+  {
+    "id": "926e58bf699b27d0",
+    "note": "Maplewood model railway",
+    "question": "On level track, how many wagons can the Maplewood model engine pull?",
+    "answer": "Seven wagons."
+  },
+  {
+    "id": "c5e8fd2c19a369b8",
+    "note": "Nacre Archive",
+    "question": "How long does the Nacre Archive retain temporary copies of photographs?",
+    "answer": "48 hours."
+  },
+  {
+    "id": "07abcc3f69801084",
+    "note": "Café menu and service",
+    "question": "At what time does Teakettle Café stop serving breakfast from Monday to Friday?",
+    "answer": "At half past ten in the morning."
+  },
+  {
+    "id": "d874f5123f892c79",
+    "note": "Библиотека «Клён»",
+    "question": "Где в «Клёне» можно работать с редкими атласами?",
+    "answer": "Только в читальном зале."
+  },
+  {
+    "id": "75411fd8b1b4a6ea",
+    "note": "Pebble Planetarium",
+    "question": "Which constellation opens the autumn show at Pebble Planetarium?",
+    "answer": "Pegasus."
+  },
+  {
+    "id": "c660f07482f83ab8",
+    "note": "Библиотека «Клён»",
+    "question": "На какой фиксированный срок «Клён» выдаёт новые романы взрослым читателям?",
+    "answer": "На 14 дней."
+  },
+  {
+    "id": "4749041bdcd0357a",
+    "note": "Киноклуб «Луна»",
+    "question": "Какой год выпуска у самого раннего фильма в архиве «Луны»?",
+    "answer": "1912 год."
+  },
+  {
+    "id": "3984a941bb95a8df",
+    "note": "Правила «Тихой бухты»",
+    "question": "В какой момент хода «Тихой бухты» бросают кубик погоды?",
+    "answer": "В самом начале хода."
+  },
+  {
+    "id": "a6348557e6289f55",
+    "note": "Maplewood model railway",
+    "question": "How long is the east tunnel on the Maplewood model railway?",
+    "answer": "0.8 metres."
+  },
+  {
+    "id": "70934ae94c91faf4",
+    "note": "Игра Mist",
+    "question": "Which token signals the end of a round in Mist?",
+    "answer": "The bell token."
+  },
+  {
+    "id": "5fb83bae79d8f53b",
+    "note": "Teakettle Café",
+    "question": "What is the capacity of a large Teakettle Café teapot in millilitres?",
+    "answer": "1,200 ml."
+  },
+  {
+    "id": "6865a51040d8d957",
+    "note": "Занятия по живописи",
+    "question": "Куда переносят занятие «Палитры» на открытом воздухе в дождливое воскресенье?",
+    "answer": "В крытую беседку городского парка."
+  },
+  {
+    "id": "898b5908bdf72075",
+    "note": "Библиотека «Клён»",
+    "question": "Какой буквой в «Клёне» помечают корешки сборников стихов?",
+    "answer": "Букву С."
+  },
+  {
+    "id": "e4fed3f44c3704ed",
+    "note": "Cloud Museum galleries",
+    "question": "At what time do the Cloud Museum galleries start admitting visitors on winter Sundays?",
+    "answer": "12 noon."
+  },
+  {
+    "id": "112ba0f862100d09",
+    "note": "Хор «Лира»",
+    "question": "Какого цвета шарфы у хора «Лира» на зимнем концерте?",
+    "answer": "Бордовые."
+  },
+  {
+    "id": "c69601452fa5685b",
+    "note": "Выставка «Вереск»",
+    "question": "Какого числа в мае открывается выставка «Вереск» в этом сезоне?",
+    "answer": "12 мая."
+  },
+  {
+    "id": "b916a09021c69c07",
+    "note": "Выставка «Вереск»",
+    "question": "Сколько баллов на «Вереске» дают за гармонию цвета?",
+    "answer": "До десяти."
+  },
+  {
+    "id": "7e7be1f617fff2a3",
+    "note": "Заметки за май",
+    "question": "Сколько глиняных чаш «Палитра» передала на ярмарку весной?",
+    "answer": "18 чаш."
+  },
+  {
+    "id": "827f6298c3a705e7",
+    "note": "Maplewood model railway",
+    "question": "What is the scale of the houses on the Maplewood model railway?",
+    "answer": "One to eighty-seven."
+  },
+  {
+    "id": "7d078557f6c13620",
+    "note": "Orbit Trail rulebook",
+    "question": "What is a completed ring worth at the end of Orbit Trail?",
+    "answer": "Nine points."
+  },
+  {
+    "id": "7fb83abd4a48c287",
+    "note": "Cloud Museum visit",
+    "question": "Where in the Cloud Museum can visitors borrow an audio guide?",
+    "answer": "At the desk on the west side."
+  },
+  {
+    "id": "1d8d452565da246f",
+    "note": "Правила «Тихой бухты»",
+    "question": "Из чего сделаны монеты коллекционного издания «Тихой бухты»?",
+    "answer": "Из дерева."
+  },
+  {
+    "id": "9d32800c10e4d4c8",
+    "note": "Playing Mist",
+    "question": "What is the score for an unfinished tower in Mist?",
+    "answer": "Three points."
+  },
+  {
+    "id": "476902da6177c568",
+    "note": "Pebble Planetarium",
+    "question": "How many degrees does each grid square span horizontally on Pebble Planetarium’s winter chart?",
+    "answer": "Two degrees."
+  },
+  {
+    "id": "12a0901c89872912",
+    "note": "Киноклуб «Луна»",
+    "question": "Пускает ли «Луна» опоздавших в зал во время первого фильма?",
+    "answer": "Да, до конца первой сцены."
+  },
+  {
+    "id": "5e787d26bc2fba2d",
+    "note": "Maplewood model railway",
+    "question": "What material forms the hills on the Maplewood model railway?",
+    "answer": "Painted cork."
+  },
+  {
+    "id": "e30e26c5b90df025",
+    "note": "Pebble Planetarium",
+    "question": "Which room hosts Friday meetings of the Pebble Planetarium club when the sky is overcast?",
+    "answer": "The map room."
+  },
+  {
+    "id": "f4a0893b304f6b47",
+    "note": "Дневник цветовода",
+    "question": "В каком месяце на «Вереске» распустилась первая магнолия?",
+    "answer": "В апреле."
+  },
+  {
+    "id": "509050e354ff2475",
+    "note": "Хор «Лира»",
+    "question": "На какую частоту «Лира» настраивает ля первой октавы перед концертом «Лето»?",
+    "answer": "440 Гц."
+  },
+  {
+    "id": "9e0f43992e8c4184",
+    "note": "Мастерская «Палитра»",
+    "question": "Как в «Палитре» получают учебный лиловый из двух красок?",
+    "answer": "Смешивают фиолетовую с белой."
+  },
+  {
+    "id": "1648c38f14d5b2bd",
+    "note": "Maplewood model railway",
+    "question": "How far apart are the two piers of the stone bridge on the Maplewood model railway?",
+    "answer": "Half a metre."
+  },
+  {
+    "id": "7a47123b0c150abe",
+    "note": "Резиденция Indigo",
+    "question": "What is the length of the spring session at Indigo Art Residency?",
+    "answer": "42 days."
+  },
+  {
+    "id": "e37546f49724b033",
+    "note": "Абонемент и читальный зал",
+    "question": "Как долго можно держать дома журналы текущего года из «Клёна»?",
+    "answer": "Семь дней."
+  },
+  {
+    "id": "d927c2025d6ce7f1",
+    "note": "Мастерская «Палитра»",
+    "question": "На чём в «Палитре» пишут акварелью на первом занятии?",
+    "answer": "На хлопковой бумаге."
+  },
+  {
+    "id": "20182538ed1697d9",
+    "note": "Fox Ridge Festival",
+    "question": "Где начинается шествие с фонарями на фестивале Fox Ridge?",
+    "answer": "На Рыночной площади."
+  },
+  {
+    "id": "b776a5ac6e8c856a",
+    "note": "Pebble Planetarium",
+    "question": "How many visitors can sit under the Pebble Planetarium dome at once?",
+    "answer": "Eighty."
+  },
+  {
+    "id": "60f788d3897d1e24",
+    "note": "Cloud Museum visit",
+    "question": "When do the Cloud Museum galleries open on Sundays in winter?",
+    "answer": "At noon."
+  },
+  {
+    "id": "6d68f8f53e8360b5",
+    "note": "Orbit Trail rulebook",
+    "question": "How many points does a full ring earn in the final score of Orbit Trail?",
+    "answer": "9 points."
+  },
+  {
+    "id": "7274bdcafa4903cf",
+    "note": "Lantern Gazette",
+    "question": "What is the word limit for a letter to the editor of the Lantern Gazette?",
+    "answer": "250 words."
+  },
+  {
+    "id": "89597b41dd8bbfa0",
+    "note": "Lantern Gazette",
+    "question": "Who proofreads the arts page of the Lantern Gazette?",
+    "answer": "The music editor."
+  },
+  {
+    "id": "76328788abb47b05",
+    "note": "Orbit Trail rulebook",
+    "question": "Where does the first planet tile go in Orbit Trail?",
+    "answer": "In the centre space."
+  },
+  {
+    "id": "6b37086adb67924c",
+    "note": "Cloud Museum visit",
+    "question": "Does the Cloud Museum allow pencil drawings by visitors in the textile gallery?",
+    "answer": "No, all sketching there is banned."
+  },
+  {
+    "id": "44ae76db7b9ed548",
+    "note": "June notebook",
+    "question": "What does the Maplewood model bakery use to imitate flour?",
+    "answer": "White chalk dust."
+  },
+  {
+    "id": "737eaecb0249fcc3",
+    "note": "Lantern Gazette",
+    "question": "How many words can a reader send at most in one letter to the Lantern Gazette editor?",
+    "answer": "Two hundred and fifty words."
+  },
+  {
+    "id": "660a7600c1da3c07",
+    "note": "Orbit Trail rulebook",
+    "question": "How many faces does the blue die in Orbit Trail have?",
+    "answer": "Eight."
+  },
+  {
+    "id": "1383516d3a995f8c",
+    "note": "Building the train set",
+    "question": "What time is shown on the fixed clock at Maplewood’s miniature station?",
+    "answer": "A quarter to eight."
+  },
+  {
+    "id": "c6efdc8a67558044",
+    "note": "Cloud Museum visit",
+    "question": "How early may a group enter the Cloud Museum before its booked slot?",
+    "answer": "Ten minutes early."
+  },
+  {
+    "id": "a3e7113999e523cb",
+    "note": "Заметки за май",
+    "question": "На сколько сантиметров за май вырос самый высокий бамбук на «Вереске»?",
+    "answer": "На 25 см."
+  },
+  {
+    "id": "dd1bd393a9219269",
+    "note": "Orbit Trail rulebook",
+    "question": "In Orbit Trail, what is the penalty for reaching a comet without any cards in hand?",
+    "answer": "Skip one turn immediately after this one."
+  },
+  {
+    "id": "a820648d52e12483",
+    "note": "Board game club",
+    "question": "How often may a player trade during a turn of Orbit Trail?",
+    "answer": "Once per turn."
+  },
+  {
+    "id": "046e41f35b057745",
+    "note": "Правила «Тихой бухты»",
+    "question": "Сколько очков в «Тихой бухте» приносит пара ракушек в конце партии?",
+    "answer": "Пять очков."
+  },
+  {
+    "id": "1cd7bb9cd5d32457",
+    "note": "Игрушки Clover",
+    "question": "Сколько кубиков в малом наборе Clover?",
+    "answer": "Двадцать."
+  },
+  {
+    "id": "4f4b2e12c85ba6a4",
+    "note": "Резиденция Indigo",
+    "question": "На каком этаже резиденции Indigo находится студия печати?",
+    "answer": "На третьем."
+  },
+  {
+    "id": "e4e7e0fa57caa46c",
+    "note": "Хор «Лира»",
+    "question": "С каким интервалом в июне собирается на репетицию весь хор «Лира»?",
+    "answer": "Каждые 14 дней."
+  },
+  {
+    "id": "973f1920cb40ff61",
+    "note": "Киноклуб «Луна»",
+    "question": "Можно ли войти в зал «Луны» после начала первого фильма, пока он идёт?",
+    "answer": "Нет, вход закрыт на весь фильм."
+  },
+  {
+    "id": "5414bf9b0bf16ab8",
+    "note": "Nacre Archive",
+    "question": "What kind of paper separates the prints stored at the Nacre Archive?",
+    "answer": "Acid-free tissue paper."
+  },
+  {
+    "id": "9c144359d832a14e",
+    "note": "Notes from the print room",
+    "question": "Which bird is pictured in the title design of the Lantern Gazette?",
+    "answer": "Heron."
+  },
+  {
+    "id": "2a79e14dcaf2d0df",
+    "note": "Сад Sparrow",
+    "question": "Куда ведут экскурсию в саду Sparrow, если начинается дождь?",
+    "answer": "В оранжерею."
+  },
+  {
+    "id": "257ebb7c0fa9adb6",
+    "note": "Lantern Gazette",
+    "question": "When does the arts page of the Lantern Gazette go to proofreading?",
+    "answer": "On Monday morning."
+  },
+  {
+    "id": "2ecfce281f5eb136",
+    "note": "Pebble Planetarium",
+    "question": "What colour represents the Sun on the Pebble Planetarium scale model?",
+    "answer": "White."
+  },
+  {
+    "id": "77ed90bab87d95ad",
+    "note": "Notes from the print room",
+    "question": "What paper weight does the Lantern Gazette use for its weekend insert?",
+    "answer": "60 grams per square metre."
+  },
+  {
+    "id": "224473acd57cb35a",
+    "note": "Библиотека «Клён»",
+    "question": "В каком единственном помещении библиотеки «Клён» разрешено изучать редкие атласы?",
+    "answer": "В читальном зале."
+  },
+  {
+    "id": "84dec0c7fa206f8f",
+    "note": "Building the train set",
+    "question": "How tall is the clock tower on the Maplewood train set?",
+    "answer": "24 centimetres."
+  },
+  {
+    "id": "261319f2108b1aec",
+    "note": "Дневник цветовода",
+    "question": "Какие саженцы везут на «Вереск» в прозрачных горшках?",
+    "answer": "Орхидеи."
+  },
+  {
+    "id": "06e14f41d743382c",
+    "note": "Киноклуб «Луна»",
+    "question": "В какой день «Луна» вывешивает афишу следующего месяца?",
+    "answer": "В последний четверг месяца."
+  },
+  {
+    "id": "5f969394fe9cfe12",
+    "note": "Хор «Лира»",
+    "question": "Где «Лира» собирается перед выездом на фестиваль «Струны»?",
+    "answer": "У северного входа в театр."
+  },
+  {
+    "id": "554cd3df22ea8a3b",
+    "note": "Building the train set",
+    "question": "What is the length of Maplewood’s eastern model train tunnel in centimetres?",
+    "answer": "Eight centimetres."
+  },
+  {
+    "id": "deaea2f71e2d8a0b",
+    "note": "Правила «Тихой бухты»",
+    "question": "Каков предел карт на руке в «Тихой бухте» сразу после сброса?",
+    "answer": "Семь карт."
+  },
+  {
+    "id": "f7b8d70422882eeb",
+    "note": "Показы и обсуждения фильмов",
+    "question": "Как долго в «Луне» идёт программа короткого метра без обсуждения?",
+    "answer": "50 минут."
+  },
+  {
+    "id": "d95ec1319321e475",
+    "note": "Абонемент и читальный зал",
+    "question": "Можно ли в «Клёне» продлить книгу, на которую уже есть очередь?",
+    "answer": "Да, один раз."
+  },
+  {
+    "id": "0ed82d6222ccc131",
+    "note": "Выставка «Вереск»",
+    "question": "Какой символ на «Вереске» ставят у цветов, которые раскрываются по ночам?",
+    "answer": "Полумесяц."
+  },
+  {
+    "id": "6ef5588028f2d9bc",
+    "note": "Teakettle Café",
+    "question": "How much tea does the large pot at Teakettle Café hold?",
+    "answer": "1.2 litres."
+  },
+  {
+    "id": "3997cac968cd3192",
+    "note": "Pebble Planetarium",
+    "question": "Where is the meteorite case in Pebble Planetarium?",
+    "answer": "Opposite the dome entrance."
+  },
+  {
+    "id": "3b80735c9f57ec3f",
+    "note": "Fox Ridge Festival",
+    "question": "How many music stages in total are open on day one of the Fox Ridge Festival?",
+    "answer": "Three."
+  },
+  {
+    "id": "914561e9aed1a3c8",
+    "note": "Показы и обсуждения фильмов",
+    "question": "Как называется приз зрителей на кинофестивале «Луны»?",
+    "answer": "«Серебряный кадр»."
+  },
+  {
+    "id": "d99ae2aecbf9c2cd",
+    "note": "Киноклуб «Луна»",
+    "question": "Что настраивают в «Луне», если изображение проектора нерезкое?",
+    "answer": "Фокус."
+  },
+  {
+    "id": "53807c491448a9c8",
+    "note": "Мастерская «Палитра»",
+    "question": "Какова допустимая ширина этюда для малой рамы в «Палитре»?",
+    "answer": "Ровно 20 см."
+  },
+  {
+    "id": "030e823079a6bf0b",
+    "note": "Выставка «Вереск»",
+    "question": "Зачем у орхидей на выставке «Вереск» прозрачные горшки?",
+    "answer": "Чтобы посетители видели корни."
+  },
+  {
+    "id": "7c1e2364c660f732",
+    "note": "Выставка «Вереск»",
+    "question": "Сколько стоит обычный взрослый билет на «Вереск» в субботу?",
+    "answer": "400 рублей."
+  },
+  {
+    "id": "2032e432e8b5bbe0",
+    "note": "Архив Nacre",
+    "question": "May readers photograph manuscripts without flash at the Nacre Archive?",
+    "answer": "No, all photography of manuscripts is forbidden."
+  },
+  {
+    "id": "ecb888d19f14f79c",
+    "note": "Настольные игры по четвергам",
+    "question": "Что в «Тихой бухте» получает игрок, обменявший три жетона ветра?",
+    "answer": "Одну карту паруса."
+  },
+  {
+    "id": "e2851c7f86231af6",
+    "note": "Сад Sparrow",
+    "question": "Какой формы пруд в саду Sparrow?",
+    "answer": "Овальной."
+  },
+  {
+    "id": "f225277f0ceb361e",
+    "note": "Teakettle Café",
+    "question": "What filling goes into the winter pies at Teakettle Café?",
+    "answer": "Stewed apples."
+  },
+  {
+    "id": "de07a27b68e64597",
+    "note": "Правила «Тихой бухты»",
+    "question": "Чему равен максимальный размер руки сразу после сброса в игре «Тихая бухта»?",
+    "answer": "Пять карт."
+  },
+  {
+    "id": "e090f82026533e3c",
+    "note": "Фестиваль Fox Ridge",
+    "question": "Какого цвета флаги участников парада Fox Ridge?",
+    "answer": "Оранжевые."
+  },
+  {
+    "id": "14f6b60e96483a9e",
+    "note": "Правила «Тихой бухты»",
+    "question": "Кому по основным правилам «Тихой бухты» достаётся первый ход при разном возрасте игроков?",
+    "answer": "Самому младшему."
+  },
+  {
+    "id": "5d79f42bf2b7e323",
+    "note": "Cloud Museum galleries",
+    "question": "What does a palm print on the Cloud Museum floor plan mean?",
+    "answer": "Visitors can touch the exhibit."
+  },
+  {
+    "id": "8929b3fc45fd8a0f",
+    "note": "Сад Sparrow",
+    "question": "Как называется дорожка к пруду в саду Sparrow?",
+    "answer": "Ивовая аллея."
+  },
+  {
+    "id": "853ae4846f46a7cb",
+    "note": "Игра Mist",
+    "question": "Сколько клеток на каждой стороне квадратного поля Mist?",
+    "answer": "Девять."
+  },
+  {
+    "id": "9baffdbdaa29bc3e",
+    "note": "Lantern Gazette",
+    "question": "How does the Lantern Gazette mark guest columns?",
+    "answer": "With a small star."
+  },
+  {
+    "id": "f8c23d6a455a452f",
+    "note": "Teakettle Café",
+    "question": "Which soup is served with the lunch set on Mondays at Teakettle Café?",
+    "answer": "Pea soup."
+  },
+  {
+    "id": "1b8824ddfa6a7c5d",
+    "note": "Maplewood model railway",
+    "question": "What is the name of the road behind Maplewood’s model station?",
+    "answer": "Orchard Lane."
+  },
+  {
+    "id": "d764c6a6b953bba4",
+    "note": "Мастерская «Палитра»",
+    "question": "Какова плотность бумаги для пробных набросков в «Палитре»?",
+    "answer": "90 граммов на квадратный метр."
+  },
+  {
+    "id": "05a37d65c106d30d",
+    "note": "Правила «Тихой бухты»",
+    "question": "Во сколько очков при финальном подсчёте в «Тихой бухте» оценивают две ракушки вместе?",
+    "answer": "В 5 очков."
+  },
+  {
+    "id": "ed1cf3b1e5c463b0",
+    "note": "Teakettle Café",
+    "question": "What soup comes with the Teakettle Café lunch set on Tuesdays?",
+    "answer": "Onion soup."
+  },
+  {
+    "id": "fda600142924c46d",
+    "note": "Правила «Тихой бухты»",
+    "question": "Что происходит с жетонами ветра после последнего круга «Тихой бухты»?",
+    "answer": "Их возвращают в коробку."
+  },
+  {
+    "id": "d84a2f0e56b40123",
+    "note": "Cloud Museum galleries",
+    "question": "Who made the wooden cranes on view in the Cloud Museum?",
+    "answer": "The town carving guild."
+  },
+  {
+    "id": "d07fbba4efef3d94",
+    "note": "Заметки за май",
+    "question": "На каком этаже «Клёна» стоят словари?",
+    "answer": "На втором."
+  },
+  {
+    "id": "bd11368a97c3c5db",
+    "note": "Хор «Лира»",
+    "question": "Какова продолжительность воскресной репетиции «Лиры»?",
+    "answer": "Полтора часа."
+  },
+  {
+    "id": "0e1668d95b95a85c",
+    "note": "Stargazing club notebook",
+    "question": "Which language does the only voice track of the Pebble Planetarium midday show use?",
+    "answer": "French."
+  },
+  {
+    "id": "adb42ad615801371",
+    "note": "Сад Sparrow",
+    "question": "В котором часу сад Sparrow открывается для посетителей по субботам в июле?",
+    "answer": "В восемь утра."
+  },
+  {
+    "id": "bd08be248e735691",
+    "note": "Cloud Museum visit",
+    "question": "What is the standard adult admission fee at the Cloud Museum in June?",
+    "answer": "Eight pounds."
+  },
+  {
+    "id": "2892761221bddb1f",
+    "note": "Мастерская «Палитра»",
+    "question": "Где именно проходит воскресный пленэр «Палитры» в случае дождя?",
+    "answer": "В зале мастерской."
+  },
+  {
+    "id": "a1eaa1dc5dee5815",
+    "note": "Архив Nacre",
+    "question": "Что означает синяя точка на конверте с фотографиями архива Nacre?",
+    "answer": "Снимки уже оцифрованы."
+  },
+  {
+    "id": "c831de93acf9521e",
+    "note": "Indigo Art Residency",
+    "question": "When do applications for the Indigo Art Residency summer session close?",
+    "answer": "On 3 May."
+  },
+  {
+    "id": "8de294ed779ef93b",
+    "note": "Sparrow Garden",
+    "question": "Which flowers bloom first in the alpine bed at Sparrow Garden?",
+    "answer": "Crocuses."
+  },
+  {
+    "id": "87bd9ae964332fda",
+    "note": "Дневник цветовода",
+    "question": "На какой день мая назначено открытие «Вереска» в текущем сезоне?",
+    "answer": "На 15 мая."
+  },
+  {
+    "id": "c398c8ce1c5c27d1",
+    "note": "Киноклуб «Луна»",
+    "question": "Кто в клубе «Луна» открывает обсуждение после документального фильма?",
+    "answer": "Ведущий показа."
+  },
+  {
+    "id": "17c5f0c9dd8ba51d",
+    "note": "Абонемент и читальный зал",
+    "question": "Сколько часов с момента извещения есть у читателя «Клёна», чтобы получить бронь?",
+    "answer": "72 часа."
+  },
+  {
+    "id": "e72c77682c4be013",
+    "note": "Building the train set",
+    "question": "How many houses line the Maplewood model railway station square?",
+    "answer": "Six houses."
+  },
+  {
+    "id": "c470b4346903f7d7",
+    "note": "Хор «Лира»",
+    "question": "Какой группе хора «Лира» поручено соло в песне «Роса»?",
+    "answer": "Тенорам."
+  },
+  {
+    "id": "30822682922e6c4a",
+    "note": "Хор «Лира»",
+    "question": "Какая партия вступает первой во второй части «Реки» в версии хора «Лира»?",
+    "answer": "Альтовая партия."
+  },
+  {
+    "id": "5d492267408bda76",
+    "note": "Notes from the print room",
+    "question": "What do print subscribers to the Lantern Gazette receive with the first issue?",
+    "answer": "A folded town map."
+  },
+  {
+    "id": "b534ef0bba6c2ad0",
+    "note": "Библиотека «Клён»",
+    "question": "На сколько дней «Клён» выдаёт прошлогодние журналы?",
+    "answer": "На десять дней."
+  },
+  {
+    "id": "b468b55e1b844e41",
+    "note": "Репетиции и выступления",
+    "question": "Сколько герц у опорной ноты ля первой октавы на настройке хора «Лира» к концерту «Лето»?",
+    "answer": "442 Гц."
+  },
+  {
+    "id": "cc0fe8d2ffaec90b",
+    "note": "Board game club",
+    "question": "In a duel of Orbit Trail, what is the exact starting hand size for each player?",
+    "answer": "Six cards."
+  },
+  {
+    "id": "0ff363e628c3fa78",
+    "note": "Notes from the print room",
+    "question": "How many equal columns span the regular front page of the Lantern Gazette?",
+    "answer": "Five columns."
+  },
+  {
+    "id": "a3da918761edf281",
+    "note": "Fox Ridge Festival",
+    "question": "Where does the Fox Ridge Festival lantern parade set off from?",
+    "answer": "Market Square."
+  },
+  {
+    "id": "ee85597ec95029e4",
+    "note": "Pebble Planetarium",
+    "question": "What is the seating capacity of the dome theatre at Pebble Planetarium?",
+    "answer": "80 people."
+  },
+  {
+    "id": "5308fbfb1631b192",
+    "note": "Stargazing club notebook",
+    "question": "Which constellation closes the autumn presentation at Pebble Planetarium?",
+    "answer": "Cassiopeia."
+  },
+  {
+    "id": "d15939719053b746",
+    "note": "Архив Nacre",
+    "question": "В каком веке создана старейшая карта архива Nacre?",
+    "answer": "В восемнадцатом веке."
+  },
+  {
+    "id": "d82159adc030e430",
+    "note": "Архив Nacre",
+    "question": "Разрешает ли архив Nacre снимать рукописи без вспышки?",
+    "answer": "Да, без вспышки съёмка разрешена."
+  },
+  {
+    "id": "b10b35baa6b2caa3",
+    "note": "Sparrow Garden",
+    "question": "Where does the Sparrow Garden tour move if it starts to rain?",
+    "answer": "Into the greenhouse."
+  },
+  {
+    "id": "9118e8d129892069",
+    "note": "Резиденция Indigo",
+    "question": "Сколько работ должно быть в портфолио каждого кандидата на осеннюю смену Indigo?",
+    "answer": "Ровно пять."
+  },
+  {
+    "id": "78a6bb655c9e3b34",
+    "note": "Cloud Museum visit",
+    "question": "How much is a regular adult ticket to the Cloud Museum in June?",
+    "answer": "Ten pounds."
+  },
+  {
+    "id": "ba3d4bd04c34e1f4",
+    "note": "Orbit Trail rulebook",
+    "question": "How much does one fuel token cost in Orbit Trail?",
+    "answer": "Two silver chips."
+  },
+  {
+    "id": "546d806b8658ac5f",
+    "note": "Cloud Museum visit",
+    "question": "Which gallery holds the Cloud Museum’s seascapes?",
+    "answer": "The blue gallery."
+  },
+  {
+    "id": "15259abe06d0a14c",
+    "note": "Игра Mist",
+    "question": "Какой жетон в игре Mist отмечает конец раунда?",
+    "answer": "Жетон колокольчика."
+  },
+  {
+    "id": "d3e535bd3c14dd50",
+    "note": "June notebook",
+    "question": "What is the name of the Lantern Gazette crossword feature?",
+    "answer": "Word Ferry."
+  },
+  {
+    "id": "5d2a6664e0beb801",
+    "note": "Библиотека «Клён»",
+    "question": "Как долго «Клён» держит забронированную книгу после уведомления?",
+    "answer": "Трое суток."
+  },
+  {
+    "id": "03b6c601d106cddd",
+    "note": "Правила «Тихой бухты»",
+    "question": "Сколько монет стоит первый причал в «Тихой бухте»?",
+    "answer": "Две монеты."
+  },
+  {
+    "id": "282f638e9e60889a",
+    "note": "Выставка «Вереск»",
+    "question": "В каком павильоне «Вереска» показывают мхи?",
+    "answer": "В стеклянном павильоне."
+  },
+  {
+    "id": "e8e18eaaf697a2db",
+    "note": "Репетиции и выступления",
+    "question": "Как часто «Лира» проводит общие репетиции в июне?",
+    "answer": "Раз в две недели."
+  },
+  {
+    "id": "9febb199eec76dd3",
+    "note": "Дневник цветовода",
+    "question": "До какого часа в пятницу «Вереск» принимает заявки от школ?",
+    "answer": "До 17 часов."
+  },
+  {
+    "id": "a400d9c28e032d90",
+    "note": "Pebble Planetarium",
+    "question": "In what language is the sole narration track for Pebble Planetarium’s noon show recorded?",
+    "answer": "Spanish."
+  },
+  {
+    "id": "0ec3e2bd7306fc83",
+    "note": "Киноклуб «Луна»",
+    "question": "Какой срок действия у сезонной карты киноклуба «Луна»?",
+    "answer": "Шесть месяцев."
+  },
+  {
+    "id": "e5751630ebb4772f",
+    "note": "June notebook",
+    "question": "What kind of music plays on Sunday mornings at Teakettle Café?",
+    "answer": "Acoustic jazz."
+  },
+  {
+    "id": "c4c16889e355444d",
+    "note": "Orbit Trail rulebook",
+    "question": "How many cards does each player start with in a two-player game of Orbit Trail?",
+    "answer": "Four."
+  },
+  {
+    "id": "a93d79f82edbbe24",
+    "note": "Показы и обсуждения фильмов",
+    "question": "Каким способом «Луна» даёт зрителям перевод перед показом немой ленты без переводных титров?",
+    "answer": "Раздаёт перевод на бумаге."
+  },
+  {
+    "id": "5122692d8dbf0044",
+    "note": "Мастерская «Палитра»",
+    "question": "Между какими цветами на учебной шкале «Палитры» стоит сиена?",
+    "answer": "Между охрой и умброй."
+  },
+  {
+    "id": "b14a100e31243163",
+    "note": "Репетиции и выступления",
+    "question": "Сколько времени хор «Лира» репетирует в будний день?",
+    "answer": "Один час."
+  },
+  {
+    "id": "c91ffbcb0c8b6f7d",
+    "note": "Cloud Museum visit",
+    "question": "Which desk lends out audio guides at the Cloud Museum?",
+    "answer": "The west desk."
+  },
+  {
+    "id": "428428190bb62920",
+    "note": "Резиденция Indigo",
+    "question": "Как долго длится весенняя смена резиденции Indigo?",
+    "answer": "Шесть недель."
+  },
+  {
+    "id": "e2414c26a3678ab0",
+    "note": "Настольные игры по четвергам",
+    "question": "Сколько в «Тихой бухте» платят за второй причал?",
+    "answer": "Четыре монеты."
+  },
+  {
+    "id": "0412f056b573be8b",
+    "note": "Cloud Museum visit",
+    "question": "How long after its scheduled entry can a late group still enter the Cloud Museum?",
+    "answer": "Up to fifteen minutes."
+  },
+  {
+    "id": "4a966607dab7be69",
+    "note": "Хор «Лира»",
+    "question": "Какой голос начинает вторую часть сюиты «Река» в аранжировке хора «Лира»?",
+    "answer": "Альты."
+  },
+  {
+    "id": "625d5d6bcf8025cd",
+    "note": "Lantern Gazette",
+    "question": "What ink colour is used for Lantern Gazette headlines?",
+    "answer": "Black."
+  },
+  {
+    "id": "aaf6aad069b6e9ab",
+    "note": "Lantern Gazette",
+    "question": "Where can readers order a print subscription to the Lantern Gazette?",
+    "answer": "At the town bookshop."
+  },
+  {
+    "id": "6e8641ade3e1e136",
+    "note": "June notebook",
+    "question": "Which entrance to the Cloud Museum faces the canal?",
+    "answer": "The east entrance."
+  },
+  {
+    "id": "b3d89e063fc1d3f7",
+    "note": "Maplewood model railway",
+    "question": "What is the single colour of the roof of Maplewood’s only model mail coach?",
+    "answer": "Dark green."
+  },
+  {
+    "id": "9b971bc4aa823207",
+    "note": "Clover Toy Workshop",
+    "question": "What is the unboxed weight of the standard wooden whale from Clover Toy Workshop?",
+    "answer": "200 grams."
+  },
+  {
+    "id": "f53a12becf55a213",
+    "note": "Мастерская «Палитра»",
+    "question": "Куда в конце урока в мастерской «Палитра» убирают уже высохшие веерные кисти?",
+    "answer": "В самый верхний ящик комода."
+  },
+  {
+    "id": "069d93f2ed2476ee",
+    "note": "Хор «Лира»",
+    "question": "Чем хор «Лира» завершает основной список песен концерта «Лето» до выхода на бис?",
+    "answer": "Песней «Заря»."
+  },
+  {
+    "id": "24f0e0010d7ae937",
+    "note": "Board game club",
+    "question": "What does an Orbit Trail player lose for landing on a comet with an empty hand?",
+    "answer": "Their next turn."
+  },
+  {
+    "id": "8236897608569f0b",
+    "note": "Indigo Art Residency",
+    "question": "How many pieces must each applicant submit in the portfolio for Indigo Art Residency’s autumn session?",
+    "answer": "Exactly seven."
+  },
+  {
+    "id": "790958a20f261892",
+    "note": "Выставка «Вереск»",
+    "question": "Какова субботняя цена одного стандартного билета для взрослого на выставку «Вереск»?",
+    "answer": "450 рублей."
+  },
+  {
+    "id": "13b28612a9e449a6",
+    "note": "Lantern Gazette",
+    "question": "What bird appears on the Lantern Gazette masthead?",
+    "answer": "A heron."
+  },
+  {
+    "id": "0f25900657118f78",
+    "note": "Teakettle Café",
+    "question": "What does a full gift box of oat biscuits cost at Teakettle Café?",
+    "answer": "Six pounds."
+  },
+  {
+    "id": "640b8498560936d7",
+    "note": "Fox Ridge Festival",
+    "question": "Which instrument opens the folk concert at the Fox Ridge Festival?",
+    "answer": "A fiddle."
+  },
+  {
+    "id": "3da854f50236efc1",
+    "note": "Orbit Trail rulebook",
+    "question": "Who wins a tie on points in Orbit Trail if the two leaders have different numbers of moons?",
+    "answer": "The player with more moons."
+  },
+  {
+    "id": "d9863259d116ccd0",
+    "note": "Café menu and service",
+    "question": "How many oat biscuits fit in the Teakettle Café gift box?",
+    "answer": "Twelve."
+  },
+  {
+    "id": "3a9e1605f695d572",
+    "note": "Teakettle Café",
+    "question": "Does a small mint teapot at Teakettle Café include any free refills?",
+    "answer": "No, every refill costs extra."
+  },
+  {
+    "id": "d51227e2991c4153",
+    "note": "Фестиваль Fox Ridge",
+    "question": "How long is the basket weaving workshop for adults at the Fox Ridge Festival?",
+    "answer": "An hour."
+  },
+  {
+    "id": "ad11c0e023fdfd06",
+    "note": "Библиотека «Клён»",
+    "question": "Разрешает ли «Клён» хоть одно продление, если книгу ждёт другой читатель?",
+    "answer": "Нет, продление исключено."
+  },
+  {
+    "id": "b4feb6a1448ebddd",
+    "note": "Maplewood model railway",
+    "question": "What is the gap in centimetres between the piers of Maplewood’s model stone railway bridge?",
+    "answer": "50 cm."
+  },
+  {
+    "id": "b945dc14fd30aad7",
+    "note": "Киноклуб «Луна»",
+    "question": "Сколько времени занимает разбор короткометражек в «Луне» после просмотра?",
+    "answer": "Полчаса."
+  },
+  {
+    "id": "4a1729a48f98aee8",
+    "note": "Nacre Archive",
+    "question": "How does the Nacre Archive mark envelopes of photos that have been digitised?",
+    "answer": "With a blue dot."
+  },
+  {
+    "id": "935c6fa669b41d64",
+    "note": "Clover Toy Workshop",
+    "question": "Which material does Clover Toy Workshop wrap its wooden animals in for shipping?",
+    "answer": "Linen cloth."
+  }
+]
