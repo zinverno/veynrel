@@ -1,4 +1,4 @@
-import { advicePrompt } from "./recall/pairAdvice";
+import { advicePrompt, checkedPairVote } from "./recall/pairAdvice";
 import { cloudConnection, PairBilling } from "./recallPairCloud";
 import { openRecallPortability } from "./recallPortabilityModal";
 import { editRecallInsertion, reviewRecallInsertion } from "./recallInsertPreview";
@@ -9,7 +9,7 @@ import { sourceLabel, systemWith } from "./instructions/catalog";
 import { insertRecallInEditor } from "./recallEditor";
 import { manualInsertion, DEFAULT_GENERATION_OPTIONS, MAX_FLASHCARD_INPUT_LENGTH, RecallGenerationError, generateRecall as generateCards } from "./recall/authoring";
 import type { RecallGenerationOptions } from "./recall/authoring";
-import { pairInstruction, pairMaterial, pairVote } from "./recall/pairs";
+import { pairInstruction, pairMaterial } from "./recall/pairs";
 import { isStudyTag } from "./recall/domain/topics";
 import { MarkdownView, TFile } from "obsidian";
 import type { App } from "obsidian";
@@ -170,7 +170,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
         }
         const raw=await classify!(settings,pairInstruction,material,signal);
         await verify(signal);
-        return pairVote(raw);
+        return checkedPairVote(raw,JSON.parse(material));
       },
     };
   }

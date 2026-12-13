@@ -13,9 +13,9 @@ def report(name):
     assert control['processGroupClean'] and control['cdpClosed']
     return control['exitCode'],sha(path),json.loads(path.read_bytes())
 exits={r[1]:int(r[3]) for line in (logs/'verification.log').read_text().splitlines() if (r:=line.split())[2]=='exit'}
-assert {k:v for k,v in exits.items() if v}=={'full':1}
+assert {k:v for k,v in exits.items() if v}=={}
 proof={}
-for name,expected in [('full2',['250 passed (250)','5976 passed (5976)']),('full-lint',['0 errors, 6 warnings']),('recall-mut',['11/11 Recall mutations killed']),('org-mut',['5/5 organization mutations killed']),('proposals-mut',['5/5 Stage 11 mutations killed']),('lab',['Ran 11 tests','OK']),('isolation',['pass 2','fail 0'])]:
+for name,expected in [('full',['250 passed (250)','5978 passed (5978)']),('full-lint',['0 errors, 6 warnings']),('recall-mut',['11/11 Recall mutations killed']),('org-mut',['5/5 organization mutations killed']),('proposals-mut',['5/5 Stage 11 mutations killed']),('lab',['Ran 11 tests','OK']),('isolation',['pass 2','fail 0'])]:
     log=logs/(name+'.log')
     assert exits[name]==0 and all(s in log.read_text() for s in expected)
     proof[name]=dict(verified=expected,sha256=sha(log))
@@ -30,10 +30,9 @@ for name,file,n in [('fresh','fresh2',64),('minimal','minimal',65)]:
     assert rc==0 and d['passed'] and d['artifacts']==assets and len(d['checks'])==n
     assert digest==json.loads((root/('native/'+file+'.json')).read_bytes())['rawSHA256']
 assert exits['ux']==0 and exits['fresh-summary']==0
-first=(logs/'full.log').read_text()
-assert 'No test suite found' in first and 'scripts/r255/decision.test.mjs' in first and '5974 passed' in first
-early={'full':dict(exit=1,cause='Node assertions registered as an empty suite before conversion to two Vitest tests',log=sha(logs/'full.log'))}
-for check in ['typecheck','build']:
+assert '1 failed' in (logs/'guard-red.log').read_text() and '121 passed' in (logs/'guard-green.log').read_text()
+early={'guard-red':dict(cause='Incompatible positive allowed on overlapping alternatives',log=sha(logs/'guard-red.log'))}
+for check in ['typecheck','build','guard-green']:
     proof[check]=dict(sha256=sha(logs/(check+'.log')))
 with (root/'regression.json').open('x') as out:
     json.dump(dict(installerRuntime=assets['main.js'],local=proof,exits=exits,additional=native,early=early),out,indent=2)
