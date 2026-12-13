@@ -1,7 +1,7 @@
 """Recompute the disclosed comparisons without a key, a network call or a new sample."""
 from pathlib import Path
 from decimal import Decimal
-import csv,hashlib,json,subprocess
+import csv,hashlib,json,subprocess,runpy,tempfile
 import ratings
 subprocess.run(['node','scripts/r255/baseline.mjs'],check=True)
 assert __debug__
@@ -11,7 +11,7 @@ def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def load(path):
     with path.open(encoding="utf-8-sig",newline="") as f:return list(csv.DictReader(f))
 subprocess.run(['node_modules/.bin/vitest','run','scripts/r255/decision.test.mjs'],check=True)
-for check in ['score-org.py','score-rec.py']:
+for check in ['score-org.py','score-rec.py','uncertainty.py']:
     subprocess.run(['python3','-B','scripts/r255/'+check],check=True)
 assert ratings.result==read('gen-score')
 for name,digest in read('panel/seal')['files'].items():assert sha(root/'panel'/name)==digest
@@ -47,5 +47,20 @@ new=load(root/'ACCEPTANCE.csv')
 assert len(old)==len(new)==len({r['id'] for r in new})==98
 for a,b in zip(old,new,strict=True):
     assert list(a.values())[:5]==list(b.values())[:5] and Path(b['evidence_path']).is_file()
+data=read('delivery-performance')
+driver=runpy.run_path('scripts/r255/scale.py')
+assert data['assignments']==read('design')['cold']['cases']
+with tempfile.TemporaryDirectory() as tmp:
+    folder=Path(tmp)
+    record={k:data[k] for k in ('runId','assignments','runtime','budgetRUB','head','adapters','critical','maxMedianRatio')}
+    (folder/'run.json').write_text(json.dumps(record))
+    for row in data['attempts']:
+        assert row['case'].startswith(record['runId']+'-') and Path(row['case']).name==row['case']
+        with (folder/(row['case']+'.json')).open('x') as out:json.dump(row,out)
+    result=folder/'checked.json'
+    driver['collect'](folder,result)
+    assert json.loads(result.read_bytes())==data
+assert len(rows)==612 and ledger['missingBodies']==1 and sum(bool(r.get('missingBody')) for r in rows)==1
+assert read('org0-outputs')[12]['reason']=='missing-body'
 subprocess.run(['python3','-B','scripts/r255/delivery.py'],check=True)
 print("Reconciled",len(rows),"receipts and all 98 original criteria")

@@ -44,7 +44,7 @@ failed=', '.join(str(x['n'])+' '+x['metric'] for x in perf['gate'] if not x['pas
 assert perf['passed']==(not failed)
 update('R21-07','FAIL' if failed else 'PASS','90 matched sessions with empty host. 24 medians at original +20%. Above threshold — '+(failed or 'none')+'.','delivery-performance.json')
 update('R22-03','NOT_RUN','Local evidence recorded. Exact GitHub head and build verification required for PASS.','VERIFICATION.md')
-update('R22-05','PASS','Scoped linked moves, numerical guard and search cue. Single-pair remote approval. No scheduler, storage or dependency changes.','VERIFICATION.md')
+update('R22-05','PASS','Scoped positive veto for direction, alternatives and quantities. Single-pair remote approval. No scheduler, storage or dependency changes.','VERIFICATION.md')
 update('R22-07','BLOCKED','Owner acceptance of local refinement, queue ordering and earlier scenarios is outstanding.','VERIFICATION.md')
 update('R22-09','PASS','Original definitions and history retained. NO_GO. No safety waiver or leadership claim.','VERIFICATION.md')
 update('R22-10','PASS','Three review assets checked against 14 native receipts and pinned benchmark runtime.','native/installer.json')
