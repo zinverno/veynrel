@@ -1,0 +1,602 @@
+[
+  {
+    "id": "194ea65a7a199b95",
+    "content": "{\"targets\":{\"left\":\"location\",\"right\":\"number\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Where is the meteorite case in Pebble Planetarium?\",\"Opposite the dome entrance.\",\"How many faces does the blue die in Orbit Trail have?\",\"Eight.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "f4048c0c24631376",
+    "content": "{\"targets\":{\"left\":\"interval\",\"right\":\"frequency\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"С каким интервалом в июне собирается на репетицию весь хор «Лира»?\",\"Каждые 14 дней.\",\"Как часто «Лира» проводит общие репетиции в июне?\",\"Раз в две недели.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "254d638750c6ca24",
+    "content": "{\"targets\":{\"left\":\"eclipse card\",\"right\":\"eclipse card\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What happens to an eclipse card once played in Orbit Trail?\",\"It goes into the discard pile.\",\"Where does an unused eclipse card go at the end of an Orbit Trail round?\",\"To the bottom of the deck.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "d7573a88dd0394f4",
+    "content": "{\"targets\":{\"left\":\"constellation\",\"right\":\"constellation\"},\"direction\":\"different\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Which constellation closes the autumn presentation at Pebble Planetarium?\",\"Cassiopeia.\",\"Which constellation opens the autumn show at Pebble Planetarium?\",\"Pegasus.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "025afc3ad927f305",
+    "content": "{\"targets\":{\"left\":\"capacity\",\"right\":\"capacity\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How much tea does the large pot at Teakettle Café hold?\",\"1.2 litres.\",\"What is the capacity of a large Teakettle Café teapot in millilitres?\",\"1,200 ml.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "af0de51ca16a8b04",
+    "content": "{\"targets\":{\"left\":\"shape\",\"right\":\"density\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какой формы жетон шкипера в «Тихой бухте»?\",\"В форме якоря.\",\"Какова плотность бумаги для пробных набросков в «Палитре»?\",\"90 граммов на квадратный метр.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "2a07b99bdbf8a16f",
+    "content": "{\"targets\":{\"left\":\"срок\",\"right\":\"срок\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"На какой фиксированный срок «Клён» выдаёт новые романы взрослым читателям?\",\"На 14 дней.\",\"Через сколько дней взрослый читатель «Клёна» обязан вернуть новый роман без продления?\",\"Через 21 день.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "2deb6a5e91418cad",
+    "content": "{\"targets\":{\"left\":\"player\",\"right\":\"player\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Кто ходит первым в обычной партии «Тихой бухты», если все участники разного возраста?\",\"Старший из игроков.\",\"Кому по основным правилам «Тихой бухты» достаётся первый ход при разном возрасте игроков?\",\"Самому младшему.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "f85dae5749fcd400",
+    "content": "{\"targets\":{\"left\":\"price\",\"right\":\"price\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько монет стоит первый причал в «Тихой бухте»?\",\"Две монеты.\",\"Сколько в «Тихой бухте» платят за второй причал?\",\"Четыре монеты.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "bd8c6cd9e737a814",
+    "content": "{\"targets\":{\"left\":\"room\",\"right\":\"room\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Where does the Pebble Planetarium club meet on cloudy Fridays?\",\"In the map room.\",\"Which room hosts Friday meetings of the Pebble Planetarium club when the sky is overcast?\",\"The map room.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "eece4e67b0a8dfcf",
+    "content": "{\"targets\":{\"left\":\"fee\",\"right\":\"price\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What is the standard adult admission fee at the Cloud Museum in June?\",\"Eight pounds.\",\"How much is a regular adult ticket to the Cloud Museum in June?\",\"Ten pounds.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "c966046492917258",
+    "content": "{\"targets\":{\"left\":\"tubes\",\"right\":\"tubes\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько тюбиков краски входит в базовый набор ученика «Палитры»?\",\"Ровно восемь.\",\"Из скольких тюбиков красок состоит стандартный ученический комплект в «Палитре»?\",\"Из 12 тюбиков.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "7266ef6a2c0cc683",
+    "content": "{\"targets\":{\"left\":\"location\",\"right\":\"location\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Where does the Fox Ridge Festival lantern parade set off from?\",\"Market Square.\",\"Где начинается шествие с фонарями на фестивале Fox Ridge?\",\"На Рыночной площади.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "aa98495c3769b2c4",
+    "content": "{\"targets\":{\"left\":\"token\",\"right\":\"token\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Which token signals the end of a round in Mist?\",\"The bell token.\",\"Какой жетон в игре Mist отмечает конец раунда?\",\"Жетон колокольчика.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "5dc90cbeeae4e9a2",
+    "content": "{\"targets\":{\"left\":\"moment\",\"right\":\"item\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"В какой момент хода «Тихой бухты» бросают кубик погоды?\",\"В самом начале хода.\",\"Что нужно принести школьнику для записи в «Клён»?\",\"Ученический билет.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "9627b554d5f370b5",
+    "content": "{\"targets\":{\"left\":\"houses\",\"right\":\"scale\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many houses line the Maplewood model railway station square?\",\"Six houses.\",\"What is the scale of the houses on the Maplewood model railway?\",\"One to eighty-seven.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "f4ae43e20b882c76",
+    "content": "{\"targets\":{\"left\":\"material\",\"right\":\"material\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Which material does Clover Toy Workshop wrap its wooden animals in for shipping?\",\"Linen cloth.\",\"Во что мастерская Clover заворачивает деревянных зверей перед отправкой?\",\"В льняную ткань.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "1cff26eb4012b8e1",
+    "content": "{\"targets\":{\"left\":\"length\",\"right\":\"length\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"What is the length of Maplewood’s eastern model train tunnel in centimetres?\",\"Eight centimetres.\",\"How long is the east tunnel on the Maplewood model railway?\",\"0.8 metres.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "9aa6bdbe91499585",
+    "content": "{\"targets\":{\"left\":\"размер\",\"right\":\"этаж\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"В каком размере хор «Лира» поёт вальс «Сумерки»?\",\"Три четверти.\",\"На каком этаже «Клёна» стоят словари?\",\"На втором.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "2423574ea5b5734f",
+    "content": "{\"targets\":{\"left\":\"day\",\"right\":\"day\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Which day of the week is the single weekly print issue of the Lantern Gazette released?\",\"Friday.\",\"On what day does the Lantern Gazette publish its one printed edition each week?\",\"On Wednesday.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "ca104d9bd3e46919",
+    "content": "{\"targets\":{\"left\":\"duration\",\"right\":\"duration\"},\"direction\":\"different\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько времени занимает разбор короткометражек в «Луне» после просмотра?\",\"Полчаса.\",\"Как долго в «Луне» идёт программа короткого метра без обсуждения?\",\"50 минут.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "6dbcd14b6b909dd3",
+    "content": "{\"targets\":{\"left\":\"song\",\"right\":\"song\"},\"direction\":\"different\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Чем хор «Лира» завершает основной список песен концерта «Лето» до выхода на бис?\",\"Песней «Заря».\",\"Какая песня стоит последней в основной программе «Лиры» на концерте «Лето»?\",\"«Тёплый ветер».\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "26d9a4b5bd698a4c",
+    "content": "{\"targets\":{\"left\":\"item\",\"right\":\"location\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What do print subscribers to the Lantern Gazette receive with the first issue?\",\"A folded town map.\",\"Where can readers order a print subscription to the Lantern Gazette?\",\"At the town bookshop.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "a97a03475a0fe039",
+    "content": "{\"targets\":{\"left\":\"flour substitute\",\"right\":\"season start\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What does the Maplewood model bakery use to imitate flour?\",\"White chalk dust.\",\"When does the autumn observing season begin at Pebble Planetarium?\",\"In September.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "2ec669d752ed3a4e",
+    "content": "{\"targets\":{\"left\":\"time\",\"right\":\"time\"},\"direction\":\"different\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Up to fifteen minutes.\",\"Ten minutes early.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "0bf5f4f910cee2fe",
+    "content": "{\"targets\":{\"left\":\"location\",\"right\":\"music\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Where does the first planet tile go in Orbit Trail?\",\"In the centre space.\",\"What kind of music plays on Sunday mornings at Teakettle Café?\",\"Acoustic jazz.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "c2653feb49f15a77",
+    "content": "{\"targets\":{\"left\":\"weight\",\"right\":\"weight\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько весит стандартный деревянный кит мастерской Clover без коробки?\",\"Четверть килограмма.\",\"What is the unboxed weight of the standard wooden whale from Clover Toy Workshop?\",\"200 grams.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "242e321f939da75b",
+    "content": "{\"targets\":{\"left\":\"desk\",\"right\":\"location\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Which desk lends out audio guides at the Cloud Museum?\",\"The west desk.\",\"Where in the Cloud Museum can visitors borrow an audio guide?\",\"At the desk on the west side.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "6078d36052dd493f",
+    "content": "{\"targets\":{\"left\":\"duration\",\"right\":\"duration\"},\"direction\":\"different\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какова продолжительность воскресной репетиции «Лиры»?\",\"Полтора часа.\",\"Сколько времени хор «Лира» репетирует в будний день?\",\"Один час.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "7ce5b8494d6628b7",
+    "content": "{\"targets\":{\"left\":\"orbits\",\"right\":\"ink colour\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many complete orbits trigger the final round of Orbit Trail?\",\"Three.\",\"What ink colour is used for Lantern Gazette headlines?\",\"Black.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "ef2d67a669c96ddb",
+    "content": "{\"targets\":{\"left\":\"hand limit\",\"right\":\"hand limit\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Каков предел карт на руке в «Тихой бухте» сразу после сброса?\",\"Семь карт.\",\"Чему равен максимальный размер руки сразу после сброса в игре «Тихая бухта»?\",\"Пять карт.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "a8497c37228b566e",
+    "content": "{\"targets\":{\"left\":\"жетоны ветра\",\"right\":\"последний круг\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Что происходит с жетонами ветра после последнего круга «Тихой бухты»?\",\"Их возвращают в коробку.\",\"Что в «Тихой бухте» запускает последний круг?\",\"Появление пятого корабля.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "3c01dd3f9a8bd422",
+    "content": "{\"targets\":{\"left\":\"hand size\",\"right\":\"hand size\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"what is the exact starting hand size for each player?\",\"Six cards.\",\"How many cards does each player start with in a two-player game of Orbit Trail?\",\"Four.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "cdfedf92bc8d321b",
+    "content": "{\"targets\":{\"left\":\"paper\",\"right\":\"cells\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"What kind of paper separates the prints stored at the Nacre Archive?\",\"Acid-free tissue paper.\",\"Сколько клеток на каждой стороне квадратного поля Mist?\",\"Девять.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "28f459aafd00be6c",
+    "content": "{\"targets\":{\"left\":\"word limit\",\"right\":\"word limit\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How many words can a reader send at most in one letter to the Lantern Gazette editor?\",\"Two hundred and fifty words.\",\"What is the word limit for a letter to the editor of the Lantern Gazette?\",\"250 words.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "a34e3a8364a0040e",
+    "content": "{\"targets\":{\"left\":\"photography\",\"right\":\"photography\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Разрешает ли архив Nacre снимать рукописи без вспышки?\",\"Да, без вспышки съёмка разрешена.\",\"May readers photograph manuscripts without flash at the Nacre Archive?\",\"No, all photography of manuscripts is forbidden.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "02f6b4ddb5832e01",
+    "content": "{\"targets\":{\"left\":\"duration\",\"right\":\"duration\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"What is the length of the spring session at Indigo Art Residency?\",\"42 days.\",\"Как долго длится весенняя смена резиденции Indigo?\",\"Шесть недель.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "3fbed0d5a992fa73",
+    "content": "{\"targets\":{\"left\":\"width\",\"right\":\"width\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"How many degrees does each grid square span horizontally\",\"Two degrees.\",\"What is the horizontal angular width of one square\",\"Five degrees.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "6a2d252e41e5dfe3",
+    "content": "{\"targets\":{\"left\":\"pavilion\",\"right\":\"group\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"В каком павильоне «Вереска» показывают мхи?\",\"В стеклянном павильоне.\",\"Какой группе хора «Лира» поручено соло в песне «Роса»?\",\"Тенорам.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "95509622a5e9ed4e",
+    "content": "{\"targets\":{\"left\":\"frequency\",\"right\":\"frequency\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько герц у опорной ноты ля первой октавы на настройке хора «Лира» к концерту «Лето»?\",\"442 Гц.\",\"На какую частоту «Лира» настраивает ля первой октавы перед концертом «Лето»?\",\"440 Гц.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "6d329235c03611f6",
+    "content": "{\"targets\":{\"left\":\"pickup point\",\"right\":\"pickup point\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Which pickup point does Teakettle Café use for orders to go?\",\"The window on the side.\",\"Where do guests collect takeaway orders at Teakettle Café?\",\"At the side window.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "a65b2b0e86c08e91",
+    "content": "{\"targets\":{\"left\":\"entrance\",\"right\":\"name\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"Which entrance to the Cloud Museum faces the canal?\",\"The east entrance.\",\"What is the name of the Lantern Gazette crossword feature?\",\"Word Ferry.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "748758f1b528cd0a",
+    "content": "{\"targets\":{\"left\":\"points\",\"right\":\"points\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"What is a completed ring worth at the end of Orbit Trail?\",\"Nine points.\",\"How many points does a full ring earn in the final score of Orbit Trail?\",\"9 points.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "93167b7ccd990be2",
+    "content": "{\"targets\":{\"left\":\"shape\",\"right\":\"weight\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What shape is the main lobby window at Pebble Planetarium?\",\"A circle.\",\"What paper weight does the Lantern Gazette use for its weekend insert?\",\"60 grams per square metre.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "e2030cf0d44c7acc",
+    "content": "{\"targets\":{\"left\":\"letter\",\"right\":\"section\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какой буквой в «Клёне» помечают корешки сборников стихов?\",\"Букву С.\",\"Какой раздел в библиотеке «Клён» обозначен на корешках буквой С?\",\"Сборники стихов.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "7c7ca987c288937c",
+    "content": "{\"targets\":{\"left\":\"card\",\"right\":\"card\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Что в «Тихой бухте» получает игрок, обменявший три жетона ветра?\",\"Одну карту паруса.\",\"На что меняют тройку жетонов ветра в игре «Тихая бухта»?\",\"На карту паруса.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "35b6f1f43d08a69d",
+    "content": "{\"targets\":{\"left\":\"colour\",\"right\":\"width\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What colour represents the Sun on the Pebble Planetarium scale model?\",\"White.\",\"How wide is the Sun on the Pebble Planetarium scale model?\",\"Thirty centimetres.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "04dbddd7c2fa4347",
+    "content": "{\"targets\":{\"left\":\"purpose\",\"right\":\"content\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Для чего хор «Лира» расставляет ширмы в большом зале?\",\"Чтобы уменьшить эхо.\",\"Что изображено на экслибрисе «Клёна»?\",\"Летящий лист.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "c0bdfb0620d3ae6e",
+    "content": "{\"targets\":{\"left\":\"price\",\"right\":\"price\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько стоит обычный взрослый билет на «Вереск» в субботу?\",\"400 рублей.\",\"Какова субботняя цена одного стандартного билета для взрослого на выставку «Вереск»?\",\"450 рублей.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "53723ea4c37e9622",
+    "content": "{\"targets\":{\"left\":\"maker\",\"right\":\"count\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"no\",\"quotes\":[\"Who made the wooden cranes on view in the Cloud Museum?\",\"The town carving guild.\",\"How many scones come with a cream tea at Teakettle Café?\",\"Two.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "44c7fcdd6ba68d00",
+    "content": "{\"targets\":{\"left\":\"marker\",\"right\":\"material\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How does the Lantern Gazette mark guest columns?\",\"With a small star.\",\"What material forms the hills on the Maplewood model railway?\",\"Painted cork.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "78e3b1571a649988",
+    "content": "{\"targets\":{\"left\":\"width\",\"right\":\"width\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Какова допустимая ширина этюда для малой рамы в «Палитре»?\",\"Ровно 20 см.\",\"Какой ширины в миллиметрах должен быть этюд под малую раму мастерской «Палитра»?\",\"200 мм.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "eae6a9cc21581898",
+    "content": "{\"targets\":{\"left\":\"height\",\"right\":\"drink\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How tall is the clock tower on the Maplewood train set?\",\"24 centimetres.\",\"Which cold drink at Teakettle Café is made with pear juice?\",\"The Orchard Cooler.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "a80ed783cad6cd0c",
+    "content": "{\"targets\":{\"left\":\"part\",\"right\":\"voice\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Какая партия вступает первой во второй части «Реки» в версии хора «Лира»?\",\"Альтовая партия.\",\"Какой голос начинает вторую часть сюиты «Река» в аранжировке хора «Лира»?\",\"Альты.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "4aac547691d4f875",
+    "content": "{\"targets\":{\"left\":\"place\",\"right\":\"day\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Где «Луна» публикует расписание на месяц?\",\"На доске у кассы.\",\"В какой день «Луна» вывешивает афишу следующего месяца?\",\"В последний четверг месяца.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "f61fe05e43dcef53",
+    "content": "{\"targets\":{\"left\":\"срок действия\",\"right\":\"рост\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Какой срок действия у сезонной карты киноклуба «Луна»?\",\"Шесть месяцев.\",\"На сколько сантиметров за май вырос самый высокий бамбук на «Вереске»?\",\"На 25 см.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "1b0379e3c8e27cd4",
+    "content": "{\"targets\":{\"left\":\"wagons\",\"right\":\"wagons\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"On level track, how many wagons can the Maplewood model engine pull?\",\"Seven wagons.\",\"How many wagons can the Maplewood model engine pull uphill?\",\"Three wagons.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "50111d45f2f3a3ab",
+    "content": "{\"targets\":{\"left\":\"color\",\"right\":\"year\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"Как в «Палитре» получают учебный лиловый из двух красок?\",\"Смешивают фиолетовую с белой.\",\"Какой год выпуска у самого раннего фильма в архиве «Луны»?\",\"1912 год.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "128db75c73fa32eb",
+    "content": "{\"targets\":{\"left\":\"sketching\",\"right\":\"sketching\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Does the Cloud Museum allow pencil drawings by visitors in the textile gallery?\",\"No, all sketching there is banned.\",\"Can visitors sketch in pencil in the Cloud Museum textile gallery?\",\"Yes, pencil sketching is allowed.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "e64c0d9dde0b23a6",
+    "content": "{\"targets\":{\"left\":\"format\",\"right\":\"color\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"В каком формате «Клён» хранит сканы старых открыток?\",\"В формате TIFF.\",\"Какого цвета шарфы у хора «Лира» на зимнем концерте?\",\"Бордовые.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "31ee04f76b2a9506",
+    "content": "{\"targets\":{\"left\":\"entry\",\"right\":\"entry\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Пускает ли «Луна» опоздавших в зал во время первого фильма?\",\"Да, до конца первой сцены.\",\"Можно ли войти в зал «Луны» после начала первого фильма, пока он идёт?\",\"Нет, вход закрыт на весь фильм.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "212e162b34dda764",
+    "content": "{\"targets\":{\"left\":\"penalty\",\"right\":\"penalty\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"What does an Orbit Trail player lose for landing on a comet with an empty hand?\",\"Their next turn.\",\"In Orbit Trail, what is the penalty for reaching a comet without any cards in hand?\",\"Skip one turn immediately after this one.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "b2490133a48b0225",
+    "content": "{\"targets\":{\"left\":\"flower\",\"right\":\"floor\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Which flowers bloom first in the alpine bed at Sparrow Garden?\",\"Crocuses.\",\"На каком этаже резиденции Indigo находится студия печати?\",\"На третьем.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "8e80977cc594b111",
+    "content": "{\"targets\":{\"left\":\"language\",\"right\":\"language\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"In what language is the sole narration track for Pebble Planetarium’s noon show recorded?\",\"Spanish.\",\"Which language does the only voice track of the Pebble Planetarium midday show use?\",\"French.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "2675543b5b2ae070",
+    "content": "{\"targets\":{\"left\":\"venue\",\"right\":\"venue\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Куда переносят занятие «Палитры» на открытом воздухе в дождливое воскресенье?\",\"В крытую беседку городского парка.\",\"Где именно проходит воскресный пленэр «Палитры» в случае дождя?\",\"В зале мастерской.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "300fd912cebbf44d",
+    "content": "{\"targets\":{\"left\":\"duration\",\"right\":\"duration\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"48 hours.\",\"Двое суток.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "a85d622256c016b7",
+    "content": "{\"targets\":{\"left\":\"cubes\",\"right\":\"cubes\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько кубиков в малом наборе Clover?\",\"Двадцать.\",\"How many cubes come in the large set from Clover Toy Workshop?\",\"Forty.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "82bcc6eff194f32b",
+    "content": "{\"targets\":{\"left\":\"selector\",\"right\":\"location\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Who selects the works for Indigo Art Residency’s final exhibition?\",\"The resident artists.\",\"Где проходит итоговая выставка резиденции Indigo?\",\"В старой мельнице.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "042872dd7df379c3",
+    "content": "{\"targets\":{\"left\":\"renewal\",\"right\":\"renewal\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Разрешает ли «Клён» хоть одно продление, если книгу ждёт другой читатель?\",\"Нет, продление исключено.\",\"Можно ли в «Клёне» продлить книгу, на которую уже есть очередь?\",\"Да, один раз.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "ee1035996ef4269c",
+    "content": "{\"targets\":{\"left\":\"color\",\"right\":\"number\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"Какого цвета флаги участников парада Fox Ridge?\",\"Оранжевые.\",\"How many wheels does Clover Toy Workshop put on its wooden cart?\",\"Four.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "e4680e218785cad0",
+    "content": "{\"targets\":{\"left\":\"name\",\"right\":\"frequency\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"no\",\"quotes\":[\"What is the name of the road behind Maplewood’s model station?\",\"Orchard Lane.\",\"How often may a player trade during a turn of Orbit Trail?\",\"Once per turn.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "1e36c987f40edd5b",
+    "content": "{\"targets\":{\"left\":\"seating capacity\",\"right\":\"seating capacity\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"What is the seating capacity of the dome theatre at Pebble Planetarium?\",\"80 people.\",\"How many visitors can sit under the Pebble Planetarium dome at once?\",\"Eighty.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "bed414ed238a0007",
+    "content": "{\"targets\":{\"left\":\"time\",\"right\":\"gallery\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How far ahead can diners reserve a table at Teakettle Café?\",\"Up to four weeks ahead.\",\"Which gallery holds the Cloud Museum’s seascapes?\",\"The blue gallery.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "0470fe9a25fbae2b",
+    "content": "{\"targets\":{\"left\":\"time\",\"right\":\"time\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"What do the hands of the stationary clock at the Maplewood model station read?\",\"7:45.\",\"What time is shown on the fixed clock at Maplewood’s miniature station?\",\"A quarter to eight.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "271490f4a64b3826",
+    "content": "{\"targets\":{\"left\":\"color\",\"right\":\"color\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какой оттенок стоит между охрой и умброй\",\"Сиена.\",\"Между какими цветами\",\"Между охрой и умброй.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "83acc3dd31472225",
+    "content": "{\"targets\":{\"left\":\"distance\",\"right\":\"distance\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How far apart are the two piers\",\"Half a metre.\",\"What is the gap in centimetres\",\"50 cm.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "00e66b1e497e1826",
+    "content": "{\"targets\":{\"left\":\"method\",\"right\":\"method\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"open\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Каким способом «Луна» даёт зрителям перевод перед показом немой ленты без переводных титров?\",\"Раздаёт перевод на бумаге.\",\"Как в «Луне» перед показом немой ленты без переведённых титров зрителям дают перевод?\",\"Раздают печатные листки.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "f97b22d9cd6c67c4",
+    "content": "{\"targets\":{\"left\":\"price\",\"right\":\"purchase\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How much does one fuel token cost in Orbit Trail?\",\"Two silver chips.\",\"What do two silver chips buy in Orbit Trail?\",\"One fuel token.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "adc55328e6eaafb9",
+    "content": "{\"targets\":{\"left\":\"room\",\"right\":\"room\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Где в «Клёне» можно работать с редкими атласами?\",\"Только в читальном зале.\",\"В каком единственном помещении библиотеки «Клён» разрешено изучать редкие атласы?\",\"В читальном зале.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "15dc1c24da8a6db6",
+    "content": "{\"targets\":{\"left\":\"points\",\"right\":\"criteria\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько баллов на «Вереске» дают за гармонию цвета?\",\"До десяти.\",\"Что жюри «Вереска» оценивает помимо цветовой гармонии?\",\"Ритм и пропорции.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "2ca593ac10bfd5df",
+    "content": "{\"targets\":{\"left\":\"pieces\",\"right\":\"pieces\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько работ должно быть в портфолио каждого кандидата на осеннюю смену Indigo?\",\"Ровно пять.\",\"How many pieces must each applicant submit in the portfolio for Indigo Art Residency’s autumn session?\",\"Exactly seven.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "e40fbd6ba8647a95",
+    "content": "{\"targets\":{\"left\":\"quantity\",\"right\":\"price\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many oat biscuits fit in the Teakettle Café gift box?\",\"Twelve.\",\"What does a full gift box of oat biscuits cost at Teakettle Café?\",\"Six pounds.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "3dae963833b05180",
+    "content": "{\"targets\":{\"left\":\"material\",\"right\":\"support\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какой материал в «Палитре» выбирают для первого этюда маслом?\",\"Грунтованный картон.\",\"На чём в «Палитре» пишут акварелью на первом занятии?\",\"На хлопковой бумаге.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "39a0e5cad2517be1",
+    "content": "{\"targets\":{\"left\":\"time\",\"right\":\"time\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"At what time does Teakettle Café stop serving breakfast from Monday to Friday?\",\"At half past ten in the morning.\",\"When does breakfast service end on weekdays at Teakettle Café?\",\"At 11 am.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "a93c41bed7cd52e7",
+    "content": "{\"targets\":{\"left\":\"card\",\"right\":\"card\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько карт в Mist берут за одну янтарную фишку при обычном обмене?\",\"Одну карту.\",\"How many cards does one amber chip buy in a standard trade in Mist?\",\"Two cards.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "340973059458c3be",
+    "content": "{\"targets\":{\"left\":\"date\",\"right\":\"date\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"На какой день мая назначено открытие «Вереска» в текущем сезоне?\",\"На 15 мая.\",\"Какого числа в мае открывается выставка «Вереск» в этом сезоне?\",\"12 мая.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "4c64fa0cb19853c8",
+    "content": "{\"targets\":{\"left\":\"quantity\",\"right\":\"name\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"no\",\"quotes\":[\"Сколько глиняных чаш «Палитра» передала на ярмарку весной?\",\"18 чаш.\",\"Как называется приз зрителей на кинофестивале «Луны»?\",\"«Серебряный кадр».\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "e2931ef26e490a26",
+    "content": "{\"targets\":{\"left\":\"duration\",\"right\":\"duration\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How long is the basket weaving workshop for adults\",\"An hour.\",\"Сколько длится детский урок плетения корзин\",\"Тридцать минут.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "e21f7a95b8405cca",
+    "content": "{\"targets\":{\"left\":\"duration\",\"right\":\"duration\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Как долго «Клён» держит забронированную книгу после уведомления?\",\"Трое суток.\",\"Сколько часов с момента извещения есть у читателя «Клёна», чтобы получить бронь?\",\"72 часа.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "ad1ecf31752683f4",
+    "content": "{\"targets\":{\"left\":\"time\",\"right\":\"time\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"At what time do the Cloud Museum galleries start admitting visitors on winter Sundays?\",\"12 noon.\",\"When do the Cloud Museum galleries open on Sundays in winter?\",\"At noon.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "42495c87c1ac5174",
+    "content": "{\"targets\":{\"left\":\"colour\",\"right\":\"colour\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Which colour covers the entire roof of the lone mail van on the Maplewood train set?\",\"Bright red.\",\"What is the single colour of the roof of Maplewood’s only model mail coach?\",\"Dark green.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "aa0e6490d1f146aa",
+    "content": "{\"targets\":{\"left\":\"path\",\"right\":\"destination\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Как называется дорожка к пруду в саду Sparrow?\",\"Ивовая аллея.\",\"Where does Willow Walk lead in Sparrow Garden?\",\"To the pond.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "a10f23c548495957",
+    "content": "{\"targets\":{\"left\":\"person\",\"right\":\"person\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Кто в клубе «Луна» открывает обсуждение после документального фильма?\",\"Ведущий показа.\",\"Чья очередь первой высказаться на разборе документальной ленты в «Луне»?\",\"Первым говорит ведущий сеанса.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "9a76ddfbd0f455a0",
+    "content": "{\"targets\":{\"left\":\"score\",\"right\":\"score\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the score for an unfinished tower in Mist?\",\"Three points.\",\"Сколько очков в игре Mist даёт полная башня?\",\"Восемь.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "bd67614ddd8a7a3c",
+    "content": "{\"targets\":{\"left\":\"wood\",\"right\":\"date\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Из какой древесины Clover делает игрушечных уток?\",\"Из бука.\",\"When do applications for the Indigo Art Residency summer session close?\",\"On 3 May.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "f4f7a533e68df9ae",
+    "content": "{\"targets\":{\"left\":\"focus\",\"right\":\"material\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Что настраивают в «Луне», если изображение проектора нерезкое?\",\"Фокус.\",\"Из чего сделаны монеты коллекционного издания «Тихой бухты»?\",\"Из дерева.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "03c9d1ee7ee0299b",
+    "content": "{\"targets\":{\"left\":\"instrument\",\"right\":\"century\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"Which instrument opens the folk concert at the Fox Ridge Festival?\",\"A fiddle.\",\"В каком веке создана старейшая карта архива Nacre?\",\"В восемнадцатом веке.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "33240a8395a1974d",
+    "content": "{\"targets\":{\"left\":\"material\",\"right\":\"language\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Из какого материала сплетены корзины\",\"Из ивовой лозы.\",\"На каком языке снята комедия\",\"На итальянском.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "2b99648561e388f3",
+    "content": "{\"targets\":{\"left\":\"bird\",\"right\":\"bird\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Which bird is pictured in the title design of the Lantern Gazette?\",\"Heron.\",\"What bird appears on the Lantern Gazette masthead?\",\"A heron.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "5a3655f6b05f4b22",
+    "content": "{\"targets\":{\"left\":\"location\",\"right\":\"vehicle\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Где «Лира» собирается перед выездом на фестиваль «Струны»?\",\"У северного входа в театр.\",\"На чём хор «Лира» едет на фестиваль «Струны»?\",\"На автобусе.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "67f1bbd9ab280e4d",
+    "content": "{\"targets\":{\"left\":\"point\",\"right\":\"month\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Где на учебном рисунке «Палитры» сходятся линии уходящих вдаль рельсов?\",\"В точке схода на горизонте.\",\"В каком месяце на «Вереске» распустилась первая магнолия?\",\"В апреле.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "bb2f1ce7ff1c295e",
+    "content": "{\"targets\":{\"left\":\"player\",\"right\":\"player\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Who wins a tie on points in Orbit Trail if the two leaders have different numbers of moons?\",\"The player with more moons.\",\"When the two top scores in Orbit Trail match but moon totals differ, which leader wins?\",\"The one with fewer moons.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "18e14a02a4e328dd",
+    "content": "{\"targets\":{\"left\":\"column count\",\"right\":\"column count\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What is the column count across the standard front page of the Lantern Gazette?\",\"Four.\",\"How many equal columns span the regular front page of the Lantern Gazette?\",\"Five columns.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "b6bdd8bf373d3b98",
+    "content": "{\"targets\":{\"left\":\"orchid\",\"right\":\"orchid\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Зачем у орхидей на выставке «Вереск» прозрачные горшки?\",\"Чтобы посетители видели корни.\",\"Какие саженцы везут на «Вереск» в прозрачных горшках?\",\"Орхидеи.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "4e26d658fcd62804",
+    "content": "{\"targets\":{\"left\":\"duration\",\"right\":\"duration\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Какова точная длина перерыва между фильмами на двойном сеансе «Луны»?\",\"Четверть часа.\",\"Сколько длится антракт на двойном показе клуба «Луна»?\",\"20 минут.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "c4b0404dd31a9468",
+    "content": "{\"targets\":{\"left\":\"stage\",\"right\":\"stage\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько всего музыкальных сцен работает на фестивале Fox Ridge в день открытия?\",\"Две сцены.\",\"How many music stages in total are open on day one of the Fox Ridge Festival?\",\"Three.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "2e9387a2f5191b7c",
+    "content": "{\"targets\":{\"left\":\"days\",\"right\":\"days\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"На сколько дней «Клён» выдаёт прошлогодние журналы?\",\"На десять дней.\",\"Как долго можно держать дома журналы текущего года из «Клёна»?\",\"Семь дней.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "b49cf92bfac0187a",
+    "content": "{\"targets\":{\"left\":\"time\",\"right\":\"time\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"В котором часу сад Sparrow открывается для посетителей по субботам в июле?\",\"В восемь утра.\",\"When does Sparrow Garden open to the public on Saturdays in July?\",\"At nine in the morning.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "207d08653de91918",
+    "content": "{\"targets\":{\"left\":\"role\",\"right\":\"shape\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"Which role in Mist gets an extra move on the first turn?\",\"The scout.\",\"Какой формы пруд в саду Sparrow?\",\"Овальной.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "a23299227c9009b2",
+    "content": "{\"targets\":{\"left\":\"refill\",\"right\":\"refill\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Are refills free for a small pot of mint tea at Teakettle Café?\",\"Yes, the first refill is free.\",\"Does a small mint teapot at Teakettle Café include any free refills?\",\"No, every refill costs extra.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "92c97bda0f0d5793",
+    "content": "{\"targets\":{\"left\":\"soup\",\"right\":\"soup\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What soup comes with the Teakettle Café lunch set on Tuesdays?\",\"Onion soup.\",\"Which soup is served with the lunch set on Mondays at Teakettle Café?\",\"Pea soup.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "2537a598f965e8f6",
+    "content": "{\"targets\":{\"left\":\"time\",\"right\":\"time\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"До какого часа в пятницу «Вереск» принимает заявки от школ?\",\"До 17 часов.\",\"Когда в пятницу заканчивается приём школьных заявок на выставку «Вереск»?\",\"В пять часов вечера.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "c7f24c1ab598a3b9",
+    "content": "{\"targets\":{\"left\":\"destination\",\"right\":\"destination\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Куда ведут экскурсию в саду Sparrow, если начинается дождь?\",\"В оранжерею.\",\"Where does the Sparrow Garden tour move if it starts to rain?\",\"Into the greenhouse.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "ee5294f05489320f",
+    "content": "{\"targets\":{\"left\":\"symbol\",\"right\":\"symbol\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Какой символ на «Вереске» ставят у цветов, которые раскрываются по ночам?\",\"Полумесяц.\",\"Чем на выставке «Вереск» помечают растения, цветущие ночью?\",\"Значком полумесяца.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "dcc86c57ccaf50ee",
+    "content": "{\"targets\":{\"left\":\"meaning\",\"right\":\"marking\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Что означает синяя точка на конверте с фотографиями архива Nacre?\",\"Снимки уже оцифрованы.\",\"How does the Nacre Archive mark envelopes of photos that have been digitised?\",\"With a blue dot.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "9b072fb6c4b0478b",
+    "content": "{\"targets\":{\"left\":\"symbol\",\"right\":\"symbol\"},\"direction\":\"different\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"What does a palm print on the Cloud Museum floor plan mean?\",\"Visitors can touch the exhibit.\",\"What symbol marks hands-on exhibits on the Cloud Museum map?\",\"A palm print.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "4cb7ee4665a03fa6",
+    "content": "{\"targets\":{\"left\":\"filling\",\"right\":\"fibre\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What filling goes into the winter pies at Teakettle Café?\",\"Stewed apples.\",\"Which fibre is used in the Cloud Museum’s oldest scarf?\",\"Linen.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "039f8b56aed7a200",
+    "content": "{\"targets\":{\"left\":\"proofreader\",\"right\":\"time\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Who proofreads the arts page of the Lantern Gazette?\",\"The music editor.\",\"When does the arts page of the Lantern Gazette go to proofreading?\",\"On Monday morning.\"],\"duplicate\":false}",
+    "usable": true
+  },
+  {
+    "id": "4cba46dfabaa1698",
+    "content": "{\"targets\":{\"left\":\"points\",\"right\":\"points\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Сколько очков в «Тихой бухте» приносит пара ракушек в конце партии?\",\"Пять очков.\",\"Во сколько очков при финальном подсчёте в «Тихой бухте» оценивают две ракушки вместе?\",\"В 5 очков.\"],\"duplicate\":true}",
+    "usable": true
+  },
+  {
+    "id": "626c53789179da41",
+    "content": "{\"targets\":{\"left\":\"location\",\"right\":\"location\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Куда в конце урока в мастерской «Палитра» убирают уже высохшие веерные кисти?\",\"В самый верхний ящик комода.\",\"Где после занятия в «Палитре» оставляют сухие веерные кисти?\",\"В верхнем ящике комода.\"],\"duplicate\":true}",
+    "usable": true
+  }
+]
