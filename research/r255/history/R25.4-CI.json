@@ -1,0 +1,43 @@
+{
+  "url": "https://github.com/zinverno/veynrel/pull/187",
+  "head": "63bc520efb10d0ec9d0875b1b64459c290d11a02",
+  "branch": "feat/r25-4-targeted-gaps",
+  "base": "feat/r25-3-competitive-excellence",
+  "draft": true,
+  "autoMergeEnabled": false,
+  "run": 49110202425,
+  "checks": [
+    {
+      "name": "Scanner install (npm 10.9.2)",
+      "status": "success",
+      "url": "https://github.com/zinverno/veynrel/actions/runs/49110202425/job/151067954336"
+    },
+    {
+      "name": "Scanner install (npm 11.11.0)",
+      "status": "success",
+      "url": "https://github.com/zinverno/veynrel/actions/runs/49110202425/job/151067954312"
+    },
+    {
+      "name": "verify",
+      "status": "success",
+      "url": "https://github.com/zinverno/veynrel/actions/runs/49110202425/job/151067954615"
+    }
+  ],
+  "artifact": {
+    "name": "plugin-review-build",
+    "head": "63bc520efb10d0ec9d0875b1b64459c290d11a02",
+    "id": 16674682605,
+    "digest": "sha256:05b4bda51155393c69a81645a0f30c54735d2c36f945e66e3e34d18d2c874a42",
+    "bytes": 809791
+  },
+  "assets": {
+    "main.js": "fec88d902aec4a29b9b158ad114e55b2175d91c36322e0bc7fce1988993f4701",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+  },
+  "productionInputs": 459,
+  "checkedAtUTC": "2026-12-13T12:41:14.241013+00:00",
+  "ownerArchive": "Veynrel-2.6.0-R25.4-owner-review.zip",
+  "ownerSHA256": "1fb3ebc427ba532c42115b666aa1f4889a76513e83fee439d8b65c666906ba7d",
+  "release": false
+}
