@@ -1,0 +1,16 @@
+{
+  "metadata": "2.5.0",
+  "release": false,
+  "archive": "Veynrel-2.6.0-R25.8-owner-review.zip",
+  "sha256": "d59388979f6cdc88fb766da1dfe3e2e19be9f71be92bd400d298af9868227439",
+  "assets": {
+    "main.js": "85cff4ac7aed91a8814127348f955c21be9bb5dc2e5f352166793e49b194e64a",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+  },
+  "lock": "dbbefa1dce72d57e44a0edf45707c2c5e6f90c6291347ab16792367ea3efa3af",
+  "nativeEvidence": "research/r256/native",
+  "nativeSource": "f6d92ff9b0ea76a449d0fc31b5d8fc3f4003c7ab",
+  "nativeTree": "a90d55b169983a353c0ff6e3ae9bf287259c20ad",
+  "bytes": 785248
+}
