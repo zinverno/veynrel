@@ -9,8 +9,7 @@ def read(name):return json.loads((root/(name+".json")).read_bytes())
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def load(path):
     with path.open(encoding="utf-8-sig",newline="") as f:return list(csv.DictReader(f))
-for check in ['decision.test.mjs']:
-    subprocess.run(['node','scripts/r255/'+check],check=True)
+subprocess.run(['node_modules/.bin/vitest','run','scripts/r255/decision.test.mjs'],check=True)
 for check in ['score-org.py','score-rec.py']:
     subprocess.run(['python3','-B','scripts/r255/'+check],check=True)
 assert ratings.result==read('gen-score')

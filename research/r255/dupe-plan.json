@@ -1,0 +1,12 @@
+{
+  "n": 120,
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "provider": "Baidu",
+  "country": "cn",
+  "promptRate": "0.00008274389131008",
+  "completionRate": "0.00024823167393024",
+  "maxInput": 2165,
+  "maxOutput": 256,
+  "upper": "33.9435093828134304000",
+  "sha": "ef148e12b81bc6d85a53c6c72e12e06b02e64da1c6bcf03662b715e420039d4c"
+}
