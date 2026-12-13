@@ -31,6 +31,7 @@ export class RecallProductController implements RecallProductPort {
   private firstRun = false;
   private refreshing = false;
   private ingestions = 0;
+  private resumeInventory?: () => void;
   private readonly admissionAbort = new AbortController();
   private reviewSaving = false;
   private recovering = false;
@@ -115,7 +116,7 @@ export class RecallProductController implements RecallProductPort {
     } catch {
       await this.updateLoadState();
       return "failed";
-    } finally { this.ingestions--; this.notify(); }
+    } finally { this.finishIngestion(); }
   }
 
   async containsCards(path: string, ids: readonly string[]): Promise<boolean> {
@@ -130,10 +131,22 @@ export class RecallProductController implements RecallProductPort {
     return ids.every(id=>current.has(id));
   }
 
+  private finishIngestion(): void {
+    if (--this.ingestions === 0) this.resumeInventory?.();
+    this.notify();
+  }
+
   async refreshCards(): Promise<void> {
-    if (!this.ready || this.session) return;
+    // A delayed vault event can still be reconciling one note when Retry finishes.
+    if (this.initializing) await this.initializing;
+    if (this.disposed || this.loadState !== "ready" || this.refreshing || this.recovering || this.reviewSaving || this.session) return;
     this.refreshing = true; this.error = undefined; this.abort = new AbortController(); this.notify();
     try {
+      while (this.ingestions && !this.disposed) {
+        await new Promise<void>(resolve => { this.resumeInventory = resolve; });
+        this.resumeInventory = undefined;
+      }
+      if (this.disposed || this.loadState !== "ready") return;
       const result = await this.service!.scan(this.abort.signal);
       const issue = result.diagnostics.find(item => item.path && ["invalid-vocabulary", "malformed-card", "oversized-card"].includes(item.code));
       this.sourceIssue = issue?.path ? { path: issue.path, line: issue.line } : undefined;
@@ -156,7 +169,7 @@ export class RecallProductController implements RecallProductPort {
     this.session = undefined; this.ingestions++; this.notify();
     try { await this.service.renameNote(oldPath, path); if (this.scope.path === oldPath) this.scope = { ...this.scope, path }; }
     catch { this.error = "source"; }
-    finally { this.ingestions--; this.notify(); }
+    finally { this.finishIngestion(); }
   }
 
   sourceChanged(path: string): void {
@@ -306,7 +319,7 @@ export class RecallProductController implements RecallProductPort {
   subscribe(listener: () => void): () => void {
     this.listeners.add(listener); return () => { this.listeners.delete(listener); };
   }
-  dispose(): void { this.disposed = true; this.cleanup.forEach(cleanup => cleanup()); this.session = undefined; this.abort?.abort(); this.admissionAbort.abort(); this.listeners.clear(); }
+  dispose(): void { this.disposed = true; this.cleanup.forEach(cleanup => cleanup()); this.session = undefined; this.abort?.abort(); this.resumeInventory?.(); this.admissionAbort.abort(); this.listeners.clear(); }
   private notify(): void {
     if (!this.disposed) for (const listener of [...this.listeners]) { try { listener(); } catch { /* Subscribers cannot fail durable operations. */ } }
   }
