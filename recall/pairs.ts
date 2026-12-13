@@ -65,10 +65,10 @@ function rank(a:Description,b:Description) {
   return overlap(a,b)+(a.answers.some(v=>b.answers.includes(v)) || (a.amount && a.amount===b.amount) ? 0.4 : 0);
 }
 
-export function rankPeers(card:RecallCard,peers:RecallCard[]) {
+export function rankPeers(card:RecallCard,peers:RecallCard[],limit=3) {
   const a=describe(card);
   return peers.map(peer=>({peer,score:rank(a,describe(peer))})).filter(v=>v.score>=0)
-    .sort((x,y)=>y.score-x.score).slice(0,3).map(v=>v.peer);
+    .sort((x,y)=>y.score-x.score).slice(0,limit).map(v=>v.peer);
 }
 
 // Only for retrieval. Script folding never decides equivalence or changes a card.

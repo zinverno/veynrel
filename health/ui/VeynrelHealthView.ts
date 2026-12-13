@@ -786,6 +786,28 @@ export class VeynrelHealthView extends ItemView {
     this.dueWakeup = this.dueWindow.setTimeout(() => this.render(), Math.max(0, Math.min(dueAt - Date.now(), 2_147_483_647)));
   }
 
+  async reviewNote(path: string): Promise<void> {
+    const recall = this.recall;
+    if (!recall?.setScope || recall.getSnapshot().session) return;
+    if (this.route.page !== "recall") this.navigate({ page: "recall" });
+    const route = this.route;
+    const current = () => this.route === route && route.page === "recall" &&
+      VeynrelHealthView.recallViews.get(recall) === this &&
+      (this.areaIndex?.selection.kind === "all" || this.scopeAcknowledged);
+    if (!current()) return;
+    await recall.initialize();
+    const available = () => {
+      if (!current()) return false;
+      const s = recall.getSnapshot();
+      return s.loadState === "ready" && !s.session && !s.refreshing && !s.ingesting &&
+        !s.reviewSaving && !s.recovering && !s.confirmingRecovery && !s.confirmedRecovery;
+    };
+    if (!available() || await recall.refreshNote(path) !== "updated" || !available()) return;
+    recall.setScope({ path });
+    const state = recall.getSnapshot();
+    if (state.scope?.path === path && state.summary?.due) await recall.startSession();
+  }
+
   /** Transient product navigation only; never persisted and never starts analysis. */
   openInstructions(recall=false):void { this.navigate({page:"instructions"});if(recall)this.instructions?.selectRecall(); }
   openPortrait(): void { this.navigate({ page: "portrait" }); }

@@ -13,6 +13,8 @@ import type {
   SemanticSearchOptions,
 } from "./types";
 
+import { hybridRank } from "./hybrid";
+
 const DEFAULT_DOCUMENT_LIMIT = 10;
 const MAX_DOCUMENT_LIMIT = 100;
 const DEFAULT_MATCHES_PER_DOCUMENT = 3;
@@ -173,6 +175,7 @@ function copyMatch(result: VectorSearchResult): SemanticChunkMatch {
 function groupResults(
   results: readonly VectorSearchResult[],
   options: PreparedSearchOptions,
+  hybridQuery?: string,
 ): SemanticDocumentResult[] {
   const grouped = new Map<string, SemanticDocumentResult>();
   for (const result of results) {
@@ -187,11 +190,12 @@ function groupResults(
     }
   }
 
-  return [...grouped.values()]
+  const dense = [...grouped.values()]
     .sort(
       (left, right) =>
         right.score - left.score || compareStrings(left.path, right.path),
-    )
+    );
+  return (hybridQuery ? hybridRank(hybridQuery, dense) : dense)
     .slice(0, options.limit)
     .map((document) => ({
       path: document.path,
@@ -288,7 +292,7 @@ export class SemanticSearchService {
       excludePaths: options.excludePaths,
     });
     ensureCurrent();
-    return groupResults(matches, options);
+    return groupResults(matches, options, rawOptions?.hybrid ? query : undefined);
   }
 }
 

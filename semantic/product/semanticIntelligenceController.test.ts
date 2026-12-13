@@ -176,3 +176,18 @@ it("copies rejected batch counts without leaking mutable engine state", () => {
   expect(f.controller.getSnapshot().rejectedBatch).toEqual(rejectedBatch);
   expect(request).not.toHaveBeenCalled(); expect(f.settings.update).not.toHaveBeenCalled();
 });
+
+it("limits transient encoding to explicit uncredentialed loopback, rechecking configuration per batch", async () => {
+  const local = { enabled: true, embeddingProvider: "openai-compatible" as const, embeddingModel: "mini",
+    embeddingBaseUrl: "http://127.0.0.1:18348/v1", openAICompatibleApiKey: "" };
+  const { controller, settings } = fixture(local);
+  const encoder = controller.localCardEncoder()!;
+  expect(encoder.endpoint).toBe(local.embeddingBaseUrl + "/embeddings");
+  for (const change of [{ enabled:false }, { embeddingProvider:"routerai" as const }, { openAICompatibleApiKey:"secret" },
+    {embeddingBaseUrl:local.embeddingBaseUrl + "?redirect=yes"}, {embeddingBaseUrl:"http://127.0.0.1.attacker:80/v1"}]) {
+    await settings.update({ ...settings.get(), ...local, ...change });
+    expect(controller.localCardEncoder()).toBeUndefined();
+    await expect(encoder.encode(["private"], new AbortController().signal)).rejects.toThrow();
+  }
+  expect(request).not.toHaveBeenCalled();
+});

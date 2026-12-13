@@ -1,3 +1,4 @@
+import { isRecallPath } from "../../recall/domain/identity";
 import { instructionPath } from "../../utils/knowledgeScope";
 import { parseYaml } from "obsidian";
 import { ConnectionRulesModal } from "./connectionRulesModal";
@@ -64,6 +65,17 @@ export function registerHealth(plugin: Plugin, tools: VeynrelToolsPort, preferen
   };
   plugin.addRibbonIcon("activity", t("@health.title"), open);
   plugin.addCommand({ id: "veynrel-open-health", name: t("@health.command"), callback: open });
+  plugin.addCommand({ id: "veynrel-recall-note", name: t("@recall.reviewNote"), checkCallback: checking => {
+    const ws=plugin.app.workspace;
+    const file=ws.getActiveFile();
+    if (!file || !isRecallPath(file.path) || instructionPath(plugin.app.vault,file.path)) return false;
+    const path=file.path;
+    if (!checking) void open().then(async () => {
+      const view=ws.getLeavesOfType(VEYNREL_HEALTH_VIEW_TYPE)[0]?.view;
+      if (view instanceof VeynrelHealthView && file.path===path) await view.reviewNote(path);
+    }).catch(() => { new Notice(t("@health.open-failed")); });
+    return true;
+  }});
   plugin.addCommand({ id: "veynrel-open-instructions", name: t("@polish.catalog.instructions"), callback: async () => {
     openingInstructions=true;try {await open();} finally {openingInstructions=false;}
     const view = plugin.app.workspace.getLeavesOfType(VEYNREL_HEALTH_VIEW_TYPE)[0]?.view;

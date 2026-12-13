@@ -323,3 +323,13 @@ describe("SemanticSearchService document grouping", () => {
     expect(second[0].matches[0].source.startLine).toBe(0);
   });
 });
+
+it("fuses only for an explicit interactive query before truncation, keeping the source cosine", async () => {
+  const { store, service } = harness();
+  store.count = 2;
+  store.results = [match("a", "A.md", 0.9), match("Луна", "B.md", 0.8)];
+  const rows = await service.search("ЛУНА", { hybrid: true, limit: 1 });
+  expect(rows).toMatchObject([{ path: "B.md", score: 0.8, matches: [{ id: "Луна", score: 0.8 }] }]);
+  expect((await service.search("ЛУНА"))[0].path).toBe("A.md");
+  expect((await service.search("unknown", { hybrid: true }))[0].path).toBe("A.md");
+});

@@ -1,4 +1,4 @@
-import { testEmbeddingConnection, validateEmbeddingSettings } from "../../embeddings/factory";
+import { createEmbeddingProvider, testEmbeddingConnection, validateEmbeddingSettings } from "../../embeddings/factory";
 import { EMBEDDING_PROVIDER_PROFILES } from "../../embeddings/types";
 import type { EmbeddingProviderId, EmbeddingSettings } from "../../embeddings/types";
 import type { SemanticIntelligencePort, SemanticIntelligenceSnapshot, SemanticOperation,
@@ -93,6 +93,27 @@ export class SemanticIntelligenceController implements SemanticIntelligencePort 
     if (this.getSnapshot().state !== "incompatible") return;
     await this.run("rebuild", () => this.engine.rebuildIndex());
   }
+  localCardEncoder() {
+    const settings = { ...this.settings.get() };
+    const { embeddingBaseUrl: url, embeddingModel: model } = settings;
+    // Never pass credentials or accept an arbitrary host, path, query or cloud model.
+    if (!settings.enabled || settings.embeddingProvider !== "openai-compatible" || settings.openAICompatibleApiKey ||
+        !/^http:\/\/127\.0\.0\.1:[1-9]\d{0,4}\/v1$/u.test(url) ||
+        !/^[a-zA-Z0-9._/-]{1,128}$/u.test(model) || validateEmbeddingSettings(settings)) return;
+    return {
+      endpoint: url + "/embeddings", model,
+      encode: async (texts: string[], signal: AbortSignal) => {
+        const now = this.settings.get();
+        if (signal.aborted || this.operation || !now.enabled || now.embeddingProvider !== settings.embeddingProvider ||
+            now.embeddingBaseUrl !== url || now.embeddingModel !== model || now.openAICompatibleApiKey ||
+            !texts.length || texts.length > 32 || texts.some(t => !t || t.length > 4096)) throw Error();
+        const vectors = await createEmbeddingProvider(settings).embed(texts);
+        if (signal.aborted) throw Error();
+        return vectors;
+      },
+    };
+  }
+
   async recallSources(path:string, allowed:ReadonlySet<string>, signal:AbortSignal) {
     if (signal.aborted || this.getSnapshot().state !== "ready" || !this.engine.recallSources) throw Error("Unavailable");
     return this.engine.recallSources(path,allowed,signal);
