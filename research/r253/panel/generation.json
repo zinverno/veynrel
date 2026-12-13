@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ee66af5f2679c0af",
+    "text": "Which markings would make a trail map easier to read at dusk? Would a different colour scheme help? How could the alternatives be compared?",
+    "units": [],
+    "reason": "Open questions without findings, definitions or stated rules."
+  },
+  {
+    "id": "6ede875cda8adcf7",
+    "text": "От чего зависит высота звука у струны? Что могло бы измениться при другом натяжении? Как выглядело бы сравнение двух струн разной длины?",
+    "units": [],
+    "reason": "Только открытые вопросы без ответов и наблюдений."
+  },
+  {
+    "id": "1c11af9da1368891",
+    "text": "In the orchard survey, a hollow circle marks a tree that has never been measured. A solid circle marks a tree measured during the current season. If the last measurement was made in an earlier season, the survey uses a triangle instead.",
+    "units": [
+      "A hollow circle in the orchard survey means the tree has never been measured.",
+      "A solid circle in the orchard survey means the tree was measured this season.",
+      "A triangle in the orchard survey means the last measurement was made in an earlier season."
+    ],
+    "reason": "The survey legend defines three symbols with distinct time conditions."
+  },
+  {
+    "id": "4926b4e88fd13c02",
+    "text": "При зеркальном отражении на плоскости точка, лежащая на оси отражения, остаётся на месте. Если точка находится вне оси, отрезок от неё до её образа перпендикулярен оси. Ось делит этот отрезок на две равные части.",
+    "units": [
+      "При зеркальном отражении точка на оси остаётся на месте.",
+      "Если точка вне оси, отрезок между точкой и её зеркальным образом перпендикулярен оси.",
+      "Для точки вне оси ось отражения делит отрезок между точкой и её образом пополам."
+    ],
+    "reason": "Сформулированы свойства отражения для двух положений точки."
+  },
+  {
+    "id": "922e408341571119",
+    "text": "Треугольники на плоскости можно различать по величине самого большого внутреннего угла. Если он меньше 90 градусов, треугольник остроугольный. Если этот угол равен 90 градусам, треугольник прямоугольный. При угле больше 90 градусов треугольник называют тупоугольным.",
+    "units": [
+      "Если наибольший внутренний угол треугольника меньше 90 градусов, треугольник остроугольный.",
+      "Если наибольший внутренний угол треугольника равен 90 градусам, треугольник прямоугольный.",
+      "Если наибольший внутренний угол треугольника больше 90 градусов, треугольник тупоугольный."
+    ],
+    "reason": "Каждому из трёх условий соответствует свой вид треугольника."
+  },
+  {
+    "id": "50131142851eac8a",
+    "text": "In an arithmetic sequence, the common difference is the amount added to each term to obtain the next. If the common difference is positive, the terms increase. With a negative common difference they decrease. A common difference of zero makes every term equal to the first.",
+    "units": [
+      "The common difference in an arithmetic sequence is the amount added to a term to get the next term.",
+      "An arithmetic sequence increases if its common difference is positive.",
+      "An arithmetic sequence decreases if its common difference is negative.",
+      "All terms in an arithmetic sequence are equal when its common difference is zero."
+    ],
+    "reason": "A definition and three cases specify the effect of the sign."
+  },
+  {
+    "id": "2b858b2ae37d5c50",
+    "text": "В каталоге школьной мастерской бумагу распределяют по длине большей стороны листа. Если эта сторона короче 30 см, лист попадает в малый формат. При длине от 30 до 50 см включительно формат считается средним. Всё, что длиннее 50 см, относится к большому формату.",
+    "units": [
+      "В каталоге мастерской лист малого формата имеет большую сторону короче 30 см.",
+      "Средний формат в каталоге мастерской соответствует длине большей стороны от 30 до 50 см включительно.",
+      "В каталоге мастерской большой формат означает, что большая сторона листа длиннее 50 см."
+    ],
+    "reason": "Три непересекающихся диапазона с явными границами задают местную классификацию."
+  },
+  {
+    "id": "6207dffcfe43ace6",
+    "text": "A rotation of a square about its centre through a quarter turn carries each corner to a neighbouring corner. If the square is rotated through a half turn about the same centre, each corner lands on the opposite corner.",
+    "units": [
+      "A quarter turn about the centre of a square moves each corner to an adjacent corner.",
+      "A half turn about the centre of a square moves each corner to the opposite corner."
+    ],
+    "reason": "Two specified angles give distinct destinations for the vertices."
+  }
+]

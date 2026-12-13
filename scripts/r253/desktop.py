@@ -6,7 +6,7 @@ driver=next(n.value.value for n in ast.parse(src.read_text()).body if isinstance
 hook="with Path('/tmp/r25c-free.mjs')"
 base=Path(os.environ['BASE'])
 name,track,task,*arms=sys.argv[1:]
-assert re.fullmatch('[a-z0-9-]+',name) and track in ('UX','HLT','ORG','GEN','REC-S','RET','LARGE')
+assert re.fullmatch('[a-z0-9-]+',name) and track in ('UX','HLT','ORG','ORGFREE','ORGREF','GEN','REC-S','RET','LARGE')
 assert task in ('probe','participant','gen','org','health','scale','copilot','operate')
 if task!='participant':
     assert track!='REC-S'

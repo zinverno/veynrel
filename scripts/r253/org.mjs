@@ -5,6 +5,7 @@ export async function run({arm,vault,ev,result,wait}){
   const q=JSON.stringify;
   const cases=fs.readFileSync('/assets/ORG/cases.jsonl','utf8').trim().split('\n').map(s=>JSON.parse(s));
   assert.equal(arm,'clip-tidy');
+  await ev("app.vault.setConfig('alwaysUpdateLinks',true);void 0");
   const replay=fs.existsSync('/assets/answers.json')?JSON.parse(fs.readFileSync('/assets/answers.json')):null;
   await wait('app.vault.getMarkdownFiles().length===44');
   await delay(800);

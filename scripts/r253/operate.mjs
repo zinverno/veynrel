@@ -1,14 +1,16 @@
 import fs from 'node:fs';
 import {setTimeout as delay} from 'node:timers/promises';
 import assert from 'node:assert/strict';
-export async function run({vault,ev,result,wait}){
+export async function run({vault,ev,result,wait,track}){
  const {registry,decisions}=JSON.parse(fs.readFileSync('/assets/decisions.json'));
  const q=JSON.stringify;
- await wait('app.vault.getMarkdownFiles().length===44');
+ await wait('app.vault.getMarkdownFiles().length==='+(track==='ORGFREE'?24:44));
  await ev(`(async()=>{
    window.plugin=app.plugins.plugins['ai-knowledge-hub'];
    const reg=plugin.getOrganizationRegistry();
    await reg.confirm(await reg.prepare('create','Organization.md',${q(registry)}),new AbortController().signal);
+   await reg.confirm(await reg.prepare('connect','Organization.md'),new AbortController().signal);
+   app.vault.setConfig('alwaysUpdateLinks',true);
    window.sa=plugin.safeApply.organization;
    window.iq=plugin.getInbox();
    await iq.refresh();
