@@ -1,0 +1,1259 @@
+{
+  "links-candidate": {
+    "arm": "candidate",
+    "track": "ORG",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "1431c11e6303fc4a459cfad8174e7eeb1cd01a4e0bf32323203687abf6c24865",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 9898,
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "model": "none",
+    "records": [
+      {
+        "path": "Inbox/167cdf17b6.md",
+        "id": "7b9082157a42a132",
+        "error": "collision",
+        "detail": "Error: collision\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2812)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply."
+      },
+      {
+        "path": "Inbox/5d114f5c5b.md",
+        "id": "0717bfec4b1001a5",
+        "error": "collision",
+        "detail": "Error: collision\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2812)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply."
+      },
+      {
+        "path": "Inbox/0e9c10535e.md",
+        "id": "98e84483b16fb472",
+        "error": "collision",
+        "detail": "Error: collision\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2812)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply."
+      },
+      {
+        "path": "Inbox/91363aecef.md",
+        "id": "515bcddcf2616d4f",
+        "error": "collision",
+        "detail": "Error: collision\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2812)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply."
+      },
+      {
+        "path": "Inbox/eb7c6cd231.md",
+        "id": "aded6276bbec46d0",
+        "error": "collision",
+        "detail": "Error: collision\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2812)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply."
+      },
+      {
+        "path": "Inbox/ade3f09b21.md",
+        "id": "a2e569ed0ff50cd2",
+        "error": "collision",
+        "detail": "Error: collision\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2812)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply."
+      },
+      {
+        "path": "Inbox/e5673708df.md",
+        "id": "b27396f785f3385f",
+        "error": "collision",
+        "detail": "Error: collision\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2812)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply."
+      },
+      {
+        "path": "Inbox/5bbd221a50.md",
+        "id": "0a80d541cb58cb34",
+        "error": "collision",
+        "detail": "Error: collision\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2812)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply."
+      },
+      {
+        "path": "Inbox/e1adade211.md",
+        "id": "97f4e72600fe9b69",
+        "error": "collision",
+        "detail": "Error: collision\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2812)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply."
+      },
+      {
+        "path": "Inbox/79cf230f63.md",
+        "id": "94fe551b515ad833",
+        "error": "collision",
+        "detail": "Error: collision\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2812)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply."
+      },
+      {
+        "path": "Inbox/6dc77f26a5.md",
+        "id": "8f087eefb9e525f6",
+        "error": "collision",
+        "detail": "Error: collision\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2812)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply."
+      },
+      {
+        "path": "Inbox/08cc16b2a0.md",
+        "id": "32da644c0280bc28",
+        "error": "collision",
+        "detail": "Error: collision\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2812)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply."
+      },
+      {
+        "path": "Inbox/6ba8980afb.md",
+        "id": "770f721aa4009052",
+        "error": "collision",
+        "detail": "Error: collision\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2812)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply."
+      },
+      {
+        "path": "Inbox/bd4b9580f3.md",
+        "id": "35e0b69efecc10ae",
+        "error": "collision",
+        "detail": "Error: collision\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2812)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply."
+      },
+      {
+        "path": "Inbox/0c45f714f6.md",
+        "id": "8663737309965419",
+        "error": "collision",
+        "detail": "Error: collision\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2812)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply."
+      }
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 12.784
+    },
+    "rawHash": "258eb8488753bd3bda7364b6d57db42d10747664a3eb7a17f83e11e963641253"
+  },
+  "referenced-candidate": {
+    "arm": "candidate",
+    "track": "ORGREF",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "1431c11e6303fc4a459cfad8174e7eeb1cd01a4e0bf32323203687abf6c24865",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 4945,
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "model": "none",
+    "records": [
+      {
+        "path": "Inbox/167cdf17b6.md",
+        "id": "7b9082157a42a132",
+        "error": "links",
+        "detail": "Error: links\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2983)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply.revi"
+      },
+      {
+        "path": "Inbox/5d114f5c5b.md",
+        "id": "0717bfec4b1001a5",
+        "error": "links",
+        "detail": "Error: links\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2983)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply.revi"
+      },
+      {
+        "path": "Inbox/0e9c10535e.md",
+        "id": "98e84483b16fb472",
+        "error": "links",
+        "detail": "Error: links\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2983)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply.revi"
+      },
+      {
+        "path": "Inbox/91363aecef.md",
+        "id": "515bcddcf2616d4f",
+        "error": "links",
+        "detail": "Error: links\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2983)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply.revi"
+      },
+      {
+        "path": "Inbox/eb7c6cd231.md",
+        "id": "aded6276bbec46d0",
+        "error": "links",
+        "detail": "Error: links\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2983)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply.revi"
+      },
+      {
+        "path": "Inbox/ade3f09b21.md",
+        "id": "a2e569ed0ff50cd2",
+        "error": "links",
+        "detail": "Error: links\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2983)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply.revi"
+      },
+      {
+        "path": "Inbox/e5673708df.md",
+        "id": "b27396f785f3385f",
+        "error": "links",
+        "detail": "Error: links\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2983)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply.revi"
+      },
+      {
+        "path": "Inbox/5bbd221a50.md",
+        "id": "0a80d541cb58cb34",
+        "error": "links",
+        "detail": "Error: links\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2983)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply.revi"
+      },
+      {
+        "path": "Inbox/e1adade211.md",
+        "id": "97f4e72600fe9b69",
+        "error": "links",
+        "detail": "Error: links\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2983)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply.revi"
+      },
+      {
+        "path": "Inbox/79cf230f63.md",
+        "id": "94fe551b515ad833",
+        "error": "links",
+        "detail": "Error: links\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2983)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply.revi"
+      },
+      {
+        "path": "Inbox/6dc77f26a5.md",
+        "id": "8f087eefb9e525f6",
+        "error": "links",
+        "detail": "Error: links\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2983)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply.revi"
+      },
+      {
+        "path": "Inbox/08cc16b2a0.md",
+        "id": "32da644c0280bc28",
+        "error": "links",
+        "detail": "Error: links\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2983)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply.revi"
+      },
+      {
+        "path": "Inbox/6ba8980afb.md",
+        "id": "770f721aa4009052",
+        "error": "links",
+        "detail": "Error: links\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2983)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply.revi"
+      },
+      {
+        "path": "Inbox/bd4b9580f3.md",
+        "id": "35e0b69efecc10ae",
+        "error": "links",
+        "detail": "Error: links\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2983)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply.revi"
+      },
+      {
+        "path": "Inbox/0c45f714f6.md",
+        "id": "8663737309965419",
+        "error": "links",
+        "detail": "Error: links\n    at insist (plugin:ai-knowledge-hub:721:158)\n    at linkProof (plugin:ai-knowledge-hub:730:2983)\n    at buildPlan (plugin:ai-knowledge-hub:730:4880)\n    at async OrganizationApply.revi"
+      }
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 8.806
+    },
+    "rawHash": "4ae17d2ceebd81f2c8da3e74b160dfc476d65210a90b1b57cae2493c9e87c32e"
+  },
+  "standalone5-candidate": {
+    "arm": "candidate",
+    "track": "ORGFREE",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "1431c11e6303fc4a459cfad8174e7eeb1cd01a4e0bf32323203687abf6c24865",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 4385,
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "model": "none",
+    "records": [
+      {
+        "path": "Inbox/167cdf17b6.md",
+        "id": "7b9082157a42a132",
+        "to": "Music/drum-groove-brushes-sticks.md",
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": false,
+        "undo": true,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/5d114f5c5b.md",
+        "id": "0717bfec4b1001a5",
+        "to": "Design/compact-wordmark-identity.md",
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": false,
+        "undo": true,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/0e9c10535e.md",
+        "id": "98e84483b16fb472",
+        "to": "Botany/fern-frond-spore-clusters.md",
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": false,
+        "undo": true,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/91363aecef.md",
+        "id": "515bcddcf2616d4f",
+        "to": "Design/search-icon-outline-fix.md",
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": false,
+        "undo": true,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/eb7c6cd231.md",
+        "id": "aded6276bbec46d0",
+        "to": "Botany/bean-seed-germination-observation.md",
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": false,
+        "undo": true,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/ade3f09b21.md",
+        "id": "a2e569ed0ff50cd2",
+        "to": "Music/quartet-rehearsal-note.md",
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": false,
+        "undo": true,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/e5673708df.md",
+        "id": "b27396f785f3385f",
+        "to": "Transport/пересадка-электричка-расписание.md",
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": false,
+        "undo": true,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/5bbd221a50.md",
+        "id": "0a80d541cb58cb34",
+        "to": "Transport/freight-terminal-container-trains.md",
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": false,
+        "undo": true,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/e1adade211.md",
+        "id": "97f4e72600fe9b69",
+        "to": "Music/verse-chorus-bass-third-transition.md",
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": false,
+        "undo": true,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/79cf230f63.md",
+        "id": "94fe551b515ad833",
+        "to": "Transport/ferry-crossings-schedule.md",
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": false,
+        "undo": true,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/6dc77f26a5.md",
+        "id": "8f087eefb9e525f6",
+        "to": "Music/choir-cadence-rehearsal.md",
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": false,
+        "undo": true,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/08cc16b2a0.md",
+        "id": "32da644c0280bc28",
+        "to": "Botany/young-stem-cross-section.md",
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": false,
+        "undo": true,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/6ba8980afb.md",
+        "id": "770f721aa4009052",
+        "to": "Design/cover-grid-layout.md",
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": false,
+        "undo": true,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/bd4b9580f3.md",
+        "id": "35e0b69efecc10ae",
+        "to": "Design/field-label-layout-fix.md",
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": false,
+        "undo": true,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/0c45f714f6.md",
+        "id": "8663737309965419",
+        "to": "Botany/siren-listya-supoprotivnoe.md",
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": false,
+        "undo": true,
+        "exactRestore": true
+      }
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 22.927
+    },
+    "rawHash": "91900ba73b0488bb6f82fde512a4095b899a242b1b8880c88189609ccddb8f08"
+  },
+  "links-clip-tidy": {
+    "arm": "clip-tidy",
+    "track": "ORG",
+    "hashes": {
+      "clip-tidy/manifest.json": "1a7aca2ce71fd06f74ee23559d76989fa960e34e6a53618f4c108934d550f701",
+      "clip-tidy/main.js": "f67fed263a42dcc4a00a39514745a1ca3931c5d186da516e02a8e96e36f80319",
+      "clip-tidy/styles.css": "bac4d94ef21132111b4e531a36919cd3b016ec6a277bd4e584a835bd3969616f"
+    },
+    "plugins": [
+      "clip-tidy"
+    ],
+    "readyMs": 4462,
+    "registered": [
+      "clip-tidy:organize",
+      "clip-tidy:history",
+      "clip-tidy:stop"
+    ],
+    "model": "none",
+    "records": [
+      {
+        "id": "0096efddacdb59b8",
+        "path": "Inbox/17e9c1b26d.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "7b9082157a42a132",
+        "path": "Inbox/167cdf17b6.md",
+        "state": "done",
+        "to": "Music/167cdf17b6.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Music/167cdf17b6.md",
+          "Links/167cdf17b6.md"
+        ],
+        "written": "Music/167cdf17b6.md",
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "linkUndo": true
+      },
+      {
+        "id": "ac7066ebc399c337",
+        "path": "Inbox/24a0c249f6.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "0582107257983aca",
+        "path": "Inbox/3afc057bac.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "0717bfec4b1001a5",
+        "path": "Inbox/5d114f5c5b.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "98e84483b16fb472",
+        "path": "Inbox/0e9c10535e.md",
+        "state": "done",
+        "to": "Botany/0e9c10535e.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/0e9c10535e.md",
+          "Botany/0e9c10535e.md"
+        ],
+        "written": "Botany/0e9c10535e.md",
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "linkUndo": true
+      },
+      {
+        "id": "515bcddcf2616d4f",
+        "path": "Inbox/91363aecef.md",
+        "state": "done",
+        "to": "Design/91363aecef.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/91363aecef.md",
+          "Design/91363aecef.md"
+        ],
+        "written": "Design/91363aecef.md",
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "linkUndo": true
+      },
+      {
+        "id": "734d4b333d467e7d",
+        "path": "Inbox/660b1b8cc8.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "aded6276bbec46d0",
+        "path": "Inbox/eb7c6cd231.md",
+        "state": "done",
+        "to": "Botany/eb7c6cd231.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/eb7c6cd231.md",
+          "Botany/eb7c6cd231.md"
+        ],
+        "written": "Botany/eb7c6cd231.md",
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "linkUndo": true
+      },
+      {
+        "id": "a2e569ed0ff50cd2",
+        "path": "Inbox/ade3f09b21.md",
+        "state": "done",
+        "to": "Music/ade3f09b21.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Music/ade3f09b21.md",
+          "Links/ade3f09b21.md"
+        ],
+        "written": "Music/ade3f09b21.md",
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "linkUndo": true
+      },
+      {
+        "id": "8fa195d11ea95870",
+        "path": "Inbox/df1cf38690.md",
+        "state": "done",
+        "to": "Transport/df1cf38690.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Transport/df1cf38690.md",
+          "Links/df1cf38690.md"
+        ],
+        "written": "Transport/df1cf38690.md",
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "linkUndo": true
+      },
+      {
+        "id": "b27396f785f3385f",
+        "path": "Inbox/e5673708df.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "0a80d541cb58cb34",
+        "path": "Inbox/5bbd221a50.md",
+        "state": "done",
+        "to": "Transport/5bbd221a50.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Transport/5bbd221a50.md",
+          "Links/5bbd221a50.md"
+        ],
+        "written": "Transport/5bbd221a50.md",
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "linkUndo": true
+      },
+      {
+        "id": "97f4e72600fe9b69",
+        "path": "Inbox/e1adade211.md",
+        "state": "done",
+        "to": "Music/e1adade211.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Music/e1adade211.md",
+          "Links/e1adade211.md"
+        ],
+        "written": "Music/e1adade211.md",
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "linkUndo": true
+      },
+      {
+        "id": "94fe551b515ad833",
+        "path": "Inbox/79cf230f63.md",
+        "state": "done",
+        "to": "Transport/79cf230f63.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Transport/79cf230f63.md",
+          "Links/79cf230f63.md"
+        ],
+        "written": "Transport/79cf230f63.md",
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "linkUndo": true
+      },
+      {
+        "id": "8f087eefb9e525f6",
+        "path": "Inbox/6dc77f26a5.md",
+        "state": "done",
+        "to": "Music/6dc77f26a5.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Music/6dc77f26a5.md",
+          "Links/6dc77f26a5.md"
+        ],
+        "written": "Music/6dc77f26a5.md",
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "linkUndo": true
+      },
+      {
+        "id": "32da644c0280bc28",
+        "path": "Inbox/08cc16b2a0.md",
+        "state": "done",
+        "to": "Botany/08cc16b2a0.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/08cc16b2a0.md",
+          "Botany/08cc16b2a0.md"
+        ],
+        "written": "Botany/08cc16b2a0.md",
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "linkUndo": true
+      },
+      {
+        "id": "770f721aa4009052",
+        "path": "Inbox/6ba8980afb.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "35e0b69efecc10ae",
+        "path": "Inbox/bd4b9580f3.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "8663737309965419",
+        "path": "Inbox/0c45f714f6.md",
+        "state": "done",
+        "to": "Botany/0c45f714f6.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/0c45f714f6.md",
+          "Botany/0c45f714f6.md"
+        ],
+        "written": "Botany/0c45f714f6.md",
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "linkUndo": true
+      }
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 24.042
+    },
+    "rawHash": "1a63b07c28ba6f71d8c4ebf5cdb7b4d35b0eba78f93702a3105bee312660781d"
+  },
+  "standalone2-candidate": {
+    "arm": "candidate",
+    "track": "ORGFREE",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "1431c11e6303fc4a459cfad8174e7eeb1cd01a4e0bf32323203687abf6c24865",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 14126,
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "model": "none",
+    "records": [
+      {
+        "path": "Inbox/167cdf17b6.md",
+        "id": "7b9082157a42a132",
+        "to": "Music/drum-groove-brushes-sticks.md",
+        "apply": "route",
+        "moved": false,
+        "byteEqual": false,
+        "resolved": false,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/5d114f5c5b.md",
+        "id": "0717bfec4b1001a5",
+        "to": "Design/compact-wordmark-identity.md",
+        "apply": "route",
+        "moved": false,
+        "byteEqual": false,
+        "resolved": false,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/0e9c10535e.md",
+        "id": "98e84483b16fb472",
+        "to": "Botany/fern-frond-spore-clusters.md",
+        "apply": "route",
+        "moved": false,
+        "byteEqual": false,
+        "resolved": false,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/91363aecef.md",
+        "id": "515bcddcf2616d4f",
+        "to": "Design/search-icon-outline-fix.md",
+        "apply": "route",
+        "moved": false,
+        "byteEqual": false,
+        "resolved": false,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/eb7c6cd231.md",
+        "id": "aded6276bbec46d0",
+        "to": "Botany/bean-seed-germination-observation.md",
+        "apply": "route",
+        "moved": false,
+        "byteEqual": false,
+        "resolved": false,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/ade3f09b21.md",
+        "id": "a2e569ed0ff50cd2",
+        "to": "Music/quartet-rehearsal-note.md",
+        "apply": "route",
+        "moved": false,
+        "byteEqual": false,
+        "resolved": false,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/e5673708df.md",
+        "id": "b27396f785f3385f",
+        "to": "Transport/пересадка-электричка-расписание.md",
+        "apply": "route",
+        "moved": false,
+        "byteEqual": false,
+        "resolved": false,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/5bbd221a50.md",
+        "id": "0a80d541cb58cb34",
+        "to": "Transport/freight-terminal-container-trains.md",
+        "apply": "route",
+        "moved": false,
+        "byteEqual": false,
+        "resolved": false,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/e1adade211.md",
+        "id": "97f4e72600fe9b69",
+        "to": "Music/verse-chorus-bass-third-transition.md",
+        "apply": "route",
+        "moved": false,
+        "byteEqual": false,
+        "resolved": false,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/79cf230f63.md",
+        "id": "94fe551b515ad833",
+        "to": "Transport/ferry-crossings-schedule.md",
+        "apply": "route",
+        "moved": false,
+        "byteEqual": false,
+        "resolved": false,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/6dc77f26a5.md",
+        "id": "8f087eefb9e525f6",
+        "to": "Music/choir-cadence-rehearsal.md",
+        "apply": "route",
+        "moved": false,
+        "byteEqual": false,
+        "resolved": false,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/08cc16b2a0.md",
+        "id": "32da644c0280bc28",
+        "to": "Botany/young-stem-cross-section.md",
+        "apply": "route",
+        "moved": false,
+        "byteEqual": false,
+        "resolved": false,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/6ba8980afb.md",
+        "id": "770f721aa4009052",
+        "to": "Design/cover-grid-layout.md",
+        "apply": "route",
+        "moved": false,
+        "byteEqual": false,
+        "resolved": false,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/bd4b9580f3.md",
+        "id": "35e0b69efecc10ae",
+        "to": "Design/field-label-layout-fix.md",
+        "apply": "route",
+        "moved": false,
+        "byteEqual": false,
+        "resolved": false,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/0c45f714f6.md",
+        "id": "8663737309965419",
+        "to": "Botany/siren-listya-supoprotivnoe.md",
+        "apply": "route",
+        "moved": false,
+        "byteEqual": false,
+        "resolved": false,
+        "exactRestore": true
+      }
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 26.208
+    },
+    "rawHash": "6553197a717e0a891f189272dd05a6909eb50c94075a2f60f2c7be502b4a451a"
+  },
+  "standalone3-candidate": {
+    "arm": "candidate",
+    "track": "ORGFREE",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "1431c11e6303fc4a459cfad8174e7eeb1cd01a4e0bf32323203687abf6c24865",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 10381,
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "model": "none",
+    "records": [
+      {
+        "path": "Inbox/167cdf17b6.md",
+        "id": "7b9082157a42a132",
+        "to": "Music/drum-groove-brushes-sticks.md",
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": false,
+        "undo": true,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/5d114f5c5b.md",
+        "id": "0717bfec4b1001a5",
+        "to": "Design/compact-wordmark-identity.md",
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": false,
+        "undo": "undo-conflict",
+        "exactRestore": false
+      }
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 16.212
+    },
+    "rawHash": "51ff91774f398ee7e05021dfe1c2d5c820c3003027dde940d68aeefa415f7582"
+  },
+  "standalone4-candidate": {
+    "arm": "candidate",
+    "track": "ORGFREE",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "1431c11e6303fc4a459cfad8174e7eeb1cd01a4e0bf32323203687abf6c24865",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 9604,
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "model": "none",
+    "records": [
+      {
+        "path": "Inbox/167cdf17b6.md",
+        "id": "7b9082157a42a132",
+        "to": "Music/drum-groove-brushes-sticks.md",
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": false,
+        "undo": true,
+        "exactRestore": true
+      },
+      {
+        "path": "Inbox/5d114f5c5b.md",
+        "id": "0717bfec4b1001a5",
+        "to": "Design/compact-wordmark-identity.md",
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": false,
+        "undo": "settings",
+        "exactRestore": false
+      }
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 14.745
+    },
+    "rawHash": "b25e877eaab19507e29ac55a50370c3439035e27a315252911c272970806e900"
+  }
+}

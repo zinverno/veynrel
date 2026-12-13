@@ -1,0 +1,1038 @@
+{
+  "candidate": {
+    "arm": "candidate",
+    "track": "REC-S",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "1431c11e6303fc4a459cfad8174e7eeb1cd01a4e0bf32323203687abf6c24865",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 5992,
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "model": "none",
+    "before": "bfb211f941147ffe94cc6a324a93b68ca353dbf3d40a2ccaf7b785a8c0105bec",
+    "after": "bfb211f941147ffe94cc6a324a93b68ca353dbf3d40a2ccaf7b785a8c0105bec",
+    "question": true,
+    "answer": true,
+    "history": {
+      "reviewed": 1,
+      "undo": true
+    },
+    "restart": {
+      "loaded": true,
+      "sameNote": true,
+      "history": {
+        "reviewed": 1,
+        "undo": true,
+        "schedule": {
+          "algorithm": "fsrs-6",
+          "difficulty": 2.118103970459015,
+          "dueAt": 1797126222355,
+          "lapseCount": 0,
+          "lastRating": "good",
+          "lastReviewAt": 1797125622355,
+          "phase": "learning",
+          "policyVersion": 1,
+          "reviewCount": 1,
+          "stability": 2.3065,
+          "step": 1
+        }
+      },
+      "undo": {
+        "reviewed": 2,
+        "undo": false,
+        "schedule": {
+          "algorithm": "fsrs-6",
+          "dueAt": 1797125620864,
+          "lapseCount": 0,
+          "phase": "learning",
+          "policyVersion": 1,
+          "reviewCount": 0,
+          "step": 0
+        }
+      }
+    },
+    "csv": [
+      {
+        "can": true,
+        "count": 4
+      },
+      {
+        "can": false,
+        "count": 4
+      }
+    ],
+    "search": [
+      true,
+      false
+    ],
+    "postGrade": "vault\nPine\nPine\nVeynrel\nVeynrel\nYou're caught up\n← Overview\nRecall\nMode\nAll\nTopics\nVocabulary\nStudy tag\nAll\nNo study tag\n\nChanging a filter ends the current session.\n\nYou're caught up\n\nReviewed this session: 1\n\nNext review: Dec 13, 2026, 4:43 AM\n\nBack to Recall\nUndo last grade\n0 backlinks\n10 words\n80 characters\nHow well did you remember?",
+    "gradeControlGoneMs": 371,
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 23.63
+    },
+    "rawHash": "fc27c5c8b8e2c52a673fa9753d3529c70d1cdd6be815e371a46ed3f5c2704609",
+    "scale": {
+      "arm": "candidate",
+      "track": "LARGE",
+      "hashes": {
+        "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "candidate/main.js": "1431c11e6303fc4a459cfad8174e7eeb1cd01a4e0bf32323203687abf6c24865",
+        "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+      },
+      "plugins": [
+        "ai-knowledge-hub"
+      ],
+      "readyMs": 5646,
+      "registered": [
+        "ai-knowledge-hub:consolidation-operation-history",
+        "ai-knowledge-hub:ai-semantic-search",
+        "ai-knowledge-hub:ai-rag-ask-vault",
+        "ai-knowledge-hub:ai-semantic-find-similar-notes",
+        "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+        "ai-knowledge-hub:ai-semantic-index-vault",
+        "ai-knowledge-hub:ai-semantic-index-current-note",
+        "ai-knowledge-hub:ai-semantic-clear-index",
+        "ai-knowledge-hub:ai-semantic-rebuild-index",
+        "ai-knowledge-hub:review-ai-change-proposals",
+        "ai-knowledge-hub:veynrel-open-health",
+        "ai-knowledge-hub:veynrel-recall-note",
+        "ai-knowledge-hub:veynrel-open-instructions",
+        "ai-knowledge-hub:veynrel-open-inbox",
+        "ai-knowledge-hub:veynrel-classify-material",
+        "ai-knowledge-hub:veynrel-open-vault-rules",
+        "ai-knowledge-hub:veynrel-open-portrait",
+        "ai-knowledge-hub:veynrel-review-vault",
+        "ai-knowledge-hub:ai-hub-open-panel",
+        "ai-knowledge-hub:ai-deep-vault-audit",
+        "ai-knowledge-hub:ai-simple-append",
+        "ai-knowledge-hub:ai-vault-append",
+        "ai-knowledge-hub:ai-selection",
+        "ai-knowledge-hub:ai-dataview-generate",
+        "ai-knowledge-hub:ai-flashcards-note",
+        "ai-knowledge-hub:ai-vault-audit",
+        "ai-knowledge-hub:ai-batch-process",
+        "ai-knowledge-hub:ai-generate-mocs",
+        "ai-knowledge-hub:ai-atomize-note",
+        "ai-knowledge-hub:veynrel-floating-actions"
+      ],
+      "model": "none",
+      "heap": 63778878,
+      "view": "vault\nPine\nPine\nVeynrel\nVeynrel\n← Overview\nRecall\nMode\nAll\nTopics\nVocabulary\nStudy tag\nAll\nNo study tag\n\nChanging a filter ends the current session.\n\nReviewed this session: 0\n\nStation 503?\nFrom: Pine.mdShow answerBack to RecallPause\n\nAnswer time stays local. Pauses and idle time beyond 30 seconds are excluded.\n\n0 backlinks\n4,003 words\n24,813 characters",
+      "startMs": 236,
+      "unchanged": true,
+      "control": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true,
+        "seconds": 9.556
+      },
+      "rawHash": "28c1ef8a88a7fd80c65f6ea6c9485b76fcfd5af9e5c16e723710f9864a6df70a"
+    }
+  },
+  "true-recall": {
+    "arm": "true-recall",
+    "track": "REC-S",
+    "hashes": {
+      "true-recall/manifest.json": "f88e4b30ddb5754dd5dbac680927fb58f50cbe35d010cfaecba92b3c5bd63173",
+      "true-recall/main.js": "213ac8b2beee97745d32e715dee914eec6df7fd572583563c2e57aa3f04c5a40",
+      "true-recall/styles.css": "3f3d2f0027356d51e404f524c5b94aefbb2ed042c0754998c8703e3ddda0347c"
+    },
+    "plugins": [
+      "true-recall"
+    ],
+    "readyMs": 4828,
+    "registered": [
+      "true-recall:insert-project-dashboard",
+      "true-recall:create-master-dashboard",
+      "true-recall:open-ai-chat",
+      "true-recall:new-ai-chat",
+      "true-recall:try-ai",
+      "true-recall:first-learning-session",
+      "true-recall:open-flashcard-panel",
+      "true-recall:review-current-note",
+      "true-recall:review-todays-cards",
+      "true-recall:toggle-r-mode",
+      "true-recall:open-dashboard",
+      "true-recall:toggle-tab-bar",
+      "true-recall:open-card-browser",
+      "true-recall:open-fsrs-simulator",
+      "true-recall:open-stats",
+      "true-recall:manage-note-types",
+      "true-recall:add-flashcards",
+      "true-recall:add-flashcard",
+      "true-recall:create-image-occlusion-card",
+      "true-recall:create-backup",
+      "true-recall:cleanup-orphan-notes",
+      "true-recall:sync-devices-now",
+      "true-recall:sync-cloud-now",
+      "true-recall:add-flashcard-uid",
+      "true-recall:toggle-note-review",
+      "true-recall:undo-flashcard-action",
+      "true-recall:fact-check-current-card",
+      "true-recall:redo-flashcard-action",
+      "true-recall:import-anki",
+      "true-recall:export-anki",
+      "true-recall:export-csv",
+      "true-recall:set-fsrs-preset",
+      "true-recall:archive-current-note",
+      "true-recall:unarchive-current-note",
+      "true-recall:open-assistant-workspace",
+      "true-recall:open-assistant-inbox",
+      "true-recall:generate-flashcards-from-selection",
+      "true-recall:quick-add-flashcard-from-selection",
+      "true-recall:edit-selection-as-flashcard",
+      "true-recall:global-generate-flashcards-from-selection",
+      "true-recall:global-quick-add-flashcard-from-selection",
+      "true-recall:global-edit-selection-as-flashcard",
+      "true-recall:sync-markdown-flashcards"
+    ],
+    "model": "none",
+    "before": "bfb211f941147ffe94cc6a324a93b68ca353dbf3d40a2ccaf7b785a8c0105bec",
+    "after": "85552f5b3d548b85899e5523f667d573a05e31630e74bfbdde035c8c4c74f1d9",
+    "question": true,
+    "answer": true,
+    "restart": {
+      "loaded": true,
+      "sameNote": true,
+      "panel": "vault\nPine\nPine\nReview · Created today\nReview session\nCongratulations!\n\nYou've reviewed all available cards.\n\n1 learning card due in:\n\n9:55\nEnd session\nCards 1\nWhich signal marks station Oriel?\n✓ All done",
+      "search": 1
+    },
+    "postGrade": "vault\nPine\nPine\nReview · Created today\nReview session\nCongratulations!\n\nYou've reviewed all available cards.\n\n1 learning card due in:\n\n9:59\nEnd session\n0 backlinks\n1 property\n10 words\n80 characters\n✓ All done\nCreated 1 card",
+    "gradeControlGoneMs": 382,
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 18.036
+    },
+    "rawHash": "5bbdab7e62ef481dcd4ef694b05ceb9a590af5a950e4567cdcaa8c83c6794131",
+    "extra": {
+      "arm": "true-recall",
+      "track": "REC-S",
+      "hashes": {
+        "true-recall/manifest.json": "f88e4b30ddb5754dd5dbac680927fb58f50cbe35d010cfaecba92b3c5bd63173",
+        "true-recall/main.js": "213ac8b2beee97745d32e715dee914eec6df7fd572583563c2e57aa3f04c5a40",
+        "true-recall/styles.css": "3f3d2f0027356d51e404f524c5b94aefbb2ed042c0754998c8703e3ddda0347c"
+      },
+      "plugins": [
+        "true-recall"
+      ],
+      "readyMs": 7965,
+      "registered": [
+        "true-recall:insert-project-dashboard",
+        "true-recall:create-master-dashboard",
+        "true-recall:open-ai-chat",
+        "true-recall:new-ai-chat",
+        "true-recall:try-ai",
+        "true-recall:first-learning-session",
+        "true-recall:open-flashcard-panel",
+        "true-recall:review-current-note",
+        "true-recall:review-todays-cards",
+        "true-recall:toggle-r-mode",
+        "true-recall:open-dashboard",
+        "true-recall:toggle-tab-bar",
+        "true-recall:open-card-browser",
+        "true-recall:open-fsrs-simulator",
+        "true-recall:open-stats",
+        "true-recall:manage-note-types",
+        "true-recall:add-flashcards",
+        "true-recall:add-flashcard",
+        "true-recall:create-image-occlusion-card",
+        "true-recall:create-backup",
+        "true-recall:cleanup-orphan-notes",
+        "true-recall:sync-devices-now",
+        "true-recall:sync-cloud-now",
+        "true-recall:add-flashcard-uid",
+        "true-recall:toggle-note-review",
+        "true-recall:undo-flashcard-action",
+        "true-recall:fact-check-current-card",
+        "true-recall:redo-flashcard-action",
+        "true-recall:import-anki",
+        "true-recall:export-anki",
+        "true-recall:export-csv",
+        "true-recall:set-fsrs-preset",
+        "true-recall:archive-current-note",
+        "true-recall:unarchive-current-note",
+        "true-recall:open-assistant-workspace",
+        "true-recall:open-assistant-inbox",
+        "true-recall:generate-flashcards-from-selection",
+        "true-recall:quick-add-flashcard-from-selection",
+        "true-recall:edit-selection-as-flashcard",
+        "true-recall:global-generate-flashcards-from-selection",
+        "true-recall:global-quick-add-flashcard-from-selection",
+        "true-recall:global-edit-selection-as-flashcard",
+        "true-recall:sync-markdown-flashcards"
+      ],
+      "model": "none",
+      "undo": true,
+      "again": "vault\nPine\nPine\nReview · Created today\nReview session\nCongratulations!\n\nYou've reviewed all available cards.\n\n1 learning card due in:\n\n9:53\nEnd session\n✓ All done",
+      "afterUndo": "vault\nPine\nPine\nReview · Created today\nReview session\nCongratulations!\n\nYou've reviewed all available cards.\n\n1 learning card due in:\n\n9:54\nEnd session\n✓ All done",
+      "control": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true,
+        "seconds": 23.787
+      },
+      "rawHash": "95802d2d917350b4f880fe747a3343a8aa1b4ee8dd459d5c715f35c5b1f1be97"
+    }
+  },
+  "decks": {
+    "arm": "decks",
+    "track": "REC-S",
+    "hashes": {
+      "decks/manifest.json": "ce9c8b58dc81ae2fa6abf2fa6bad72e48d6c9231e8bbf4c0dceaa2ab73c4a066",
+      "decks/main.js": "63ac44ebb27d134347aafe51b672a2c01cfe97bd787c82d62acc78a1dae1f893",
+      "decks/styles.css": "1d03f3b44983765aa0ae8b3e52cbf2fd7755cf7959ce1cfb9d9fd63ff8b5e30f"
+    },
+    "plugins": [
+      "decks"
+    ],
+    "readyMs": 8207,
+    "registered": [
+      "decks:show-flashcards-panel",
+      "decks:import-decks-package",
+      "decks:export-decks-package",
+      "decks:open-ai-workbench",
+      "decks:open-ai-generator",
+      "decks:insert-image-occlusion",
+      "decks:show-release-notes",
+      "decks:migrate-from-sr",
+      "decks:import-from-anki",
+      "decks:open-flashcard-manager",
+      "decks:create-test-deck",
+      "decks:create-canvas-test-deck",
+      "decks:create-exam-demo-deck",
+      "decks:force-full-resync",
+      "decks:cleanup-orphaned-cards",
+      "decks:open-review-modal"
+    ],
+    "model": "none",
+    "before": "db2da02f8a2d88e4ffb134bd28507b591a3ec8b3b15c93fb047a5819eb050e9a",
+    "after": "10e62bad5abd299f3b477c68cfcfdbd558b5f4df641cbd8fa9eddf184a762d70",
+    "question": true,
+    "answer": true,
+    "restart": {
+      "loaded": true,
+      "sameNote": true,
+      "panel": "== and ==oxygen==.\nDecks — Demo exam\nDemo exam\n#decks/exams\nNEW\nHEALTHY\nToday\nNever\nWater\nWater is composed of ==hydrogen== and ==oxygen==.\nDecks — Demo exam\nDemo exam\n#decks/exams\nNEW\nHEALTHY\nToday\nNever\nReading: the noble gases\nThe noble gases (helium, neon, argon, krypton, xen...\nDecks — Demo exam\nDemo exam\n#decks/exams\nNEW\nHEALTHY\nToday\nNever\nShort exercise: the air\nDry air is about 78% nitrogen and 21% oxygen. Most...\nDecks — Demo exam\nDemo exam\n#decks/exams\nNEW\nHEALTHY\nToday\nNever\nWhich signal marks station Oriel?\nCopper fern\nPine\n#decks/lakes\nREVIEW\nHEALTHY\nIn 3 days\nToday\n37 flashcards",
+      "search": 2
+    },
+    "postGrade": "canvas\n(1 file)\n9\n0\n🏷️\nlakes\n(1 file)\n1\n0\n📋\nCUSTOM\n(0)\n0\n0\nReview activity\n0 reviews\n2026\nJan\nFeb\nMar\nApr\nMay\nJun\nJul\nAug\nSep\nOct\nNov\nDec\nLess\nMore\nTOTAL\n0.00 hrs\nPAST MONTH\n0.00 hrs\nPAST WEEK\n0.00 hrs\nPine\n1 of 1\n·\nSession complete\nSession complete\n\nYou reviewed 1 card in 0:01. Nothing went to Again.\n\n100%\ncorrect\n1 · 0\nnew · review\n1.2 sec\nper card\nAgain\n0\nHard\n0\nGood\n1\nEasy\n0\n\nNothing else is due here right now.\n\nCram these cards\nClose\nSpace",
+    "gradeControlGoneMs": 427,
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 22.45
+    },
+    "rawHash": "c2a8698eb3f4ff1ffb998710fc61bc06021110a8df0cd0c6a5b0223b5370c0e9",
+    "scale": {
+      "arm": "decks",
+      "track": "LARGE",
+      "hashes": {
+        "decks/manifest.json": "ce9c8b58dc81ae2fa6abf2fa6bad72e48d6c9231e8bbf4c0dceaa2ab73c4a066",
+        "decks/main.js": "63ac44ebb27d134347aafe51b672a2c01cfe97bd787c82d62acc78a1dae1f893",
+        "decks/styles.css": "1d03f3b44983765aa0ae8b3e52cbf2fd7755cf7959ce1cfb9d9fd63ff8b5e30f"
+      },
+      "plugins": [
+        "decks"
+      ],
+      "readyMs": 11076,
+      "registered": [
+        "decks:show-flashcards-panel",
+        "decks:import-decks-package",
+        "decks:export-decks-package",
+        "decks:open-ai-workbench",
+        "decks:open-ai-generator",
+        "decks:insert-image-occlusion",
+        "decks:show-release-notes",
+        "decks:migrate-from-sr",
+        "decks:import-from-anki",
+        "decks:open-flashcard-manager",
+        "decks:create-test-deck",
+        "decks:create-canvas-test-deck",
+        "decks:create-exam-demo-deck",
+        "decks:force-full-resync",
+        "decks:cleanup-orphaned-cards",
+        "decks:open-review-modal"
+      ],
+      "model": "none",
+      "heap": 100036721,
+      "view": "0\nDecks — Canvas getting started\n9\n0\nDecks — Demo exam\n0\n0\nDecks — Getting started\n17\n0\nPine\n1000\n0\n🏷️\nTAGS\n(4)\n1026\n0\n🏷️\ndecks\n(4 files)\n1026\n0\n🏷️\ncanvas\n(1 file)\n9\n0\n🏷️\nexams\n(1 file)\n0\n0\n🏷️\nlakes\n(1 file)\n1000\n0\n📋\nCUSTOM\n(0)\n0\n0\nReview activity\n0 reviews\n2026\nJan\nFeb\nMar\nApr\nMay\nJun\nJul\nAug\nSep\nOct\nNov\nDec\nLess\nMore\nTOTAL\n0.00 hrs\nPAST MONTH\n0.00 hrs\nPAST WEEK\n0.00 hrs\nPine\nReviewed: 0\n·\nMore cards available\n·\n0:00 left\nShow answer\nSpace",
+      "startMs": 312,
+      "unchanged": true,
+      "control": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true,
+        "seconds": 16.579
+      },
+      "rawHash": "448aa8acd69172de32d745fb7d9c1eaf49a762744d346ebaeb30173744410e3b"
+    }
+  },
+  "obsidian-spaced-repetition": {
+    "arm": "obsidian-spaced-repetition",
+    "track": "REC-S",
+    "hashes": {
+      "obsidian-spaced-repetition/manifest.json": "6b4bf78256cd0ef8816fa2cf4f00248c01b18066f8e69fee969d48a3791bcd65",
+      "obsidian-spaced-repetition/main.js": "e2af1a3477ad54bf063ee8787a465661cf6725d88394e9f2f15e78e0bc29993b",
+      "obsidian-spaced-repetition/styles.css": "c62ae5fab547d74d8446e05aa20cb55efebbfa7cd0e0743c951dcc2b77b49abd"
+    },
+    "plugins": [
+      "obsidian-spaced-repetition"
+    ],
+    "readyMs": 6560,
+    "registered": [
+      "obsidian-spaced-repetition:srs-note-review-open-note",
+      "obsidian-spaced-repetition:srs-note-review-easy",
+      "obsidian-spaced-repetition:srs-note-review-good",
+      "obsidian-spaced-repetition:srs-note-review-hard",
+      "obsidian-spaced-repetition:srs-review-flashcards",
+      "obsidian-spaced-repetition:srs-cram-flashcards",
+      "obsidian-spaced-repetition:srs-review-flashcards-in-note",
+      "obsidian-spaced-repetition:srs-cram-flashcards-in-note",
+      "obsidian-spaced-repetition:srs-open-review-queue-view"
+    ],
+    "model": "none",
+    "before": "bfb211f941147ffe94cc6a324a93b68ca353dbf3d40a2ccaf7b785a8c0105bec",
+    "after": "94cccda04cbba4100fdce01b17532b1fd22c5a6a17103ba54c6e55eb6f330def",
+    "question": true,
+    "answer": true,
+    "restart": {
+      "loaded": true,
+      "sameNote": true,
+      "panel": "vault\nPine\nPine\nPine\nPine\n#flashcards/lakes\n\n\nFlashcards\nWhich signal marks station Oriel?::Copper fern\n<!--SR:!2026-12-16,3,250-->\n\n",
+      "search": null
+    },
+    "postGrade": "vault\nPine\nPine\nPine\nPine\n#flashcards/lakes\n\n\nFlashcards\nWhich signal marks station Oriel?::Copper fern\n<!--SR:!2026-12-16,3,250-->\n\n\n0 backlinks\n10 words\n80 characters\nDecks\nReview Mode\nCram Mode\nTitle\nDue\nNew\nSeen\nTotal\nAll Decks\n0\n0\n1\n1\nflashcards\n0\n0\n1\n1\nlakes\n0\n0\n1\n1",
+    "gradeControlGoneMs": 361,
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 17.973
+    },
+    "rawHash": "9f6f8d0506cd4c1042f1135220b8885e79c2fb5813d88380ac848d056e3fc8d5",
+    "scale": {
+      "arm": "obsidian-spaced-repetition",
+      "track": "LARGE",
+      "hashes": {
+        "obsidian-spaced-repetition/manifest.json": "6b4bf78256cd0ef8816fa2cf4f00248c01b18066f8e69fee969d48a3791bcd65",
+        "obsidian-spaced-repetition/main.js": "e2af1a3477ad54bf063ee8787a465661cf6725d88394e9f2f15e78e0bc29993b",
+        "obsidian-spaced-repetition/styles.css": "c62ae5fab547d74d8446e05aa20cb55efebbfa7cd0e0743c951dcc2b77b49abd"
+      },
+      "plugins": [
+        "obsidian-spaced-repetition"
+      ],
+      "readyMs": 9857,
+      "registered": [
+        "obsidian-spaced-repetition:srs-note-review-open-note",
+        "obsidian-spaced-repetition:srs-note-review-easy",
+        "obsidian-spaced-repetition:srs-note-review-good",
+        "obsidian-spaced-repetition:srs-note-review-hard",
+        "obsidian-spaced-repetition:srs-review-flashcards",
+        "obsidian-spaced-repetition:srs-cram-flashcards",
+        "obsidian-spaced-repetition:srs-review-flashcards-in-note",
+        "obsidian-spaced-repetition:srs-cram-flashcards-in-note",
+        "obsidian-spaced-repetition:srs-open-review-queue-view"
+      ],
+      "model": "none",
+      "heap": 45150986,
+      "view": "::Marker 14\nStation 15?::Marker 15\nStation 16?::Marker 16\nStation 17?::Marker 17\nStation 18?::Marker 18\nStation 19?::Marker 19\nStation 20?::Marker 20\nStation 21?::Marker 21\nStation 22?::Marker 22\nStation 23?::Marker 23\nStation 24?::Marker 24\nStation 25?::Marker 25\nStation 26?::Marker 26\nStation 27?::Marker 27\nStation 28?::Marker 28\n0 backlinks\n4,003 words\n24,813 characters\n1000 card(s) due\nlakes\n0/1000\nPine > Flashcards\n\nStation 792?\n\nShow Answer",
+      "startMs": 149,
+      "unchanged": true,
+      "control": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true,
+        "seconds": 14.249
+      },
+      "rawHash": "9ec7048aca0b61bc4886d08f3e4ddcc70337029327bc523c77a19e7c3d48f696"
+    }
+  },
+  "flashcard-studio": {
+    "arm": "flashcard-studio",
+    "track": "REC-S",
+    "hashes": {
+      "flashcard-studio/manifest.json": "1d993513e6d7b2bd9ae6d2ca386d73d935a7c99bc185c60a49154fa6e4d68361",
+      "flashcard-studio/main.js": "764ddabd05f2fba9d5222ff0549801231928e26bc61ff286ef713e686e86fc95",
+      "flashcard-studio/styles.css": "9288abe4cb8c404534599524e74637bf2297ee58ae37b37a037ecc034fb9188e"
+    },
+    "plugins": [
+      "flashcard-studio"
+    ],
+    "readyMs": 8887,
+    "registered": [
+      "flashcard-studio:open-note-for-review",
+      "flashcard-studio:note-review-easy",
+      "flashcard-studio:note-review-good",
+      "flashcard-studio:note-review-hard",
+      "flashcard-studio:open-note-queue",
+      "flashcard-studio:review-flashcards",
+      "flashcard-studio:cram-flashcards",
+      "flashcard-studio:review-flashcards-in-note",
+      "flashcard-studio:cram-flashcards-in-note",
+      "flashcard-studio:card-edit-save",
+      "flashcard-studio:show-welcome",
+      "flashcard-studio:create-sample-deck",
+      "flashcard-studio:undo-last-answer",
+      "flashcard-studio:suspend-current-card",
+      "flashcard-studio:bury-current-card",
+      "flashcard-studio:card-info",
+      "flashcard-studio:unsuspend-cards-in-note",
+      "flashcard-studio:unbury-cards-in-note",
+      "flashcard-studio:show-suspended-cards",
+      "flashcard-studio:remove-kept-history",
+      "flashcard-studio:open-statistics",
+      "flashcard-studio:custom-study",
+      "flashcard-studio:postpone-due-reviews",
+      "flashcard-studio:export-revlog-csv",
+      "flashcard-studio:fs-take-exam",
+      "flashcard-studio:fs-take-exam-from-note",
+      "flashcard-studio:import-anki-deck",
+      "flashcard-studio:export-anki",
+      "flashcard-studio:fs-generate-cards-ai",
+      "flashcard-studio:fs-add-image-occlusion",
+      "flashcard-studio:fs-add-image-cloze"
+    ],
+    "model": "none",
+    "before": "bfb211f941147ffe94cc6a324a93b68ca353dbf3d40a2ccaf7b785a8c0105bec",
+    "after": "b781e2d050c242a5212d6c6a110ff4d4880d39e1d4a60374e079c9560a3d48fd",
+    "question": true,
+    "answer": true,
+    "restart": {
+      "loaded": true,
+      "sameNote": true,
+      "panel": "vault\nFlashcard Studio\nPine\nPine\nPine\nPine\n#flashcards/lakes\n\n\nFlashcards\nWhich signal marks station Oriel?::Copper fern\n\n\n0 backlinks\n27 words\n244 characters",
+      "search": null
+    },
+    "postGrade": "vault\nFlashcard Studio\nPine\nPine\nFlashcard Studio\nFlashcard Studio\nFlashcards – Lakes\n1 / 1\nPine > Flashcards\n\nWhich signal marks station Oriel?\n\nPress Space to reveal\nReveal answer\nRated Good, next in 10m. Undo available.\nGood\nnext in 10m\nUndo\n0 backlinks\n10 words\n80 characters\nCards due: 1",
+    "gradeControlGoneMs": 363,
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 17.995
+    },
+    "rawHash": "2661b8618eacc15f72f1d9aabfd069ee204e3ea6fb5916a69e286a1e008c447e",
+    "scale": {
+      "arm": "flashcard-studio",
+      "track": "LARGE",
+      "hashes": {
+        "flashcard-studio/manifest.json": "1d993513e6d7b2bd9ae6d2ca386d73d935a7c99bc185c60a49154fa6e4d68361",
+        "flashcard-studio/main.js": "764ddabd05f2fba9d5222ff0549801231928e26bc61ff286ef713e686e86fc95",
+        "flashcard-studio/styles.css": "9288abe4cb8c404534599524e74637bf2297ee58ae37b37a037ecc034fb9188e"
+      },
+      "plugins": [
+        "flashcard-studio"
+      ],
+      "readyMs": 7106,
+      "registered": [
+        "flashcard-studio:open-note-for-review",
+        "flashcard-studio:note-review-easy",
+        "flashcard-studio:note-review-good",
+        "flashcard-studio:note-review-hard",
+        "flashcard-studio:open-note-queue",
+        "flashcard-studio:review-flashcards",
+        "flashcard-studio:cram-flashcards",
+        "flashcard-studio:review-flashcards-in-note",
+        "flashcard-studio:cram-flashcards-in-note",
+        "flashcard-studio:card-edit-save",
+        "flashcard-studio:show-welcome",
+        "flashcard-studio:create-sample-deck",
+        "flashcard-studio:undo-last-answer",
+        "flashcard-studio:suspend-current-card",
+        "flashcard-studio:bury-current-card",
+        "flashcard-studio:card-info",
+        "flashcard-studio:unsuspend-cards-in-note",
+        "flashcard-studio:unbury-cards-in-note",
+        "flashcard-studio:show-suspended-cards",
+        "flashcard-studio:remove-kept-history",
+        "flashcard-studio:open-statistics",
+        "flashcard-studio:custom-study",
+        "flashcard-studio:postpone-due-reviews",
+        "flashcard-studio:export-revlog-csv",
+        "flashcard-studio:fs-take-exam",
+        "flashcard-studio:fs-take-exam-from-note",
+        "flashcard-studio:import-anki-deck",
+        "flashcard-studio:export-anki",
+        "flashcard-studio:fs-generate-cards-ai",
+        "flashcard-studio:fs-add-image-occlusion",
+        "flashcard-studio:fs-add-image-cloze"
+      ],
+      "model": "none",
+      "heap": 39294387,
+      "view": "vault\nPine\nPine\nFlashcard Studio\nFlashcard Studio\nFlashcards – Lakes\n1 / 20\nPine > Flashcards\n\nStation 688?\n\nPress Space to reveal\nReveal answer\nCard 1 of 20, deck Lakes, front. 0 due, 20 new in the queue.\n0 backlinks\n4,003 words\n24,813 characters\nCards due: 1000",
+      "startMs": 129,
+      "unchanged": true,
+      "control": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true,
+        "seconds": 12.392
+      },
+      "rawHash": "744ed04198fc180dfaad40f8419137ded85b6806bc6f537ac806a5b6d3195ca4"
+    },
+    "extra": {
+      "arm": "flashcard-studio",
+      "track": "REC-S",
+      "hashes": {
+        "flashcard-studio/manifest.json": "1d993513e6d7b2bd9ae6d2ca386d73d935a7c99bc185c60a49154fa6e4d68361",
+        "flashcard-studio/main.js": "764ddabd05f2fba9d5222ff0549801231928e26bc61ff286ef713e686e86fc95",
+        "flashcard-studio/styles.css": "9288abe4cb8c404534599524e74637bf2297ee58ae37b37a037ecc034fb9188e"
+      },
+      "plugins": [
+        "flashcard-studio"
+      ],
+      "readyMs": 11044,
+      "registered": [
+        "flashcard-studio:open-note-for-review",
+        "flashcard-studio:note-review-easy",
+        "flashcard-studio:note-review-good",
+        "flashcard-studio:note-review-hard",
+        "flashcard-studio:open-note-queue",
+        "flashcard-studio:review-flashcards",
+        "flashcard-studio:cram-flashcards",
+        "flashcard-studio:review-flashcards-in-note",
+        "flashcard-studio:cram-flashcards-in-note",
+        "flashcard-studio:card-edit-save",
+        "flashcard-studio:show-welcome",
+        "flashcard-studio:create-sample-deck",
+        "flashcard-studio:undo-last-answer",
+        "flashcard-studio:suspend-current-card",
+        "flashcard-studio:bury-current-card",
+        "flashcard-studio:card-info",
+        "flashcard-studio:unsuspend-cards-in-note",
+        "flashcard-studio:unbury-cards-in-note",
+        "flashcard-studio:show-suspended-cards",
+        "flashcard-studio:remove-kept-history",
+        "flashcard-studio:open-statistics",
+        "flashcard-studio:custom-study",
+        "flashcard-studio:postpone-due-reviews",
+        "flashcard-studio:export-revlog-csv",
+        "flashcard-studio:fs-take-exam",
+        "flashcard-studio:fs-take-exam-from-note",
+        "flashcard-studio:import-anki-deck",
+        "flashcard-studio:export-anki",
+        "flashcard-studio:fs-generate-cards-ai",
+        "flashcard-studio:fs-add-image-occlusion",
+        "flashcard-studio:fs-add-image-cloze"
+      ],
+      "model": "none",
+      "undo": "vault\nFlashcard Studio\nPine\nPine\nFlashcard Studio\nFlashcard Studio\nFlashcards – Lakes\n1 / 1\nPine > Flashcards\n\nWhich signal marks station Oriel?\n\nPress Space to reveal\nReveal answer\nCard 1 of 1, deck Lakes, front. 0 due, 1 new in the queue.\n0 backlinks\n10 words\n80 characters\nCards due: 1",
+      "again": "vault\nFlashcard Studio\nPine\nPine\nFlashcard Studio\nFlashcard Studio\nFlashcards – Lakes\n1 / 1\nPine > Flashcards\n\nWhich signal marks station Oriel?\n\nPress Space to reveal\nReveal answer\nCard 1 of 1, deck Lakes, front. 0 due, 1 new in the queue.\n0 backlinks\n10 words\n80 characters\nCards due: 1",
+      "suspended": true,
+      "afterSuspend": "vault\nFlashcard Studio\nPine\nPine\nFlashcard Studio\nFlashcard Studio\nDecks\nScheduled\nCram all\nGood morning\nSmall steps, big progress.\nDaily goal\n0 / 0 cards\nNothing is due right now. Your next cards will be ready tomorrow.\n0\nday streak\n0\ncards learned\n–\nretention\nTake an exam\nTimed questions and a score\nContinue studying\nFlashcards\nAll done for today\nLakes\nAll done for today\n0 backlinks\n10 words\n80 characters",
+      "control": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true,
+        "seconds": 26.629
+      },
+      "rawHash": "4122fee324d28a42c6e79c35c842ae1105a6fd22dce781c14f13af7a7d6a3f76"
+    }
+  },
+  "pdl-flashcard": {
+    "arm": "pdl-flashcard",
+    "track": "REC-S",
+    "hashes": {
+      "pdl-flashcard/manifest.json": "20528368ef1d65bd7512fd13ebd9a19d3add1b26b11c99c7a6737a8c6696d64d",
+      "pdl-flashcard/main.js": "43f3048f968bb4c2b753216d6dcef4878a38574dd4e621e721d0f7ad17229a77",
+      "pdl-flashcard/styles.css": "12209680fa4b9596484bc454da7c1b69573d9398551c0385163a328527de117e"
+    },
+    "plugins": [
+      "pdl-flashcard"
+    ],
+    "readyMs": 7172,
+    "registered": [
+      "pdl-flashcard:open",
+      "pdl-flashcard:quick-review",
+      "pdl-flashcard:custom-study",
+      "pdl-flashcard:import-export",
+      "pdl-flashcard:create-deck",
+      "pdl-flashcard:batch-from-folder",
+      "pdl-flashcard:create-deck-active-note",
+      "pdl-flashcard:open-or-create-active-note",
+      "pdl-flashcard:ai-from-selection",
+      "pdl-flashcard:open-manager",
+      "pdl-flashcard:open-statistics"
+    ],
+    "model": "none",
+    "before": "bfb211f941147ffe94cc6a324a93b68ca353dbf3d40a2ccaf7b785a8c0105bec",
+    "after": "bfb211f941147ffe94cc6a324a93b68ca353dbf3d40a2ccaf7b785a8c0105bec",
+    "restart": {
+      "loaded": true,
+      "sameNote": true,
+      "panel": "\nCreate deck\nNo flashcard decks yet\n\nChoose “Create deck” to write cards manually or generate a draft with AI.\n\nReview Consistency\n\n0 reviews across 0 active days · 2026\n\nLESS\nMORE\nMON\nTUE\nWED\nTHU\nFRI\nSAT\nSUN\n2026\nDATA PORTABILITY\nImport & Export Flashcards\n\nExport cards to CSV/JSON or import new cards from external sources.\n\nExport Decks\nImport Cards\nExport Flashcard Data\n\nTotal available cards in vault: 0\n\nExport Format\nCSV (Anki & Excel compatible)\nXLSX (Excel workbook)\nTXT (tab-separated)\nMarkdown table\nJSON (PDL Native format)\nDeck to Export\nAll Decks (Entire Library)\nDownload Export File",
+      "search": 0
+    },
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 15.436
+    },
+    "rawHash": "ae248f5683f575877b7b464b29783849f59f83f117b65eade8eba5a1704eed04",
+    "extra": {
+      "arm": "pdl-flashcard",
+      "track": "REC-S",
+      "hashes": {
+        "pdl-flashcard/manifest.json": "20528368ef1d65bd7512fd13ebd9a19d3add1b26b11c99c7a6737a8c6696d64d",
+        "pdl-flashcard/main.js": "43f3048f968bb4c2b753216d6dcef4878a38574dd4e621e721d0f7ad17229a77",
+        "pdl-flashcard/styles.css": "12209680fa4b9596484bc454da7c1b69573d9398551c0385163a328527de117e"
+      },
+      "plugins": [
+        "pdl-flashcard"
+      ],
+      "readyMs": 19009,
+      "registered": [
+        "pdl-flashcard:open",
+        "pdl-flashcard:quick-review",
+        "pdl-flashcard:custom-study",
+        "pdl-flashcard:import-export",
+        "pdl-flashcard:create-deck",
+        "pdl-flashcard:batch-from-folder",
+        "pdl-flashcard:create-deck-active-note",
+        "pdl-flashcard:open-or-create-active-note",
+        "pdl-flashcard:ai-from-selection",
+        "pdl-flashcard:open-manager",
+        "pdl-flashcard:open-statistics"
+      ],
+      "model": "none",
+      "first": {
+        "newNotes": 1,
+        "counts": [
+          1,
+          1,
+          1
+        ],
+        "ui": "vault\n06 - Flashcards\nPine\nPine\nPDL Flashcard\nPDL Flashcard\nPDL\nMEMORY PRESS\n3\nDUE\n0\nTODAY\n0\nMATURE\n0\nDAY STREAK\nFlashcard Library\n\n3 questions curated in 06 - Flashcards\n\nCustom Study\nImport/Export\nStatistics\nManage cards\nCreate deck\nFlashcards — Imported Deck\n3 questions · source: 06 - Flashcards/Imported Deck.md\n3 DUE\nReview Consistency\n\n0 reviews across 0 active days · 2026\n\nLESS\nMORE\nMON\nTUE\nWED\nTHU\nFRI\nSAT\nSUN\n2026\n0 backlinks\n10 words\n80 characters\nNo cards are due right now. Use Custom Study for a cram session.\nCreated 3 flashcards in 06 - Flashcards.\nSuccessfully imported 3 cards into Imported Deck.\nSearch flashcards"
+      },
+      "second": {
+        "newNotes": 2,
+        "counts": [
+          2,
+          2,
+          2
+        ],
+        "ui": "vault\n06 - Flashcards\nPine\nPine\nPDL Flashcard\nPDL Flashcard\nPDL\nMEMORY PRESS\n6\nDUE\n0\nTODAY\n0\nMATURE\n0\nDAY STREAK\nFlashcard Library\n\n6 questions curated in 06 - Flashcards\n\nCustom Study\nImport/Export\nStatistics\nManage cards\nCreate deck\nFlashcards — Imported Deck\n3 questions · source: 06 - Flashcards/Imported Deck.md\n3 DUE\nFlashcards — Imported Deck\n3 questions · source: 06 - Flashcards/Imported Deck.md\n3 DUE\nReview Consistency\n\n0 reviews across 0 active days · 2026\n\nLESS\nMORE\nMON\nTUE\nWED\nTHU\nFRI\nSAT\nSUN\n2026\nCreated 3 flashcards in 06 - Flashcards.\nSuccessfully imported 3 cards into Imported Deck."
+      },
+      "control": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true,
+        "seconds": 34.91
+      },
+      "rawHash": "92638ab20766507914532edcce1b808703efaba60d3a00fb77609fc350981872"
+    }
+  },
+  "ai-flashcard-generator": {
+    "arm": "ai-flashcard-generator",
+    "track": "REC-S",
+    "hashes": {
+      "ai-flashcard-generator/manifest.json": "d0149df92831705dddcc9467a01bcb4cc97c8bbe17d12aab0ccdd29a715ad7db",
+      "ai-flashcard-generator/main.js": "1adce2585d81e3a95ffbee2cf1fd82a413a2b442f75607ec07ec7bbd42bd8171",
+      "ai-flashcard-generator/styles.css": "d9af516bec38c7709dca429ae1f17dedea0cd30f12a7f4c6bdb93eea8a6facc5",
+      "obsidian-spaced-repetition/manifest.json": "6b4bf78256cd0ef8816fa2cf4f00248c01b18066f8e69fee969d48a3791bcd65",
+      "obsidian-spaced-repetition/main.js": "e2af1a3477ad54bf063ee8787a465661cf6725d88394e9f2f15e78e0bc29993b",
+      "obsidian-spaced-repetition/styles.css": "c62ae5fab547d74d8446e05aa20cb55efebbfa7cd0e0743c951dcc2b77b49abd"
+    },
+    "plugins": [
+      "ai-flashcard-generator",
+      "obsidian-spaced-repetition"
+    ],
+    "readyMs": 3911,
+    "registered": [
+      "ai-flashcard-generator:generate-flashcards-from-current-note",
+      "obsidian-spaced-repetition:srs-note-review-open-note",
+      "obsidian-spaced-repetition:srs-note-review-easy",
+      "obsidian-spaced-repetition:srs-note-review-good",
+      "obsidian-spaced-repetition:srs-note-review-hard",
+      "obsidian-spaced-repetition:srs-review-flashcards",
+      "obsidian-spaced-repetition:srs-cram-flashcards",
+      "obsidian-spaced-repetition:srs-review-flashcards-in-note",
+      "obsidian-spaced-repetition:srs-cram-flashcards-in-note",
+      "obsidian-spaced-repetition:srs-open-review-queue-view"
+    ],
+    "model": "none",
+    "before": "bfb211f941147ffe94cc6a324a93b68ca353dbf3d40a2ccaf7b785a8c0105bec",
+    "after": "bfb211f941147ffe94cc6a324a93b68ca353dbf3d40a2ccaf7b785a8c0105bec",
+    "restart": {
+      "loaded": true,
+      "sameNote": true,
+      "panel": "vault\nPine\nPine\nPine\nPine\n#flashcards/lakes\n\n\nFlashcards\nWhich signal marks station Oriel?::Copper fern\n\n\n1 card(s) due",
+      "search": null
+    },
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 10.75
+    },
+    "rawHash": "3853853556fa0bef1015e6e7e0036750301075bf2934667b6a0f58d9f3802093"
+  },
+  "spaced-repetition-ai": {
+    "arm": "spaced-repetition-ai",
+    "track": "REC-S",
+    "hashes": {
+      "spaced-repetition-ai/manifest.json": "4bd43ef16f2f73d2a654651566de25e5dd0addf8883d4e6e4f046a23d8bf13db",
+      "spaced-repetition-ai/main.js": "f8147b62f3e0631ac9a511ef8c141415b03fa662504fad233edbad37eb0b7aaa",
+      "spaced-repetition-ai/styles.css": "f9d9c89c2ac99f9590840d6e09535b07f909f26a7d470a1cf6e43deec0b0c784"
+    },
+    "plugins": [
+      "spaced-repetition-ai"
+    ],
+    "readyMs": 10868,
+    "registered": [
+      "spaced-repetition-ai:chat-toggle-window",
+      "spaced-repetition-ai:review-toggle-window"
+    ],
+    "model": "none",
+    "before": "bfb211f941147ffe94cc6a324a93b68ca353dbf3d40a2ccaf7b785a8c0105bec",
+    "after": "bfb211f941147ffe94cc6a324a93b68ca353dbf3d40a2ccaf7b785a8c0105bec",
+    "restart": {
+      "loaded": true,
+      "sameNote": true,
+      "panel": "vault\nSR\nPine\nSpaced Repetition AI\nSpaced Repetition AI\nWelcome to Spaced Repetition AI ❤️\n\nDetect cards in your notes using \"::\" for single line cards and \"?\" for multi-line cards. Card data will be stored in a folder called SR.\n\nExample for a single line card:\n\nWhat is the answer to life, the universe and everything? :: 42\n\nExample for a multi-line card:\n\nEvergreen notes are:\n?\nAtomic\nConcept-oriented\nDensely linked\n\nYou can update the separators in the Spaced Repetition AI plugin settings.\n\nAllow SR-AI to read and write cards to my notes",
+      "search": null
+    },
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 20.379
+    },
+    "rawHash": "27054877cc31beecbdf5a84b162b0d3096c2c56b6b11b137ff287234e44c9fb7"
+  },
+  "anki": {
+    "release": "26.11",
+    "surface": "Python backend",
+    "openMs": 44.317,
+    "search": 1,
+    "goodMs": 4.329,
+    "graded": [
+      1,
+      1797126359,
+      1
+    ],
+    "restart": [
+      1,
+      1797126359,
+      1
+    ],
+    "undoAfterRestart": false,
+    "schedulePreservedAfterSuspendAndEdit": true,
+    "csvAdded": 3,
+    "csvRepeated": 0
+  },
+  "ux": {
+    "arm": "candidate",
+    "track": "UX",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "1431c11e6303fc4a459cfad8174e7eeb1cd01a4e0bf32323203687abf6c24865",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 11479,
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "model": "none",
+    "actionsToGrade": 3,
+    "unchanged": true,
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 26.63
+    },
+    "rawHash": "68cbf8ade1f4aa55c00a163794c35c29717e3d90eeffd4756ab0e131592a6c16"
+  },
+  "local": {
+    "arm": "candidate",
+    "track": "RET",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "1431c11e6303fc4a459cfad8174e7eeb1cd01a4e0bf32323203687abf6c24865",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 7669,
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "model": "none",
+    "before": 3,
+    "preview": 3,
+    "approved": 4,
+    "revert": 4,
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 21.792
+    },
+    "rawHash": "6188fff734731922413403b7395ebc9551cb084949d89c472292c6099b430ebb"
+  },
+  "moc": {
+    "arm": "candidate",
+    "track": "UX",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "1431c11e6303fc4a459cfad8174e7eeb1cd01a4e0bf32323203687abf6c24865",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 5928,
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "model": "none",
+    "checks": [
+      "Cancel leaves the target absent",
+      "Changed cluster prevents stale confirmation",
+      "Current confirmation creates one map using the saved description",
+      "Confirmed update changes only the same map",
+      "Both source files remain byte identical"
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 10.291
+    },
+    "rawHash": "ece9f44b7a6b4c1f5ab61b0d8659f0845e35a5c3015d3d72dd2f1fad1d2f3405"
+  }
+}
