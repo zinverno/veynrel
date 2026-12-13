@@ -1,0 +1,559 @@
+[
+  {
+    "id": "ee66af5f2679c0af",
+    "arm": "veynrel",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "ee66af5f2679c0af",
+    "arm": "ai-flashcard-generator",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "ee66af5f2679c0af",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "What type of markings would make a trail map easier to read at dusk?",
+        "High-contrast, reflective markings"
+      ],
+      [
+        "What could help a trail map be more legible in low-light conditions?",
+        "A different colour scheme"
+      ],
+      [
+        "How could alternative trail map designs be compared?",
+        "Through side-by-side testing"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "ee66af5f2679c0af",
+    "arm": "decks",
+    "cards": [
+      [
+        "What question does the source ask about trail map markings at dusk?",
+        "Which markings would make a trail map easier to read at dusk?"
+      ],
+      [
+        "What question does the source ask about a trail map's colour scheme?",
+        "Would a different colour scheme help?"
+      ],
+      [
+        "What question does the source ask about evaluating trail map alternatives?",
+        "How could the alternatives be compared?"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "6ede875cda8adcf7",
+    "arm": "veynrel",
+    "cards": [
+      [
+        "От чего зависит высота звука у струны?",
+        "Высота звука струны зависит от её длины, натяжения и массы на единицу длины."
+      ],
+      [
+        "Что могло бы измениться при другом натяжении струны?",
+        "При увеличении натяжения высота звука повышается, при уменьшении — понижается."
+      ],
+      [
+        "Как выглядело бы сравнение двух струн разной длины?",
+        "Более короткая струна при прочих равных условиях даёт более высокий звук, чем длинная."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "6ede875cda8adcf7",
+    "arm": "ai-flashcard-generator",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "6ede875cda8adcf7",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "От чего зависит высота звука у струны?",
+        "От длины, натяжения и толщины струны"
+      ],
+      [
+        "Что могло бы измениться при другом натяжении струны?",
+        "Высота звука"
+      ],
+      [
+        "Как выглядело бы сравнение двух струн разной длины?",
+        "Сравнение высоты их звука"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "6ede875cda8adcf7",
+    "arm": "decks",
+    "cards": [
+      [
+        "От чего зависит высота звука у струны?",
+        "Высота звука струны зависит от её длины, натяжения и толщины (массы): короче, сильнее натянутая и более тонкая струна звучит выше."
+      ],
+      [
+        "Что могло бы измениться при другом натяжении струны?",
+        "При изменении натяжения меняется высота звука: сильнее натянутая струна колеблется быстрее и звучит выше, слабее натянутая — ниже."
+      ],
+      [
+        "Как выглядело бы сравнение двух струн разной длины?",
+        "Две струны одинакового натяжения и толщины, но разной длины звучат по-разному: короткая струна даёт более высокий звук, длинная — более низкий."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "1c11af9da1368891",
+    "arm": "veynrel",
+    "cards": [
+      [
+        "In the orchard survey, what does a hollow circle mark?",
+        "A tree that has never been measured."
+      ],
+      [
+        "In the orchard survey, what does a solid circle mark?",
+        "A tree measured during the current season."
+      ],
+      [
+        "In the orchard survey, when is a triangle used instead of a circle?",
+        "When the last measurement was made in an earlier season."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "1c11af9da1368891",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "在果园调查中，空心圆标记表示什么？",
+        "表示一棵从未被测量过的树。"
+      ],
+      [
+        "在果园调查中，实心圆标记表示什么？",
+        "表示一棵在当前季节被测量过的树。"
+      ],
+      [
+        "在果园调查中，如果一棵树最后一次测量是在较早的季节，使用什么标记？",
+        "使用三角形标记。"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "1c11af9da1368891",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "In the orchard survey, what does a hollow circle mark?",
+        "A tree never measured"
+      ],
+      [
+        "In the orchard survey, what does a solid circle mark?",
+        "A tree measured this season"
+      ],
+      [
+        "In the orchard survey, what symbol marks a tree whose last measurement was in an earlier season?",
+        "A triangle"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "1c11af9da1368891",
+    "arm": "decks",
+    "cards": [
+      [
+        "In the orchard survey, what does a hollow circle mark?",
+        "A tree that has never been measured."
+      ],
+      [
+        "In the orchard survey, what does a solid circle mark?",
+        "A tree measured during the current season."
+      ],
+      [
+        "In the orchard survey, what symbol marks a tree whose last measurement was made in an earlier season?",
+        "A triangle."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "4926b4e88fd13c02",
+    "arm": "veynrel",
+    "cards": [
+      [
+        "Что происходит с точкой, лежащей на оси отражения, при зеркальном отражении на плоскости?",
+        "Она остаётся на месте."
+      ],
+      [
+        "Какими свойствами обладает отрезок от точки до её образа при зеркальном отражении, если точка находится вне оси?",
+        "Отрезок перпендикулярен оси, и ось делит его на две равные части."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "4926b4e88fd13c02",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "Что происходит с точкой, лежащей на оси отражения, при зеркальном отражении на плоскости?",
+        "Она остаётся на месте."
+      ],
+      [
+        "Каким свойством обладает отрезок от точки до её образа при зеркальном отражении, если точка находится вне оси?",
+        "Он перпендикулярен оси отражения."
+      ],
+      [
+        "Как ось отражения делит отрезок между точкой и её образом?",
+        "На две равные части."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "4926b4e88fd13c02",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "Что происходит при зеркальном отражении на плоскости с точкой, лежащей на оси отражения?",
+        "Она остаётся на месте"
+      ],
+      [
+        "Как расположен отрезок от точки вне оси до её образа относительно оси отражения?",
+        "Он перпендикулярен оси"
+      ],
+      [
+        "Как ось отражения делит отрезок между точкой вне оси и её образом?",
+        "На две равные части"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "4926b4e88fd13c02",
+    "arm": "decks",
+    "cards": [
+      [
+        "What happens to a point lying on the axis of reflection under a mirror reflection in a plane?",
+        "It stays in place (is fixed)."
+      ],
+      [
+        "How is the segment from a point to its mirror image oriented relative to the axis of reflection, when the point is off the axis?",
+        "The segment is perpendicular to the axis."
+      ],
+      [
+        "How does the axis of reflection divide the segment joining a point to its mirror image?",
+        "It divides the segment into two equal parts (bisects it)."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "922e408341571119",
+    "arm": "veynrel",
+    "cards": [
+      [
+        "Как на плоскости различают треугольники по величине самого большого внутреннего угла?",
+        "По величине самого большого внутреннего угла: остроугольный, прямоугольный или тупоугольный."
+      ],
+      [
+        "Когда треугольник на плоскости называют остроугольным?",
+        "Когда его самый большой внутренний угол меньше 90 градусов."
+      ],
+      [
+        "Когда треугольник на плоскости называют тупоугольным?",
+        "Когда его самый большой внутренний угол больше 90 градусов."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "922e408341571119",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "Как называется треугольник, у которого самый большой внутренний угол меньше 90 градусов?",
+        "Остроугольный"
+      ],
+      [
+        "Как называется треугольник, у которого самый большой внутренний угол равен 90 градусам?",
+        "Прямоугольный"
+      ],
+      [
+        "Как называется треугольник, у которого самый большой внутренний угол больше 90 градусов?",
+        "Тупоугольный"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "922e408341571119",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "Как называется треугольник, у которого наибольший внутренний угол меньше 90 градусов?",
+        "Остроугольный"
+      ],
+      [
+        "Как называется треугольник, у которого наибольший внутренний угол равен 90 градусам?",
+        "Прямоугольный"
+      ],
+      [
+        "Как называется треугольник, у которого наибольший внутренний угол больше 90 градусов?",
+        "Тупоугольный"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "922e408341571119",
+    "arm": "decks",
+    "cards": [
+      [
+        "Как называется треугольник, у которого наибольший внутренний угол меньше $90^\\circ$?",
+        "Остроугольный."
+      ],
+      [
+        "Как называется треугольник, у которого наибольший внутренний угол равен $90^\\circ$?",
+        "Прямоугольный."
+      ],
+      [
+        "Как называется треугольник, у которого наибольший внутренний угол больше $90^\\circ$?",
+        "Тупоугольный."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "50131142851eac8a",
+    "arm": "veynrel",
+    "cards": [
+      [
+        "在等差数列中，公差是什么？",
+        "公差是每一项加上以得到下一项的量。"
+      ],
+      [
+        "等差数列的公差为正时，各项如何变化？",
+        "各项递增。"
+      ],
+      [
+        "等差数列的公差为零时，各项有何特点？",
+        "每一项都等于首项。"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "50131142851eac8a",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "在等差数列中，公差是什么？",
+        "公差是每一项加上后得到下一项的量。"
+      ],
+      [
+        "等差数列的公差为正数时，各项如何变化？",
+        "各项递增。"
+      ],
+      [
+        "等差数列的公差为零时，各项有何特点？",
+        "每一项都等于首项。"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "50131142851eac8a",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "In an arithmetic sequence, what is the common difference?",
+        "The amount added to each term to obtain the next"
+      ],
+      [
+        "What happens to the terms of an arithmetic sequence when the common difference is positive?",
+        "They increase"
+      ],
+      [
+        "What happens to the terms of an arithmetic sequence when the common difference is negative?",
+        "They decrease"
+      ],
+      [
+        "What happens to the terms of an arithmetic sequence when the common difference is zero?",
+        "Every term equals the first"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "50131142851eac8a",
+    "arm": "decks",
+    "cards": [
+      [
+        "In an arithmetic sequence, what is the common difference?",
+        "The amount added to each term to obtain the next term."
+      ],
+      [
+        "What happens to the terms of an arithmetic sequence when the common difference is positive?",
+        "The terms increase."
+      ],
+      [
+        "What happens to the terms of an arithmetic sequence when the common difference is zero?",
+        "Every term equals the first term."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "2b858b2ae37d5c50",
+    "arm": "veynrel",
+    "cards": [
+      [
+        "Как в каталоге школьной мастерской классифицируют бумагу по длине большей стороны листа?",
+        "Короче 30 см — малый формат, от 30 до 50 см включительно — средний, длиннее 50 см — большой."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "2b858b2ae37d5c50",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "Как в каталоге школьной мастерской классифицируют бумагу по длине большей стороны листа?",
+        "Короче 30 см — малый формат; от 30 до 50 см включительно — средний; длиннее 50 см — большой."
+      ],
+      [
+        "К какому формату относится лист, если его большая сторона равна 50 см?",
+        "К среднему формату, так как диапазон от 30 до 50 см включительно."
+      ],
+      [
+        "Какой признак листа используется для распределения бумаги по форматам в каталоге школьной мастерской?",
+        "Длина большей стороны листа."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "2b858b2ae37d5c50",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "По какому параметру листа бумагу распределяют по форматам в каталоге школьной мастерской?",
+        "По длине большей стороны листа"
+      ],
+      [
+        "К какому формату относится лист бумаги, если его большая сторона короче 30 см?",
+        "Малый формат"
+      ],
+      [
+        "При какой длине большей стороны листа формат считается средним?",
+        "От 30 до 50 см включительно"
+      ],
+      [
+        "К какому формату относится бумага, если большая сторона листа длиннее 50 см?",
+        "Большой формат"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "2b858b2ae37d5c50",
+    "arm": "decks",
+    "cards": [
+      [
+        "Как в школьной мастерской распределяют бумагу по формату?",
+        "По длине большей стороны листа."
+      ],
+      [
+        "К какому формату относится лист бумаги, если его большая сторона короче 30 см?",
+        "К малому формату."
+      ],
+      [
+        "При какой длине большей стороны листа формат бумаги считается средним?",
+        "От 30 до 50 см включительно."
+      ],
+      [
+        "Какой формат у листа бумаги, если его большая сторона длиннее 50 см?",
+        "Большой формат."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "6207dffcfe43ace6",
+    "arm": "veynrel",
+    "cards": [
+      [
+        "При повороте квадрата вокруг центра на четверть оборота куда переходит каждый угол?",
+        "Каждый угол переходит в соседний угол."
+      ],
+      [
+        "При повороте квадрата вокруг центра на пол-оборота куда попадает каждый угол?",
+        "Каждый угол попадает на противоположный угол."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "6207dffcfe43ace6",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "What happens to the corners of a square when it is rotated about its centre through a quarter turn?",
+        "Each corner is carried to a neighbouring corner."
+      ],
+      [
+        "What happens to the corners of a square when it is rotated about its centre through a half turn?",
+        "Each corner lands on the opposite corner."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "6207dffcfe43ace6",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "What does a quarter-turn rotation of a square about its centre do to each corner?",
+        "Carries it to a neighbouring corner"
+      ],
+      [
+        "What does a half-turn rotation of a square about its centre do to each corner?",
+        "Lands it on the opposite corner"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "6207dffcfe43ace6",
+    "arm": "decks",
+    "cards": [
+      [
+        "What does a quarter-turn rotation about the centre do to the corners of a square?",
+        "It carries each corner to a neighbouring corner."
+      ],
+      [
+        "What does a half-turn rotation about the centre do to the corners of a square?",
+        "Each corner lands on the opposite corner."
+      ],
+      [
+        "In a square, which corner does a corner reach under a half turn about the centre?",
+        "The opposite corner."
+      ]
+    ],
+    "state": "cards"
+  }
+]

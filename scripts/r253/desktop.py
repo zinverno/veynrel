@@ -7,7 +7,7 @@ hook="with Path('/tmp/r25c-free.mjs')"
 base=Path(os.environ['BASE'])
 name,track,task,*arms=sys.argv[1:]
 assert re.fullmatch('[a-z0-9-]+',name) and track in ('UX','HLT','ORG','GEN','REC-S','RET','LARGE')
-assert task in ('probe','participant','gen','org','health','scale','copilot')
+assert task in ('probe','participant','gen','org','health','scale','copilot','operate')
 if task!='participant':
     assert track!='REC-S'
     driver=driver.replace(hook,'replace("await task.other(ctx);",'+repr("await (await import('/work/scripts/r253/"+task+".mjs')).run(ctx);")+')\n'+hook)

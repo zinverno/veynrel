@@ -60,9 +60,9 @@ else {
        if(JSON.parse(content).version===1&&JSON.parse(content).cards?.length===0&&Object.keys(JSON.parse(content)).length===2)cards=[];
        else cards=(await api.readDrafts(content,3,source)).map(x=>x.line.split('::'));
      }else if(arm==='true-recall'){
-       cards=JSON.parse(content).map(c=>[c.Front,c.Back]);
+       cards=JSON.parse(content.trim().replace(/^```json\s*([\s\S]*)\s*```$/i,'$1')).map(c=>[c.Front,c.Back]);
      }else if(arm==='decks'){
-       cards=content.trim().split('===END===').map(s=>s.trim()).filter(Boolean).map(s=>['FRONT','BACK'].map(k=>s.split('\n').find(l=>l.startsWith(k+':')).slice(k.length+1).trim()));
+       cards=content.trim().replace(/===COVERED===$/,'').split('===END===').map(s=>s.trim()).filter(Boolean).map(s=>['FRONT','BACK'].map(k=>s.split('\n').find(l=>l.startsWith(k+':')).slice(k.length+1).trim()));
        assert(cards.length);
      }else cards=ai.validateFlashcardResponse(JSON.parse(content),3).cards.map(c=>[c.question,c.answer]);
      assert(cards.every(pair=>pair.length===2&&pair.every(s=>typeof s==='string'&&s.trim())));
