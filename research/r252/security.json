@@ -16,7 +16,7 @@
     "critical": 0,
     "total": 7
   },
-  "inputs": 457,
+  "inputs": 456,
   "findings": {
     "@microsoft/eslint-plugin-sdl": {
       "instances": {

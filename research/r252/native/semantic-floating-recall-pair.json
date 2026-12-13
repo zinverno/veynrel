@@ -1,0 +1,42 @@
+{
+  "scenario": "semantic-floating-recall-pair",
+  "checks": [
+    "Native frame applies only to the disposable host",
+    "Per-card retrieval is available without an index or a model",
+    "Two equivalent quantities, a conflict, and a distinct version",
+    "Prompt and answers wrap within the review surface",
+    "Only the previewed messages were sent once to the local fixture. No grade",
+    "Changed connection invalidates consent without dispatch",
+    "All Markdown byte-identical"
+  ],
+  "exceptions": [],
+  "versions": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.5.0"
+  },
+  "externalRequests": [],
+  "status": "PASS",
+  "unchangedMarkdown": 154,
+  "artifacts": {
+    "main.js": "07e895bb20efa07736a96a002ca810b21975641d23a847b61458cc5b642cdea9",
+    "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d"
+  },
+  "fixtureRequests": 1,
+  "harness": {
+    "visual.mjs": "9126026bbf56cb75bf4a791c65f44e6abc00d48f3f4ee434eb404df01128c1a1",
+    "recall-pair-journey.mjs": "42e64277942a8e879ff2cfab023e70e878087e2c8e76be607a228e840c3265ba",
+    "semantic-floating-journey.mjs": "ba8a766f74dd04e8d8364cc263268d012be7d5d08495542ef537d45e21d18474"
+  },
+  "previewSHA256": "aa87824af2b9e5375c0397d67f5ffe151c11a35a0022229c6a0e494d5930db3d",
+  "rawSHA256": "477a016cd7b184f76c85ba47ade980fb8c20d6c9609bc28b1cd76788c87e26e1",
+  "control": {
+    "exitCode": 0,
+    "processGroupClean": true,
+    "cdpClosed": true,
+    "seconds": 25.813,
+    "startedAt": 1797121842.7029262
+  }
+}

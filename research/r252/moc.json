@@ -1,0 +1,26 @@
+{
+  "assets": {
+    "main.js": "07e895bb20efa07736a96a002ca810b21975641d23a847b61458cc5b642cdea9",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+  },
+  "sha256": "28d0e6e679bda15d72949d7865361df3eb05241d897936ca50cc2a7a149bba1c",
+  "checks": [
+    "Cancel leaves the target absent",
+    "Changed cluster prevents stale confirmation",
+    "Current confirmation creates one map using the saved description",
+    "Confirmed update changes only the same map",
+    "Both source files remain byte identical"
+  ],
+  "network": "loopback only",
+  "fixture": {
+    "Pine.md": "1d134e7f491b15ae34a24d113b99a90003c41e6a6486a142062675b2d1c3ff5d",
+    "Other.md": "b29560ea0dc7f0a2a1706972f2ee92450e31615abac194b64a181e9413426588"
+  },
+  "control": {
+    "exitCode": 0,
+    "processGroupClean": true,
+    "cdpClosed": true,
+    "seconds": 8.542
+  }
+}
