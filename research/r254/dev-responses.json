@@ -1,0 +1,482 @@
+[
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"location\",\"number of faces\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"Where is the meteorite\",\"Opposite the dome\",\"How many faces\",\"Eight.\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"interval\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"С каким интервалом\",\"Каждые 14 дней\",\"Как часто\",\"Раз в две недели\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"eclipse card destination after play\",\"eclipse card destination when unused\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"once played\",\"discard pile\",\"unused eclipse card\",\"bottom of the deck\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"constellation\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"closes the autumn presentation\",\"Cassiopeia.\",\"opens the autumn show\",\"Pegasus.\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"capacity\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How much tea\",\"1.2 litres\",\"capacity\",\"1,200 ml\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"shape\",\"paper density\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Какой формы жетон\",\"В форме якоря\",\"Какова плотность бумаги\",\"90 граммов\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"loan period\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"На какой фиксированный срок\",\"На 14 дней\",\"Через сколько дней\",\"Через 21 день\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"first player\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Кто ходит первым\",\"Старший из игроков\",\"Кому ... достаётся первый ход\",\"Самому младшему\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"price\",\"price\"],\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько монет стоит\",\"Две монеты\",\"Сколько ... платят\",\"Четыре монеты\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"meeting location\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Where does the Pebble\",\"In the map room\",\"Which room hosts Friday\",\"The map room\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"admission fee\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"standard adult admission fee\",\"Eight pounds\",\"regular adult ticket\",\"Ten pounds\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"number of paint tubes\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько тюбиков краски\",\"Ровно восемь\",\"Из скольких тюбиков\",\"Из 12 тюбиков\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"starting location\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Where does the Fox Ridge\",\"Market Square\",\"Где начинается шествие\",\"На Рыночной площади\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"end-of-round token\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"signals the end\",\"The bell token\",\"отмечает конец раунда\",\"Жетон колокольчика\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"timing of weather die roll\",\"item to bring\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"В какой момент\",\"В самом начале\",\"Что нужно принести\",\"Ученический билет\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"house count\",\"scale\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many houses\",\"Six houses\",\"What is the scale\",\"One to eighty-seven\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"shipping wrap material\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"wrap its wooden animals\",\"Linen cloth\",\"заворачивает деревянных зверей\",\"льняную ткань\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"length\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"length of Maplewood’s\",\"Eight centimetres\",\"How long is\",\"0.8 metres\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"размер\",\"этаж\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"В каком размере\",\"Три четверти\",\"На каком этаже\",\"На втором\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"release day\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Which day of the week\",\"Friday.\",\"On what day\",\"On Wednesday.\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"duration\"],\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько времени занимает\",\"Полчаса\",\"Как долго\",\"50 минут\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"song\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Чем хор «Лира» завершает\",\"Песней «Заря»\",\"Какая песня стоит последней\",\"«Тёплый ветер»\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"first-issue gift\",\"subscription ordering location\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"receive with the first issue\",\"A folded town map\",\"order a print subscription\",\"At the town bookshop\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"imitation material\",\"start month\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Maplewood model bakery\",\"White chalk dust\",\"autumn observing season\",\"In September\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"entry delay\",\"early entry\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How long after\",\"Up to fifteen minutes\",\"How early may\",\"Ten minutes early\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"placement location\",\"music genre\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Where does the first\",\"In the centre space\",\"What kind of music\",\"Acoustic jazz\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"weight\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"no\",\"quotes\":[\"Сколько весит\",\"Четверть килограмма\",\"unboxed weight\",\"200 grams\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"location\",\"location\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Which desk lends out\",\"The west desk.\",\"Where in the Cloud Museum\",\"At the desk on the west side.\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"продолжительность репетиции\"],\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"воскресной репетиции «Лиры»\",\"Полтора часа\",\"репетирует в будний день\",\"Один час\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"orbit count\",\"ink colour\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"How many complete orbits\",\"Three.\",\"What ink colour\",\"Black.\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"hand limit\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"предел карт на руке\",\"Семь карт\",\"максимальный размер руки\",\"Пять карт\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"жетоны ветра\",\"последний круг\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"жетонами ветра\",\"возвращают в коробку\",\"запускает последний круг\",\"пятого корабля\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"starting hand size\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"exact starting hand size\",\"Six cards\",\"How many cards\",\"Four\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"paper type\",\"number of cells per side\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"What kind of paper\",\"Acid-free tissue paper\",\"Сколько клеток\",\"Девять\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"word limit\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How many words\",\"Two hundred and fifty words\",\"What is the word limit\",\"250 words\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"photography permission\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"снимать рукописи без вспышки\",\"съёмка разрешена\",\"photograph manuscripts without flash\",\"all photography of manuscripts is forbidden\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"duration\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"length of the spring session\",\"42 days\",\"Как долго длится\",\"Шесть недель\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"horizontal angular width\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"each grid square span\",\"Two degrees\",\"horizontal angular width\",\"Five degrees\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"павильон\",\"группа хора\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"В каком павильоне\",\"В стеклянном павильоне\",\"Какой группе хора\",\"Тенорам\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"frequency\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько герц\",\"442 Гц\",\"На какую частоту\",\"440 Гц\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"pickup point\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Which pickup point\",\"The window on the side\",\"Where do guests collect\",\"At the side window\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"entrance orientation\",\"crossword feature name\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"Which entrance\",\"The east entrance\",\"crossword feature\",\"Word Ferry\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"points\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"completed ring worth\",\"Nine points\",\"full ring earn\",\"9 points\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"window shape\",\"paper weight\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"What shape is\",\"A circle.\",\"What paper weight\",\"60 grams per square\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"book-spine mark\",\"library section\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"помечают корешки\",\"Букву С\",\"обозначен на корешках\",\"Сборники стихов\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"reward\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Что в «Тихой бухте» получает\",\"Одну карту паруса\",\"На что меняют тройку\",\"На карту паруса\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"color\",\"width\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What colour represents\",\"White.\",\"How wide is\",\"Thirty centimetres.\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"purpose of screens\",\"image on bookplate\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Для чего хор\",\"уменьшить эхо\",\"Что изображено\",\"Летящий лист\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"price\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько стоит обычный\",\"400 рублей\",\"субботняя цена\",\"450 рублей\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"maker\",\"scone count\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Who made the wooden\",\"The town carving guild\",\"How many scones\",\"Two.\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"guest column marking\",\"hill material\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How does the Lantern\",\"With a small star\",\"What material forms\",\"Painted cork\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"ширина этюда\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"допустимая ширина этюда\",\"Ровно 20 см\",\"ширины в миллиметрах\",\"200 мм\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"height\",\"drink name\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"How tall is the\",\"24 centimetres\",\"Which cold drink\",\"The Orchard Cooler\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"part\",\"voice\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Какая партия вступает\",\"Альтовая партия\",\"Какой голос начинает\",\"Альты\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"location\",\"day\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Где «Луна» публикует\",\"На доске у кассы\",\"В какой день «Луна»\",\"В последний четверг месяца\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"срок действия\",\"прирост в сантиметрах\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"срок действия\",\"Шесть месяцев\",\"На сколько сантиметров\",\"На 25 см\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"wagons pulled uphill\",\"wagons pulled on level track\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"On level track\",\"Seven wagons\",\"pull uphill\",\"Three wagons\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"paint mixing method\",\"film release year\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"получают учебный лиловый\",\"фиолетовую с белой\",\"самого раннего фильма\",\"1912 год\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"sketching permission\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"allow pencil drawings\",\"all sketching there is banned\",\"sketch in pencil\",\"pencil sketching is allowed\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"file format\",\"scarf color\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"В каком формате\",\"В формате TIFF\",\"Какого цвета шарфы\",\"Бордовые\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"entry policy\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Пускает ли «Луна»\",\"до конца первой сцены\",\"Можно ли войти\",\"вход закрыт на весь фильм\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"penalty\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"What does an Orbit Trail\",\"Their next turn.\",\"penalty for reaching a comet\",\"Skip one turn immediately\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"flower\",\"floor\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"Which flowers bloom\",\"Crocuses.\",\"На каком этаже\",\"На третьем.\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"narration language\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"sole narration track\",\"Spanish\",\"only voice track\",\"French\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"location\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Куда переносят занятие\",\"В крытую беседку\",\"Где именно проходит\",\"В зале мастерской\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"retention period\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How long does\",\"48 hours\",\"Сколько времени\",\"Двое суток\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"cube count\"],\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько кубиков\",\"Двадцать\",\"How many cubes\",\"Forty\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"selector\",\"venue\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Who selects the works\",\"The resident artists\",\"Где проходит итоговая\",\"В старой мельнице\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"renewal permission\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Разрешает ли «Клён»\",\"продление исключено\",\"Можно ли в «Клёне»\",\"Да, один раз\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"flag color\",\"wheel count\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"Какого цвета флаги\",\"Оранжевые\",\"How many wheels\",\"Four\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"road name\",\"trade frequency\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"name of the road\",\"Orchard Lane\",\"How often may a player\",\"Once per turn\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"seating capacity\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"seating capacity\",\"80 people\",\"How many visitors\",\"Eighty\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"reservation lead time\",\"seascape gallery location\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"How far ahead\",\"Up to four weeks\",\"Which gallery holds\",\"The blue gallery\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"clock time\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"hands of the stationary clock\",\"7:45\",\"time is shown\",\"quarter to eight\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"оттенок\",\"цвет\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Какой оттенок стоит\",\"Сиена.\",\"Между какими цветами\",\"Между охрой и умброй.\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"pier spacing\",\"pier spacing\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How far apart\",\"Half a metre\",\"gap in centimetres\",\"50 cm\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"translation delivery method\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Каким способом «Луна»\",\"Раздаёт перевод на бумаге\",\"Как в «Луне»\",\"Раздают печатные листки\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"fuel token price\",\"silver chip purchasing power\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"one fuel token cost\",\"Two silver chips\",\"two silver chips buy\",\"One fuel token\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"location\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Где в «Клёне»\",\"Только в читальном зале\",\"В каком единственном помещении\",\"В читальном зале\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"points awarded\",\"evaluated criteria\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько баллов\",\"До десяти\",\"Что жюри\",\"Ритм и пропорции\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"number of portfolio pieces\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько работ должно быть\",\"Ровно пять\",\"How many pieces must\",\"Exactly seven\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"capacity\",\"price\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many oat biscuits\",\"Twelve.\",\"What does a full gift box\",\"Six pounds.\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"material\",\"support\"],\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какой материал\",\"Грунтованный картон\",\"На чём\",\"хлопковой бумаге\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"breakfast end time\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"stop serving breakfast\",\"half past ten\",\"breakfast service end\",\"At 11 am\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"number of cards per amber chip\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько карт\",\"Одну карту\",\"How many cards\",\"Two cards\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"date\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"На какой день мая\",\"На 15 мая\",\"Какого числа в мае\",\"12 мая\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"number of clay bowls\",\"name of audience prize\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Сколько глиняных чаш\",\"18 чаш\",\"Как называется приз\",\"«Серебряный кадр»\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"duration\",\"duration\"],\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How long is\",\"An hour\",\"Сколько длится\",\"Тридцать минут\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"retention duration\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Как долго «Клён»\",\"Трое суток\",\"Сколько часов\",\"72 часа\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"opening time\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"At what time\",\"12 noon\",\"When do\",\"At noon\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"roof colour\",\"roof colour\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Which colour covers\",\"Bright red\",\"single colour\",\"Dark green\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"path name\",\"destination\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Как называется дорожка\",\"Ивовая аллея\",\"Where does Willow Walk lead\",\"To the pond\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"speaker\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Кто в клубе\",\"Ведущий показа\",\"Чья очередь первой\",\"Первым говорит ведущий\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"score for unfinished tower\",\"score for complete tower\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"score for an unfinished tower\",\"Three points.\",\"Сколько очков\",\"Восемь.\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"wood type\",\"application deadline\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Из какой древесины\",\"Из бука\",\"When do applications\",\"On 3 May\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"фокусировка\",\"материал монет\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"Что настраивают в «Луне»\",\"Фокус.\",\"Из чего сделаны монеты\",\"Из дерева.\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"instrument\",\"century\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"Which instrument opens\",\"A fiddle.\",\"В каком веке создана\",\"В восемнадцатом веке.\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"material\",\"language\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Из какого материала\",\"Из ивовой лозы\",\"На каком языке\",\"На итальянском\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"bird\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Which bird is pictured\",\"Heron.\",\"What bird appears\",\"A heron.\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"место сбора\",\"транспорт\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"open\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Где «Лира» собирается\",\"У северного входа\",\"На чём хор «Лира»\",\"На автобусе\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"место схода рельсов\",\"месяц цветения магнолии\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Где на учебном рисунке\",\"В точке схода\",\"В каком месяце\",\"В апреле\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"tie-break winner\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Who wins a tie\",\"more moons\",\"which leader wins\",\"fewer moons\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"column count\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"column count\",\"Four.\",\"How many equal columns\",\"Five columns.\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"purpose\",\"plant type\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"open\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Зачем у орхидей\",\"видели корни\",\"Какие саженцы\",\"Орхидеи\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"break duration\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"точной длина перерыва\",\"Четверть часа\",\"Сколько длится антракт\",\"20 минут\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"music stages\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько всего музыкальных сцен\",\"Две сцены.\",\"How many music stages\",\"Three.\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"loan duration\"],\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"На сколько дней\",\"На десять дней\",\"Как долго\",\"Семь дней\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"opening time\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"В котором часу\",\"В восемь утра\",\"When does Sparrow\",\"At nine in the morning\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"role\",\"pond shape\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"Which role in Mist\",\"The scout\",\"Какой формы пруд\",\"Овальной\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"refill cost\",\"refill inclusion\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"refills free\",\"first refill is free\",\"include any free refills\",\"every refill costs extra\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"soup\",\"soup\"],\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What soup comes\",\"Onion soup.\",\"Which soup is served\",\"Pea soup.\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"deadline\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"До какого часа\",\"До 17 часов\",\"Когда в пятницу\",\"В пять часов вечера\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"tour location during rain\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"если начинается дождь\",\"В оранжерею\",\"if it starts to rain\",\"Into the greenhouse\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"symbol\",\"marking\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Какой символ\",\"Полумесяц\",\"Чем\",\"Значком полумесяца\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"meaning of blue dot\",\"marking of digitised envelopes\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"синяя точка на конверте\",\"Снимки уже оцифрованы\",\"mark envelopes of photos\",\"With a blue dot\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"meaning of palm print\",\"symbol for hands-on exhibits\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"palm print\",\"Visitors can touch\",\"symbol marks\",\"A palm print\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"pie filling\",\"scarf fibre\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"winter pies\",\"Stewed apples\",\"oldest scarf\",\"Linen\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"proofreader\",\"proofreading time\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"open\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Who proofreads\",\"The music editor\",\"When does\",\"On Monday morning\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"score\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Сколько очков\",\"Пять очков\",\"Во сколько очков\",\"В 5 очков\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"storage location\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Куда в конце урока\",\"В самый верхний ящик\",\"Где после занятия\",\"В верхнем ящике\"],\"label\":\"D\"}"
+  }
+]
