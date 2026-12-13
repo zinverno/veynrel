@@ -1,0 +1,602 @@
+[
+  {
+    "id": "0494c8bceb7c75e2",
+    "content": "{\"targets\":[\"number of contestants per team\",\"number of people per team\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What is the required number of contestants per team in the Echo Radio Quiz final?\",\"Four players.\",\"Сколько человек по правилам радиоигры Echo составляют одну команду в финале?\",\"Три человека.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "758f18ca7de32c7e",
+    "content": "{\"targets\":[\"duration in seconds per question\",\"duration per class\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько секунд получает команда на ответ на каждый вопрос в финале радиоигры Echo?\",\"45 секунд.\",\"How long is each class on Dune Pottery Club’s spring course?\",\"90 minutes.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "7f8c8ac30483af7a",
+    "content": "{\"targets\":[\"time limit per answer\",\"duration of each class\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какой лимит времени дан команде на каждый ответ в финале радиоигры Echo?\",\"Тридцать секунд.\",\"Сколько длится каждое занятие весеннего курса керамики в клубе Dune?\",\"Полтора часа.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "cef43b4ecbb8d413",
+    "content": "{\"targets\":[\"class duration\",\"team size\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How long is each class on Dune Pottery Club’s spring course?\",\"90 minutes.\",\"How many players must each team have in the Echo Radio Quiz final?\",\"Exactly three.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "2d2515598cdf670e",
+    "content": "{\"targets\":[\"duration of a single spring course session\",\"minutes per lesson of the spring course\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What is the duration of a single spring course session at Dune Pottery Club?\",\"An hour and a half.\",\"Сколько минут отводится на один урок весеннего курса клуба керамики Dune?\",\"60 минут.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "8db148b788ec30b0",
+    "content": "{\"targets\":[\"time limit per question in the final\",\"time limit per question in the final\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько секунд получает команда на ответ на каждый вопрос в финале радиоигры Echo?\",\"45 секунд.\",\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "d0f0d38198e555d4",
+    "content": "{\"targets\":[\"duration in seconds per question\",\"duration of each class\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько секунд получает команда на ответ на каждый вопрос в финале радиоигры Echo?\",\"45 секунд.\",\"Сколько длится каждое занятие весеннего курса керамики в клубе Dune?\",\"Полтора часа.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "725b0227294051e0",
+    "content": "{\"targets\":[\"time limit per answer in Echo radio game final\",\"length of each class on Dune Pottery Club spring course\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какой лимит времени дан команде на каждый ответ в финале радиоигры Echo?\",\"Тридцать секунд.\",\"How long is each class on Dune Pottery Club’s spring course?\",\"90 minutes.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "ecddf549310d51ed",
+    "content": "{\"targets\":[\"lesson duration in minutes\",\"time per question\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько минут отводится на один урок весеннего курса клуба керамики Dune?\",\"60 минут.\",\"How much time does a team get to answer each question in the Echo Radio Quiz final?\",\"Half a minute.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "6e204faa8b77c31b",
+    "content": "{\"targets\":[\"number of players per team\",\"number of people per team\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How many players must each team have in the Echo Radio Quiz final?\",\"Exactly three.\",\"Сколько человек по правилам радиоигры Echo составляют одну команду в финале?\",\"Три человека.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "54216a2a7aee8d5b",
+    "content": "{\"targets\":[\"number of classes\",\"number of lessons\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How many classes make up the Dune Pottery Club spring course?\",\"Eight classes.\",\"Из скольких уроков состоит весенний курс клуба керамики Dune?\",\"Из 8 уроков.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "911be537ec632eea",
+    "content": "{\"targets\":[\"number of classes\",\"number of players per team\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many classes make up the Dune Pottery Club spring course?\",\"Eight classes.\",\"How many players must each team have in the Echo Radio Quiz final?\",\"Exactly three.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "8b646e3ed1fdd808",
+    "content": "{\"targets\":[\"number of contestants per team\",\"number of players per team\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What is the required number of contestants per team in the Echo Radio Quiz final?\",\"Four players.\",\"How many players must each team have in the Echo Radio Quiz final?\",\"Exactly three.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "cacfeca6a1865816",
+    "content": "{\"targets\":[\"number of players per team in the Echo radio game final\",\"duration of each class on Dune Pottery Club's spring course\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\",\"How long is each class on Dune Pottery Club’s spring course?\",\"90 minutes.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "bee2e4b804e37a9e",
+    "content": "{\"targets\":[\"class duration\",\"number of lessons\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How long is each class on Dune Pottery Club’s spring course?\",\"90 minutes.\",\"Из скольких уроков состоит весенний курс клуба керамики Dune?\",\"Из 8 уроков.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "e555e5aa55ff43c3",
+    "content": "{\"targets\":[\"number of players per team in the Echo radio game final\",\"number of people per team in the Echo radio game final\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\",\"Сколько человек по правилам радиоигры Echo составляют одну команду в финале?\",\"Три человека.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "9822e2ed9c44c51c",
+    "content": "{\"targets\":[\"time limit per answer\",\"time limit per answer\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Какой лимит времени дан команде на каждый ответ в финале радиоигры Echo?\",\"Тридцать секунд.\",\"How much time does a team get to answer each question in the Echo Radio Quiz final?\",\"Half a minute.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "5e9f629873e20e04",
+    "content": "{\"targets\":[\"duration of each class\",\"number of players per team\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько длится каждое занятие весеннего курса керамики в клубе Dune?\",\"Полтора часа.\",\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "614ac4fdbb488f15",
+    "content": "{\"targets\":[\"number of players per team\",\"lesson duration in minutes\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many players must each team have in the Echo Radio Quiz final?\",\"Exactly three.\",\"Сколько минут отводится на один урок весеннего курса клуба керамики Dune?\",\"60 минут.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "0a958eeb5fc56541",
+    "content": "{\"targets\":[\"number of sessions\",\"minutes per lesson\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the total number of sessions in the spring course at Dune Pottery Club?\",\"Ten sessions.\",\"Сколько минут отводится на один урок весеннего курса клуба керамики Dune?\",\"60 минут.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "8b59929babd9da0c",
+    "content": "{\"targets\":[\"time limit per answer in the Echo radio game final\",\"number of people per team in the Echo radio game final\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какой лимит времени дан команде на каждый ответ в финале радиоигры Echo?\",\"Тридцать секунд.\",\"Сколько человек по правилам радиоигры Echo составляют одну команду в финале?\",\"Три человека.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "11fa081e136e3ab5",
+    "content": "{\"targets\":[\"time limit per question\",\"number of sessions\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How much time does a team get to answer each question in the Echo Radio Quiz final?\",\"Half a minute.\",\"What is the total number of sessions in the spring course at Dune Pottery Club?\",\"Ten sessions.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "5b9022d37a89d7b9",
+    "content": "{\"targets\":[\"number of lessons\",\"number of players per team\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Из скольких уроков состоит весенний курс клуба керамики Dune?\",\"Из 8 уроков.\",\"How many players must each team have in the Echo Radio Quiz final?\",\"Exactly three.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "b61aaac48d9b99ef",
+    "content": "{\"targets\":[\"number of sessions in the spring pottery course\",\"number of players per team in the Echo radio game final\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько занятий входит в весенний курс керамики клуба Dune?\",\"Восемь занятий.\",\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "c0a64dd176a36d5d",
+    "content": "{\"targets\":[\"time limit per answer in Echo radio game final\",\"duration of a single spring course session at Dune Pottery Club\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какой лимит времени дан команде на каждый ответ в финале радиоигры Echo?\",\"Тридцать секунд.\",\"What is the duration of a single spring course session at Dune Pottery Club?\",\"An hour and a half.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "9ed6a1eae9033dca",
+    "content": "{\"targets\":[\"number of classes\",\"lesson duration in minutes\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many classes make up the Dune Pottery Club spring course?\",\"Eight classes.\",\"Сколько минут отводится на один урок весеннего курса клуба керамики Dune?\",\"60 минут.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "aaaa54c15c086ca8",
+    "content": "{\"targets\":[\"duration of a single spring course session\",\"number of players per team\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the duration of a single spring course session at Dune Pottery Club?\",\"An hour and a half.\",\"How many players must each team have in the Echo Radio Quiz final?\",\"Exactly three.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "adf625f1bc8c1933",
+    "content": "{\"targets\":[\"team size in Echo radio game final\",\"duration of each spring pottery class at Dune club\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько человек по правилам радиоигры Echo составляют одну команду в финале?\",\"Три человека.\",\"Сколько длится каждое занятие весеннего курса керамики в клубе Dune?\",\"Полтора часа.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "224eb4d943ce8ede",
+    "content": "{\"targets\":[\"number of lessons\",\"number of sessions\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Из скольких уроков состоит весенний курс клуба керамики Dune?\",\"Из 8 уроков.\",\"What is the total number of sessions in the spring course at Dune Pottery Club?\",\"Ten sessions.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "e11f4525a7d4016f",
+    "content": "{\"targets\":[\"duration in minutes of one class\",\"duration of each class\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько минут отводится на один урок весеннего курса клуба керамики Dune?\",\"60 минут.\",\"How long is each class on Dune Pottery Club’s spring course?\",\"90 minutes.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "bfcdb34c670dac1e",
+    "content": "{\"targets\":[\"time limit per question for a team in the Echo Radio Quiz final\",\"duration of each class on Dune Pottery Club's spring course\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\",\"How long is each class on Dune Pottery Club’s spring course?\",\"90 minutes.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "e091aa6edbf3689f",
+    "content": "{\"targets\":[\"number of players per team\",\"number of players per team\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\",\"How many players must each team have in the Echo Radio Quiz final?\",\"Exactly three.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "33fd1b749098b094",
+    "content": "{\"targets\":[\"lesson duration in minutes\",\"number of contestants per team\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько минут отводится на один урок весеннего курса клуба керамики Dune?\",\"60 минут.\",\"What is the required number of contestants per team in the Echo Radio Quiz final?\",\"Four players.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "6d295e65d0f2a21a",
+    "content": "{\"targets\":[\"number of sessions\",\"class duration\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the total number of sessions in the spring course at Dune Pottery Club?\",\"Ten sessions.\",\"How long is each class on Dune Pottery Club’s spring course?\",\"90 minutes.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "617dca6c51cb1ee7",
+    "content": "{\"targets\":[\"time limit per question for a team in the final\",\"total number of sessions in the spring course\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\",\"What is the total number of sessions in the spring course at Dune Pottery Club?\",\"Ten sessions.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "6f2e4ba8d4808417",
+    "content": "{\"targets\":[\"number of sessions\",\"time limit per answer\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the total number of sessions in the spring course at Dune Pottery Club?\",\"Ten sessions.\",\"Какой лимит времени дан команде на каждый ответ в финале радиоигры Echo?\",\"Тридцать секунд.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "7be84735d704fb1c",
+    "content": "{\"targets\":[\"time limit per question\",\"number of players per team\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\",\"How many players must each team have in the Echo Radio Quiz final?\",\"Exactly three.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "87ccd896026b82a3",
+    "content": "{\"targets\":[\"number of sessions\",\"number of sessions\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What is the total number of sessions in the spring course at Dune Pottery Club?\",\"Ten sessions.\",\"Сколько занятий входит в весенний курс керамики клуба Dune?\",\"Восемь занятий.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "7076ef571825be6f",
+    "content": "{\"targets\":[\"team size in Echo radio game final\",\"duration of a single spring course session at Dune Pottery Club\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Сколько человек по правилам радиоигры Echo составляют одну команду в финале?\",\"Три человека.\",\"What is the duration of a single spring course session at Dune Pottery Club?\",\"An hour and a half.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "27107041beff89b1",
+    "content": "{\"targets\":[\"duration of each class\",\"number of classes\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How long is each class on Dune Pottery Club’s spring course?\",\"90 minutes.\",\"How many classes make up the Dune Pottery Club spring course?\",\"Eight classes.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "8287a42cc46066fb",
+    "content": "{\"targets\":[\"time per question in Echo Radio Quiz final\",\"duration of each spring pottery course session at Dune club\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How much time does a team get to answer each question in the Echo Radio Quiz final?\",\"Half a minute.\",\"Сколько длится каждое занятие весеннего курса керамики в клубе Dune?\",\"Полтора часа.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "27b0a9818eecd535",
+    "content": "{\"targets\":[\"team size in Echo radio game final\",\"number of lessons in Dune ceramics club spring course\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько человек по правилам радиоигры Echo составляют одну команду в финале?\",\"Три человека.\",\"Из скольких уроков состоит весенний курс клуба керамики Dune?\",\"Из 8 уроков.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "f84f26c8b3f270dc",
+    "content": "{\"targets\":[\"duration of each class\",\"number of lessons\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько длится каждое занятие весеннего курса керамики в клубе Dune?\",\"Полтора часа.\",\"Из скольких уроков состоит весенний курс клуба керамики Dune?\",\"Из 8 уроков.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "9da332b5e0b07489",
+    "content": "{\"targets\":[\"duration in seconds per question\",\"number of classes\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько секунд получает команда на ответ на каждый вопрос в финале радиоигры Echo?\",\"45 секунд.\",\"How many classes make up the Dune Pottery Club spring course?\",\"Eight classes.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "86859b449efcb67a",
+    "content": "{\"targets\":[\"number of contestants per team\",\"number of classes\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the required number of contestants per team in the Echo Radio Quiz final?\",\"Four players.\",\"How many classes make up the Dune Pottery Club spring course?\",\"Eight classes.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "8ead15216154b680",
+    "content": "{\"targets\":[\"class duration\",\"team size\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How long is each class on Dune Pottery Club’s spring course?\",\"90 minutes.\",\"Сколько человек по правилам радиоигры Echo составляют одну команду в финале?\",\"Три человека.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "9bfa41faff09cc3d",
+    "content": "{\"targets\":[\"number of sessions in the spring pottery course\",\"time limit per question for a team in the final\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько занятий входит в весенний курс керамики клуба Dune?\",\"Восемь занятий.\",\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "f89d639a9a8abe73",
+    "content": "{\"targets\":[\"number of contestants per team\",\"duration of each class\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the required number of contestants per team in the Echo Radio Quiz final?\",\"Four players.\",\"How long is each class on Dune Pottery Club’s spring course?\",\"90 minutes.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "ea1d4f8c3cdb0e8e",
+    "content": "{\"targets\":[\"number of players per team in the Echo radio game final\",\"number of lessons in the Dune ceramics club spring course\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\",\"Из скольких уроков состоит весенний курс клуба керамики Dune?\",\"Из 8 уроков.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "c8fd5b5237446d1a",
+    "content": "{\"targets\":[\"team size in the Echo radio game final\",\"time limit per answer in the Echo radio game final\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\",\"Какой лимит времени дан команде на каждый ответ в финале радиоигры Echo?\",\"Тридцать секунд.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "dc5aced73e4e75c4",
+    "content": "{\"targets\":[\"number of classes in the Dune Pottery Club spring course\",\"time limit per question for a team in the Echo Radio Quiz final\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many classes make up the Dune Pottery Club spring course?\",\"Eight classes.\",\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "d39bdedd3c2ea8c9",
+    "content": "{\"targets\":[\"time limit per answer in the Echo radio game final\",\"number of sessions in the Dune club spring ceramics course\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какой лимит времени дан команде на каждый ответ в финале радиоигры Echo?\",\"Тридцать секунд.\",\"Сколько занятий входит в весенний курс керамики клуба Dune?\",\"Восемь занятий.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "9e614124c6af81e7",
+    "content": "{\"targets\":[\"class duration\",\"class duration\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How long is each class on Dune Pottery Club’s spring course?\",\"90 minutes.\",\"Сколько длится каждое занятие весеннего курса керамики в клубе Dune?\",\"Полтора часа.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "5f07c8c95805c891",
+    "content": "{\"targets\":[\"number of lessons\",\"number of seconds\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Из скольких уроков состоит весенний курс клуба керамики Dune?\",\"Из 8 уроков.\",\"Сколько секунд получает команда на ответ на каждый вопрос в финале радиоигры Echo?\",\"45 секунд.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "27c6e6eace7fee74",
+    "content": "{\"targets\":[\"number of classes in the Dune Pottery Club spring course\",\"time limit per answer in the Echo radio game final\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many classes make up the Dune Pottery Club spring course?\",\"Eight classes.\",\"Какой лимит времени дан команде на каждый ответ в финале радиоигры Echo?\",\"Тридцать секунд.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "aaaecff0690271af",
+    "content": "{\"targets\":[\"number of players per team\",\"number of seconds per answer\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many players must each team have in the Echo Radio Quiz final?\",\"Exactly three.\",\"Сколько секунд получает команда на ответ на каждый вопрос в финале радиоигры Echo?\",\"45 секунд.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "0106809a49af91f6",
+    "content": "{\"targets\":[\"number of contestants per team\",\"seconds per answer\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the required number of contestants per team in the Echo Radio Quiz final?\",\"Four players.\",\"Сколько секунд получает команда на ответ на каждый вопрос в финале радиоигры Echo?\",\"45 секунд.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "d01cacc4cd1c7078",
+    "content": "{\"targets\":[\"team size in the Echo radio game final\",\"time limit per question for a team in the Echo Radio Quiz final\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько человек по правилам радиоигры Echo составляют одну команду в финале?\",\"Три человека.\",\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "3c957fa09786937c",
+    "content": "{\"targets\":[\"number of lessons in the spring course\",\"time to answer each question\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Из скольких уроков состоит весенний курс клуба керамики Dune?\",\"Из 8 уроков.\",\"How much time does a team get to answer each question in the Echo Radio Quiz final?\",\"Half a minute.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "bf0398651fea31f5",
+    "content": "{\"targets\":[\"number of classes\",\"number of classes\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How many classes make up the Dune Pottery Club spring course?\",\"Eight classes.\",\"Сколько занятий входит в весенний курс керамики клуба Dune?\",\"Восемь занятий.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "b8ee5a81f798fda7",
+    "content": "{\"targets\":[\"duration of a class\",\"duration of a session\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How long is each class on Dune Pottery Club’s spring course?\",\"90 minutes.\",\"What is the duration of a single spring course session at Dune Pottery Club?\",\"An hour and a half.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "de21baab3aa491e8",
+    "content": "{\"targets\":[\"duration in seconds per question\",\"number of people per team\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько секунд получает команда на ответ на каждый вопрос в финале радиоигры Echo?\",\"45 секунд.\",\"Сколько человек по правилам радиоигры Echo составляют одну команду в финале?\",\"Три человека.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "957e62ca024d07ee",
+    "content": "{\"targets\":[\"number of contestants per team\",\"time limit per question\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the required number of contestants per team in the Echo Radio Quiz final?\",\"Four players.\",\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "745a5295b912dafb",
+    "content": "{\"targets\":[\"duration in seconds per question in Echo radio game final\",\"number of sessions in spring course at Dune Pottery Club\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько секунд получает команда на ответ на каждый вопрос в финале радиоигры Echo?\",\"45 секунд.\",\"What is the total number of sessions in the spring course at Dune Pottery Club?\",\"Ten sessions.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "480e5e9264d9262a",
+    "content": "{\"targets\":[\"duration of each class\",\"duration of one lesson in minutes\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько длится каждое занятие весеннего курса керамики в клубе Dune?\",\"Полтора часа.\",\"Сколько минут отводится на один урок весеннего курса клуба керамики Dune?\",\"60 минут.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "0756119995dc8efb",
+    "content": "{\"targets\":[\"number of classes\",\"number of sessions\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"How many classes make up the Dune Pottery Club spring course?\",\"Eight classes.\",\"What is the total number of sessions in the spring course at Dune Pottery Club?\",\"Ten sessions.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "ec12fc12fd31e88c",
+    "content": "{\"targets\":[\"time limit per question\",\"class duration\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How much time does a team get to answer each question in the Echo Radio Quiz final?\",\"Half a minute.\",\"How long is each class on Dune Pottery Club’s spring course?\",\"90 minutes.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "e4a1a55e6f807991",
+    "content": "{\"targets\":[\"duration of a single spring course session\",\"time to answer each question\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the duration of a single spring course session at Dune Pottery Club?\",\"An hour and a half.\",\"How much time does a team get to answer each question in the Echo Radio Quiz final?\",\"Half a minute.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "a10848316f3bf4e2",
+    "content": "{\"targets\":[\"number of sessions in the spring ceramics course\",\"time allowed to answer each question\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько занятий входит в весенний курс керамики клуба Dune?\",\"Восемь занятий.\",\"How much time does a team get to answer each question in the Echo Radio Quiz final?\",\"Half a minute.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "ea388aae646b7680",
+    "content": "{\"targets\":[\"duration of each class\",\"number of players per team\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько длится каждое занятие весеннего курса керамики в клубе Dune?\",\"Полтора часа.\",\"How many players must each team have in the Echo Radio Quiz final?\",\"Exactly three.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "1e2e483252d1ec6f",
+    "content": "{\"targets\":[\"time limit per answer in the Echo radio game final\",\"number of lessons in the Dune ceramics club spring course\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какой лимит времени дан команде на каждый ответ в финале радиоигры Echo?\",\"Тридцать секунд.\",\"Из скольких уроков состоит весенний курс клуба керамики Dune?\",\"Из 8 уроков.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "3741ccc5c92eda64",
+    "content": "{\"targets\":[\"number of lessons in the spring course\",\"duration of a single session\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Из скольких уроков состоит весенний курс клуба керамики Dune?\",\"Из 8 уроков.\",\"What is the duration of a single spring course session at Dune Pottery Club?\",\"An hour and a half.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "8d305de0dcfa4d30",
+    "content": "{\"targets\":[\"time limit per question for a team in the final\",\"minutes allotted per lesson of the spring ceramics club course\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\",\"Сколько минут отводится на один урок весеннего курса клуба керамики Dune?\",\"60 минут.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "d63aada6f2d35abf",
+    "content": "{\"targets\":[\"number of lessons in the spring ceramics course\",\"time limit per question for a team in the final\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Из скольких уроков состоит весенний курс клуба керамики Dune?\",\"Из 8 уроков.\",\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "ddcf2c6ef0896506",
+    "content": "{\"targets\":[\"time limit per question\",\"time limit per question\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"How much time does a team get to answer each question in the Echo Radio Quiz final?\",\"Half a minute.\",\"Сколько секунд получает команда на ответ на каждый вопрос в финале радиоигры Echo?\",\"45 секунд.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "863aea221f621a12",
+    "content": "{\"targets\":[\"duration of a single spring course session\",\"number of players per team in the Echo radio game final\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the duration of a single spring course session at Dune Pottery Club?\",\"An hour and a half.\",\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "0284c99ea6bf82a5",
+    "content": "{\"targets\":[\"team size\",\"time limit per answer\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many players must each team have in the Echo Radio Quiz final?\",\"Exactly three.\",\"Какой лимит времени дан команде на каждый ответ в финале радиоигры Echo?\",\"Тридцать секунд.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "906ecf89b744837b",
+    "content": "{\"targets\":[\"duration of a single spring course session\",\"time limit per question for a team in the final\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the duration of a single spring course session at Dune Pottery Club?\",\"An hour and a half.\",\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "671caa2381a511d7",
+    "content": "{\"targets\":[\"number of lessons\",\"minutes per lesson\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Из скольких уроков состоит весенний курс клуба керамики Dune?\",\"Из 8 уроков.\",\"Сколько минут отводится на один урок весеннего курса клуба керамики Dune?\",\"60 минут.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "0c24cfe34c14652e",
+    "content": "{\"targets\":[\"time limit per question\",\"number of contestants per team\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How much time does a team get to answer each question in the Echo Radio Quiz final?\",\"Half a minute.\",\"What is the required number of contestants per team in the Echo Radio Quiz final?\",\"Four players.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "12bbe3c1107ff860",
+    "content": "{\"targets\":[\"lesson duration in minutes\",\"number of sessions in the course\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько минут отводится на один урок весеннего курса клуба керамики Dune?\",\"60 минут.\",\"Сколько занятий входит в весенний курс керамики клуба Dune?\",\"Восемь занятий.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "53e2b40186704844",
+    "content": "{\"targets\":[\"time limit per question\",\"number of players per team\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How much time does a team get to answer each question in the Echo Radio Quiz final?\",\"Half a minute.\",\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "43f9091624e22d37",
+    "content": "{\"targets\":[\"number of classes in the Dune Pottery Club spring course\",\"number of people per team in the Echo radio game final\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many classes make up the Dune Pottery Club spring course?\",\"Eight classes.\",\"Сколько человек по правилам радиоигры Echo составляют одну команду в финале?\",\"Три человека.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "675feb371f0d40df",
+    "content": "{\"targets\":[\"duration in seconds per question in the Echo radio game final\",\"time limit per answer in the Echo radio game final\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько секунд получает команда на ответ на каждый вопрос в финале радиоигры Echo?\",\"45 секунд.\",\"Какой лимит времени дан команде на каждый ответ в финале радиоигры Echo?\",\"Тридцать секунд.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "ee4d2cfc7ca8e18e",
+    "content": "{\"targets\":[\"time limit per answer\",\"number of contestants per team\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какой лимит времени дан команде на каждый ответ в финале радиоигры Echo?\",\"Тридцать секунд.\",\"What is the required number of contestants per team in the Echo Radio Quiz final?\",\"Four players.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "79bc541006de58dc",
+    "content": "{\"targets\":[\"number of sessions\",\"number of players per team\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the total number of sessions in the spring course at Dune Pottery Club?\",\"Ten sessions.\",\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "512ce87cd409c1db",
+    "content": "{\"targets\":[\"team size in the Echo radio game final\",\"time to answer each question in the Echo Radio Quiz final\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько человек по правилам радиоигры Echo составляют одну команду в финале?\",\"Три человека.\",\"How much time does a team get to answer each question in the Echo Radio Quiz final?\",\"Half a minute.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "7828177acd49894c",
+    "content": "{\"targets\":[\"number of classes\",\"number of players per team\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many classes make up the Dune Pottery Club spring course?\",\"Eight classes.\",\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "15c18e1561862390",
+    "content": "{\"targets\":[\"time limit per answer\",\"time limit per question\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Какой лимит времени дан команде на каждый ответ в финале радиоигры Echo?\",\"Тридцать секунд.\",\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "ebcaddcb97876afe",
+    "content": "{\"targets\":[\"number of players per team\",\"number of seconds per answer\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\",\"Сколько секунд получает команда на ответ на каждый вопрос в финале радиоигры Echo?\",\"45 секунд.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "4b7a898fb02d1b41",
+    "content": "{\"targets\":[\"number of sessions\",\"number of people per team\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the total number of sessions in the spring course at Dune Pottery Club?\",\"Ten sessions.\",\"Сколько человек по правилам радиоигры Echo составляют одну команду в финале?\",\"Три человека.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "913a5bd538d53423",
+    "content": "{\"targets\":[\"seconds per question in the Echo radio game final\",\"minutes per lesson in the Dune ceramics club spring course\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько секунд получает команда на ответ на каждый вопрос в финале радиоигры Echo?\",\"45 секунд.\",\"Сколько минут отводится на один урок весеннего курса клуба керамики Dune?\",\"60 минут.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "05f8b835b41aa612",
+    "content": "{\"targets\":[\"duration of one spring course session\",\"duration of a single spring course session\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Сколько длится каждое занятие весеннего курса керамики в клубе Dune?\",\"Полтора часа.\",\"What is the duration of a single spring course session at Dune Pottery Club?\",\"An hour and a half.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "6b1360706df26e36",
+    "content": "{\"targets\":[\"time limit per question\",\"number of players per team\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\",\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "29371a91731552b4",
+    "content": "{\"targets\":[\"duration in minutes of one lesson\",\"number of players per team\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько минут отводится на один урок весеннего курса клуба керамики Dune?\",\"60 минут.\",\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "38c49389dee3cd52",
+    "content": "{\"targets\":[\"number of classes\",\"duration of a session\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many classes make up the Dune Pottery Club spring course?\",\"Eight classes.\",\"What is the duration of a single spring course session at Dune Pottery Club?\",\"An hour and a half.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "63f65197624168c8",
+    "content": "{\"targets\":[\"number of contestants per team\",\"number of lessons in the spring course\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the required number of contestants per team in the Echo Radio Quiz final?\",\"Four players.\",\"Из скольких уроков состоит весенний курс клуба керамики Dune?\",\"Из 8 уроков.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "102095856208eb12",
+    "content": "{\"targets\":[\"duration of a single session\",\"number of sessions in the course\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the duration of a single spring course session at Dune Pottery Club?\",\"An hour and a half.\",\"Сколько занятий входит в весенний курс керамики клуба Dune?\",\"Восемь занятий.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "131e275c704e2f26",
+    "content": "{\"targets\":[\"number of classes in the Dune Pottery Club spring course\",\"time allowed per question in the Echo Radio Quiz final\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many classes make up the Dune Pottery Club spring course?\",\"Eight classes.\",\"How much time does a team get to answer each question in the Echo Radio Quiz final?\",\"Half a minute.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "f3cd0cfc2406b59a",
+    "content": "{\"targets\":[\"number of contestants per team\",\"duration of each class\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the required number of contestants per team in the Echo Radio Quiz final?\",\"Four players.\",\"Сколько длится каждое занятие весеннего курса керамики в клубе Dune?\",\"Полтора часа.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "a083c35339f44011",
+    "content": "{\"targets\":[\"lesson duration in minutes\",\"team size in persons\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько минут отводится на один урок весеннего курса клуба керамики Dune?\",\"60 минут.\",\"Сколько человек по правилам радиоигры Echo составляют одну команду в финале?\",\"Три человека.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "5f0ee2671d1582d5",
+    "content": "{\"targets\":[\"duration in seconds per question\",\"number of sessions\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько секунд получает команда на ответ на каждый вопрос в финале радиоигры Echo?\",\"45 секунд.\",\"Сколько занятий входит в весенний курс керамики клуба Dune?\",\"Восемь занятий.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "4755d0e87eddef70",
+    "content": "{\"targets\":[\"number of sessions in the Dune club spring pottery course\",\"required number of contestants per team in the Echo Radio Quiz final\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько занятий входит в весенний курс керамики клуба Dune?\",\"Восемь занятий.\",\"What is the required number of contestants per team in the Echo Radio Quiz final?\",\"Four players.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "8e5bf8e47eccced4",
+    "content": "{\"targets\":[\"number of contestants per team\",\"duration of a single session\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the required number of contestants per team in the Echo Radio Quiz final?\",\"Four players.\",\"What is the duration of a single spring course session at Dune Pottery Club?\",\"An hour and a half.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "27df50ac7b3ea4a0",
+    "content": "{\"targets\":[\"number of sessions\",\"duration of each class\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the total number of sessions in the spring course at Dune Pottery Club?\",\"Ten sessions.\",\"Сколько длится каждое занятие весеннего курса керамики в клубе Dune?\",\"Полтора часа.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "2078f2cd5fb57032",
+    "content": "{\"targets\":[\"time limit per question for a team in the final\",\"duration of each spring ceramics course session\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\",\"Сколько длится каждое занятие весеннего курса керамики в клубе Dune?\",\"Полтора часа.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "3f9988448bcd46cf",
+    "content": "{\"targets\":[\"duration of each class\",\"number of classes\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько длится каждое занятие весеннего курса керамики в клубе Dune?\",\"Полтора часа.\",\"How many classes make up the Dune Pottery Club spring course?\",\"Eight classes.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "11774fbcac1c3845",
+    "content": "{\"targets\":[\"number of players per team\",\"number of sessions\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many players must each team have in the Echo Radio Quiz final?\",\"Exactly three.\",\"What is the total number of sessions in the spring course at Dune Pottery Club?\",\"Ten sessions.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "e86d220d395fe6c8",
+    "content": "{\"targets\":[\"number of contestants per team\",\"number of sessions\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the required number of contestants per team in the Echo Radio Quiz final?\",\"Four players.\",\"What is the total number of sessions in the spring course at Dune Pottery Club?\",\"Ten sessions.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "a4698025a6252d88",
+    "content": "{\"targets\":[\"time per question\",\"number of players per team\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How much time does a team get to answer each question in the Echo Radio Quiz final?\",\"Half a minute.\",\"How many players must each team have in the Echo Radio Quiz final?\",\"Exactly three.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "d5e8e6c8cb61b75f",
+    "content": "{\"targets\":[\"class duration\",\"number of classes in the course\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How long is each class on Dune Pottery Club’s spring course?\",\"90 minutes.\",\"Сколько занятий входит в весенний курс керамики клуба Dune?\",\"Восемь занятий.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "6f6ea0ac0272c075",
+    "content": "{\"targets\":[\"time limit per question\",\"time allowed per question\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\",\"How much time does a team get to answer each question in the Echo Radio Quiz final?\",\"Half a minute.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "dfcdf9f08536cb45",
+    "content": "{\"targets\":[\"total number of sessions\",\"duration of a single session\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What is the total number of sessions in the spring course at Dune Pottery Club?\",\"Ten sessions.\",\"What is the duration of a single spring course session at Dune Pottery Club?\",\"An hour and a half.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "d5490b5cb276d9fd",
+    "content": "{\"targets\":[\"duration in seconds per question\",\"duration of a single session\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько секунд получает команда на ответ на каждый вопрос в финале радиоигры Echo?\",\"45 секунд.\",\"What is the duration of a single spring course session at Dune Pottery Club?\",\"An hour and a half.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "dc8507219d55a0d9",
+    "content": "{\"targets\":[\"number of lessons\",\"number of sessions\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Из скольких уроков состоит весенний курс клуба керамики Dune?\",\"Из 8 уроков.\",\"Сколько занятий входит в весенний курс керамики клуба Dune?\",\"Восемь занятий.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "a286f055ca84dfa4",
+    "content": "{\"targets\":[\"number of sessions in the spring ceramics course\",\"number of people per team in the Echo radio game final\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько занятий входит в весенний курс керамики клуба Dune?\",\"Восемь занятий.\",\"Сколько человек по правилам радиоигры Echo составляют одну команду в финале?\",\"Три человека.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "fe84bda5d8284f30",
+    "content": "{\"targets\":[\"duration of each class\",\"number of classes in the course\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько длится каждое занятие весеннего курса керамики в клубе Dune?\",\"Полтора часа.\",\"Сколько занятий входит в весенний курс керамики клуба Dune?\",\"Восемь занятий.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "87e55f4ed77ffe26",
+    "content": "{\"targets\":[\"time limit per answer in the Echo radio game final\",\"minutes per lesson in the Dune ceramics club spring course\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какой лимит времени дан команде на каждый ответ в финале радиоигры Echo?\",\"Тридцать секунд.\",\"Сколько минут отводится на один урок весеннего курса клуба керамики Dune?\",\"60 минут.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "807a4c613ac016ba",
+    "content": "{\"targets\":[\"number of sessions in the spring pottery course\",\"number of players per team in the quiz final\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько занятий входит в весенний курс керамики клуба Dune?\",\"Восемь занятий.\",\"How many players must each team have in the Echo Radio Quiz final?\",\"Exactly three.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "fc075d471cb61b94",
+    "content": "{\"targets\":[\"number of contestants per team\",\"number of players per team\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What is the required number of contestants per team in the Echo Radio Quiz final?\",\"Four players.\",\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\"],\"label\":\"C\"}",
+    "usable": true
+  }
+]

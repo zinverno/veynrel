@@ -1,0 +1,5201 @@
+{
+  "dev": {
+    "direct": {
+      "duplicate": {
+        "precision": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "recall": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "passed": false,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.7777777777777778,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.78125,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 28,
+          "n": 28,
+          "value": 1.0,
+          "wilson95": [
+            0.8793527963418923,
+            1
+          ]
+        },
+        "recall": {
+          "k": 28,
+          "n": 30,
+          "value": 0.9333333333333333,
+          "wilson95": [
+            0.7867618227892791,
+            0.9815233646723066
+          ]
+        },
+        "passed": true,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.8333333333333334,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 27,
+          "invalid": 3
+        },
+        "conflict": {
+          "conflict": 28,
+          "invalid": 2
+        },
+        "related": {
+          "related": 21,
+          "unrelated": 4,
+          "duplicate": 3,
+          "invalid": 2
+        },
+        "unrelated": {
+          "unrelated": 30
+        }
+      },
+      "known": 120,
+      "unknown": 0,
+      "price": "5.30138155863256418",
+      "reasons": {
+        "negative": 49,
+        "positive": 58,
+        "local-veto": 5,
+        "uncertain": 6,
+        "structure": 2
+      },
+      "calls": 120,
+      "medianMs": 860.0,
+      "p95Ms": 1163,
+      "timed": 120,
+      "rejected": 7
+    },
+    "all": {
+      "duplicate": {
+        "precision": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "recall": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "passed": false,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.7777777777777778,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.78125,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 28,
+          "n": 28,
+          "value": 1.0,
+          "wilson95": [
+            0.8793527963418923,
+            1
+          ]
+        },
+        "recall": {
+          "k": 28,
+          "n": 30,
+          "value": 0.9333333333333333,
+          "wilson95": [
+            0.7867618227892791,
+            0.9815233646723066
+          ]
+        },
+        "passed": true,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.8333333333333334,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 27,
+          "invalid": 3
+        },
+        "conflict": {
+          "conflict": 28,
+          "invalid": 2
+        },
+        "related": {
+          "related": 21,
+          "unrelated": 4,
+          "duplicate": 3,
+          "invalid": 2
+        },
+        "unrelated": {
+          "missed": 30
+        }
+      },
+      "known": 90,
+      "unknown": 1157,
+      "price": "3.96999924988317085",
+      "reasons": {
+        "positive": 58,
+        "negative": 25,
+        "local-veto": 5,
+        "structure": 2
+      },
+      "calls": 90,
+      "medianMs": 858.0,
+      "p95Ms": 1286,
+      "timed": 90,
+      "rejected": 7
+    },
+    "priority": {
+      "duplicate": {
+        "precision": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "recall": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "passed": false,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.7777777777777778,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.78125,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 28,
+          "n": 28,
+          "value": 1.0,
+          "wilson95": [
+            0.8793527963418923,
+            1
+          ]
+        },
+        "recall": {
+          "k": 28,
+          "n": 30,
+          "value": 0.9333333333333333,
+          "wilson95": [
+            0.7867618227892791,
+            0.9815233646723066
+          ]
+        },
+        "passed": true,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.8333333333333334,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 27,
+          "invalid": 3
+        },
+        "conflict": {
+          "conflict": 28,
+          "invalid": 2
+        },
+        "related": {
+          "related": 21,
+          "unrelated": 4,
+          "duplicate": 3,
+          "invalid": 2
+        },
+        "unrelated": {
+          "missed": 30
+        }
+      },
+      "known": 90,
+      "unknown": 713,
+      "price": "3.96999924988317085",
+      "reasons": {
+        "positive": 58,
+        "negative": 25,
+        "local-veto": 5,
+        "structure": 2
+      },
+      "calls": 90,
+      "medianMs": 858.0,
+      "p95Ms": 1286,
+      "timed": 90,
+      "rejected": 7
+    },
+    "pass": false,
+    "decisions": [
+      {
+        "id": "194ea65a7a199b95",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "116:144",
+        "label": "unrelated",
+        "topic": "Dice and exhibits",
+        "ms": 804,
+        "cost": "0.041543451176"
+      },
+      {
+        "id": "f4048c0c24631376",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "125:204",
+        "label": "duplicate",
+        "topic": "\u0427\u0430\u0441\u0442\u043e\u0442\u0430 \u0440\u0435\u043f\u0435\u0442\u0438\u0446\u0438\u0439",
+        "ms": 952,
+        "cost": "0.04940412084966759"
+      },
+      {
+        "id": "254d638750c6ca24",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "24:65",
+        "label": "related",
+        "topic": "Eclipse card",
+        "ms": 775,
+        "cost": "0.045597901850"
+      },
+      {
+        "id": "d7573a88dd0394f4",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "76:191",
+        "label": "related",
+        "topic": "Sky show",
+        "ms": 790,
+        "cost": "0.041626195067"
+      },
+      {
+        "id": "025afc3ad927f305",
+        "gold": "duplicate",
+        "vote": "invalid",
+        "reason": "local-veto",
+        "claim": "duplicate",
+        "key": "82:143",
+        "label": "duplicate",
+        "topic": "Tea service",
+        "ms": 841,
+        "cost": "0.04692180411036519"
+      },
+      {
+        "id": "af0de51ca16a8b04",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "64:164",
+        "label": "unrelated",
+        "topic": "\u041c\u0430\u0440\u043a\u0435\u0440\u044b \u0438 \u0431\u0443\u043c\u0430\u0433\u0430",
+        "ms": 851,
+        "cost": "0.048990401394"
+      },
+      {
+        "id": "2a07b99bdbf8a16f",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "60:77",
+        "label": "conflict",
+        "topic": "\u0421\u0440\u043e\u043a \u0432\u044b\u0434\u0430\u0447\u0438",
+        "ms": 909,
+        "cost": "0.041797700587"
+      },
+      {
+        "id": "2deb6a5e91418cad",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "21:157",
+        "label": "conflict",
+        "topic": "\u041f\u0435\u0440\u0432\u044b\u0439 \u0445\u043e\u0434",
+        "ms": 1372,
+        "cost": "0.04411452954337229"
+      },
+      {
+        "id": "f85dae5749fcd400",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "202:215",
+        "label": "related",
+        "topic": "\u041f\u0440\u0438\u0447\u0430\u043b \u0432 \u0438\u0433\u0440\u0435",
+        "ms": 958,
+        "cost": "0.046921804111"
+      },
+      {
+        "id": "bd8c6cd9e737a814",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "32:98",
+        "label": "duplicate",
+        "topic": "Cloudy evenings",
+        "ms": 799,
+        "cost": "0.042536377871"
+      },
+      {
+        "id": "eece4e67b0a8dfcf",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "173:196",
+        "label": "conflict",
+        "topic": "Admission",
+        "ms": 642,
+        "cost": "0.040467780589"
+      },
+      {
+        "id": "c966046492917258",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "56:66",
+        "label": "conflict",
+        "topic": "\u0421\u043e\u0441\u0442\u0430\u0432 \u043d\u0430\u0431\u043e\u0440\u0430",
+        "ms": 756,
+        "cost": "0.04245965171717068"
+      },
+      {
+        "id": "7266ef6a2c0cc683",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "106:189",
+        "label": "duplicate",
+        "topic": "\u041f\u0430\u0440\u0430\u0434 \u0444\u043e\u043d\u0430\u0440\u0435\u0439",
+        "ms": 720,
+        "cost": "0.04203991452307047"
+      },
+      {
+        "id": "aa98495c3769b2c4",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "81:199",
+        "label": "duplicate",
+        "topic": "\u0417\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u0435 \u0440\u0430\u0443\u043d\u0434\u0430",
+        "ms": 746,
+        "cost": "0.043694792350"
+      },
+      {
+        "id": "5dc90cbeeae4e9a2",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "53:79",
+        "label": "unrelated",
+        "topic": "\u0420\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044f \u0438 \u0438\u0433\u0440\u043e\u0432\u043e\u0439 \u0445\u043e\u0434",
+        "ms": 1083,
+        "cost": "0.048659425828"
+      },
+      {
+        "id": "9627b554d5f370b5",
+        "gold": "related",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "90:181",
+        "label": "related",
+        "topic": "Model structures",
+        "ms": 945,
+        "cost": "0.03997131724031847"
+      },
+      {
+        "id": "f4ae43e20b882c76",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "47:239",
+        "label": "duplicate",
+        "topic": "\u041f\u043e\u0434\u0430\u0440\u043e\u0447\u043d\u0430\u044f \u0443\u043f\u0430\u043a\u043e\u0432\u043a\u0430",
+        "ms": 893,
+        "cost": "0.047004548002"
+      },
+      {
+        "id": "1cff26eb4012b8e1",
+        "gold": "conflict",
+        "vote": "invalid",
+        "reason": "local-veto",
+        "claim": "duplicate",
+        "key": "80:138",
+        "label": "conflict",
+        "topic": "Tunnel length",
+        "ms": 973,
+        "cost": "0.04162619506652007"
+      },
+      {
+        "id": "9aa6bdbe91499585",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "13:169",
+        "label": "unrelated",
+        "topic": "\u041f\u043e\u043b\u043a\u0438 \u0438 \u0440\u0438\u0442\u043c",
+        "ms": 870,
+        "cost": "0.047004548002"
+      },
+      {
+        "id": "2423574ea5b5734f",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "45:59",
+        "label": "conflict",
+        "topic": "Publication day",
+        "ms": 653,
+        "cost": "0.042122658415"
+      },
+      {
+        "id": "ca104d9bd3e46919",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "140:237",
+        "label": "related",
+        "topic": "\u041f\u043e\u043a\u0430\u0437 \u043a\u043e\u0440\u043e\u0442\u043a\u043e\u0433\u043e \u043c\u0435\u0442\u0440\u0430",
+        "ms": 1196,
+        "cost": "0.05072802311062886"
+      },
+      {
+        "id": "6dbcd14b6b909dd3",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "23:224",
+        "label": "conflict",
+        "topic": "\u041e\u0447\u0435\u0440\u0435\u0434\u043d\u043e\u0441\u0442\u044c \u043f\u0435\u0441\u0435\u043d",
+        "ms": 905,
+        "cost": "0.04204593226062029"
+      },
+      {
+        "id": "26d9a4b5bd698a4c",
+        "gold": "related",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "184:219",
+        "label": "related",
+        "topic": "Subscription",
+        "ms": 765,
+        "cost": "0.043115585111"
+      },
+      {
+        "id": "a97a03475a0fe039",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "6:114",
+        "label": "unrelated",
+        "topic": "Miniatures and autumn skies",
+        "ms": 894,
+        "cost": "0.04303284121879142"
+      },
+      {
+        "id": "2ec669d752ed3a4e",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "118:216",
+        "label": "related",
+        "topic": "Timed entry",
+        "ms": 820,
+        "cost": "0.044108511806"
+      },
+      {
+        "id": "0bf5f4f910cee2fe",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "112:208",
+        "label": "unrelated",
+        "topic": "Starting board and caf\u00e9 music",
+        "ms": 998,
+        "cost": "0.043446560676"
+      },
+      {
+        "id": "c2653feb49f15a77",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "14:222",
+        "label": "conflict",
+        "topic": "\u041c\u0430\u0441\u0441\u0430 \u0438\u0433\u0440\u0443\u0448\u043a\u0438",
+        "ms": 802,
+        "cost": "0.04510143850154343"
+      },
+      {
+        "id": "242e321f939da75b",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "92:213",
+        "label": "duplicate",
+        "topic": "Audio guides",
+        "ms": 838,
+        "cost": "0.0410469878273495"
+      },
+      {
+        "id": "6078d36052dd493f",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "170:212",
+        "label": "related",
+        "topic": "\u0414\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u0440\u0435\u043f\u0435\u0442\u0438\u0446\u0438\u0438",
+        "ms": 765,
+        "cost": "0.044273999589"
+      },
+      {
+        "id": "7ce5b8494d6628b7",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "33:218",
+        "label": "unrelated",
+        "topic": "Print and orbits",
+        "ms": 778,
+        "cost": "0.040385036697"
+      },
+      {
+        "id": "ef2d67a669c96ddb",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "139:155",
+        "label": "conflict",
+        "topic": "\u041b\u0438\u043c\u0438\u0442 \u043a\u0430\u0440\u0442",
+        "ms": 825,
+        "cost": "0.041218493348"
+      },
+      {
+        "id": "a8497c37228b566e",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "69:167",
+        "label": "related",
+        "topic": "\u0417\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u0435 \u043f\u0430\u0440\u0442\u0438\u0438",
+        "ms": 863,
+        "cost": "0.03956361552131789"
+      },
+      {
+        "id": "3c01dd3f9a8bd422",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "187:209",
+        "label": "conflict",
+        "topic": "Starting hand",
+        "ms": 831,
+        "cost": "0.040716012263"
+      },
+      {
+        "id": "cdfedf92bc8d321b",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "127:160",
+        "label": "unrelated",
+        "topic": "\u0418\u0433\u0440\u043e\u0432\u043e\u0435 \u043f\u043e\u043b\u0435 \u0438 \u0430\u0440\u0445\u0438\u0432",
+        "ms": 1115,
+        "cost": "0.043529304567"
+      },
+      {
+        "id": "28f459aafd00be6c",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "110:115",
+        "label": "duplicate",
+        "topic": "Letters page",
+        "ms": 1286,
+        "cost": "0.04659082854512486"
+      },
+      {
+        "id": "a34e3a8364a0040e",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "151:193",
+        "label": "conflict",
+        "topic": "\u041f\u0440\u043e\u0441\u043c\u043e\u0442\u0440 \u0440\u0443\u043a\u043e\u043f\u0438\u0441\u0435\u0439",
+        "ms": 1076,
+        "cost": "0.046756316328"
+      },
+      {
+        "id": "02f6b4ddb5832e01",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "103:214",
+        "label": "duplicate",
+        "topic": "\u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u044b",
+        "ms": 914,
+        "cost": "0.04121247561"
+      },
+      {
+        "id": "3fbed0d5a992fa73",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "8:95",
+        "label": "conflict",
+        "topic": "Star map scale",
+        "ms": 1366,
+        "cost": "0.04551515795809383"
+      },
+      {
+        "id": "6a2d252e41e5dfe3",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "182:203",
+        "label": "unrelated",
+        "topic": "\u041c\u0445\u0438 \u0438 \u0445\u043e\u0440\u043e\u0432\u044b\u0435 \u0433\u043e\u043b\u043e\u0441\u0430",
+        "ms": 877,
+        "cost": "0.050148815872"
+      },
+      {
+        "id": "95509622a5e9ed4e",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "100:186",
+        "label": "conflict",
+        "topic": "\u0421\u0442\u0440\u043e\u0439 \u0445\u043e\u0440\u0430",
+        "ms": 1000,
+        "cost": "0.04519020013040333"
+      },
+      {
+        "id": "6d329235c03611f6",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "17:38",
+        "label": "duplicate",
+        "topic": "Caf\u00e9 orders",
+        "ms": 778,
+        "cost": "0.04129521950127974"
+      },
+      {
+        "id": "a65b2b0e86c08e91",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "200:220",
+        "label": "unrelated",
+        "topic": "Town notes",
+        "ms": 749,
+        "cost": "0.039061134436"
+      },
+      {
+        "id": "748758f1b528cd0a",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "91:109",
+        "label": "duplicate",
+        "topic": "Orbit scoring",
+        "ms": 857,
+        "cost": "0.045018694611"
+      },
+      {
+        "id": "93167b7ccd990be2",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "61:132",
+        "label": "unrelated",
+        "topic": "Planetarium and paper",
+        "ms": 964,
+        "cost": "0.042619121763"
+      },
+      {
+        "id": "e2030cf0d44c7acc",
+        "gold": "related",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "34:84",
+        "label": "related",
+        "topic": "\u0428\u0438\u0444\u0440\u044b \u0444\u043e\u043d\u0434\u0430",
+        "ms": 791,
+        "cost": "0.05130723035"
+      },
+      {
+        "id": "7c7ca987c288937c",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "1:152",
+        "label": "duplicate",
+        "topic": "\u041e\u0431\u043c\u0435\u043d \u0432 \u0438\u0433\u0440\u0435",
+        "ms": 1097,
+        "cost": "0.04262513950"
+      },
+      {
+        "id": "35b6f1f43d08a69d",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "3:131",
+        "label": "related",
+        "topic": "Solar display",
+        "ms": 860,
+        "cost": "0.03947485389245798"
+      },
+      {
+        "id": "04dbddd7c2fa4347",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "20:63",
+        "label": "unrelated",
+        "topic": "\u042d\u043a\u0441\u043b\u0438\u0431\u0440\u0438\u0441 \u0438 \u0430\u043a\u0443\u0441\u0442\u0438\u043a\u0430",
+        "ms": 772,
+        "cost": "0.047004548002"
+      },
+      {
+        "id": "c0bdfb0620d3ae6e",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "150:227",
+        "label": "conflict",
+        "topic": "\u0412\u0445\u043e\u0434 \u0434\u043b\u044f \u0433\u043e\u0441\u0442\u0435\u0439",
+        "ms": 975,
+        "cost": "0.045101438502"
+      },
+      {
+        "id": "53723ea4c37e9622",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "52:168",
+        "label": "unrelated",
+        "topic": "Scones and sculpture",
+        "ms": 728,
+        "cost": "0.045018694611"
+      },
+      {
+        "id": "44c7fcdd6ba68d00",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "97:161",
+        "label": "unrelated",
+        "topic": "Editorial and scenery",
+        "ms": 699,
+        "cost": "0.042701865654"
+      },
+      {
+        "id": "78e3b1571a649988",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "9:148",
+        "label": "duplicate",
+        "topic": "\u0424\u043e\u0440\u043c\u0430\u0442 \u0440\u0430\u0431\u043e\u0442",
+        "ms": 1163,
+        "cost": "0.042873371174"
+      },
+      {
+        "id": "eae6a9cc21581898",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "0:134",
+        "label": "unrelated",
+        "topic": "Drinks and model scenery",
+        "ms": 1157,
+        "cost": "0.04096424393603942"
+      },
+      {
+        "id": "a80ed783cad6cd0c",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "183:217",
+        "label": "duplicate",
+        "topic": "\u0425\u043e\u0440\u043e\u0432\u044b\u0435 \u043f\u0430\u0440\u0442\u0438\u0438",
+        "ms": 965,
+        "cost": "0.04221142004324045"
+      },
+      {
+        "id": "4aac547691d4f875",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "71:136",
+        "label": "related",
+        "topic": "\u0410\u0444\u0438\u0448\u0430 \u043a\u043b\u0443\u0431\u0430",
+        "ms": 922,
+        "cost": "0.047335523569"
+      },
+      {
+        "id": "f61fe05e43dcef53",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "119:207",
+        "label": "unrelated",
+        "topic": "\u0420\u043e\u0441\u0442 \u0440\u0430\u0441\u0442\u0435\u043d\u0438\u0439 \u0438 \u0447\u043b\u0435\u043d\u0441\u0442\u0432\u043e",
+        "ms": 883,
+        "cost": "0.05147271813241958"
+      },
+      {
+        "id": "1b0379e3c8e27cd4",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "29:72",
+        "label": "related",
+        "topic": "Freight trains",
+        "ms": 803,
+        "cost": "0.04162619506652007"
+      },
+      {
+        "id": "50111d45f2f3a3ab",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "78:101",
+        "label": "unrelated",
+        "topic": "\u0421\u043c\u0435\u0448\u0435\u043d\u0438\u0435 \u043a\u0440\u0430\u0441\u043e\u043a \u0438 \u043a\u0438\u043d\u043e\u0430\u0440\u0445\u0438\u0432",
+        "ms": 875,
+        "cost": "0.053458571525"
+      },
+      {
+        "id": "128db75c73fa32eb",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "41:113",
+        "label": "conflict",
+        "topic": "Gallery access",
+        "ms": 797,
+        "cost": "0.04576338963202407"
+      },
+      {
+        "id": "e64c0d9dde0b23a6",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "37:86",
+        "label": "unrelated",
+        "topic": "\u041e\u0446\u0438\u0444\u0440\u043e\u0432\u043a\u0430 \u0438 \u043a\u043e\u0441\u0442\u044e\u043c\u044b",
+        "ms": 880,
+        "cost": "0.05114174256717927"
+      },
+      {
+        "id": "31ee04f76b2a9506",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "96:126",
+        "label": "conflict",
+        "topic": "\u0412\u0445\u043e\u0434 \u043d\u0430 \u043f\u043e\u043a\u0430\u0437",
+        "ms": 1069,
+        "cost": "0.04485922456516302"
+      },
+      {
+        "id": "212e162b34dda764",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "120:225",
+        "label": "duplicate",
+        "topic": "Missed turns",
+        "ms": 850,
+        "cost": "0.048493938046"
+      },
+      {
+        "id": "b2490133a48b0225",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "124:177",
+        "label": "unrelated",
+        "topic": "\u0421\u0442\u0443\u0434\u0438\u0438 \u0438 \u0440\u0430\u0441\u0442\u0435\u043d\u0438\u044f",
+        "ms": 768,
+        "cost": "0.041626195067"
+      },
+      {
+        "id": "8e80977cc594b111",
+        "gold": "conflict",
+        "vote": "invalid",
+        "reason": "local-veto",
+        "claim": "conflict",
+        "key": "171:206",
+        "label": "conflict",
+        "topic": "Show language",
+        "ms": 750,
+        "cost": "0.041460707284"
+      },
+      {
+        "id": "2675543b5b2ae070",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "83:174",
+        "label": "conflict",
+        "topic": "\u041f\u043b\u0435\u043d\u044d\u0440",
+        "ms": 955,
+        "cost": "0.04651410239136462"
+      },
+      {
+        "id": "300fd912cebbf44d",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "39:73",
+        "label": "duplicate",
+        "topic": "\u0410\u0440\u0445\u0438\u0432\u043d\u044b\u0435 \u043a\u043e\u043f\u0438\u0438",
+        "ms": 863,
+        "cost": "0.043860280133"
+      },
+      {
+        "id": "a85d622256c016b7",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "70:123",
+        "label": "related",
+        "topic": "\u041a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440",
+        "ms": 1324,
+        "cost": "0.04410851180582247"
+      },
+      {
+        "id": "82bcc6eff194f32b",
+        "gold": "related",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "11:27",
+        "label": "related",
+        "topic": "\u0412\u044b\u0441\u0442\u0430\u0432\u043a\u0430 \u0440\u0430\u0431\u043e\u0442",
+        "ms": 738,
+        "cost": "0.04344656067534183"
+      },
+      {
+        "id": "042872dd7df379c3",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "141:235",
+        "label": "conflict",
+        "topic": "\u041f\u0440\u0430\u0432\u0438\u043b\u0430 \u043f\u0440\u043e\u0434\u043b\u0435\u043d\u0438\u044f",
+        "ms": 888,
+        "cost": "0.042873371174"
+      },
+      {
+        "id": "ee1035996ef4269c",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "48:156",
+        "label": "unrelated",
+        "topic": "\u0428\u0435\u0441\u0442\u0432\u0438\u0435 \u0438 \u0438\u0433\u0440\u0443\u0448\u043a\u0438",
+        "ms": 891,
+        "cost": "0.040219548915"
+      },
+      {
+        "id": "e4680e218785cad0",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "121:163",
+        "label": "unrelated",
+        "topic": "Game actions and street names",
+        "ms": 787,
+        "cost": "0.040633268371"
+      },
+      {
+        "id": "1e36c987f40edd5b",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "107:190",
+        "label": "duplicate",
+        "topic": "Dome seating",
+        "ms": 856,
+        "cost": "0.042122658415"
+      },
+      {
+        "id": "bed414ed238a0007",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "40:198",
+        "label": "unrelated",
+        "topic": "Painting and reservations",
+        "ms": 893,
+        "cost": "0.04170893895783014"
+      },
+      {
+        "id": "0470fe9a25fbae2b",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "31:117",
+        "label": "duplicate",
+        "topic": "Station clock",
+        "ms": 765,
+        "cost": "0.042536377871"
+      },
+      {
+        "id": "271490f4a64b3826",
+        "gold": "related",
+        "vote": "invalid",
+        "reason": "local-veto",
+        "claim": "duplicate",
+        "key": "55:211",
+        "label": "related",
+        "topic": "\u0426\u0432\u0435\u0442\u043e\u0432\u0430\u044f \u0448\u043a\u0430\u043b\u0430",
+        "ms": 907,
+        "cost": "0.04030831054310861"
+      },
+      {
+        "id": "83acc3dd31472225",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "102:236",
+        "label": "duplicate",
+        "topic": "Bridge span",
+        "ms": 782,
+        "cost": "0.043860280132"
+      },
+      {
+        "id": "00e66b1e497e1826",
+        "gold": "duplicate",
+        "vote": "invalid",
+        "reason": "structure",
+        "claim": "duplicate",
+        "key": "15:210",
+        "label": "duplicate",
+        "topic": "\u0422\u0438\u0442\u0440\u044b",
+        "ms": 987,
+        "cost": "0.050899528631"
+      },
+      {
+        "id": "f97b22d9cd6c67c4",
+        "gold": "related",
+        "vote": "invalid",
+        "reason": "local-veto",
+        "claim": "duplicate",
+        "key": "58:197",
+        "label": "related",
+        "topic": "Trading fuel",
+        "ms": 1017,
+        "cost": "0.03955759778376806"
+      },
+      {
+        "id": "adc55328e6eaafb9",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "75:133",
+        "label": "duplicate",
+        "topic": "\u0427\u0438\u0442\u0430\u043b\u044c\u043d\u044b\u0439 \u0437\u0430\u043b",
+        "ms": 818,
+        "cost": "0.040804773892"
+      },
+      {
+        "id": "15dc1c24da8a6db6",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "54:88",
+        "label": "related",
+        "topic": "\u041e\u0446\u0435\u043d\u043a\u0430 \u043a\u043e\u043c\u043f\u043e\u0437\u0438\u0446\u0438\u0439",
+        "ms": 1144,
+        "cost": "0.04717003578429543"
+      },
+      {
+        "id": "2ca593ac10bfd5df",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "195:226",
+        "label": "conflict",
+        "topic": "\u0417\u0430\u044f\u0432\u043a\u0430 \u043d\u0430 \u0440\u0435\u0437\u0438\u0434\u0435\u043d\u0446\u0438\u044e",
+        "ms": 1747,
+        "cost": "0.048245706372"
+      },
+      {
+        "id": "e40fbd6ba8647a95",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "229:232",
+        "label": "related",
+        "topic": "Biscuit orders",
+        "ms": 749,
+        "cost": "0.04386028013189222"
+      },
+      {
+        "id": "3dae963833b05180",
+        "gold": "related",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "43:105",
+        "label": "related",
+        "topic": "\u0412\u044b\u0431\u043e\u0440 \u043e\u0441\u043d\u043e\u0432\u044b",
+        "ms": 842,
+        "cost": "0.039398127740"
+      },
+      {
+        "id": "39a0e5cad2517be1",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "2:74",
+        "label": "conflict",
+        "topic": "Breakfast hours",
+        "ms": 762,
+        "cost": "0.04543241406678374"
+      },
+      {
+        "id": "a93c41bed7cd52e7",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "46:51",
+        "label": "conflict",
+        "topic": "\u041e\u0431\u043c\u0435\u043d \u0432 \u0438\u0433\u0440\u0435",
+        "ms": 847,
+        "cost": "0.048080218589"
+      },
+      {
+        "id": "340973059458c3be",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "87:178",
+        "label": "conflict",
+        "topic": "\u041d\u0430\u0447\u0430\u043b\u043e \u0432\u044b\u0441\u0442\u0430\u0432\u043a\u0438",
+        "ms": 871,
+        "cost": "0.051389974242"
+      },
+      {
+        "id": "4c64fa0cb19853c8",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "89:146",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0444\u0435\u0441\u0442\u0438\u0432\u0430\u043b\u044c",
+        "ms": 852,
+        "cost": "0.03832245715166669"
+      },
+      {
+        "id": "e2931ef26e490a26",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "68:234",
+        "label": "related",
+        "topic": "\u041c\u0430\u0441\u0442\u0435\u0440\u0441\u043a\u0438\u0435 \u0444\u0435\u0441\u0442\u0438\u0432\u0430\u043b\u044f",
+        "ms": 967,
+        "cost": "0.045515157959"
+      },
+      {
+        "id": "e21f7a95b8405cca",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "180:201",
+        "label": "duplicate",
+        "topic": "\u041a\u043d\u0438\u0436\u043d\u0430\u044f \u0431\u0440\u043e\u043d\u044c",
+        "ms": 800,
+        "cost": "0.049073145285"
+      },
+      {
+        "id": "ad1ecf31752683f4",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "85:108",
+        "label": "duplicate",
+        "topic": "Museum opening",
+        "ms": 655,
+        "cost": "0.03988857334900838"
+      },
+      {
+        "id": "42495c87c1ac5174",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "5:221",
+        "label": "conflict",
+        "topic": "Train livery",
+        "ms": 907,
+        "cost": "0.04733552356691558"
+      },
+      {
+        "id": "aa0e6490d1f146aa",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "67:159",
+        "label": "related",
+        "topic": "\u0410\u043b\u043b\u0435\u0438 \u0441\u0430\u0434\u0430",
+        "ms": 763,
+        "cost": "0.04435674348"
+      },
+      {
+        "id": "a10f23c548495957",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "62:179",
+        "label": "duplicate",
+        "topic": "\u0414\u0438\u0441\u043a\u0443\u0441\u0441\u0438\u044f \u043e \u043a\u0438\u043d\u043e",
+        "ms": 937,
+        "cost": "0.041714956697"
+      },
+      {
+        "id": "9a76ddfbd0f455a0",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "44:94",
+        "label": "related",
+        "topic": "\u0418\u0433\u0440\u043e\u0432\u044b\u0435 \u043e\u0447\u043a\u0438",
+        "ms": 666,
+        "cost": "0.04212265841438054"
+      },
+      {
+        "id": "bd67614ddd8a7a3c",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "42:176",
+        "label": "unrelated",
+        "topic": "\u041c\u0430\u0442\u0435\u0440\u0438\u0430\u043b \u0438 \u0437\u0430\u044f\u0432\u043a\u0438",
+        "ms": 905,
+        "cost": "0.04584613352333414"
+      },
+      {
+        "id": "f4f7a533e68df9ae",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "93:147",
+        "label": "unrelated",
+        "topic": "\u041c\u043e\u043d\u0435\u0442\u044b \u0438 \u043f\u0440\u043e\u0435\u043a\u0442\u043e\u0440",
+        "ms": 864,
+        "cost": "0.049735096417"
+      },
+      {
+        "id": "03c9d1ee7ee0299b",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "192:230",
+        "label": "unrelated",
+        "topic": "\u0424\u043e\u043d\u0434 \u0438 \u043c\u0443\u0437\u044b\u043a\u0430",
+        "ms": 795,
+        "cost": "0.04170893895783014"
+      },
+      {
+        "id": "33240a8395a1974d",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "28:50",
+        "label": "unrelated",
+        "topic": "\u0424\u043b\u043e\u0440\u0438\u0441\u0442\u0438\u043a\u0430 \u0438 \u043a\u0438\u043d\u043e",
+        "ms": 936,
+        "cost": "0.04436276121730253"
+      },
+      {
+        "id": "2b99648561e388f3",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "128:228",
+        "label": "duplicate",
+        "topic": "Gazette masthead",
+        "ms": 811,
+        "cost": "0.040798756154"
+      },
+      {
+        "id": "5a3655f6b05f4b22",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "12:137",
+        "label": "related",
+        "topic": "\u0412\u044b\u0435\u0437\u0434 \u0445\u043e\u0440\u0430",
+        "ms": 757,
+        "cost": "0.04014282276048844"
+      },
+      {
+        "id": "67f1bbd9ab280e4d",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "10:99",
+        "label": "unrelated",
+        "topic": "\u0426\u0432\u0435\u0442\u0435\u043d\u0438\u0435 \u0438 \u043f\u0435\u0440\u0441\u043f\u0435\u043a\u0442\u0438\u0432\u0430",
+        "ms": 1000,
+        "cost": "0.044941968458"
+      },
+      {
+        "id": "bb2f1ce7ff1c295e",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "22:231",
+        "label": "conflict",
+        "topic": "Tie resolution",
+        "ms": 783,
+        "cost": "0.0464253407625047"
+      },
+      {
+        "id": "18e14a02a4e328dd",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "35:188",
+        "label": "conflict",
+        "topic": "Page layout",
+        "ms": 795,
+        "cost": "0.040633268371"
+      },
+      {
+        "id": "b6bdd8bf373d3b98",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "135:149",
+        "label": "related",
+        "topic": "\u0420\u0430\u0441\u0441\u0430\u0434\u0430 \u043d\u0430 \u0432\u044b\u0441\u0442\u0430\u0432\u043a\u0435",
+        "ms": 1132,
+        "cost": "0.040473798326"
+      },
+      {
+        "id": "4e26d658fcd62804",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "7:30",
+        "label": "conflict",
+        "topic": "\u0412\u0440\u0435\u043c\u044f \u043f\u0435\u0440\u0435\u0440\u044b\u0432\u0430",
+        "ms": 1022,
+        "cost": "0.04154946891275981"
+      },
+      {
+        "id": "c4b0404dd31a9468",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "57:145",
+        "label": "conflict",
+        "topic": "\u0427\u0438\u0441\u043b\u043e \u0441\u0446\u0435\u043d",
+        "ms": 859,
+        "cost": "0.046921804111"
+      },
+      {
+        "id": "2e9387a2f5191b7c",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "104:185",
+        "label": "related",
+        "topic": "\u0412\u044b\u0434\u0430\u0447\u0430 \u0436\u0443\u0440\u043d\u0430\u043b\u043e\u0432",
+        "ms": 800,
+        "cost": "0.046259852980"
+      },
+      {
+        "id": "b49cf92bfac0187a",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "25:172",
+        "label": "conflict",
+        "topic": "\u041e\u0442\u043a\u0440\u044b\u0442\u0438\u0435 \u0441\u0430\u0434\u0430",
+        "ms": 735,
+        "cost": "0.0447704629363031"
+      },
+      {
+        "id": "207d08653de91918",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "36:153",
+        "label": "unrelated",
+        "topic": "\u0421\u0430\u0434 \u0438 \u0438\u0433\u0440\u043e\u0432\u044b\u0435 \u0440\u043e\u043b\u0438",
+        "ms": 797,
+        "cost": "0.042205402306"
+      },
+      {
+        "id": "a23299227c9009b2",
+        "gold": "conflict",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "19:233",
+        "label": "conflict",
+        "topic": "Tea refills",
+        "ms": 913,
+        "cost": "0.050148815872"
+      },
+      {
+        "id": "92c97bda0f0d5793",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "162:166",
+        "label": "related",
+        "topic": "Lunch menu",
+        "ms": 765,
+        "cost": "0.0472527796756055"
+      },
+      {
+        "id": "2537a598f965e8f6",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "26:205",
+        "label": "duplicate",
+        "topic": "\u0420\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044f \u044d\u043a\u0441\u043f\u043e\u043d\u0430\u0442\u043e\u0432",
+        "ms": 1006,
+        "cost": "0.039398127740"
+      },
+      {
+        "id": "c7f24c1ab598a3b9",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "129:194",
+        "label": "duplicate",
+        "topic": "\u0421\u0430\u0434\u043e\u0432\u044b\u0435 \u044d\u043a\u0441\u043a\u0443\u0440\u0441\u0438\u0438",
+        "ms": 860,
+        "cost": "0.04832845026263655"
+      },
+      {
+        "id": "ee5294f05489320f",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "49:142",
+        "label": "duplicate",
+        "topic": "\u0422\u0430\u0431\u043b\u0438\u0447\u043a\u0438 \u043d\u0430 \u0432\u044b\u0441\u0442\u0430\u0432\u043a\u0435",
+        "ms": 883,
+        "cost": "0.04088751778227917"
+      },
+      {
+        "id": "dcc86c57ccaf50ee",
+        "gold": "related",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "175:238",
+        "label": "related",
+        "topic": "\u0424\u043e\u0442\u043e\u043a\u043e\u043b\u043b\u0435\u043a\u0446\u0438\u044f",
+        "ms": 783,
+        "cost": "0.04865942582787686"
+      },
+      {
+        "id": "9b072fb6c4b0478b",
+        "gold": "related",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "4:158",
+        "label": "related",
+        "topic": "Exhibit codes",
+        "ms": 1149,
+        "cost": "0.042122658415"
+      },
+      {
+        "id": "4cb7ee4665a03fa6",
+        "gold": "unrelated",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "18:154",
+        "label": "unrelated",
+        "topic": "Textiles and pastry",
+        "ms": 743,
+        "cost": "0.039888573350"
+      },
+      {
+        "id": "039f8b56aed7a200",
+        "gold": "related",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "111:130",
+        "label": "related",
+        "topic": "Proofreading",
+        "ms": 826,
+        "cost": "0.043281072893"
+      },
+      {
+        "id": "4cba46dfabaa1698",
+        "gold": "duplicate",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "122:165",
+        "label": "duplicate",
+        "topic": "\u0418\u0433\u0440\u043e\u0432\u044b\u0435 \u043e\u0447\u043a\u0438",
+        "ms": 951,
+        "cost": "0.04502471234778316"
+      },
+      {
+        "id": "626c53789179da41",
+        "gold": "duplicate",
+        "vote": "invalid",
+        "reason": "structure",
+        "claim": "duplicate",
+        "key": "16:223",
+        "label": "duplicate",
+        "topic": "\u0425\u0440\u0430\u043d\u0435\u043d\u0438\u0435 \u043a\u0438\u0441\u0442\u0435\u0439",
+        "ms": 934,
+        "cost": "0.047507029089"
+      }
+    ]
+  },
+  "stability": {
+    "direct": {
+      "duplicate": {
+        "precision": {
+          "k": 29,
+          "n": 31,
+          "value": 0.9354838709677419,
+          "wilson95": [
+            0.7928101168125354,
+            0.9821255922249368
+          ]
+        },
+        "recall": {
+          "k": 29,
+          "n": 30,
+          "value": 0.9666666666666667,
+          "wilson95": [
+            0.8332924860304112,
+            0.9940915620051425
+          ]
+        },
+        "passed": false,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.84375,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.8888888888888888,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 25,
+          "n": 26,
+          "value": 0.9615384615384616,
+          "wilson95": [
+            0.811068230080416,
+            0.9931781910230102
+          ]
+        },
+        "recall": {
+          "k": 25,
+          "n": 30,
+          "value": 0.8333333333333334,
+          "wilson95": [
+            0.6643529481431982,
+            0.9266356575964831
+          ]
+        },
+        "passed": false,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.8666666666666667,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.6666666666666666,
+            "high": 0.9615384615384616
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 29,
+          "invalid": 1
+        },
+        "conflict": {
+          "invalid": 4,
+          "conflict": 25,
+          "related": 1
+        },
+        "related": {
+          "related": 26,
+          "invalid": 1,
+          "conflict": 1,
+          "duplicate": 2
+        },
+        "unrelated": {
+          "unrelated": 30
+        }
+      },
+      "known": 120,
+      "unknown": 0,
+      "price": "5.42666182781199732",
+      "reasons": {
+        "negative": 44,
+        "uncertain": 13,
+        "positive": 57,
+        "structure": 3,
+        "inconsistent": 3
+      },
+      "calls": 120,
+      "medianMs": 1017.5,
+      "p95Ms": 1481,
+      "timed": 120,
+      "rejected": 6
+    },
+    "all": {
+      "duplicate": {
+        "precision": {
+          "k": 29,
+          "n": 31,
+          "value": 0.9354838709677419,
+          "wilson95": [
+            0.7928101168125354,
+            0.9821255922249368
+          ]
+        },
+        "recall": {
+          "k": 29,
+          "n": 30,
+          "value": 0.9666666666666667,
+          "wilson95": [
+            0.8332924860304112,
+            0.9940915620051425
+          ]
+        },
+        "passed": false,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.84375,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.8888888888888888,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 25,
+          "n": 26,
+          "value": 0.9615384615384616,
+          "wilson95": [
+            0.811068230080416,
+            0.9931781910230102
+          ]
+        },
+        "recall": {
+          "k": 25,
+          "n": 30,
+          "value": 0.8333333333333334,
+          "wilson95": [
+            0.6643529481431982,
+            0.9266356575964831
+          ]
+        },
+        "passed": false,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.8666666666666667,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.6666666666666666,
+            "high": 0.9615384615384616
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 29,
+          "invalid": 1
+        },
+        "conflict": {
+          "invalid": 4,
+          "conflict": 25,
+          "related": 1
+        },
+        "related": {
+          "related": 26,
+          "invalid": 1,
+          "conflict": 1,
+          "duplicate": 2
+        },
+        "unrelated": {
+          "missed": 30
+        }
+      },
+      "known": 90,
+      "unknown": 1249,
+      "price": "4.07219999112454843",
+      "reasons": {
+        "positive": 57,
+        "structure": 3,
+        "negative": 27,
+        "inconsistent": 3
+      },
+      "calls": 90,
+      "medianMs": 1037.5,
+      "p95Ms": 1625,
+      "timed": 90,
+      "rejected": 6
+    },
+    "priority": {
+      "duplicate": {
+        "precision": {
+          "k": 29,
+          "n": 31,
+          "value": 0.9354838709677419,
+          "wilson95": [
+            0.7928101168125354,
+            0.9821255922249368
+          ]
+        },
+        "recall": {
+          "k": 29,
+          "n": 30,
+          "value": 0.9666666666666667,
+          "wilson95": [
+            0.8332924860304112,
+            0.9940915620051425
+          ]
+        },
+        "passed": false,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.84375,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.8888888888888888,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 25,
+          "n": 26,
+          "value": 0.9615384615384616,
+          "wilson95": [
+            0.811068230080416,
+            0.9931781910230102
+          ]
+        },
+        "recall": {
+          "k": 25,
+          "n": 30,
+          "value": 0.8333333333333334,
+          "wilson95": [
+            0.6643529481431982,
+            0.9266356575964831
+          ]
+        },
+        "passed": false,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.8666666666666667,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.6666666666666666,
+            "high": 0.9615384615384616
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 29,
+          "invalid": 1
+        },
+        "conflict": {
+          "invalid": 4,
+          "conflict": 25,
+          "related": 1
+        },
+        "related": {
+          "related": 25,
+          "invalid": 1,
+          "conflict": 1,
+          "duplicate": 2,
+          "missed": 1
+        },
+        "unrelated": {
+          "missed": 30
+        }
+      },
+      "known": 89,
+      "unknown": 788,
+      "price": "4.02345782140454843",
+      "reasons": {
+        "positive": 57,
+        "structure": 3,
+        "negative": 26,
+        "inconsistent": 3
+      },
+      "calls": 89,
+      "medianMs": 1035,
+      "p95Ms": 1625,
+      "timed": 89,
+      "rejected": 6
+    },
+    "pass": false,
+    "decisions": [
+      {
+        "id": "ywarxrfd",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "154:220",
+        "label": "unrelated",
+        "topic": "Paper theatre project",
+        "ms": 815,
+        "cost": "0.038481927197"
+      },
+      {
+        "id": "sbbmam3p",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "128:134",
+        "label": "unrelated",
+        "topic": "Notes from the park",
+        "ms": 734,
+        "cost": "0.04303284121879142"
+      },
+      {
+        "id": "6yqqgt3b",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "126:165",
+        "label": "unrelated",
+        "topic": "\u0412\u0441\u0442\u0440\u0435\u0447\u0438 \u0432 \u0444\u043e\u0442\u043e\u043a\u043b\u0443\u0431\u0435",
+        "ms": 1048,
+        "cost": "0.048824913611"
+      },
+      {
+        "id": "8smcbwrw",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "92:230",
+        "label": "duplicate",
+        "topic": "\u0411\u0443\u0434\u043d\u0438 \u0441\u0442\u0430\u0440\u043e\u0433\u043e \u043a\u0432\u0430\u0440\u0442\u0430\u043b\u0430",
+        "ms": 1625,
+        "cost": "0.04245965171717068"
+      },
+      {
+        "id": "jan2z2c2",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "88:93",
+        "label": "unrelated",
+        "topic": "Lantern festival notebook",
+        "ms": 908,
+        "cost": "0.039392110002"
+      },
+      {
+        "id": "v8rqy5n3",
+        "vote": "invalid",
+        "reason": "structure",
+        "claim": "duplicate",
+        "key": "13:51",
+        "label": "duplicate",
+        "topic": "Neighbourhood sports day",
+        "ms": 1209,
+        "cost": "0.046425340763"
+      },
+      {
+        "id": "wgkd8b2w",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "8:206",
+        "label": "related",
+        "topic": "Field sketchbook",
+        "ms": 1171,
+        "cost": "0.04245363397962088"
+      },
+      {
+        "id": "9hk6frpq",
+        "vote": "invalid",
+        "reason": "structure",
+        "claim": "conflict",
+        "key": "66:212",
+        "label": "conflict",
+        "topic": "Wetland volunteers",
+        "ms": 956,
+        "cost": "0.049652352524"
+      },
+      {
+        "id": "6cyx2mgu",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "0:81",
+        "label": "conflict",
+        "topic": "\u0420\u0438\u0441\u043e\u0432\u0430\u043d\u0438\u0435 \u0432 \u043c\u0443\u0437\u0435\u0435",
+        "ms": 1171,
+        "cost": "0.0489076575018071"
+      },
+      {
+        "id": "gpb9fkjq",
+        "vote": "invalid",
+        "reason": "inconsistent",
+        "claim": "conflict",
+        "key": "178:221",
+        "label": "related",
+        "topic": "\u0422\u0435\u0442\u0440\u0430\u0434\u044c \u0434\u0430\u0447\u043d\u044b\u0445 \u043d\u0430\u0431\u043b\u044e\u0434\u0435\u043d\u0438\u0439",
+        "ms": 749,
+        "cost": "0.04468771904499303"
+      },
+      {
+        "id": "ddqyy9rf",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "18:222",
+        "label": "conflict",
+        "topic": "Winter bakery diary",
+        "ms": 992,
+        "cost": "0.044770462937"
+      },
+      {
+        "id": "2jzumhq2",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "12:224",
+        "label": "related",
+        "topic": "\u041b\u0435\u0442\u043d\u044f\u044f \u0432\u0435\u0440\u0430\u043d\u0434\u0430",
+        "ms": 1091,
+        "cost": "0.046673572437"
+      },
+      {
+        "id": "y6n7hmcz",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "25:238",
+        "label": "related",
+        "topic": "Weekend kitchen",
+        "ms": 1040,
+        "cost": "0.042205402306"
+      },
+      {
+        "id": "uq5fe5yt",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "136:231",
+        "label": "unrelated",
+        "topic": "Sunday at the flea market",
+        "ms": 999,
+        "cost": "0.042619121763"
+      },
+      {
+        "id": "tg39rjek",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "183:190",
+        "label": "related",
+        "topic": "\u0410\u043b\u044c\u0431\u043e\u043c \u0440\u0435\u0447\u043d\u044b\u0445 \u043f\u0440\u043e\u0433\u0443\u043b\u043e\u043a",
+        "ms": 1516,
+        "cost": "0.0505625353280087"
+      },
+      {
+        "id": "e2rrrnym",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "33:41",
+        "label": "related",
+        "topic": "\u0423\u043b\u0438\u0446\u044b \u0447\u0435\u0440\u0435\u0437 \u043e\u0431\u044a\u0435\u043a\u0442\u0438\u0432",
+        "ms": 1057,
+        "cost": "0.0489076575018071"
+      },
+      {
+        "id": "7c46khnp",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "65:97",
+        "label": "conflict",
+        "topic": "Exploring the canal",
+        "ms": 888,
+        "cost": "0.047583755242"
+      },
+      {
+        "id": "8nreq2mj",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "85:180",
+        "label": "unrelated",
+        "topic": "Orchard open day",
+        "ms": 872,
+        "cost": "0.039557597784"
+      },
+      {
+        "id": "fpjc9262",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "23:44",
+        "label": "related",
+        "topic": "Music box collection",
+        "ms": 1276,
+        "cost": "0.04228814619700071"
+      },
+      {
+        "id": "4apmf76u",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "73:79",
+        "label": "conflict",
+        "topic": "Lantern festival notebook",
+        "ms": 1101,
+        "cost": "0.04361806619551181"
+      },
+      {
+        "id": "36jv2nym",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "115:200",
+        "label": "related",
+        "topic": "Bird hide journal",
+        "ms": 1130,
+        "cost": "0.046425340763"
+      },
+      {
+        "id": "bapgyssd",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "49:169",
+        "label": "conflict",
+        "topic": "\u041b\u0435\u0442\u043d\u044f\u044f \u0432\u0435\u0440\u0430\u043d\u0434\u0430",
+        "ms": 1114,
+        "cost": "0.052631132612"
+      },
+      {
+        "id": "8q3ye5zm",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "70:112",
+        "label": "conflict",
+        "topic": "\u0410\u043b\u044c\u0431\u043e\u043c \u0440\u0435\u0447\u043d\u044b\u0445 \u043f\u0440\u043e\u0433\u0443\u043b\u043e\u043a",
+        "ms": 894,
+        "cost": "0.038487944935"
+      },
+      {
+        "id": "ajsfm8qe",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "77:109",
+        "label": "related",
+        "topic": "Studio shelf notes",
+        "ms": 921,
+        "cost": "0.04369479235"
+      },
+      {
+        "id": "wcnqeygf",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "40:162",
+        "label": "related",
+        "topic": "Winter street parade",
+        "ms": 861,
+        "cost": "0.0414607072838999"
+      },
+      {
+        "id": "jzez4f6z",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "205:225",
+        "label": "duplicate",
+        "topic": "\u041a\u043b\u0443\u0431 \u043a\u043e\u043c\u043d\u0430\u0442\u043d\u044b\u0445 \u0440\u0430\u0441\u0442\u0435\u043d\u0438\u0439",
+        "ms": 939,
+        "cost": "0.04378355397813197"
+      },
+      {
+        "id": "64wfpj4e",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "62:130",
+        "label": "unrelated",
+        "topic": "\u0410\u043b\u044c\u0431\u043e\u043c \u0440\u0435\u0447\u043d\u044b\u0445 \u043f\u0440\u043e\u0433\u0443\u043b\u043e\u043a",
+        "ms": 1137,
+        "cost": "0.04262513950"
+      },
+      {
+        "id": "84hmry5f",
+        "vote": "invalid",
+        "reason": "inconsistent",
+        "claim": "conflict",
+        "key": "69:117",
+        "label": "conflict",
+        "topic": "Field sketchbook",
+        "ms": 1097,
+        "cost": "0.044108511806"
+      },
+      {
+        "id": "cxg7cnjt",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "61:198",
+        "label": "duplicate",
+        "topic": "Lantern festival notebook",
+        "ms": 866,
+        "cost": "0.045597901850"
+      },
+      {
+        "id": "nzr2jkyf",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "75:80",
+        "label": "duplicate",
+        "topic": "\u041a\u0443\u043b\u0438\u0441\u044b \u0438 \u0441\u0446\u0435\u043d\u0430",
+        "ms": 1342,
+        "cost": "0.043204346739"
+      },
+      {
+        "id": "mmcy6y3s",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "188:216",
+        "label": "related",
+        "topic": "Paper theatre project",
+        "ms": 1097,
+        "cost": "0.04675631632774502"
+      },
+      {
+        "id": "2utxv5ew",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "1:166",
+        "label": "duplicate",
+        "topic": "\u0411\u0443\u0434\u043d\u0438 \u0441\u0442\u0430\u0440\u043e\u0433\u043e \u043a\u0432\u0430\u0440\u0442\u0430\u043b\u0430",
+        "ms": 880,
+        "cost": "0.041874426741"
+      },
+      {
+        "id": "w9ajma7a",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "48:58",
+        "label": "unrelated",
+        "topic": "Exploring the canal",
+        "ms": 1140,
+        "cost": "0.045349670176"
+      },
+      {
+        "id": "ncuhgg29",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "59:137",
+        "label": "unrelated",
+        "topic": "\u0414\u043d\u0435\u0432\u043d\u0438\u043a \u0440\u0430\u0439\u043e\u043d\u043d\u043e\u0433\u043e \u0445\u043e\u0440\u0430",
+        "ms": 1164,
+        "cost": "0.05006607198014822"
+      },
+      {
+        "id": "r7du26s6",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "105:141",
+        "label": "duplicate",
+        "topic": "Beach finds album",
+        "ms": 936,
+        "cost": "0.04568064574071398"
+      },
+      {
+        "id": "r89ce6bk",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "64:210",
+        "label": "related",
+        "topic": "\u0422\u0435\u0442\u0440\u0430\u0434\u044c \u043d\u0430\u0442\u044e\u0440\u043c\u043e\u0440\u0442\u043e\u0432",
+        "ms": 967,
+        "cost": "0.042542395610"
+      },
+      {
+        "id": "wm5r6ja5",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "24:140",
+        "label": "conflict",
+        "topic": "\u0410\u043b\u044c\u0431\u043e\u043c \u0440\u0435\u0447\u043d\u044b\u0445 \u043f\u0440\u043e\u0433\u0443\u043b\u043e\u043a",
+        "ms": 1017,
+        "cost": "0.04494196845647309"
+      },
+      {
+        "id": "mnv4bakf",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "227:239",
+        "label": "unrelated",
+        "topic": "\u0421\u0435\u0437\u043e\u043d \u043d\u0430 \u043f\u043b\u043e\u0449\u0430\u0434\u0438",
+        "ms": 991,
+        "cost": "0.050148815872"
+      },
+      {
+        "id": "nn7aa4vn",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "187:215",
+        "label": "unrelated",
+        "topic": "\u041a\u043b\u0443\u0431 \u043a\u043e\u043c\u043d\u0430\u0442\u043d\u044b\u0445 \u0440\u0430\u0441\u0442\u0435\u043d\u0438\u0439",
+        "ms": 783,
+        "cost": "0.048990401394"
+      },
+      {
+        "id": "w6ktpq5w",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "72:158",
+        "label": "unrelated",
+        "topic": "Winter bakery diary",
+        "ms": 927,
+        "cost": "0.0484939380452567"
+      },
+      {
+        "id": "u5s4puwz",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "111:168",
+        "label": "unrelated",
+        "topic": "Village history club",
+        "ms": 1441,
+        "cost": "0.040964243937"
+      },
+      {
+        "id": "g22eyvb8",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "39:102",
+        "label": "conflict",
+        "topic": "\u0421\u0435\u0437\u043e\u043d \u043d\u0430 \u043f\u043b\u043e\u0449\u0430\u0434\u0438",
+        "ms": 975,
+        "cost": "0.04295611506503117"
+      },
+      {
+        "id": "94dr9d39",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "42:43",
+        "label": "unrelated",
+        "topic": "\u041c\u043e\u0440\u0441\u043a\u0430\u044f \u044d\u043a\u0441\u043a\u0443\u0440\u0441\u0438\u044f",
+        "ms": 847,
+        "cost": "0.051720949807"
+      },
+      {
+        "id": "gn6dxjps",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "114:226",
+        "label": "duplicate",
+        "topic": "\u0417\u0432\u0443\u043a \u0432 \u043c\u0430\u043b\u043e\u043c \u0437\u0430\u043b\u0435",
+        "ms": 1278,
+        "cost": "0.04196318836931021"
+      },
+      {
+        "id": "kghxqfr9",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "122:196",
+        "label": "duplicate",
+        "topic": "Notes from the cider barn",
+        "ms": 1024,
+        "cost": "0.04203991452307047"
+      },
+      {
+        "id": "xbbha8x4",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "99:127",
+        "label": "duplicate",
+        "topic": "Beach finds album",
+        "ms": 964,
+        "cost": "0.039067152174"
+      },
+      {
+        "id": "n3bwbkup",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "9:91",
+        "label": "duplicate",
+        "topic": "Weekend kitchen",
+        "ms": 1015,
+        "cost": "0.043777536241"
+      },
+      {
+        "id": "tcawrhwd",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "15:21",
+        "label": "related",
+        "topic": "Letters from the coast",
+        "ms": 1152,
+        "cost": "0.042950097328"
+      },
+      {
+        "id": "eavck5pz",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "26:186",
+        "label": "conflict",
+        "topic": "\u041a\u0440\u0443\u0436\u043e\u043a \u0442\u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0430",
+        "ms": 1258,
+        "cost": "0.0493213769583575"
+      },
+      {
+        "id": "ku46wn6r",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "31:78",
+        "label": "unrelated",
+        "topic": "Letters from the coast",
+        "ms": 1210,
+        "cost": "0.04295009732748135"
+      },
+      {
+        "id": "nfuuv2zw",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "46:161",
+        "label": "duplicate",
+        "topic": "Bird hide journal",
+        "ms": 1198,
+        "cost": "0.048824913611"
+      },
+      {
+        "id": "xjqav87z",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "159:192",
+        "label": "conflict",
+        "topic": "\u0414\u043d\u0435\u0432\u043d\u0438\u043a \u0440\u0430\u0439\u043e\u043d\u043d\u043e\u0433\u043e \u0445\u043e\u0440\u0430",
+        "ms": 1144,
+        "cost": "0.044280017326"
+      },
+      {
+        "id": "b6n6g5ar",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "98:157",
+        "label": "unrelated",
+        "topic": "Field sketchbook",
+        "ms": 837,
+        "cost": "0.04079875615341926"
+      },
+      {
+        "id": "8xyux6ae",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "10:67",
+        "label": "conflict",
+        "topic": "\u041a\u043b\u0443\u0431 \u043a\u043e\u043c\u043d\u0430\u0442\u043d\u044b\u0445 \u0440\u0430\u0441\u0442\u0435\u043d\u0438\u0439",
+        "ms": 813,
+        "cost": "0.038653432718"
+      },
+      {
+        "id": "9u65dms3",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "53:193",
+        "label": "related",
+        "topic": "\u0417\u0432\u0443\u043a \u0432 \u043c\u0430\u043b\u043e\u043c \u0437\u0430\u043b\u0435",
+        "ms": 1200,
+        "cost": "0.049823858044"
+      },
+      {
+        "id": "r7upxjvq",
+        "vote": "invalid",
+        "reason": "structure",
+        "claim": "conflict",
+        "key": "201:237",
+        "label": "conflict",
+        "topic": "Village history club",
+        "ms": 1143,
+        "cost": "0.05122448645848935"
+      },
+      {
+        "id": "zyjh5rwh",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "16:121",
+        "label": "duplicate",
+        "topic": "Wetland volunteers",
+        "ms": 1106,
+        "cost": "0.0431155851101015"
+      },
+      {
+        "id": "pjg3vguz",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "86:184",
+        "label": "conflict",
+        "topic": "Beach finds album",
+        "ms": 1174,
+        "cost": "0.043198329002"
+      },
+      {
+        "id": "ngr3skkz",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "135:217",
+        "label": "conflict",
+        "topic": "\u041a\u043d\u0438\u0436\u043d\u044b\u0439 \u0432\u043e\u0441\u043a\u0440\u0435\u0441\u043d\u0438\u043a",
+        "ms": 1052,
+        "cost": "0.05047979143669862"
+      },
+      {
+        "id": "yqdnjuwv",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "5:68",
+        "label": "duplicate",
+        "topic": "\u041a\u043e\u043c\u043d\u0430\u0442\u0430 \u0441\u0442\u0430\u0440\u044b\u0445 \u043a\u0430\u0440\u0442",
+        "ms": 1732,
+        "cost": "0.05047979143669862"
+      },
+      {
+        "id": "nejz6ctz",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "129:133",
+        "label": "unrelated",
+        "topic": "\u0420\u0438\u0441\u043e\u0432\u0430\u043d\u0438\u0435 \u0432 \u043c\u0443\u0437\u0435\u0435",
+        "ms": 1276,
+        "cost": "0.050066071981"
+      },
+      {
+        "id": "y7qzsp87",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "211:233",
+        "label": "conflict",
+        "topic": "Pottery room log",
+        "ms": 2150,
+        "cost": "0.044770462937"
+      },
+      {
+        "id": "u4bhu5t2",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "52:56",
+        "label": "duplicate",
+        "topic": "\u041e\u0440\u0430\u043d\u0436\u0435\u0440\u0435\u044f \u0432\u043e \u0434\u0432\u043e\u0440\u0435",
+        "ms": 1184,
+        "cost": "0.04717003578429543"
+      },
+      {
+        "id": "3kb96rtr",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "113:209",
+        "label": "related",
+        "topic": "\u041e\u0440\u0430\u043d\u0436\u0435\u0440\u0435\u044f \u0432\u043e \u0434\u0432\u043e\u0440\u0435",
+        "ms": 925,
+        "cost": "0.049983328090"
+      },
+      {
+        "id": "t2xkbkpk",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "170:177",
+        "label": "unrelated",
+        "topic": "\u0421\u0435\u0437\u043e\u043d \u043d\u0430 \u043f\u043b\u043e\u0449\u0430\u0434\u0438",
+        "ms": 807,
+        "cost": "0.04708729189298534"
+      },
+      {
+        "id": "3swgtwe4",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "14:28",
+        "label": "conflict",
+        "topic": "\u041a\u0443\u043b\u0438\u0441\u044b \u0438 \u0441\u0446\u0435\u043d\u0430",
+        "ms": 1010,
+        "cost": "0.04461099289123277"
+      },
+      {
+        "id": "zjwwuyyk",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "123:171",
+        "label": "unrelated",
+        "topic": "Wetland volunteers",
+        "ms": 778,
+        "cost": "0.043115585112"
+      },
+      {
+        "id": "w2zhgkr5",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "163:218",
+        "label": "conflict",
+        "topic": "Lantern festival notebook",
+        "ms": 909,
+        "cost": "0.05064527921931879"
+      },
+      {
+        "id": "w3jy3svs",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "19:20",
+        "label": "related",
+        "topic": "Orchard open day",
+        "ms": 910,
+        "cost": "0.0431155851101015"
+      },
+      {
+        "id": "7t7pgscd",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "131:203",
+        "label": "unrelated",
+        "topic": "Sunday cycling journal",
+        "ms": 1031,
+        "cost": "0.047252779676"
+      },
+      {
+        "id": "jhng5qw8",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "37:110",
+        "label": "related",
+        "topic": "\u041c\u043e\u0440\u0441\u043a\u0430\u044f \u044d\u043a\u0441\u043a\u0443\u0440\u0441\u0438\u044f",
+        "ms": 918,
+        "cost": "0.04370081008682189"
+      },
+      {
+        "id": "ca2kf3dr",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "106:175",
+        "label": "duplicate",
+        "topic": "\u0412\u0441\u0442\u0440\u0435\u0447\u0438 \u0432 \u0444\u043e\u0442\u043e\u043a\u043b\u0443\u0431\u0435",
+        "ms": 1246,
+        "cost": "0.043121602849"
+      },
+      {
+        "id": "w937mhht",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "22:155",
+        "label": "conflict",
+        "topic": "Model making club",
+        "ms": 1236,
+        "cost": "0.04733552356691558"
+      },
+      {
+        "id": "8cjnfc3s",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "34:229",
+        "label": "duplicate",
+        "topic": "\u0420\u0438\u0441\u043e\u0432\u0430\u043d\u0438\u0435 \u0432 \u043c\u0443\u0437\u0435\u0435",
+        "ms": 934,
+        "cost": "0.048824913611"
+      },
+      {
+        "id": "e2mvu9fm",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "84:152",
+        "label": "conflict",
+        "topic": "\u0417\u0430\u043f\u0438\u0441\u043a\u0438 \u0438\u0437 \u0431\u0438\u0431\u043b\u0438\u043e\u0442\u0435\u043a\u0438",
+        "ms": 1040,
+        "cost": "0.04973509641490791"
+      },
+      {
+        "id": "ewa5n95v",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "27:145",
+        "label": "unrelated",
+        "topic": "\u041a\u0443\u043b\u0438\u0441\u044b \u0438 \u0441\u0446\u0435\u043d\u0430",
+        "ms": 1018,
+        "cost": "0.048328450263"
+      },
+      {
+        "id": "2wum6xuq",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "57:236",
+        "label": "duplicate",
+        "topic": "\u0413\u043e\u0440\u043e\u0434\u0441\u043a\u0438\u0435 \u043f\u0440\u0430\u0437\u0434\u043d\u0438\u043a\u0438",
+        "ms": 1292,
+        "cost": "0.043866297870"
+      },
+      {
+        "id": "qc7uz9yq",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "7:151",
+        "label": "related",
+        "topic": "\u0421\u0435\u0437\u043e\u043d \u043d\u0430 \u043f\u043b\u043e\u0449\u0430\u0434\u0438",
+        "ms": 852,
+        "cost": "0.04030831054310861"
+      },
+      {
+        "id": "668mszea",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "124:148",
+        "label": "duplicate",
+        "topic": "\u041a\u043d\u0438\u0436\u043d\u044b\u0439 \u0432\u043e\u0441\u043a\u0440\u0435\u0441\u043d\u0438\u043a",
+        "ms": 1042,
+        "cost": "0.04643135850005453"
+      },
+      {
+        "id": "cbah8kpk",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "179:194",
+        "label": "unrelated",
+        "topic": "\u041c\u0430\u0441\u0442\u0435\u0440\u0441\u043a\u0430\u044f \u043f\u0435\u0440\u0435\u043f\u043b\u0451\u0442\u0430",
+        "ms": 1140,
+        "cost": "0.04717003578429543"
+      },
+      {
+        "id": "dq383h6q",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "63:191",
+        "label": "related",
+        "topic": "Village history club",
+        "ms": 1149,
+        "cost": "0.04758375524084583"
+      },
+      {
+        "id": "4yb9ceu4",
+        "vote": "invalid",
+        "reason": "inconsistent",
+        "claim": "conflict",
+        "key": "96:156",
+        "label": "conflict",
+        "topic": "\u0417\u0432\u0443\u043a \u0432 \u043c\u0430\u043b\u043e\u043c \u0437\u0430\u043b\u0435",
+        "ms": 1481,
+        "cost": "0.045521175697"
+      },
+      {
+        "id": "qa4hetbp",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "71:167",
+        "label": "duplicate",
+        "topic": "Music box collection",
+        "ms": 1145,
+        "cost": "0.03889564665328743"
+      },
+      {
+        "id": "q2cr7nsx",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "138:208",
+        "label": "related",
+        "topic": "\u041c\u0430\u0441\u0442\u0435\u0440\u0441\u043a\u0430\u044f \u043f\u0435\u0440\u0435\u043f\u043b\u0451\u0442\u0430",
+        "ms": 925,
+        "cost": "0.04675631632774502"
+      },
+      {
+        "id": "sjb7xvq3",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "35:207",
+        "label": "related",
+        "topic": "\u041c\u043e\u0440\u0441\u043a\u0430\u044f \u044d\u043a\u0441\u043a\u0443\u0440\u0441\u0438\u044f",
+        "ms": 1022,
+        "cost": "0.048328450264"
+      },
+      {
+        "id": "xcmbhuth",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "50:182",
+        "label": "duplicate",
+        "topic": "Orchard open day",
+        "ms": 1462,
+        "cost": "0.04006007886917837"
+      },
+      {
+        "id": "4m6sdfs7",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "60:83",
+        "label": "conflict",
+        "topic": "Neighbourhood sports day",
+        "ms": 747,
+        "cost": "0.04129521950127974"
+      },
+      {
+        "id": "wgdtcykn",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "55:195",
+        "label": "conflict",
+        "topic": "Sunday at the flea market",
+        "ms": 1220,
+        "cost": "0.045928877415"
+      },
+      {
+        "id": "jaeqevqx",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "149:235",
+        "label": "duplicate",
+        "topic": "\u0410\u043b\u044c\u0431\u043e\u043c \u0440\u0435\u0447\u043d\u044b\u0445 \u043f\u0440\u043e\u0433\u0443\u043b\u043e\u043a",
+        "ms": 1929,
+        "cost": "0.0501488158714583"
+      },
+      {
+        "id": "cchxfand",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "199:228",
+        "label": "related",
+        "topic": "\u0423\u0437\u043e\u0440\u044b \u043d\u0430 \u043f\u0430\u043c\u044f\u0442\u044c",
+        "ms": 998,
+        "cost": "0.048328450263"
+      },
+      {
+        "id": "xtquttk2",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "172:204",
+        "label": "duplicate",
+        "topic": "Studio shelf notes",
+        "ms": 1169,
+        "cost": "0.048990401394"
+      },
+      {
+        "id": "j52n93sh",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "108:144",
+        "label": "duplicate",
+        "topic": "\u0422\u0435\u0442\u0440\u0430\u0434\u044c \u043d\u0430\u0442\u044e\u0440\u043c\u043e\u0440\u0442\u043e\u0432",
+        "ms": 947,
+        "cost": "0.04502471234778316"
+      },
+      {
+        "id": "k4y6feav",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "132:150",
+        "label": "conflict",
+        "topic": "Studio shelf notes",
+        "ms": 796,
+        "cost": "0.04203991452307047"
+      },
+      {
+        "id": "ze2xcwpg",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "214:232",
+        "label": "unrelated",
+        "topic": "\u0423\u043b\u0438\u0446\u044b \u0447\u0435\u0440\u0435\u0437 \u043e\u0431\u044a\u0435\u043a\u0442\u0438\u0432",
+        "ms": 1166,
+        "cost": "0.048245706372"
+      },
+      {
+        "id": "2vmmdw4t",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "174:213",
+        "label": "related",
+        "topic": "\u0417\u0430\u043f\u0438\u0441\u043a\u0438 \u0438\u0437 \u0431\u0438\u0431\u043b\u0438\u043e\u0442\u0435\u043a\u0438",
+        "ms": 1243,
+        "cost": "0.048742169720"
+      },
+      {
+        "id": "ezsr2j8p",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "38:189",
+        "label": "unrelated",
+        "topic": "Notes from the park",
+        "ms": 763,
+        "cost": "0.04121247560996967"
+      },
+      {
+        "id": "wmuescan",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "118:185",
+        "label": "duplicate",
+        "topic": "Village history club",
+        "ms": 1035,
+        "cost": "0.044770462937"
+      },
+      {
+        "id": "qk6hr4af",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "6:54",
+        "label": "related",
+        "topic": "Paper theatre project",
+        "ms": 1206,
+        "cost": "0.0431155851101015"
+      },
+      {
+        "id": "qrnh9bwf",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "74:142",
+        "label": "unrelated",
+        "topic": "\u0417\u0430\u043f\u0438\u0441\u043a\u0438 \u0438\u0437 \u0431\u0438\u0431\u043b\u0438\u043e\u0442\u0435\u043a\u0438",
+        "ms": 1008,
+        "cost": "0.050148815872"
+      },
+      {
+        "id": "4wkbdbej",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "153:164",
+        "label": "duplicate",
+        "topic": "Walking the old railway",
+        "ms": 718,
+        "cost": "0.04303284121879142"
+      },
+      {
+        "id": "5mat9s9r",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "90:103",
+        "label": "unrelated",
+        "topic": "\u0423\u0437\u043e\u0440\u044b \u043d\u0430 \u043f\u0430\u043c\u044f\u0442\u044c",
+        "ms": 879,
+        "cost": "0.04245363398"
+      },
+      {
+        "id": "c9knkv3t",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "104:197",
+        "label": "unrelated",
+        "topic": "\u041a\u0443\u043b\u0438\u0441\u044b \u0438 \u0441\u0446\u0435\u043d\u0430",
+        "ms": 1159,
+        "cost": "0.050397047546"
+      },
+      {
+        "id": "hqhn9vb4",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "36:116",
+        "label": "related",
+        "topic": "\u041e\u0441\u0435\u043d\u043d\u0438\u0439 \u0433\u0430\u0441\u0442\u0440\u043e\u043b\u044c\u043d\u044b\u0439 \u0434\u043d\u0435\u0432\u043d\u0438\u043a",
+        "ms": 879,
+        "cost": "0.04675631632774502"
+      },
+      {
+        "id": "j62p4763",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "32:202",
+        "label": "unrelated",
+        "topic": "Pottery room log",
+        "ms": 916,
+        "cost": "0.041874426741"
+      },
+      {
+        "id": "nqdryzpd",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "47:223",
+        "label": "duplicate",
+        "topic": "\u041a\u0440\u0443\u0436\u043e\u043a \u0442\u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0430",
+        "ms": 792,
+        "cost": "0.04030831054310861"
+      },
+      {
+        "id": "kbtzp7z9",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "101:125",
+        "label": "conflict",
+        "topic": "\u041a\u0440\u0443\u0436\u043e\u043a \u0442\u043a\u0430\u0447\u0435\u0441\u0442\u0432\u0430",
+        "ms": 1100,
+        "cost": "0.046017639044"
+      },
+      {
+        "id": "k3jj8h4n",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "143:160",
+        "label": "duplicate",
+        "topic": "\u041b\u0435\u0442\u043d\u044f\u044f \u0432\u0435\u0440\u0430\u043d\u0434\u0430",
+        "ms": 849,
+        "cost": "0.04551515795809383"
+      },
+      {
+        "id": "s5bxjq72",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "2:4",
+        "label": "duplicate",
+        "topic": "Model making club",
+        "ms": 863,
+        "cost": "0.046756316328"
+      },
+      {
+        "id": "6s6jz6ap",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "76:89",
+        "label": "duplicate",
+        "topic": "Exploring the canal",
+        "ms": 774,
+        "cost": "0.04717003578429543"
+      },
+      {
+        "id": "fgttsfsv",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "29:100",
+        "label": "conflict",
+        "topic": "Sunday at the flea market",
+        "ms": 811,
+        "cost": "0.04245965171717068"
+      },
+      {
+        "id": "fvtg9sqa",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "107:120",
+        "label": "related",
+        "topic": "Walking the old railway",
+        "ms": 875,
+        "cost": "0.039557597784"
+      },
+      {
+        "id": "9bp396yg",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "11:45",
+        "label": "unrelated",
+        "topic": "\u041b\u0435\u0442\u043d\u044f\u044f \u0432\u0435\u0440\u0430\u043d\u0434\u0430",
+        "ms": 922,
+        "cost": "0.039977334979"
+      },
+      {
+        "id": "7vtceumz",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "94:181",
+        "label": "conflict",
+        "topic": "\u041c\u043e\u0440\u0441\u043a\u0430\u044f \u044d\u043a\u0441\u043a\u0443\u0440\u0441\u0438\u044f",
+        "ms": 927,
+        "cost": "0.04717605352184525"
+      },
+      {
+        "id": "wkjjcrbb",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "82:87",
+        "label": "related",
+        "topic": "Sunday cycling journal",
+        "ms": 908,
+        "cost": "0.044522231263"
+      },
+      {
+        "id": "xszmwfgq",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "139:234",
+        "label": "conflict",
+        "topic": "\u0423\u043b\u0438\u0446\u044b \u0447\u0435\u0440\u0435\u0437 \u043e\u0431\u044a\u0435\u043a\u0442\u0438\u0432",
+        "ms": 2118,
+        "cost": "0.04701056573922509"
+      },
+      {
+        "id": "pg3yqjue",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "17:219",
+        "label": "unrelated",
+        "topic": "Winter bakery diary",
+        "ms": 985,
+        "cost": "0.0431155851101015"
+      },
+      {
+        "id": "uxzq87gq",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "119:173",
+        "label": "related",
+        "topic": "\u041a\u043d\u0438\u0436\u043d\u044b\u0439 \u0432\u043e\u0441\u043a\u0440\u0435\u0441\u043d\u0438\u043a",
+        "ms": 920,
+        "cost": "0.048659425829"
+      },
+      {
+        "id": "gkuuzhbx",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "30:176",
+        "label": "related",
+        "topic": "Neighbourhood sports day",
+        "ms": 1103,
+        "cost": "0.043198329002"
+      },
+      {
+        "id": "wh6fj7ky",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "95:147",
+        "label": "related",
+        "topic": "Village history club",
+        "ms": 825,
+        "cost": "0.043777536241"
+      },
+      {
+        "id": "u9sts8pp",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "3:146",
+        "label": "conflict",
+        "topic": "Orchard open day",
+        "ms": 844,
+        "cost": "0.04659082854512486"
+      }
+    ]
+  },
+  "dense": {
+    "direct": {
+      "duplicate": {
+        "precision": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "recall": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "passed": true,
+        "retrieved": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 1.0,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 11,
+          "n": 11,
+          "value": 1.0,
+          "wilson95": [
+            0.7411599827511859,
+            1
+          ]
+        },
+        "recall": {
+          "k": 11,
+          "n": 12,
+          "value": 0.9166666666666666,
+          "wilson95": [
+            0.6461140782014047,
+            0.9851352905492264
+          ]
+        },
+        "passed": true,
+        "retrieved": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 0.75,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 12
+        },
+        "conflict": {
+          "conflict": 11,
+          "invalid": 1
+        },
+        "related": {
+          "related": 22,
+          "unrelated": 10
+        },
+        "unrelated": {
+          "unrelated": 64
+        }
+      },
+      "known": 120,
+      "unknown": 0,
+      "price": "5.53092213973647543",
+      "reasons": {
+        "positive": 23,
+        "negative": 95,
+        "local-veto": 1,
+        "uncertain": 1
+      },
+      "calls": 120,
+      "medianMs": 882.5,
+      "p95Ms": 1177,
+      "timed": 120,
+      "rejected": 1
+    },
+    "all": {
+      "duplicate": {
+        "precision": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "recall": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "passed": true,
+        "retrieved": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 1.0,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 11,
+          "n": 11,
+          "value": 1.0,
+          "wilson95": [
+            0.7411599827511859,
+            1
+          ]
+        },
+        "recall": {
+          "k": 11,
+          "n": 12,
+          "value": 0.9166666666666666,
+          "wilson95": [
+            0.6461140782014047,
+            0.9851352905492264
+          ]
+        },
+        "passed": true,
+        "retrieved": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 0.75,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 12
+        },
+        "conflict": {
+          "conflict": 11,
+          "invalid": 1
+        },
+        "related": {
+          "related": 22,
+          "unrelated": 10
+        },
+        "unrelated": {
+          "missed": 49,
+          "unrelated": 15
+        }
+      },
+      "known": 71,
+      "unknown": 0,
+      "price": "3.23564270120118048",
+      "reasons": {
+        "positive": 23,
+        "negative": 47,
+        "local-veto": 1
+      },
+      "calls": 71,
+      "medianMs": 875,
+      "p95Ms": 1139,
+      "timed": 71,
+      "rejected": 1
+    },
+    "priority": {
+      "duplicate": {
+        "precision": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "recall": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "passed": true,
+        "retrieved": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 1.0,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 11,
+          "n": 11,
+          "value": 1.0,
+          "wilson95": [
+            0.7411599827511859,
+            1
+          ]
+        },
+        "recall": {
+          "k": 11,
+          "n": 12,
+          "value": 0.9166666666666666,
+          "wilson95": [
+            0.6461140782014047,
+            0.9851352905492264
+          ]
+        },
+        "passed": true,
+        "retrieved": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 0.75,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 12
+        },
+        "conflict": {
+          "conflict": 11,
+          "invalid": 1
+        },
+        "related": {
+          "related": 22,
+          "unrelated": 10
+        },
+        "unrelated": {
+          "missed": 49,
+          "unrelated": 15
+        }
+      },
+      "known": 71,
+      "unknown": 0,
+      "price": "3.23564270120118048",
+      "reasons": {
+        "positive": 23,
+        "negative": 47,
+        "local-veto": 1
+      },
+      "calls": 71,
+      "medianMs": 875,
+      "p95Ms": 1139,
+      "timed": 71,
+      "rejected": 1
+    },
+    "pass": true,
+    "decisions": [
+      {
+        "id": "0494c8bceb7c75e2",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "4:13",
+        "label": "conflict",
+        "topic": "\u0421\u043e\u0441\u0442\u0430\u0432 \u043a\u043e\u043c\u0430\u043d\u0434\u044b",
+        "ms": 730,
+        "cost": "0.0447704629363031"
+      },
+      {
+        "id": "758f18ca7de32c7e",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "9:11",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 736,
+        "cost": "0.044935950720"
+      },
+      {
+        "id": "7f8c8ac30483af7a",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "6:14",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 790,
+        "cost": "0.04824570637132646"
+      },
+      {
+        "id": "cef43b4ecbb8d413",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "8:9",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 745,
+        "cost": "0.04063326837079911"
+      },
+      {
+        "id": "2d2515598cdf670e",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "5:12",
+        "label": "conflict",
+        "topic": "\u0414\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u0437\u0430\u043d\u044f\u0442\u0438\u044f",
+        "ms": 930,
+        "cost": "0.048080218591"
+      },
+      {
+        "id": "8db148b788ec30b0",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "10:11",
+        "label": "conflict",
+        "topic": "\u0412\u0440\u0435\u043c\u044f \u043d\u0430 \u043e\u0442\u0432\u0435\u0442",
+        "ms": 766,
+        "cost": "0.04741826745822567"
+      },
+      {
+        "id": "d0f0d38198e555d4",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "11:14",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 812,
+        "cost": "0.0484939380452567"
+      },
+      {
+        "id": "725b0227294051e0",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "6:9",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 862,
+        "cost": "0.04816296248001639"
+      },
+      {
+        "id": "ecddf549310d51ed",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "0:12",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 960,
+        "cost": "0.046011621307"
+      },
+      {
+        "id": "6e204faa8b77c31b",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "4:8",
+        "label": "duplicate",
+        "topic": "\u0421\u043e\u0441\u0442\u0430\u0432 \u043a\u043e\u043c\u0430\u043d\u0434\u044b",
+        "ms": 1023,
+        "cost": "0.04386028013189222"
+      },
+      {
+        "id": "54216a2a7aee8d5b",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "1:3",
+        "label": "duplicate",
+        "topic": "\u0427\u0438\u0441\u043b\u043e \u0437\u0430\u043d\u044f\u0442\u0438\u0439",
+        "ms": 1004,
+        "cost": "0.043529304567"
+      },
+      {
+        "id": "911be537ec632eea",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "1:8",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 767,
+        "cost": "0.04096424393603942"
+      },
+      {
+        "id": "8b646e3ed1fdd808",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "8:13",
+        "label": "conflict",
+        "topic": "\u0421\u043e\u0441\u0442\u0430\u0432 \u043a\u043e\u043c\u0430\u043d\u0434\u044b",
+        "ms": 821,
+        "cost": "0.042122658415"
+      },
+      {
+        "id": "cacfeca6a1865816",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "2:9",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 807,
+        "cost": "0.048576681937"
+      },
+      {
+        "id": "bee2e4b804e37a9e",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "3:9",
+        "label": "related",
+        "topic": "\u0412\u0435\u0441\u0435\u043d\u043d\u0438\u0439 \u043a\u0443\u0440\u0441 Dune",
+        "ms": 1105,
+        "cost": "0.044191255698"
+      },
+      {
+        "id": "e555e5aa55ff43c3",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "2:4",
+        "label": "duplicate",
+        "topic": "\u0421\u043e\u0441\u0442\u0430\u0432 \u043a\u043e\u043c\u0430\u043d\u0434\u044b",
+        "ms": 774,
+        "cost": "0.04981784030621799"
+      },
+      {
+        "id": "9822e2ed9c44c51c",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "0:6",
+        "label": "duplicate",
+        "topic": "\u0412\u0440\u0435\u043c\u044f \u043d\u0430 \u043e\u0442\u0432\u0435\u0442",
+        "ms": 871,
+        "cost": "0.045680645742"
+      },
+      {
+        "id": "5e9f629873e20e04",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "2:14",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 1168,
+        "cost": "0.04816296248001639"
+      },
+      {
+        "id": "614ac4fdbb488f15",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "8:12",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 1019,
+        "cost": "0.04485320682761319"
+      },
+      {
+        "id": "0a958eeb5fc56541",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "7:12",
+        "label": "related",
+        "topic": "\u0412\u0435\u0441\u0435\u043d\u043d\u0438\u0439 \u043a\u0443\u0440\u0441 Dune",
+        "ms": 849,
+        "cost": "0.045432414067"
+      },
+      {
+        "id": "8b59929babd9da0c",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "4:6",
+        "label": "related",
+        "topic": "\u0424\u0438\u043d\u0430\u043b \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u044b Echo",
+        "ms": 876,
+        "cost": "0.050148815872"
+      },
+      {
+        "id": "11fa081e136e3ab5",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "0:7",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 735,
+        "cost": "0.043694792350"
+      },
+      {
+        "id": "5b9022d37a89d7b9",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "3:8",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 830,
+        "cost": "0.04427399958844262"
+      },
+      {
+        "id": "b61aaac48d9b99ef",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "2:15",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 1318,
+        "cost": "0.05031430365407846"
+      },
+      {
+        "id": "c0a64dd176a36d5d",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "5:6",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 874,
+        "cost": "0.049735096415"
+      },
+      {
+        "id": "9ed6a1eae9033dca",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "1:12",
+        "label": "related",
+        "topic": "\u0412\u0435\u0441\u0435\u043d\u043d\u0438\u0439 \u043a\u0443\u0440\u0441 Dune",
+        "ms": 851,
+        "cost": "0.044356743481"
+      },
+      {
+        "id": "aaaa54c15c086ca8",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "5:8",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 775,
+        "cost": "0.04394302402320231"
+      },
+      {
+        "id": "adf625f1bc8c1933",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "4:14",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 924,
+        "cost": "0.049817840307"
+      },
+      {
+        "id": "224eb4d943ce8ede",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "3:7",
+        "label": "conflict",
+        "topic": "\u0427\u0438\u0441\u043b\u043e \u0437\u0430\u043d\u044f\u0442\u0438\u0439",
+        "ms": 702,
+        "cost": "0.045101438502"
+      },
+      {
+        "id": "e11f4525a7d4016f",
+        "vote": "invalid",
+        "reason": "local-veto",
+        "claim": "conflict",
+        "key": "9:12",
+        "label": "conflict",
+        "topic": "\u0414\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u0437\u0430\u043d\u044f\u0442\u0438\u044f",
+        "ms": 839,
+        "cost": "0.04576338963202407"
+      },
+      {
+        "id": "bfcdb34c670dac1e",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "9:10",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 1048,
+        "cost": "0.047749243024"
+      },
+      {
+        "id": "e091aa6edbf3689f",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "2:8",
+        "label": "duplicate",
+        "topic": "\u0421\u043e\u0441\u0442\u0430\u0432 \u043a\u043e\u043c\u0430\u043d\u0434\u044b",
+        "ms": 801,
+        "cost": "0.044191255698"
+      },
+      {
+        "id": "33fd1b749098b094",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "12:13",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 943,
+        "cost": "0.04551515795809383"
+      },
+      {
+        "id": "6d295e65d0f2a21a",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "7:9",
+        "label": "related",
+        "topic": "\u0412\u0435\u0441\u0435\u043d\u043d\u0438\u0439 \u043a\u0443\u0440\u0441 Dune",
+        "ms": 1062,
+        "cost": "0.04220540230569062"
+      },
+      {
+        "id": "617dca6c51cb1ee7",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "7:10",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 890,
+        "cost": "0.046425340763"
+      },
+      {
+        "id": "6f2e4ba8d4808417",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "6:7",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 895,
+        "cost": "0.04534967017547367"
+      },
+      {
+        "id": "7be84735d704fb1c",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "8:10",
+        "label": "related",
+        "topic": "\u0424\u0438\u043d\u0430\u043b \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u044b Echo",
+        "ms": 946,
+        "cost": "0.04286735343617127"
+      },
+      {
+        "id": "87ccd896026b82a3",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "7:15",
+        "label": "conflict",
+        "topic": "\u0427\u0438\u0441\u043b\u043e \u0437\u0430\u043d\u044f\u0442\u0438\u0439",
+        "ms": 751,
+        "cost": "0.045432414068"
+      },
+      {
+        "id": "7076ef571825be6f",
+        "vote": "unrelated",
+        "reason": "uncertain",
+        "claim": "unrelated",
+        "key": "4:5",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 1113,
+        "cost": "0.04857668193656679"
+      },
+      {
+        "id": "27107041beff89b1",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "1:9",
+        "label": "related",
+        "topic": "\u0412\u0435\u0441\u0435\u043d\u043d\u0438\u0439 \u043a\u0443\u0440\u0441 Dune",
+        "ms": 1256,
+        "cost": "0.041377963394"
+      },
+      {
+        "id": "8287a42cc46066fb",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "0:14",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 890,
+        "cost": "0.0493213769583575"
+      },
+      {
+        "id": "27b0a9818eecd535",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "3:4",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 844,
+        "cost": "0.049155889178"
+      },
+      {
+        "id": "f84f26c8b3f270dc",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "3:14",
+        "label": "related",
+        "topic": "\u0412\u0435\u0441\u0435\u043d\u043d\u0438\u0439 \u043a\u0443\u0440\u0441 Dune",
+        "ms": 2055,
+        "cost": "0.04799747469739623"
+      },
+      {
+        "id": "9da332b5e0b07489",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "1:11",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 947,
+        "cost": "0.044273999589"
+      },
+      {
+        "id": "86859b449efcb67a",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "1:13",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 826,
+        "cost": "0.041626195067"
+      },
+      {
+        "id": "8ead15216154b680",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "4:9",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 1110,
+        "cost": "0.043281072893"
+      },
+      {
+        "id": "9bfa41faff09cc3d",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "10:15",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 1177,
+        "cost": "0.04874216971918694"
+      },
+      {
+        "id": "f89d639a9a8abe73",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "9:13",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 1056,
+        "cost": "0.042536377871"
+      },
+      {
+        "id": "ea1d4f8c3cdb0e8e",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "2:3",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 879,
+        "cost": "0.05072802311062886"
+      },
+      {
+        "id": "c8fd5b5237446d1a",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "2:6",
+        "label": "related",
+        "topic": "\u0424\u0438\u043d\u0430\u043b \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u044b Echo",
+        "ms": 1131,
+        "cost": "0.049735096416"
+      },
+      {
+        "id": "dc5aced73e4e75c4",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "1:10",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 860,
+        "cost": "0.0468390602190551"
+      },
+      {
+        "id": "d39bdedd3c2ea8c9",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "6:15",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 893,
+        "cost": "0.05114174256717927"
+      },
+      {
+        "id": "9e614124c6af81e7",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "9:14",
+        "label": "duplicate",
+        "topic": "\u0414\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u0437\u0430\u043d\u044f\u0442\u0438\u044f",
+        "ms": 853,
+        "cost": "0.044356743480"
+      },
+      {
+        "id": "5f07c8c95805c891",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "3:11",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 806,
+        "cost": "0.04708729189298534"
+      },
+      {
+        "id": "27c6e6eace7fee74",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "1:6",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 749,
+        "cost": "0.047749243024"
+      },
+      {
+        "id": "aaaecff0690271af",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "8:11",
+        "label": "related",
+        "topic": "\u0424\u0438\u043d\u0430\u043b \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u044b Echo",
+        "ms": 854,
+        "cost": "0.044770462937"
+      },
+      {
+        "id": "0106809a49af91f6",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "11:13",
+        "label": "related",
+        "topic": "\u0424\u0438\u043d\u0430\u043b \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u044b Echo",
+        "ms": 965,
+        "cost": "0.04493595071892326"
+      },
+      {
+        "id": "d01cacc4cd1c7078",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "4:10",
+        "label": "related",
+        "topic": "\u0424\u0438\u043d\u0430\u043b \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u044b Echo",
+        "ms": 794,
+        "cost": "0.0484939380452567"
+      },
+      {
+        "id": "3c957fa09786937c",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "0:3",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 777,
+        "cost": "0.046921804111"
+      },
+      {
+        "id": "bf0398651fea31f5",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "1:15",
+        "label": "duplicate",
+        "topic": "\u0427\u0438\u0441\u043b\u043e \u0437\u0430\u043d\u044f\u0442\u0438\u0439",
+        "ms": 780,
+        "cost": "0.043860280132"
+      },
+      {
+        "id": "b8ee5a81f798fda7",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "5:9",
+        "label": "duplicate",
+        "topic": "\u0414\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u0437\u0430\u043d\u044f\u0442\u0438\u044f",
+        "ms": 757,
+        "cost": "0.04336381678403174"
+      },
+      {
+        "id": "de21baab3aa491e8",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "4:11",
+        "label": "related",
+        "topic": "\u0424\u0438\u043d\u0430\u043b \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u044b Echo",
+        "ms": 996,
+        "cost": "0.047418267459"
+      },
+      {
+        "id": "957e62ca024d07ee",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "10:13",
+        "label": "related",
+        "topic": "\u0424\u0438\u043d\u0430\u043b \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u044b Echo",
+        "ms": 724,
+        "cost": "0.043529304567"
+      },
+      {
+        "id": "745a5295b912dafb",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "7:11",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 953,
+        "cost": "0.04907314528442727"
+      },
+      {
+        "id": "480e5e9264d9262a",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "12:14",
+        "label": "conflict",
+        "topic": "\u0414\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u0437\u0430\u043d\u044f\u0442\u0438\u044f",
+        "ms": 972,
+        "cost": "0.03881892049952717"
+      },
+      {
+        "id": "0756119995dc8efb",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "1:7",
+        "label": "conflict",
+        "topic": "\u0427\u0438\u0441\u043b\u043e \u0437\u0430\u043d\u044f\u0442\u0438\u0439",
+        "ms": 892,
+        "cost": "0.041791682850"
+      },
+      {
+        "id": "ec12fc12fd31e88c",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "0:9",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 776,
+        "cost": "0.042784609545"
+      },
+      {
+        "id": "e4a1a55e6f807991",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "0:5",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 1239,
+        "cost": "0.04559790185"
+      },
+      {
+        "id": "a10848316f3bf4e2",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "0:15",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 900,
+        "cost": "0.04774924302346598"
+      },
+      {
+        "id": "ea388aae646b7680",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "8:14",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 839,
+        "cost": "0.0451841823928535"
+      },
+      {
+        "id": "1e2e483252d1ec6f",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "3:6",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 870,
+        "cost": "0.05081076700193894"
+      },
+      {
+        "id": "3741ccc5c92eda64",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "3:5",
+        "label": "related",
+        "topic": "\u0412\u0435\u0441\u0435\u043d\u043d\u0438\u0439 \u043a\u0443\u0440\u0441 Dune",
+        "ms": 923,
+        "cost": "0.047252779678"
+      },
+      {
+        "id": "8d305de0dcfa4d30",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "10:12",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 1139,
+        "cost": "0.04923863306704743"
+      },
+      {
+        "id": "d63aada6f2d35abf",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "3:10",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 948,
+        "cost": "0.04841119415394662"
+      },
+      {
+        "id": "ddcf2c6ef0896506",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "0:11",
+        "label": "conflict",
+        "topic": "\u0412\u0440\u0435\u043c\u044f \u043d\u0430 \u043e\u0442\u0432\u0435\u0442",
+        "ms": 731,
+        "cost": "0.045928877415"
+      },
+      {
+        "id": "863aea221f621a12",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "2:5",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 1008,
+        "cost": "0.048411194155"
+      },
+      {
+        "id": "0284c99ea6bf82a5",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "6:8",
+        "label": "related",
+        "topic": "\u0424\u0438\u043d\u0430\u043b \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u044b Echo",
+        "ms": 819,
+        "cost": "0.04377753624058214"
+      },
+      {
+        "id": "906ecf89b744837b",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "5:10",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 936,
+        "cost": "0.0468390602190551"
+      },
+      {
+        "id": "671caa2381a511d7",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "3:12",
+        "label": "related",
+        "topic": "\u0412\u0435\u0441\u0435\u043d\u043d\u0438\u0439 \u043a\u0443\u0440\u0441 Dune",
+        "ms": 995,
+        "cost": "0.04741826745822567"
+      },
+      {
+        "id": "0c24cfe34c14652e",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "0:13",
+        "label": "related",
+        "topic": "\u0424\u0438\u043d\u0430\u043b \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u044b Echo",
+        "ms": 788,
+        "cost": "0.043529304567"
+      },
+      {
+        "id": "12bbe3c1107ff860",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "12:15",
+        "label": "related",
+        "topic": "\u0412\u0435\u0441\u0435\u043d\u043d\u0438\u0439 \u043a\u0443\u0440\u0441 Dune",
+        "ms": 1056,
+        "cost": "0.048742169720"
+      },
+      {
+        "id": "53e2b40186704844",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "0:2",
+        "label": "related",
+        "topic": "\u0424\u0438\u043d\u0430\u043b \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u044b Echo",
+        "ms": 867,
+        "cost": "0.04584613352333414"
+      },
+      {
+        "id": "43f9091624e22d37",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "1:4",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 859,
+        "cost": "0.047335523568"
+      },
+      {
+        "id": "675feb371f0d40df",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "6:11",
+        "label": "conflict",
+        "topic": "\u0412\u0440\u0435\u043c\u044f \u043d\u0430 \u043e\u0442\u0432\u0435\u0442",
+        "ms": 1024,
+        "cost": "0.05081076700193894"
+      },
+      {
+        "id": "ee4d2cfc7ca8e18e",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "6:13",
+        "label": "related",
+        "topic": "\u0424\u0438\u043d\u0430\u043b \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u044b Echo",
+        "ms": 1078,
+        "cost": "0.0451841823928535"
+      },
+      {
+        "id": "79bc541006de58dc",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "2:7",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 874,
+        "cost": "0.045266926286"
+      },
+      {
+        "id": "512ce87cd409c1db",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "0:4",
+        "label": "related",
+        "topic": "\u0424\u0438\u043d\u0430\u043b \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u044b Echo",
+        "ms": 789,
+        "cost": "0.04799747469739623"
+      },
+      {
+        "id": "7828177acd49894c",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "1:2",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 1074,
+        "cost": "0.04394302402320231"
+      },
+      {
+        "id": "15c18e1561862390",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "6:10",
+        "label": "duplicate",
+        "topic": "\u0412\u0440\u0435\u043c\u044f \u043d\u0430 \u043e\u0442\u0432\u0435\u0442",
+        "ms": 794,
+        "cost": "0.045680645741"
+      },
+      {
+        "id": "ebcaddcb97876afe",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "2:11",
+        "label": "related",
+        "topic": "\u0424\u0438\u043d\u0430\u043b \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u044b Echo",
+        "ms": 875,
+        "cost": "0.047749243024"
+      },
+      {
+        "id": "4b7a898fb02d1b41",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "4:7",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 678,
+        "cost": "0.04493595072"
+      },
+      {
+        "id": "913a5bd538d53423",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "11:12",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 1262,
+        "cost": "0.05089351089324903"
+      },
+      {
+        "id": "05f8b835b41aa612",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "5:14",
+        "label": "duplicate",
+        "topic": "\u0414\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u0437\u0430\u043d\u044f\u0442\u0438\u044f",
+        "ms": 875,
+        "cost": "0.047914730807"
+      },
+      {
+        "id": "6b1360706df26e36",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "2:10",
+        "label": "related",
+        "topic": "\u0424\u0438\u043d\u0430\u043b \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u044b Echo",
+        "ms": 1026,
+        "cost": "0.04584613352333414"
+      },
+      {
+        "id": "29371a91731552b4",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "2:12",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 880,
+        "cost": "0.048328450263"
+      },
+      {
+        "id": "38c49389dee3cd52",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "1:5",
+        "label": "related",
+        "topic": "\u0412\u0435\u0441\u0435\u043d\u043d\u0438\u0439 \u043a\u0443\u0440\u0441 Dune",
+        "ms": 712,
+        "cost": "0.042701865654"
+      },
+      {
+        "id": "63f65197624168c8",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "3:13",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 885,
+        "cost": "0.04592887741464424"
+      },
+      {
+        "id": "102095856208eb12",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "5:15",
+        "label": "related",
+        "topic": "\u0412\u0435\u0441\u0435\u043d\u043d\u0438\u0439 \u043a\u0443\u0440\u0441 Dune",
+        "ms": 784,
+        "cost": "0.047335523567"
+      },
+      {
+        "id": "131e275c704e2f26",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "0:1",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 1071,
+        "cost": "0.04609436519726438"
+      },
+      {
+        "id": "f3cd0cfc2406b59a",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "13:14",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 969,
+        "cost": "0.04584613352333414"
+      },
+      {
+        "id": "a083c35339f44011",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "4:12",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 927,
+        "cost": "0.0472527796756055"
+      },
+      {
+        "id": "5f0ee2671d1582d5",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "11:15",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 901,
+        "cost": "0.047914730807"
+      },
+      {
+        "id": "4755d0e87eddef70",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "13:15",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 1011,
+        "cost": "0.048990401394"
+      },
+      {
+        "id": "8e5bf8e47eccced4",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "5:13",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 1127,
+        "cost": "0.04410851180582247"
+      },
+      {
+        "id": "27df50ac7b3ea4a0",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "7:14",
+        "label": "related",
+        "topic": "\u0412\u0435\u0441\u0435\u043d\u043d\u0438\u0439 \u043a\u0443\u0440\u0441 Dune",
+        "ms": 910,
+        "cost": "0.046011621306"
+      },
+      {
+        "id": "2078f2cd5fb57032",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "10:14",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 1479,
+        "cost": "0.04882491361049703"
+      },
+      {
+        "id": "3f9988448bcd46cf",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "1:14",
+        "label": "related",
+        "topic": "\u0412\u0435\u0441\u0435\u043d\u043d\u0438\u0439 \u043a\u0443\u0440\u0441 Dune",
+        "ms": 759,
+        "cost": "0.04468771904499303"
+      },
+      {
+        "id": "11774fbcac1c3845",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "7:8",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 971,
+        "cost": "0.042288146199"
+      },
+      {
+        "id": "e86d220d395fe6c8",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "7:13",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 799,
+        "cost": "0.04295009732748135"
+      },
+      {
+        "id": "a4698025a6252d88",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "0:8",
+        "label": "related",
+        "topic": "\u0424\u0438\u043d\u0430\u043b \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u044b Echo",
+        "ms": 908,
+        "cost": "0.04261912176224102"
+      },
+      {
+        "id": "d5e8e6c8cb61b75f",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "9:15",
+        "label": "related",
+        "topic": "\u0412\u0435\u0441\u0435\u043d\u043d\u0438\u0439 \u043a\u0443\u0440\u0441 Dune",
+        "ms": 787,
+        "cost": "0.045266926285"
+      },
+      {
+        "id": "6f6ea0ac0272c075",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "0:10",
+        "label": "duplicate",
+        "topic": "\u0412\u0440\u0435\u043c\u044f \u043d\u0430 \u043e\u0442\u0432\u0435\u0442",
+        "ms": 825,
+        "cost": "0.04402576791451238"
+      },
+      {
+        "id": "dfcdf9f08536cb45",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "5:7",
+        "label": "related",
+        "topic": "\u0412\u0435\u0441\u0435\u043d\u043d\u0438\u0439 \u043a\u0443\u0440\u0441 Dune",
+        "ms": 802,
+        "cost": "0.04452223126237286"
+      },
+      {
+        "id": "d5490b5cb276d9fd",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "5:11",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 953,
+        "cost": "0.046756316328"
+      },
+      {
+        "id": "dc8507219d55a0d9",
+        "vote": "duplicate",
+        "reason": "positive",
+        "claim": "duplicate",
+        "key": "3:15",
+        "label": "duplicate",
+        "topic": "\u0427\u0438\u0441\u043b\u043e \u0437\u0430\u043d\u044f\u0442\u0438\u0439",
+        "ms": 843,
+        "cost": "0.04717003578429543"
+      },
+      {
+        "id": "a286f055ca84dfa4",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "4:15",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 901,
+        "cost": "0.049983328091"
+      },
+      {
+        "id": "fe84bda5d8284f30",
+        "vote": "related",
+        "reason": "negative",
+        "claim": "related",
+        "key": "14:15",
+        "label": "related",
+        "topic": "\u0412\u0435\u0441\u0435\u043d\u043d\u0438\u0439 \u043a\u0443\u0440\u0441 Dune",
+        "ms": 1012,
+        "cost": "0.03881892049952717"
+      },
+      {
+        "id": "87e55f4ed77ffe26",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "6:12",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 942,
+        "cost": "0.051141742568"
+      },
+      {
+        "id": "807a4c613ac016ba",
+        "vote": "unrelated",
+        "reason": "negative",
+        "claim": "unrelated",
+        "key": "8:15",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0440\u0430\u0434\u0438\u043e\u0438\u0433\u0440\u0430",
+        "ms": 880,
+        "cost": "0.0468390602190551"
+      },
+      {
+        "id": "fc075d471cb61b94",
+        "vote": "conflict",
+        "reason": "positive",
+        "claim": "conflict",
+        "key": "2:13",
+        "label": "conflict",
+        "topic": "\u0421\u043e\u0441\u0442\u0430\u0432 \u043a\u043e\u043c\u0430\u043d\u0434\u044b",
+        "ms": 928,
+        "cost": "0.045101438502"
+      }
+    ]
+  }
+}

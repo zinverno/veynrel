@@ -1,0 +1,144 @@
+[
+  {
+    "raw": "cfbe3d8c1251f24838339042f6a2e5ad32a1e645cb788b8a6bc544595f54c45c",
+    "versions": {
+      "obsidian": "1.13.7",
+      "electron": "43.6.0"
+    },
+    "delayMs": 0,
+    "atOriginalCheck": {
+      "elapsedMs": 620,
+      "editor": true,
+      "disk": true,
+      "active": 0
+    },
+    "converged": {
+      "elapsedMs": 626,
+      "editor": true,
+      "disk": true,
+      "active": 0
+    },
+    "imports": [
+      {
+        "path": "Recall import a27617ec1aae1abb9cb2.md",
+        "clicks": 1,
+        "confirmed": true,
+        "elapsedMs": 93,
+        "onDisk": true,
+        "active": 2
+      },
+      {
+        "path": "Recall import 71692dbf60cc1dcc697c.md",
+        "clicks": 1,
+        "confirmed": true,
+        "elapsedMs": 96,
+        "onDisk": true,
+        "active": 3
+      },
+      {
+        "path": "Recall import 3fc238adcd9801c9de0a.md",
+        "clicks": 1,
+        "confirmed": true,
+        "elapsedMs": 90,
+        "onDisk": true,
+        "active": 1
+      }
+    ],
+    "checks": [
+      "Fresh install loads default settings without keys or a Recall store",
+      "RU generation uses the captured editor and admits two questions",
+      "Import starts with a complete current inventory",
+      "csv preview leaves the destination and inventory untouched",
+      "csv exact Markdown read-back and fresh independent schedules",
+      "A repeated CSV identifies its source and has no confirmation action",
+      "word preview leaves the destination and inventory untouched",
+      "word exact Markdown read-back and fresh independent schedules",
+      "Two senses produce exactly two forward cards and one reverse card",
+      "Portable CSV retains the selected directions and variants without paths or scheduling data",
+      "Exported senses map back to all three present identities and cannot be added twice",
+      "Word answers and examples are absent until reveal",
+      "A declared alternative matches in context before manual grading",
+      "Only the chosen word direction changed schedule",
+      "anki preview leaves the destination and inventory untouched",
+      "anki exact Markdown read-back and fresh independent schedules",
+      "Undo requires a separate decision and the note still exists",
+      "Anki text undo removes only the imported note and archives its card"
+    ],
+    "artifacts": {
+      "main.js": "85cff4ac7aed91a8814127348f955c21be9bb5dc2e5f352166793e49b194e64a",
+      "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    }
+  },
+  {
+    "raw": "96796b1a59097d717b7cfb53eeb8eb6536da9bcab5ea29cd47c8c6bc0f928511",
+    "versions": {
+      "obsidian": "1.13.7",
+      "electron": "43.6.0"
+    },
+    "delayMs": 450,
+    "atOriginalCheck": {
+      "elapsedMs": 621,
+      "editor": true,
+      "disk": true,
+      "active": 2
+    },
+    "converged": {
+      "elapsedMs": 842,
+      "editor": true,
+      "disk": true,
+      "active": 0
+    },
+    "imports": [
+      {
+        "path": "Recall import a27617ec1aae1abb9cb2.md",
+        "clicks": 1,
+        "confirmed": true,
+        "elapsedMs": 561,
+        "onDisk": true,
+        "active": 2
+      },
+      {
+        "path": "Recall import 71692dbf60cc1dcc697c.md",
+        "clicks": 1,
+        "confirmed": true,
+        "elapsedMs": 551,
+        "onDisk": true,
+        "active": 3
+      },
+      {
+        "path": "Recall import 3fc238adcd9801c9de0a.md",
+        "clicks": 1,
+        "confirmed": true,
+        "elapsedMs": 560,
+        "onDisk": true,
+        "active": 1
+      }
+    ],
+    "checks": [
+      "Fresh install loads default settings without keys or a Recall store",
+      "RU generation uses the captured editor and admits two questions",
+      "Import starts with a complete current inventory",
+      "csv preview leaves the destination and inventory untouched",
+      "csv exact Markdown read-back and fresh independent schedules",
+      "A repeated CSV identifies its source and has no confirmation action",
+      "word preview leaves the destination and inventory untouched",
+      "word exact Markdown read-back and fresh independent schedules",
+      "Two senses produce exactly two forward cards and one reverse card",
+      "Portable CSV retains the selected directions and variants without paths or scheduling data",
+      "Exported senses map back to all three present identities and cannot be added twice",
+      "Word answers and examples are absent until reveal",
+      "A declared alternative matches in context before manual grading",
+      "Only the chosen word direction changed schedule",
+      "anki preview leaves the destination and inventory untouched",
+      "anki exact Markdown read-back and fresh independent schedules",
+      "Undo requires a separate decision and the note still exists",
+      "Anki text undo removes only the imported note and archives its card"
+    ],
+    "artifacts": {
+      "main.js": "85cff4ac7aed91a8814127348f955c21be9bb5dc2e5f352166793e49b194e64a",
+      "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    }
+  }
+]
