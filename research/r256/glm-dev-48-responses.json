@@ -1,0 +1,146 @@
+[
+  {
+    "id": "128db75c73fa32eb",
+    "content": "{\"targets\":{\"left\":\"sketching\",\"right\":\"sketching\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Does the Cloud Museum allow pencil drawings by visitors in the textile gallery?\",\"No, all sketching there is banned.\",\"Can visitors sketch in pencil in the Cloud Museum textile gallery?\",\"Yes, pencil sketching is allowed.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "e64c0d9dde0b23a6",
+    "content": "{\"targets\":{\"left\":\"формат\",\"right\":\"цвет\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"В каком формате «Клён» хранит сканы старых открыток?\",\"В формате TIFF.\",\"Какого цвета шарфы у хора «Лира» на зимнем концерте?\",\"Бордовые.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "31ee04f76b2a9506",
+    "content": "{\"targets\":{\"left\":\"entry\",\"right\":\"entry\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Пускает ли «Луна» опоздавших в зал во время первого фильма?\",\"Да, до конца первой сцены.\",\"Можно ли войти в зал «Луны» после начала первого фильма, пока он идёт?\",\"Нет, вход закрыт на весь фильм.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "212e162b34dda764",
+    "content": "{\"targets\":{\"left\":\"penalty\",\"right\":\"penalty\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"What does an Orbit Trail player lose for landing on a comet with an empty hand?\",\"Their next turn.\",\"In Orbit Trail, what is the penalty for reaching a comet without any cards in hand?\",\"Skip one turn immediately after this one.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "b2490133a48b0225",
+    "content": "{\"targets\":{\"left\":\"flowers\",\"right\":\"floor\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Which flowers bloom first\",\"Crocuses.\",\"На каком этаже резиденции Indigo\",\"На третьем.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "300fd912cebbf44d",
+    "content": "{\"targets\":{\"left\":\"copies\",\"right\":\"copies\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How long does the Nacre Archive retain temporary copies of photographs?\",\"48 hours.\",\"Сколько времени архив Nacre хранит временные копии снимков?\",\"Двое суток.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "a85d622256c016b7",
+    "content": "{\"targets\":{\"left\":\"cubes\",\"right\":\"cubes\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько кубиков в малом наборе Clover?\",\"Двадцать.\",\"How many cubes come in the large set from Clover Toy Workshop?\",\"Forty.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "82bcc6eff194f32b",
+    "content": "{\"targets\":{\"left\":\"selector\",\"right\":\"location\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"open\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Who selects the works\",\"The resident artists.\",\"Где проходит итоговая выставка\",\"В старой мельнице.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "ee1035996ef4269c",
+    "content": "{\"targets\":{\"left\":\"color\",\"right\":\"number\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Какого цвета флаги участников парада Fox Ridge?\",\"Оранжевые.\",\"How many wheels does Clover Toy Workshop put on its wooden cart?\",\"Four.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "e4680e218785cad0",
+    "content": "{\"targets\":{\"left\":\"road\",\"right\":\"trading\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"What is the name of the road behind Maplewood’s model station?\",\"Orchard Lane.\",\"How often may a player trade during a turn of Orbit Trail?\",\"Once per turn.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "1e36c987f40edd5b",
+    "content": "{\"targets\":{\"left\":\"capacity\",\"right\":\"capacity\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"What is the seating capacity of the dome theatre at Pebble Planetarium?\",\"80 people.\",\"How many visitors can sit under the Pebble Planetarium dome at once?\",\"Eighty.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "bed414ed238a0007",
+    "content": "{\"targets\":{\"left\":\"table\",\"right\":\"seascapes\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"How far ahead can diners reserve a table\",\"Up to four weeks ahead.\",\"Which gallery holds the Cloud Museum’s seascapes\",\"The blue gallery.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "0470fe9a25fbae2b",
+    "content": "{\"targets\":{\"left\":\"clock\",\"right\":\"clock\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"stationary clock\",\"7:45.\",\"fixed clock\",\"A quarter to eight.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "adc55328e6eaafb9",
+    "content": "{\"targets\":{\"left\":\"atlas\",\"right\":\"atlas\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Где в «Клёне» можно работать с редкими атласами?\",\"Только в читальном зале.\",\"В каком единственном помещении библиотеки «Клён» разрешено изучать редкие атласы?\",\"В читальном зале.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "2ca593ac10bfd5df",
+    "content": "{\"targets\":{\"left\":\"works\",\"right\":\"pieces\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько работ должно быть в портфолио каждого кандидата на осеннюю смену Indigo?\",\"Ровно пять.\",\"How many pieces must each applicant submit in the portfolio for Indigo Art Residency’s autumn session?\",\"Exactly seven.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "e40fbd6ba8647a95",
+    "content": "{\"targets\": {\"left\": \"quantity\", \"right\": \"price\"}, \"direction\": \"unclear\", \"goal\": \"different\", \"scope\": \"same\", \"choice\": \"fixed\", \"answers\": \"compatible\", \"coexist\": \"yes\", \"quotes\": [\"How many oat biscuits fit in the Teakettle Café gift box?\", \"Twelve.\", \"What does a full gift box of oat biscuits cost at Teakettle Café?\", \"Six pounds.\"], \"duplicate\": false, \"conflict\": false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "3dae963833b05180",
+    "content": "{\"targets\":{\"left\":\"material\",\"right\":\"material\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"yes\",\"quotes\":[\"Какой материал в «Палитре» выбирают для первого этюда маслом?\",\"Грунтованный картон.\",\"На чём в «Палитре» пишут акварелью на первом занятии?\",\"На хлопковой бумаге.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "a93c41bed7cd52e7",
+    "content": "{\"targets\": {\"left\": \"cards\", \"right\": \"cards\"}, \"direction\": \"same\", \"goal\": \"same\", \"scope\": \"same\", \"choice\": \"fixed\", \"answers\": \"exclusive\", \"coexist\": \"no\", \"quotes\": [\"Сколько карт в Mist берут за одну янтарную фишку при обычном обмене?\", \"Одну карту.\", \"How many cards does one amber chip buy in a standard trade in Mist?\", \"Two cards.\"], \"duplicate\": false, \"conflict\": true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "340973059458c3be",
+    "content": "{\"targets\":{\"left\":\"day\",\"right\":\"day\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"На какой день мая назначено открытие «Вереска» в текущем сезоне?\",\"На 15 мая.\",\"Какого числа в мае открывается выставка «Вереск» в этом сезоне?\",\"12 мая.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "4c64fa0cb19853c8",
+    "content": "{\"targets\": {\"left\": \"количество\", \"right\": \"название\"}, \"direction\": \"unclear\", \"goal\": \"different\", \"scope\": \"different\", \"choice\": \"fixed\", \"answers\": \"unclear\", \"coexist\": \"yes\", \"quotes\": [\"Сколько глиняных чаш «Палитра» передала на ярмарку весной?\", \"18 чаш.\", \"Как называется приз зрителей на кинофестивале «Луны»?\", \"«Серебряный кадр».\"], \"duplicate\": false, \"conflict\": false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "e21f7a95b8405cca",
+    "content": "{\"targets\":{\"left\":\"duration\",\"right\":\"hours\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Как долго «Клён» держит забронированную книгу после уведомления?\",\"Трое суток.\",\"Сколько часов с момента извещения есть у читателя «Клёна», чтобы получить бронь?\",\"72 часа.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "ad1ecf31752683f4",
+    "content": "{\"targets\":{\"left\":\"time\",\"right\":\"time\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"At what time do the Cloud Museum galleries start admitting visitors on winter Sundays?\",\"12 noon.\",\"When do the Cloud Museum galleries open on Sundays in winter?\",\"At noon.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "42495c87c1ac5174",
+    "content": "{\"targets\":{\"left\":\"colour\",\"right\":\"colour\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Which colour covers the entire roof of the lone mail van on the Maplewood train set?\",\"Bright red.\",\"What is the single colour of the roof of Maplewood's only model mail coach?\",\"Dark green.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "aa0e6490d1f146aa",
+    "content": "{\"targets\":{\"left\":\"name\",\"right\":\"destination\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Как называется дорожка к пруду\",\"Ивовая аллея.\",\"Where does Willow Walk lead\",\"To the pond.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  }
+]

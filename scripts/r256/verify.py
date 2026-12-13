@@ -7,6 +7,7 @@ def read(p):return json.loads((root/(p+'.json')).read_bytes())
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def run(*cmd):subprocess.run(cmd,check=True)
 run('node','scripts/r256/diagnose.mjs')
+run('node','scripts/r256/requests.mjs')
 run('node_modules/.bin/vitest','run','scripts/r256/classify.test.mjs','scripts/r255/decision.test.mjs','recallPairCloud.test.ts','recall/pairAdvice.test.ts')
 for p in ['verify-cost','selection','score','qualify','matrix']:
     run('python3','-B','scripts/r256/'+p+'.py')

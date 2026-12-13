@@ -1,7 +1,7 @@
 """Public, offline validation of the sanitized journal against the signed synthetic batches."""
 from decimal import Decimal as D
 from pathlib import Path
-import json,sys,hashlib
+import json,sys
 assert __debug__
 root=Path('research/r256')
 def read(p):return json.loads((root/(p+'.json')).read_bytes())
@@ -11,8 +11,9 @@ assert ledger['prior']==prior['source'] and ledger['priorWithin250']==prior['agg
 assert ledger['includedHolds']==prior['includedHolds'] and ledger['heldBefore']==prior['heldBefore']
 assert D(ledger['heldBefore'])==D('37.35791214077125')+sum(map(D,ledger['includedHolds']))
 rows=ledger['rows']
-assert len(rows)==len({x['sha'] for x in rows})==ledger['verified']==ledger['singleWrites']
-assert not ledger['retries'] and not ledger['unresolvedNew']
+assert len(rows)==len({x['sha'] for x in rows})==ledger['verified']+ledger['unresolvedNew']==ledger['singleWrites']
+assert not ledger['retries']
+assert sum(bool(r.get('unresolved')) for r in rows)==ledger['unresolvedNew']
 assert set(ledger['phases'])=={r['phase'] for r in rows}
 total=D(0)
 for phase,config in ledger['phases'].items():
@@ -27,12 +28,19 @@ for phase,config in ledger['phases'].items():
     assert total+D(plan['upper'])<=75
     used=upper=D(0)
     for r in rr:
-        assert r['provider']==plan['provider'] and r['model']==plan['model']
+        assert r['model']==plan['model'] and r['inputLimit']<=plan['maxInput'] and r['outputLimit']==plan['maxOutput']
+        assert D(r['reserve'])==(r['inputLimit']*p+r['outputLimit']*q)*D('1.25')
+        upper+=D(r['reserve'])
+        if r.get('unresolved'):
+            assert phase=='glm-dev-72' and r['slot']==6 and r['provider'] is None and r['requestedProvider']==plan['provider']
+            assert r['checks']==2 and D(r['billed'])==D(r['debit'])==0
+            assert D(r['reserve'])==D(r['exposure'])==D('0.509905699875')
+            used+=D(r['exposure'])
+            continue
+        assert r['provider']==plan['provider']
         assert 0<=r['cached']<=r['input']<=r['inputLimit']<=plan['maxInput']
         assert 0<r['output']<=r['outputLimit']==plan['maxOutput']
         theoretical=(r['input']-r['cached'])*p+c*r['cached']+q*r['output']
-        assert D(r['reserve'])==(r['inputLimit']*p+r['outputLimit']*q)*D('1.25')
-        upper+=D(r['reserve'])
         amounts=[D(r[k]) for k in ('debit','cost','billed')]
         assert all(abs(n-theoretical)<=D('.00000002') for n in amounts)
         assert max(amounts)==D(r['exposure'])<=D(r['reserve'])

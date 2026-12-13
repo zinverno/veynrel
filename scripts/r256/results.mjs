@@ -18,6 +18,10 @@ if(mode==='export'){
  const saved=rows.map(({id,messages},i)=>{
    assert.equal(queue[i].id,id);
    assert.equal(queue[i].messages[1].content,messages[1].content);
+   if(name==='glm-dev-72'&&i===5){
+    assert(!fs.existsSync(dir+phase+'-6.out'));
+    return {id,content:'',usable:false,finish:'error'};
+   }
    const {content,usable,finish}=json(dir+phase+'-'+(i+1)+'.out');
    assert(typeof usable==='boolean'&&typeof content==='string'&&content.length<4000&&!/Bearer |sk-[a-zA-Z0-9]{12}|\/home\/|api[_-]?key|gen-[0-9]{5}/i.test(content));
    if(old)assert.equal(sha(content),prev[i].sha);
