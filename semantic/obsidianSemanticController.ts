@@ -1,3 +1,4 @@
+import { localCardEncoder } from "./localCardEncoder";
 import { protectedMarkdownContent } from "../utils/protectedMarkdown";
 import { embeddingApiKey } from "../embeddings/factory";
 import { buildEmbeddingEndpoint, parseEmbeddingBaseUrl } from "../embeddings/shared";
@@ -1018,6 +1019,11 @@ export class ObsidianSemanticController {
   }
 
   /** Explicit comparison of indexed sources. Never initialize, embed, search text or rerank. */
+  localCardEncoder() {
+    const busy = () => this.isDisposed() || this.operationBusy;
+    return busy() ? undefined : localCardEncoder(() => this.plugin.settings.semantic, busy);
+  }
+
   async recallSources(path:string, allowed:ReadonlySet<string>, signal:AbortSignal) {
     const snapshot = this.classificationContext(), slot = this.runtimeSlot;
     if (!snapshot || !slot || !allowed.has(path)) throw Error("Unavailable");
