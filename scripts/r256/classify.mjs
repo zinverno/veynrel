@@ -11,7 +11,8 @@ export function inspect(response,material,task='joint'){
  try{v=JSON.parse(content);}catch{return invalid('json');}
  if(!v||Array.isArray(v)||typeof v!=='object')return invalid('structure');
  const flags=tasks[task];
- const claim=flags?(v.duplicate===true?'duplicate':v.conflict===true?'conflict':'negative'):types[v.label]??null;
+ const claim=flags?(flags.some(k=>typeof v[k]!=='boolean')?null:
+     v.duplicate===true?'duplicate':v.conflict===true?'conflict':'negative'):types[v.label]??null;
  const targets=task==='current'?v.targets:[v.targets?.left,v.targets?.right];
  const cards=JSON.parse(material);
  try{

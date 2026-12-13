@@ -15,4 +15,5 @@ test('diagnostic codes never promote a refused or inconsistent vote',()=>{
  expect(run({duplicate:false,answers:'unclear'}).reason).toBe('uncertain');
  expect(inspect({usable:false,finish:'length'},m).reason).toBe('length');
  expect(inspect({usable:true,content:'{'},m).reason).toBe('json');
+ expect(inspect({usable:true,content:'{}'},m)).toMatchObject({reason:'structure',claim:null,vote:'invalid'});
 });
