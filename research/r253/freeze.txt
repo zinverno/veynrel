@@ -1,0 +1,16 @@
+31d0f91212bdf73e0f0fee9deaf7f478bb404303
+RET primary BGE-M3 CPU dense document ranking top 10 full + path filter 12 vs Miyo CLI. Manual local abbreviated passages secondary. Smart Lookup micro and stock related views descriptive.
+HLT two structural classes broken links and orphans. ORG folders Botany Design Music Transport in English. Product default instructions no added context vs Clip Tidy. Same DeepSeek model and 512 output cap. Stock decision and parser.
+GEN 8 synthetic dev sources only. Up to 3 facts. DeepSeek 768 output cap, original Veynrel grounded, AI Flashcard Generator notes, True Recall and Decks where prompt available. Plug-in native and extracted prompt arms reported separately.
+1431c11e6303fc4a459cfad8174e7eeb1cd01a4e0bf32323203687abf6c24865  main.js
+39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d  manifest.json
+d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6  styles.css
+2df63ef99a5aedb0f8f33fbd37f10ffe25ce0b380d30d161608a6dc5ad17a354  scripts/r253/project.py
+895ca3db6b9516317825afb23d2424abc8fb4a77862e9d7ef43ec6cbb3d30a53  scripts/r253/bge.py
+cc5c58f37b943dff8f0360dfe10246aacade5186937950f8c1c8d802cfa6e08b  scripts/r253/bge.mjs
+9dd2c6220fd580e1673729a647d49367db8bf690cd358485691a0f46e93f764f  scripts/r253/miyo.py
+893c031c9f56ca8c0aa1dd37b3ad609f6416fda17b8eb64c36f2365737d098ae  scripts/r253/lookup.py
+c3a6e2f9d30c4345480abf8cf2be4ca93501095fe585847e6d501179ec332054  scripts/r253/lookup.mjs
+2faba314497e310e29f031b9008d624f599a946b54924bc653c44f74617b9861  scripts/r253/control
+41a6cce460c1e7c9ba8178440808c70e5e33276e648493af8af4bd00f75b58cb  research/r253/PROTOCOL.md
+e5db4d89d60eff6113824ce46cf22f9cb797d2d1072bc6c124467f8decdbc9d6  research/r253/environment.json
