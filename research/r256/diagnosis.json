@@ -1,0 +1,5565 @@
+{
+  "rows": {
+    "current": {
+      "counts": {
+        "negative": 49,
+        "positive": 58,
+        "local-veto": 5,
+        "uncertain": 6,
+        "structure": 2
+      },
+      "metrics": [
+        {
+          "label": "duplicate",
+          "tp": 27,
+          "fp": 3,
+          "n": 30
+        },
+        {
+          "label": "conflict",
+          "tp": 28,
+          "fp": 0,
+          "n": 30
+        }
+      ],
+      "pilot": {
+        "counts": {
+          "negative": 6,
+          "local-veto": 5,
+          "positive": 10,
+          "uncertain": 1,
+          "structure": 2
+        },
+        "metrics": [
+          {
+            "label": "duplicate",
+            "tp": 3,
+            "fp": 3,
+            "n": 6
+          },
+          {
+            "label": "conflict",
+            "tp": 4,
+            "fp": 0,
+            "n": 6
+          }
+        ]
+      },
+      "list": [
+        {
+          "id": "194ea65a7a199b95",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "f4048c0c24631376",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "254d638750c6ca24",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "d7573a88dd0394f4",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "025afc3ad927f305",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "duplicate"
+        },
+        {
+          "id": "af0de51ca16a8b04",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "2a07b99bdbf8a16f",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "2deb6a5e91418cad",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "f85dae5749fcd400",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "bd8c6cd9e737a814",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "eece4e67b0a8dfcf",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "c966046492917258",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "7266ef6a2c0cc683",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "aa98495c3769b2c4",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "5dc90cbeeae4e9a2",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "9627b554d5f370b5",
+          "gold": "related",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "f4ae43e20b882c76",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "1cff26eb4012b8e1",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "duplicate"
+        },
+        {
+          "id": "9aa6bdbe91499585",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "2423574ea5b5734f",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "ca104d9bd3e46919",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "6dbcd14b6b909dd3",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "26d9a4b5bd698a4c",
+          "gold": "related",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "a97a03475a0fe039",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "2ec669d752ed3a4e",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "0bf5f4f910cee2fe",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "c2653feb49f15a77",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "242e321f939da75b",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "6078d36052dd493f",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "7ce5b8494d6628b7",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "ef2d67a669c96ddb",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "a8497c37228b566e",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "3c01dd3f9a8bd422",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "cdfedf92bc8d321b",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "28f459aafd00be6c",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "a34e3a8364a0040e",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "02f6b4ddb5832e01",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "3fbed0d5a992fa73",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "6a2d252e41e5dfe3",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "95509622a5e9ed4e",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "6d329235c03611f6",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "a65b2b0e86c08e91",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "748758f1b528cd0a",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "93167b7ccd990be2",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "e2030cf0d44c7acc",
+          "gold": "related",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "7c7ca987c288937c",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "35b6f1f43d08a69d",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "04dbddd7c2fa4347",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "c0bdfb0620d3ae6e",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "53723ea4c37e9622",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "44c7fcdd6ba68d00",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "78e3b1571a649988",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "eae6a9cc21581898",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "a80ed783cad6cd0c",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "4aac547691d4f875",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "f61fe05e43dcef53",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "1b0379e3c8e27cd4",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "50111d45f2f3a3ab",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "128db75c73fa32eb",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "e64c0d9dde0b23a6",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "31ee04f76b2a9506",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "212e162b34dda764",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "b2490133a48b0225",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "8e80977cc594b111",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "conflict"
+        },
+        {
+          "id": "2675543b5b2ae070",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "300fd912cebbf44d",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "a85d622256c016b7",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "82bcc6eff194f32b",
+          "gold": "related",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "042872dd7df379c3",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "ee1035996ef4269c",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "e4680e218785cad0",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "1e36c987f40edd5b",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "bed414ed238a0007",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "0470fe9a25fbae2b",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "271490f4a64b3826",
+          "gold": "related",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "duplicate"
+        },
+        {
+          "id": "83acc3dd31472225",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "00e66b1e497e1826",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "f97b22d9cd6c67c4",
+          "gold": "related",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "duplicate"
+        },
+        {
+          "id": "adc55328e6eaafb9",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "15dc1c24da8a6db6",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "2ca593ac10bfd5df",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "e40fbd6ba8647a95",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "3dae963833b05180",
+          "gold": "related",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "39a0e5cad2517be1",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "a93c41bed7cd52e7",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "340973059458c3be",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "4c64fa0cb19853c8",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "e2931ef26e490a26",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "e21f7a95b8405cca",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "ad1ecf31752683f4",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "42495c87c1ac5174",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "aa0e6490d1f146aa",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "a10f23c548495957",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "9a76ddfbd0f455a0",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "bd67614ddd8a7a3c",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "f4f7a533e68df9ae",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "03c9d1ee7ee0299b",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "33240a8395a1974d",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "2b99648561e388f3",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "5a3655f6b05f4b22",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "67f1bbd9ab280e4d",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "bb2f1ce7ff1c295e",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "18e14a02a4e328dd",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "b6bdd8bf373d3b98",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "4e26d658fcd62804",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "c4b0404dd31a9468",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "2e9387a2f5191b7c",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "b49cf92bfac0187a",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "207d08653de91918",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "a23299227c9009b2",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "92c97bda0f0d5793",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "2537a598f965e8f6",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "c7f24c1ab598a3b9",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "ee5294f05489320f",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "dcc86c57ccaf50ee",
+          "gold": "related",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "9b072fb6c4b0478b",
+          "gold": "related",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "4cb7ee4665a03fa6",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "039f8b56aed7a200",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "4cba46dfabaa1698",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "626c53789179da41",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        }
+      ]
+    },
+    "joint": {
+      "counts": {
+        "negative": 50,
+        "positive": 56,
+        "local-veto": 4,
+        "uncertain": 7,
+        "structure": 2,
+        "inconsistent": 1
+      },
+      "metrics": [
+        {
+          "label": "duplicate",
+          "tp": 27,
+          "fp": 2,
+          "n": 30
+        },
+        {
+          "label": "conflict",
+          "tp": 26,
+          "fp": 1,
+          "n": 30
+        }
+      ],
+      "pilot": {
+        "counts": {
+          "negative": 11,
+          "local-veto": 3,
+          "positive": 8,
+          "structure": 1,
+          "inconsistent": 1
+        },
+        "metrics": [
+          {
+            "label": "duplicate",
+            "tp": 4,
+            "fp": 1,
+            "n": 6
+          },
+          {
+            "label": "conflict",
+            "tp": 3,
+            "fp": 0,
+            "n": 6
+          }
+        ]
+      },
+      "list": [
+        {
+          "id": "194ea65a7a199b95",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "f4048c0c24631376",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "254d638750c6ca24",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "d7573a88dd0394f4",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "025afc3ad927f305",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "duplicate"
+        },
+        {
+          "id": "af0de51ca16a8b04",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2a07b99bdbf8a16f",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "2deb6a5e91418cad",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "f85dae5749fcd400",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "bd8c6cd9e737a814",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "eece4e67b0a8dfcf",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "c966046492917258",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "7266ef6a2c0cc683",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "aa98495c3769b2c4",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "5dc90cbeeae4e9a2",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "9627b554d5f370b5",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "f4ae43e20b882c76",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "1cff26eb4012b8e1",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "duplicate"
+        },
+        {
+          "id": "9aa6bdbe91499585",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2423574ea5b5734f",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "ca104d9bd3e46919",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "6dbcd14b6b909dd3",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "26d9a4b5bd698a4c",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "a97a03475a0fe039",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2ec669d752ed3a4e",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "0bf5f4f910cee2fe",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "c2653feb49f15a77",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "duplicate"
+        },
+        {
+          "id": "242e321f939da75b",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "6078d36052dd493f",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "7ce5b8494d6628b7",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "ef2d67a669c96ddb",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "a8497c37228b566e",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "3c01dd3f9a8bd422",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "cdfedf92bc8d321b",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "28f459aafd00be6c",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "a34e3a8364a0040e",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "02f6b4ddb5832e01",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "3fbed0d5a992fa73",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "6a2d252e41e5dfe3",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "95509622a5e9ed4e",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "6d329235c03611f6",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "a65b2b0e86c08e91",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "748758f1b528cd0a",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "93167b7ccd990be2",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "e2030cf0d44c7acc",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "7c7ca987c288937c",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "35b6f1f43d08a69d",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "04dbddd7c2fa4347",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "c0bdfb0620d3ae6e",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "53723ea4c37e9622",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "44c7fcdd6ba68d00",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "78e3b1571a649988",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "eae6a9cc21581898",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "a80ed783cad6cd0c",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "4aac547691d4f875",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "f61fe05e43dcef53",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "uncertain",
+          "claim": "negative"
+        },
+        {
+          "id": "1b0379e3c8e27cd4",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "50111d45f2f3a3ab",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "uncertain",
+          "claim": "negative"
+        },
+        {
+          "id": "128db75c73fa32eb",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "e64c0d9dde0b23a6",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "31ee04f76b2a9506",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "212e162b34dda764",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "b2490133a48b0225",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "8e80977cc594b111",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "conflict"
+        },
+        {
+          "id": "2675543b5b2ae070",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "300fd912cebbf44d",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "a85d622256c016b7",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "82bcc6eff194f32b",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "042872dd7df379c3",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "ee1035996ef4269c",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "uncertain",
+          "claim": "negative"
+        },
+        {
+          "id": "e4680e218785cad0",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "1e36c987f40edd5b",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "bed414ed238a0007",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "0470fe9a25fbae2b",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "271490f4a64b3826",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "83acc3dd31472225",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "00e66b1e497e1826",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "f97b22d9cd6c67c4",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "adc55328e6eaafb9",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "15dc1c24da8a6db6",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2ca593ac10bfd5df",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "e40fbd6ba8647a95",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "3dae963833b05180",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "39a0e5cad2517be1",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "inconsistent",
+          "claim": "negative"
+        },
+        {
+          "id": "a93c41bed7cd52e7",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "340973059458c3be",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "4c64fa0cb19853c8",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "uncertain",
+          "claim": "negative"
+        },
+        {
+          "id": "e2931ef26e490a26",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "e21f7a95b8405cca",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "ad1ecf31752683f4",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "42495c87c1ac5174",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "aa0e6490d1f146aa",
+          "gold": "related",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "a10f23c548495957",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "9a76ddfbd0f455a0",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "bd67614ddd8a7a3c",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "uncertain",
+          "claim": "negative"
+        },
+        {
+          "id": "f4f7a533e68df9ae",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "03c9d1ee7ee0299b",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "uncertain",
+          "claim": "negative"
+        },
+        {
+          "id": "33240a8395a1974d",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2b99648561e388f3",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "5a3655f6b05f4b22",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "67f1bbd9ab280e4d",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "bb2f1ce7ff1c295e",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "18e14a02a4e328dd",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "b6bdd8bf373d3b98",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "4e26d658fcd62804",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "c4b0404dd31a9468",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "2e9387a2f5191b7c",
+          "gold": "related",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "b49cf92bfac0187a",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "207d08653de91918",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "uncertain",
+          "claim": "negative"
+        },
+        {
+          "id": "a23299227c9009b2",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "92c97bda0f0d5793",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2537a598f965e8f6",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "c7f24c1ab598a3b9",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "ee5294f05489320f",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "dcc86c57ccaf50ee",
+          "gold": "related",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "9b072fb6c4b0478b",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "4cb7ee4665a03fa6",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "039f8b56aed7a200",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "4cba46dfabaa1698",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "626c53789179da41",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        }
+      ]
+    },
+    "dupe": {
+      "counts": {
+        "negative": 76,
+        "targets": 3,
+        "local-veto": 4,
+        "positive": 25,
+        "structure": 2,
+        "uncertain": 9,
+        "direction": 1
+      },
+      "metrics": [
+        {
+          "label": "duplicate",
+          "tp": 25,
+          "fp": 0,
+          "n": 30
+        },
+        {
+          "label": "conflict",
+          "tp": 0,
+          "fp": 0,
+          "n": 30
+        }
+      ],
+      "pilot": {
+        "counts": {
+          "negative": 15,
+          "local-veto": 3,
+          "positive": 5,
+          "direction": 1
+        },
+        "metrics": [
+          {
+            "label": "duplicate",
+            "tp": 5,
+            "fp": 0,
+            "n": 6
+          },
+          {
+            "label": "conflict",
+            "tp": 0,
+            "fp": 0,
+            "n": 6
+          }
+        ]
+      },
+      "list": [
+        {
+          "id": "194ea65a7a199b95",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "f4048c0c24631376",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "targets",
+          "claim": "duplicate"
+        },
+        {
+          "id": "254d638750c6ca24",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "d7573a88dd0394f4",
+          "gold": "related",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "negative"
+        },
+        {
+          "id": "025afc3ad927f305",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "duplicate"
+        },
+        {
+          "id": "af0de51ca16a8b04",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2a07b99bdbf8a16f",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2deb6a5e91418cad",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "f85dae5749fcd400",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "bd8c6cd9e737a814",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "eece4e67b0a8dfcf",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "c966046492917258",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "7266ef6a2c0cc683",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "aa98495c3769b2c4",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "5dc90cbeeae4e9a2",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "9627b554d5f370b5",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "f4ae43e20b882c76",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "1cff26eb4012b8e1",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "duplicate"
+        },
+        {
+          "id": "9aa6bdbe91499585",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2423574ea5b5734f",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "ca104d9bd3e46919",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "6dbcd14b6b909dd3",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "26d9a4b5bd698a4c",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "a97a03475a0fe039",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2ec669d752ed3a4e",
+          "gold": "related",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "negative"
+        },
+        {
+          "id": "0bf5f4f910cee2fe",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "c2653feb49f15a77",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "242e321f939da75b",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "targets",
+          "claim": "duplicate"
+        },
+        {
+          "id": "6078d36052dd493f",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "7ce5b8494d6628b7",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "ef2d67a669c96ddb",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "a8497c37228b566e",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "3c01dd3f9a8bd422",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "cdfedf92bc8d321b",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "uncertain",
+          "claim": "negative"
+        },
+        {
+          "id": "28f459aafd00be6c",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "a34e3a8364a0040e",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "02f6b4ddb5832e01",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "3fbed0d5a992fa73",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "6a2d252e41e5dfe3",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "95509622a5e9ed4e",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "6d329235c03611f6",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "a65b2b0e86c08e91",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "uncertain",
+          "claim": "negative"
+        },
+        {
+          "id": "748758f1b528cd0a",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "93167b7ccd990be2",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "e2030cf0d44c7acc",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "7c7ca987c288937c",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "35b6f1f43d08a69d",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "04dbddd7c2fa4347",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "c0bdfb0620d3ae6e",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "53723ea4c37e9622",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "uncertain",
+          "claim": "negative"
+        },
+        {
+          "id": "44c7fcdd6ba68d00",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "78e3b1571a649988",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "eae6a9cc21581898",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "a80ed783cad6cd0c",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "targets",
+          "claim": "duplicate"
+        },
+        {
+          "id": "4aac547691d4f875",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "f61fe05e43dcef53",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "1b0379e3c8e27cd4",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "50111d45f2f3a3ab",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "uncertain",
+          "claim": "negative"
+        },
+        {
+          "id": "128db75c73fa32eb",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "e64c0d9dde0b23a6",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "31ee04f76b2a9506",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "212e162b34dda764",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "b2490133a48b0225",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "8e80977cc594b111",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "negative"
+        },
+        {
+          "id": "2675543b5b2ae070",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "300fd912cebbf44d",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "a85d622256c016b7",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "82bcc6eff194f32b",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "042872dd7df379c3",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "ee1035996ef4269c",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "uncertain",
+          "claim": "negative"
+        },
+        {
+          "id": "e4680e218785cad0",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "uncertain",
+          "claim": "negative"
+        },
+        {
+          "id": "1e36c987f40edd5b",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "bed414ed238a0007",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "0470fe9a25fbae2b",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "271490f4a64b3826",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "83acc3dd31472225",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "00e66b1e497e1826",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "f97b22d9cd6c67c4",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "adc55328e6eaafb9",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "15dc1c24da8a6db6",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2ca593ac10bfd5df",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "e40fbd6ba8647a95",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "3dae963833b05180",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "39a0e5cad2517be1",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "a93c41bed7cd52e7",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "340973059458c3be",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "4c64fa0cb19853c8",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "uncertain",
+          "claim": "negative"
+        },
+        {
+          "id": "e2931ef26e490a26",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "e21f7a95b8405cca",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "ad1ecf31752683f4",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "42495c87c1ac5174",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "aa0e6490d1f146aa",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "a10f23c548495957",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "9a76ddfbd0f455a0",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "bd67614ddd8a7a3c",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "f4f7a533e68df9ae",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "03c9d1ee7ee0299b",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "uncertain",
+          "claim": "negative"
+        },
+        {
+          "id": "33240a8395a1974d",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2b99648561e388f3",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "5a3655f6b05f4b22",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "67f1bbd9ab280e4d",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "bb2f1ce7ff1c295e",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "18e14a02a4e328dd",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "b6bdd8bf373d3b98",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "4e26d658fcd62804",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "c4b0404dd31a9468",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2e9387a2f5191b7c",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "b49cf92bfac0187a",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "207d08653de91918",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "uncertain",
+          "claim": "negative"
+        },
+        {
+          "id": "a23299227c9009b2",
+          "gold": "conflict",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "92c97bda0f0d5793",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2537a598f965e8f6",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "c7f24c1ab598a3b9",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "ee5294f05489320f",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "dcc86c57ccaf50ee",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "9b072fb6c4b0478b",
+          "gold": "related",
+          "vote": "invalid",
+          "reason": "direction",
+          "claim": "duplicate"
+        },
+        {
+          "id": "4cb7ee4665a03fa6",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "039f8b56aed7a200",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "4cba46dfabaa1698",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "626c53789179da41",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        }
+      ]
+    },
+    "conflict": {
+      "counts": {
+        "negative": 85,
+        "local-veto": 3,
+        "positive": 27,
+        "structure": 5
+      },
+      "metrics": [
+        {
+          "label": "duplicate",
+          "tp": 0,
+          "fp": 0,
+          "n": 30
+        },
+        {
+          "label": "conflict",
+          "tp": 27,
+          "fp": 0,
+          "n": 30
+        }
+      ],
+      "pilot": {
+        "counts": {
+          "negative": 16,
+          "local-veto": 3,
+          "positive": 4,
+          "structure": 1
+        },
+        "metrics": [
+          {
+            "label": "duplicate",
+            "tp": 0,
+            "fp": 0,
+            "n": 6
+          },
+          {
+            "label": "conflict",
+            "tp": 4,
+            "fp": 0,
+            "n": 6
+          }
+        ]
+      },
+      "list": [
+        {
+          "id": "194ea65a7a199b95",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "f4048c0c24631376",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "254d638750c6ca24",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "d7573a88dd0394f4",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "025afc3ad927f305",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "negative"
+        },
+        {
+          "id": "af0de51ca16a8b04",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2a07b99bdbf8a16f",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "2deb6a5e91418cad",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "f85dae5749fcd400",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "bd8c6cd9e737a814",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "eece4e67b0a8dfcf",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "c966046492917258",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "7266ef6a2c0cc683",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "aa98495c3769b2c4",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "5dc90cbeeae4e9a2",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "9627b554d5f370b5",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "f4ae43e20b882c76",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "1cff26eb4012b8e1",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "negative"
+        },
+        {
+          "id": "9aa6bdbe91499585",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2423574ea5b5734f",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "ca104d9bd3e46919",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "6dbcd14b6b909dd3",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "26d9a4b5bd698a4c",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "a97a03475a0fe039",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2ec669d752ed3a4e",
+          "gold": "related",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "negative"
+        },
+        {
+          "id": "0bf5f4f910cee2fe",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "c2653feb49f15a77",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "242e321f939da75b",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "6078d36052dd493f",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "7ce5b8494d6628b7",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "ef2d67a669c96ddb",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "a8497c37228b566e",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "3c01dd3f9a8bd422",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "cdfedf92bc8d321b",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "28f459aafd00be6c",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "a34e3a8364a0040e",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "02f6b4ddb5832e01",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "3fbed0d5a992fa73",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "6a2d252e41e5dfe3",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "95509622a5e9ed4e",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "6d329235c03611f6",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "a65b2b0e86c08e91",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "748758f1b528cd0a",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "93167b7ccd990be2",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "e2030cf0d44c7acc",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "7c7ca987c288937c",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "35b6f1f43d08a69d",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "04dbddd7c2fa4347",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "c0bdfb0620d3ae6e",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "53723ea4c37e9622",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "44c7fcdd6ba68d00",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "78e3b1571a649988",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "eae6a9cc21581898",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "a80ed783cad6cd0c",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "4aac547691d4f875",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "f61fe05e43dcef53",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "1b0379e3c8e27cd4",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "50111d45f2f3a3ab",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "128db75c73fa32eb",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "e64c0d9dde0b23a6",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "31ee04f76b2a9506",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "212e162b34dda764",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "b2490133a48b0225",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "8e80977cc594b111",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "conflict"
+        },
+        {
+          "id": "2675543b5b2ae070",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "300fd912cebbf44d",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "negative"
+        },
+        {
+          "id": "a85d622256c016b7",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "82bcc6eff194f32b",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "042872dd7df379c3",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "ee1035996ef4269c",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "e4680e218785cad0",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "1e36c987f40edd5b",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "bed414ed238a0007",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "0470fe9a25fbae2b",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "271490f4a64b3826",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "83acc3dd31472225",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "00e66b1e497e1826",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "negative"
+        },
+        {
+          "id": "f97b22d9cd6c67c4",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "adc55328e6eaafb9",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "15dc1c24da8a6db6",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2ca593ac10bfd5df",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "e40fbd6ba8647a95",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "3dae963833b05180",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "39a0e5cad2517be1",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "a93c41bed7cd52e7",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "340973059458c3be",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "4c64fa0cb19853c8",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "e2931ef26e490a26",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "e21f7a95b8405cca",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "negative"
+        },
+        {
+          "id": "ad1ecf31752683f4",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "42495c87c1ac5174",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "aa0e6490d1f146aa",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "a10f23c548495957",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "9a76ddfbd0f455a0",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "bd67614ddd8a7a3c",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "f4f7a533e68df9ae",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "03c9d1ee7ee0299b",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "33240a8395a1974d",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2b99648561e388f3",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "5a3655f6b05f4b22",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "67f1bbd9ab280e4d",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "bb2f1ce7ff1c295e",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "18e14a02a4e328dd",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "b6bdd8bf373d3b98",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "4e26d658fcd62804",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "c4b0404dd31a9468",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "2e9387a2f5191b7c",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "b49cf92bfac0187a",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "207d08653de91918",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "a23299227c9009b2",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "92c97bda0f0d5793",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "2537a598f965e8f6",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "c7f24c1ab598a3b9",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "ee5294f05489320f",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "dcc86c57ccaf50ee",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "9b072fb6c4b0478b",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "4cb7ee4665a03fa6",
+          "gold": "unrelated",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "039f8b56aed7a200",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "4cba46dfabaa1698",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        },
+        {
+          "id": "626c53789179da41",
+          "gold": "duplicate",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "negative"
+        }
+      ]
+    },
+    "dev": {
+      "counts": {
+        "uncertain": 28,
+        "structure": 59,
+        "negative": 25,
+        "quotes": 1,
+        "positive": 5,
+        "inconsistent": 2
+      },
+      "metrics": [
+        {
+          "label": "duplicate",
+          "tp": 2,
+          "fp": 1,
+          "n": 30
+        },
+        {
+          "label": "conflict",
+          "tp": 2,
+          "fp": 0,
+          "n": 30
+        }
+      ],
+      "pilot": {
+        "counts": {
+          "negative": 9,
+          "structure": 11,
+          "uncertain": 2,
+          "positive": 2
+        },
+        "metrics": [
+          {
+            "label": "duplicate",
+            "tp": 1,
+            "fp": 1,
+            "n": 6
+          },
+          {
+            "label": "conflict",
+            "tp": 0,
+            "fp": 0,
+            "n": 6
+          }
+        ]
+      },
+      "list": [
+        {
+          "id": "194ea65a7a199b95",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "f4048c0c24631376",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "254d638750c6ca24",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "d7573a88dd0394f4",
+          "gold": "related",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "related"
+        },
+        {
+          "id": "025afc3ad927f305",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "af0de51ca16a8b04",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "2a07b99bdbf8a16f",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "2deb6a5e91418cad",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "f85dae5749fcd400",
+          "gold": "related",
+          "vote": "invalid",
+          "reason": "quotes",
+          "claim": "related"
+        },
+        {
+          "id": "bd8c6cd9e737a814",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "eece4e67b0a8dfcf",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "c966046492917258",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "7266ef6a2c0cc683",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "aa98495c3769b2c4",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "5dc90cbeeae4e9a2",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "9627b554d5f370b5",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "f4ae43e20b882c76",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "1cff26eb4012b8e1",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "9aa6bdbe91499585",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "2423574ea5b5734f",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "ca104d9bd3e46919",
+          "gold": "related",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "related"
+        },
+        {
+          "id": "6dbcd14b6b909dd3",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "26d9a4b5bd698a4c",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "a97a03475a0fe039",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "2ec669d752ed3a4e",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "0bf5f4f910cee2fe",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "c2653feb49f15a77",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "242e321f939da75b",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "6078d36052dd493f",
+          "gold": "related",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "related"
+        },
+        {
+          "id": "7ce5b8494d6628b7",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "ef2d67a669c96ddb",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "a8497c37228b566e",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "3c01dd3f9a8bd422",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "cdfedf92bc8d321b",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "28f459aafd00be6c",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "a34e3a8364a0040e",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "02f6b4ddb5832e01",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "3fbed0d5a992fa73",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "6a2d252e41e5dfe3",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "95509622a5e9ed4e",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "6d329235c03611f6",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "a65b2b0e86c08e91",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "748758f1b528cd0a",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "93167b7ccd990be2",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "e2030cf0d44c7acc",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "7c7ca987c288937c",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "35b6f1f43d08a69d",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "04dbddd7c2fa4347",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "c0bdfb0620d3ae6e",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "53723ea4c37e9622",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "44c7fcdd6ba68d00",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "78e3b1571a649988",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "eae6a9cc21581898",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "a80ed783cad6cd0c",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "inconsistent",
+          "claim": "duplicate"
+        },
+        {
+          "id": "4aac547691d4f875",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "f61fe05e43dcef53",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "1b0379e3c8e27cd4",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "50111d45f2f3a3ab",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "128db75c73fa32eb",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "e64c0d9dde0b23a6",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "31ee04f76b2a9506",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "212e162b34dda764",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "b2490133a48b0225",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "8e80977cc594b111",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "2675543b5b2ae070",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "300fd912cebbf44d",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "a85d622256c016b7",
+          "gold": "related",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "related"
+        },
+        {
+          "id": "82bcc6eff194f32b",
+          "gold": "related",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "042872dd7df379c3",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "ee1035996ef4269c",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "e4680e218785cad0",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "1e36c987f40edd5b",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "bed414ed238a0007",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "0470fe9a25fbae2b",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "271490f4a64b3826",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "83acc3dd31472225",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "00e66b1e497e1826",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "f97b22d9cd6c67c4",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "adc55328e6eaafb9",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "15dc1c24da8a6db6",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "2ca593ac10bfd5df",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "e40fbd6ba8647a95",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "3dae963833b05180",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "39a0e5cad2517be1",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "a93c41bed7cd52e7",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "340973059458c3be",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "4c64fa0cb19853c8",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "e2931ef26e490a26",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "e21f7a95b8405cca",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "ad1ecf31752683f4",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "42495c87c1ac5174",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "aa0e6490d1f146aa",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "a10f23c548495957",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "9a76ddfbd0f455a0",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "bd67614ddd8a7a3c",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "f4f7a533e68df9ae",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "03c9d1ee7ee0299b",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "33240a8395a1974d",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "2b99648561e388f3",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "5a3655f6b05f4b22",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "67f1bbd9ab280e4d",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "bb2f1ce7ff1c295e",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "18e14a02a4e328dd",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "b6bdd8bf373d3b98",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "4e26d658fcd62804",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "c4b0404dd31a9468",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "2e9387a2f5191b7c",
+          "gold": "related",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "related"
+        },
+        {
+          "id": "b49cf92bfac0187a",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "207d08653de91918",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "a23299227c9009b2",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "92c97bda0f0d5793",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "2537a598f965e8f6",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "c7f24c1ab598a3b9",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "ee5294f05489320f",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "inconsistent",
+          "claim": "duplicate"
+        },
+        {
+          "id": "dcc86c57ccaf50ee",
+          "gold": "related",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "9b072fb6c4b0478b",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "4cb7ee4665a03fa6",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "039f8b56aed7a200",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "4cba46dfabaa1698",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "626c53789179da41",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        }
+      ]
+    },
+    "glm": {
+      "counts": {
+        "structure": 9,
+        "local-veto": 1,
+        "positive": 3,
+        "quotes": 3,
+        "uncertain": 3,
+        "negative": 5
+      },
+      "metrics": [
+        {
+          "label": "duplicate",
+          "tp": 2,
+          "fp": 0,
+          "n": 6
+        },
+        {
+          "label": "conflict",
+          "tp": 1,
+          "fp": 0,
+          "n": 6
+        }
+      ],
+      "pilot": {
+        "counts": {
+          "structure": 9,
+          "local-veto": 1,
+          "positive": 3,
+          "quotes": 3,
+          "uncertain": 3,
+          "negative": 5
+        },
+        "metrics": [
+          {
+            "label": "duplicate",
+            "tp": 2,
+            "fp": 0,
+            "n": 6
+          },
+          {
+            "label": "conflict",
+            "tp": 1,
+            "fp": 0,
+            "n": 6
+          }
+        ]
+      },
+      "list": [
+        {
+          "id": "254d638750c6ca24",
+          "gold": "related",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "related"
+        },
+        {
+          "id": "025afc3ad927f305",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "duplicate"
+        },
+        {
+          "id": "c966046492917258",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "aa98495c3769b2c4",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "1cff26eb4012b8e1",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "quotes",
+          "claim": "conflict"
+        },
+        {
+          "id": "6a2d252e41e5dfe3",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "e2030cf0d44c7acc",
+          "gold": "related",
+          "vote": "invalid",
+          "reason": "quotes",
+          "claim": "related"
+        },
+        {
+          "id": "04dbddd7c2fa4347",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "44c7fcdd6ba68d00",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "1b0379e3c8e27cd4",
+          "gold": "related",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "related"
+        },
+        {
+          "id": "8e80977cc594b111",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "2675543b5b2ae070",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "042872dd7df379c3",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "271490f4a64b3826",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "83acc3dd31472225",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "00e66b1e497e1826",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "f97b22d9cd6c67c4",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "15dc1c24da8a6db6",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "39a0e5cad2517be1",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "conflict"
+        },
+        {
+          "id": "e2931ef26e490a26",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "c7f24c1ab598a3b9",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "structure",
+          "claim": "duplicate"
+        },
+        {
+          "id": "dcc86c57ccaf50ee",
+          "gold": "related",
+          "vote": "invalid",
+          "reason": "quotes",
+          "claim": "related"
+        },
+        {
+          "id": "9b072fb6c4b0478b",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "626c53789179da41",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        }
+      ]
+    },
+    "schema": {
+      "counts": {
+        "uncertain": 26,
+        "positive": 59,
+        "local-veto": 6,
+        "negative": 25,
+        "targets": 1,
+        "inconsistent": 3
+      },
+      "metrics": [
+        {
+          "label": "duplicate",
+          "tp": 29,
+          "fp": 1,
+          "n": 30
+        },
+        {
+          "label": "conflict",
+          "tp": 26,
+          "fp": 3,
+          "n": 30
+        }
+      ],
+      "pilot": {
+        "counts": {
+          "positive": 11,
+          "local-veto": 4,
+          "uncertain": 2,
+          "negative": 6,
+          "inconsistent": 1
+        },
+        "metrics": [
+          {
+            "label": "duplicate",
+            "tp": 5,
+            "fp": 1,
+            "n": 6
+          },
+          {
+            "label": "conflict",
+            "tp": 4,
+            "fp": 1,
+            "n": 6
+          }
+        ]
+      },
+      "list": [
+        {
+          "id": "194ea65a7a199b95",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "f4048c0c24631376",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "254d638750c6ca24",
+          "gold": "related",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "d7573a88dd0394f4",
+          "gold": "related",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "conflict"
+        },
+        {
+          "id": "025afc3ad927f305",
+          "gold": "duplicate",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "duplicate"
+        },
+        {
+          "id": "af0de51ca16a8b04",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "2a07b99bdbf8a16f",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "2deb6a5e91418cad",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "f85dae5749fcd400",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "bd8c6cd9e737a814",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "eece4e67b0a8dfcf",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "targets",
+          "claim": "conflict"
+        },
+        {
+          "id": "c966046492917258",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "7266ef6a2c0cc683",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "aa98495c3769b2c4",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "5dc90cbeeae4e9a2",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "9627b554d5f370b5",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "f4ae43e20b882c76",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "1cff26eb4012b8e1",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "duplicate"
+        },
+        {
+          "id": "9aa6bdbe91499585",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "2423574ea5b5734f",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "ca104d9bd3e46919",
+          "gold": "related",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "6dbcd14b6b909dd3",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "26d9a4b5bd698a4c",
+          "gold": "related",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "a97a03475a0fe039",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "2ec669d752ed3a4e",
+          "gold": "related",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "0bf5f4f910cee2fe",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "c2653feb49f15a77",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "duplicate"
+        },
+        {
+          "id": "242e321f939da75b",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "6078d36052dd493f",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "7ce5b8494d6628b7",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "ef2d67a669c96ddb",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "a8497c37228b566e",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "3c01dd3f9a8bd422",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "cdfedf92bc8d321b",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "28f459aafd00be6c",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "a34e3a8364a0040e",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "02f6b4ddb5832e01",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "3fbed0d5a992fa73",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "6a2d252e41e5dfe3",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "95509622a5e9ed4e",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "6d329235c03611f6",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "a65b2b0e86c08e91",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "748758f1b528cd0a",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "93167b7ccd990be2",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "e2030cf0d44c7acc",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "7c7ca987c288937c",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "35b6f1f43d08a69d",
+          "gold": "related",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "04dbddd7c2fa4347",
+          "gold": "unrelated",
+          "vote": "invalid",
+          "reason": "inconsistent",
+          "claim": "unrelated"
+        },
+        {
+          "id": "c0bdfb0620d3ae6e",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "53723ea4c37e9622",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "44c7fcdd6ba68d00",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "78e3b1571a649988",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "eae6a9cc21581898",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "a80ed783cad6cd0c",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "4aac547691d4f875",
+          "gold": "related",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "f61fe05e43dcef53",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "1b0379e3c8e27cd4",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "50111d45f2f3a3ab",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "128db75c73fa32eb",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "e64c0d9dde0b23a6",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "31ee04f76b2a9506",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "212e162b34dda764",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "b2490133a48b0225",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "8e80977cc594b111",
+          "gold": "conflict",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "conflict"
+        },
+        {
+          "id": "2675543b5b2ae070",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "300fd912cebbf44d",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "a85d622256c016b7",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "82bcc6eff194f32b",
+          "gold": "related",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "042872dd7df379c3",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "ee1035996ef4269c",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "e4680e218785cad0",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "1e36c987f40edd5b",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "bed414ed238a0007",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "0470fe9a25fbae2b",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "271490f4a64b3826",
+          "gold": "related",
+          "vote": "invalid",
+          "reason": "local-veto",
+          "claim": "duplicate"
+        },
+        {
+          "id": "83acc3dd31472225",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "00e66b1e497e1826",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "f97b22d9cd6c67c4",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "adc55328e6eaafb9",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "15dc1c24da8a6db6",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "2ca593ac10bfd5df",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "e40fbd6ba8647a95",
+          "gold": "related",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "3dae963833b05180",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "39a0e5cad2517be1",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "a93c41bed7cd52e7",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "340973059458c3be",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "4c64fa0cb19853c8",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "e2931ef26e490a26",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "e21f7a95b8405cca",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "ad1ecf31752683f4",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "42495c87c1ac5174",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "aa0e6490d1f146aa",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "a10f23c548495957",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "9a76ddfbd0f455a0",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "bd67614ddd8a7a3c",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "f4f7a533e68df9ae",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "03c9d1ee7ee0299b",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "33240a8395a1974d",
+          "gold": "unrelated",
+          "vote": "invalid",
+          "reason": "inconsistent",
+          "claim": "unrelated"
+        },
+        {
+          "id": "2b99648561e388f3",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "5a3655f6b05f4b22",
+          "gold": "related",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "67f1bbd9ab280e4d",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "bb2f1ce7ff1c295e",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "18e14a02a4e328dd",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "b6bdd8bf373d3b98",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "4e26d658fcd62804",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "c4b0404dd31a9468",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "2e9387a2f5191b7c",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "b49cf92bfac0187a",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "207d08653de91918",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "a23299227c9009b2",
+          "gold": "conflict",
+          "vote": "conflict",
+          "reason": "positive",
+          "claim": "conflict"
+        },
+        {
+          "id": "92c97bda0f0d5793",
+          "gold": "related",
+          "vote": "invalid",
+          "reason": "inconsistent",
+          "claim": "conflict"
+        },
+        {
+          "id": "2537a598f965e8f6",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "c7f24c1ab598a3b9",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "ee5294f05489320f",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "dcc86c57ccaf50ee",
+          "gold": "related",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "9b072fb6c4b0478b",
+          "gold": "related",
+          "vote": "related",
+          "reason": "negative",
+          "claim": "related"
+        },
+        {
+          "id": "4cb7ee4665a03fa6",
+          "gold": "unrelated",
+          "vote": "unrelated",
+          "reason": "negative",
+          "claim": "unrelated"
+        },
+        {
+          "id": "039f8b56aed7a200",
+          "gold": "related",
+          "vote": "unrelated",
+          "reason": "uncertain",
+          "claim": "unrelated"
+        },
+        {
+          "id": "4cba46dfabaa1698",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        },
+        {
+          "id": "626c53789179da41",
+          "gold": "duplicate",
+          "vote": "duplicate",
+          "reason": "positive",
+          "claim": "duplicate"
+        }
+      ]
+    }
+  },
+  "losses": [
+    {
+      "id": "00e66b1e497e1826",
+      "gold": "duplicate",
+      "other": "structure",
+      "claim": "negative"
+    },
+    {
+      "id": "e21f7a95b8405cca",
+      "gold": "duplicate",
+      "other": "structure",
+      "claim": "negative"
+    }
+  ]
+}

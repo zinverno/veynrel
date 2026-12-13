@@ -1,0 +1,12 @@
+{
+  "n": 24,
+  "model": "moonshotai/kimi-k2.6",
+  "provider": "DigitalOcean",
+  "country": "us",
+  "promptRate": "0.0000613501317",
+  "completionRate": "0.000258316344",
+  "maxInput": 2425,
+  "maxOutput": 256,
+  "upper": "6.095862099112500",
+  "sha": "995afd389420cebdc67f876f25d28ec7be89a2ca877f88379cea4a308c15e6ad"
+}

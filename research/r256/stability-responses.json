@@ -1,0 +1,602 @@
+[
+  {
+    "id": "ywarxrfd",
+    "content": "{\"targets\":[\"newsletter name\",\"number of spokes\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What did the club vote to call its monthly newsletter?\",\"Little Worlds.\",\"How many spokes did I draw on the cardboard mill wheel?\",\"Eight.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "sbbmam3p",
+    "content": "{\"targets\":[\"reason for leaving grass uncut\",\"designer of volunteer badge\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Why do the park gardeners leave one strip of grass uncut by the pond?\",\"To let the wildflowers bloom.\",\"Who designed the badge for the relay volunteers?\",\"The after-school print club.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "6yqqgt3b",
+    "content": "{\"targets\":[\"object visible through the hole in the fence in the photo \\\"Friday\\\"\",\"object used as a rolling pin by the Friday pottery group\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Что на снимке «Пятница» видно сквозь дырку в заборе?\",\"Карусель.\",\"What does the Friday pottery group use as a rolling pin?\",\"A smooth wooden cylinder.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "8smcbwrw",
+    "content": "{\"targets\":[\"location for returning books after closing\",\"location to leave read books during non-working hours\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Куда в «Рябине» возвращать книги после закрытия библиотеки?\",\"В ящик под окном со двора.\",\"Где у библиотеки «Рябина» оставить прочитанное в нерабочие часы?\",\"В ящике под дворовым окном.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "jan2z2c2",
+    "content": "{\"targets\":[\"bakery\",\"pattern\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Which bakery supplied the sweet rolls for the parade stewards?\",\"The Three Sheaves.\",\"What pattern is carved into the oldest bench in the square?\",\"Interlocking circles.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "v8rqy5n3",
+    "content": "{\"targets\":[\"team that took first place in the mixed relay at the inaugural neighbourhood sports day\",\"team that won the mixed relay at the first neighbourhood sports day\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Who took first place in the mixed relay at the inaugural neighbourhood sports day?\",\"Maple Street.\",\"Which team won the mixed relay at our first neighbourhood sports day?\",\"The Maple Street team.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "wgkd8b2w",
+    "content": "{\"targets\":[\"duration\",\"distance\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько времени занял наш пеший круг вокруг старого железнодорожного озера?\",\"Пятьдесят минут.\",\"How long is the loop around the old railway lake on foot?\",\"About four kilometres.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "9hk6frpq",
+    "content": "{\"targets\":[\"side of the reed pool holding the only heron nest on the March survey\",\"location on the reed pool of the solitary heron nest recorded during the March survey\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Which side of the reed pool held the only heron nest on the March survey?\",\"The north bank.\",\"Where on the reed pool was the solitary heron nest recorded during the March survey?\",\"On the south bank.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "6cyx2mgu",
+    "content": "{\"targets\":[\"shape of the outer contour of the frame\",\"shape of the frame\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Как выглядит внешний контур рамы у «Абрикосов» на каталожном фото?\",\"Это квадрат.\",\"Какой формы рама этюда «Абрикосы» снаружи на снимке из каталога?\",\"Овальную.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "gpb9fkjq",
+    "content": "{\"targets\":[\"duration of color retention\",\"time to fade\"],\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"How long does the crimson cotton ribbon keep its colour inside the dark sewing box?\",\"Several years.\",\"За какой срок на веранде выцветает малиновая лента из хлопка?\",\"За одно лето.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "ddqyy9rf",
+    "content": "{\"targets\":[\"dough weight per bun\",\"dough weight per bun\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What was the dough weight per bun in our very first batch of snowflakes?\",\"Eighty grams apiece.\",\"How much dough did we weigh for each bun in the first snowflake batch?\",\"Exactly 60 grams.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "2jzumhq2",
+    "content": "{\"targets\":[\"bird species\",\"location\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какая птица облюбовала скворечник над дачной верандой весной?\",\"Мухоловка.\",\"Где на даче весной поселилась мухоловка?\",\"В скворечнике над верандой.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "y6n7hmcz",
+    "content": "{\"targets\":[\"number of plaits forming the ring\",\"number of strands per plait\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many plaits form the ring in our small holiday loaf?\",\"Two plaits.\",\"How many strands go into each plait of the small holiday loaf?\",\"Three strands.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "uq5fe5yt",
+    "content": "{\"targets\":[\"animal on oldest postcard\",\"location where market porters take empty crates after lunch\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Which animal appears on the oldest postcard in my collection?\",\"A donkey.\",\"Where do the market porters take empty crates after lunch?\",\"Behind the clock tower.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "tg39rjek",
+    "content": "{\"targets\":[\"number of seats in the open part of the Yаz boat\",\"number of passengers that fit on the Yаz boat including the enclosed cabin\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько мест в открытой части катера «Язь»?\",\"Восемь.\",\"Сколько пассажиров помещается на катере «Язь» вместе с закрытым салоном?\",\"Двадцать.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "e2rrrnym",
+    "content": "{\"targets\":[\"number of photographs in the final \\\"Windows\\\" series\",\"number of photographs in \\\"Windows\\\" featuring a cat\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько фотографий отобрали в итоговую серию «Окна»?\",\"Одиннадцать.\",\"На скольких снимках из «Окон» есть кошка?\",\"На четырёх.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "7c46khnp",
+    "content": "{\"targets\":[\"total distance shown at finish of first canal circuit\",\"distance ridden on inaugural canal loop per final bike computer display\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What total distance did my cycle computer show at the finish of our first canal circuit?\",\"21 kilometres.\",\"How far did we ride on the inaugural canal loop according to the final display on my bike computer?\",\"Exactly 18 km.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "8nreq2mj",
+    "content": "{\"targets\":[\"bird species\",\"dance type\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What kind of bird nested in the hollow pear tree this spring?\",\"A starling.\",\"Which dance did the village band play for its encore?\",\"A polka.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "fpjc9262",
+    "content": "{\"targets\":[\"picture on inside of copper music box lid\",\"painting on outside of copper box lid\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What picture is on the inside of the copper music box lid?\",\"A fishing boat.\",\"What is painted on the outside of the copper box lid?\",\"A lighthouse.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "4apmf76u",
+    "content": "{\"targets\":[\"number of lit lanterns at the winter arch on opening night\",\"number of lit lanterns at the winter arch on opening night\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько зажжённых фонарей насчитали у зимней арки при итоговом подсчёте в вечер открытия?\",\"Девяносто девять.\",\"How many lanterns were lit in the final count at the winter arch on opening night?\",\"An even hundred.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "36jv2nym",
+    "content": "{\"targets\":[\"action performed by the first moorhen on reaching the log\",\"identity of the first bird to arrive at the floating log\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What did the first moorhen do on reaching the log during our dawn watch?\",\"It shook water from its wings.\",\"Which bird arrived first at the floating log on our dawn watch?\",\"A moorhen.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "bapgyssd",
+    "content": "{\"targets\":[\"number of panes in the west veranda window in original form\",\"number of panes in the west veranda window frame right after construction\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Из скольких стёкол состояло западное окно веранды в первоначальном виде?\",\"Из восьми.\",\"Сколько стёкол было в раме западного окна веранды сразу после постройки?\",\"Шесть.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "8q3ye5zm",
+    "content": "{\"targets\":[\"colour of the solid pennant on the bow of Arka\",\"colour of the solid pennant on the bow of Arka\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"what colour is the solid pennant on the bow of Arka\",\"Bright yellow.\",\"Какого цвета однотонный вымпел на носу «Арки»\",\"Тёмно-зелёного.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "ajsfm8qe",
+    "content": "{\"targets\":[\"width across the rim of the finished red platter\",\"rim diameter of the red platter before drying\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How wide is the finished red platter across the rim?\",\"Thirty centimetres.\",\"What was the rim diameter of the red platter before drying?\",\"Thirty-four centimetres.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "wcnqeygf",
+    "content": "{\"targets\":[\"time\",\"time\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"When did the lantern parade reach the canal bridge on opening night?\",\"At 6:20 pm.\",\"When did the last lantern leave the canal bridge on opening night?\",\"At 6:35 pm.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "jzez4f6z",
+    "content": "{\"targets\":[\"distinguishing feature of the small-pot watering can\",\"identifying feature of the small-pot watering can\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Как отличить лейку для маленьких горшков в клубе?\",\"У неё узкий носик с белой полосой.\",\"По какому признаку узнают клубную лейку для мелких горшков?\",\"По белой полоске на тонком носике.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "64wfpj4e",
+    "content": "{\"targets\":[\"location where sketchers bought folding stools\",\"what is reflected in the round windows of the river station at sunset\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Где рисовальщики купили складные табуреты для пленэра?\",\"На ярмарке в сосновом бору.\",\"Что отражается в круглых окнах речного вокзала на закате?\",\"Красные крыши складов.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "84hmry5f",
+    "content": "{\"targets\":[\"river\",\"stream\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Which river runs directly under the only iron viaduct on the Slate Trail?\",\"The Lark.\",\"Name the stream crossed by the Slate Trail’s sole iron viaduct.\",\"The Otter, a tributary of the Lark.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "cxg7cnjt",
+    "content": "{\"targets\":[\"signal for a pause at each corner\",\"cue for the procession to stop briefly at a corner\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How does the parade leader signal a pause at each corner?\",\"By raising a silver umbrella.\",\"What is the leader’s cue for the procession to stop briefly at a corner?\",\"A silver umbrella held up high.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "nzr2jkyf",
+    "content": "{\"targets\":[\"предмет, служащий луной\",\"объект, изображающий луну\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Какой предмет служит луной в выездной постановке «Крыши»?\",\"Шарообразный абажур из бумаги.\",\"Что изображает луну в гастрольной версии «Крыши»?\",\"Шарообразный бумажный абажур.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "mmcy6y3s",
+    "content": "{\"targets\":[\"character wearing a paper crown in the opening scene\",\"person who gets the paper crown in the finale\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Which character wears a paper crown in the opening scene of our toy play?\",\"The baker.\",\"Кому достаётся бумажная корона в финале нашего игрушечного спектакля?\",\"Садовнику.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "2utxv5ew",
+    "content": "{\"targets\":[\"number of steps\",\"number of steps\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How many steps lead up to the porch of the Ryabina Library?\",\"Seven steps.\",\"Сколько ступеней у крыльца библиотеки «Рябина»?\",\"Семь.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "w9ajma7a",
+    "content": "{\"targets\":[\"embroidered design on cycling club's old caps\",\"reason canal café closed on last Monday of each month\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What was embroidered on the cycling club’s old caps?\",\"A winged wheel.\",\"Why is the canal café closed on the last Monday of each month?\",\"The room hosts a local book exchange.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "ncuhgg29",
+    "content": "{\"targets\":[\"upholstery of new armchairs in the small hall\",\"what choir members take home after the autumn fair\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Какую обивку выбрали для новых кресел малого зала?\",\"Серый велюр.\",\"Что участники хора разбирают по домам после осенней ярмарки?\",\"Оставшиеся яблоки.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "r7du26s6",
+    "content": "{\"targets\":[\"location of the blue glass bead\",\"location of the blue glass bead\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Where did we find the blue glass bead on our first beach walk?\",\"Inside an empty whelk shell.\",\"Inside what did we discover the blue glass bead on our first stroll along the shore?\",\"An empty shell from a whelk.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "r89ce6bk",
+    "content": "{\"targets\":[\"карандаш для контура кувшина\",\"инструмент для растирания тени под кувшином\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Каким карандашом намечали контур кувшина на занятии с охрой?\",\"Твёрдым графитным.\",\"Чем растирали тень под кувшином на занятии с охрой?\",\"Ватным диском.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "wm5r6ja5",
+    "content": "{\"targets\":[\"departure time\",\"departure time\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Во сколько по расписанию отходит первый воскресный катер из Веток в мае этого сезона?\",\"В 7:40 по местному времени.\",\"На какое местное время назначено первое отправление катера из Веток по воскресеньям в мае этого сезона?\",\"На 8:10 утра.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "mnv4bakf",
+    "content": "{\"targets\":[\"tree species planted at the eastern entrance of the winter garden\",\"instrument that starts the lamplighters' dance on the town square\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какие деревья посадили у восточного входа в зимний сад?\",\"Две липы.\",\"Какой инструмент начинает танец фонарщиков на городской площади?\",\"Аккордеон.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "nn7aa4vn",
+    "content": "{\"targets\":[\"material of the basket\",\"melody chimed by the clock\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Из чего сплетена корзинка с сушёными лепестками?\",\"Из ивовых прутьев.\",\"Какую мелодию отбивают часы в холле клуба?\",\"Начало вальса «Капель».\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "w6ktpq5w",
+    "content": "{\"targets\":[\"device rotating a paper pinwheel on a city-square model\",\"pastry called a pinwheel at the Saturday bakery\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Что крутит бумажную вертушку на макете городской площади?\",\"Скрытый вентилятор.\",\"Which pastry do we call a pinwheel at the Saturday bakery?\",\"The spiral with a plum centre.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "u5s4puwz",
+    "content": "{\"targets\":[\"bird carved on top of the village fountain\",\"number of drawers in the archive map cabinet\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What bird is carved on top of the village fountain?\",\"A swan.\",\"How many drawers are in the archive map cabinet?\",\"Twelve.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "g22eyvb8",
+    "content": "{\"targets\":[\"number of teams that started at the first kite parade in the city\",\"number of teams that started at the first city kite parade\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Каково число стартовавших команд на самом первом параде воздушных змеев в городе?\",\"Четырнадцать.\",\"Сколько команд вышло на старт первого городского парада воздушных змеев?\",\"Ровно двенадцать.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "94dr9d39",
+    "content": "{\"targets\":[\"nickname of the seagull with a black feather on its tail\",\"pattern decorating the museum guides' vests\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Как на нашей прогулке прозвали чайку с чёрным пером на хвосте?\",\"Запятая.\",\"Какой узор украшает жилеты экскурсоводов музея карт?\",\"Цепочка из ромбов.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "gn6dxjps",
+    "content": "{\"targets\":[\"number of times the chorus is repeated at the finale\",\"number of chorus repeats at the end\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Сколько раз по нашей партитуре нужно повторить припев в финале «Зимовки»?\",\"Дважды.\",\"Сколько повторов припева стоит в конце «Зимовки» в нашей хоровой партитуре?\",\"Два повтора.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "kghxqfr9",
+    "content": "{\"targets\":[\"orchard row location\",\"orchard row location\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Which orchard row do visitors pick from on opening day?\",\"The row beside the stone wall.\",\"Where is the pick-your-own row for orchard opening day?\",\"Right next to the stone wall.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "xbbha8x4",
+    "content": "{\"targets\":[\"material placed between pages\",\"material placed between pages\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Чем переложили страницы с засушенными водорослями перед дорогой домой?\",\"Листами тонкой папиросной бумаги.\",\"What did we put between the pages to protect the pressed seaweed on the trip home?\",\"Sheets of tissue paper.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "n3bwbkup",
+    "content": "{\"targets\":[\"ingredient causing green speckles\",\"source of green flecks\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"What gives our winter pear buns their green speckles?\",\"Chopped pistachios.\",\"Where do the little green flecks in the winter pear rolls come from?\",\"Finely cut pistachio nuts.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "tcawrhwd",
+    "content": "{\"targets\":[\"count of triangular pieces in the blue sea glass mosaic\",\"total count of sea glass pieces in the blue mosaic\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many of the pieces in the blue sea glass mosaic are triangular?\",\"Seven.\",\"How many sea glass pieces made it into the blue mosaic?\",\"Forty.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "eavck5pz",
+    "content": "{\"targets\":[\"fibre of the white ground of the first Bereg tapestry\",\"material of the white background of the first Bereg panel\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Which fibre makes up the entire white ground of my first Bereg tapestry?\",\"Pure wool.\",\"Чем целиком выткан белый фон моего первого панно «Берег»?\",\"Чистым льном.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "ku46wn6r",
+    "content": "{\"targets\":[\"constellation sketched from the pier\",\"breakfast table labeling method\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Which constellation did we sketch from the pier on our last night?\",\"Cygnus.\",\"How did the guesthouse label each breakfast table?\",\"With a painted pebble bearing a flower name.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "nfuuv2zw",
+    "content": "{\"targets\":[\"time into the two-hour reed bed watch when observers change\",\"time into the two-hour reed bed watch when observers change\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How far into the two-hour reed bed watch do we change observers?\",\"At the end of the first hour.\",\"Когда мы меняем наблюдателя за два часа дежурства у камышей?\",\"Через 60 минут после начала.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "xjqav87z",
+    "content": "{\"targets\":[\"language of the Olkha choir's first studio recording of \\\"The Path\\\"\",\"language of the Olkha choir's first studio recording of \\\"The Path\\\"\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"На каком языке целиком исполнена «Тропа» на первой студийной записи хора «Ольха»?\",\"По-русски.\",\"Which language is used throughout the Olkha choir’s first studio recording of “The Path”?\",\"English.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "b6n6g5ar",
+    "content": "{\"targets\":[\"plants grown along the boundary wall at the station gardens\",\"number of pockets on the folding sketch stool\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What do the station gardens grow along the boundary wall?\",\"Sweet peas.\",\"How many pockets does my folding sketch stool have?\",\"Three.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "8xyux6ae",
+    "content": "{\"targets\":[\"month of first flowering\",\"month of first flowering\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"На какой месяц пришлось самое первое цветение кактуса Ёж в нашем клубе?\",\"На май.\",\"В каком месяце впервые зацвёл клубный кактус по прозвищу Ёж?\",\"В марте.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "9u65dms3",
+    "content": "{\"targets\":[\"duration of the final chord in \\\"Капля\\\" at a metronome rehearsal\",\"how \\\"Капля\\\" is ended at a concert without a metronome\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Как долго тянется последнее созвучие «Капли» на репетиции с метрономом?\",\"Четыре доли.\",\"Как заканчиваем «Каплю» на концерте без метронома?\",\"Держим аккорд до закрывающего жеста дирижёра.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "r7upxjvq",
+    "content": "{\"targets\":[\"decade stamped on the back of the oldest village hall photograph in the club album\",\"decade given by the stamp on the club album’s earliest village hall photo\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Which decade is stamped on the back of the oldest village hall photograph in the club album?\",\"The 1920s.\",\"What decade does the stamp on the club album’s earliest village hall photo give?\",\"The 1930s.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "zyjh5rwh",
+    "content": "{\"targets\":[\"method of covering low windows\",\"material used to screen lower windows\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How did the volunteers cover the low windows in the bird hide?\",\"With woven reed mats.\",\"What did the volunteers use to screen the lower windows of the hide?\",\"Mats woven from reeds.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "pjg3vguz",
+    "content": "{\"targets\":[\"direction shown by vane\",\"direction vane pointed\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What direction does the vane show in the only noon photo I took of the harbour?\",\"Due west.\",\"Which way did the weather vane point at noon in my single harbour photograph?\",\"Due east.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "ngr3skkz",
+    "content": "{\"targets\":[\"number of notebooks used for the first Dune notebook\",\"number of notebooks used for the first copy of Dune\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько тетрадей я сшила для первого блокнота «Дюна»?\",\"Пять.\",\"Первый экземпляр «Дюны» я собрала из скольких тетрадей?\",\"Из четырёх.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "yqdnjuwv",
+    "content": "{\"targets\":[\"location of the compass rose on the plan\",\"corner of the plan where the compass rose is\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Где на плане бухты «Ладья» обозначена роза ветров?\",\"Внизу справа.\",\"В каком углу плана бухты «Ладья» искать розу ветров?\",\"В правом нижнем.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "nejz6ctz",
+    "content": "{\"targets\":[\"name of the museum's caretaker cat\",\"which side to place the sheet with the watermark facing in the transport folder\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Как зовут смотрительского кота в музее ковров?\",\"Гобелен.\",\"Какой стороной класть лист с водяным знаком в папку для перевозки?\",\"Гладкой к прокладке.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "y7qzsp87",
+    "content": "{\"targets\":[\"animal depicted on the first Luna Bowl\",\"animal painted on the original Luna Bowl\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Какое единственное животное изображено на первом экземпляре чаши «Луна»?\",\"Сова.\",\"Which single animal was painted on the original Luna Bowl?\",\"A hare.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "u4bhu5t2",
+    "content": "{\"targets\":[\"location of spare empty pots over winter\",\"location of spare empty pots over winter\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Где клуб держит запас пустых горшков на зиму?\",\"Под нижней полкой оранжереи.\",\"Where does the plant club store spare empty pots over winter?\",\"Under the lowest shelf in the greenhouse.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "3kb96rtr",
+    "content": "{\"targets\":[\"number of rooted cuttings in the first water experiment\",\"result of the first sand experiment\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько черенков традесканции укоренилось в первом опыте на воде?\",\"Пять из шести.\",\"Каков результат первого опыта с черенками традесканции в песке?\",\"Укоренились все шесть.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "t2xkbkpk",
+    "content": "{\"targets\":[\"color of flags marking the start of the festival path\",\"time when the toy train in the shop window started running backwards\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какого цвета флажки отмечают начало фестивальной дорожки?\",\"Оранжевого.\",\"When did the toy train in the shop window start running backwards?\",\"After the winter display was installed.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "3swgtwe4",
+    "content": "{\"targets\":[\"side from which the janitor exits relative to the viewer\",\"location on the video where the viewer first sees the exiting janitor\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"С какой стороны от зрителя выходит дворник в начале премьерной записи «Крыши»?\",\"Слева.\",\"Где на видео премьеры «Крыши» зритель впервые видит выходящего дворника?\",\"На правом краю сцены.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "zjwwuyyk",
+    "content": "{\"targets\":[\"petal colour\",\"key tag identifier\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What colour are the petals of the lilies in the pond by the café?\",\"Pale pink.\",\"How can I recognise the spare key tag for the bird hide?\",\"It has a wooden acorn on it.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "w2zhgkr5",
+    "content": "{\"targets\":[\"shape of the cutout on the front of the lead lantern on opening night\",\"silhouette cut out of the leading lantern's front panel on the first night\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What shape was the single cutout on the front of the lead lantern on opening night?\",\"A crescent.\",\"On the first night, what silhouette was cut out of the leading lantern’s front panel?\",\"A five-pointed star.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "w3jy3svs",
+    "content": "{\"targets\":[\"start time of judging\",\"opening time of barn doors\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"When does judging start at the autumn apple show in the barn?\",\"At half past ten in the morning.\",\"When do the barn doors open for the autumn apple show?\",\"At nine in the morning.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "7t7pgscd",
+    "content": "{\"targets\":[\"fabric used for the cover\",\"sound announcing the boat's approach\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какая ткань пошла на чехол для моего складного велосипеда?\",\"Синяя парусина.\",\"What sound announces the approach of the canal ice cream boat?\",\"Three notes on a chime.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "jhng5qw8",
+    "content": "{\"targets\":[\"number of islands visible from the top platform of the Klyon lighthouse\",\"number of islands distinguishable from the foot of the Klyon lighthouse\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько островов видно с верхней площадки маяка «Клён» в ясную погоду?\",\"Пять.\",\"Сколько островов можно различить в ясную погоду с подножия маяка «Клён»?\",\"Три.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "ca2kf3dr",
+    "content": "{\"targets\":[\"reason for filming at dawn\",\"reason for filming at first light\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Почему серию «Переулки» снимали на рассвете?\",\"Чтобы в кадр не попадали припаркованные фургоны.\",\"Зачем для съёмки «Переулков» выходили с первыми лучами?\",\"Чтобы снять улицы без стоящих фургонов.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "w937mhht",
+    "content": "{\"targets\":[\"height of finished tower in original paper model of Willow Castle\",\"height in centimetres of completed tower in first paper Willow Castle\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"How tall is the finished tower in the original paper model of Willow Castle?\",\"Half a metre.\",\"What is the height in centimetres of the completed tower in our first paper Willow Castle?\",\"Forty centimetres.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "8cjnfc3s",
+    "content": "{\"targets\":[\"reason for drawing a white vase on black paper\",\"reason for drawing a white vase on black paper\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"open\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Почему на занятии мы рисовали белую вазу на чёрной бумаге?\",\"Чтобы тренироваться выделять светлые участки.\",\"Why did we draw a white vase on black paper in class?\",\"To practise picking out the highlights.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "e2mvu9fm",
+    "content": "{\"targets\":[\"wood species used for the issue desk\",\"wood species of the single issue desk\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Какую древесину использовали для стойки выдачи библиотеки «Рябина»?\",\"Только дуб.\",\"Из какого дерева сделана единственная стойка выдачи в «Рябине»?\",\"Целиком из бука.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "ewa5n95v",
+    "content": "{\"targets\":[\"star drawn first on the autumn sky chart\",\"item in the tour bus buffet called a \\\"star\\\"\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Which star did we draw first on the autumn sky chart?\",\"Polaris.\",\"Что в буфете гастрольного автобуса называют «звездой»?\",\"Печенье с шестью лучами.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "2wum6xuq",
+    "content": "{\"targets\":[\"location of the kite parade finale after rain\",\"location where the kite parade ended when it rained\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Куда перенесли финал парада воздушных змеев из-за дождя?\",\"В крытый двор ратуши.\",\"Где всё-таки закончился парад воздушных змеев, когда пошёл дождь?\",\"Под крышей во дворе ратуши.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "qc7uz9yq",
+    "content": "{\"targets\":[\"name of the kite\",\"winner of the audience prize\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Как назывался змей, с которым «Стрижи» взяли весенний приз публики?\",\"«Северный ветер».\",\"Кто выиграл зрительский приз на весеннем параде змеев?\",\"Команда «Стрижи».\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "668mszea",
+    "content": "{\"targets\":[\"function of the elastic closure on the Dune notebook\",\"purpose of the elastic band on the Dune travel notebook cover\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"От чего предохраняет застёжка-резинка на «Дюне» при переноске в сумке?\",\"Не даёт блокноту распахнуться.\",\"Зачем у дорожного блокнота «Дюна» на обложке резинка?\",\"Чтобы страницы не раскрывались в сумке.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "cbah8kpk",
+    "content": "{\"targets\":[\"location of the translators club Saturday meetings\",\"appearance of the seal imprint on the leather bookmark\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Где собирается клуб переводчиков по субботам?\",\"В зимнем саду.\",\"На что похож оттиск моей печати на кожаной закладке?\",\"На след цапли.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "dq383h6q",
+    "content": "{\"targets\":[\"number of photographs scanned on the first day\",\"number of photographs received from the mill collection\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько фотографий из мельничной коллекции деревенский клуб отсканировал в первый день?\",\"Двадцать две.\",\"How many photographs did the village club receive from the mill collection?\",\"Sixty.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "4yb9ceu4",
+    "content": "{\"targets\":[\"source of the single tuning tone\",\"person who gave the single tuning note\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Откуда прозвучал единственный тон для настройки перед дебютом хора «Ольха»?\",\"Дирижёр пропел его без инструмента.\",\"Кто дал единственную ноту для настройки перед дебютом хора «Ольха»?\",\"Пианист за роялем.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "qa4hetbp",
+    "content": "{\"targets\":[\"figure\",\"figure\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Which figure pops up inside the walnut music box?\",\"A little tin sailor.\",\"Who springs into view when the walnut musical box opens?\",\"A tiny sailor made of tin.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "q2cr7nsx",
+    "content": "{\"targets\":[\"binding edge of the Japanese album with waves on the spine\",\"binding edge of the Japanese album with waves on the spine\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Which edge of the Japanese album with waves on the spine is bound?\",\"The right edge.\",\"За какой край открывается японский альбом с волнами на корешке?\",\"За левый.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "sjb7xvq3",
+    "content": "{\"targets\":[\"meaning of solid blue line on summer chart\",\"symbol for ferry lines on summer plan\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What does a solid blue line mean on the summer chart of Ladya Bay?\",\"A regular water taxi route.\",\"Чем обозначены паромные линии на летнем плане бухты «Ладья»?\",\"Синим пунктиром.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "xcmbhuth",
+    "content": "{\"targets\":[\"marking method for trees on tasting walk\",\"marking method for trees on tasting walk\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How does the orchard guide mark trees for the tasting walk?\",\"With a strip of red cloth on a low branch.\",\"Как экскурсовод помечает деревья на дегустационной прогулке по саду?\",\"Полоской красной ткани на нижней ветке.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "4m6sdfs7",
+    "content": "{\"targets\":[\"lane number\",\"lane number\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What lane number did Saturday’s final printed relay list give the Oaks?\",\"Number nine.\",\"Which lane was assigned to the Oaks in the final printed relay draw on Saturday?\",\"Lane six.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "wgdtcykn",
+    "content": "{\"targets\":[\"number of full turns\",\"number of complete rotations\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"How many full turns does the ballerina make in one tune on the ivory-coloured box?\",\"Exactly three.\",\"Over one play of the ivory-coloured box tune, how often does its dancer spin all the way round?\",\"Four complete rotations.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "jaeqevqx",
+    "content": "{\"targets\":[\"nickname of the narrow sandbar opposite the Vetka pier\",\"name of the narrow sandbar opposite the Vetka pier\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Как прозвали узкую песчаную отмель прямо напротив пристани Ветки?\",\"«Лисий хвост».\",\"Как называют узкую отмель напротив пристани Ветки?\",\"Лисий хвост.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "cchxfand",
+    "content": "{\"targets\":[\"symbol marking the full moon\",\"meaning of the diamond at the edge\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Каким знаком отмечено полнолуние на нашем тканом календаре?\",\"Ромбиком у кромки.\",\"Что означает ромб у края на нашем тканом календаре?\",\"Полнолуние.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "xtquttk2",
+    "content": "{\"targets\":[\"reason for a thumbprint in the berry jar lid\",\"meaning of the thumb mark on the berry jar lid\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Why did we leave a thumbprint in the lid of the berry jar?\",\"To show where the lid lines up with the spout.\",\"What is the thumb mark on the berry jar lid meant to indicate?\",\"The point to align with the spout.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "j52n93sh",
+    "content": "{\"targets\":[\"fruit in foreground of painting \\\"White Bowl\\\"\",\"fruit closest to viewer in still life \\\"White Bowl\\\"\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Какой плод лежит на самом переднем плане картины «Белая миска»?\",\"Надкушенная груша.\",\"Что за фрукт ближе всего к зрителю в натюрморте «Белая миска»?\",\"Груша, от которой откусили кусок.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "k4y6feav",
+    "content": "{\"targets\":[\"presence of handles\",\"number of handles\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Did the blue parade vase have any handles as it left the studio?\",\"Yes, one on each side.\",\"How many handles were on the blue parade vase when it left the studio?\",\"None.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "ze2xcwpg",
+    "content": "{\"targets\":[\"destination of old frames from photo club\",\"bus route from market to ice arena without transfers\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Куда фотоклуб отдал старые рамки?\",\"В школьный театр.\",\"Какой автобус идёт от рынка к ледовой арене без пересадок?\",\"Девятый.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "2vmmdw4t",
+    "content": "{\"targets\":[\"day of the postcard exchange\",\"what to bring to the postcard exchange\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"В какой день проходит обмен открытками в «Рябине»?\",\"В последнюю субботу месяца.\",\"Что принести на обмен открытками в библиотеке «Рябина»?\",\"Три неподписанные открытки.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "ezsr2j8p",
+    "content": "{\"targets\":[\"number of legs\",\"event name\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько ножек у старой скамейки возле почты?\",\"Три.\",\"What is the last event on the park games programme?\",\"A three-legged race.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "wmuescan",
+    "content": "{\"targets\":[\"ordering rule for undated postcards\",\"sorting method for undated postcards\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"What ordering rule did our archive use for undated postcards?\",\"Alphabetical groups by place initial.\",\"How did the archive volunteers sort postcards without dates?\",\"By the first letter of the place name.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "qk6hr4af",
+    "content": "{\"targets\":[\"cause of the model bridge dropping during the river scene\",\"what keeps the model bridge upright between scenes\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What makes the model bridge drop during the river scene?\",\"Pulling the tab out with thread.\",\"What keeps the model bridge upright between scenes?\",\"A small card tab.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "qrnh9bwf",
+    "content": "{\"targets\":[\"person who opens the reading room in the morning\",\"topping used on morning pretzels at the local bakery\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Кто открывает читальный зал по утрам?\",\"Дежурный библиотекарь.\",\"Чем в местной булочной посыпают утренние крендели?\",\"Крупной солью и тмином.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "4wkbdbej",
+    "content": "{\"targets\":[\"landmark marking the halfway point\",\"landmark marking the halfway point\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How can walkers tell they are halfway along the old railway trail?\",\"By the two stone arches.\",\"What marks the halfway point on the old railway footpath?\",\"A pair of stone arches.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "5mat9s9r",
+    "content": "{\"targets\":[\"color\",\"location\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какой цвет у старой прялки с ярмарки?\",\"Сливовый.\",\"Где на выставке ремёсел оставляли велосипеды?\",\"За круглой беседкой.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "c9knkv3t",
+    "content": "{\"targets\":[\"number of suitcases fitting under the lower berth\",\"title of a play about a glassblower\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Сколько чемоданов влезает под нижнюю полку нашего купе?\",\"Два средних.\",\"Как называется пьеса о стеклодуве из репертуара театра миниатюр?\",\"«Тёплый воздух».\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "hqhn9vb4",
+    "content": "{\"targets\":[\"recipient of the last line\",\"content of the postman's last line\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Кому в «Крыше» достаётся последняя реплика?\",\"Почтальону.\",\"Что говорит почтальон в самой последней реплике «Крыши»?\",\"«Там ещё светло».\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "j62p4763",
+    "content": "{\"targets\":[\"name of hill in mural\",\"location of pattern rollers\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"What is the name of the hill in the mural above the tram stop?\",\"Pine Hill.\",\"Where does the studio keep pattern rollers?\",\"In the bottom drawer of the oak desk.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "nqdryzpd",
+    "content": "{\"targets\":[\"orientation of stripes relative to scarf length\",\"direction of stripes on finished scarf\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Как ориентированы полоски на законченном «Бризе» относительно длины шарфа?\",\"Параллельно длинной стороне.\",\"В какую сторону идут полосы на готовом шарфе «Бриз»?\",\"Вдоль длинного края.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "kbtzp7z9",
+    "content": "{\"targets\":[\"length of scarf \\\"Briz\\\" without fringe\",\"length in centimeters of \\\"Briz\\\" without fringe\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Какова точная длина готового шарфа «Бриз» без бахромы по итоговому замеру?\",\"Метр сорок.\",\"Сколько сантиметров намерили по длине «Бриза» на финальном замере, исключив бахрому?\",\"Сто шестьдесят.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "k3jj8h4n",
+    "content": "{\"targets\":[\"plant\",\"plant\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Что посадили в старом синем чайнике на веранде?\",\"Лимонную мяту.\",\"Что за траву посадили на веранде в старый синий чайник?\",\"Мята лимонная.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "s5bxjq72",
+    "content": "{\"targets\":[\"method for suggesting sunset without moving scenery\",\"method for showing sunset while set stays still\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"open\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How do we suggest a sunset in the paper theatre without moving the scenery?\",\"Slide amber paper across the light.\",\"How can the paper stage show sunset while the set stays still?\",\"Pass an amber sheet of paper in front of the lamp.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "6s6jz6ap",
+    "content": "{\"targets\":[\"landmark indicating where to leave the towpath\",\"landmark indicating where to leave the towpath\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Which landmark tells our Sunday riders to turn off the towpath?\",\"A pair of white windmills.\",\"What do we look out for to know where to leave the towpath on our Sunday ride?\",\"Two white windmills.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "fgttsfsv",
+    "content": "{\"targets\":[\"whether the music box played on first opening at the market\",\"whether the music box played on first opening at the market\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Was the little pine music box playing when we first opened it at the market?\",\"Yes, the tune began straight away.\",\"Зазвучала ли маленькая сосновая шкатулка при первом открытии на рынке?\",\"Нет, она не издала ни звука.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "fvtg9sqa",
+    "content": "{\"targets\":[\"colour\",\"feature\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"What colour did I use for the railway cuttings on my walking map?\",\"Burnt orange.\",\"What feature does burnt orange stand for on my railway walking map?\",\"Cuttings.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "9bp396yg",
+    "content": "{\"targets\":[\"arrival time of bread delivery\",\"tool used to color calendar fields\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Когда соседская пекарня привозит хлеб на дачную станцию?\",\"К приходу полуденной электрички.\",\"Чем бабушка закрашивала поля в своём календаре погоды?\",\"Мягкой пастелью.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "7vtceumz",
+    "content": "{\"targets\":[\"meters per centimeter on the printed scale of the first map of Ladya Bay\",\"the scale printed on the first edition of the map of Ladya Bay\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Скольким метрам на местности соответствует сантиметр по печатному масштабу первой карты бухты «Ладья»?\",\"Ста метрам.\",\"Какой масштаб напечатан на первом издании карты бухты «Ладья»?\",\"1:25 000.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "wkjjcrbb",
+    "content": "{\"targets\":[\"location of first rest stop clockwise\",\"location of first stop anticlockwise\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Where is the first rest stop on the clockwise canal loop?\",\"At the lock keeper’s garden.\",\"Where do we first stop when we ride the canal loop anticlockwise?\",\"At the pottery quay.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "xszmwfgq",
+    "content": "{\"targets\":[\"focal length of the fixed lens used for the entire \\\"Переулки\\\" series\",\"focal length in millimeters of the single prime lens used to shoot \\\"Переулки\\\"\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Какое фокусное расстояние у фикс-объектива, которым снята вся серия «Переулки»?\",\"Пятьдесят миллиметров.\",\"Сколько миллиметров было у единственного фикса, на который сняты «Переулки»?\",\"35 мм.\"],\"label\":\"C\"}",
+    "usable": true
+  },
+  {
+    "id": "pg3yqjue",
+    "content": "{\"targets\":[\"tune played by the kitchen clock at noon\",\"reason for replacing the labels on the flour bins\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"What tune does the kitchen clock play at noon?\",\"A short waltz.\",\"Why did we replace the labels on the flour bins?\",\"The old ink had faded.\"],\"label\":\"U\"}",
+    "usable": true
+  },
+  {
+    "id": "uxzq87gq",
+    "content": "{\"targets\":[\"covering material of cardboard covers\",\"paper used for endpapers\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Чем покрыты картонные крышки голубого альбома с рыбами?\",\"Льняным полотном.\",\"Какая бумага пошла на форзацы голубого альбома с рыбами?\",\"Мраморная.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "gkuuzhbx",
+    "content": "{\"targets\":[\"finish time\",\"time limit\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How long did the winner take to finish the under-ten sack race at the park games?\",\"One minute and twelve seconds.\",\"What was the time limit for the under-ten sack race at the park games?\",\"Two minutes.\"],\"label\":\"R\"}",
+    "usable": true
+  },
+  {
+    "id": "wh6fj7ky",
+    "content": "{\"targets\":[\"colour tab identifying an oral history transcript\",\"meaning of a violet tab on a folder\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Which colour tab identifies an oral history transcript in the village archive?\",\"Violet.\",\"In the village archive, what does a violet tab on a folder mean?\",\"It contains an oral history transcript.\"],\"label\":\"D\"}",
+    "usable": true
+  },
+  {
+    "id": "u9sts8pp",
+    "content": "{\"targets\":[\"final apple count in the winning basket at the inaugural orchard fair\",\"number of apples in the winning basket at the first orchard fair\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What was the final apple count in the winning basket at the inaugural orchard fair?\",\"Two dozen plus one.\",\"How many apples did the winning basket hold at the first orchard fair?\",\"Exactly 24.\"],\"label\":\"C\"}",
+    "usable": true
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "7ce5b8494d6628b7",
+    "content": "{\"targets\":{\"left\":\"orbits\",\"right\":\"ink colour\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"How many complete orbits trigger the final round of Orbit Trail?\",\"Three.\",\"What ink colour is used for Lantern Gazette headlines?\",\"Black.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "ef2d67a669c96ddb",
+    "content": "{\"targets\":{\"left\":\"hand size\",\"right\":\"hand size\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Каков предел карт на руке в «Тихой бухте» сразу после сброса?\",\"Семь карт.\",\"Чему равен максимальный размер руки сразу после сброса в игре «Тихая бухта»?\",\"Пять карт.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "a8497c37228b566e",
+    "content": "{}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "3c01dd3f9a8bd422",
+    "content": "{\"targets\":{\"left\":\"hand size\",\"right\":\"hand size\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"what is the exact starting hand size for each player?\",\"Six cards.\",\"How many cards does each player start with\",\"Four.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "cdfedf92bc8d321b",
+    "content": "{\"targets\":{\"left\":\"paper\",\"right\":\"cells\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"What kind of paper\",\"Acid-free tissue paper.\",\"Сколько клеток\",\"Девять.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "28f459aafd00be6c",
+    "content": "{\"targets\":{\"left\":\"words\",\"right\":\"words\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How many words can a reader send at most in one letter to the Lantern Gazette editor?\",\"Two hundred and fifty words.\",\"What is the word limit for a letter to the editor of the Lantern Gazette?\",\"250 words.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "a34e3a8364a0040e",
+    "content": "{\"targets\":{\"left\":\"manuscripts\",\"right\":\"manuscripts\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Разрешает ли архив Nacre снимать рукописи без вспышки?\",\"Да, без вспышки съёмка разрешена.\",\"May readers photograph manuscripts without flash at the Nacre Archive?\",\"No, all photography of manuscripts is forbidden.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "02f6b4ddb5832e01",
+    "content": "{\"targets\":{\"left\":\"length\",\"right\":\"length\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"length of the spring session\",\"42 days.\",\"Как долго длится весенняя смена\",\"Шесть недель.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "3fbed0d5a992fa73",
+    "content": "{\"targets\":{\"left\":\"degrees\",\"right\":\"degrees\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"How many degrees does each grid square span horizontally on Pebble Planetarium’s winter chart?\",\"Two degrees.\",\"What is the horizontal angular width of one square on the winter grid at Pebble Planetarium?\",\"Five degrees.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "95509622a5e9ed4e",
+    "content": "{\"targets\":{\"left\":\"frequency\",\"right\":\"frequency\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько герц у опорной ноты ля первой октавы\",\"442 Гц.\",\"На какую частоту «Лира» настраивает ля первой октавы\",\"440 Гц.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "6d329235c03611f6",
+    "content": "{\"targets\":{\"left\":\"pickup point\",\"right\":\"pickup point\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Which pickup point does Teakettle Café use for orders to go?\",\"The window on the side.\",\"Where do guests collect takeaway orders at Teakettle Café?\",\"At the side window.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "a65b2b0e86c08e91",
+    "content": "{\"targets\":{\"left\":\"entrance\",\"right\":\"feature\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Which entrance to the Cloud Museum faces the canal?\",\"The east entrance.\",\"What is the name of the Lantern Gazette crossword feature?\",\"Word Ferry.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "748758f1b528cd0a",
+    "content": "{\"targets\":{\"left\":\"points\",\"right\":\"points\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"What is a completed ring worth at the end of Orbit Trail?\",\"Nine points.\",\"How many points does a full ring earn in the final score of Orbit Trail?\",\"9 points.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "93167b7ccd990be2",
+    "content": "{\"targets\":{\"left\":\"shape\",\"right\":\"paper weight\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"What shape is the main lobby window at Pebble Planetarium?\",\"A circle.\",\"What paper weight does the Lantern Gazette use for its weekend insert?\",\"60 grams per square metre.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "7c7ca987c288937c",
+    "content": "{\"targets\":{\"left\":\"map\",\"right\":\"map\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Что в «Тихой бухте» получает игрок, обменявший три жетона ветра?\",\"Одну карту паруса.\",\"На что меняют тройку жетонов ветра в игре «Тихая бухта»?\",\"На карту паруса.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "35b6f1f43d08a69d",
+    "content": "{\"targets\":{\"left\":\"colour\",\"right\":\"width\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What colour represents the Sun on the Pebble Planetarium scale model?\",\"White.\",\"How wide is the Sun on the Pebble Planetarium scale model?\",\"Thirty centimetres.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "c0bdfb0620d3ae6e",
+    "content": "{\"targets\":{\"left\":\"цена\",\"right\":\"цена\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько стоит обычный взрослый билет на «Вереск» в субботу?\",\"400 рублей.\",\"Какова субботняя цена одного стандартного билета для взрослого на выставку «Вереск»?\",\"450 рублей.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "53723ea4c37e9622",
+    "content": "{}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "78e3b1571a649988",
+    "content": "{\"targets\":{\"left\":\"width\",\"right\":\"width\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Какова допустимая ширина этюда\",\"Ровно 20 см.\",\"Какой ширины в миллиметрах\",\"200 мм.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "eae6a9cc21581898",
+    "content": "{\"targets\":{\"left\":\"clock tower\",\"right\":\"cold drink\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"How tall is the clock tower on the Maplewood train set?\",\"24 centimetres.\",\"Which cold drink at Teakettle Café is made with pear juice?\",\"The Orchard Cooler.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "a80ed783cad6cd0c",
+    "content": "{\"targets\":{\"left\":\"party\",\"right\":\"voice\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Какая партия вступает первой во второй части «Реки»\",\"Альтовая партия.\",\"Какой голос начинает вторую часть сюиты «Река»\",\"Альты.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "4aac547691d4f875",
+    "content": "{\"targets\":{\"left\":\"place\",\"right\":\"day\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Где «Луна» публикует расписание на месяц?\",\"На доске у кассы.\",\"В какой день «Луна» вывешивает афишу следующего месяца?\",\"В последний четверг месяца.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "f61fe05e43dcef53",
+    "content": "{\"targets\":{\"left\":\"срок действия\",\"right\":\"рост\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Какой срок действия у сезонной карты киноклуба «Луна»?\",\"Шесть месяцев.\",\"На сколько сантиметров за май вырос самый высокий бамбук на «Вереске»?\",\"На 25 см.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "50111d45f2f3a3ab",
+    "content": "{\"targets\":{\"left\":\"цвет\",\"right\":\"год\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"учебный лиловый\",\"Смешивают фиолетовую с белой\",\"самого раннего фильма\",\"1912 год\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  }
+]
