@@ -55,6 +55,8 @@ assert D(data['aggregate'])==D(prior['aggregate'])+max(amounts)<=D(prior['aggreg
 assert reserve(inputs)-reserve(slots)>75
 assert data['outcome']['gate']=='stop-dense' and data['outcome']['details'][0]['id']==slots[0]
 check=json.loads(data['rows'][0]['content'])['check']
+assert check[:5]==[data['rows'][0]['ticket']]+['same']*4
+assert check[10:]==[[f'{side}.{field}.0.0'] for side in range(2) for field in range(2)]
 assert check[5:10]==['yes','yes','fixed','exclusive','no']
 subprocess.run(['node','scripts/r258/pilot.mjs'],check=True)
 print('Exposure, remaining within 250, remaining development reserve:',data['aggregate'],250-D(data['aggregate']),reserve(inputs)-reserve(slots))
