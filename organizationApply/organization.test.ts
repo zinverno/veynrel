@@ -370,7 +370,8 @@ describe("Organization journal and authority boundaries", () => {
     const reference = f.put("Notes/Guide.md", "# Anchor");
     const resolve = vi.fn(() => reference);
     f.app.metadataCache.getFirstLinkpathDest = resolve;
-    const proof = () => linkProof(f.app, f.source, f.target, "[[Guide#Anchor|read]]", new Set());
+    const proof = () =>
+      linkProof(f.app, f.source, f.target, "[[Guide#Anchor|read]]", new Set());
     expect(proof()).toEqual([reference.path]);
     expect(resolve).toHaveBeenCalledWith("Guide", f.source);
     expect(resolve).toHaveBeenCalledWith("Guide", f.target);
@@ -456,5 +457,83 @@ describe("Deterministic formatting", () => {
       expect(() => formatOrganization("body", route, t, "Name")).toThrow(
         "template",
       );
+  });
+});
+describe("Explicit inbound move plan", () => {
+  async function linked() {
+    const f = await fixture();
+    for (const p of ["First.md", "Second.md"]) f.put(p, "Note [[Source]]!");
+    const cache = f.app.metadataCache;
+    Object.defineProperty(cache, "resolvedLinks", {
+      get() {
+        const result: Record<string, Record<string, number>> = {};
+        for (const [path, file] of f.files) {
+          const links = cache.getFileCache(file)?.links ?? [];
+          for (const ref of links) {
+            const to = cache.getFirstLinkpathDest(ref.link, path);
+            if (to) (result[path] ??= {})[to.path] = 1;
+          }
+        }
+        return result;
+      },
+    });
+    return f;
+  }
+  it("binds exact dependency images to preview, backup, Apply and Undo", async () => {
+    const f = await linked(),
+      t = await f.prepare();
+    expect(t.plan.dependencies?.map((d) => d.path)).toEqual([
+      "First.md",
+      "Second.md",
+    ]);
+    await f.apply(t);
+    expect(f.contents.get("First.md")).toBe("Note [[Folder/Reviewed]]!");
+    const [row] = await f.service.history();
+    const inverse = await f.service.undoReview(row.id, () => true);
+    await f.service.undo(inverse);
+    expect(f.contents.get("Second.md")).toBe("Note [[Source]]!");
+    expect(f.contents.get("First.md")).toBe("Note [[Source]]!");
+  });
+  it("rejects ambiguous stems, unindexed inbound paths and changed dependencies", async () => {
+    const f = await linked(),
+      t = await f.prepare();
+    f.put("Second.md", "edited [[Source]]!");
+    await expect(f.apply(t)).rejects.toThrow();
+    expect(f.rename).not.toHaveBeenCalled();
+    f.app.metadataCache.unresolvedLinks["Other.md"] = { Source: 1 };
+    await expect(f.prepare()).rejects.toThrow();
+    delete f.app.metadataCache.unresolvedLinks["Other.md"];
+    f.put("Folder/Source.md", "twin");
+    await expect(f.prepare()).rejects.toThrow();
+  });
+  it("keeps an interrupted prefix recoverable after restart without replay", async () => {
+    const f = await linked(),
+      t = await f.prepare();
+    const process = f.vault.process.getMockImplementation()!;
+    f.vault.process
+      .mockImplementationOnce(process)
+      .mockRejectedValueOnce(Error("offline"));
+    await expect(f.apply(t)).rejects.toThrow("offline");
+    const fresh = f.attach(),
+      [row] = await fresh.history();
+    expect(row).toMatchObject({ state: "mixed", undo: true, pending: true });
+    const inverse = await fresh.undoReview(row.id, () => true);
+    expect(inverse.restore).toEqual(["First.md"]);
+    await fresh.undo(inverse);
+    expect(f.contents.get(f.source)).toBe(f.original);
+    expect(f.contents.get("First.md")).toBe("Note [[Source]]!");
+    expect(f.vault.process).toHaveBeenCalledTimes(3);
+  });
+  it("never overwrites a late edit during an inverse or a new incoming link", async () => {
+    const f = await linked();
+    await f.apply(await f.prepare());
+    const [row] = await f.service.history();
+    const inverse = await f.service.undoReview(row.id, () => true);
+    f.put("Third.md", "[[Folder/Reviewed]]");
+    await expect(f.service.undo(inverse)).rejects.toThrow();
+    f.put("Third.md", "plain");
+    f.put("First.md", "late change");
+    await expect(f.service.undoReview(row.id, () => true)).rejects.toThrow();
+    expect(f.contents.get("First.md")).toBe("late change");
   });
 });

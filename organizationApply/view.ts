@@ -276,6 +276,16 @@ export class OrganizationModal extends Modal {
               ? l(" · будет создана .trash/", " · creates .trash/")
               : ""),
         });
+      const changes = (p.dependencies ?? []).filter(
+        (d) => !this.inverse || t.restore?.includes(d.path),
+      );
+      if (p.dependencies)
+        body.createEl("p", {
+          text: l(
+            "Файлы записываются по очереди. При прерывании откройте историю и проверьте отмену.",
+            "Files are written one at a time. If interrupted, review Undo in History.",
+          ),
+        });
       const tabs = body.createDiv({ cls: "oa-controls" });
       [
         l("Изменения", "Changes"),
@@ -296,35 +306,45 @@ export class OrganizationModal extends Modal {
       if (!this.tab) {
         const before = this.inverse ? p.after : p.source.content,
           after = t.trash ? p.after : this.inverse ? p.source.content : p.after;
-        if (before === after)
-          body.createEl("p", {
-            text: l(
-              "Байты Markdown сохраняются без изменений.",
-              "Markdown bytes remain identical.",
-            ),
-          });
-        else {
-          const details = body.createEl("details");
-          details.createEl("summary", {
-            text: l(
-              "Исходный и итоговый Markdown",
-              "Original and resulting Markdown",
-            ),
-          });
-          details.ontoggle = () => {
-            if (details.open && !details.querySelector("pre"))
-              for (const [title, raw] of [
-                [l("До", "Before"), before],
-                [l("После", "After"), after],
-              ]) {
-                details.createEl("h4", { text: title });
-                details.createEl("pre", {
-                  text: raw,
-                  attr: { tabindex: "0", "aria-label": title },
-                });
-              }
-          };
-          renderPlanDiff(body, before, after);
+        const show = (initial: string, final: string) => {
+          if (initial === final)
+            body.createEl("p", {
+              text: l(
+                "Markdown перемещаемой заметки сохранится побайтово.",
+                "The moved note keeps its exact Markdown bytes.",
+              ),
+            });
+          else {
+            const details = body.createEl("details");
+            details.createEl("summary", {
+              text: l(
+                "Исходный и итоговый Markdown",
+                "Original and resulting Markdown",
+              ),
+            });
+            details.ontoggle = () => {
+              if (details.open && !details.querySelector("pre"))
+                for (const [title, raw] of [
+                  [l("До", "Before"), initial],
+                  [l("После", "After"), final],
+                ]) {
+                  details.createEl("h4", { text: title });
+                  details.createEl("pre", {
+                    text: raw,
+                    attr: { tabindex: "0", "aria-label": title },
+                  });
+                }
+            };
+            renderPlanDiff(body, initial, final);
+          }
+        };
+        show(before, after);
+        for (const d of changes) {
+          body.createEl("h4", { text: d.path, cls: "oa-path" });
+          show(
+            this.inverse ? d.after : d.before,
+            this.inverse ? d.before : d.after,
+          );
         }
       } else if (this.tab === 1) {
         for (const path of [
@@ -333,10 +353,14 @@ export class OrganizationModal extends Modal {
         ])
           body.createEl("p", { text: path, cls: "oa-path" });
         body.createEl("p", {
-          text: l(
-            "Автоматических исправлений ссылок — 0. Вложения сохраняются.",
-            "Automatic link edits: 0. Attachments are preserved.",
-          ),
+          text: p.dependencies
+            ? l("Файлов с правками ссылок", "Files with link changes") +
+              " · " +
+              changes.length
+            : l(
+                "Автоматических исправлений ссылок — 0. Вложения сохраняются.",
+                "Automatic link edits: 0. Attachments are preserved.",
+              ),
         });
         for (const path of p.links)
           body.createEl("small", {
@@ -411,6 +435,18 @@ export class OrganizationModal extends Modal {
             ? t!.trash?.path || p.source.path || "∅"
             : p.destination),
       });
+      for (const d of p.dependencies ?? [])
+        if (!this.inverse || t!.restore?.includes(d.path))
+          root.createEl("p", {
+            cls: "oa-path",
+            text:
+              l("Правка ссылок", "Edit links") +
+              " · " +
+              d.path +
+              " (" +
+              d.edits.length +
+              ")",
+          });
     }
     if (this.inverse && items[0].review?.trash)
       root.createEl("p", {
