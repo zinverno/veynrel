@@ -15,10 +15,12 @@ export function cardNeighbors(cards: RecallCard[], vectors: Float32Array[]): (in
     let score = 0;
     for (let k = 0; k < size; k++) score += v[k] * w[k];
     return { j, score };
-  }).filter(x => x.j !== i).sort((a, b) => b.score - a.score).slice(0, 8).map(x => x.j));
-  return i => closest[i].map(j => {
+  }).filter(x => x.j !== i).sort((a, b) => b.score - a.score).slice(0, 8));
+  return i => closest[i].map(({j, score}, rank) => {
     const a = cards[i], b = cards[j];
     const kind = classifyPair(a, b);
-    return { kind: kind === "unrelated" ? "candidate" : kind, cards: [a, b], priority: true };
+    // Keep compact sets and close scores together. The full eight remain accessible.
+    const priority = cards.length <= 32 || rank < 5 || closest[i][0].score - score <= 0.06;
+    return { kind: kind === "unrelated" ? "candidate" : kind, cards: [a, b], priority };
   });
 }
