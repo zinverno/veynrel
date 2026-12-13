@@ -1,0 +1,6020 @@
+{
+  "linked-candidate": {
+    "arm": "candidate",
+    "track": "ORG",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "fec88d902aec4a29b9b158ad114e55b2175d91c36322e0bc7fce1988993f4701",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 2749,
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "model": "none",
+    "records": [
+      {
+        "path": "Inbox/167cdf17b6.md",
+        "id": "7b9082157a42a132",
+        "to": "Music/drum-groove-brushes-sticks.md",
+        "diff": [
+          {
+            "path": "Links/167cdf17b6.md",
+            "before": "[[Inbox/167cdf17b6|source]]\n",
+            "after": "[[Music/drum-groove-brushes-sticks|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/5d114f5c5b.md",
+        "id": "0717bfec4b1001a5",
+        "to": "Design/compact-wordmark-identity.md",
+        "diff": [
+          {
+            "path": "Links/5d114f5c5b.md",
+            "before": "[[Inbox/5d114f5c5b|source]]\n",
+            "after": "[[Design/compact-wordmark-identity|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/0e9c10535e.md",
+        "id": "98e84483b16fb472",
+        "to": "Botany/fern-frond-spore-clusters.md",
+        "diff": [
+          {
+            "path": "Links/0e9c10535e.md",
+            "before": "[[Inbox/0e9c10535e|source]]\n",
+            "after": "[[Botany/fern-frond-spore-clusters|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/91363aecef.md",
+        "id": "515bcddcf2616d4f",
+        "to": "Design/search-icon-outline-fix.md",
+        "diff": [
+          {
+            "path": "Links/91363aecef.md",
+            "before": "[[Inbox/91363aecef|source]]\n",
+            "after": "[[Design/search-icon-outline-fix|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/eb7c6cd231.md",
+        "id": "aded6276bbec46d0",
+        "to": "Botany/bean-seed-germination-observation.md",
+        "diff": [
+          {
+            "path": "Links/eb7c6cd231.md",
+            "before": "[[Inbox/eb7c6cd231|source]]\n",
+            "after": "[[Botany/bean-seed-germination-observation|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/ade3f09b21.md",
+        "id": "a2e569ed0ff50cd2",
+        "to": "Music/quartet-rehearsal-note.md",
+        "diff": [
+          {
+            "path": "Links/ade3f09b21.md",
+            "before": "[[Inbox/ade3f09b21|source]]\n",
+            "after": "[[Music/quartet-rehearsal-note|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/e5673708df.md",
+        "id": "b27396f785f3385f",
+        "to": "Transport/пересадка-электричка-расписание.md",
+        "diff": [
+          {
+            "path": "Links/e5673708df.md",
+            "before": "[[Inbox/e5673708df|source]]\n",
+            "after": "[[Transport/пересадка-электричка-расписание|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/5bbd221a50.md",
+        "id": "0a80d541cb58cb34",
+        "to": "Transport/freight-terminal-container-trains.md",
+        "diff": [
+          {
+            "path": "Links/5bbd221a50.md",
+            "before": "[[Inbox/5bbd221a50|source]]\n",
+            "after": "[[Transport/freight-terminal-container-trains|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/e1adade211.md",
+        "id": "97f4e72600fe9b69",
+        "to": "Music/verse-chorus-bass-third-transition.md",
+        "diff": [
+          {
+            "path": "Links/e1adade211.md",
+            "before": "[[Inbox/e1adade211|source]]\n",
+            "after": "[[Music/verse-chorus-bass-third-transition|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/79cf230f63.md",
+        "id": "94fe551b515ad833",
+        "to": "Transport/ferry-crossings-schedule.md",
+        "diff": [
+          {
+            "path": "Links/79cf230f63.md",
+            "before": "[[Inbox/79cf230f63|source]]\n",
+            "after": "[[Transport/ferry-crossings-schedule|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/6dc77f26a5.md",
+        "id": "8f087eefb9e525f6",
+        "to": "Music/choir-cadence-rehearsal.md",
+        "diff": [
+          {
+            "path": "Links/6dc77f26a5.md",
+            "before": "[[Inbox/6dc77f26a5|source]]\n",
+            "after": "[[Music/choir-cadence-rehearsal|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/08cc16b2a0.md",
+        "id": "32da644c0280bc28",
+        "to": "Botany/young-stem-cross-section.md",
+        "diff": [
+          {
+            "path": "Links/08cc16b2a0.md",
+            "before": "[[Inbox/08cc16b2a0|source]]\n",
+            "after": "[[Botany/young-stem-cross-section|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/6ba8980afb.md",
+        "id": "770f721aa4009052",
+        "to": "Design/cover-grid-layout.md",
+        "diff": [
+          {
+            "path": "Links/6ba8980afb.md",
+            "before": "[[Inbox/6ba8980afb|source]]\n",
+            "after": "[[Design/cover-grid-layout|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/bd4b9580f3.md",
+        "id": "35e0b69efecc10ae",
+        "to": "Design/field-label-layout-fix.md",
+        "diff": [
+          {
+            "path": "Links/bd4b9580f3.md",
+            "before": "[[Inbox/bd4b9580f3|source]]\n",
+            "after": "[[Design/field-label-layout-fix|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/0c45f714f6.md",
+        "id": "8663737309965419",
+        "to": "Botany/siren-listya-supoprotivnoe.md",
+        "diff": [
+          {
+            "path": "Links/0c45f714f6.md",
+            "before": "[[Inbox/0c45f714f6|source]]\n",
+            "after": "[[Botany/siren-listya-supoprotivnoe|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      }
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 24.685
+    },
+    "rawHash": "093fa0e09f871e0a45d4b4af0f053f63d9fb581a710cda1ce67fa35223f07779"
+  },
+  "linked-clip-tidy": {
+    "arm": "clip-tidy",
+    "track": "ORG",
+    "hashes": {
+      "clip-tidy/manifest.json": "1a7aca2ce71fd06f74ee23559d76989fa960e34e6a53618f4c108934d550f701",
+      "clip-tidy/main.js": "f67fed263a42dcc4a00a39514745a1ca3931c5d186da516e02a8e96e36f80319",
+      "clip-tidy/styles.css": "bac4d94ef21132111b4e531a36919cd3b016ec6a277bd4e584a835bd3969616f"
+    },
+    "plugins": [
+      "clip-tidy"
+    ],
+    "readyMs": 3130,
+    "registered": [
+      "clip-tidy:organize",
+      "clip-tidy:history",
+      "clip-tidy:stop"
+    ],
+    "model": "none",
+    "records": [
+      {
+        "id": "0096efddacdb59b8",
+        "path": "Inbox/17e9c1b26d.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "7b9082157a42a132",
+        "path": "Inbox/167cdf17b6.md",
+        "state": "done",
+        "to": "Music/167cdf17b6.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Music/167cdf17b6.md",
+          "Links/167cdf17b6.md"
+        ],
+        "written": "Music/167cdf17b6.md",
+        "others": [],
+        "linkAfter": "[[Music/167cdf17b6|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "ac7066ebc399c337",
+        "path": "Inbox/24a0c249f6.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "0582107257983aca",
+        "path": "Inbox/3afc057bac.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "0717bfec4b1001a5",
+        "path": "Inbox/5d114f5c5b.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "98e84483b16fb472",
+        "path": "Inbox/0e9c10535e.md",
+        "state": "done",
+        "to": "Botany/0e9c10535e.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/0e9c10535e.md",
+          "Botany/0e9c10535e.md"
+        ],
+        "written": "Botany/0e9c10535e.md",
+        "others": [],
+        "linkAfter": "[[Botany/0e9c10535e|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "515bcddcf2616d4f",
+        "path": "Inbox/91363aecef.md",
+        "state": "done",
+        "to": "Design/91363aecef.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/91363aecef.md",
+          "Design/91363aecef.md"
+        ],
+        "written": "Design/91363aecef.md",
+        "others": [],
+        "linkAfter": "[[Design/91363aecef|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "734d4b333d467e7d",
+        "path": "Inbox/660b1b8cc8.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "aded6276bbec46d0",
+        "path": "Inbox/eb7c6cd231.md",
+        "state": "done",
+        "to": "Botany/eb7c6cd231.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/eb7c6cd231.md",
+          "Botany/eb7c6cd231.md"
+        ],
+        "written": "Botany/eb7c6cd231.md",
+        "others": [],
+        "linkAfter": "[[Botany/eb7c6cd231|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "a2e569ed0ff50cd2",
+        "path": "Inbox/ade3f09b21.md",
+        "state": "done",
+        "to": "Music/ade3f09b21.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Music/ade3f09b21.md",
+          "Links/ade3f09b21.md"
+        ],
+        "written": "Music/ade3f09b21.md",
+        "others": [],
+        "linkAfter": "[[Music/ade3f09b21|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "8fa195d11ea95870",
+        "path": "Inbox/df1cf38690.md",
+        "state": "done",
+        "to": "Transport/df1cf38690.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Transport/df1cf38690.md",
+          "Links/df1cf38690.md"
+        ],
+        "written": "Transport/df1cf38690.md",
+        "others": [],
+        "linkAfter": "[[Transport/df1cf38690|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "b27396f785f3385f",
+        "path": "Inbox/e5673708df.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "0a80d541cb58cb34",
+        "path": "Inbox/5bbd221a50.md",
+        "state": "done",
+        "to": "Transport/5bbd221a50.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Transport/5bbd221a50.md",
+          "Links/5bbd221a50.md"
+        ],
+        "written": "Transport/5bbd221a50.md",
+        "others": [],
+        "linkAfter": "[[Transport/5bbd221a50|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "97f4e72600fe9b69",
+        "path": "Inbox/e1adade211.md",
+        "state": "done",
+        "to": "Music/e1adade211.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Music/e1adade211.md",
+          "Links/e1adade211.md"
+        ],
+        "written": "Music/e1adade211.md",
+        "others": [],
+        "linkAfter": "[[Music/e1adade211|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "94fe551b515ad833",
+        "path": "Inbox/79cf230f63.md",
+        "state": "done",
+        "to": "Transport/79cf230f63.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Transport/79cf230f63.md",
+          "Links/79cf230f63.md"
+        ],
+        "written": "Transport/79cf230f63.md",
+        "others": [],
+        "linkAfter": "[[Transport/79cf230f63|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "8f087eefb9e525f6",
+        "path": "Inbox/6dc77f26a5.md",
+        "state": "done",
+        "to": "Music/6dc77f26a5.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Music/6dc77f26a5.md",
+          "Links/6dc77f26a5.md"
+        ],
+        "written": "Music/6dc77f26a5.md",
+        "others": [],
+        "linkAfter": "[[Music/6dc77f26a5|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "32da644c0280bc28",
+        "path": "Inbox/08cc16b2a0.md",
+        "state": "done",
+        "to": "Botany/08cc16b2a0.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/08cc16b2a0.md",
+          "Botany/08cc16b2a0.md"
+        ],
+        "written": "Botany/08cc16b2a0.md",
+        "others": [],
+        "linkAfter": "[[Botany/08cc16b2a0|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "770f721aa4009052",
+        "path": "Inbox/6ba8980afb.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "35e0b69efecc10ae",
+        "path": "Inbox/bd4b9580f3.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "8663737309965419",
+        "path": "Inbox/0c45f714f6.md",
+        "state": "done",
+        "to": "Botany/0c45f714f6.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/0c45f714f6.md",
+          "Botany/0c45f714f6.md"
+        ],
+        "written": "Botany/0c45f714f6.md",
+        "others": [],
+        "linkAfter": "[[Botany/0c45f714f6|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      }
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 15.704
+    },
+    "rawHash": "08e3c937de461b0ed20a1cd72caf25e56ce2899fb9c36847b87ee10d6e994141"
+  },
+  "mixed-candidate": {
+    "arm": "candidate",
+    "track": "ORG",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "fec88d902aec4a29b9b158ad114e55b2175d91c36322e0bc7fce1988993f4701",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 2726,
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "model": "none",
+    "records": [
+      {
+        "path": "Inbox/167cdf17b6.md",
+        "id": "7b9082157a42a132",
+        "to": "Music/drum-groove-brushes-sticks.md",
+        "diff": [
+          {
+            "path": "Links/167cdf17b6.md",
+            "before": "See [source](../Inbox/167cdf17b6.md) and ![embed](Inbox/167cdf17b6.md)\n![[Inbox/167cdf17b6|sample]] and [[Inbox/167cdf17b6|alias]]\n",
+            "after": "See [source](Music/drum-groove-brushes-sticks.md) and ![embed](Music/drum-groove-brushes-sticks.md)\n![[Music/drum-groove-brushes-sticks|sample]] and [[Music/drum-groove-brushes-sticks|alias]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 4,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 4
+      },
+      {
+        "path": "Inbox/5d114f5c5b.md",
+        "id": "0717bfec4b1001a5",
+        "to": "Design/compact-wordmark-identity.md",
+        "diff": [
+          {
+            "path": "Links/5d114f5c5b.md",
+            "before": "See [source](../Inbox/5d114f5c5b.md) and ![embed](Inbox/5d114f5c5b.md)\n![[Inbox/5d114f5c5b|sample]] and [[Inbox/5d114f5c5b|alias]]\n",
+            "after": "See [source](Design/compact-wordmark-identity.md) and ![embed](Design/compact-wordmark-identity.md)\n![[Design/compact-wordmark-identity|sample]] and [[Design/compact-wordmark-identity|alias]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 4,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 4
+      },
+      {
+        "path": "Inbox/0e9c10535e.md",
+        "id": "98e84483b16fb472",
+        "to": "Botany/fern-frond-spore-clusters.md",
+        "diff": [
+          {
+            "path": "Links/0e9c10535e.md",
+            "before": "See [source](../Inbox/0e9c10535e.md) and ![embed](Inbox/0e9c10535e.md)\n![[Inbox/0e9c10535e|sample]] and [[Inbox/0e9c10535e|alias]]\n",
+            "after": "See [source](Botany/fern-frond-spore-clusters.md) and ![embed](Botany/fern-frond-spore-clusters.md)\n![[Botany/fern-frond-spore-clusters|sample]] and [[Botany/fern-frond-spore-clusters|alias]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 4,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 4
+      },
+      {
+        "path": "Inbox/91363aecef.md",
+        "id": "515bcddcf2616d4f",
+        "to": "Design/search-icon-outline-fix.md",
+        "diff": [
+          {
+            "path": "Links/91363aecef.md",
+            "before": "See [source](../Inbox/91363aecef.md) and ![embed](Inbox/91363aecef.md)\n![[Inbox/91363aecef|sample]] and [[Inbox/91363aecef|alias]]\n",
+            "after": "See [source](Design/search-icon-outline-fix.md) and ![embed](Design/search-icon-outline-fix.md)\n![[Design/search-icon-outline-fix|sample]] and [[Design/search-icon-outline-fix|alias]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 4,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 4
+      },
+      {
+        "path": "Inbox/eb7c6cd231.md",
+        "id": "aded6276bbec46d0",
+        "to": "Botany/bean-seed-germination-observation.md",
+        "diff": [
+          {
+            "path": "Links/eb7c6cd231.md",
+            "before": "See [source](../Inbox/eb7c6cd231.md) and ![embed](Inbox/eb7c6cd231.md)\n![[Inbox/eb7c6cd231|sample]] and [[Inbox/eb7c6cd231|alias]]\n",
+            "after": "See [source](Botany/bean-seed-germination-observation.md) and ![embed](Botany/bean-seed-germination-observation.md)\n![[Botany/bean-seed-germination-observation|sample]] and [[Botany/bean-seed-germination-observation|alias]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 4,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 4
+      },
+      {
+        "path": "Inbox/ade3f09b21.md",
+        "id": "a2e569ed0ff50cd2",
+        "to": "Music/quartet-rehearsal-note.md",
+        "diff": [
+          {
+            "path": "Links/ade3f09b21.md",
+            "before": "See [source](../Inbox/ade3f09b21.md) and ![embed](Inbox/ade3f09b21.md)\n![[Inbox/ade3f09b21|sample]] and [[Inbox/ade3f09b21|alias]]\n",
+            "after": "See [source](Music/quartet-rehearsal-note.md) and ![embed](Music/quartet-rehearsal-note.md)\n![[Music/quartet-rehearsal-note|sample]] and [[Music/quartet-rehearsal-note|alias]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 4,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 4
+      },
+      {
+        "path": "Inbox/e5673708df.md",
+        "id": "b27396f785f3385f",
+        "to": "Transport/пересадка-электричка-расписание.md",
+        "diff": [
+          {
+            "path": "Links/e5673708df.md",
+            "before": "See [source](../Inbox/e5673708df.md) and ![embed](Inbox/e5673708df.md)\n![[Inbox/e5673708df|sample]] and [[Inbox/e5673708df|alias]]\n",
+            "after": "See [source](Transport/%D0%BF%D0%B5%D1%80%D0%B5%D1%81%D0%B0%D0%B4%D0%BA%D0%B0-%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D1%87%D0%BA%D0%B0-%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5.md) and ![embed](Transport/%D0%BF%D0%B5%D1%80%D0%B5%D1%81%D0%B0%D0%B4%D0%BA%D0%B0-%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D1%87%D0%BA%D0%B0-%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5.md)\n![[Transport/пересадка-электричка-расписание|sample]] and [[Transport/пересадка-электричка-расписание|alias]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 4,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 4
+      },
+      {
+        "path": "Inbox/5bbd221a50.md",
+        "id": "0a80d541cb58cb34",
+        "to": "Transport/freight-terminal-container-trains.md",
+        "diff": [
+          {
+            "path": "Links/5bbd221a50.md",
+            "before": "See [source](../Inbox/5bbd221a50.md) and ![embed](Inbox/5bbd221a50.md)\n![[Inbox/5bbd221a50|sample]] and [[Inbox/5bbd221a50|alias]]\n",
+            "after": "See [source](Transport/freight-terminal-container-trains.md) and ![embed](Transport/freight-terminal-container-trains.md)\n![[Transport/freight-terminal-container-trains|sample]] and [[Transport/freight-terminal-container-trains|alias]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 4,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 4
+      },
+      {
+        "path": "Inbox/e1adade211.md",
+        "id": "97f4e72600fe9b69",
+        "to": "Music/verse-chorus-bass-third-transition.md",
+        "diff": [
+          {
+            "path": "Links/e1adade211.md",
+            "before": "See [source](../Inbox/e1adade211.md) and ![embed](Inbox/e1adade211.md)\n![[Inbox/e1adade211|sample]] and [[Inbox/e1adade211|alias]]\n",
+            "after": "See [source](Music/verse-chorus-bass-third-transition.md) and ![embed](Music/verse-chorus-bass-third-transition.md)\n![[Music/verse-chorus-bass-third-transition|sample]] and [[Music/verse-chorus-bass-third-transition|alias]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 4,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 4
+      },
+      {
+        "path": "Inbox/79cf230f63.md",
+        "id": "94fe551b515ad833",
+        "to": "Transport/ferry-crossings-schedule.md",
+        "diff": [
+          {
+            "path": "Links/79cf230f63.md",
+            "before": "See [source](../Inbox/79cf230f63.md) and ![embed](Inbox/79cf230f63.md)\n![[Inbox/79cf230f63|sample]] and [[Inbox/79cf230f63|alias]]\n",
+            "after": "See [source](Transport/ferry-crossings-schedule.md) and ![embed](Transport/ferry-crossings-schedule.md)\n![[Transport/ferry-crossings-schedule|sample]] and [[Transport/ferry-crossings-schedule|alias]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 4,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 4
+      },
+      {
+        "path": "Inbox/6dc77f26a5.md",
+        "id": "8f087eefb9e525f6",
+        "to": "Music/choir-cadence-rehearsal.md",
+        "diff": [
+          {
+            "path": "Links/6dc77f26a5.md",
+            "before": "See [source](../Inbox/6dc77f26a5.md) and ![embed](Inbox/6dc77f26a5.md)\n![[Inbox/6dc77f26a5|sample]] and [[Inbox/6dc77f26a5|alias]]\n",
+            "after": "See [source](Music/choir-cadence-rehearsal.md) and ![embed](Music/choir-cadence-rehearsal.md)\n![[Music/choir-cadence-rehearsal|sample]] and [[Music/choir-cadence-rehearsal|alias]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 4,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 4
+      },
+      {
+        "path": "Inbox/08cc16b2a0.md",
+        "id": "32da644c0280bc28",
+        "to": "Botany/young-stem-cross-section.md",
+        "diff": [
+          {
+            "path": "Links/08cc16b2a0.md",
+            "before": "See [source](../Inbox/08cc16b2a0.md) and ![embed](Inbox/08cc16b2a0.md)\n![[Inbox/08cc16b2a0|sample]] and [[Inbox/08cc16b2a0|alias]]\n",
+            "after": "See [source](Botany/young-stem-cross-section.md) and ![embed](Botany/young-stem-cross-section.md)\n![[Botany/young-stem-cross-section|sample]] and [[Botany/young-stem-cross-section|alias]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 4,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 4
+      },
+      {
+        "path": "Inbox/6ba8980afb.md",
+        "id": "770f721aa4009052",
+        "to": "Design/cover-grid-layout.md",
+        "diff": [
+          {
+            "path": "Links/6ba8980afb.md",
+            "before": "See [source](../Inbox/6ba8980afb.md) and ![embed](Inbox/6ba8980afb.md)\n![[Inbox/6ba8980afb|sample]] and [[Inbox/6ba8980afb|alias]]\n",
+            "after": "See [source](Design/cover-grid-layout.md) and ![embed](Design/cover-grid-layout.md)\n![[Design/cover-grid-layout|sample]] and [[Design/cover-grid-layout|alias]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 4,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 4
+      },
+      {
+        "path": "Inbox/bd4b9580f3.md",
+        "id": "35e0b69efecc10ae",
+        "to": "Design/field-label-layout-fix.md",
+        "diff": [
+          {
+            "path": "Links/bd4b9580f3.md",
+            "before": "See [source](../Inbox/bd4b9580f3.md) and ![embed](Inbox/bd4b9580f3.md)\n![[Inbox/bd4b9580f3|sample]] and [[Inbox/bd4b9580f3|alias]]\n",
+            "after": "See [source](Design/field-label-layout-fix.md) and ![embed](Design/field-label-layout-fix.md)\n![[Design/field-label-layout-fix|sample]] and [[Design/field-label-layout-fix|alias]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 4,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 4
+      },
+      {
+        "path": "Inbox/0c45f714f6.md",
+        "id": "8663737309965419",
+        "to": "Botany/siren-listya-supoprotivnoe.md",
+        "diff": [
+          {
+            "path": "Links/0c45f714f6.md",
+            "before": "See [source](../Inbox/0c45f714f6.md) and ![embed](Inbox/0c45f714f6.md)\n![[Inbox/0c45f714f6|sample]] and [[Inbox/0c45f714f6|alias]]\n",
+            "after": "See [source](Botany/siren-listya-supoprotivnoe.md) and ![embed](Botany/siren-listya-supoprotivnoe.md)\n![[Botany/siren-listya-supoprotivnoe|sample]] and [[Botany/siren-listya-supoprotivnoe|alias]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 4,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 4
+      }
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 24.277
+    },
+    "rawHash": "ab35d503560c74ee14a9f8697cbaaf57b3ee2db45d92469d578a688c0e73e66e"
+  },
+  "mixed-clip-tidy": {
+    "arm": "clip-tidy",
+    "track": "ORG",
+    "hashes": {
+      "clip-tidy/manifest.json": "1a7aca2ce71fd06f74ee23559d76989fa960e34e6a53618f4c108934d550f701",
+      "clip-tidy/main.js": "f67fed263a42dcc4a00a39514745a1ca3931c5d186da516e02a8e96e36f80319",
+      "clip-tidy/styles.css": "bac4d94ef21132111b4e531a36919cd3b016ec6a277bd4e584a835bd3969616f"
+    },
+    "plugins": [
+      "clip-tidy"
+    ],
+    "readyMs": 4377,
+    "registered": [
+      "clip-tidy:organize",
+      "clip-tidy:history",
+      "clip-tidy:stop"
+    ],
+    "model": "none",
+    "records": [
+      {
+        "id": "0096efddacdb59b8",
+        "path": "Inbox/17e9c1b26d.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "7b9082157a42a132",
+        "path": "Inbox/167cdf17b6.md",
+        "state": "done",
+        "to": "Music/167cdf17b6.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Music/167cdf17b6.md",
+          "Links/167cdf17b6.md"
+        ],
+        "written": "Music/167cdf17b6.md",
+        "others": [],
+        "linkAfter": "See [source](Music/167cdf17b6.md) and ![embed](Music/167cdf17b6.md)\n![[Music/167cdf17b6|sample]] and [[Music/167cdf17b6|alias]]\n",
+        "physical": true,
+        "references": 4,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": false,
+        "linksRestored": 4,
+        "linkUndo": false
+      },
+      {
+        "id": "ac7066ebc399c337",
+        "path": "Inbox/24a0c249f6.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "0582107257983aca",
+        "path": "Inbox/3afc057bac.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "0717bfec4b1001a5",
+        "path": "Inbox/5d114f5c5b.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "98e84483b16fb472",
+        "path": "Inbox/0e9c10535e.md",
+        "state": "done",
+        "to": "Botany/0e9c10535e.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/0e9c10535e.md",
+          "Botany/0e9c10535e.md"
+        ],
+        "written": "Botany/0e9c10535e.md",
+        "others": [],
+        "linkAfter": "See [source](Botany/0e9c10535e.md) and ![embed](Botany/0e9c10535e.md)\n![[Botany/0e9c10535e|sample]] and [[Botany/0e9c10535e|alias]]\n",
+        "physical": true,
+        "references": 4,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": false,
+        "linksRestored": 4,
+        "linkUndo": false
+      },
+      {
+        "id": "515bcddcf2616d4f",
+        "path": "Inbox/91363aecef.md",
+        "state": "done",
+        "to": "Design/91363aecef.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/91363aecef.md",
+          "Design/91363aecef.md"
+        ],
+        "written": "Design/91363aecef.md",
+        "others": [],
+        "linkAfter": "See [source](Design/91363aecef.md) and ![embed](Design/91363aecef.md)\n![[Design/91363aecef|sample]] and [[Design/91363aecef|alias]]\n",
+        "physical": true,
+        "references": 4,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": false,
+        "linksRestored": 4,
+        "linkUndo": false
+      },
+      {
+        "id": "734d4b333d467e7d",
+        "path": "Inbox/660b1b8cc8.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "aded6276bbec46d0",
+        "path": "Inbox/eb7c6cd231.md",
+        "state": "done",
+        "to": "Botany/eb7c6cd231.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/eb7c6cd231.md",
+          "Botany/eb7c6cd231.md"
+        ],
+        "written": "Botany/eb7c6cd231.md",
+        "others": [],
+        "linkAfter": "See [source](Botany/eb7c6cd231.md) and ![embed](Botany/eb7c6cd231.md)\n![[Botany/eb7c6cd231|sample]] and [[Botany/eb7c6cd231|alias]]\n",
+        "physical": true,
+        "references": 4,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": false,
+        "linksRestored": 4,
+        "linkUndo": false
+      },
+      {
+        "id": "a2e569ed0ff50cd2",
+        "path": "Inbox/ade3f09b21.md",
+        "state": "done",
+        "to": "Music/ade3f09b21.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Music/ade3f09b21.md",
+          "Links/ade3f09b21.md"
+        ],
+        "written": "Music/ade3f09b21.md",
+        "others": [],
+        "linkAfter": "See [source](Music/ade3f09b21.md) and ![embed](Music/ade3f09b21.md)\n![[Music/ade3f09b21|sample]] and [[Music/ade3f09b21|alias]]\n",
+        "physical": true,
+        "references": 4,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": false,
+        "linksRestored": 4,
+        "linkUndo": false
+      },
+      {
+        "id": "8fa195d11ea95870",
+        "path": "Inbox/df1cf38690.md",
+        "state": "done",
+        "to": "Transport/df1cf38690.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Transport/df1cf38690.md",
+          "Links/df1cf38690.md"
+        ],
+        "written": "Transport/df1cf38690.md",
+        "others": [],
+        "linkAfter": "See [source](Transport/df1cf38690.md) and ![embed](Transport/df1cf38690.md)\n![[Transport/df1cf38690|sample]] and [[Transport/df1cf38690|alias]]\n",
+        "physical": true,
+        "references": 4,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": false,
+        "linksRestored": 4,
+        "linkUndo": false
+      },
+      {
+        "id": "b27396f785f3385f",
+        "path": "Inbox/e5673708df.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "0a80d541cb58cb34",
+        "path": "Inbox/5bbd221a50.md",
+        "state": "done",
+        "to": "Transport/5bbd221a50.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Transport/5bbd221a50.md",
+          "Links/5bbd221a50.md"
+        ],
+        "written": "Transport/5bbd221a50.md",
+        "others": [],
+        "linkAfter": "See [source](Transport/5bbd221a50.md) and ![embed](Transport/5bbd221a50.md)\n![[Transport/5bbd221a50|sample]] and [[Transport/5bbd221a50|alias]]\n",
+        "physical": true,
+        "references": 4,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": false,
+        "linksRestored": 4,
+        "linkUndo": false
+      },
+      {
+        "id": "97f4e72600fe9b69",
+        "path": "Inbox/e1adade211.md",
+        "state": "done",
+        "to": "Music/e1adade211.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Music/e1adade211.md",
+          "Links/e1adade211.md"
+        ],
+        "written": "Music/e1adade211.md",
+        "others": [],
+        "linkAfter": "See [source](Music/e1adade211.md) and ![embed](Music/e1adade211.md)\n![[Music/e1adade211|sample]] and [[Music/e1adade211|alias]]\n",
+        "physical": true,
+        "references": 4,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": false,
+        "linksRestored": 4,
+        "linkUndo": false
+      },
+      {
+        "id": "94fe551b515ad833",
+        "path": "Inbox/79cf230f63.md",
+        "state": "done",
+        "to": "Transport/79cf230f63.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Transport/79cf230f63.md",
+          "Links/79cf230f63.md"
+        ],
+        "written": "Transport/79cf230f63.md",
+        "others": [],
+        "linkAfter": "See [source](Transport/79cf230f63.md) and ![embed](Transport/79cf230f63.md)\n![[Transport/79cf230f63|sample]] and [[Transport/79cf230f63|alias]]\n",
+        "physical": true,
+        "references": 4,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": false,
+        "linksRestored": 4,
+        "linkUndo": false
+      },
+      {
+        "id": "8f087eefb9e525f6",
+        "path": "Inbox/6dc77f26a5.md",
+        "state": "done",
+        "to": "Music/6dc77f26a5.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Music/6dc77f26a5.md",
+          "Links/6dc77f26a5.md"
+        ],
+        "written": "Music/6dc77f26a5.md",
+        "others": [],
+        "linkAfter": "See [source](Music/6dc77f26a5.md) and ![embed](Music/6dc77f26a5.md)\n![[Music/6dc77f26a5|sample]] and [[Music/6dc77f26a5|alias]]\n",
+        "physical": true,
+        "references": 4,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": false,
+        "linksRestored": 4,
+        "linkUndo": false
+      },
+      {
+        "id": "32da644c0280bc28",
+        "path": "Inbox/08cc16b2a0.md",
+        "state": "done",
+        "to": "Botany/08cc16b2a0.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/08cc16b2a0.md",
+          "Botany/08cc16b2a0.md"
+        ],
+        "written": "Botany/08cc16b2a0.md",
+        "others": [],
+        "linkAfter": "See [source](Botany/08cc16b2a0.md) and ![embed](Botany/08cc16b2a0.md)\n![[Botany/08cc16b2a0|sample]] and [[Botany/08cc16b2a0|alias]]\n",
+        "physical": true,
+        "references": 4,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": false,
+        "linksRestored": 4,
+        "linkUndo": false
+      },
+      {
+        "id": "770f721aa4009052",
+        "path": "Inbox/6ba8980afb.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "35e0b69efecc10ae",
+        "path": "Inbox/bd4b9580f3.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "8663737309965419",
+        "path": "Inbox/0c45f714f6.md",
+        "state": "done",
+        "to": "Botany/0c45f714f6.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/0c45f714f6.md",
+          "Botany/0c45f714f6.md"
+        ],
+        "written": "Botany/0c45f714f6.md",
+        "others": [],
+        "linkAfter": "See [source](Botany/0c45f714f6.md) and ![embed](Botany/0c45f714f6.md)\n![[Botany/0c45f714f6|sample]] and [[Botany/0c45f714f6|alias]]\n",
+        "physical": true,
+        "references": 4,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": false,
+        "linksRestored": 4,
+        "linkUndo": false
+      }
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 18.121
+    },
+    "rawHash": "e2cf515ae919284e6a9a31efd4713dfc3fb42d3d85eeec9be34899cbc2bdeb0e"
+  },
+  "transfer-candidate": {
+    "arm": "candidate",
+    "track": "ORG",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "fec88d902aec4a29b9b158ad114e55b2175d91c36322e0bc7fce1988993f4701",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 6760,
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "model": "none",
+    "records": [
+      {
+        "path": "Inbox/e8a75f617f.md",
+        "id": "e8a75f617fcd8fa0",
+        "to": "Botany/pollen-germination-observation.md",
+        "diff": [
+          {
+            "path": "Links/e8a75f617f.md",
+            "before": "[[Inbox/e8a75f617f|source]]\n",
+            "after": "[[Botany/pollen-germination-observation|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/e525f877f8.md",
+        "id": "e525f877f8e8dcb2",
+        "to": "Transport/protected-intersection-bike-lane.md",
+        "diff": [
+          {
+            "path": "Links/e525f877f8.md",
+            "before": "[[Inbox/e525f877f8|source]]\n",
+            "after": "[[Transport/protected-intersection-bike-lane|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/dbd7c65d68.md",
+        "id": "dbd7c65d68bc87c0",
+        "to": "Transport/route-35-bridge-bypass.md",
+        "diff": [
+          {
+            "path": "Links/dbd7c65d68.md",
+            "before": "[[Inbox/dbd7c65d68|source]]\n",
+            "after": "[[Transport/route-35-bridge-bypass|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/eb4d5d4efe.md",
+        "id": "eb4d5d4efe2cc7c9",
+        "to": "Design/dashboard-layout-contrast-review.md",
+        "diff": [
+          {
+            "path": "Links/eb4d5d4efe.md",
+            "before": "[[Inbox/eb4d5d4efe|source]]\n",
+            "after": "[[Design/dashboard-layout-contrast-review|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/0dc75abdd0.md",
+        "id": "0dc75abdd003e17c",
+        "to": "Music/partitura-parovoz-ritm.md",
+        "diff": [
+          {
+            "path": "Links/0dc75abdd0.md",
+            "before": "[[Inbox/0dc75abdd0|source]]\n",
+            "after": "[[Music/partitura-parovoz-ritm|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/3240ba677a.md",
+        "id": "3240ba677a2c862a",
+        "to": "Botany/bean-seedling-observation.md",
+        "diff": [
+          {
+            "path": "Links/3240ba677a.md",
+            "before": "[[Inbox/3240ba677a|source]]\n",
+            "after": "[[Botany/bean-seedling-observation|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/75cf2b33cf.md",
+        "id": "75cf2b33cfd7b820",
+        "to": "Music/rehearsal-6-8-to-3-4.md",
+        "diff": [
+          {
+            "path": "Links/75cf2b33cf.md",
+            "before": "[[Inbox/75cf2b33cf|source]]\n",
+            "after": "[[Music/rehearsal-6-8-to-3-4|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/34502d5d04.md",
+        "id": "34502d5d0451ddb1",
+        "to": "Transport/rail-detour-plan.md",
+        "diff": [
+          {
+            "path": "Links/34502d5d04.md",
+            "before": "[[Inbox/34502d5d04|source]]\n",
+            "after": "[[Transport/rail-detour-plan|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/7a748e09f8.md",
+        "id": "7a748e09f8cbbaf2",
+        "to": "Design/botanical-exhibition-poster-layout.md",
+        "diff": [
+          {
+            "path": "Links/7a748e09f8.md",
+            "before": "[[Inbox/7a748e09f8|source]]\n",
+            "after": "[[Design/botanical-exhibition-poster-layout|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/b3b203c780.md",
+        "id": "b3b203c780325d02",
+        "to": "Design/logo-packaging-simplification.md",
+        "diff": [
+          {
+            "path": "Links/b3b203c780.md",
+            "before": "[[Inbox/b3b203c780|source]]\n",
+            "after": "[[Design/logo-packaging-simplification|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/1cea1eb9f1.md",
+        "id": "1cea1eb9f1b57905",
+        "to": "Music/cello-tonic-bow-direction.md",
+        "diff": [
+          {
+            "path": "Links/1cea1eb9f1.md",
+            "before": "[[Inbox/1cea1eb9f1|source]]\n",
+            "after": "[[Music/cello-tonic-bow-direction|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/0522f48d8c.md",
+        "id": "0522f48d8c6b4a1a",
+        "to": "Music/chorus-modulation-c-major-to-a-minor.md",
+        "diff": [
+          {
+            "path": "Links/0522f48d8c.md",
+            "before": "[[Inbox/0522f48d8c|source]]\n",
+            "after": "[[Music/chorus-modulation-c-major-to-a-minor|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/5afe57586c.md",
+        "id": "5afe57586c7b2a66",
+        "to": "Botany/cherniki-kornei-podschet.md",
+        "diff": [
+          {
+            "path": "Links/5afe57586c.md",
+            "before": "[[Inbox/5afe57586c|source]]\n",
+            "after": "[[Botany/cherniki-kornei-podschet|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/47b18b2758.md",
+        "id": "47b18b2758d91fbb",
+        "to": "Botany/fern-sporangia-distribution.md",
+        "diff": [
+          {
+            "path": "Links/47b18b2758.md",
+            "before": "[[Inbox/47b18b2758|source]]\n",
+            "after": "[[Botany/fern-sporangia-distribution|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/71e1277291.md",
+        "id": "71e127729118b561",
+        "to": "Transport/tram-stop-load-intervals.md",
+        "diff": [
+          {
+            "path": "Links/71e1277291.md",
+            "before": "[[Inbox/71e1277291|source]]\n",
+            "after": "[[Transport/tram-stop-load-intervals|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      },
+      {
+        "path": "Inbox/19d5fc6ad4.md",
+        "id": "19d5fc6ad4b8c652",
+        "to": "Design/afisha-typography-grid-fix.md",
+        "diff": [
+          {
+            "path": "Links/19d5fc6ad4.md",
+            "before": "[[Inbox/19d5fc6ad4|source]]\n",
+            "after": "[[Design/afisha-typography-grid-fix|source]]\n"
+          }
+        ],
+        "apply": "returned",
+        "moved": true,
+        "byteEqual": true,
+        "resolved": true,
+        "exactPlan": true,
+        "others": [],
+        "physical": true,
+        "references": 1,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1
+      }
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 30.677
+    },
+    "rawHash": "c839b110b72cc852166b8163a0f713092c904a7a82d601378414d85568bcc294"
+  },
+  "transfer-clip-tidy": {
+    "arm": "clip-tidy",
+    "track": "ORG",
+    "hashes": {
+      "clip-tidy/manifest.json": "1a7aca2ce71fd06f74ee23559d76989fa960e34e6a53618f4c108934d550f701",
+      "clip-tidy/main.js": "f67fed263a42dcc4a00a39514745a1ca3931c5d186da516e02a8e96e36f80319",
+      "clip-tidy/styles.css": "bac4d94ef21132111b4e531a36919cd3b016ec6a277bd4e584a835bd3969616f"
+    },
+    "plugins": [
+      "clip-tidy"
+    ],
+    "readyMs": 7793,
+    "registered": [
+      "clip-tidy:organize",
+      "clip-tidy:history",
+      "clip-tidy:stop"
+    ],
+    "model": "none",
+    "records": [
+      {
+        "id": "e8a75f617fcd8fa0",
+        "path": "Inbox/e8a75f617f.md",
+        "state": "done",
+        "to": "Botany/e8a75f617f.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/e8a75f617f.md",
+          "Botany/e8a75f617f.md"
+        ],
+        "written": "Botany/e8a75f617f.md",
+        "others": [],
+        "linkAfter": "[[Botany/e8a75f617f|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "c64d229db8e3959c",
+        "path": "Inbox/c64d229db8.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "e525f877f8e8dcb2",
+        "path": "Inbox/e525f877f8.md",
+        "state": "done",
+        "to": "Transport/e525f877f8.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Transport/e525f877f8.md",
+          "Links/e525f877f8.md"
+        ],
+        "written": "Transport/e525f877f8.md",
+        "others": [],
+        "linkAfter": "[[Transport/e525f877f8|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "de995ed716975454",
+        "path": "Inbox/de995ed716.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "dbd7c65d68bc87c0",
+        "path": "Inbox/dbd7c65d68.md",
+        "state": "done",
+        "to": "Transport/dbd7c65d68.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Transport/dbd7c65d68.md",
+          "Links/dbd7c65d68.md"
+        ],
+        "written": "Transport/dbd7c65d68.md",
+        "others": [],
+        "linkAfter": "[[Transport/dbd7c65d68|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "eb4d5d4efe2cc7c9",
+        "path": "Inbox/eb4d5d4efe.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "0dc75abdd003e17c",
+        "path": "Inbox/0dc75abdd0.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "74c325b0f7626930",
+        "path": "Inbox/74c325b0f7.md",
+        "state": "error",
+        "history": []
+      },
+      {
+        "id": "3240ba677a2c862a",
+        "path": "Inbox/3240ba677a.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "75cf2b33cfd7b820",
+        "path": "Inbox/75cf2b33cf.md",
+        "state": "done",
+        "to": "Music/75cf2b33cf.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Music/75cf2b33cf.md",
+          "Links/75cf2b33cf.md"
+        ],
+        "written": "Music/75cf2b33cf.md",
+        "others": [],
+        "linkAfter": "[[Music/75cf2b33cf|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "34502d5d0451ddb1",
+        "path": "Inbox/34502d5d04.md",
+        "state": "done",
+        "to": "Transport/34502d5d04.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Transport/34502d5d04.md",
+          "Links/34502d5d04.md"
+        ],
+        "written": "Transport/34502d5d04.md",
+        "others": [],
+        "linkAfter": "[[Transport/34502d5d04|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "7a748e09f8cbbaf2",
+        "path": "Inbox/7a748e09f8.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "816314298cd5cdd6",
+        "path": "Inbox/816314298c.md",
+        "state": "review",
+        "history": []
+      },
+      {
+        "id": "b3b203c780325d02",
+        "path": "Inbox/b3b203c780.md",
+        "state": "done",
+        "to": "Design/b3b203c780.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/b3b203c780.md",
+          "Design/b3b203c780.md"
+        ],
+        "written": "Design/b3b203c780.md",
+        "others": [],
+        "linkAfter": "[[Design/b3b203c780|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "1cea1eb9f1b57905",
+        "path": "Inbox/1cea1eb9f1.md",
+        "state": "done",
+        "to": "Music/1cea1eb9f1.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Music/1cea1eb9f1.md",
+          "Links/1cea1eb9f1.md"
+        ],
+        "written": "Music/1cea1eb9f1.md",
+        "others": [],
+        "linkAfter": "[[Music/1cea1eb9f1|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "0522f48d8c6b4a1a",
+        "path": "Inbox/0522f48d8c.md",
+        "state": "done",
+        "to": "Music/0522f48d8c.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Music/0522f48d8c.md",
+          "Links/0522f48d8c.md"
+        ],
+        "written": "Music/0522f48d8c.md",
+        "others": [],
+        "linkAfter": "[[Music/0522f48d8c|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "5afe57586c7b2a66",
+        "path": "Inbox/5afe57586c.md",
+        "state": "done",
+        "to": "Botany/5afe57586c.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/5afe57586c.md",
+          "Botany/5afe57586c.md"
+        ],
+        "written": "Botany/5afe57586c.md",
+        "others": [],
+        "linkAfter": "[[Botany/5afe57586c|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "47b18b2758d91fbb",
+        "path": "Inbox/47b18b2758.md",
+        "state": "done",
+        "to": "Botany/47b18b2758.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/47b18b2758.md",
+          "Botany/47b18b2758.md"
+        ],
+        "written": "Botany/47b18b2758.md",
+        "others": [],
+        "linkAfter": "[[Botany/47b18b2758|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "71e127729118b561",
+        "path": "Inbox/71e1277291.md",
+        "state": "done",
+        "to": "Transport/71e1277291.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Transport/71e1277291.md",
+          "Links/71e1277291.md"
+        ],
+        "written": "Transport/71e1277291.md",
+        "others": [],
+        "linkAfter": "[[Transport/71e1277291|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      },
+      {
+        "id": "19d5fc6ad4b8c652",
+        "path": "Inbox/19d5fc6ad4.md",
+        "state": "done",
+        "to": "Design/19d5fc6ad4.md",
+        "history": [
+          "id",
+          "original",
+          "target",
+          "before",
+          "after",
+          "status",
+          "time",
+          "reason"
+        ],
+        "copies": [
+          "Links/19d5fc6ad4.md",
+          "Design/19d5fc6ad4.md"
+        ],
+        "written": "Design/19d5fc6ad4.md",
+        "others": [],
+        "linkAfter": "[[Design/19d5fc6ad4|source]]\n",
+        "physical": true,
+        "references": 1,
+        "kept": true,
+        "byteEqual": false,
+        "resolved": true,
+        "undo": true,
+        "exactRestore": true,
+        "linksRestored": 1,
+        "linkUndo": true
+      }
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 21.087
+    },
+    "rawHash": "8283f42216411ae52b94d9094b272eea605d0a13254e913968db590bddd2c035"
+  },
+  "fileorganizer2000": {
+    "arm": "fileorganizer2000",
+    "track": "ORG",
+    "hashes": {
+      "fileorganizer2000/manifest.json": "25a9ce0c658d09997f5b12185b5952b0586b6306cd8bdbb1807429ac664507d2",
+      "fileorganizer2000/main.js": "29bed397cdb6a3946fa89cb3d9e25cf74a8f1d0645781244773f14e23fa3e1e5",
+      "fileorganizer2000/styles.css": "f9895b286706640f8855ac1f9335b283cade20ab9f58e417a94716d3f16a4013"
+    },
+    "plugins": [
+      "fileorganizer2000"
+    ],
+    "readyMs": 5905,
+    "registered": [
+      "fileorganizer2000:add-to-inbox",
+      "fileorganizer2000:open-organizer-tab",
+      "fileorganizer2000:open-inbox-tab",
+      "fileorganizer2000:process-inbox-now",
+      "fileorganizer2000:open-chat-tab",
+      "fileorganizer2000:open-meetings-tab",
+      "fileorganizer2000:create-study-note",
+      "fileorganizer2000:restore-default-templates",
+      "fileorganizer2000:view-meetings-metadata",
+      "fileorganizer2000:add-selection-to-chat",
+      "fileorganizer2000:extract-selection-to-new-note",
+      "fileorganizer2000:test-screenpipe",
+      "fileorganizer2000:test-screenpipe-search",
+      "fileorganizer2000:open-fo2k-dashboard"
+    ],
+    "model": "none",
+    "records": [
+      {
+        "id": "0096efddacdb59b8",
+        "path": "Inbox/17e9c1b26d.md",
+        "move": "Design/17e9c1b26d.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "7b9082157a42a132",
+        "path": "Inbox/167cdf17b6.md",
+        "move": "Design/167cdf17b6.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "ac7066ebc399c337",
+        "path": "Inbox/24a0c249f6.md",
+        "move": "Design/24a0c249f6.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "0582107257983aca",
+        "path": "Inbox/3afc057bac.md",
+        "move": "Design/3afc057bac.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "0717bfec4b1001a5",
+        "path": "Inbox/5d114f5c5b.md",
+        "move": "Design/5d114f5c5b.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "98e84483b16fb472",
+        "path": "Inbox/0e9c10535e.md",
+        "move": "Design/0e9c10535e.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "515bcddcf2616d4f",
+        "path": "Inbox/91363aecef.md",
+        "move": "Design/91363aecef.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "734d4b333d467e7d",
+        "path": "Inbox/660b1b8cc8.md",
+        "move": "Design/660b1b8cc8.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "aded6276bbec46d0",
+        "path": "Inbox/eb7c6cd231.md",
+        "move": "Design/eb7c6cd231.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "a2e569ed0ff50cd2",
+        "path": "Inbox/ade3f09b21.md",
+        "move": "Design/ade3f09b21.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "8fa195d11ea95870",
+        "path": "Inbox/df1cf38690.md",
+        "move": "Design/df1cf38690.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "b27396f785f3385f",
+        "path": "Inbox/e5673708df.md",
+        "move": "Design/e5673708df.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "0a80d541cb58cb34",
+        "path": "Inbox/5bbd221a50.md",
+        "move": "Design/5bbd221a50.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "97f4e72600fe9b69",
+        "path": "Inbox/e1adade211.md",
+        "move": "Design/e1adade211.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "94fe551b515ad833",
+        "path": "Inbox/79cf230f63.md",
+        "move": "Design/79cf230f63.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "8f087eefb9e525f6",
+        "path": "Inbox/6dc77f26a5.md",
+        "move": "Design/6dc77f26a5.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "32da644c0280bc28",
+        "path": "Inbox/08cc16b2a0.md",
+        "move": "Design/08cc16b2a0.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "770f721aa4009052",
+        "path": "Inbox/6ba8980afb.md",
+        "move": "Design/6ba8980afb.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "35e0b69efecc10ae",
+        "path": "Inbox/bd4b9580f3.md",
+        "move": "Design/bd4b9580f3.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "8663737309965419",
+        "path": "Inbox/0c45f714f6.md",
+        "move": "Design/0c45f714f6.md",
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      }
+    ],
+    "count": 55,
+    "methods": {
+      "plugin": [
+        "moveFile",
+        "clearOrganizerSuggestionCaches"
+      ],
+      "_events": [
+        "sort",
+        "toSorted",
+        "remove"
+      ],
+      "_children": [
+        "sort",
+        "toSorted",
+        "remove"
+      ]
+    },
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 18.805
+    },
+    "rawHash": "edd1749d3e19933d8097172f4064cdef33aa7e3f38ae496c4289ffdcc4b2872e"
+  },
+  "note-mover-shortcut": {
+    "arm": "note-mover-shortcut",
+    "track": "ORG",
+    "hashes": {
+      "note-mover-shortcut/manifest.json": "fbe83553e356cd1735a4cbdd12345a8d755bd4452bdb31a73f05dafd52a76c40",
+      "note-mover-shortcut/main.js": "926fc1845bdef4fa36cda377c852c13431621aa2cb23f57aae23949d1be1185d",
+      "note-mover-shortcut/styles.css": "754ac88c978dad10054dda7df5cb697663c703d37330a434cd602233e2cbbfac"
+    },
+    "plugins": [
+      "note-mover-shortcut"
+    ],
+    "readyMs": 6438,
+    "registered": [
+      "note-mover-shortcut:trigger-note-movement",
+      "note-mover-shortcut:trigger-note-bulk-move",
+      "note-mover-shortcut:why-not-moved",
+      "note-mover-shortcut:show-release-notes",
+      "note-mover-shortcut:show-history",
+      "note-mover-shortcut:show-conflict-skip-cache",
+      "note-mover-shortcut:preview-bulk-movement",
+      "note-mover-shortcut:re-evaluate-vault-with-rules",
+      "note-mover-shortcut:preview-note-movement",
+      "note-mover-shortcut:add-current-file-to-blacklist"
+    ],
+    "model": "none",
+    "records": [
+      {
+        "id": "0096efddacdb59b8",
+        "path": "Inbox/17e9c1b26d.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      },
+      {
+        "id": "7b9082157a42a132",
+        "path": "Inbox/167cdf17b6.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      },
+      {
+        "id": "ac7066ebc399c337",
+        "path": "Inbox/24a0c249f6.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      },
+      {
+        "id": "0582107257983aca",
+        "path": "Inbox/3afc057bac.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      },
+      {
+        "id": "0717bfec4b1001a5",
+        "path": "Inbox/5d114f5c5b.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      },
+      {
+        "id": "98e84483b16fb472",
+        "path": "Inbox/0e9c10535e.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      },
+      {
+        "id": "515bcddcf2616d4f",
+        "path": "Inbox/91363aecef.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      },
+      {
+        "id": "734d4b333d467e7d",
+        "path": "Inbox/660b1b8cc8.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      },
+      {
+        "id": "aded6276bbec46d0",
+        "path": "Inbox/eb7c6cd231.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      },
+      {
+        "id": "a2e569ed0ff50cd2",
+        "path": "Inbox/ade3f09b21.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      },
+      {
+        "id": "8fa195d11ea95870",
+        "path": "Inbox/df1cf38690.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      },
+      {
+        "id": "b27396f785f3385f",
+        "path": "Inbox/e5673708df.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      },
+      {
+        "id": "0a80d541cb58cb34",
+        "path": "Inbox/5bbd221a50.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      },
+      {
+        "id": "97f4e72600fe9b69",
+        "path": "Inbox/e1adade211.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      },
+      {
+        "id": "94fe551b515ad833",
+        "path": "Inbox/79cf230f63.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      },
+      {
+        "id": "8f087eefb9e525f6",
+        "path": "Inbox/6dc77f26a5.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      },
+      {
+        "id": "32da644c0280bc28",
+        "path": "Inbox/08cc16b2a0.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      },
+      {
+        "id": "770f721aa4009052",
+        "path": "Inbox/6ba8980afb.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      },
+      {
+        "id": "35e0b69efecc10ae",
+        "path": "Inbox/bd4b9580f3.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      },
+      {
+        "id": "8663737309965419",
+        "path": "Inbox/0c45f714f6.md",
+        "move": {
+          "moved": true,
+          "targetFolder": "Design"
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true,
+        "undo": true,
+        "restored": true
+      }
+    ],
+    "count": 44,
+    "methods": {
+      "plugin": [],
+      "_events": [
+        "sort",
+        "toSorted",
+        "remove"
+      ],
+      "_children": [
+        "sort",
+        "toSorted",
+        "remove"
+      ],
+      "advancedNoteMover": [
+        "moveFileBasedOnTags",
+        "moveAllFiles",
+        "moveAllFilesInVault",
+        "moveAllFilesInVaultPeriodic",
+        "moveFocusedNoteToDestination",
+        "finishFileMove",
+        "maybeNotifySingleFileMove",
+        "openVaultMovePreview",
+        "generateVaultMovePreview"
+      ],
+      "historyManager": [
+        "markPluginMoveStart",
+        "markPluginMoveEnd",
+        "isPluginMoveInProgress",
+        "undoAttachmentMoves",
+        "undoEntry",
+        "markUndone",
+        "undoLastMove",
+        "undoBulkOperation"
+      ],
+      "conflictSkipCacheManager": [
+        "removeForSource",
+        "removeEntry"
+      ]
+    },
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 29.072
+    },
+    "rawHash": "5cc90f29b5988e847142151212ccf2a9a927f5cc66a6d6a9292e8eb5efa3adb2"
+  },
+  "ai-organizer": {
+    "arm": "ai-organizer",
+    "track": "ORG",
+    "hashes": {
+      "ai-organizer/manifest.json": "03e26777491c4cb04c8120dfcff81bcd0934b7caa41716017edd5d462a7802b3",
+      "ai-organizer/main.js": "33dfaed0b78ef2919f218e862922513fb8150f7ba9ab679cab1927e6dcea9d0b",
+      "ai-organizer/styles.css": "7c4672b5b0d6e06bb962f33719942e5d2f6a31c7cb9a5091d988be82756e415c"
+    },
+    "plugins": [
+      "ai-organizer"
+    ],
+    "readyMs": 6184,
+    "registered": [
+      "ai-organizer:open-chat",
+      "ai-organizer:close-chat",
+      "ai-organizer:open-settings",
+      "ai-organizer:restore-last-scroll-position",
+      "ai-organizer:format-active-note",
+      "ai-organizer:organize-active-images",
+      "ai-organizer:find-orphan-attachments",
+      "ai-organizer:generate-note-metadata",
+      "ai-organizer:organize-inbox",
+      "ai-organizer:suggest-links",
+      "ai-organizer:batch-process",
+      "ai-organizer:translate-selection",
+      "ai-organizer:edit-selection",
+      "ai-organizer:export-annotations-to-note"
+    ],
+    "model": "none",
+    "records": [
+      {
+        "id": "0096efddacdb59b8",
+        "path": "Inbox/17e9c1b26d.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "7b9082157a42a132",
+        "path": "Inbox/167cdf17b6.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "ac7066ebc399c337",
+        "path": "Inbox/24a0c249f6.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "0582107257983aca",
+        "path": "Inbox/3afc057bac.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "0717bfec4b1001a5",
+        "path": "Inbox/5d114f5c5b.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "98e84483b16fb472",
+        "path": "Inbox/0e9c10535e.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "515bcddcf2616d4f",
+        "path": "Inbox/91363aecef.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "734d4b333d467e7d",
+        "path": "Inbox/660b1b8cc8.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "aded6276bbec46d0",
+        "path": "Inbox/eb7c6cd231.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "a2e569ed0ff50cd2",
+        "path": "Inbox/ade3f09b21.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "8fa195d11ea95870",
+        "path": "Inbox/df1cf38690.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "b27396f785f3385f",
+        "path": "Inbox/e5673708df.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "0a80d541cb58cb34",
+        "path": "Inbox/5bbd221a50.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "97f4e72600fe9b69",
+        "path": "Inbox/e1adade211.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "94fe551b515ad833",
+        "path": "Inbox/79cf230f63.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "8f087eefb9e525f6",
+        "path": "Inbox/6dc77f26a5.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "32da644c0280bc28",
+        "path": "Inbox/08cc16b2a0.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "770f721aa4009052",
+        "path": "Inbox/6ba8980afb.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "35e0b69efecc10ae",
+        "path": "Inbox/bd4b9580f3.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      },
+      {
+        "id": "8663737309965419",
+        "path": "Inbox/0c45f714f6.md",
+        "move": {
+          "moved": 1,
+          "kept": 0
+        },
+        "moved": true,
+        "byteEqual": true,
+        "physical": true,
+        "resolved": true
+      }
+    ],
+    "methods": {
+      "plugin": [
+        "applySelectionToolbarLayout",
+        "applyReplacement",
+        "showEditUndoPill",
+        "hideEditUndoPill",
+        "organizeImages",
+        "organizeInbox",
+        "stripOrganizerInlineNotes"
+      ],
+      "_events": [
+        "sort",
+        "toSorted",
+        "remove"
+      ],
+      "_children": [
+        "sort",
+        "toSorted",
+        "remove"
+      ],
+      "providers": [
+        "sort",
+        "toSorted",
+        "remove"
+      ],
+      "imageOrganizer": [
+        "organizeNote",
+        "moveOrphansToTrash"
+      ],
+      "metadataGenerator": [
+        "applyToNote"
+      ],
+      "inboxOrganizer": [
+        "suggestMoves",
+        "executeMoves"
+      ]
+    },
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 17.083
+    },
+    "rawHash": "dfdf652d2dcb42a37a2499b73f2cc172058aeeebe502b01c7551be02f8090c23"
+  },
+  "opdoc-ai-auto-organizer": {
+    "arm": "opdoc-ai-auto-organizer",
+    "track": "ORG",
+    "hashes": {
+      "opdoc-ai-auto-organizer/manifest.json": "b0004dfd0aa70c993b98126ff3dceeb073731aefa375deb404a06a9490bbba18",
+      "opdoc-ai-auto-organizer/main.js": "5cef0444e32994d4aca194e560fbcaa36c8f897a2701179d1ed5d6af19e7d401",
+      "opdoc-ai-auto-organizer/styles.css": "91709561c02ce5a3cd39c037644444ff18ae71d18fe1ecec7cda153c99caf887"
+    },
+    "plugins": [
+      "opdoc-ai-auto-organizer"
+    ],
+    "readyMs": 7040,
+    "registered": [],
+    "model": "none",
+    "methods": {
+      "plugin": [],
+      "_events": [
+        "sort",
+        "toSorted",
+        "remove"
+      ],
+      "_children": [
+        "sort",
+        "toSorted",
+        "remove"
+      ]
+    },
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 9.819
+    },
+    "rawHash": "eb3d8a462245dd3d6b4a4ef9fe8a6894ca97658eee53d1edefa06d9fddf3111a"
+  },
+  "kzyiym-inbox-curator": {
+    "arm": "kzyiym-inbox-curator",
+    "track": "ORG",
+    "hashes": {
+      "kzyiym-inbox-curator/manifest.json": "abb8d11a3cef60b069ae10616914b02dbd877768913dc4f28fba0d4b52761ade",
+      "kzyiym-inbox-curator/main.js": "d049843a0acde4d4e571007c54509074a3aa58431706134306c650e9336fdcc4",
+      "kzyiym-inbox-curator/styles.css": "dc1ace46f053b8fa8fc9968758d84f22fd9094706b15a68b87b67a5fd42178a3"
+    },
+    "plugins": [
+      "kzyiym-inbox-curator"
+    ],
+    "readyMs": 3367,
+    "registered": [
+      "kzyiym-inbox-curator:review-current-note",
+      "kzyiym-inbox-curator:review-current-note-diagnostics",
+      "kzyiym-inbox-curator:process-watched-folder",
+      "kzyiym-inbox-curator:execute-proposed-action",
+      "kzyiym-inbox-curator:cleanup-processing-markers",
+      "kzyiym-inbox-curator:undo-last-auto-sort",
+      "kzyiym-inbox-curator:open-action-review-panel",
+      "kzyiym-inbox-curator:dry-run-auto-sort",
+      "kzyiym-inbox-curator:review-selected-notes-as-collection",
+      "kzyiym-inbox-curator:review-folder-as-collection"
+    ],
+    "model": "none",
+    "methods": {
+      "plugin": [
+        "applyProposedActionsFromPanel"
+      ],
+      "_events": [
+        "sort",
+        "toSorted",
+        "remove"
+      ],
+      "_children": [
+        "sort",
+        "toSorted",
+        "remove"
+      ],
+      "settingTab": [
+        "applyFolderValidation"
+      ]
+    },
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 5.982
+    },
+    "rawHash": "c3a2e2db4d7da0789e1e40ff63ac5fee524858c675d2c0892e86e410b0571d15"
+  },
+  "twin": {
+    "arm": "candidate",
+    "track": "ORG",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "fec88d902aec4a29b9b158ad114e55b2175d91c36322e0bc7fce1988993f4701",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 2131,
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "model": "none",
+    "short": {
+      "error": "links"
+    },
+    "explicit": {
+      "to": "Music/drum-groove-brushes-sticks.md",
+      "targets": [
+        "Design/Twin.md",
+        "Music/Twin.md"
+      ]
+    },
+    "same": true,
+    "restored": true,
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 6.682
+    },
+    "rawHash": "511174fd5ad1920df88a7209bf8ab2eb0c8f2d652e99582ea26aa9e7e5588548"
+  },
+  "rename-probe": {
+    "arm": "candidate",
+    "track": "ORG",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "1431c11e6303fc4a459cfad8174e7eeb1cd01a4e0bf32323203687abf6c24865",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 3734,
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "model": "none",
+    "initial": [
+      {
+        "p": "Links/Entry.md",
+        "text": "[[Inbox/Item A#Details|desc]]\n![[Inbox/Item A#^line|small]]\n[one](../Inbox/Item%20A.md#Details)\n![two](Inbox/Item%20A.md#%5Eline)\n[three](../Inbox/Item%20A.md#^line)\n[[Item A]]",
+        "idx": {
+          "Inbox/Item A.md": 6
+        },
+        "un": {},
+        "links": [
+          {
+            "position": {
+              "start": {
+                "line": 0,
+                "col": 0,
+                "offset": 0
+              },
+              "end": {
+                "line": 0,
+                "col": 29,
+                "offset": 29
+              }
+            },
+            "link": "Inbox/Item A#Details",
+            "original": "[[Inbox/Item A#Details|desc]]",
+            "displayText": "desc",
+            "actual": "Inbox/Item A.md"
+          },
+          {
+            "position": {
+              "start": {
+                "line": 2,
+                "col": 0,
+                "offset": 60
+              },
+              "end": {
+                "line": 2,
+                "col": 35,
+                "offset": 95
+              }
+            },
+            "link": "../Inbox/Item A.md#Details",
+            "original": "[one](../Inbox/Item%20A.md#Details)",
+            "displayText": "one",
+            "actual": "Inbox/Item A.md"
+          },
+          {
+            "position": {
+              "start": {
+                "line": 4,
+                "col": 0,
+                "offset": 130
+              },
+              "end": {
+                "line": 4,
+                "col": 35,
+                "offset": 165
+              }
+            },
+            "link": "../Inbox/Item A.md#^line",
+            "original": "[three](../Inbox/Item%20A.md#^line)",
+            "displayText": "three",
+            "actual": "Inbox/Item A.md"
+          },
+          {
+            "position": {
+              "start": {
+                "line": 5,
+                "col": 0,
+                "offset": 166
+              },
+              "end": {
+                "line": 5,
+                "col": 10,
+                "offset": 176
+              }
+            },
+            "link": "Item A",
+            "original": "[[Item A]]",
+            "displayText": "Item A",
+            "actual": "Inbox/Item A.md"
+          },
+          {
+            "position": {
+              "start": {
+                "line": 1,
+                "col": 0,
+                "offset": 30
+              },
+              "end": {
+                "line": 1,
+                "col": 29,
+                "offset": 59
+              }
+            },
+            "link": "Inbox/Item A#^line",
+            "original": "![[Inbox/Item A#^line|small]]",
+            "displayText": "small",
+            "actual": "Inbox/Item A.md"
+          },
+          {
+            "position": {
+              "start": {
+                "line": 3,
+                "col": 0,
+                "offset": 96
+              },
+              "end": {
+                "line": 3,
+                "col": 33,
+                "offset": 129
+              }
+            },
+            "link": "Inbox/Item A.md#^line",
+            "original": "![two](Inbox/Item%20A.md#%5Eline)",
+            "displayText": "two",
+            "actual": "Inbox/Item A.md"
+          }
+        ]
+      },
+      {
+        "p": "Inbox/Item A.md",
+        "text": "# Details\n\nHello ^line\n\n[read](../Links/Entry.md)\n[[#Details]]\n[[Links/Entry]]",
+        "idx": {
+          "Links/Entry.md": 2,
+          "Inbox/Item A.md": 1
+        },
+        "un": {},
+        "links": [
+          {
+            "position": {
+              "start": {
+                "line": 4,
+                "col": 0,
+                "offset": 24
+              },
+              "end": {
+                "line": 4,
+                "col": 25,
+                "offset": 49
+              }
+            },
+            "link": "../Links/Entry.md",
+            "original": "[read](../Links/Entry.md)",
+            "displayText": "read",
+            "actual": "Links/Entry.md"
+          },
+          {
+            "position": {
+              "start": {
+                "line": 5,
+                "col": 0,
+                "offset": 50
+              },
+              "end": {
+                "line": 5,
+                "col": 12,
+                "offset": 62
+              }
+            },
+            "link": "#Details",
+            "original": "[[#Details]]",
+            "displayText": "Details",
+            "actual": "Inbox/Item A.md"
+          },
+          {
+            "position": {
+              "start": {
+                "line": 6,
+                "col": 0,
+                "offset": 63
+              },
+              "end": {
+                "line": 6,
+                "col": 15,
+                "offset": 78
+              }
+            },
+            "link": "Links/Entry",
+            "original": "[[Links/Entry]]",
+            "displayText": "Links/Entry",
+            "actual": "Links/Entry.md"
+          }
+        ]
+      }
+    ],
+    "moved": [
+      {
+        "p": "Links/Entry.md",
+        "text": "[[Inbox/Item A#Details|desc]]\n![[Inbox/Item A#^line|small]]\n[one](../Inbox/Item%20A.md#Details)\n![two](Inbox/Item%20A.md#%5Eline)\n[three](../Inbox/Item%20A.md#^line)\n[[Item A]]",
+        "idx": {},
+        "un": {
+          "Inbox/Item A": 3,
+          "../Inbox/Item A": 2,
+          "Item A": 1
+        },
+        "links": [
+          {
+            "position": {
+              "start": {
+                "line": 0,
+                "col": 0,
+                "offset": 0
+              },
+              "end": {
+                "line": 0,
+                "col": 29,
+                "offset": 29
+              }
+            },
+            "link": "Inbox/Item A#Details",
+            "original": "[[Inbox/Item A#Details|desc]]",
+            "displayText": "desc"
+          },
+          {
+            "position": {
+              "start": {
+                "line": 2,
+                "col": 0,
+                "offset": 60
+              },
+              "end": {
+                "line": 2,
+                "col": 35,
+                "offset": 95
+              }
+            },
+            "link": "../Inbox/Item A.md#Details",
+            "original": "[one](../Inbox/Item%20A.md#Details)",
+            "displayText": "one"
+          },
+          {
+            "position": {
+              "start": {
+                "line": 4,
+                "col": 0,
+                "offset": 130
+              },
+              "end": {
+                "line": 4,
+                "col": 35,
+                "offset": 165
+              }
+            },
+            "link": "../Inbox/Item A.md#^line",
+            "original": "[three](../Inbox/Item%20A.md#^line)",
+            "displayText": "three"
+          },
+          {
+            "position": {
+              "start": {
+                "line": 5,
+                "col": 0,
+                "offset": 166
+              },
+              "end": {
+                "line": 5,
+                "col": 10,
+                "offset": 176
+              }
+            },
+            "link": "Item A",
+            "original": "[[Item A]]",
+            "displayText": "Item A"
+          },
+          {
+            "position": {
+              "start": {
+                "line": 1,
+                "col": 0,
+                "offset": 30
+              },
+              "end": {
+                "line": 1,
+                "col": 29,
+                "offset": 59
+              }
+            },
+            "link": "Inbox/Item A#^line",
+            "original": "![[Inbox/Item A#^line|small]]",
+            "displayText": "small"
+          },
+          {
+            "position": {
+              "start": {
+                "line": 3,
+                "col": 0,
+                "offset": 96
+              },
+              "end": {
+                "line": 3,
+                "col": 33,
+                "offset": 129
+              }
+            },
+            "link": "Inbox/Item A.md#^line",
+            "original": "![two](Inbox/Item%20A.md#%5Eline)",
+            "displayText": "two"
+          }
+        ]
+      },
+      {
+        "p": "Design/Moved A.md",
+        "text": "# Details\n\nHello ^line\n\n[read](../Links/Entry.md)\n[[#Details]]\n[[Links/Entry]]",
+        "idx": {
+          "Links/Entry.md": 2,
+          "Design/Moved A.md": 1
+        },
+        "un": {},
+        "links": [
+          {
+            "position": {
+              "start": {
+                "line": 4,
+                "col": 0,
+                "offset": 24
+              },
+              "end": {
+                "line": 4,
+                "col": 25,
+                "offset": 49
+              }
+            },
+            "link": "../Links/Entry.md",
+            "original": "[read](../Links/Entry.md)",
+            "displayText": "read",
+            "actual": "Links/Entry.md"
+          },
+          {
+            "position": {
+              "start": {
+                "line": 5,
+                "col": 0,
+                "offset": 50
+              },
+              "end": {
+                "line": 5,
+                "col": 12,
+                "offset": 62
+              }
+            },
+            "link": "#Details",
+            "original": "[[#Details]]",
+            "displayText": "Details",
+            "actual": "Design/Moved A.md"
+          },
+          {
+            "position": {
+              "start": {
+                "line": 6,
+                "col": 0,
+                "offset": 63
+              },
+              "end": {
+                "line": 6,
+                "col": 15,
+                "offset": 78
+              }
+            },
+            "link": "Links/Entry",
+            "original": "[[Links/Entry]]",
+            "displayText": "Links/Entry",
+            "actual": "Links/Entry.md"
+          }
+        ]
+      }
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 7.335
+    },
+    "rawHash": "a9c1622e9a51915dd4e0b15fd46af69dd2b2ae1f67d4b1e5504e217e5b327d23"
+  },
+  "fault": {
+    "arm": "candidate",
+    "track": "ORG",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "fec88d902aec4a29b9b158ad114e55b2175d91c36322e0bc7fce1988993f4701",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 4407,
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "model": "none",
+    "fullPreview": true,
+    "pathsChecked": true,
+    "ambiguous": {
+      "error": "links",
+      "detail": "Error: links\n    at insist (plugin:ai-knowledge-hub:721:157)\n    at scan (plugin:ai-knowledge-hub:730:4490)\n    at planDependencies (plugin:ai-knowledge-hub:730:5496)\n    at buildPlan (plugin:ai-knowledge-hub:730:13100)\n    at async OrganizationApply.review (plugin:ai-knowledge-hub:825:43527)\n    at async <anonymous>:6"
+    },
+    "fragment": {
+      "error": "links",
+      "detail": "Error: links\n    at insist (plugin:ai-knowledge-hub:721:157)\n    at fragment (plugin:ai-knowledge-hub:730:2995)\n    at scan (plugin:ai-knowledge-hub:730:4569)\n    at planDependencies (plugin:ai-knowledge-hub:730:5496)\n    at buildPlan (plugin:ai-knowledge-hub:730:13100)\n    at async OrganizationApply.review (plugin:ai-"
+    },
+    "preview": {
+      "to": "Music/drum-groove-brushes-sticks.md",
+      "changes": [
+        "Links/167cdf17b6.md",
+        "Reference.md"
+      ]
+    },
+    "stale": "stale",
+    "writes": 2,
+    "stopped": "interrupted",
+    "after": {
+      "physical": true,
+      "targets": {
+        "Design/Index.md": 2,
+        "Music/drum-groove-brushes-sticks.md": 1
+      },
+      "refs": {
+        "Music/drum-groove-brushes-sticks.md": 4
+      },
+      "blocks": [
+        "line"
+      ],
+      "headings": [
+        "Details"
+      ],
+      "row": [
+        {
+          "state": "mixed",
+          "undo": true,
+          "pending": true
+        }
+      ]
+    },
+    "restore": [
+      "Links/167cdf17b6.md"
+    ],
+    "restored": true,
+    "text": "Undo action · Move only\nFrom\nMusic/drum-groove-brushes-sticks.md\nTo\nInbox/167cdf17b6.md\nRule\nr-music\n\nFiles are written one at a time. If interrupted, review Undo in History.\n\nChanges\nFiles\nEvidence\n\nThe moved note keeps its exact Markdown bytes.\n\nLinks/167cdf17b6.md\nOriginal and resulting Markdown\nDiff: − removal, + addition\nDiff lines 1–9 of 9. Complete texts are available above.\n1\n− ![[Music/drum-groove-brushes-sticks#^line|small]]\n2\n− [[Music/drum-groove-brushes-sticks#Details|read]]\n3\n− [text](Music/drum-groove-brushes-sticks.md#Details)\n4\n− ![pic](Music/drum-groove-brushes-sticks.md#%5Eline)\n1\n+ ![[Inbox/167cdf17b6#^line|small]]\n2\n+ [[Inbox/167cdf17b6#Details|read]]\n3\n+ [text](../Inbox/167cdf17b6.md#Details)\n4\n+ ![pic](Inbox/167cdf17b6.md#%5Eline)\n5\n5\n  \nPrevious lines\nNext lines\nLocal operation. Model requests: 0.\nBack\nRecheck\nReview confirmation",
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 14.408
+    },
+    "rawHash": "050cb33a5890d2abe5b00b9cde6a42a1dcc5aa58a09fcaf443c1f0c540d36bfb"
+  },
+  "earlier": {
+    "links1-candidate": {
+      "arm": "candidate",
+      "track": "ORG",
+      "hashes": {
+        "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "candidate/main.js": "6c05a2964df68c0523ef8df996177ab7213d539d455d78d59797ad6dc7e888f5",
+        "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+      },
+      "plugins": [
+        "ai-knowledge-hub"
+      ],
+      "readyMs": 4478,
+      "registered": [
+        "ai-knowledge-hub:consolidation-operation-history",
+        "ai-knowledge-hub:ai-semantic-search",
+        "ai-knowledge-hub:ai-rag-ask-vault",
+        "ai-knowledge-hub:ai-semantic-find-similar-notes",
+        "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+        "ai-knowledge-hub:ai-semantic-index-vault",
+        "ai-knowledge-hub:ai-semantic-index-current-note",
+        "ai-knowledge-hub:ai-semantic-clear-index",
+        "ai-knowledge-hub:ai-semantic-rebuild-index",
+        "ai-knowledge-hub:review-ai-change-proposals",
+        "ai-knowledge-hub:veynrel-open-health",
+        "ai-knowledge-hub:veynrel-recall-note",
+        "ai-knowledge-hub:veynrel-open-instructions",
+        "ai-knowledge-hub:veynrel-open-inbox",
+        "ai-knowledge-hub:veynrel-classify-material",
+        "ai-knowledge-hub:veynrel-open-vault-rules",
+        "ai-knowledge-hub:veynrel-open-portrait",
+        "ai-knowledge-hub:veynrel-review-vault",
+        "ai-knowledge-hub:ai-hub-open-panel",
+        "ai-knowledge-hub:ai-deep-vault-audit",
+        "ai-knowledge-hub:ai-simple-append",
+        "ai-knowledge-hub:ai-vault-append",
+        "ai-knowledge-hub:ai-selection",
+        "ai-knowledge-hub:ai-dataview-generate",
+        "ai-knowledge-hub:ai-flashcards-note",
+        "ai-knowledge-hub:ai-vault-audit",
+        "ai-knowledge-hub:ai-batch-process",
+        "ai-knowledge-hub:ai-generate-mocs",
+        "ai-knowledge-hub:ai-atomize-note",
+        "ai-knowledge-hub:veynrel-floating-actions"
+      ],
+      "model": "none",
+      "records": [
+        {
+          "path": "Inbox/167cdf17b6.md",
+          "id": "7b9082157a42a132",
+          "to": "Music/drum-groove-brushes-sticks.md",
+          "apply": "stale",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": false,
+          "undo": "stale",
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/5d114f5c5b.md",
+          "id": "0717bfec4b1001a5",
+          "to": "Design/compact-wordmark-identity.md",
+          "apply": "stale",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": false,
+          "undo": "stale",
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/0e9c10535e.md",
+          "id": "98e84483b16fb472",
+          "to": "Botany/fern-frond-spore-clusters.md",
+          "apply": "stale",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": false,
+          "undo": "stale",
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/91363aecef.md",
+          "id": "515bcddcf2616d4f",
+          "to": "Design/search-icon-outline-fix.md",
+          "apply": "stale",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": false,
+          "undo": "stale",
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/eb7c6cd231.md",
+          "id": "aded6276bbec46d0",
+          "to": "Botany/bean-seed-germination-observation.md",
+          "apply": "stale",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": false,
+          "undo": "stale",
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/ade3f09b21.md",
+          "id": "a2e569ed0ff50cd2",
+          "to": "Music/quartet-rehearsal-note.md",
+          "apply": "stale",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": false,
+          "undo": "stale",
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/e5673708df.md",
+          "id": "b27396f785f3385f",
+          "to": "Transport/пересадка-электричка-расписание.md",
+          "apply": "stale",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": false,
+          "undo": "stale",
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/5bbd221a50.md",
+          "id": "0a80d541cb58cb34",
+          "to": "Transport/freight-terminal-container-trains.md",
+          "apply": "stale",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": false,
+          "undo": "stale",
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/e1adade211.md",
+          "id": "97f4e72600fe9b69",
+          "to": "Music/verse-chorus-bass-third-transition.md",
+          "apply": "stale",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": false,
+          "undo": "stale",
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/79cf230f63.md",
+          "id": "94fe551b515ad833",
+          "to": "Transport/ferry-crossings-schedule.md",
+          "apply": "stale",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": false,
+          "undo": "stale",
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/6dc77f26a5.md",
+          "id": "8f087eefb9e525f6",
+          "to": "Music/choir-cadence-rehearsal.md",
+          "apply": "stale",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": false,
+          "undo": "stale",
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/08cc16b2a0.md",
+          "id": "32da644c0280bc28",
+          "to": "Botany/young-stem-cross-section.md",
+          "apply": "stale",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": false,
+          "undo": "stale",
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/6ba8980afb.md",
+          "id": "770f721aa4009052",
+          "to": "Design/cover-grid-layout.md",
+          "apply": "stale",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": false,
+          "undo": "stale",
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/bd4b9580f3.md",
+          "id": "35e0b69efecc10ae",
+          "to": "Design/field-label-layout-fix.md",
+          "apply": "stale",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": false,
+          "undo": "stale",
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/0c45f714f6.md",
+          "id": "8663737309965419",
+          "to": "Botany/siren-listya-supoprotivnoe.md",
+          "apply": "stale",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": false,
+          "undo": "stale",
+          "exactRestore": true
+        }
+      ],
+      "control": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true,
+        "seconds": 22.879
+      },
+      "rawHash": "eeabdfb280046c170bfd54800f9a5e75fc4165d17fa8b01af753a368f90f23ef"
+    },
+    "links2-candidate": {
+      "arm": "candidate",
+      "track": "ORG",
+      "hashes": {
+        "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "candidate/main.js": "487547234d2ffb1e234ccd932a14f1552d8a49748c805913f97d83e5164201d7",
+        "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+      },
+      "plugins": [
+        "ai-knowledge-hub"
+      ],
+      "readyMs": 7461,
+      "registered": [
+        "ai-knowledge-hub:consolidation-operation-history",
+        "ai-knowledge-hub:ai-semantic-search",
+        "ai-knowledge-hub:ai-rag-ask-vault",
+        "ai-knowledge-hub:ai-semantic-find-similar-notes",
+        "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+        "ai-knowledge-hub:ai-semantic-index-vault",
+        "ai-knowledge-hub:ai-semantic-index-current-note",
+        "ai-knowledge-hub:ai-semantic-clear-index",
+        "ai-knowledge-hub:ai-semantic-rebuild-index",
+        "ai-knowledge-hub:review-ai-change-proposals",
+        "ai-knowledge-hub:veynrel-open-health",
+        "ai-knowledge-hub:veynrel-recall-note",
+        "ai-knowledge-hub:veynrel-open-instructions",
+        "ai-knowledge-hub:veynrel-open-inbox",
+        "ai-knowledge-hub:veynrel-classify-material",
+        "ai-knowledge-hub:veynrel-open-vault-rules",
+        "ai-knowledge-hub:veynrel-open-portrait",
+        "ai-knowledge-hub:veynrel-review-vault",
+        "ai-knowledge-hub:ai-hub-open-panel",
+        "ai-knowledge-hub:ai-deep-vault-audit",
+        "ai-knowledge-hub:ai-simple-append",
+        "ai-knowledge-hub:ai-vault-append",
+        "ai-knowledge-hub:ai-selection",
+        "ai-knowledge-hub:ai-dataview-generate",
+        "ai-knowledge-hub:ai-flashcards-note",
+        "ai-knowledge-hub:ai-vault-audit",
+        "ai-knowledge-hub:ai-batch-process",
+        "ai-knowledge-hub:ai-generate-mocs",
+        "ai-knowledge-hub:ai-atomize-note",
+        "ai-knowledge-hub:veynrel-floating-actions"
+      ],
+      "model": "none",
+      "records": [
+        {
+          "path": "Inbox/167cdf17b6.md",
+          "id": "7b9082157a42a132",
+          "to": "Music/drum-groove-brushes-sticks.md",
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "undo": true,
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/5d114f5c5b.md",
+          "id": "0717bfec4b1001a5",
+          "to": "Design/compact-wordmark-identity.md",
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "undo": true,
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/0e9c10535e.md",
+          "id": "98e84483b16fb472",
+          "to": "Botany/fern-frond-spore-clusters.md",
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "undo": true,
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/91363aecef.md",
+          "id": "515bcddcf2616d4f",
+          "to": "Design/search-icon-outline-fix.md",
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "undo": true,
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/eb7c6cd231.md",
+          "id": "aded6276bbec46d0",
+          "to": "Botany/bean-seed-germination-observation.md",
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "undo": true,
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/ade3f09b21.md",
+          "id": "a2e569ed0ff50cd2",
+          "to": "Music/quartet-rehearsal-note.md",
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "undo": true,
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/e5673708df.md",
+          "id": "b27396f785f3385f",
+          "to": "Transport/пересадка-электричка-расписание.md",
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "undo": true,
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/5bbd221a50.md",
+          "id": "0a80d541cb58cb34",
+          "to": "Transport/freight-terminal-container-trains.md",
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "undo": true,
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/e1adade211.md",
+          "id": "97f4e72600fe9b69",
+          "to": "Music/verse-chorus-bass-third-transition.md",
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "undo": true,
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/79cf230f63.md",
+          "id": "94fe551b515ad833",
+          "to": "Transport/ferry-crossings-schedule.md",
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "undo": true,
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/6dc77f26a5.md",
+          "id": "8f087eefb9e525f6",
+          "to": "Music/choir-cadence-rehearsal.md",
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "undo": true,
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/08cc16b2a0.md",
+          "id": "32da644c0280bc28",
+          "to": "Botany/young-stem-cross-section.md",
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "undo": true,
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/6ba8980afb.md",
+          "id": "770f721aa4009052",
+          "to": "Design/cover-grid-layout.md",
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "undo": true,
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/bd4b9580f3.md",
+          "id": "35e0b69efecc10ae",
+          "to": "Design/field-label-layout-fix.md",
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "undo": true,
+          "exactRestore": true
+        },
+        {
+          "path": "Inbox/0c45f714f6.md",
+          "id": "8663737309965419",
+          "to": "Botany/siren-listya-supoprotivnoe.md",
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "undo": true,
+          "exactRestore": true
+        }
+      ],
+      "control": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true,
+        "seconds": 32.084
+      },
+      "rawHash": "4f00298e73df38bf06eb15286e8c09cad8efb9f6562f408382fe478f770ae61d"
+    },
+    "mixed-dev-candidate": {
+      "arm": "candidate",
+      "track": "ORG",
+      "hashes": {
+        "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "candidate/main.js": "487547234d2ffb1e234ccd932a14f1552d8a49748c805913f97d83e5164201d7",
+        "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+      },
+      "plugins": [
+        "ai-knowledge-hub"
+      ],
+      "readyMs": 7184,
+      "registered": [
+        "ai-knowledge-hub:consolidation-operation-history",
+        "ai-knowledge-hub:ai-semantic-search",
+        "ai-knowledge-hub:ai-rag-ask-vault",
+        "ai-knowledge-hub:ai-semantic-find-similar-notes",
+        "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+        "ai-knowledge-hub:ai-semantic-index-vault",
+        "ai-knowledge-hub:ai-semantic-index-current-note",
+        "ai-knowledge-hub:ai-semantic-clear-index",
+        "ai-knowledge-hub:ai-semantic-rebuild-index",
+        "ai-knowledge-hub:review-ai-change-proposals",
+        "ai-knowledge-hub:veynrel-open-health",
+        "ai-knowledge-hub:veynrel-recall-note",
+        "ai-knowledge-hub:veynrel-open-instructions",
+        "ai-knowledge-hub:veynrel-open-inbox",
+        "ai-knowledge-hub:veynrel-classify-material",
+        "ai-knowledge-hub:veynrel-open-vault-rules",
+        "ai-knowledge-hub:veynrel-open-portrait",
+        "ai-knowledge-hub:veynrel-review-vault",
+        "ai-knowledge-hub:ai-hub-open-panel",
+        "ai-knowledge-hub:ai-deep-vault-audit",
+        "ai-knowledge-hub:ai-simple-append",
+        "ai-knowledge-hub:ai-vault-append",
+        "ai-knowledge-hub:ai-selection",
+        "ai-knowledge-hub:ai-dataview-generate",
+        "ai-knowledge-hub:ai-flashcards-note",
+        "ai-knowledge-hub:ai-vault-audit",
+        "ai-knowledge-hub:ai-batch-process",
+        "ai-knowledge-hub:ai-generate-mocs",
+        "ai-knowledge-hub:ai-atomize-note",
+        "ai-knowledge-hub:veynrel-floating-actions"
+      ],
+      "model": "none",
+      "records": [
+        {
+          "path": "Inbox/167cdf17b6.md",
+          "id": "7b9082157a42a132",
+          "to": "Music/drum-groove-brushes-sticks.md",
+          "diff": [
+            {
+              "path": "Links/167cdf17b6.md",
+              "before": "See [source](../Inbox/167cdf17b6.md) and ![embed](Inbox/167cdf17b6.md)\n![[Inbox/167cdf17b6|sample]] and [[Inbox/167cdf17b6|alias]]\n",
+              "after": "See [source](Music/drum-groove-brushes-sticks.md) and ![embed](Music/drum-groove-brushes-sticks.md)\n![[Music/drum-groove-brushes-sticks|sample]] and [[Music/drum-groove-brushes-sticks|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/5d114f5c5b.md",
+          "id": "0717bfec4b1001a5",
+          "to": "Design/compact-wordmark-identity.md",
+          "diff": [
+            {
+              "path": "Links/5d114f5c5b.md",
+              "before": "See [source](../Inbox/5d114f5c5b.md) and ![embed](Inbox/5d114f5c5b.md)\n![[Inbox/5d114f5c5b|sample]] and [[Inbox/5d114f5c5b|alias]]\n",
+              "after": "See [source](Design/compact-wordmark-identity.md) and ![embed](Design/compact-wordmark-identity.md)\n![[Design/compact-wordmark-identity|sample]] and [[Design/compact-wordmark-identity|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/0e9c10535e.md",
+          "id": "98e84483b16fb472",
+          "to": "Botany/fern-frond-spore-clusters.md",
+          "diff": [
+            {
+              "path": "Links/0e9c10535e.md",
+              "before": "See [source](../Inbox/0e9c10535e.md) and ![embed](Inbox/0e9c10535e.md)\n![[Inbox/0e9c10535e|sample]] and [[Inbox/0e9c10535e|alias]]\n",
+              "after": "See [source](Botany/fern-frond-spore-clusters.md) and ![embed](Botany/fern-frond-spore-clusters.md)\n![[Botany/fern-frond-spore-clusters|sample]] and [[Botany/fern-frond-spore-clusters|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/91363aecef.md",
+          "id": "515bcddcf2616d4f",
+          "to": "Design/search-icon-outline-fix.md",
+          "diff": [
+            {
+              "path": "Links/91363aecef.md",
+              "before": "See [source](../Inbox/91363aecef.md) and ![embed](Inbox/91363aecef.md)\n![[Inbox/91363aecef|sample]] and [[Inbox/91363aecef|alias]]\n",
+              "after": "See [source](Design/search-icon-outline-fix.md) and ![embed](Design/search-icon-outline-fix.md)\n![[Design/search-icon-outline-fix|sample]] and [[Design/search-icon-outline-fix|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/eb7c6cd231.md",
+          "id": "aded6276bbec46d0",
+          "to": "Botany/bean-seed-germination-observation.md",
+          "diff": [
+            {
+              "path": "Links/eb7c6cd231.md",
+              "before": "See [source](../Inbox/eb7c6cd231.md) and ![embed](Inbox/eb7c6cd231.md)\n![[Inbox/eb7c6cd231|sample]] and [[Inbox/eb7c6cd231|alias]]\n",
+              "after": "See [source](Botany/bean-seed-germination-observation.md) and ![embed](Botany/bean-seed-germination-observation.md)\n![[Botany/bean-seed-germination-observation|sample]] and [[Botany/bean-seed-germination-observation|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/ade3f09b21.md",
+          "id": "a2e569ed0ff50cd2",
+          "to": "Music/quartet-rehearsal-note.md",
+          "diff": [
+            {
+              "path": "Links/ade3f09b21.md",
+              "before": "See [source](../Inbox/ade3f09b21.md) and ![embed](Inbox/ade3f09b21.md)\n![[Inbox/ade3f09b21|sample]] and [[Inbox/ade3f09b21|alias]]\n",
+              "after": "See [source](Music/quartet-rehearsal-note.md) and ![embed](Music/quartet-rehearsal-note.md)\n![[Music/quartet-rehearsal-note|sample]] and [[Music/quartet-rehearsal-note|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/e5673708df.md",
+          "id": "b27396f785f3385f",
+          "to": "Transport/пересадка-электричка-расписание.md",
+          "diff": [
+            {
+              "path": "Links/e5673708df.md",
+              "before": "See [source](../Inbox/e5673708df.md) and ![embed](Inbox/e5673708df.md)\n![[Inbox/e5673708df|sample]] and [[Inbox/e5673708df|alias]]\n",
+              "after": "See [source](Transport/%D0%BF%D0%B5%D1%80%D0%B5%D1%81%D0%B0%D0%B4%D0%BA%D0%B0-%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D1%87%D0%BA%D0%B0-%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5.md) and ![embed](Transport/%D0%BF%D0%B5%D1%80%D0%B5%D1%81%D0%B0%D0%B4%D0%BA%D0%B0-%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D1%87%D0%BA%D0%B0-%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5.md)\n![[Transport/пересадка-электричка-расписание|sample]] and [[Transport/пересадка-электричка-расписание|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/5bbd221a50.md",
+          "id": "0a80d541cb58cb34",
+          "to": "Transport/freight-terminal-container-trains.md",
+          "diff": [
+            {
+              "path": "Links/5bbd221a50.md",
+              "before": "See [source](../Inbox/5bbd221a50.md) and ![embed](Inbox/5bbd221a50.md)\n![[Inbox/5bbd221a50|sample]] and [[Inbox/5bbd221a50|alias]]\n",
+              "after": "See [source](Transport/freight-terminal-container-trains.md) and ![embed](Transport/freight-terminal-container-trains.md)\n![[Transport/freight-terminal-container-trains|sample]] and [[Transport/freight-terminal-container-trains|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/e1adade211.md",
+          "id": "97f4e72600fe9b69",
+          "to": "Music/verse-chorus-bass-third-transition.md",
+          "diff": [
+            {
+              "path": "Links/e1adade211.md",
+              "before": "See [source](../Inbox/e1adade211.md) and ![embed](Inbox/e1adade211.md)\n![[Inbox/e1adade211|sample]] and [[Inbox/e1adade211|alias]]\n",
+              "after": "See [source](Music/verse-chorus-bass-third-transition.md) and ![embed](Music/verse-chorus-bass-third-transition.md)\n![[Music/verse-chorus-bass-third-transition|sample]] and [[Music/verse-chorus-bass-third-transition|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/79cf230f63.md",
+          "id": "94fe551b515ad833",
+          "to": "Transport/ferry-crossings-schedule.md",
+          "diff": [
+            {
+              "path": "Links/79cf230f63.md",
+              "before": "See [source](../Inbox/79cf230f63.md) and ![embed](Inbox/79cf230f63.md)\n![[Inbox/79cf230f63|sample]] and [[Inbox/79cf230f63|alias]]\n",
+              "after": "See [source](Transport/ferry-crossings-schedule.md) and ![embed](Transport/ferry-crossings-schedule.md)\n![[Transport/ferry-crossings-schedule|sample]] and [[Transport/ferry-crossings-schedule|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/6dc77f26a5.md",
+          "id": "8f087eefb9e525f6",
+          "to": "Music/choir-cadence-rehearsal.md",
+          "diff": [
+            {
+              "path": "Links/6dc77f26a5.md",
+              "before": "See [source](../Inbox/6dc77f26a5.md) and ![embed](Inbox/6dc77f26a5.md)\n![[Inbox/6dc77f26a5|sample]] and [[Inbox/6dc77f26a5|alias]]\n",
+              "after": "See [source](Music/choir-cadence-rehearsal.md) and ![embed](Music/choir-cadence-rehearsal.md)\n![[Music/choir-cadence-rehearsal|sample]] and [[Music/choir-cadence-rehearsal|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/08cc16b2a0.md",
+          "id": "32da644c0280bc28",
+          "to": "Botany/young-stem-cross-section.md",
+          "diff": [
+            {
+              "path": "Links/08cc16b2a0.md",
+              "before": "See [source](../Inbox/08cc16b2a0.md) and ![embed](Inbox/08cc16b2a0.md)\n![[Inbox/08cc16b2a0|sample]] and [[Inbox/08cc16b2a0|alias]]\n",
+              "after": "See [source](Botany/young-stem-cross-section.md) and ![embed](Botany/young-stem-cross-section.md)\n![[Botany/young-stem-cross-section|sample]] and [[Botany/young-stem-cross-section|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/6ba8980afb.md",
+          "id": "770f721aa4009052",
+          "to": "Design/cover-grid-layout.md",
+          "diff": [
+            {
+              "path": "Links/6ba8980afb.md",
+              "before": "See [source](../Inbox/6ba8980afb.md) and ![embed](Inbox/6ba8980afb.md)\n![[Inbox/6ba8980afb|sample]] and [[Inbox/6ba8980afb|alias]]\n",
+              "after": "See [source](Design/cover-grid-layout.md) and ![embed](Design/cover-grid-layout.md)\n![[Design/cover-grid-layout|sample]] and [[Design/cover-grid-layout|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/bd4b9580f3.md",
+          "id": "35e0b69efecc10ae",
+          "to": "Design/field-label-layout-fix.md",
+          "diff": [
+            {
+              "path": "Links/bd4b9580f3.md",
+              "before": "See [source](../Inbox/bd4b9580f3.md) and ![embed](Inbox/bd4b9580f3.md)\n![[Inbox/bd4b9580f3|sample]] and [[Inbox/bd4b9580f3|alias]]\n",
+              "after": "See [source](Design/field-label-layout-fix.md) and ![embed](Design/field-label-layout-fix.md)\n![[Design/field-label-layout-fix|sample]] and [[Design/field-label-layout-fix|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/0c45f714f6.md",
+          "id": "8663737309965419",
+          "to": "Botany/siren-listya-supoprotivnoe.md",
+          "diff": [
+            {
+              "path": "Links/0c45f714f6.md",
+              "before": "See [source](../Inbox/0c45f714f6.md) and ![embed](Inbox/0c45f714f6.md)\n![[Inbox/0c45f714f6|sample]] and [[Inbox/0c45f714f6|alias]]\n",
+              "after": "See [source](Botany/siren-listya-supoprotivnoe.md) and ![embed](Botany/siren-listya-supoprotivnoe.md)\n![[Botany/siren-listya-supoprotivnoe|sample]] and [[Botany/siren-listya-supoprotivnoe|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        }
+      ],
+      "control": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true,
+        "seconds": 39.775
+      },
+      "rawHash": "abac37a6f89403af88f63671fd545fe0714f2c7edc9ebce97f1e6b0f546343ca"
+    },
+    "linked-candidate": {
+      "arm": "candidate",
+      "track": "ORG",
+      "hashes": {
+        "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "candidate/main.js": "b9993056d09b1d8160833f0aba1bbf584cc7269ee559c8b4c6dc94dead9d1c49",
+        "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+      },
+      "plugins": [
+        "ai-knowledge-hub"
+      ],
+      "readyMs": 2035,
+      "registered": [
+        "ai-knowledge-hub:consolidation-operation-history",
+        "ai-knowledge-hub:ai-semantic-search",
+        "ai-knowledge-hub:ai-rag-ask-vault",
+        "ai-knowledge-hub:ai-semantic-find-similar-notes",
+        "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+        "ai-knowledge-hub:ai-semantic-index-vault",
+        "ai-knowledge-hub:ai-semantic-index-current-note",
+        "ai-knowledge-hub:ai-semantic-clear-index",
+        "ai-knowledge-hub:ai-semantic-rebuild-index",
+        "ai-knowledge-hub:review-ai-change-proposals",
+        "ai-knowledge-hub:veynrel-open-health",
+        "ai-knowledge-hub:veynrel-recall-note",
+        "ai-knowledge-hub:veynrel-open-instructions",
+        "ai-knowledge-hub:veynrel-open-inbox",
+        "ai-knowledge-hub:veynrel-classify-material",
+        "ai-knowledge-hub:veynrel-open-vault-rules",
+        "ai-knowledge-hub:veynrel-open-portrait",
+        "ai-knowledge-hub:veynrel-review-vault",
+        "ai-knowledge-hub:ai-hub-open-panel",
+        "ai-knowledge-hub:ai-deep-vault-audit",
+        "ai-knowledge-hub:ai-simple-append",
+        "ai-knowledge-hub:ai-vault-append",
+        "ai-knowledge-hub:ai-selection",
+        "ai-knowledge-hub:ai-dataview-generate",
+        "ai-knowledge-hub:ai-flashcards-note",
+        "ai-knowledge-hub:ai-vault-audit",
+        "ai-knowledge-hub:ai-batch-process",
+        "ai-knowledge-hub:ai-generate-mocs",
+        "ai-knowledge-hub:ai-atomize-note",
+        "ai-knowledge-hub:veynrel-floating-actions"
+      ],
+      "model": "none",
+      "records": [
+        {
+          "path": "Inbox/167cdf17b6.md",
+          "id": "7b9082157a42a132",
+          "to": "Music/drum-groove-brushes-sticks.md",
+          "diff": [
+            {
+              "path": "Links/167cdf17b6.md",
+              "before": "[[Inbox/167cdf17b6|source]]\n",
+              "after": "[[Music/drum-groove-brushes-sticks|source]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 1,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 1
+        },
+        {
+          "path": "Inbox/5d114f5c5b.md",
+          "id": "0717bfec4b1001a5",
+          "to": "Design/compact-wordmark-identity.md",
+          "diff": [
+            {
+              "path": "Links/5d114f5c5b.md",
+              "before": "[[Inbox/5d114f5c5b|source]]\n",
+              "after": "[[Design/compact-wordmark-identity|source]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 1,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 1
+        },
+        {
+          "path": "Inbox/0e9c10535e.md",
+          "id": "98e84483b16fb472",
+          "to": "Botany/fern-frond-spore-clusters.md",
+          "diff": [
+            {
+              "path": "Links/0e9c10535e.md",
+              "before": "[[Inbox/0e9c10535e|source]]\n",
+              "after": "[[Botany/fern-frond-spore-clusters|source]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 1,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 1
+        },
+        {
+          "path": "Inbox/91363aecef.md",
+          "id": "515bcddcf2616d4f",
+          "to": "Design/search-icon-outline-fix.md",
+          "diff": [
+            {
+              "path": "Links/91363aecef.md",
+              "before": "[[Inbox/91363aecef|source]]\n",
+              "after": "[[Design/search-icon-outline-fix|source]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 1,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 1
+        },
+        {
+          "path": "Inbox/eb7c6cd231.md",
+          "id": "aded6276bbec46d0",
+          "to": "Botany/bean-seed-germination-observation.md",
+          "diff": [
+            {
+              "path": "Links/eb7c6cd231.md",
+              "before": "[[Inbox/eb7c6cd231|source]]\n",
+              "after": "[[Botany/bean-seed-germination-observation|source]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 1,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 1
+        },
+        {
+          "path": "Inbox/ade3f09b21.md",
+          "id": "a2e569ed0ff50cd2",
+          "to": "Music/quartet-rehearsal-note.md",
+          "diff": [
+            {
+              "path": "Links/ade3f09b21.md",
+              "before": "[[Inbox/ade3f09b21|source]]\n",
+              "after": "[[Music/quartet-rehearsal-note|source]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 1,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 1
+        },
+        {
+          "path": "Inbox/e5673708df.md",
+          "id": "b27396f785f3385f",
+          "to": "Transport/пересадка-электричка-расписание.md",
+          "diff": [
+            {
+              "path": "Links/e5673708df.md",
+              "before": "[[Inbox/e5673708df|source]]\n",
+              "after": "[[Transport/пересадка-электричка-расписание|source]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 1,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 1
+        },
+        {
+          "path": "Inbox/5bbd221a50.md",
+          "id": "0a80d541cb58cb34",
+          "to": "Transport/freight-terminal-container-trains.md",
+          "diff": [
+            {
+              "path": "Links/5bbd221a50.md",
+              "before": "[[Inbox/5bbd221a50|source]]\n",
+              "after": "[[Transport/freight-terminal-container-trains|source]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 1,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 1
+        },
+        {
+          "path": "Inbox/e1adade211.md",
+          "id": "97f4e72600fe9b69",
+          "to": "Music/verse-chorus-bass-third-transition.md",
+          "diff": [
+            {
+              "path": "Links/e1adade211.md",
+              "before": "[[Inbox/e1adade211|source]]\n",
+              "after": "[[Music/verse-chorus-bass-third-transition|source]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 1,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 1
+        },
+        {
+          "path": "Inbox/79cf230f63.md",
+          "id": "94fe551b515ad833",
+          "to": "Transport/ferry-crossings-schedule.md",
+          "diff": [
+            {
+              "path": "Links/79cf230f63.md",
+              "before": "[[Inbox/79cf230f63|source]]\n",
+              "after": "[[Transport/ferry-crossings-schedule|source]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 1,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 1
+        },
+        {
+          "path": "Inbox/6dc77f26a5.md",
+          "id": "8f087eefb9e525f6",
+          "to": "Music/choir-cadence-rehearsal.md",
+          "diff": [
+            {
+              "path": "Links/6dc77f26a5.md",
+              "before": "[[Inbox/6dc77f26a5|source]]\n",
+              "after": "[[Music/choir-cadence-rehearsal|source]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 1,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 1
+        },
+        {
+          "path": "Inbox/08cc16b2a0.md",
+          "id": "32da644c0280bc28",
+          "to": "Botany/young-stem-cross-section.md",
+          "diff": [
+            {
+              "path": "Links/08cc16b2a0.md",
+              "before": "[[Inbox/08cc16b2a0|source]]\n",
+              "after": "[[Botany/young-stem-cross-section|source]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 1,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 1
+        },
+        {
+          "path": "Inbox/6ba8980afb.md",
+          "id": "770f721aa4009052",
+          "to": "Design/cover-grid-layout.md",
+          "diff": [
+            {
+              "path": "Links/6ba8980afb.md",
+              "before": "[[Inbox/6ba8980afb|source]]\n",
+              "after": "[[Design/cover-grid-layout|source]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 1,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 1
+        },
+        {
+          "path": "Inbox/bd4b9580f3.md",
+          "id": "35e0b69efecc10ae",
+          "to": "Design/field-label-layout-fix.md",
+          "diff": [
+            {
+              "path": "Links/bd4b9580f3.md",
+              "before": "[[Inbox/bd4b9580f3|source]]\n",
+              "after": "[[Design/field-label-layout-fix|source]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 1,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 1
+        },
+        {
+          "path": "Inbox/0c45f714f6.md",
+          "id": "8663737309965419",
+          "to": "Botany/siren-listya-supoprotivnoe.md",
+          "diff": [
+            {
+              "path": "Links/0c45f714f6.md",
+              "before": "[[Inbox/0c45f714f6|source]]\n",
+              "after": "[[Botany/siren-listya-supoprotivnoe|source]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 1,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 1
+        }
+      ],
+      "control": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true,
+        "seconds": 22.219
+      },
+      "rawHash": "83993e124c855f17430dcea8a8ea03abe0430b4b82fe823aa7331e5d41fbb2ab"
+    },
+    "mixed-candidate": {
+      "arm": "candidate",
+      "track": "ORG",
+      "hashes": {
+        "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "candidate/main.js": "b9993056d09b1d8160833f0aba1bbf584cc7269ee559c8b4c6dc94dead9d1c49",
+        "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+      },
+      "plugins": [
+        "ai-knowledge-hub"
+      ],
+      "readyMs": 2204,
+      "registered": [
+        "ai-knowledge-hub:consolidation-operation-history",
+        "ai-knowledge-hub:ai-semantic-search",
+        "ai-knowledge-hub:ai-rag-ask-vault",
+        "ai-knowledge-hub:ai-semantic-find-similar-notes",
+        "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+        "ai-knowledge-hub:ai-semantic-index-vault",
+        "ai-knowledge-hub:ai-semantic-index-current-note",
+        "ai-knowledge-hub:ai-semantic-clear-index",
+        "ai-knowledge-hub:ai-semantic-rebuild-index",
+        "ai-knowledge-hub:review-ai-change-proposals",
+        "ai-knowledge-hub:veynrel-open-health",
+        "ai-knowledge-hub:veynrel-recall-note",
+        "ai-knowledge-hub:veynrel-open-instructions",
+        "ai-knowledge-hub:veynrel-open-inbox",
+        "ai-knowledge-hub:veynrel-classify-material",
+        "ai-knowledge-hub:veynrel-open-vault-rules",
+        "ai-knowledge-hub:veynrel-open-portrait",
+        "ai-knowledge-hub:veynrel-review-vault",
+        "ai-knowledge-hub:ai-hub-open-panel",
+        "ai-knowledge-hub:ai-deep-vault-audit",
+        "ai-knowledge-hub:ai-simple-append",
+        "ai-knowledge-hub:ai-vault-append",
+        "ai-knowledge-hub:ai-selection",
+        "ai-knowledge-hub:ai-dataview-generate",
+        "ai-knowledge-hub:ai-flashcards-note",
+        "ai-knowledge-hub:ai-vault-audit",
+        "ai-knowledge-hub:ai-batch-process",
+        "ai-knowledge-hub:ai-generate-mocs",
+        "ai-knowledge-hub:ai-atomize-note",
+        "ai-knowledge-hub:veynrel-floating-actions"
+      ],
+      "model": "none",
+      "records": [
+        {
+          "path": "Inbox/167cdf17b6.md",
+          "id": "7b9082157a42a132",
+          "to": "Music/drum-groove-brushes-sticks.md",
+          "diff": [
+            {
+              "path": "Links/167cdf17b6.md",
+              "before": "See [source](../Inbox/167cdf17b6.md) and ![embed](Inbox/167cdf17b6.md)\n![[Inbox/167cdf17b6|sample]] and [[Inbox/167cdf17b6|alias]]\n",
+              "after": "See [source](Music/drum-groove-brushes-sticks.md) and ![embed](Music/drum-groove-brushes-sticks.md)\n![[Music/drum-groove-brushes-sticks|sample]] and [[Music/drum-groove-brushes-sticks|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/5d114f5c5b.md",
+          "id": "0717bfec4b1001a5",
+          "to": "Design/compact-wordmark-identity.md",
+          "diff": [
+            {
+              "path": "Links/5d114f5c5b.md",
+              "before": "See [source](../Inbox/5d114f5c5b.md) and ![embed](Inbox/5d114f5c5b.md)\n![[Inbox/5d114f5c5b|sample]] and [[Inbox/5d114f5c5b|alias]]\n",
+              "after": "See [source](Design/compact-wordmark-identity.md) and ![embed](Design/compact-wordmark-identity.md)\n![[Design/compact-wordmark-identity|sample]] and [[Design/compact-wordmark-identity|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/0e9c10535e.md",
+          "id": "98e84483b16fb472",
+          "to": "Botany/fern-frond-spore-clusters.md",
+          "diff": [
+            {
+              "path": "Links/0e9c10535e.md",
+              "before": "See [source](../Inbox/0e9c10535e.md) and ![embed](Inbox/0e9c10535e.md)\n![[Inbox/0e9c10535e|sample]] and [[Inbox/0e9c10535e|alias]]\n",
+              "after": "See [source](Botany/fern-frond-spore-clusters.md) and ![embed](Botany/fern-frond-spore-clusters.md)\n![[Botany/fern-frond-spore-clusters|sample]] and [[Botany/fern-frond-spore-clusters|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/91363aecef.md",
+          "id": "515bcddcf2616d4f",
+          "to": "Design/search-icon-outline-fix.md",
+          "diff": [
+            {
+              "path": "Links/91363aecef.md",
+              "before": "See [source](../Inbox/91363aecef.md) and ![embed](Inbox/91363aecef.md)\n![[Inbox/91363aecef|sample]] and [[Inbox/91363aecef|alias]]\n",
+              "after": "See [source](Design/search-icon-outline-fix.md) and ![embed](Design/search-icon-outline-fix.md)\n![[Design/search-icon-outline-fix|sample]] and [[Design/search-icon-outline-fix|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/eb7c6cd231.md",
+          "id": "aded6276bbec46d0",
+          "to": "Botany/bean-seed-germination-observation.md",
+          "diff": [
+            {
+              "path": "Links/eb7c6cd231.md",
+              "before": "See [source](../Inbox/eb7c6cd231.md) and ![embed](Inbox/eb7c6cd231.md)\n![[Inbox/eb7c6cd231|sample]] and [[Inbox/eb7c6cd231|alias]]\n",
+              "after": "See [source](Botany/bean-seed-germination-observation.md) and ![embed](Botany/bean-seed-germination-observation.md)\n![[Botany/bean-seed-germination-observation|sample]] and [[Botany/bean-seed-germination-observation|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/ade3f09b21.md",
+          "id": "a2e569ed0ff50cd2",
+          "to": "Music/quartet-rehearsal-note.md",
+          "diff": [
+            {
+              "path": "Links/ade3f09b21.md",
+              "before": "See [source](../Inbox/ade3f09b21.md) and ![embed](Inbox/ade3f09b21.md)\n![[Inbox/ade3f09b21|sample]] and [[Inbox/ade3f09b21|alias]]\n",
+              "after": "See [source](Music/quartet-rehearsal-note.md) and ![embed](Music/quartet-rehearsal-note.md)\n![[Music/quartet-rehearsal-note|sample]] and [[Music/quartet-rehearsal-note|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/e5673708df.md",
+          "id": "b27396f785f3385f",
+          "to": "Transport/пересадка-электричка-расписание.md",
+          "diff": [
+            {
+              "path": "Links/e5673708df.md",
+              "before": "See [source](../Inbox/e5673708df.md) and ![embed](Inbox/e5673708df.md)\n![[Inbox/e5673708df|sample]] and [[Inbox/e5673708df|alias]]\n",
+              "after": "See [source](Transport/%D0%BF%D0%B5%D1%80%D0%B5%D1%81%D0%B0%D0%B4%D0%BA%D0%B0-%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D1%87%D0%BA%D0%B0-%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5.md) and ![embed](Transport/%D0%BF%D0%B5%D1%80%D0%B5%D1%81%D0%B0%D0%B4%D0%BA%D0%B0-%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D1%87%D0%BA%D0%B0-%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5.md)\n![[Transport/пересадка-электричка-расписание|sample]] and [[Transport/пересадка-электричка-расписание|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/5bbd221a50.md",
+          "id": "0a80d541cb58cb34",
+          "to": "Transport/freight-terminal-container-trains.md",
+          "diff": [
+            {
+              "path": "Links/5bbd221a50.md",
+              "before": "See [source](../Inbox/5bbd221a50.md) and ![embed](Inbox/5bbd221a50.md)\n![[Inbox/5bbd221a50|sample]] and [[Inbox/5bbd221a50|alias]]\n",
+              "after": "See [source](Transport/freight-terminal-container-trains.md) and ![embed](Transport/freight-terminal-container-trains.md)\n![[Transport/freight-terminal-container-trains|sample]] and [[Transport/freight-terminal-container-trains|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/e1adade211.md",
+          "id": "97f4e72600fe9b69",
+          "to": "Music/verse-chorus-bass-third-transition.md",
+          "diff": [
+            {
+              "path": "Links/e1adade211.md",
+              "before": "See [source](../Inbox/e1adade211.md) and ![embed](Inbox/e1adade211.md)\n![[Inbox/e1adade211|sample]] and [[Inbox/e1adade211|alias]]\n",
+              "after": "See [source](Music/verse-chorus-bass-third-transition.md) and ![embed](Music/verse-chorus-bass-third-transition.md)\n![[Music/verse-chorus-bass-third-transition|sample]] and [[Music/verse-chorus-bass-third-transition|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/79cf230f63.md",
+          "id": "94fe551b515ad833",
+          "to": "Transport/ferry-crossings-schedule.md",
+          "diff": [
+            {
+              "path": "Links/79cf230f63.md",
+              "before": "See [source](../Inbox/79cf230f63.md) and ![embed](Inbox/79cf230f63.md)\n![[Inbox/79cf230f63|sample]] and [[Inbox/79cf230f63|alias]]\n",
+              "after": "See [source](Transport/ferry-crossings-schedule.md) and ![embed](Transport/ferry-crossings-schedule.md)\n![[Transport/ferry-crossings-schedule|sample]] and [[Transport/ferry-crossings-schedule|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/6dc77f26a5.md",
+          "id": "8f087eefb9e525f6",
+          "to": "Music/choir-cadence-rehearsal.md",
+          "diff": [
+            {
+              "path": "Links/6dc77f26a5.md",
+              "before": "See [source](../Inbox/6dc77f26a5.md) and ![embed](Inbox/6dc77f26a5.md)\n![[Inbox/6dc77f26a5|sample]] and [[Inbox/6dc77f26a5|alias]]\n",
+              "after": "See [source](Music/choir-cadence-rehearsal.md) and ![embed](Music/choir-cadence-rehearsal.md)\n![[Music/choir-cadence-rehearsal|sample]] and [[Music/choir-cadence-rehearsal|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/08cc16b2a0.md",
+          "id": "32da644c0280bc28",
+          "to": "Botany/young-stem-cross-section.md",
+          "diff": [
+            {
+              "path": "Links/08cc16b2a0.md",
+              "before": "See [source](../Inbox/08cc16b2a0.md) and ![embed](Inbox/08cc16b2a0.md)\n![[Inbox/08cc16b2a0|sample]] and [[Inbox/08cc16b2a0|alias]]\n",
+              "after": "See [source](Botany/young-stem-cross-section.md) and ![embed](Botany/young-stem-cross-section.md)\n![[Botany/young-stem-cross-section|sample]] and [[Botany/young-stem-cross-section|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/6ba8980afb.md",
+          "id": "770f721aa4009052",
+          "to": "Design/cover-grid-layout.md",
+          "diff": [
+            {
+              "path": "Links/6ba8980afb.md",
+              "before": "See [source](../Inbox/6ba8980afb.md) and ![embed](Inbox/6ba8980afb.md)\n![[Inbox/6ba8980afb|sample]] and [[Inbox/6ba8980afb|alias]]\n",
+              "after": "See [source](Design/cover-grid-layout.md) and ![embed](Design/cover-grid-layout.md)\n![[Design/cover-grid-layout|sample]] and [[Design/cover-grid-layout|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/bd4b9580f3.md",
+          "id": "35e0b69efecc10ae",
+          "to": "Design/field-label-layout-fix.md",
+          "diff": [
+            {
+              "path": "Links/bd4b9580f3.md",
+              "before": "See [source](../Inbox/bd4b9580f3.md) and ![embed](Inbox/bd4b9580f3.md)\n![[Inbox/bd4b9580f3|sample]] and [[Inbox/bd4b9580f3|alias]]\n",
+              "after": "See [source](Design/field-label-layout-fix.md) and ![embed](Design/field-label-layout-fix.md)\n![[Design/field-label-layout-fix|sample]] and [[Design/field-label-layout-fix|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        },
+        {
+          "path": "Inbox/0c45f714f6.md",
+          "id": "8663737309965419",
+          "to": "Botany/siren-listya-supoprotivnoe.md",
+          "diff": [
+            {
+              "path": "Links/0c45f714f6.md",
+              "before": "See [source](../Inbox/0c45f714f6.md) and ![embed](Inbox/0c45f714f6.md)\n![[Inbox/0c45f714f6|sample]] and [[Inbox/0c45f714f6|alias]]\n",
+              "after": "See [source](Botany/siren-listya-supoprotivnoe.md) and ![embed](Botany/siren-listya-supoprotivnoe.md)\n![[Botany/siren-listya-supoprotivnoe|sample]] and [[Botany/siren-listya-supoprotivnoe|alias]]\n"
+            }
+          ],
+          "apply": "returned",
+          "moved": true,
+          "byteEqual": true,
+          "resolved": true,
+          "exactPlan": true,
+          "others": [],
+          "physical": true,
+          "references": 4,
+          "undo": true,
+          "exactRestore": true,
+          "linksRestored": 4
+        }
+      ],
+      "control": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true,
+        "seconds": 23.524
+      },
+      "rawHash": "a382b7dabf60741ae9a442ab68fbe14a23a195bb149ee9cbf5626864cf305536"
+    },
+    "restart": {
+      "arm": "candidate",
+      "track": "ORG",
+      "hashes": {
+        "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "candidate/main.js": "b9993056d09b1d8160833f0aba1bbf584cc7269ee559c8b4c6dc94dead9d1c49",
+        "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+      },
+      "plugins": [
+        "ai-knowledge-hub"
+      ],
+      "readyMs": 5252,
+      "registered": [
+        "ai-knowledge-hub:consolidation-operation-history",
+        "ai-knowledge-hub:ai-semantic-search",
+        "ai-knowledge-hub:ai-rag-ask-vault",
+        "ai-knowledge-hub:ai-semantic-find-similar-notes",
+        "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+        "ai-knowledge-hub:ai-semantic-index-vault",
+        "ai-knowledge-hub:ai-semantic-index-current-note",
+        "ai-knowledge-hub:ai-semantic-clear-index",
+        "ai-knowledge-hub:ai-semantic-rebuild-index",
+        "ai-knowledge-hub:review-ai-change-proposals",
+        "ai-knowledge-hub:veynrel-open-health",
+        "ai-knowledge-hub:veynrel-recall-note",
+        "ai-knowledge-hub:veynrel-open-instructions",
+        "ai-knowledge-hub:veynrel-open-inbox",
+        "ai-knowledge-hub:veynrel-classify-material",
+        "ai-knowledge-hub:veynrel-open-vault-rules",
+        "ai-knowledge-hub:veynrel-open-portrait",
+        "ai-knowledge-hub:veynrel-review-vault",
+        "ai-knowledge-hub:ai-hub-open-panel",
+        "ai-knowledge-hub:ai-deep-vault-audit",
+        "ai-knowledge-hub:ai-simple-append",
+        "ai-knowledge-hub:ai-vault-append",
+        "ai-knowledge-hub:ai-selection",
+        "ai-knowledge-hub:ai-dataview-generate",
+        "ai-knowledge-hub:ai-flashcards-note",
+        "ai-knowledge-hub:ai-vault-audit",
+        "ai-knowledge-hub:ai-batch-process",
+        "ai-knowledge-hub:ai-generate-mocs",
+        "ai-knowledge-hub:ai-atomize-note",
+        "ai-knowledge-hub:veynrel-floating-actions"
+      ],
+      "model": "none",
+      "restored": true,
+      "stopped": "interrupted",
+      "after": {
+        "physical": true,
+        "targets": {
+          "Design/Index.md": 2,
+          "Music/drum-groove-brushes-sticks.md": 1
+        },
+        "refs": {
+          "Music/drum-groove-brushes-sticks.md": 4
+        },
+        "blocks": [
+          "line"
+        ],
+        "headings": [
+          "Details"
+        ],
+        "row": [
+          {
+            "state": "mixed",
+            "undo": true,
+            "pending": true
+          }
+        ]
+      },
+      "control": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true,
+        "seconds": 15.458
+      },
+      "rawHash": "33c9e05a17df7b9c7fb8ce1e90e94b258f71a1636936356d444f565d52125db2"
+    }
+  },
+  "desktop": {
+    "ux": {
+      "arm": "candidate",
+      "track": "UX",
+      "hashes": {
+        "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "candidate/main.js": "fec88d902aec4a29b9b158ad114e55b2175d91c36322e0bc7fce1988993f4701",
+        "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+      },
+      "plugins": [
+        "ai-knowledge-hub"
+      ],
+      "readyMs": 4746,
+      "registered": [
+        "ai-knowledge-hub:consolidation-operation-history",
+        "ai-knowledge-hub:ai-semantic-search",
+        "ai-knowledge-hub:ai-rag-ask-vault",
+        "ai-knowledge-hub:ai-semantic-find-similar-notes",
+        "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+        "ai-knowledge-hub:ai-semantic-index-vault",
+        "ai-knowledge-hub:ai-semantic-index-current-note",
+        "ai-knowledge-hub:ai-semantic-clear-index",
+        "ai-knowledge-hub:ai-semantic-rebuild-index",
+        "ai-knowledge-hub:review-ai-change-proposals",
+        "ai-knowledge-hub:veynrel-open-health",
+        "ai-knowledge-hub:veynrel-recall-note",
+        "ai-knowledge-hub:veynrel-open-instructions",
+        "ai-knowledge-hub:veynrel-open-inbox",
+        "ai-knowledge-hub:veynrel-classify-material",
+        "ai-knowledge-hub:veynrel-open-vault-rules",
+        "ai-knowledge-hub:veynrel-open-portrait",
+        "ai-knowledge-hub:veynrel-review-vault",
+        "ai-knowledge-hub:ai-hub-open-panel",
+        "ai-knowledge-hub:ai-deep-vault-audit",
+        "ai-knowledge-hub:ai-simple-append",
+        "ai-knowledge-hub:ai-vault-append",
+        "ai-knowledge-hub:ai-selection",
+        "ai-knowledge-hub:ai-dataview-generate",
+        "ai-knowledge-hub:ai-flashcards-note",
+        "ai-knowledge-hub:ai-vault-audit",
+        "ai-knowledge-hub:ai-batch-process",
+        "ai-knowledge-hub:ai-generate-mocs",
+        "ai-knowledge-hub:ai-atomize-note",
+        "ai-knowledge-hub:veynrel-floating-actions"
+      ],
+      "model": "none",
+      "actionsToGrade": 3,
+      "unchanged": true,
+      "undoClicks": 1,
+      "control": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true,
+        "seconds": 12.175
+      },
+      "rawHash": "5d6a19c8c0fa46befe83bf3504f8011aa9670b4e7e6264029b1d2fb84eaca959"
+    },
+    "moc": {
+      "arm": "candidate",
+      "track": "UX",
+      "hashes": {
+        "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "candidate/main.js": "fec88d902aec4a29b9b158ad114e55b2175d91c36322e0bc7fce1988993f4701",
+        "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+      },
+      "plugins": [
+        "ai-knowledge-hub"
+      ],
+      "readyMs": 6967,
+      "registered": [
+        "ai-knowledge-hub:consolidation-operation-history",
+        "ai-knowledge-hub:ai-semantic-search",
+        "ai-knowledge-hub:ai-rag-ask-vault",
+        "ai-knowledge-hub:ai-semantic-find-similar-notes",
+        "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+        "ai-knowledge-hub:ai-semantic-index-vault",
+        "ai-knowledge-hub:ai-semantic-index-current-note",
+        "ai-knowledge-hub:ai-semantic-clear-index",
+        "ai-knowledge-hub:ai-semantic-rebuild-index",
+        "ai-knowledge-hub:review-ai-change-proposals",
+        "ai-knowledge-hub:veynrel-open-health",
+        "ai-knowledge-hub:veynrel-recall-note",
+        "ai-knowledge-hub:veynrel-open-instructions",
+        "ai-knowledge-hub:veynrel-open-inbox",
+        "ai-knowledge-hub:veynrel-classify-material",
+        "ai-knowledge-hub:veynrel-open-vault-rules",
+        "ai-knowledge-hub:veynrel-open-portrait",
+        "ai-knowledge-hub:veynrel-review-vault",
+        "ai-knowledge-hub:ai-hub-open-panel",
+        "ai-knowledge-hub:ai-deep-vault-audit",
+        "ai-knowledge-hub:ai-simple-append",
+        "ai-knowledge-hub:ai-vault-append",
+        "ai-knowledge-hub:ai-selection",
+        "ai-knowledge-hub:ai-dataview-generate",
+        "ai-knowledge-hub:ai-flashcards-note",
+        "ai-knowledge-hub:ai-vault-audit",
+        "ai-knowledge-hub:ai-batch-process",
+        "ai-knowledge-hub:ai-generate-mocs",
+        "ai-knowledge-hub:ai-atomize-note",
+        "ai-knowledge-hub:veynrel-floating-actions"
+      ],
+      "model": "none",
+      "checks": [
+        "Cancel leaves the target absent",
+        "Changed cluster prevents stale confirmation",
+        "Current confirmation creates one map using the saved description",
+        "Confirmed update changes only the same map",
+        "Both source files remain byte identical"
+      ],
+      "control": {
+        "exitCode": 0,
+        "processGroupClean": true,
+        "cdpClosed": true,
+        "seconds": 11.217
+      },
+      "rawHash": "cf042e8b31fa4e6b0464f5aaec787dad8b0de55b41d2f3350f0e2467e521ad5b"
+    }
+  }
+}

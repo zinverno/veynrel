@@ -27,3 +27,9 @@ python3 -B "$lab/tools/scale.py" new-scale
 One fresh profile per participant. Inspect each log and isolation/result.json. Require exit 0, closed CDP and clean process group. Never publish raw profiles. The CDP agent and runtime never read reviewer files. Do not mount private gold below the repository or assets. For independent review, `lab.py blind NEW_DIR answers.jsonl` expects arm, case_id (unique per card within arm), source, question, answer. Distribute only ballot.jsonl after removing identifying language. `lab.py judge NEW.jsonl ballot.jsonl first.jsonl second.jsonl` takes boolean useful judgments keyed by case_id, preserves missing and conflicting votes. Never infer adjudication from reviewer count. Use tools/score.py for multi-criterion adjudicated data. `lab.py compare NEW.json left.json right.json [clusters.json]` accepts two equally keyed maps of boolean outcomes and optional unit-to-cluster mapping. No exact test across dependent pairs. No overall score. Missing trials are visible in assignments and cannot be silently removed from a paired analysis.
 
 The finance fold operates on decimal strings and refuses duplicate attempts, missing reservations and overages. Unreconciled reserves stay held. The Lab has no live dispatcher. [Separate estimate](LIVE_ESTIMATE.md).
+
+## R25.4 · targeted comparisons
+
+[Results](../r254/LEADERBOARD.md) · [Preregistered thresholds](../r254/PROTOCOL.md) · [Replay without a provider](../r254/REPLAY.md) · [All 98 criteria](../r254/ACCEPTANCE.csv) · [Previous matrix after CI](../r254/history/ACCEPTANCE-after-CI.csv)
+
+The R25.4 report separates new routing decisions from replay of the previous decisions, new desktop operations, and historical checks. Human REC-Q and the next blind Recall audit remain sealed.

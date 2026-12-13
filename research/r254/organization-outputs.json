@@ -1,0 +1,198 @@
+[
+  {
+    "id": "e8a75f617fcd8fa0",
+    "path": "Inbox/e8a75f617f.md",
+    "status": "resolved",
+    "folder": "Botany",
+    "fields": {
+      "typeId": "botany",
+      "title": "pollen-germination-observation",
+      "projectId": null
+    }
+  },
+  {
+    "id": "c64d229db8e3959c",
+    "path": "Inbox/c64d229db8.md",
+    "status": "unclassified"
+  },
+  {
+    "id": "e525f877f8e8dcb2",
+    "path": "Inbox/e525f877f8.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "protected-intersection-bike-lane",
+      "projectId": null
+    }
+  },
+  {
+    "id": "de995ed716975454",
+    "path": "Inbox/de995ed716.md",
+    "status": "unclassified"
+  },
+  {
+    "id": "dbd7c65d68bc87c0",
+    "path": "Inbox/dbd7c65d68.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "route-35-bridge-bypass",
+      "projectId": null
+    }
+  },
+  {
+    "id": "eb4d5d4efe2cc7c9",
+    "path": "Inbox/eb4d5d4efe.md",
+    "status": "resolved",
+    "folder": "Design",
+    "fields": {
+      "typeId": "design",
+      "title": "dashboard-layout-contrast-review",
+      "projectId": null
+    }
+  },
+  {
+    "id": "0dc75abdd003e17c",
+    "path": "Inbox/0dc75abdd0.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "partitura-parovoz-ritm",
+      "projectId": null
+    }
+  },
+  {
+    "id": "74c325b0f7626930",
+    "path": "Inbox/74c325b0f7.md",
+    "status": "unclassified"
+  },
+  {
+    "id": "3240ba677a2c862a",
+    "path": "Inbox/3240ba677a.md",
+    "status": "resolved",
+    "folder": "Botany",
+    "fields": {
+      "typeId": "botany",
+      "title": "bean-seedling-observation",
+      "projectId": null
+    }
+  },
+  {
+    "id": "75cf2b33cfd7b820",
+    "path": "Inbox/75cf2b33cf.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "rehearsal-6-8-to-3-4",
+      "projectId": null
+    }
+  },
+  {
+    "id": "34502d5d0451ddb1",
+    "path": "Inbox/34502d5d04.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "rail-detour-plan",
+      "projectId": null
+    }
+  },
+  {
+    "id": "7a748e09f8cbbaf2",
+    "path": "Inbox/7a748e09f8.md",
+    "status": "resolved",
+    "folder": "Design",
+    "fields": {
+      "typeId": "design",
+      "title": "botanical-exhibition-poster-layout",
+      "projectId": null
+    }
+  },
+  {
+    "id": "816314298cd5cdd6",
+    "path": "Inbox/816314298c.md",
+    "status": "unclassified"
+  },
+  {
+    "id": "b3b203c780325d02",
+    "path": "Inbox/b3b203c780.md",
+    "status": "resolved",
+    "folder": "Design",
+    "fields": {
+      "typeId": "design",
+      "title": "logo-packaging-simplification",
+      "projectId": null
+    }
+  },
+  {
+    "id": "1cea1eb9f1b57905",
+    "path": "Inbox/1cea1eb9f1.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "cello-tonic-bow-direction",
+      "projectId": null
+    }
+  },
+  {
+    "id": "0522f48d8c6b4a1a",
+    "path": "Inbox/0522f48d8c.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "chorus-modulation-c-major-to-a-minor",
+      "projectId": null
+    }
+  },
+  {
+    "id": "5afe57586c7b2a66",
+    "path": "Inbox/5afe57586c.md",
+    "status": "resolved",
+    "folder": "Botany",
+    "fields": {
+      "typeId": "botany",
+      "title": "cherniki-kornei-podschet",
+      "projectId": null
+    }
+  },
+  {
+    "id": "47b18b2758d91fbb",
+    "path": "Inbox/47b18b2758.md",
+    "status": "resolved",
+    "folder": "Botany",
+    "fields": {
+      "typeId": "botany",
+      "title": "fern-sporangia-distribution",
+      "projectId": null
+    }
+  },
+  {
+    "id": "71e127729118b561",
+    "path": "Inbox/71e1277291.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "tram-stop-load-intervals",
+      "projectId": null
+    }
+  },
+  {
+    "id": "19d5fc6ad4b8c652",
+    "path": "Inbox/19d5fc6ad4.md",
+    "status": "resolved",
+    "folder": "Design",
+    "fields": {
+      "typeId": "design",
+      "title": "afisha-typography-grid-fix",
+      "projectId": null
+    }
+  }
+]

@@ -28,8 +28,18 @@ for e in map(json.loads,file.read_bytes().splitlines()):
         pending=dict(phase=phase,**{k:e[k] for k in ['slot','provider','model','reserve','inputLimit','outputLimit','sha']})
         assert pending['model']==plan['model'] and pending['provider']==plan['provider']
         gid=None
+        connected=written=False
+    elif event=='empty_tls_failure':
+        assert pending and not connected and not written and e['slot']==pending['slot']
+        notes.append({'phase':phase,'slot':e['slot'],'event':event})
+    elif event=='connected':
+        assert pending and not connected and not written and e['slot']==pending['slot']
+        connected=True
+    elif event=='written':
+        assert pending and connected and not written and e['slot']==pending['slot']
+        written=True
     elif event=='headers':
-        assert pending and e['http']==200 and e['gid'] and e['gid'] not in ids
+        assert pending and written and not gid and e['slot']==pending['slot'] and e['http']==200 and e['gid'] and e['gid'] not in ids
         ids.add(e['gid']);gid=e['gid']
     elif event=='body':assert gid and e['gid']==gid
     elif event in ('metadata_timeout','stop','no_http_before_handshake','continuation'):
@@ -37,7 +47,7 @@ for e in map(json.loads,file.read_bytes().splitlines()):
         if event=='continuation':assert not pending and e['completed']==phases[phase]['n']==21
         notes.append({'phase':phase,'slot':e['slot'],'event':event})
     elif event=='receipt':
-        assert e['provider_ok'] and e['model_ok'] and gid and pending
+        assert written and pending and 'debit' not in pending and e['provider_ok'] and e['model_ok'] and gid and pending
         pending.update({k:e[k] for k in ['input','output','cost','billed','debit','ms','cached']})
     elif event=='settled':
         bill=[D(pending[k]) for k in ('cost','billed','debit')]
@@ -59,6 +69,6 @@ aggregate=D('50.1680816776244240211')+total
 assert total<=100 and aggregate<=250 and phases['gen']['n']==84
 data=dict(prior=sha(prior),source=sha(file),phases=phases,verified=len(ids),heldBefore=str(held),priorWithin250='50.1680816776244240211',
  includedHolds=['0.2592986693929632','0.2888796105363168'],newExposure=str(total),aggregate=str(aggregate),availableWithin250=str(250-aggregate),
- retries=0,unresolvedNew=0,metadata=notes,rows=receipts)
+ singleWrites=len(receipts),retries=0,unresolvedNew=0,metadata=notes,rows=receipts)
 with (root/'ledger.json').open('x') as out:json.dump(data,out,indent=2)
 print(total,aggregate)
