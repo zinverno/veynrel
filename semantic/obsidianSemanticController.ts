@@ -964,7 +964,7 @@ export class ObsidianSemanticController {
         );
       }
       capture?.(runtime);
-      return (await runtime.search(query, { limit, hybrid: true, matchesPerDocument: 3, isCurrent: current })).filter(hit=>!instructionPath(this.plugin.app.vault,hit.path));
+      return (await runtime.search(query, { limit, matchesPerDocument: 3, isCurrent: current })).filter(hit=>!instructionPath(this.plugin.app.vault,hit.path));
     });
   }
 

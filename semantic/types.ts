@@ -12,7 +12,6 @@ import type { CompanionSnapshot } from "../companionSync/types";
 import type { SemanticIndexFailureReason, SemanticIndexProgress, SemanticRejectedBatchDiagnostic } from "../utils/semanticIndexDiagnostics";
 
 export interface SemanticSearchOptions {
-  hybrid?: boolean;
   isCurrent?: () => boolean;
   limit?: number;
   minScore?: number;

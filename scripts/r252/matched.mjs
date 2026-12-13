@@ -26,7 +26,7 @@ export async function run({vault,ev,result,wait,click}){
     assert(paths.every(p=>result.input.includes(p)));
     const excludePaths=result.input.filter(p=>!pool.includes(p.slice(0,-3)));
     assert.equal(excludePaths.length,36);
-    const limited=await ev('sc.runtimeSlot.runtime.search('+JSON.stringify(query)+','+JSON.stringify({hybrid:true,limit:10,excludePaths})+').then(h=>h.map(x=>x.path))');
+    const limited=await ev('sc.runtimeSlot.runtime.search('+JSON.stringify(query)+','+JSON.stringify({limit:10,excludePaths})+').then(h=>h.map(x=>x.path))');
     assert(limited.every(p=>pool.includes(p.slice(0,-3))));
     result.queries.push({id,paths,limited,ms:Date.now()-t});
   }
