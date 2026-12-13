@@ -158,3 +158,7 @@
 - [R21-07 PASS](research/r252/VERIFICATION.md) по всем 24 медианам, 45 запусков. Дополнительно одна недоступность дисплея до старта приложения. Наибольшая регрессия +14,67%. [MOC](research/r252/moc.json) ещё 5 нативных проверок, включая отказ при изменении согласованных данных.
 - [Архив](research/r252/native/installer.json) Veynrel-2.6.0-R25.2-owner-review.zip, SHA-256 `e9d92265f3f47446b6f113ee07396fa1d6837d35a794a2a52fe8467d82113cca`. [Результаты](research/r252/BENCHMARK.md), [матрица](research/r252/ACCEPTANCE.csv) 75 PASS, 5 FAIL, 16 BLOCKED, 2 NOT_RUN до CI. Файл ACCEPTANCE-after-CI.csv вне Git может изменить только R22-03 при совпадении сборки с артефактом.
 - R17-10/11/19/20 и R21-05 FAIL. Приёмка [R26](research/r252/OWNER.md) впереди. REC-Q отложена. Нет вывода о лидерстве, выпуска, слияния, auto-merge или смены версии.
+
+## R25.3 ULTRA · старт
+
+Ветка feat/r25-3-competitive-excellence от чистого 8bfbe6aa. [Протокол до изменений](research/r253/PROTOCOL.md), [история CI](research/r253/history/R25.2-CI.json), [матрица](research/r253/history/ACCEPTANCE-after-CI.csv). Три независимых автора получили изолированные задания. Оригинал REC-Q не открывается. Лимит новых расходов 150 ₽ внутри 250 ₽, прежние удержания сохраняются. Выпуск и слияние запрещены.
