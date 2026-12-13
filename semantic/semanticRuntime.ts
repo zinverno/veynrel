@@ -169,6 +169,14 @@ export class LazySemanticRuntime implements SemanticRuntime {
     return chunks.length===stored.length && chunks.every(c=>this.chunkMatchesStored(c,stored))?"ready":"stale";
   }
 
+  async verifiedSource(path: string) {
+    const { source } = this.requireComponents();
+    const { documents } = await source.readPaths([path]);
+    const doc = documents.find(d => d.path === path);
+    if (!doc || doc.isCurrent?.() === false || doc.content.length > 131072) return;
+    return this.classificationSourceState(doc) === "ready" ? doc : undefined;
+  }
+
   async prepareRerankCandidates(results: readonly SemanticDocumentResult[], isCurrent: () => boolean) {
     const { source, chunker } = this.requireComponents();
     return chunker ? prepareRerankCandidates(results, source, chunker, isCurrent) : [];

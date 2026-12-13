@@ -1,3 +1,4 @@
+import { localRefinement } from "./localRefinement";
 import { localCardEncoder } from "./localCardEncoder";
 import { protectedMarkdownContent } from "../utils/protectedMarkdown";
 import { embeddingApiKey } from "../embeddings/factory";
@@ -861,8 +862,10 @@ export class ObsidianSemanticController {
   async searchDiscover(query: string, publish: (update: RefinedSearchUpdate) => void,
     signal: AbortSignal): Promise<RefinedSearchUpdate> {
     const settings = mergeRerankSettings(this.plugin.settings.rerank);
-    // Disabled keeps the old path, including its errors, limits and zero source reads.
-    if (!settings.enabled) return { results: await this.searchCandidates(query, 10, undefined, signal), stage: "skipped", reason: "disabled" };
+    // A compatible local model can offer a preview. No reads or second pass on search.
+    const local = !settings.enabled && this.plugin.settings.semantic.embeddingModel === "bge-m3"
+      ? this.localCardEncoder() : undefined;
+    if (!settings.enabled && !local) return { results: await this.searchCandidates(query, 10, undefined, signal), stage: "skipped", reason: "disabled" };
     const revision = this.rerankRevision;
     const sources = this.sourceRevision;
     const semantic = settingsSignature(this.plugin.settings.semantic);
@@ -886,7 +889,7 @@ export class ObsidianSemanticController {
       Object.entries(settings).every(([key, value]) => this.plugin.settings.rerank[key as keyof RerankSettings] === value) &&
       (!runtime || (runtime === this.runtimeSlot?.runtime && generation === runtime.getStats().vectorGeneration));
     try {
-      original = await this.searchCandidates(query.trim(), rerankCandidateLimit(settings), snapshot => {
+      original = await this.searchCandidates(query.trim(), local ? 10 : rerankCandidateLimit(settings), snapshot => {
         runtime = snapshot;
         generation = runtime.getStats().vectorGeneration;
       }, request.signal);
@@ -896,13 +899,16 @@ export class ObsidianSemanticController {
         results: original.filter(item => allowed(item.path)).slice(0, RERANK_LIMITS.results), stage: "semantic",
       });
       const deliver = (update: RefinedSearchUpdate) => { if (!signal.aborted && !this.isDisposed()) publish(update); };
-      const refine = () => refineCandidates({ query: query.trim(), settings, signal: request.signal, original,
+      const compact = local && runtime?.verifiedSource ? localRefinement(local, query.trim(), original,
+        async path => runtime?.verifiedSource?.(path), () => current() && original.every(d => allowed(d.path)), request.signal) : undefined;
+      if (local && !compact) return { ...baseline(), stage: "skipped", reason: "disabled" };
+      const refine = () => compact ? compact.refine() : refineCandidates({ query: query.trim(), settings, signal: request.signal, original,
         provider: this.rerankProvider(settings), isCurrent: current,
         allowed,
         prepare: results => runtime?.prepareRerankCandidates?.(results, current) ?? Promise.resolve([]),
         publish: deliver,
       });
-      if (settings.triggerMode === "automatic" && settings.provider === "openrouter") return await refine();
+      if (!local && settings.triggerMode === "automatic" && settings.provider === "openrouter") return await refine();
       const obsolete = (): RefinedSearchUpdate => ({ ...baseline(), stage: "skipped", reason: "obsolete" });
       if (!current()) return obsolete();
       retained = true;
@@ -919,8 +925,9 @@ export class ObsidianSemanticController {
         deliver(update);
       }, { once: true });
       return { ...baseline(), session: {
-        id: ++this.rerankSessionId, configured: rerankConfigured(settings),
-        ...(settings.provider === "routerai" ? { provider: settings.provider } : {}),
+        id: ++this.rerankSessionId, configured: !!compact || rerankConfigured(settings),
+        ...(compact ? { local: compact.local } : {}),
+        ...(!local && settings.provider === "routerai" ? { provider: settings.provider } : {}),
         refine: () => {
           if (!current()) { const update = obsolete(); request.abort(); return Promise.resolve(update); }
           if (completed) return Promise.resolve(completed);
