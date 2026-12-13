@@ -1,0 +1,722 @@
+[
+  {
+    "id": "k4y6feav",
+    "label": "conflict",
+    "lang": "en",
+    "reason": "Zero and two handles describe mutually exclusive states at departure."
+  },
+  {
+    "id": "8smcbwrw",
+    "label": "duplicate",
+    "lang": "ru",
+    "reason": "В обоих случаях речь о возврате в один и тот же ящик после закрытия."
+  },
+  {
+    "id": "r7du26s6",
+    "label": "duplicate",
+    "lang": "en",
+    "reason": "The same find is located inside the same kind of shell."
+  },
+  {
+    "id": "gpb9fkjq",
+    "label": "related",
+    "lang": "mixed",
+    "reason": "Материал одинаков, условия хранения на свету и в тёмной коробке разные."
+  },
+  {
+    "id": "jhng5qw8",
+    "label": "related",
+    "lang": "ru",
+    "reason": "Обзор меняется с высотой точки наблюдения."
+  },
+  {
+    "id": "t2xkbkpk",
+    "label": "unrelated",
+    "lang": "mixed",
+    "reason": "Разметка дорожки и движение игрушечного поезда относятся к разным объектам."
+  },
+  {
+    "id": "qc7uz9yq",
+    "label": "related",
+    "lang": "ru",
+    "reason": "Победившая команда и название её конструкции требуют разных ответов."
+  },
+  {
+    "id": "84hmry5f",
+    "label": "conflict",
+    "lang": "en",
+    "reason": "A named tributary and the river it joins are distinct watercourses at the crossing."
+  },
+  {
+    "id": "4m6sdfs7",
+    "label": "conflict",
+    "lang": "en",
+    "reason": "Both refer to the same final draw, with different lane assignments."
+  },
+  {
+    "id": "nzr2jkyf",
+    "label": "duplicate",
+    "lang": "ru",
+    "reason": "Луну на гастролях заменяет один и тот же бумажный абажур."
+  },
+  {
+    "id": "qk6hr4af",
+    "label": "related",
+    "lang": "en",
+    "reason": "Support and release are complementary parts of the same movement."
+  },
+  {
+    "id": "8cjnfc3s",
+    "label": "duplicate",
+    "lang": "mixed",
+    "reason": "Упражнение предназначено для работы со светлыми участками."
+  },
+  {
+    "id": "8xyux6ae",
+    "label": "conflict",
+    "lang": "ru",
+    "reason": "Первое цветение является одним событием с разными указанными месяцами."
+  },
+  {
+    "id": "n3bwbkup",
+    "label": "duplicate",
+    "lang": "en",
+    "reason": "The same ingredient accounts for the green specks in these rolls."
+  },
+  {
+    "id": "nejz6ctz",
+    "label": "unrelated",
+    "lang": "ru",
+    "reason": "Кличка кота и способ укладки бумаги не зависят друг от друга."
+  },
+  {
+    "id": "uq5fe5yt",
+    "label": "unrelated",
+    "lang": "en",
+    "reason": "A routine for empty crates has no connection to the postcard illustration."
+  },
+  {
+    "id": "2wum6xuq",
+    "label": "duplicate",
+    "lang": "ru",
+    "reason": "Оба ответа называют место финала после перемены погоды."
+  },
+  {
+    "id": "3swgtwe4",
+    "label": "conflict",
+    "lang": "ru",
+    "reason": "В одной записи с позиции зрителя первое появление отнесено к разным краям."
+  },
+  {
+    "id": "cchxfand",
+    "label": "related",
+    "lang": "ru",
+    "reason": "Расшифровка символа и выбор символа по смыслу проверяют обратные направления."
+  },
+  {
+    "id": "5mat9s9r",
+    "label": "unrelated",
+    "lang": "ru",
+    "reason": "Окраска конкретной прялки никак не определяет место парковки."
+  },
+  {
+    "id": "4wkbdbej",
+    "label": "duplicate",
+    "lang": "en",
+    "reason": "The same landmark identifies the midpoint in either wording."
+  },
+  {
+    "id": "xbbha8x4",
+    "label": "duplicate",
+    "lang": "mixed",
+    "reason": "Both ask for the tissue paper interleaved to protect the specimens."
+  },
+  {
+    "id": "sjb7xvq3",
+    "label": "related",
+    "lang": "mixed",
+    "reason": "Сплошной линией и пунктиром на одной карте обозначены разные маршруты."
+  },
+  {
+    "id": "j62p4763",
+    "label": "unrelated",
+    "lang": "en",
+    "reason": "Roller storage has no bearing on the identity of the painted hill."
+  },
+  {
+    "id": "4yb9ceu4",
+    "label": "conflict",
+    "lang": "ru",
+    "reason": "Первый ориентир высоты на одном дебюте приписан роялю и голосу дирижёра."
+  },
+  {
+    "id": "2vmmdw4t",
+    "label": "related",
+    "lang": "ru",
+    "reason": "Дата обмена и требования к участникам дополняют друг друга."
+  },
+  {
+    "id": "k3jj8h4n",
+    "label": "duplicate",
+    "lang": "ru",
+    "reason": "Растение и необычная ёмкость совпадают."
+  },
+  {
+    "id": "36jv2nym",
+    "label": "related",
+    "lang": "en",
+    "reason": "Identifying the bird and recalling its behaviour test distinct details."
+  },
+  {
+    "id": "wgdtcykn",
+    "label": "conflict",
+    "lang": "en",
+    "reason": "The number of full rotations in one play cannot be both three and four."
+  },
+  {
+    "id": "sbbmam3p",
+    "label": "unrelated",
+    "lang": "en",
+    "reason": "Management of a pond margin and credit for a badge are independent topics."
+  },
+  {
+    "id": "8q3ye5zm",
+    "label": "conflict",
+    "lang": "mixed",
+    "reason": "Один снимок и один однотонный вымпел не допускают двух разных цветов."
+  },
+  {
+    "id": "u5s4puwz",
+    "label": "unrelated",
+    "lang": "en",
+    "reason": "A cabinet count supplies no information about the fountain carving."
+  },
+  {
+    "id": "wmuescan",
+    "label": "duplicate",
+    "lang": "en",
+    "reason": "Both sort undated cards into groups using the initial of the place."
+  },
+  {
+    "id": "w2zhgkr5",
+    "label": "conflict",
+    "lang": "en",
+    "reason": "The only cutout on the same panel and night is assigned incompatible outlines."
+  },
+  {
+    "id": "jan2z2c2",
+    "label": "unrelated",
+    "lang": "en",
+    "reason": "The supplier of refreshments and an ornament on a bench are separate facts."
+  },
+  {
+    "id": "wgkd8b2w",
+    "label": "related",
+    "lang": "mixed",
+    "reason": "Route length and time taken on one walk are separate quantities."
+  },
+  {
+    "id": "pg3yqjue",
+    "label": "unrelated",
+    "lang": "en",
+    "reason": "The clock melody does not explain the state of the labels."
+  },
+  {
+    "id": "7t7pgscd",
+    "label": "unrelated",
+    "lang": "mixed",
+    "reason": "A boat signal and cloth for a bicycle cover address different subjects."
+  },
+  {
+    "id": "xjqav87z",
+    "label": "conflict",
+    "lang": "mixed",
+    "reason": "Полный текст одной и той же записи не может быть исполнен целиком на двух разных языках."
+  },
+  {
+    "id": "u9sts8pp",
+    "label": "conflict",
+    "lang": "en",
+    "reason": "The same basket cannot contain both 24 and 25 apples at the final count."
+  },
+  {
+    "id": "64wfpj4e",
+    "label": "unrelated",
+    "lang": "ru",
+    "reason": "Происхождение мебели ничего не сообщает о виде в отражении окон."
+  },
+  {
+    "id": "r7upxjvq",
+    "label": "conflict",
+    "lang": "en",
+    "reason": "One stamp on the same print is assigned two disjoint decades."
+  },
+  {
+    "id": "qa4hetbp",
+    "label": "duplicate",
+    "lang": "en",
+    "reason": "Both prompts require the same figure and material."
+  },
+  {
+    "id": "wm5r6ja5",
+    "label": "conflict",
+    "lang": "ru",
+    "reason": "Один сезон и день недели, но первый рейс назначен на разное время."
+  },
+  {
+    "id": "94dr9d39",
+    "label": "unrelated",
+    "lang": "ru",
+    "reason": "Музейная форма и прозвище птицы описывают независимые признаки."
+  },
+  {
+    "id": "fpjc9262",
+    "label": "related",
+    "lang": "en",
+    "reason": "The two images occupy different faces of a single lid."
+  },
+  {
+    "id": "zyjh5rwh",
+    "label": "duplicate",
+    "lang": "en",
+    "reason": "Both answers describe the same screen material and construction."
+  },
+  {
+    "id": "uxzq87gq",
+    "label": "related",
+    "lang": "ru",
+    "reason": "Форзацы и наружная обтяжка являются разными частями альбома."
+  },
+  {
+    "id": "xtquttk2",
+    "label": "duplicate",
+    "lang": "en",
+    "reason": "Both ask for the alignment function of the lid mark."
+  },
+  {
+    "id": "6yqqgt3b",
+    "label": "unrelated",
+    "lang": "mixed",
+    "reason": "Название снимка и день встречи гончаров случайно совпали."
+  },
+  {
+    "id": "ewa5n95v",
+    "label": "unrelated",
+    "lang": "mixed",
+    "reason": "У выпечки и небесного светила совпадает только слово «звезда»."
+  },
+  {
+    "id": "4apmf76u",
+    "label": "conflict",
+    "lang": "mixed",
+    "reason": "Both numbers are exact counts of lit lanterns at the same place and time."
+  },
+  {
+    "id": "wh6fj7ky",
+    "label": "related",
+    "lang": "en",
+    "reason": "The archive code is tested in opposite directions."
+  },
+  {
+    "id": "j52n93sh",
+    "label": "duplicate",
+    "lang": "ru",
+    "reason": "И положение, и состояние груши на полотне одинаковы."
+  },
+  {
+    "id": "6cyx2mgu",
+    "label": "conflict",
+    "lang": "ru",
+    "reason": "Внешняя форма рамы на одном снимке не может быть одновременно квадратной и овальной."
+  },
+  {
+    "id": "mmcy6y3s",
+    "label": "related",
+    "lang": "mixed",
+    "reason": "The crown can pass between characters in different scenes."
+  },
+  {
+    "id": "e2mvu9fm",
+    "label": "conflict",
+    "lang": "ru",
+    "reason": "Для одной стойки названы две исключающие друг друга породы дерева."
+  },
+  {
+    "id": "ku46wn6r",
+    "label": "unrelated",
+    "lang": "en",
+    "reason": "Table labels and a night sky observation have independent answers."
+  },
+  {
+    "id": "9hk6frpq",
+    "label": "conflict",
+    "lang": "en",
+    "reason": "The one nest in a single survey is placed on opposite banks."
+  },
+  {
+    "id": "6s6jz6ap",
+    "label": "duplicate",
+    "lang": "en",
+    "reason": "The same pair of windmills signals the turn."
+  },
+  {
+    "id": "w3jy3svs",
+    "label": "related",
+    "lang": "en",
+    "reason": "Opening the doors and judging the entries are different events at the show."
+  },
+  {
+    "id": "tg39rjek",
+    "label": "related",
+    "lang": "ru",
+    "reason": "Вместимость открытой части входит в общую вместимость катера."
+  },
+  {
+    "id": "cxg7cnjt",
+    "label": "duplicate",
+    "lang": "en",
+    "reason": "The same visible gesture instructs the procession to pause."
+  },
+  {
+    "id": "nqdryzpd",
+    "label": "duplicate",
+    "lang": "ru",
+    "reason": "Продольное направление полос совпадает."
+  },
+  {
+    "id": "2jzumhq2",
+    "label": "related",
+    "lang": "ru",
+    "reason": "Направление воспоминания меняется с вида птицы на место гнезда."
+  },
+  {
+    "id": "ezsr2j8p",
+    "label": "unrelated",
+    "lang": "mixed",
+    "reason": "The wording about legs links a race name and a bench only by coincidence."
+  },
+  {
+    "id": "w9ajma7a",
+    "label": "unrelated",
+    "lang": "en",
+    "reason": "Cap decoration and a monthly café closure concern unrelated decisions."
+  },
+  {
+    "id": "gkuuzhbx",
+    "label": "related",
+    "lang": "en",
+    "reason": "The fastest actual finish may be below the permitted maximum."
+  },
+  {
+    "id": "jzez4f6z",
+    "label": "duplicate",
+    "lang": "ru",
+    "reason": "Обе подсказки описывают один опознавательный признак лейки."
+  },
+  {
+    "id": "b6n6g5ar",
+    "label": "unrelated",
+    "lang": "en",
+    "reason": "The stool design and the planting scheme concern different objects."
+  },
+  {
+    "id": "gn6dxjps",
+    "label": "duplicate",
+    "lang": "ru",
+    "reason": "Одинаковое число повторов в одной версии аранжировки."
+  },
+  {
+    "id": "pjg3vguz",
+    "label": "conflict",
+    "lang": "en",
+    "reason": "One photographed pointer cannot indicate both due east and due west."
+  },
+  {
+    "id": "r89ce6bk",
+    "label": "related",
+    "lang": "ru",
+    "reason": "Два инструмента использовались на разных этапах рисунка."
+  },
+  {
+    "id": "ddqyy9rf",
+    "label": "conflict",
+    "lang": "en",
+    "reason": "A single portion weight for the same batch is given as both 60 and 80 grams."
+  },
+  {
+    "id": "2utxv5ew",
+    "label": "duplicate",
+    "lang": "mixed",
+    "reason": "Число ступеней у крыльца одной библиотеки совпадает."
+  },
+  {
+    "id": "wkjjcrbb",
+    "label": "related",
+    "lang": "en",
+    "reason": "Reversing the direction changes which stop comes first."
+  },
+  {
+    "id": "nfuuv2zw",
+    "label": "duplicate",
+    "lang": "mixed",
+    "reason": "The change happens halfway through the same two-hour session."
+  },
+  {
+    "id": "ngr3skkz",
+    "label": "conflict",
+    "lang": "ru",
+    "reason": "Различается число тетрадей в первом экземпляре."
+  },
+  {
+    "id": "7vtceumz",
+    "label": "conflict",
+    "lang": "ru",
+    "reason": "Один сантиметр при 1:25 000 соответствует 250 метрам, что расходится с ответом 100 метров."
+  },
+  {
+    "id": "w937mhht",
+    "label": "conflict",
+    "lang": "en",
+    "reason": "Half a metre is 50 cm, incompatible with 40 cm for this finished tower."
+  },
+  {
+    "id": "wcnqeygf",
+    "label": "related",
+    "lang": "en",
+    "reason": "Arrival of the parade and departure of its tail happened at different times."
+  },
+  {
+    "id": "v8rqy5n3",
+    "label": "duplicate",
+    "lang": "en",
+    "reason": "The event and winning team match."
+  },
+  {
+    "id": "7c46khnp",
+    "label": "conflict",
+    "lang": "en",
+    "reason": "The same instrument reading at the same finish has two different values."
+  },
+  {
+    "id": "tcawrhwd",
+    "label": "related",
+    "lang": "en",
+    "reason": "The triangular pieces are a subset of the full mosaic."
+  },
+  {
+    "id": "9u65dms3",
+    "label": "related",
+    "lang": "ru",
+    "reason": "Концертная команда и отсчёт на репетиции применяются в разных условиях."
+  },
+  {
+    "id": "dq383h6q",
+    "label": "related",
+    "lang": "mixed",
+    "reason": "Receiving the collection and scanning part of it on day one are distinct counts."
+  },
+  {
+    "id": "ajsfm8qe",
+    "label": "related",
+    "lang": "en",
+    "reason": "The same dimension was measured at different stages."
+  },
+  {
+    "id": "g22eyvb8",
+    "label": "conflict",
+    "lang": "ru",
+    "reason": "Участники подсчитаны в командах на одном старте, числа различны."
+  },
+  {
+    "id": "y7qzsp87",
+    "label": "conflict",
+    "lang": "mixed",
+    "reason": "Only one animal is present on the original bowl, and the species disagree."
+  },
+  {
+    "id": "q2cr7nsx",
+    "label": "related",
+    "lang": "mixed",
+    "reason": "Свободный и переплетённый края одного альбома находятся с разных сторон."
+  },
+  {
+    "id": "kghxqfr9",
+    "label": "duplicate",
+    "lang": "en",
+    "reason": "Both identify the same row for visitors on opening day."
+  },
+  {
+    "id": "9bp396yg",
+    "label": "unrelated",
+    "lang": "ru",
+    "reason": "Техника оформления календаря и доставка хлеба относятся к разным делам."
+  },
+  {
+    "id": "nn7aa4vn",
+    "label": "unrelated",
+    "lang": "ru",
+    "reason": "Механические часы и плетёная корзинка не имеют общей проверяемой детали."
+  },
+  {
+    "id": "u4bhu5t2",
+    "label": "duplicate",
+    "lang": "mixed",
+    "reason": "Один и тот же зимний запас хранится под нижней полкой."
+  },
+  {
+    "id": "s5bxjq72",
+    "label": "duplicate",
+    "lang": "en",
+    "reason": "Both describe the same moving colour filter for a stationary set."
+  },
+  {
+    "id": "eavck5pz",
+    "label": "conflict",
+    "lang": "mixed",
+    "reason": "Весь белый фон одного панно приписан двум различным чистым волокнам."
+  },
+  {
+    "id": "fvtg9sqa",
+    "label": "related",
+    "lang": "en",
+    "reason": "One prompt gives the feature and the other gives the map colour."
+  },
+  {
+    "id": "8nreq2mj",
+    "label": "unrelated",
+    "lang": "en",
+    "reason": "A nesting observation and a choice of encore are independent memories."
+  },
+  {
+    "id": "c9knkv3t",
+    "label": "unrelated",
+    "lang": "ru",
+    "reason": "Вместимость багажного места не связана с названием пьесы."
+  },
+  {
+    "id": "yqdnjuwv",
+    "label": "duplicate",
+    "lang": "ru",
+    "reason": "Указан одинаковый угол одного плана."
+  },
+  {
+    "id": "zjwwuyyk",
+    "label": "unrelated",
+    "lang": "en",
+    "reason": "A tag ornament and flower colour do not answer a shared question."
+  },
+  {
+    "id": "y6n7hmcz",
+    "label": "related",
+    "lang": "en",
+    "reason": "The number of plaits and the number of strands per plait count different units."
+  },
+  {
+    "id": "e2rrrnym",
+    "label": "related",
+    "lang": "ru",
+    "reason": "Число снимков с кошкой и размер всей подборки могут различаться."
+  },
+  {
+    "id": "w6ktpq5w",
+    "label": "unrelated",
+    "lang": "mixed",
+    "reason": "The name of a pastry resembles a paper toy with an unrelated mechanism."
+  },
+  {
+    "id": "ncuhgg29",
+    "label": "unrelated",
+    "lang": "ru",
+    "reason": "Материал театральных кресел не отвечает на вопрос об урожае."
+  },
+  {
+    "id": "ywarxrfd",
+    "label": "unrelated",
+    "lang": "en",
+    "reason": "A publication title and a count on a craft model concern separate decisions."
+  },
+  {
+    "id": "kbtzp7z9",
+    "label": "conflict",
+    "lang": "ru",
+    "reason": "После перевода в сантиметры получаются 140 и 160 при тех же границах замера."
+  },
+  {
+    "id": "xszmwfgq",
+    "label": "conflict",
+    "lang": "ru",
+    "reason": "У единственного фикс-объектива этой съёмки указаны разные фокусные расстояния."
+  },
+  {
+    "id": "668mszea",
+    "label": "duplicate",
+    "lang": "ru",
+    "reason": "Функция застёжки при перевозке одна."
+  },
+  {
+    "id": "cbah8kpk",
+    "label": "unrelated",
+    "lang": "ru",
+    "reason": "Место встреч переводчиков не связано с изображением на печати."
+  },
+  {
+    "id": "mnv4bakf",
+    "label": "unrelated",
+    "lang": "ru",
+    "reason": "Музыкальное вступление и озеленение входа не имеют общего события."
+  },
+  {
+    "id": "ca2kf3dr",
+    "label": "duplicate",
+    "lang": "ru",
+    "reason": "Одна цель ранних выходов сформулирована разными словами."
+  },
+  {
+    "id": "xcmbhuth",
+    "label": "duplicate",
+    "lang": "mixed",
+    "reason": "The guide uses the same cloth marker in the same position."
+  },
+  {
+    "id": "qrnh9bwf",
+    "label": "unrelated",
+    "lang": "ru",
+    "reason": "Сотрудник библиотеки и рецепт выпечки связаны лишь временем суток."
+  },
+  {
+    "id": "jaeqevqx",
+    "label": "duplicate",
+    "lang": "ru",
+    "reason": "Оба вопроса про местное имя одной песчаной отмели напротив пристани."
+  },
+  {
+    "id": "3kb96rtr",
+    "label": "related",
+    "lang": "ru",
+    "reason": "Среда укоренения меняется, наблюдения относятся к разным опытам."
+  },
+  {
+    "id": "fgttsfsv",
+    "label": "conflict",
+    "lang": "mixed",
+    "reason": "The first opening is described as both musical and completely silent."
+  },
+  {
+    "id": "bapgyssd",
+    "label": "conflict",
+    "lang": "ru",
+    "reason": "Одинаковое исходное состояние одной рамы, несовместимые количества."
+  },
+  {
+    "id": "hqhn9vb4",
+    "label": "related",
+    "lang": "ru",
+    "reason": "Одна карточка спрашивает персонажа, вторая требует саму фразу."
+  },
+  {
+    "id": "ze2xcwpg",
+    "label": "unrelated",
+    "lang": "ru",
+    "reason": "Получатель рамок и маршрут автобуса не описывают общее событие."
+  }
+]

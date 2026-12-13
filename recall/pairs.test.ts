@@ -1,3 +1,4 @@
+import { cardNeighbors } from "./transient";
 import {expect, test} from "vitest";
 import {classifyPair, explainPair, pairMaterial, pairVote, visitPairs} from "./pairs";
 import {qualityPairs, reviewNeighbors, sourceLeads} from "./quality";
@@ -214,4 +215,14 @@ test("deep review expands dense evidence while retaining quick findings and the 
   const lead=sourceLeads(seed,[seed,...peers],[{path:"Other.md",score:.7}])[0];
   const items=await reviewNeighbors(seed,[seed,...peers],signal,lead,true);
   expect(items.map(f=>f.score)).toEqual([.7,.7,.7]);
+});
+
+test("ephemeral card vectors surface peers inside one note without labeling by cosine", () => {
+  const cards=[card("What gas?", "Neon"),card("Тип облака?", "Перистое"),card("How many?", "Six")];
+  const vectors=[[1,0],[1,0],[0,1]].map(row=>new Float32Array(row));
+  const neighbors=cardNeighbors(cards,vectors);
+  expect(neighbors(0)[0]).toMatchObject({kind:"candidate",cards:cards.slice(0,2)});
+  expect(()=>cardNeighbors(cards,vectors.slice(1))).toThrow();
+  vectors[1][0]=NaN;
+  expect(()=>cardNeighbors(cards,vectors)).toThrow();
 });

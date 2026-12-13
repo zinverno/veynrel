@@ -4,6 +4,8 @@ Recall schedules questions and vocabulary locally using FSRS-6. This page covers
 
 ## Study topics
 
+Open a saved Markdown note and choose **Recall · review current note or resume session** in the command palette. This returns to the current card if a session is open. Otherwise it starts with available cards from that note. If no card is due, check the selected scope and dates. A folder scope may require confirmation. Existing shortcuts are unchanged.
+
 Put questions in an ATX heading named exactly `Flashcards`. Legacy `Question::Answer` remains supported. Put one or more study tags before a question:
 
 ```markdown
@@ -75,7 +77,9 @@ Typed answers ignore case and extra spaces but retain accents. Compare meaning y
 
 **Check duplicates** scans the active scope and shows up to 100 leads. It checks answer alternatives, direction, numbers, negation and some explicit conditions. Free paraphrases can escape detection.
 
-Expand a card and choose **Quick review**. The first group includes the top two neighbors in either direction and local duplicate or conflict leads. With an index ready, **Quick review with local index** also considers a card from the closest note. If many cards cover the same topic, choose **Deep review**. It widens the first group when scores cluster, checks peers in the same note and considers up to three cards from the closest indexed note.
+Expand a card and choose **Quick review**. The first group includes the top two neighbors in either direction and local duplicate or conflict leads. With an index ready, **Quick review with local index** also considers a card from the closest note. If many cards cover the same topic, choose **Deep review**. It widens the first group when scores cluster, checks up to eight peers in that note and considers up to three cards in each of the five closest indexed notes.
+
+For temporary card search, configure a keyless OpenAI-compatible embedding service at `http://127.0.0.1:port/v1`. In **Cards and quality**, narrow the results to 2–256 cards and expand **Compare cards locally**. Check the endpoint, model and complete list of questions and answers before sending. Use a trusted offline server. Select a card to view up to eight neighbors. The plugin discards the vectors when you leave this comparison. The server may keep logs.
 
 Both modes run locally. **Show remaining pairs** reveals weaker matches. Check both sources for interchangeable questions, matching conditions and whether multiple answers can be correct. **Defer** hides a row for this run only. The cards and schedules stay separate.
 

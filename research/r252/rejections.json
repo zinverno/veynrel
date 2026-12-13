@@ -1,0 +1,74 @@
+[
+  {
+    "id": "v8rqy5n3",
+    "usable": true,
+    "goal": "same",
+    "scope": "same",
+    "label": "D",
+    "sameType": false,
+    "grounded": true,
+    "reversed": false,
+    "identifiers": false,
+    "alternatives": false
+  },
+  {
+    "id": "9hk6frpq",
+    "usable": true,
+    "goal": "same",
+    "scope": "same",
+    "label": "C",
+    "sameType": false,
+    "grounded": true,
+    "reversed": false,
+    "identifiers": false,
+    "alternatives": false
+  },
+  {
+    "id": "gpb9fkjq",
+    "usable": true,
+    "goal": "same",
+    "scope": "different",
+    "label": "C",
+    "sameType": false,
+    "grounded": true,
+    "reversed": false,
+    "identifiers": false,
+    "alternatives": false
+  },
+  {
+    "id": "84hmry5f",
+    "usable": true,
+    "goal": "same",
+    "scope": "same",
+    "label": "C",
+    "sameType": false,
+    "grounded": true,
+    "reversed": false,
+    "identifiers": false,
+    "alternatives": false
+  },
+  {
+    "id": "r7upxjvq",
+    "usable": true,
+    "goal": "same",
+    "scope": "same",
+    "label": "C",
+    "sameType": false,
+    "grounded": true,
+    "reversed": false,
+    "identifiers": false,
+    "alternatives": false
+  },
+  {
+    "id": "4yb9ceu4",
+    "usable": true,
+    "goal": "different",
+    "scope": "same",
+    "label": "C",
+    "sameType": false,
+    "grounded": true,
+    "reversed": false,
+    "identifiers": false,
+    "alternatives": false
+  }
+]

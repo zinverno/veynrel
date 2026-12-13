@@ -1,0 +1,41 @@
+{
+  "seal": "e1b39b8bdad7eb7df3f948316e1c2fa482b3d43f0b4e27700405407066b677f7",
+  "build": "baa81356c669dd9d0d1671a775c99d4071db3021381a1f058012a61c57fb114b",
+  "head": "676cc7c6d8f9e75c33bafc74c61f1834eb203bad",
+  "files": {
+    "recall/pairAdvice.ts": "ecd76038b247bd15677ac3f72f8ddd177650e95fd4146efed8b458eb15413168",
+    "recall/quality.ts": "6ae7b7e15a1793a3a6be60d3de3a36355bf630a814c64a035ee864cdddbebe5c",
+    "recall/pairs.ts": "6ab2000de5d58c836f8dac67fb5a7c4531c9bae593a1d25a682444643ac08619",
+    "recall/transient.ts": "b9483feb9de8ce6551c7a21a3cee433449d9134d0448d202c0e18d3f91888f9b",
+    "semantic/hybrid.ts": "a18ddae9bc03472e65389447e38ab91b852342b4898bf7bade3e622f1fe61700",
+    "semantic/semanticSearchService.ts": "29cb524a5ea4d593a41f404ee1301407ab2f83b818278476f938ff5508892972",
+    "chunking/markdownChunker.ts": "3f45c10561ffc3a86e8c354d01dd769b512e7c22cb42fb1e246062cb13f0028a",
+    "scripts/r252/prepare.py": "658769c8f32346463132c620db4a326ab7fb419596c6f54f8e530ad37d356bee",
+    "scripts/r252/cards.mjs": "21d4a4348142fbdcdcaf8c7a4594c279f055c8d252c79a302d00520fefefaf41",
+    "scripts/r252/recall.mjs": "57434e973fd0892bee3e56f29b88ca58bf85e698aeb2f5d9520e296561a7b628",
+    "scripts/r252/chunks.mjs": "79d60f8be873f6883e3a9424da1aa0e7c4c59f549416398d70cc0000ced1a97a",
+    "scripts/r252/ranking.mjs": "28ef7b9f4f5591926f35ca380d0fc32d58e1b63e54e928f866bf0421f38da7ff",
+    "scripts/r252/metrics.py": "52bfa4b4b78c18a3a67363d63c9475ea34562730ab58829624eb5ee35d0aef3e",
+    "scripts/r252/local.py": "36099f67325386dfb9444360c0e6cbe06ae655b0f3f966a3cdb06a98de004477"
+  },
+  "ret": {
+    "primary": "BGE-M3 local GGUF CLS product markdown + BM25(1.2,.75) on leading preview + RRF(10,0.5). No remote reranking. 10 documents.",
+    "secondary": "MiniLM L12 max 128, dense and hybrid both models, lexical. No learned threshold.",
+    "pools": "all 48 and 12 incl judgments, seed 252",
+    "external": "Miyo 0.4.5 default BGE-M3",
+    "margin": -0.02
+  },
+  "rec": {
+    "primary": "Transient QA MiniLM L12 CPU 128 tokens top 8 per card either direction + single R25.1c advice, no retry",
+    "secondary": "quick / adaptive / grouped-note MiniLM deep / QA and Q ablations",
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "route": "baidu",
+    "prompt": "bb9b070b3949a9f137fb592375b585dccc41efdbd67c83c2c3b417d878f50e77",
+    "temperature": 0,
+    "reasoning": false,
+    "limit": 256,
+    "n": 120,
+    "precision": 0.95,
+    "recall": 0.85
+  }
+}

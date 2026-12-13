@@ -16,6 +16,7 @@ interface SemanticEngine {
   openSearch(query?: string): void;
   openSimilarNotes(): void;
   openPotentialDuplicates(): void;
+  localCardEncoder?: SemanticIntelligencePort["localCardEncoder"];
   recallSources?: SemanticIntelligencePort["recallSources"];
 }
 
@@ -93,6 +94,10 @@ export class SemanticIntelligenceController implements SemanticIntelligencePort 
     if (this.getSnapshot().state !== "incompatible") return;
     await this.run("rebuild", () => this.engine.rebuildIndex());
   }
+  localCardEncoder() {
+    return this.operation ? undefined : this.engine.localCardEncoder?.();
+  }
+
   async recallSources(path:string, allowed:ReadonlySet<string>, signal:AbortSignal) {
     if (signal.aborted || this.getSnapshot().state !== "ready" || !this.engine.recallSources) throw Error("Unavailable");
     return this.engine.recallSources(path,allowed,signal);

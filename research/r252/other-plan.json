@@ -1,0 +1,126 @@
+{
+  "jobs": [
+    [
+      "ORG",
+      "candidate"
+    ],
+    [
+      "ORG",
+      "ai-organizer"
+    ],
+    [
+      "ORG",
+      "clip-tidy"
+    ],
+    [
+      "ORG",
+      "kzyiym-inbox-curator"
+    ],
+    [
+      "ORG",
+      "fileorganizer2000"
+    ],
+    [
+      "ORG",
+      "opdoc-ai-auto-organizer"
+    ],
+    [
+      "ORG",
+      "note-mover-shortcut"
+    ],
+    [
+      "HLT",
+      "candidate"
+    ],
+    [
+      "HLT",
+      "find-unlinked-files"
+    ],
+    [
+      "HLT",
+      "obsidian-linter"
+    ],
+    [
+      "RET",
+      "copilot"
+    ],
+    [
+      "RET",
+      "host"
+    ]
+  ],
+  "versions": {
+    "ai-organizer": {
+      "version": "0.1.3",
+      "files": {
+        "main.js": "33dfaed0b78ef2919f218e862922513fb8150f7ba9ab679cab1927e6dcea9d0b",
+        "manifest.json": "03e26777491c4cb04c8120dfcff81bcd0934b7caa41716017edd5d462a7802b3",
+        "styles.css": "7c4672b5b0d6e06bb962f33719942e5d2f6a31c7cb9a5091d988be82756e415c"
+      }
+    },
+    "clip-tidy": {
+      "version": "0.2.2",
+      "files": {
+        "main.js": "f67fed263a42dcc4a00a39514745a1ca3931c5d186da516e02a8e96e36f80319",
+        "manifest.json": "1a7aca2ce71fd06f74ee23559d76989fa960e34e6a53618f4c108934d550f701",
+        "styles.css": "bac4d94ef21132111b4e531a36919cd3b016ec6a277bd4e584a835bd3969616f"
+      }
+    },
+    "kzyiym-inbox-curator": {
+      "version": "1.2.0",
+      "files": {
+        "main.js": "d049843a0acde4d4e571007c54509074a3aa58431706134306c650e9336fdcc4",
+        "manifest.json": "abb8d11a3cef60b069ae10616914b02dbd877768913dc4f28fba0d4b52761ade",
+        "styles.css": "dc1ace46f053b8fa8fc9968758d84f22fd9094706b15a68b87b67a5fd42178a3"
+      }
+    },
+    "fileorganizer2000": {
+      "version": "3.6.50",
+      "files": {
+        "main.js": "29bed397cdb6a3946fa89cb3d9e25cf74a8f1d0645781244773f14e23fa3e1e5",
+        "manifest.json": "25a9ce0c658d09997f5b12185b5952b0586b6306cd8bdbb1807429ac664507d2",
+        "styles.css": "f9895b286706640f8855ac1f9335b283cade20ab9f58e417a94716d3f16a4013"
+      }
+    },
+    "opdoc-ai-auto-organizer": {
+      "version": "0.1.2",
+      "files": {
+        "main.js": "5cef0444e32994d4aca194e560fbcaa36c8f897a2701179d1ed5d6af19e7d401",
+        "manifest.json": "b0004dfd0aa70c993b98126ff3dceeb073731aefa375deb404a06a9490bbba18",
+        "styles.css": "91709561c02ce5a3cd39c037644444ff18ae71d18fe1ecec7cda153c99caf887"
+      }
+    },
+    "note-mover-shortcut": {
+      "version": "1.4.4",
+      "files": {
+        "main.js": "926fc1845bdef4fa36cda377c852c13431621aa2cb23f57aae23949d1be1185d",
+        "manifest.json": "fbe83553e356cd1735a4cbdd12345a8d755bd4452bdb31a73f05dafd52a76c40",
+        "styles.css": "754ac88c978dad10054dda7df5cb697663c703d37330a434cd602233e2cbbfac"
+      }
+    },
+    "find-unlinked-files": {
+      "version": "1.11.0",
+      "files": {
+        "main.js": "ebc0745195fd1c883874a0cecbab936f4c19f6194b691cae1c155c8d5906db09",
+        "manifest.json": "258e86537694a67f056ca103d3041c67e1fdf86e20ab8a39418b4f9250f1059b"
+      }
+    },
+    "obsidian-linter": {
+      "version": "1.35.0",
+      "files": {
+        "main.js": "2b162b8b3acd7eda564c1bccaceb48164abddfe5a000892395c82c86e1d08d37",
+        "manifest.json": "c462f2ec0ed09b858513f0f0b122a0a41b68fc82015e5b091a20f5877969b150",
+        "styles.css": "aeda3a668070de1e48650d1613a96bd018e0b7b3aa5fabdc85263589f1198634"
+      }
+    },
+    "copilot": {
+      "version": "4.1.1",
+      "files": {
+        "main.js": "d6f88a23c01f76d07cc91183781449a42420e6367be4df0bdc4a1ab05bc1d61e",
+        "manifest.json": "3dc8882cbc0a2fe6940e1de9304aa7cf023bbaabd6b92cfb7d62402879d2692e",
+        "styles.css": "93e94151631486f28b383cd4bd8bf5f325c07e2cce410b6bd18b696a05f0733b"
+      }
+    }
+  },
+  "build": "baa81356c669dd9d0d1671a775c99d4071db3021381a1f058012a61c57fb114b"
+}

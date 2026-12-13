@@ -1,0 +1,19 @@
+#!/bin/bash
+# Keep the fixture assertions intact. Respect the same busy state as the Refresh button.
+set -euC
+research/benchmark-lab/offline python3 - >"$BASE/runs/proof25-fresh-ready.log" 2>&1 <<'PY'
+import sys
+from pathlib import Path
+sys.path.insert(0,'scripts/native')
+import run
+src=Path('scripts/recall-topics-native.mjs').read_text()
+hook="await ev('Object.assign(app.vault.adapter,savedMetadataMethods);recall.retryLoad()');"
+assert src.count(hook)==1
+src=src.replace(hook,hook+""" await pause(500);
+  await wait("recall.getSnapshot().loadState==='ready' && !recall.getSnapshot().ingesting && !recall.getSnapshot().refreshing");
+ """)
+src=src.replace("from './native/session.mjs'","from '/work/scripts/native/session.mjs'").replace("const ROOT = fileURLToPath(new URL('../', import.meta.url));","const ROOT='/work/';")
+with open('/tmp/fresh-ready.mjs','x') as out:out.write(src)
+path='/tmp/veynrel-recall-native-ready'
+sys.exit(run.run(['node','/tmp/fresh-ready.mjs',path,'/work'],path,240))
+PY

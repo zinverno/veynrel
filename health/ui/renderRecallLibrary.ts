@@ -1,3 +1,4 @@
+import { cardNeighbors } from "../../recall/transient";
 import { exerciseOf } from "../../recall/domain/exercise";
 import { localLabel as l } from "../../i18n";
 import type { RecallProductPort } from "../../recall/product/types";
@@ -148,6 +149,41 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
       const matches = cards.filter(c => (!query || [c.question,c.answer,c.path].some(s => s.toLowerCase().includes(query))) &&
         (!filter.value || (filter.value === "lapses" ? c.schedule.lapseCount > 0 : filter.value === "paused" ? pausedIds.has(c.id) : exerciseOf(c)?.type === filter.value)));
       results.createEl("p", { text: l("Найдено", "Found") + " · " + matches.length });
+      const encoder = semantic?.localCardEncoder?.();
+      if (encoder && port.verifyStudy && matches.length >= 2 && matches.length <= 256) {
+        const texts = matches.map(c => c.question + " " + c.answer);
+        if (texts.every(t => t.length <= 4096)) {
+          const preview = results.createEl("details");
+          preview.createEl("summary", { text: l("Сверить карточки локально", "Compare cards locally") });
+          preview.createEl("p", { text: encoder.endpoint + " · " + encoder.model + " · " + texts.length });
+          preview.createEl("p", { text: l("Проверьте, что сервер работает без пересылки в облако. Он получит весь текст ниже. Векторы хранятся до выхода из сверки.",
+            "Confirm that your server works offline. It receives all text below. Vectors are temporary for this review.") });
+          preview.createEl("pre", { text: JSON.stringify(texts, null, 2) });
+          healthButton(preview, l("Отправить на локальный сервер", "Send to local server"), () => {
+            if (!preview.isConnected) return;
+            let find: ReturnType<typeof cardNeighbors> | undefined;
+            void run(async signal => {
+              const vectors: Float32Array[] = [];
+              for (let i = 0; i < texts.length; i += 32) {
+                const batch = matches.slice(i, i + 32);
+                for (const c of batch) await port.verifyStudy!(c.id, signal);
+                const fresh = new Map(port.library!().map(c => [c.id, c]));
+                if (signal.aborted || batch.some(c => fresh.get(c.id)?.fingerprint !== c.fingerprint)) throw Error();
+                vectors.push(...await encoder.encode(texts.slice(i, i + 32), signal));
+              }
+              find = cardNeighbors(matches, vectors);
+              return find(0);
+            }).then(() => {
+              if (!find || !active || active.signal.aborted) return;
+              const pick = results.createEl("select");
+              pick.setAttribute("aria-label", l("Сравнить карточку", "Compare card"));
+              matches.forEach((c, i) => pick.createEl("option", { value: String(i), text: c.question }));
+              pick.onchange = () => { show(find!(pick.selectedIndex)); results.prepend(pick); };
+              results.prepend(pick);
+            });
+          }, "recall-local-encode");
+        }
+      }
       for (const c of matches.slice(start, start + 20)) {
         const row = results.createEl("details");
         const item = exerciseOf(c);
@@ -165,16 +201,16 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
         }
         const indexed=semantic?.recallSources && port.verifyStudy && semantic.getSnapshot().state === "ready";
         const findNeighbors=(deep:boolean)=>void run(async signal=>{
-            let lead:Finding|undefined;
+            let leads:Finding[]=[];
             if(indexed){
               await port.verifyStudy!(c.id,signal);
               // A missing or stale note vector must not disable lexical review.
               const sources=await semantic.recallSources!(c.path,new Set(cards.map(other=>other.path)),signal).catch(()=>[]);
               if(signal.aborted)return [];
-              lead=sourceLeads(c,cards,sources.slice(0,1))[0];
-              if(lead)for(const peer of lead.cards.slice(1,deep ? 4 : 2))await port.verifyStudy!(peer.id,signal);
+              leads=sourceLeads(c,cards,sources.slice(0,deep ? 5 : 1));
+              for(const lead of leads)for(const peer of lead.cards.slice(1,deep ? 4 : 2))await port.verifyStudy!(peer.id,signal);
             }
-            return reviewNeighbors(c,cards,signal,lead,deep);
+            return reviewNeighbors(c,cards,signal,leads,deep);
           });
         healthButton(row,indexed ? l("Быстрая сверка по индексу","Quick review with local index") :
           l("Быстрая сверка","Quick review"), () => findNeighbors(false), "recall-neighbors");

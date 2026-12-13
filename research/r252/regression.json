@@ -1,0 +1,148 @@
+{
+  "installerRuntime": "07e895bb20efa07736a96a002ca810b21975641d23a847b61458cc5b642cdea9",
+  "local": {
+    "full": {
+      "verified": [
+        "248 passed (248)",
+        "5957 passed (5957)"
+      ],
+      "sha256": "c03a9f1caff6702d8c7a86b33128ad9bd06967a848cae847674dd8a3221e7c0f"
+    },
+    "full-lint": {
+      "verified": [
+        "0 errors, 6 warnings"
+      ],
+      "sha256": "79228ad4d6c721699c7efabef1a3055b939fd3c5ceee7aa2261461acba92a6bc"
+    },
+    "recall-mut": {
+      "verified": [
+        "11/11 Recall mutations killed"
+      ],
+      "sha256": "cf4600f81adcb307921aa14c259b3b5694ccf89332bc0c9733aafe7690561a4f"
+    },
+    "org-mut": {
+      "verified": [
+        "5/5 organization mutations killed"
+      ],
+      "sha256": "6e6a4476f96af8b352ce20730e685a9c3e207897bda7e0d292e836079dd00552"
+    },
+    "proposals-mut": {
+      "verified": [
+        "5/5 Stage 11 mutations killed"
+      ],
+      "sha256": "27e62728cb150824a768a50a11945b5ef7c7f005f6c828190b696727eea961a0"
+    },
+    "lab": {
+      "verified": [
+        "Ran 11 tests",
+        "OK"
+      ],
+      "sha256": "e607e96577e89de6faace24a5b0738ef35ef10461822faf24ab3c9de00b167e2"
+    },
+    "isolation": {
+      "verified": [
+        "pass 2",
+        "fail 0"
+      ],
+      "sha256": "ce5238197e2658d4370a7179e29f3d7bf0c15498ad680aaeadf229798d39fb3b"
+    }
+  },
+  "exits": {
+    "dense": 0,
+    "ux": 0,
+    "cloud-pre3": 0,
+    "cloud-video": 0,
+    "history-10000": 0,
+    "history-50000": 0,
+    "history-100000": 0,
+    "feature-video": 0,
+    "fresh-summary": 1,
+    "minimal-summary": 0,
+    "stable-summary": 0,
+    "redesign-summary": 0,
+    "full": 0,
+    "radial-summary": 0,
+    "recall-mut": 0,
+    "proposals-mut": 0,
+    "batch-summary": 0,
+    "safety-summary": 0,
+    "org-mut": 0,
+    "pair-summary": 0,
+    "lab": 0,
+    "isolation": 0,
+    "inbox": 0,
+    "classify": 0,
+    "organization-rules": 0,
+    "full-lint": 0
+  },
+  "additional": {
+    "inbox": {
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Sending requires an explicit unchecked confirmation",
+        "Sending requires an explicit unchecked confirmation",
+        "Only the committed result survived; unstarted items are new",
+        "All exact routes match the independent fixture",
+        "Original binary attachment byte-identical; requests limited to synthetic loopback",
+        "All Markdown byte-identical"
+      ],
+      "unchanged": 176,
+      "fixtureRequests": 3,
+      "sha256": "eee3d438d785d1dfaf83a43bbcf91004ce788d23024b075b26e437e2871c6c17"
+    },
+    "classify": {
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Send requires an unchecked consent",
+        "Exact project route",
+        "Local edit changes route and provenance",
+        "Collision blocked",
+        "Mixed material has no default route",
+        "Only resolver suggests inbox",
+        "Narrow layout fits",
+        "Manual without model",
+        "Zero classifier Markdown writes and no external destinations",
+        "All Markdown byte-identical"
+      ],
+      "unchanged": 163,
+      "fixtureRequests": 3,
+      "sha256": "c23f40ca8d8f0b1d338178b0a8f960a73779346329c0af8fa4acf502df489662"
+    },
+    "organization-rules": {
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Multiple candidates require explicit source selection",
+        "Migration and journal Undo restore exact v1 source",
+        "Previous result cleared: generic idea",
+        "Previous result cleared: specific rule",
+        "Previous result cleared: concept with template",
+        "Previous result cleared: unmatched known type",
+        "Previous result cleared: equal project conflict",
+        "Previous result cleared: existing title collision",
+        "Previous result cleared: unsafe title",
+        "Failed selection preserves previous binding",
+        "Zero provider requests and zero observed renderer HTTP(S) requests",
+        "All Markdown byte-identical"
+      ],
+      "unchanged": 170,
+      "fixtureRequests": 0,
+      "sha256": "58e15fed8b2075b4da0d9bb3430464eeff1a3db914d99f1bba8935955016dd07"
+    }
+  },
+  "firstFresh": {
+    "exit": 1,
+    "sha256": "233514ad9d557b6771ba929d77ebdafb72f23f74dae7a6dabe1dee5dba001dd3",
+    "successful": 11,
+    "error": "AssertionError [ERR_ASSERTION]: Retry-load and Refresh recover saved questions and exact schedules without regenerating",
+    "loadState": "ready",
+    "inventoryEstablished": false,
+    "inventoryResult": null,
+    "ingesting": false,
+    "refreshing": false
+  },
+  "readyFresh": {
+    "exit": 0,
+    "sha256": "c3f1cd4f7dad7e823e5d9cf879b177361a4d8794d60a1c8f019b610028f945ee",
+    "harness": "13125c308be495b582460d5bd15c5fd7105a153d144a643480e70350f6728f16"
+  }
+}

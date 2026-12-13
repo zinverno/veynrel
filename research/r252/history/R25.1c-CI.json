@@ -1,0 +1,44 @@
+{
+  "pr": "https://github.com/zinverno/veynrel/pull/184",
+  "base": "feat/r25-1b-live-intelligence",
+  "branch": "feat/r25-1c-precision-adaptive",
+  "head": "638e68e0047e8cef316fe3b1a6a8bb99bf3cc997",
+  "draft": true,
+  "autoMergeEnabled": false,
+  "unresolved": 0,
+  "checks": [
+    {
+      "name": "Scanner install (npm 10.9.2)",
+      "status": "success",
+      "url": "https://github.com/zinverno/veynrel/actions/runs/49040759642/job/150846338074"
+    },
+    {
+      "name": "Scanner install (npm 11.11.0)",
+      "status": "success",
+      "url": "https://github.com/zinverno/veynrel/actions/runs/49040759642/job/150846338097"
+    },
+    {
+      "name": "verify",
+      "status": "success",
+      "url": "https://github.com/zinverno/veynrel/actions/runs/49040759642/job/150846337870"
+    }
+  ],
+  "artifact": {
+    "id": 16645495643,
+    "name": "plugin-review-build",
+    "head": "638e68e0047e8cef316fe3b1a6a8bb99bf3cc997",
+    "bytes": 801724,
+    "digest": "sha256:7004f02e996817f4b1812afa1dcbadad46b69f3b8d763342f54e675b17f19e51",
+    "url": "https://github.com/zinverno/veynrel/actions/runs/49040759642/artifacts/16645495643"
+  },
+  "assets": {
+    "main.js": "fb3479e6e12a5bc842a51f4ec8cb474d1a20bb46522336fc505d2a5cd2b6eb7e",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+  },
+  "productionInputs": 454,
+  "checkedAtUTC": "2026-12-12T23:38:08.082879+00:00",
+  "ownerArchive": "Veynrel-2.6.0-R25.1c-owner-review.zip",
+  "ownerSHA256": "2badc112a121c2a9cdb0f5cfcb8d00f6bc56c1c9a4bda26d753a79ca95626ec7",
+  "release": false
+}

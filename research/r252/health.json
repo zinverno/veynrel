@@ -1,0 +1,46 @@
+{
+  "candidate": {
+    "literalHits": 0,
+    "validHits": 0,
+    "isolated": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "outsideScope": 0
+    },
+    "broken": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "outsideScope": 0
+    }
+  },
+  "find-unlinked-files": {
+    "literalHits": 0,
+    "validHits": 0,
+    "isolated": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "outsideScope": 8
+    },
+    "broken": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "outsideScope": 0
+    }
+  }
+}

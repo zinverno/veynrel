@@ -979,7 +979,9 @@ export class MarkdownChunker implements ChunkingStrategy {
         section.endOffset,
       );
       if (!parsedBlocks.length) continue;
-      const breadcrumb = boundedBreadcrumb(section.headingPath, this.options.maxChars);
+      // Keep the source identity in metadata. Opaque file IDs add no topic to the embedding.
+      const opaque = section.syntheticHeading && /^(?:[a-f0-9]{24,64}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/i.test(section.headingPath[0]);
+      const breadcrumb = opaque ? "" : boundedBreadcrumb(section.headingPath, this.options.maxChars);
       const blocks = prepareBlocks(
         content,
         parsedBlocks,
