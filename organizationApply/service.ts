@@ -208,6 +208,23 @@ export class OrganizationApply {
     insist(!this.closed && current(), "cancelled");
     this.owner.active(current);
   }
+  // A path may be reused between preview and confirmation. File object
+  // identities are valid only for this session, so pin them on each ticket.
+  private pinTargets(plan: Plan, current: () => boolean) {
+    const targets = plan.links.map((path) => {
+      const file = this.app.vault.getFileByPath(path);
+      insist(file, "links");
+      const modified = file.stat.mtime;
+      const editable = plan.dependencies?.some((d) => d.path === path);
+      return () =>
+        this.app.vault.getFileByPath(path) === file &&
+        (editable || file.stat.mtime === modified);
+    });
+    return () => {
+      insist(targets.every((valid) => valid()), "stale");
+      return current();
+    };
+  }
   async review(input: Input, format: boolean, current: () => boolean) {
     this.alive(current);
     const plan = await buildPlan(
@@ -226,7 +243,7 @@ export class OrganizationApply {
     this.tickets.set(t, {
       input,
       format,
-      current,
+      current: this.pinTargets(plan, current),
       canonical: JSON.stringify(plan),
       digest: t.hash,
     });
@@ -721,7 +738,7 @@ export class OrganizationApply {
     };
     this.inverse.set(t, {
       id,
-      current,
+      current: this.pinTargets(p, current),
       modified: n.modified,
       identity: n.file,
       revisions: state,

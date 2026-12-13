@@ -17,7 +17,8 @@ vi.mock("obsidian", async () => {
     MarkdownView: class {},
     getLanguage: () => "en",
     parseYaml: (s: string) => yaml.load(s),
-    parseLinktext: (s: string) => ({ path: s.split("#")[0] }),
+    parseLinktext: (s: string) => ({ path: s.split("#")[0], subpath: s.match(/#.*$/u)?.[0] }),
+    resolveSubpath: (_: unknown, part: string) => part === "#Anchor" ? {} : null,
   };
 });
 const route: RouteResult = {
@@ -373,6 +374,7 @@ describe("Organization journal and authority boundaries", () => {
     const proof = () =>
       linkProof(f.app, f.source, f.target, "[[Guide#Anchor|read]]", new Set());
     expect(proof()).toEqual([reference.path]);
+    expect(() => linkProof(f.app, f.source, f.target, "[[Guide#Missing]]", new Set())).toThrow("links");
     expect(resolve).toHaveBeenCalledWith("Guide", f.source);
     expect(resolve).toHaveBeenCalledWith("Guide", f.target);
     f.put("Other/Guide.md", "# Another");
@@ -479,6 +481,32 @@ describe("Explicit inbound move plan", () => {
     });
     return f;
   }
+  it("rejects an outgoing target replaced under the same name and timestamps", async () => {
+    const f = await linked();
+    const text = "[[Guide]]";
+    f.put("Guide.md", "old");
+    f.put(f.source, text);
+    f.proposal.source.digest = await checksum(text);
+    const t = await f.prepare();
+    expect(t.plan.links).toEqual(["Guide.md"]);
+    f.put("Guide.md", "new");
+    await expect(f.apply(t)).rejects.toThrow("stale");
+    expect(f.rename).not.toHaveBeenCalled();
+  });
+  it("pins outgoing references again for a separate Undo review", async () => {
+    const f = await linked();
+    f.put("Guide.md", "old");
+    f.put(f.source, "[[Guide]]");
+    f.proposal.source.digest = await checksum("[[Guide]]");
+    await f.apply(await f.prepare());
+    const [row] = await f.service.history();
+    const inverse = await f.service.undoReview(row.id, () => true);
+    f.put("Guide.md", "new");
+    await expect(f.service.undo(inverse)).rejects.toThrow("stale");
+    expect(f.rename).toHaveBeenCalledTimes(1);
+    expect(f.contents.get(f.target)).toBe("[[Guide]]");
+    expect(f.contents.get("First.md")).toBe("Note [[Folder/Reviewed]]!");
+  });
   it("binds exact dependency images to preview, backup, Apply and Undo", async () => {
     const f = await linked(),
       t = await f.prepare();

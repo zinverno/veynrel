@@ -133,7 +133,7 @@ export async function validateDependencies(p: Plan) {
     used.add(atomKey(d.path));
   }
 }
-function fragment(app: App, file: TFile, link: string) {
+export function fragment(app: App, file: TFile, link: string) {
   const part = parseLinktext(link).subpath;
   if (part) {
     const cache = app.metadataCache.getFileCache(file);

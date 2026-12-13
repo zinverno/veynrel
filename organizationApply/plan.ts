@@ -19,7 +19,7 @@ import { readSavedNote } from "../consolidation/savedNote";
 import { byteLength, formatOrganization, insist } from "./format";
 
 import { saved, validPath } from "./saved";
-import { planDependencies, type Dependency } from "./dependencies";
+import { fragment, planDependencies, type Dependency } from "./dependencies";
 export { saved, validPath };
 
 export interface Input {
@@ -210,6 +210,7 @@ export function linkProof(
           "links",
         );
       }
+      fragment(app, a, link.split("|")[0]);
       out.add(a.path);
       return "";
     },
