@@ -71,6 +71,16 @@ export async function run(ctx) {
   assert(result.text.includes(other));
   await delay(430);
   fs.writeFileSync('/tmp/undo.png',Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+  const dialog='document.querySelector("[data-org-apply=review]").closest(".modal-content")';
+  await ev(dialog+'.querySelector("details").open=true');
+  await wait(dialog+'.querySelectorAll("details pre").length===2');
+  const actual=await ev('Array.from('+dialog+'.querySelectorAll("details pre"),p=>p.textContent)');
+  assert.deepEqual(actual,[snapshot()[other],original[other]]);
+  result.fullPreview=true;
+  await button('tab-1');
+  const files=await ev(dialog+'.innerText');
+  assert(files.includes(other)&&files.includes(path)&&files.includes(to));
+  result.pathsChecked=true;
   await button('review');
   await button('apply');
   await wait("!!document.querySelector('[data-org-apply=close]')");
