@@ -175,7 +175,7 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
               return find(0);
             }).then(() => {
               if (!find || !active || active.signal.aborted) return;
-              const pick = document.createElement("select");
+              const pick = results.createEl("select");
               pick.setAttribute("aria-label", l("Сравнить карточку", "Compare card"));
               matches.forEach((c, i) => pick.createEl("option", { value: String(i), text: c.question }));
               pick.onchange = () => { show(find!(pick.selectedIndex)); results.prepend(pick); };
