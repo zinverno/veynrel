@@ -42,25 +42,31 @@ for e in map(json.loads,path.read_bytes().splitlines()):
         row=dict(phase=phase,**{f:e[f] for f in ('model','provider','slot','sha','reserve','inputLimit','outputLimit')})
         assert row['provider']==plan['provider']==route['provider_name'] and row['model']==plan['model']
     elif k=='stop':
-        assert stage=='observed' and phase=='glm-dev-72' and row['slot']==e['slot']==6 and e['why']=='id'
+        expected={('glm-dev-72',6):('observed','id'),('glm-stability-24',21):('headers','exit-143')}
+        assert row['slot']==e['slot'] and (stage,e['why'])==expected[phase,e['slot']]
     elif k=='reserved_unknown':
-        assert stage=='stop' and not unknown and e['sha']==row['sha'] and e['slot']==6
-        assert e['checks']==2 and D(e['charge'])==D(e['debit'])==0 and D(e['reserve'])==D(row['reserve'])==D('0.509905699875')
-        files=sorted(secure.glob('glm-dev-72-6.*.receipt'))
-        assert len(files)==2
+        assert stage=='stop' and e['sha']==row['sha'] and e['slot']==row['slot'] and e['phase']==phase
+        assert e['checks']>=2 and D(e['charge'])==D(e['debit'])==0 and D(e['reserve'])==D(row['reserve'])
+        name=f"{phase}-{row['slot']}"
+        files=sorted(secure.glob(name+'.*.receipt'))
+        assert len(files)==e['checks']
         for path0 in files:
             meta=json.loads(path0.read_bytes())
             assert meta['id']==gid and meta['model']==row['model'] and not meta['provider'] and not meta['usage'] and D(meta['total_cost'])==0
-        assert not (secure/'glm-dev-72-6.out').exists()
+        assert not (secure/(name+'.out')).exists()
         row['requestedProvider']=row.pop('provider')
-        row.update(provider=None,ms=None,billed='0',debit='0',unresolved=True,exposure=row['reserve'],checks=2)
+        row.update(provider=None,ms=None,billed='0',debit='0',unresolved=True,exposure=row['reserve'],checks=e['checks'])
         spent+=D(row['exposure'])
         rows.append(row)
         unknown.append(row['sha'])
     elif k=='continuation':
-        assert stage=='reserved_unknown' and e['phase']==phase and e['completed']==6 and e['start']==7
+        assert stage=='reserved_unknown' and e['phase']==phase and e['completed']==row['slot'] and e['start']==row['slot']+1
         assert D(e['heldNew'])==D(row['reserve'])
         metadata.append({key:e[key] for key in ('event','phase','completed','start','heldNew','reason')})
+        k='settled'
+    elif k=='window':
+        assert stage=='settled' and phase==e['phase'] and e['completed']==phases[phase]['n'] and e['start']==e['completed']+1
+        metadata.append({key:e[key] for key in ('event','phase','completed','start')})
         k='settled'
     elif k=='closed':
         assert stage=='settled' and phases[phase]['n']==plan['n'] and spent==D(e['spent'])<=D(plan['upper'])
@@ -80,6 +86,10 @@ for e in map(json.loads,path.read_bytes().splitlines()):
             assert e['provider_ok'] and e['model_ok']
             assert all(e[f]==usage[f] for f in ['cost','input','output','ms'])
             row.update({f:e[f] for f in ['cost','billed','debit','cached','ms','input','output']})
+            if e.get('recovered'):
+                assert phase=='glm-stability-72' and e['slot']==17
+                metadata.append(dict(event='recovered receipt',phase=phase,slot=17))
+            if 'reasoningTokensReported' in e:row['reasoningTokensReported']=e['reasoningTokensReported']
             bill=max(D(e[f]) for f in ('cost','billed','debit'))
             assert bill<=D(row['reserve'])
             spent+=bill

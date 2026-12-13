@@ -1,0 +1,146 @@
+[
+  {
+    "id": "eavck5pz",
+    "content": "{\"targets\":{\"left\":\"fibre\",\"right\":\"fibre\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Which fibre makes up the entire white ground\",\"Pure wool.\",\"Чем целиком выткан белый фон\",\"Чистым льном.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "ku46wn6r",
+    "content": "{\"targets\":{\"left\":\"constellation\",\"right\":\"label\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Which constellation did we sketch from the pier on our last night?\",\"Cygnus.\",\"How did the guesthouse label each breakfast table?\",\"With a painted pebble bearing a flower name.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "nfuuv2zw",
+    "content": "{\"targets\":{\"left\":\"observers\",\"right\":\"observers\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How far into the two-hour reed bed watch do we change observers?\",\"At the end of the first hour.\",\"Когда мы меняем наблюдателя за два часа дежурства у камышей?\",\"Через 60 минут после начала.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "xjqav87z",
+    "content": "{\"targets\":{\"left\":\"language\",\"right\":\"language\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"На каком языке целиком исполнена «Тропа»\",\"По-русски.\",\"Which language is used throughout\",\"English.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "b6n6g5ar",
+    "content": "{\"targets\":{\"left\":\"plants\",\"right\":\"pockets\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"What do the station gardens grow along the boundary wall?\",\"Sweet peas.\",\"How many pockets does my folding sketch stool have?\",\"Three.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "8xyux6ae",
+    "content": "{\"targets\":{\"left\":\"month\",\"right\":\"month\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"На какой месяц\",\"На май.\",\"В каком месяце\",\"В марте.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "9u65dms3",
+    "content": "{\"targets\":{\"left\":\"duration\",\"right\":\"ending\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Как долго тянется последнее созвучие «Капли» на репетиции с метрономом?\",\"Четыре доли.\",\"Как заканчиваем «Каплю» на концерте без метронома?\",\"Держим аккорд до закрывающего жеста дирижёра.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "r7upxjvq",
+    "content": "{\"targets\":{\"left\":\"decade\",\"right\":\"decade\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Which decade is stamped on the back of the oldest village hall photograph\",\"The 1920s.\",\"What decade does the stamp on the club album’s earliest village hall photo give\",\"The 1930s.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "zyjh5rwh",
+    "content": "{\"targets\":{\"left\":\"windows\",\"right\":\"windows\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"cover the low windows\",\"With woven reed mats.\",\"screen the lower windows\",\"Mats woven from reeds.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "pjg3vguz",
+    "content": "{\"targets\":{\"left\":\"direction\",\"right\":\"direction\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What direction does the vane show in the only noon photo I took of the harbour?\",\"Due west.\",\"Which way did the weather vane point at noon in my single harbour photograph?\",\"Due east.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "ngr3skkz",
+    "content": "{\"targets\":{\"left\":\"тетради\",\"right\":\"тетради\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько тетрадей я сшила для первого блокнота «Дюна»?\",\"Пять.\",\"Первый экземпляр «Дюны» я собрала из скольких тетрадей?\",\"Из четырёх.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "yqdnjuwv",
+    "content": "{\"targets\":{\"left\":\"роза ветров\",\"right\":\"роза ветров\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Где на плане бухты «Ладья» обозначена роза ветров?\",\"Внизу справа.\",\"В каком углу плана бухты «Ладья» искать розу ветров?\",\"В правом нижнем.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "nejz6ctz",
+    "content": "{\"targets\":{\"left\":\"cat\",\"right\":\"side\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Как зовут смотрительского кота\",\"Гобелен.\",\"Какой стороной класть лист\",\"Гладкой к прокладке.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "y7qzsp87",
+    "content": "{\"targets\":{\"left\":\"animal\",\"right\":\"animal\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сова.\",\"A hare.\",\"Какое единственное животное изображено на первом экземпляре чаши «Луна»?\",\"Which single animal was painted on the original Luna Bowl?\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "u4bhu5t2",
+    "content": "{\"targets\":{\"left\":\"pots\",\"right\":\"pots\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Где клуб держит запас пустых горшков на зиму?\",\"Под нижней полкой оранжереи.\",\"Where does the plant club store spare empty pots over winter?\",\"Under the lowest shelf in the greenhouse.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "3kb96rtr",
+    "content": "{\"targets\":{\"left\":\"cuttings\",\"right\":\"cuttings\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько черенков традесканции укоренилось\",\"Пять из шести.\",\"Каков результат первого опыта\",\"Укоренились все шесть.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "t2xkbkpk",
+    "content": "{\"targets\":{\"left\":\"флажки\",\"right\":\"toy train\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"Какого цвета флажки отмечают начало фестивальной дорожки?\",\"Оранжевого.\",\"When did the toy train in the shop window start running backwards?\",\"After the winter display was installed.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "3swgtwe4",
+    "content": "{\"targets\":{\"left\":\"side\",\"right\":\"side\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"С какой стороны от зрителя выходит дворник\",\"Слева.\",\"зритель впервые видит выходящего дворника\",\"На правом краю сцены.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "zjwwuyyk",
+    "content": "{\"targets\":{\"left\":\"colour\",\"right\":\"tag\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"What colour are the petals of the lilies\",\"Pale pink.\",\"How can I recognise the spare key tag\",\"It has a wooden acorn on it.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "w2zhgkr5",
+    "content": "{\"targets\":{\"left\":\"shape\",\"right\":\"silhouette\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What shape was the single cutout on the front of the lead lantern on opening night?\",\"A crescent.\",\"On the first night, what silhouette was cut out of the leading lantern’s front panel?\",\"A five-pointed star.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "w3jy3svs",
+    "content": "{\"targets\":{\"left\":\"judging start\",\"right\":\"doors opening\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"When does judging start at the autumn apple show in the barn?\",\"At half past ten in the morning.\",\"When do the barn doors open for the autumn apple show?\",\"At nine in the morning.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "7t7pgscd",
+    "content": "{\"targets\":{\"left\":\"fabric\",\"right\":\"sound\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Какая ткань пошла на чехол\",\"Синяя парусина.\",\"What sound announces\",\"Three notes on a chime.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "jhng5qw8",
+    "content": "{\"targets\":{\"left\":\"islands\",\"right\":\"islands\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько островов видно с верхней площадки маяка «Клён» в ясную погоду?\",\"Пять.\",\"Сколько островов можно различить в ясную погоду с подножия маяка «Клён»?\",\"Три.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "ca2kf3dr",
+    "content": "{\"targets\":{\"left\":\"причина\",\"right\":\"причина\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Почему серию «Переулки» снимали на рассвете?\",\"Чтобы в кадр не попадали припаркованные фургоны.\",\"Зачем для съёмки «Переулков» выходили с первыми лучами?\",\"Чтобы снять улицы без стоящих фургонов.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  }
+]

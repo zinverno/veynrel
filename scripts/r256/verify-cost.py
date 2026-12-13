@@ -32,9 +32,9 @@ for phase,config in ledger['phases'].items():
         assert D(r['reserve'])==(r['inputLimit']*p+r['outputLimit']*q)*D('1.25')
         upper+=D(r['reserve'])
         if r.get('unresolved'):
-            assert phase=='glm-dev-72' and r['slot']==6 and r['provider'] is None and r['requestedProvider']==plan['provider']
-            assert r['checks']==2 and D(r['billed'])==D(r['debit'])==0
-            assert D(r['reserve'])==D(r['exposure'])==D('0.509905699875')
+            assert r['provider'] is None and r['requestedProvider']==plan['provider']
+            assert r['checks']>=2 and D(r['billed'])==D(r['debit'])==0
+            assert D(r['reserve'])==D(r['exposure'])=={('glm-dev-72',6):D('0.509905699875'),('glm-stability-24',21):D('0.488594601495')}[phase,r['slot']]
             used+=D(r['exposure'])
             continue
         assert r['provider']==plan['provider']

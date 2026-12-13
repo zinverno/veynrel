@@ -18,8 +18,8 @@ if(mode==='export'){
  const saved=rows.map(({id,messages},i)=>{
    assert.equal(queue[i].id,id);
    assert.equal(queue[i].messages[1].content,messages[1].content);
-   if(name==='glm-dev-72'&&i===5){
-    assert(!fs.existsSync(dir+phase+'-6.out'));
+   if((name==='glm-dev-72'&&i===5)||(name==='glm-stability-24'&&i===20)){
+    assert(!fs.existsSync(dir+phase+'-'+(i+1)+'.out'));
     return {id,content:'',usable:false,finish:'error'};
    }
    const {content,usable,finish}=json(dir+phase+'-'+(i+1)+'.out');

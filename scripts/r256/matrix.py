@@ -30,7 +30,7 @@ update('R17-11','PASS','R25.3 historical C precision 28/28 and recall 28/30. The
 update('R17-20','PASS','Historical R25.3 anchor unchanged D 27/30 C 28/30. All 60 retrieved. R25.2 C 25/30 below target on stability replay. No new blind claim.','baseline.json')
 update('R17-21','PASS','Single previewed pair, simulated RouterAI restart and uncertain outcome. No new provider enabled.','native/r25c-cloud.json')
 ledger=read('ledger')
-update('R20-03 R20-04 R20-09','PASS',f"{ledger['verified']} verified, 1 held. Pilot counted once for GLM. Old replies and new executions distinguished.",'ledger.json')
+update('R20-03 R20-04 R20-09','PASS',f"{ledger['verified']} verified, {ledger['unresolvedNew']} held. Pilot counted once for GLM. Old replies and new executions distinguished.",'ledger.json')
 update('R20-08','PASS',f"Old holds protected, no paid retries. {ledger['newExposure']} within 75. Cumulative {ledger['aggregate']} within 250.",'ledger.json')
 perf=read('delivery-performance')
 assert len(perf['gate'])==24 and perf['maxMedianRatio']==1.2 and perf['assignments']==read('../r255/design')['cold']['cases']
