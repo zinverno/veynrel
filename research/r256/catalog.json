@@ -1,0 +1,85 @@
+{
+  "z-ai/glm-5.4": [
+    {
+      "provider_name": "PrimeIntellect",
+      "tag": "primeintellect",
+      "country": "us",
+      "countries": [
+        "us"
+      ],
+      "context_length": 1048576,
+      "max_completion_tokens": 943718,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "response_format",
+        "structured_outputs",
+        "tools",
+        "tool_choice",
+        "logprobs",
+        "top_logprobs",
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "top_k",
+        "min_p",
+        "stop",
+        "seed",
+        "frequency_penalty",
+        "presence_penalty",
+        "repetition_penalty",
+        "logit_bias",
+        "reasoning_effort"
+      ],
+      "status": 0,
+      "pricing": {
+        "prompt": "0.000129158172",
+        "completion": "0.00043052724",
+        "input_cache_read": "0.0000236789982"
+      },
+      "pricing_units": {
+        "prompt": "token",
+        "completion": "token",
+        "input_cache_read": "token"
+      },
+      "variable_pricings": []
+    }
+  ],
+  "moonshotai/kimi-k2.6": [
+    {
+      "provider_name": "DigitalOcean",
+      "tag": "digitalocean",
+      "country": "us",
+      "countries": [
+        "us"
+      ],
+      "context_length": 262144,
+      "max_completion_tokens": 262144,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "structured_outputs",
+        "response_format",
+        "tool_choice",
+        "tools",
+        "logprobs",
+        "top_logprobs"
+      ],
+      "status": 0,
+      "pricing": {
+        "prompt": "0.0000613501317",
+        "completion": "0.000258316344",
+        "input_cache_read": "0.00001227002634"
+      },
+      "pricing_units": {
+        "prompt": "token",
+        "completion": "token",
+        "input_cache_read": "token"
+      },
+      "variable_pricings": []
+    }
+  ]
+}
