@@ -50,7 +50,7 @@ def score():
             n=sum(safe.values())
             scores.append(safe);strict.append(physical)
             group[arm]=dict(decisions=answered,precision=correct/answered if answered else None,correct=correct,coverage=correct/16,withheldOnAmbiguous=abstain,
-                technical=sum(r.get('status')=='invalid' for r in rows),moved=len(assigned),safe=n,physicalSafe=sum(physical.values()),
+                technical=sum(r.get('status')=='invalid' or r.get('state')=='error' for r in rows),moved=len(assigned),safe=n,physicalSafe=sum(physical.values()),
                 byteEqual=sum(r['byteEqual'] for r in assigned),resolved=sum(r['resolved'] for r in assigned),
                 exactUndo=sum(r['exactRestore'] for r in assigned),references=sum(r['references'] for r in assigned),
                 wrong=sum(r['references']!=refs or not r['physical'] for r in assigned),

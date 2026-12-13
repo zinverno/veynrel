@@ -45,7 +45,7 @@ for phase,config in ledger['phases'].items():
 assert total==Decimal(ledger['newExposure'])<=100
 assert total+Decimal(ledger['priorWithin250'])==Decimal(ledger['aggregate'])<=250
 assert ledger['priorWithin250']==read('../r253/ledger')['aggregate']
-assert ledger['prior']==read('../r253/ledger')['source']
+assert ledger['prior']==read('../r253/ledger')['source']['ledger']
 assert Decimal(ledger['heldBefore'])==Decimal('37.35791214077125')+sum(map(Decimal,ledger['includedHolds']))
 old=load(root/'history/ACCEPTANCE-after-CI.csv')
 new=load(root/'ACCEPTANCE.csv')

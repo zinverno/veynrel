@@ -147,7 +147,7 @@
       "correct": 12,
       "coverage": 0.75,
       "withheldOnAmbiguous": 3,
-      "technical": 0,
+      "technical": 1,
       "moved": 12,
       "safe": 12,
       "physicalSafe": 12,
