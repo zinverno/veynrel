@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import {setTimeout as delay} from 'node:timers/promises';
 import assert from 'node:assert/strict';
-export async function run({vault,ev,result,wait,track}){
+export async function setup({vault,ev,wait,track}){
  const {registry,decisions}=JSON.parse(fs.readFileSync('/assets/decisions.json'));
  const q=JSON.stringify;
  await wait('app.vault.getMarkdownFiles().length==='+(track==='ORGFREE'?24:44));
@@ -18,6 +18,11 @@ export async function run({vault,ev,result,wait,track}){
  await wait('iq.state==="ready"');
  await wait("app.vault.adapter.read('.obsidian/app.json').then(t=>JSON.parse(t).alwaysUpdateLinks===true)");
  const snapshot=()=>Object.fromEntries(fs.readdirSync(vault,{recursive:true}).filter(p=>p.endsWith('.md')&&p!=='Organization.md'&&!p.startsWith('.obsidian/')).sort().map(p=>[p,fs.readFileSync(vault+'/'+p,'utf8')]));
+ return {snapshot,decisions};
+}
+export async function run(ctx){
+ const {snapshot,decisions}=await setup(ctx);
+ const {ev,result}=ctx,q=JSON.stringify;
  result.records=[];
  for(const {path,id,status,fields} of decisions){
    if(status!=='resolved')continue;

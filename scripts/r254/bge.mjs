@@ -15,7 +15,7 @@ export async function run({vault,ev,result,wait,click}){
   await ev('window.idx=sc.indexVault();void 0');
   await wait('!!document.querySelector(".modal-button-container button.mod-cta")');
   result.confirmation=await ev('document.querySelector(".modal").innerText');
-  assert(result.confirmation.includes('192'));
+  assert(result.confirmation.includes('Markdown files: 192'));
   await click('document.querySelector(".modal-button-container button.mod-cta")');
   await ev('idx.then(()=>true)');
   result.index=await ev('sc.getCachedIndexState()');

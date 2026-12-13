@@ -1,0 +1,317 @@
+{
+  "G0": {
+    "ratings": [
+      {
+        "sources": 12,
+        "sufficient": 9,
+        "useful": 8,
+        "insufficient": 3,
+        "abstain": 3,
+        "units": 27,
+        "covered": 21,
+        "cards": 24,
+        "usable": 21,
+        "accurate": 24,
+        "atomic": 24,
+        "clear": 21,
+        "conditions": 24,
+        "duplicate": 0
+      },
+      {
+        "sources": 12,
+        "sufficient": 9,
+        "useful": 8,
+        "insufficient": 3,
+        "abstain": 3,
+        "units": 27,
+        "covered": 22,
+        "cards": 24,
+        "usable": 22,
+        "accurate": 24,
+        "atomic": 23,
+        "clear": 23,
+        "conditions": 24,
+        "duplicate": 0
+      }
+    ],
+    "disagreements": {
+      "usable": 3,
+      "accurate": 0,
+      "atomic": 1,
+      "clear": 2,
+      "conditions": 0,
+      "duplicate": 0,
+      "units": 0
+    }
+  },
+  "G1": {
+    "ratings": [
+      {
+        "sources": 12,
+        "sufficient": 9,
+        "useful": 9,
+        "insufficient": 3,
+        "abstain": 3,
+        "units": 27,
+        "cards": 27,
+        "usable": 23,
+        "accurate": 27,
+        "atomic": 27,
+        "clear": 23,
+        "conditions": 26,
+        "duplicate": 0,
+        "covered": 23
+      },
+      {
+        "sources": 12,
+        "sufficient": 9,
+        "useful": 9,
+        "insufficient": 3,
+        "abstain": 3,
+        "units": 27,
+        "cards": 27,
+        "usable": 23,
+        "accurate": 27,
+        "atomic": 26,
+        "clear": 23,
+        "conditions": 27,
+        "duplicate": 0,
+        "covered": 23
+      }
+    ],
+    "disagreements": {
+      "usable": 0,
+      "accurate": 0,
+      "atomic": 1,
+      "clear": 0,
+      "conditions": 1,
+      "duplicate": 0,
+      "units": 0
+    }
+  },
+  "G2": {
+    "ratings": [
+      {
+        "sources": 12,
+        "sufficient": 9,
+        "useful": 9,
+        "insufficient": 3,
+        "abstain": 3,
+        "units": 27,
+        "cards": 27,
+        "usable": 23,
+        "accurate": 27,
+        "atomic": 27,
+        "clear": 23,
+        "conditions": 27,
+        "duplicate": 0,
+        "covered": 23
+      },
+      {
+        "sources": 12,
+        "sufficient": 9,
+        "useful": 9,
+        "insufficient": 3,
+        "abstain": 3,
+        "units": 27,
+        "cards": 27,
+        "usable": 25,
+        "accurate": 27,
+        "atomic": 27,
+        "clear": 25,
+        "conditions": 27,
+        "duplicate": 0,
+        "covered": 25
+      }
+    ],
+    "disagreements": {
+      "usable": 2,
+      "accurate": 0,
+      "atomic": 0,
+      "clear": 2,
+      "conditions": 0,
+      "duplicate": 0,
+      "units": 0
+    }
+  },
+  "G3": {
+    "ratings": [
+      {
+        "sources": 12,
+        "sufficient": 9,
+        "useful": 8,
+        "insufficient": 3,
+        "abstain": 3,
+        "units": 27,
+        "covered": 23,
+        "cards": 24,
+        "usable": 23,
+        "accurate": 24,
+        "atomic": 24,
+        "clear": 23,
+        "conditions": 24,
+        "duplicate": 0
+      },
+      {
+        "sources": 12,
+        "sufficient": 9,
+        "useful": 8,
+        "insufficient": 3,
+        "abstain": 3,
+        "units": 27,
+        "covered": 22,
+        "cards": 24,
+        "usable": 22,
+        "accurate": 24,
+        "atomic": 23,
+        "clear": 23,
+        "conditions": 24,
+        "duplicate": 0
+      }
+    ],
+    "disagreements": {
+      "usable": 1,
+      "accurate": 0,
+      "atomic": 1,
+      "clear": 0,
+      "conditions": 0,
+      "duplicate": 0,
+      "units": 0
+    }
+  },
+  "ai-flashcard-generator": {
+    "ratings": [
+      {
+        "sources": 12,
+        "sufficient": 9,
+        "useful": 8,
+        "insufficient": 3,
+        "abstain": 3,
+        "units": 27,
+        "cards": 27,
+        "usable": 21,
+        "accurate": 27,
+        "atomic": 27,
+        "clear": 21,
+        "conditions": 26,
+        "duplicate": 0,
+        "covered": 20
+      },
+      {
+        "sources": 12,
+        "sufficient": 9,
+        "useful": 8,
+        "insufficient": 3,
+        "abstain": 3,
+        "units": 27,
+        "cards": 27,
+        "usable": 21,
+        "accurate": 27,
+        "atomic": 27,
+        "clear": 21,
+        "conditions": 27,
+        "duplicate": 0,
+        "covered": 21
+      }
+    ],
+    "disagreements": {
+      "usable": 0,
+      "accurate": 0,
+      "atomic": 0,
+      "clear": 0,
+      "conditions": 1,
+      "duplicate": 0,
+      "units": 1
+    }
+  },
+  "decks": {
+    "ratings": [
+      {
+        "sources": 12,
+        "sufficient": 9,
+        "useful": 8,
+        "insufficient": 3,
+        "abstain": 0,
+        "units": 27,
+        "cards": 35,
+        "usable": 22,
+        "accurate": 34,
+        "atomic": 30,
+        "clear": 27,
+        "conditions": 33,
+        "duplicate": 1,
+        "covered": 19
+      },
+      {
+        "sources": 12,
+        "sufficient": 9,
+        "useful": 8,
+        "insufficient": 3,
+        "abstain": 0,
+        "units": 27,
+        "cards": 35,
+        "usable": 20,
+        "accurate": 34,
+        "atomic": 30,
+        "clear": 27,
+        "conditions": 34,
+        "duplicate": 2,
+        "covered": 19
+      }
+    ],
+    "disagreements": {
+      "usable": 2,
+      "accurate": 0,
+      "atomic": 2,
+      "clear": 0,
+      "conditions": 1,
+      "duplicate": 1,
+      "units": 1
+    }
+  },
+  "true-recall": {
+    "ratings": [
+      {
+        "sources": 12,
+        "sufficient": 9,
+        "useful": 8,
+        "insufficient": 3,
+        "abstain": 0,
+        "units": 27,
+        "cards": 35,
+        "usable": 21,
+        "accurate": 34,
+        "atomic": 35,
+        "clear": 21,
+        "conditions": 34,
+        "duplicate": 0,
+        "covered": 16
+      },
+      {
+        "sources": 12,
+        "sufficient": 9,
+        "useful": 8,
+        "insufficient": 3,
+        "abstain": 0,
+        "units": 27,
+        "cards": 35,
+        "usable": 21,
+        "accurate": 34,
+        "atomic": 35,
+        "clear": 21,
+        "conditions": 35,
+        "duplicate": 0,
+        "covered": 16
+      }
+    ],
+    "disagreements": {
+      "usable": 0,
+      "accurate": 0,
+      "atomic": 0,
+      "clear": 0,
+      "conditions": 1,
+      "duplicate": 0,
+      "units": 3
+    }
+  }
+}

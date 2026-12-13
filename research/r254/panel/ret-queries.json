@@ -1,0 +1,578 @@
+[
+  {
+    "id": "e585ee16a2223f73c17d9f49",
+    "query": "Where should I put the signed street plan after checking it, and how should it be protected?"
+  },
+  {
+    "id": "08d1a159d3a36e1ded8af7aa",
+    "query": "Что значит gatefold и как в packaging различить printed inner и insert с текстами песен?"
+  },
+  {
+    "id": "f982d37b7f2d1819c5d3866d",
+    "query": "Чем различаются билеты на утренние и вечерние показы теневого театра и как поменять сеанс?"
+  },
+  {
+    "id": "ed1cd395efa33f4c7b4088c2",
+    "query": "Что вносить в календарь и таблицу теней в облачный день и куда девать предположения ребят?"
+  },
+  {
+    "id": "4fb428bce3d5c661b11c1116",
+    "query": "Где и с какого дня можно забрать читательский билет, оставленный в машине библиотеки?"
+  },
+  {
+    "id": "9719f176e7dbe47ec8b1e966",
+    "query": "What do we do with books left under the canopy after the bell, and where does the cart go at closing?"
+  },
+  {
+    "id": "f0aacd6b04cc467d37f67582",
+    "query": "How do we wrap and stow the chimney from the portable train layout?"
+  },
+  {
+    "id": "05150ff6678d7013772878b2",
+    "query": "Как выбрать label для карандашного рисунка с печатной рамкой и что делать при неясном mixed media в центре?"
+  },
+  {
+    "id": "ffac8cc4266e8a2e0b9e6afe",
+    "query": "How does the public festival screen catch up if it sleeps through a poster update, and what gets fetched?"
+  },
+  {
+    "id": "254866af313e4f203765037b",
+    "query": "Какую подкладку поставить на плащ для быстрого выхода на бал и где её закрепить?"
+  },
+  {
+    "id": "f4e1e7442d335504df6136e2",
+    "query": "Какую серию звёздных кадров выбрали для склейки, что закрыло источники света и чем мешало смешивание?"
+  },
+  {
+    "id": "d2fb55a5888746171f31fb2c",
+    "query": "How are one and two lanterns scored at the end of the boat game, and what breaks a tie?"
+  },
+  {
+    "id": "7484f568465b0a2cdc7e6492",
+    "query": "Где на панно ручья должна быть самая маленькая лодка и как её подвесить?"
+  },
+  {
+    "id": "e8290c2b15185c67853e726a",
+    "query": "Где взять подстилку для собаки, какую можно в номер и какую оставляют на веранде?"
+  },
+  {
+    "id": "1aa45e224c6dcfe3864038b4",
+    "query": "Как команде получить backup drawing закрытой мозаики и чем отличается special receipt от обычного?"
+  },
+  {
+    "id": "7655635baa96b261c02bf3df",
+    "query": "Какой audio codec и bitrate выбрали для скачиваемого выпуска подкаста о ремёслах?"
+  },
+  {
+    "id": "ac72072795141241a23fc9c0",
+    "query": "Как исключили leakage между train и validation у сканов, что сверх seed сохранили и почему одного seed мало?"
+  },
+  {
+    "id": "93c4e5478691794e66594395",
+    "query": "How is a question shown if lecture captioning fails and how do we hide the patterned tabletop?"
+  },
+  {
+    "id": "a9ebb84d6fb64ceadf5db2cd",
+    "query": "How can I identify the oldest coiled shell cast versus its successors, and why ignore the green backing?"
+  },
+  {
+    "id": "34eb2346fb691c8b4bb615ab",
+    "query": "Как включить режим offline sync для волонтёрских анкет и что делать при конфликте двух правок?"
+  },
+  {
+    "id": "5eeb3f02b5053f9491b1dc03",
+    "query": "Где на книжной ярмарке найти тихую зону и чем и до какого момента можно занять там стул?"
+  },
+  {
+    "id": "cdf5d9a058491ca242274722",
+    "query": "Как в stop motion убрали скольжение клубка, какой шаг связан с поворотом и чем измеряли его в close-up?"
+  },
+  {
+    "id": "f4d298c155bac4ef57aaad9c",
+    "query": "Как правка до Finish влияет на score в typing challenge и в каком порядке сортируется leaderboard при ничьей?"
+  },
+  {
+    "id": "937d45581d57ef8780b95b6e",
+    "query": "What does the red sticker in the choir score mean and where do the old sheets go?"
+  },
+  {
+    "id": "99f3aef899585a20c186cdcb",
+    "query": "Как у нас определяют массовое цветение спиреи и какую из дат ставят в сводку?"
+  },
+  {
+    "id": "3b8332419e8f9dd8b028c5ee",
+    "query": "Почему не сходится длительность по печатному CSV и отчёту welcome desk и какой sheet запросить для сверки?"
+  },
+  {
+    "id": "5437cd62146bf24195986caf",
+    "query": "Как положить выкройку дна сумки и по каким краям добавить припуски какого размера?"
+  },
+  {
+    "id": "88fc59e8ada7a84596aa1c3b",
+    "query": "Как справились с загибом нижнего края тканого ночного неба и оставили ли блеск в звёздах?"
+  },
+  {
+    "id": "ac36c113c0f20f3481b63985",
+    "query": "Когда и куда идти оспаривать оценку на математическом семинаре и что принести?"
+  },
+  {
+    "id": "e81df8aed6bc83e7b552769b",
+    "query": "How do we verify a reported jigsaw gap and mark the box and lending sleeve if a piece is actually gone?"
+  },
+  {
+    "id": "06a3ed8732bae8ae5973e0bf",
+    "query": "How do we tune the dulcimer for the chapel concert and which note does the accompanist give first?"
+  },
+  {
+    "id": "f0f96ffaa33e51632d59886e",
+    "query": "Когда и с какой стороны можно сдать книгу на остановке библиомобиля у площади?"
+  },
+  {
+    "id": "ca28f5db69318da4b1d6dac1",
+    "query": "Как увидеть в replay пропущенную отметку буя и что изменится, если судья вручную внесёт результат в score overlay?"
+  },
+  {
+    "id": "ba9d147b349d0e52c4758ea0",
+    "query": "Кому и где передать плащ сразу после поклона?"
+  },
+  {
+    "id": "3d27c23c3f4de5f5119e558a",
+    "query": "Какое время сохранить на больших часах в холле между дублями портретной съёмки?"
+  },
+  {
+    "id": "9f5d2e786a72d9bb6cb35407",
+    "query": "Which way round should the little railway face under the stage, and why?"
+  },
+  {
+    "id": "8f7faac9abafdb0b18e55a3f",
+    "query": "Кого писать в RSS author и куда вносить guest credits у выпуска с двумя ведущими?"
+  },
+  {
+    "id": "cb24614f176ad7fc14af8717",
+    "query": "Как расставить кадры в split screen парома, по какому звуку синхронизировать и как выправить horizon?"
+  },
+  {
+    "id": "1c683f1e5aa384ac5ad43b50",
+    "query": "Как узнают возраст по кольцам на спилах из коллекции школьного сада и какие образцы дают младшим классам?"
+  },
+  {
+    "id": "0e4b779321c56a39f5261a0d",
+    "query": "Что происходит с timestamp заявки на pottery class после resume и как выбирается следующий из waitlist?"
+  },
+  {
+    "id": "8ba189336f1001c1eaa1e188",
+    "query": "Как не задвоить уток при перелёте между участками зимнего учёта и что записать обеим группам?"
+  },
+  {
+    "id": "ff34292a77892b50e6ee8909",
+    "query": "How long does the spool town clock hand freeze, what triggers its restart, and should the tower sway?"
+  },
+  {
+    "id": "0354b698996f6a93bb1cdd22",
+    "query": "Какой build DuckDB установлен на выездных ноутбуках и нужен ли отдельный extension для чтения геоданных?"
+  },
+  {
+    "id": "b437ca99f9f7b4d571e0c2f9",
+    "query": "Where should the glaze comparison be displayed, on what fabric, and why avoid the alcove?"
+  },
+  {
+    "id": "b953c995bdf57c14b8db28a0",
+    "query": "If I miss the island ferry with a bicycle, which booking carries over and where can I replace the other one?"
+  },
+  {
+    "id": "ec56d539a831d0cda95639f0",
+    "query": "Как настроена очередь вопросов на дистанционном финале математического турнира и куда загружать видео решения?"
+  },
+  {
+    "id": "7786ff54ab2c8c2817a7fd4e",
+    "query": "Как восстановить сохранённую партию из PGN и посмотреть анализ ходов в интерфейсе шахматной лиги?"
+  },
+  {
+    "id": "02fc40c705c92fac05bfdaa6",
+    "query": "Как разложить Parquet для выездного DuckDB demo, включая границу суток и sort order внутри файла?"
+  },
+  {
+    "id": "64b257d53551ccfeaf88fdef",
+    "query": "В каком порядке делать polygon difference для осушки устья и где проверить, что сканы не сдвинулись?"
+  },
+  {
+    "id": "2b2fb0c9ca99e3875e95b602",
+    "query": "Где в финальном титре фильма о пароме разместить название реки и оставить ли кавычки?"
+  },
+  {
+    "id": "ee24c622dcfc4aadc6bd3aa5",
+    "query": "Куда поставили на каникулы школьные растения, а куда горшки частных владельцев?"
+  },
+  {
+    "id": "b8585977bca2b36c4dd10589",
+    "query": "For another run of the food market map, which edge leads into the press and in what order should I print the colours?"
+  },
+  {
+    "id": "7b57075cc9d53e8d489cd7b2",
+    "query": "Сколько можно получить за задачу о жуке, если маршрут с повтором, но минимальность доказана, и как распределены баллы?"
+  },
+  {
+    "id": "bdbebd236a3f7660c98e0030",
+    "query": "Where exactly should dome captions sit relative to the door, and why did we move them?"
+  },
+  {
+    "id": "540caa47a929c8d59390038f",
+    "query": "Как показывать длинные имена в film credits на экране и как избежать разрыва записи в print?"
+  },
+  {
+    "id": "b4cc7492c3bab6a21f91e559",
+    "query": "What should I sort stray puzzle pieces by, and which ones have a special jar and why?"
+  },
+  {
+    "id": "0612d22bf999653a7586b05f",
+    "query": "Чем можно поступиться в рифмовке перевода про мельницу ради звука колеса?"
+  },
+  {
+    "id": "ecd86ef850942a8e7f48ee63",
+    "query": "Можно ли подтвердить наблюдение за спиреями после дня без обхода и как тогда продолжать серию?"
+  },
+  {
+    "id": "44f2a45396709ad353c5af45",
+    "query": "How do we rank tied chess league players all the way to an unresolved tie?"
+  },
+  {
+    "id": "fc00e97ba265c28b3b0f4594",
+    "query": "Which clay and glaze combination produced the green bowls, and where were they in the kiln?"
+  },
+  {
+    "id": "71a849a11a0a0d131a498538",
+    "query": "Как на раздаточной карте выделили маленький островок и повлияла ли правка на площадь?"
+  },
+  {
+    "id": "abd4f3fffc112d042afbfa93",
+    "query": "What should keyboard focus look like on a whole mixer channel as opposed to the balance control?"
+  },
+  {
+    "id": "f8e596d017c6768a1bd6bf12",
+    "query": "Если укоротили intro подкаста, от какой точки считать chapter timestamps и как обновить оставшиеся метки?"
+  },
+  {
+    "id": "cac5be200ba79a5d924b08db",
+    "query": "Где на посуде спрятан код улуна и в какой момент ведущая раскрывает сорта?"
+  },
+  {
+    "id": "15bb1c7872f55bc2afa23d99",
+    "query": "Which paper grain direction and stitch pattern did the artist choose for binding the sketchbooks?"
+  },
+  {
+    "id": "f4fb710e547570ac7e0309c6",
+    "query": "What Cyrillic detail disappeared on the grey timetable proof and what part still uses condensed type?"
+  },
+  {
+    "id": "2cfbed5051011b99c5b34f0a",
+    "query": "Что делать с белыми кружками на схеме арки, для чего места и кто их займёт?"
+  },
+  {
+    "id": "2e1ece619f9a192a99d4c6a0",
+    "query": "Какой breakpoint у титров, где окажется роль и почему тут container query вместо viewport?"
+  },
+  {
+    "id": "eb7033761b90553ea34ab2d8",
+    "query": "Почему в JSON новое время фестивального сеанса, а bitmap старый, и что поменяли в cache key превью?"
+  },
+  {
+    "id": "afe5b1201930624a295e4a50",
+    "query": "Как получить итог по чайкам из нескольких серий взлёта и какую отметку сохранить вместе с числом?"
+  },
+  {
+    "id": "245395a67aa6bfb617d38fc5",
+    "query": "Чем начинают дождь на чтении, на какой реплике усиливают и когда вступает жесть?"
+  },
+  {
+    "id": "164232aec6529e622e8aa88a",
+    "query": "Как на репетиции скрыли руки шумовиков и сделали капли слышными у дальнего прохода?"
+  },
+  {
+    "id": "24da6114a354088bd2e29b84",
+    "query": "Когда и чем подписать бумажную лодочку, в каком месте и почему избегают маркера?"
+  },
+  {
+    "id": "015ca7f08977e2853272bf49",
+    "query": "Как различаются blank end и нулевая длительность при расчёте median wait и счётчика живой очереди?"
+  },
+  {
+    "id": "07225ae37973aaf004ffc62a",
+    "query": "What route did the coastal mail coach take before the railway opened, and which inns changed the horses?"
+  },
+  {
+    "id": "28fee2ab9b5a7a11ec93b2b6",
+    "query": "Which spoon marks the less sweet pear sample, and what makes that one sharper?"
+  },
+  {
+    "id": "0a8782830fba81f2f94b7b9b",
+    "query": "Во что упакован съёмный ящик стола из кукольного ателье и где его искать?"
+  },
+  {
+    "id": "d88729e951d956d67800d0ec",
+    "query": "Как отделили крыло мозаичной птицы от листьев и почему выбрали именно такую поверхность?"
+  },
+  {
+    "id": "685af7ae19a5275212301101",
+    "query": "Как в CSL оформить первую ссылку на анонимную брошюру без года и где оставить город печати?"
+  },
+  {
+    "id": "d70da16e6d8f636b2c57c244",
+    "query": "Which rink session includes quad hire and when does that start?"
+  },
+  {
+    "id": "18dffc44a991e7e45e325267",
+    "query": "Почему на велостенде replay ghost расходился с оригиналом при открытии карты и как теперь вычисляется distance между samples?"
+  },
+  {
+    "id": "2ef59e09c2239cd4ec2bffa2",
+    "query": "Как различить mute и clipping в dark theme микшера, что останется от mute в high contrast?"
+  },
+  {
+    "id": "56efc9886334122092101bf6",
+    "query": "Как повернуть машинку за стеклом кукольной витрины, какой зазор оставить до зеркала и ради чего?"
+  },
+  {
+    "id": "0bf0ab45e2c24e7d80dcb512",
+    "query": "Какой рисунок взяли для оборота клубной открытки с созвездиями и как готовили его к линогравюре?"
+  },
+  {
+    "id": "2307be034825932cb7da3fc0",
+    "query": "Как разложить письма для крупного плана у портье и кто потом их забирает?"
+  },
+  {
+    "id": "fdb31c6ed6b037fbebef6640",
+    "query": "Как держать конверт с мельницей, чтобы правильно прочесть водяной знак, и что приняли за ветку?"
+  },
+  {
+    "id": "d3ef781060273978af4c8936",
+    "query": "Какой width и какую OpenType-фичу взяли для выравнивания цифр отправления в автобусном расписании?"
+  },
+  {
+    "id": "4f4e3621147aa4cc96a91d88",
+    "query": "Что указать на бирке зимующего растения и как проверить владельца при возврате?"
+  },
+  {
+    "id": "6d6f8faeb4117fee18a58bb6",
+    "query": "How are the replica lens segments arranged for transport, and what must we record before taking them apart?"
+  },
+  {
+    "id": "03cd6460254007de41e78099",
+    "query": "What do I reserve for a tandem with one rider and what paperwork does the ferry clerk need?"
+  },
+  {
+    "id": "96b564f3d5f1e6970e7b8743",
+    "query": "Can two people on a shared pottery request take a single cancellation one at a time, and which eligible request gets it instead?"
+  },
+  {
+    "id": "ea8b9851334a1a2905c8001e",
+    "query": "С какого символа начать в фойе, куда свернуть у фонтана к макетам и что на другой ветке?"
+  },
+  {
+    "id": "6c0550242b428fd4b944bca8",
+    "query": "В какой момент гасить последнюю строку captions на meteor sequence и когда вернуть текст?"
+  },
+  {
+    "id": "341d17b5bb800eb652c0c0a6",
+    "query": "How should I grade a vinyl record and jacket, and where should a bent lyric sheet be mentioned?"
+  },
+  {
+    "id": "dae332388586bd3b86b41a40",
+    "query": "Что значит разный регистр w и W в названиях field recordings с болота?"
+  },
+  {
+    "id": "197baac78868ad57d9d681e4",
+    "query": "Какой звук заменил пластинку у дуба, кто его делает, по какому сигналу и что при повторе?"
+  },
+  {
+    "id": "7eaa25da26428e7d633a6b9f",
+    "query": "Какой preset шумоподавления применяли к голосу диктора купольного шоу и как меняли gain между сценами?"
+  },
+  {
+    "id": "4b2c47befb90b3aa1abe4e02",
+    "query": "Сколько цветов можно взять для трамвайного эскиза с белой подложкой, на чём и до какого момента сдавать?"
+  },
+  {
+    "id": "d466d5c4481ea6826a6b405f",
+    "query": "What survives in a repeat pamphlet footnote?"
+  },
+  {
+    "id": "7d8e7ebe6900933351a54fc0",
+    "query": "Как убрали ложную I при OCR голубых билетов, когда применять crop относительно rotation и затронуло ли это оранжевые?"
+  },
+  {
+    "id": "88846303868a4e8583606f06",
+    "query": "Когда и где проходит обмен балетными туфлями и как подготовить пару?"
+  },
+  {
+    "id": "c439c0bf67abf231b26fb456",
+    "query": "В какой момент отправлять route code на manual review, что сохранить и чем заполнить поле до проверки?"
+  },
+  {
+    "id": "221d0cac5bf99074b4a2f6d3",
+    "query": "Что теперь активирует lap counter в replay регаты, какое пересечение засчитывается и остаётся ли обратный ход на track?"
+  },
+  {
+    "id": "f74677311927344a41ed43a3",
+    "query": "Какая начинка у праздничных пирогов с рыночной площади и в какой последовательности укладывают слои?"
+  },
+  {
+    "id": "fce8d156b54ce804ed44649f",
+    "query": "Как проверить перекос кармана и на сколько сдвигать закрепку, если его тянет вправо?"
+  },
+  {
+    "id": "3a288f3b9c48defaf202ffac",
+    "query": "Where did the pears for the amber spread come from, and how did it get that colour?"
+  },
+  {
+    "id": "6d200910293adb68112a0232",
+    "query": "Which sand is in each sound drum and how far should visitors turn them?"
+  },
+  {
+    "id": "4f3c1b15f9b8725eebe61b3b",
+    "query": "Почему на заёмных arm64 ноутбуках из offline store не ставился модуль работы с изображениями и как помогли?"
+  },
+  {
+    "id": "a37756353241696487bde79b",
+    "query": "Что оцениваем в каждом из двух кругов чайной пробы?"
+  },
+  {
+    "id": "b278db1b4696f118901bee86",
+    "query": "How much of the swallow kite tail should stay loose and what supports the rest in the case?"
+  },
+  {
+    "id": "3463f42d03838063a511d4fd",
+    "query": "Где взять песок для микроскопа и как различить на банках пляжный и речной?"
+  },
+  {
+    "id": "867d6bb119129517031e9106",
+    "query": "По какой детали узнают выбранный для показа вариант про почтальона и когда и откуда читать пропущенную реплику?"
+  },
+  {
+    "id": "6127f17649940204c45be66a",
+    "query": "Кто убирает невостребованные туфли в день обмена, когда и куда?"
+  },
+  {
+    "id": "1743e87b0b073d6e21b996b3",
+    "query": "Куда убирают наполнитель первой баночки в конце дня и как помечают тару?"
+  },
+  {
+    "id": "27d971b830da2cdbf8266282",
+    "query": "On the room attendance plot, how do I tell a silent sensor that sent zero from one that sent nothing?"
+  },
+  {
+    "id": "53b6c611291419947efd8036",
+    "query": "How are the spare yarns dyed for the weaving class, and what fixes the colour?"
+  },
+  {
+    "id": "caa1001ee06e377263f503b9",
+    "query": "Как вернули видимость прожилок на панно с ивой и почему отказались поворачивать плитки?"
+  },
+  {
+    "id": "37cc9844499a6d2fe75ae392",
+    "query": "After consecutive games as Black, where and by when can I ask to switch colours in the rapid league?"
+  },
+  {
+    "id": "f37d7e13c320677d7be85363",
+    "query": "Как в ride export отличить паузу смотрителя от остановившегося игрока и что в обоих случаях с game clock?"
+  },
+  {
+    "id": "b744fac350b3db2b89c14e35",
+    "query": "Why might the postal album register and the image caption disagree on dates, and what if only the envelope survives?"
+  },
+  {
+    "id": "80d602009855b8aa4f6e2f52",
+    "query": "Why did adults lose sight of the lighthouse stripe in the new room, and what was adjusted to restore it?"
+  },
+  {
+    "id": "ca6185b65d7d3842739a0fb7",
+    "query": "Как ведущему озвучивать вопросы из зала для live captions, откуда идёт звук и зачем пауза?"
+  },
+  {
+    "id": "cbcffb363e39f332e4d11fbc",
+    "query": "Как получить миску для питомца в пансионе и что сделать с ней и жетоном перед выездом?"
+  },
+  {
+    "id": "310b9c04842867dbd0543936",
+    "query": "How many cans can a family draw from the allotment rain barrel on a dry morning and how are they counted?"
+  },
+  {
+    "id": "e81d6a69e3117bf2a5b25916",
+    "query": "Что считать в progress bar при IME composition, когда стартует таймер после Ready и где доступен paste?"
+  },
+  {
+    "id": "cadfe4caeb4967e6c63dbe9d",
+    "query": "Как на рельефном плане отмечен путь от гардероба к макетам и что значат полоски поперёк него?"
+  },
+  {
+    "id": "6edc74f2b11379c08bffd121",
+    "query": "Where should teams start the arcade hunt, which way should they face, and what counts in the first mosaic?"
+  },
+  {
+    "id": "e89521bc0321be3326c054bb",
+    "query": "Как по угольным меткам и снимкам восстановить порядок плиток с ивой и зачем в конце линейка?"
+  },
+  {
+    "id": "bfcbc9053f9b783260b7991e",
+    "query": "На какое время в call sheet назначен сбор альтов в часовне и с чего они начинают?"
+  },
+  {
+    "id": "6696401b4be33183ba6003de",
+    "query": "For another heat, how do we line up the boats, who gets the wake token and when do we remove coins?"
+  },
+  {
+    "id": "2d0f4ebf1d0bdb3df7eb04ed",
+    "query": "Where do spare water tokens and their container belong when we shut the garden?"
+  },
+  {
+    "id": "cafd6bfc0f6d5ae3bfe869d2",
+    "query": "Что подготовить до выезда и какой командой поставить пакеты через pnpm без сети и без изменения lockfile?"
+  },
+  {
+    "id": "da4cbef4771b725221ac8dac",
+    "query": "What do I need to get into the rink record swap and how do I register as a seller?"
+  },
+  {
+    "id": "f9d3cad93b6b33ac46421e53",
+    "query": "Where should the bird caption go and which light gives a single unbroken wing shadow?"
+  },
+  {
+    "id": "02eb8ea564bb17ee31986f79",
+    "query": "Как зрителю выбрать рисунок на открытку в депо и кто решает судьбу окон?"
+  },
+  {
+    "id": "fd8e8e03236819061674ef1e",
+    "query": "С какого запаха начинается домашний зал и где посетителю проверить догадку?"
+  },
+  {
+    "id": "cd13533e503792a66560f823",
+    "query": "Why was the pale wool rejected for the snowy strip on the library hanging, and what blend replaced it?"
+  },
+  {
+    "id": "7e828f75d1025c254b6e7bc0",
+    "query": "Какой дубль хора лягушек выбрать для повтора без щелчка и откуда вырезать петлю?"
+  },
+  {
+    "id": "99740089e4fb814d3cbf15a6",
+    "query": "Как сориентировать бумажную карту над головой и почему на столе она лежит перевёрнутой?"
+  },
+  {
+    "id": "b097009b7375a70b45d817af",
+    "query": "Как поставить камеру для сравнения теней флюгера, по чему восстановить масштаб и между какими точками мерить?"
+  },
+  {
+    "id": "c524fcbcdd0d30aa425886b1",
+    "query": "Where does the island ferry keep its lost umbrellas and how long can a passenger claim one?"
+  },
+  {
+    "id": "0b5b1eed2f1111124c76c655",
+    "query": "В какой день в передвижной библиотеке можно продлить просроченную книгу по телефону и кому звонить?"
+  },
+  {
+    "id": "fcb2fbdef0d19d94e0e148e6",
+    "query": "Какая справка к переводу о мельнице остаётся на полях и куда уходит биографическая заметка?"
+  },
+  {
+    "id": "f55f8e78987a87aabb44c9a1",
+    "query": "Как разложить выпуклый слепок раковины и форму на тактильном столе, куда повернуть устья и зачем там шнур?"
+  }
+]
