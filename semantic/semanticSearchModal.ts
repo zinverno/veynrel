@@ -320,6 +320,10 @@ export class SemanticSearchModal extends Modal {
   private renderResults(results: readonly RefinedDocumentResult[]): void {
     if (!this.resultsEl) return;
     this.resultsEl.empty();
+    if (results.length) this.resultsEl.createEl("p", {
+      cls: "setting-item-description",
+      text: tr("@discover.checkPassages"),
+    });
     for (const result of results) {
       const card = this.resultsEl.createDiv({
         cls: "ai-semantic-result-card",

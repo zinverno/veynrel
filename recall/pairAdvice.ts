@@ -1,6 +1,6 @@
 import {hasOnlyKeys,isRecord} from "../health/domain/validation";
 import {foldScript,pairVote} from "./pairs";
-import {compareFact,evidence,goal,lower} from "./pairEvidence";
+import {contradictsQuantities,compareFact,evidence,goal,lower} from "./pairEvidence";
 
 // A fact can be tested in opposite directions. Veto a positive vote only
 // when each single answer occurs as a whole phrase in the opposite cue alone.
@@ -64,6 +64,7 @@ export function readAdvice(raw:string, material:string) {
     (data.label==="C")!==(same && data.answers==="exclusive") ||
     (data.label==="C" && bareAlternatives(cards)) ||
     (data.label==="U" && data.goal!=="different") ||
-    ((data.label==="D" || data.label==="C") && (reversed(cards) || distinctIdentifiers(cards)))) throw Error();
+    ((data.label==="D" || data.label==="C") && (reversed(cards) || distinctIdentifiers(cards) ||
+      (cards.every(c=>c.answers.length===1) && contradictsQuantities(data.label,cards[0].answers[0],cards[1].answers[0]))))) throw Error();
   return {kind:pairVote(data.label),quotes};
 }

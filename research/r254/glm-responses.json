@@ -1,0 +1,98 @@
+[
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"destination\"],\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"yes\",\"quotes\":[\"once played\",\"discard pile\",\"unused eclipse card\",\"bottom of the deck\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"capacity\",\"capacity\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How much tea\",\"1.2 litres\",\"What is the capacity\",\"1,200 ml\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"tubes\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько тюбиков краски\",\"Ровно восемь\",\"Из скольких тюбиков\",\"Из 12 тюбиков\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"token\",\"token\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"end of a round\",\"The bell token\",\"конец раунда\",\"Жетон колокольчика\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"length\",\"length\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"length of Maplewood's\",\"Eight centimetres\",\"How long is the east tunnel\",\"0.8 metres\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"павильон\",\"группа\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"павильоне «Вереска»\",\"стеклянном павильоне\",\"группе хора\",\"Тенорам\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"letter\",\"section\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"буквой\",\"помечают корешки\",\"обозначен\",\"Сборники стихов\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"назначение ширм\",\"изображение\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"расставляет ширмы\",\"уменьшить эхо\",\"на экслибрисе\",\"Летящий лист\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"marking\",\"material\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"mark guest columns\",\"small star\",\"hills on the Maplewood\",\"Painted cork\"],\"label\":\"U\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"wagons\"],\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"On level track\",\"Seven wagons.\",\"pull uphill\",\"Three wagons.\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"language\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"sole narration track\",\"Spanish\",\"only voice track\",\"French\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"place\",\"place\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"занятие «Палитры» на открытом воздухе\",\"В крытую беседку\",\"воскресный пленэр «Палитры»\",\"В зале мастерской\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"продление\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"хоть одно продление\",\"продление исключено\",\"продлить книгу\",\"Да, один раз\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"shade\",\"colors\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какой оттенок стоит\",\"Сиена.\",\"Между какими цветами\",\"Между охрой и умброй\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"distance\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How far apart\",\"Half a metre.\",\"gap in centimetres\",\"50 cm.\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"translation\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"даёт зрителям перевод\",\"Раздаёт перевод на бумаге\",\"дают перевод\",\"Раздают печатные листки\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"cost\",\"purchase\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How much does one fuel token cost\",\"Two silver chips\",\"What do two silver chips buy\",\"One fuel token\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"score\",\"criteria\"],\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько баллов\",\"До десяти\",\"помимо цветовой гармонии\",\"Ритм и пропорции\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"breakfast end time\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"stop serving breakfast\",\"half past ten\",\"breakfast service end\",\"11 am\"],\"label\":\"C\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"duration\",\"duration\"],\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"workshop for adults\",\"An hour.\",\"детский урок\",\"Тридцать минут.\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"shelter\",\"shelter\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"В оранжерею\",\"Into the greenhouse\",\"if it starts to rain\"],\"label\":\"D\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"mark\",\"meaning\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"синяя точка\",\"оцифрованы\",\"blue dot\",\"digitised\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"symbol\",\"meaning\"],\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"palm print\",\"touch the exhibit\",\"hands-on exhibits\",\"A palm print\"],\"label\":\"R\"}"
+  },
+  {
+    "usable": true,
+    "content": "{\"targets\":[\"storage place\",\"storage place\"],\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Куда в конце урока\",\"В самый верхний ящик\",\"Где после занятия\",\"В верхнем ящике\"],\"label\":\"D\"}"
+  }
+]

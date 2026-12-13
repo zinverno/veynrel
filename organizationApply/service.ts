@@ -1,3 +1,9 @@
+import {
+  moveLinked,
+  revisions,
+  validateDependencies,
+  type Revision,
+} from "./dependencies";
 import { atomIdentity } from "../consolidation/atomizationPlan";
 import type { App, EventRef } from "obsidian";
 import { checksum } from "../consolidation/operationJournal";
@@ -74,12 +80,14 @@ export async function validateRecord(
       r.remaining.every(validPath),
     "storage",
   );
+  await validateDependencies(p);
   const expectedSteps =
     p.action === "create"
       ? ["create"]
       : [
           ...(p.destination !== p.source.path ? ["rename"] : []),
           ...(p.after !== p.source.content ? ["format"] : []),
+          ...(p.dependencies ?? []).map(() => "links"),
         ];
   insist(
     hash(p.scope) &&
@@ -105,6 +113,7 @@ export async function validateRecord(
 }
 export interface Review {
   plan: Plan;
+  restore?: string[];
   hash: string;
   trash?: { path: string; createFolder: boolean };
 }
@@ -138,6 +147,7 @@ export class OrganizationApply {
       current: () => boolean;
       modified: number;
       identity: object;
+      revisions?: Revision[];
       digest: string;
       trash?: Review["trash"];
     }
@@ -198,6 +208,23 @@ export class OrganizationApply {
     insist(!this.closed && current(), "cancelled");
     this.owner.active(current);
   }
+  // A path may be reused between preview and confirmation. File object
+  // identities are valid only for this session, so pin them on each ticket.
+  private pinTargets(plan: Plan, current: () => boolean) {
+    const targets = plan.links.map((path) => {
+      const file = this.app.vault.getFileByPath(path);
+      insist(file, "links");
+      const modified = file.stat.mtime;
+      const editable = plan.dependencies?.some((d) => d.path === path);
+      return () =>
+        this.app.vault.getFileByPath(path) === file &&
+        (editable || file.stat.mtime === modified);
+    });
+    return () => {
+      insist(targets.every((valid) => valid()), "stale");
+      return current();
+    };
+  }
   async review(input: Input, format: boolean, current: () => boolean) {
     this.alive(current);
     const plan = await buildPlan(
@@ -216,7 +243,7 @@ export class OrganizationApply {
     this.tickets.set(t, {
       input,
       format,
-      current,
+      current: this.pinTargets(plan, current),
       canonical: JSON.stringify(plan),
       digest: t.hash,
     });
@@ -299,27 +326,51 @@ export class OrganizationApply {
           path: p.destination,
           hash: b ? await checksum(b.content) : null,
         });
+      let allBefore = true,
+        allAfter = true,
+        known = true;
+      for (const [i, d] of (p.dependencies ?? []).entries()) {
+        const n = await this.contentAt(d.path);
+        row.observed.push({
+          path: d.path,
+          hash: n ? await checksum(n.content) : null,
+        });
+        const receipt = applied?.linked?.[i];
+        const stamp =
+          !receipt ||
+          (n?.modified === receipt.modified &&
+            n.file.stat.ctime === receipt.created);
+        allBefore &&= n?.content === d.before;
+        allAfter &&= n?.content === d.after && stamp;
+        known &&= n?.content === d.before || (n?.content === d.after && stamp);
+      }
       const before =
         p.action === "create"
           ? !b && (!undoIntent || (await this.trashMatches(p)))
-          : a?.content === p.source.content &&
+          : allBefore &&
+            a?.content === p.source.content &&
             (p.destination === p.source.path || !b);
-      const after =
+      const moved =
         b?.content === p.after &&
         (!p.source.path || p.source.path === p.destination || !a);
-      row.state = before
-        ? undone || undoIntent
-          ? "undone"
-          : applied
-            ? "changed"
-            : "before"
-        : after && !undone
-          ? "after"
-          : applied || undone
-            ? "changed"
-            : "mixed";
+      const after = moved && allAfter;
+      const interrupted =
+        moved && known && !allAfter && !undone && (!applied || undoIntent);
+      row.state = interrupted
+        ? "mixed"
+        : before
+          ? undone || undoIntent
+            ? "undone"
+            : applied
+              ? "changed"
+              : "before"
+          : after && !undone
+            ? "after"
+            : applied || undone
+              ? "changed"
+              : "mixed";
       row.undo =
-        row.state === "after" &&
+        (interrupted || row.state === "after") &&
         (!applied ||
           (applied.modified === b?.modified &&
             applied.created === b.file.stat.ctime));
@@ -442,6 +493,7 @@ export class OrganizationApply {
     current: () => boolean,
     trash?: Review["trash"],
     refreshInput?: () => Promise<void>,
+    expected?: Revision[],
   ) {
     const v = this.app.vault,
       src = undo ? p.destination : p.source.path,
@@ -501,42 +553,61 @@ export class OrganizationApply {
         "collision",
       );
     guard();
-    const targets = linkProof(this.app, src, dst || src, p.after, this.dirty);
-    insist(JSON.stringify(targets) === JSON.stringify(p.links), "links");
-    if (!note) {
-      insist(dst, "source");
-      await v.create(dst, after);
-    } else if (!dst) {
-      insist(
-        trash &&
-          JSON.stringify(await this.localTrash(p)) === JSON.stringify(trash),
-        "collision",
-      );
-      guard();
-      // The inverse explicitly names the vault-local trash and verifies its bytes.
-      await v.adapter.trashLocal(src);
-      insist(await this.trashMatches(p), "recovery");
-    } else {
-      if (src !== dst) await v.rename(note.file, dst);
-      if (before !== after) {
-        const moved = await saved(this.app, dst, 512 * 1024);
-        insist(moved.file === note.file && moved.content === before, "stale");
-        await this.pathsNow(p);
-        const epoch = this.registry().generation;
-        if (before !== after && src !== dst)
-          linkProof(this.app, dst, dst, after, this.dirty);
-        await v.process(moved.file, (bytes) => {
+    let linked: Awaited<ReturnType<typeof moveLinked>> | undefined;
+    if (p.dependencies) {
+      let writes = 0;
+      linked = await moveLinked(
+        this.app,
+        p,
+        undo,
+        this.dirty,
+        (completed = false) => {
           this.alive(current);
-          guardSavedEditors(this.app, [moved]);
-          insist(
-            this.registry().generation === epoch &&
-              v.getFileByPath(dst) === moved.file &&
-              moved.file.stat.mtime === moved.modified &&
-              bytes === before,
-            "stale",
-          );
-          return after;
-        });
+          const now = this.registry().generation;
+          if (completed && now === generation + writes + 1) writes++;
+          insist(generation + writes === now, "stale");
+        },
+        () => this.pathsNow(p),
+        expected,
+      );
+    } else {
+      const targets = linkProof(this.app, src, dst || src, p.after, this.dirty);
+      insist(JSON.stringify(targets) === JSON.stringify(p.links), "links");
+      if (!note) {
+        insist(dst, "source");
+        await v.create(dst, after);
+      } else if (!dst) {
+        insist(
+          trash &&
+            JSON.stringify(await this.localTrash(p)) === JSON.stringify(trash),
+          "collision",
+        );
+        guard();
+        // The inverse explicitly names the vault-local trash and verifies its bytes.
+        await v.adapter.trashLocal(src);
+        insist(await this.trashMatches(p), "recovery");
+      } else {
+        if (src !== dst) await v.rename(note.file, dst);
+        if (before !== after) {
+          const moved = await saved(this.app, dst, 512 * 1024);
+          insist(moved.file === note.file && moved.content === before, "stale");
+          await this.pathsNow(p);
+          const epoch = this.registry().generation;
+          if (before !== after && src !== dst)
+            linkProof(this.app, dst, dst, after, this.dirty);
+          await v.process(moved.file, (bytes) => {
+            this.alive(current);
+            guardSavedEditors(this.app, [moved]);
+            insist(
+              this.registry().generation === epoch &&
+                v.getFileByPath(dst) === moved.file &&
+                moved.file.stat.mtime === moved.modified &&
+                bytes === before,
+              "stale",
+            );
+            return after;
+          });
+        }
       }
     }
     const result = await this.contentAt(dst);
@@ -546,7 +617,7 @@ export class OrganizationApply {
       "recovery",
     );
     return result
-      ? { ...result, created: result.file.stat.ctime }
+      ? { ...result, created: result.file.stat.ctime, linked }
       : { modified: Date.now(), bytes: 0, created: 0, content: "" };
   }
   async apply(
@@ -644,24 +715,33 @@ export class OrganizationApply {
       n = await saved(this.app, p.destination, 512 * 1024);
     guardSavedEditors(this.app, [n]);
     await this.pathsNow(p);
-    linkProof(
-      this.app,
-      p.destination,
-      p.source.path || p.destination,
-      p.after,
-      this.dirty,
-    );
+    const state = p.dependencies
+      ? await revisions(this.app, p, true, this.dirty)
+      : undefined;
+    const restore = state?.filter((r) => r.changed).map((r) => r.path);
+    if (!state)
+      linkProof(
+        this.app,
+        p.destination,
+        p.source.path || p.destination,
+        p.after,
+        this.dirty,
+      );
     const trash = p.action === "create" ? await this.localTrash(p) : undefined;
     const t = {
       plan: structuredClone(p),
+      restore,
       trash,
-      hash: await checksum(JSON.stringify(["undo", id, p, n.modified, trash])),
+      hash: await checksum(
+        JSON.stringify(["undo", id, p, n.modified, trash, restore, state]),
+      ),
     };
     this.inverse.set(t, {
       id,
-      current,
+      current: this.pinTargets(p, current),
       modified: n.modified,
       identity: n.file,
+      revisions: state,
       digest: t.hash,
       trash: structuredClone(trash),
     });
@@ -681,7 +761,15 @@ export class OrganizationApply {
           n.modified === job.modified &&
           JSON.stringify(r.plan) === JSON.stringify(t.plan) &&
           (await checksum(
-            JSON.stringify(["undo", r.id, r.plan, n.modified, job.trash]),
+            JSON.stringify([
+              "undo",
+              r.id,
+              r.plan,
+              n.modified,
+              job.trash,
+              t.restore,
+              job.revisions,
+            ]),
           )) === job.digest &&
           t.hash === job.digest &&
           JSON.stringify(t.trash) === JSON.stringify(job.trash),
@@ -690,13 +778,21 @@ export class OrganizationApply {
       await this.owner.blockers([...footprint(r.plan), ...reads(r.plan)], r.id);
       await this.pathsNow(r.plan);
       guardSavedEditors(this.app, [n]);
-      linkProof(
-        this.app,
-        r.plan.destination,
-        r.plan.source.path || r.plan.destination,
-        r.plan.after,
-        this.dirty,
-      );
+      if (r.plan.dependencies)
+        insist(
+          JSON.stringify(
+            await revisions(this.app, r.plan, true, this.dirty),
+          ) === JSON.stringify(job.revisions),
+          "undo-conflict",
+        );
+      else
+        linkProof(
+          this.app,
+          r.plan.destination,
+          r.plan.source.path || r.plan.destination,
+          r.plan.after,
+          this.dirty,
+        );
       this.alive(job.current);
       await this.journal.mark(r, "undo_intent", {
         ...n,
@@ -708,6 +804,8 @@ export class OrganizationApply {
         true,
         job.current,
         job.trash,
+        undefined,
+        job.revisions,
       );
       await this.journal.mark(r, "undone", restored);
       await this.intact(r);

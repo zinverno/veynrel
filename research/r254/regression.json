@@ -1,0 +1,211 @@
+{
+  "installerRuntime": "fec88d902aec4a29b9b158ad114e55b2175d91c36322e0bc7fce1988993f4701",
+  "local": {
+    "full": {
+      "verified": [
+        "249 passed (249)",
+        "5974 passed (5974)"
+      ],
+      "sha256": "bb49febb8801508b3f47ed654a7911bd36b2dbef70f8b444ea89c8f179e9b400"
+    },
+    "full-lint": {
+      "verified": [
+        "0 errors, 6 warnings"
+      ],
+      "sha256": "79228ad4d6c721699c7efabef1a3055b939fd3c5ceee7aa2261461acba92a6bc"
+    },
+    "recall-mut": {
+      "verified": [
+        "11/11 Recall mutations killed"
+      ],
+      "sha256": "cf4600f81adcb307921aa14c259b3b5694ccf89332bc0c9733aafe7690561a4f"
+    },
+    "org-mut": {
+      "verified": [
+        "5/5 organization mutations killed"
+      ],
+      "sha256": "6e6a4476f96af8b352ce20730e685a9c3e207897bda7e0d292e836079dd00552"
+    },
+    "proposals-mut": {
+      "verified": [
+        "5/5 Stage 11 mutations killed"
+      ],
+      "sha256": "27e62728cb150824a768a50a11945b5ef7c7f005f6c828190b696727eea961a0"
+    },
+    "lab": {
+      "verified": [
+        "Ran 11 tests",
+        "OK"
+      ],
+      "sha256": "a74854b58927d50f48f1bf9bfee51635b5688f562679538d7a39aa294421e65f"
+    },
+    "isolation": {
+      "verified": [
+        "pass 2",
+        "fail 0"
+      ],
+      "sha256": "1b146eebc18786f013e79c2941355a9533de03bd6f88c2e379196193b0f45a52"
+    }
+  },
+  "exits": {
+    "full": 0,
+    "ux": 1,
+    "moc": 0,
+    "cloud-pre": 0,
+    "cloud-video": 0,
+    "history-10000": 0,
+    "history-50000": 0,
+    "history-100000": 0,
+    "feature-video": 0,
+    "full-lint": 0,
+    "recall-mut": 0,
+    "fresh-summary": 143,
+    "proposals-mut": 0,
+    "ux2": 0,
+    "org-mut": 0,
+    "fresh2": 0,
+    "minimal-summary": 0,
+    "stable-summary": 0,
+    "redesign-summary": 0,
+    "radial-summary": 0,
+    "batch-summary": 0,
+    "safety-summary": 0,
+    "pair-summary": 0,
+    "lab": 0,
+    "isolation": 0,
+    "inbox": 0,
+    "classify": 0,
+    "organization-rules": 0
+  },
+  "additional": {
+    "inbox": {
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Sending requires an explicit unchecked confirmation",
+        "Sending requires an explicit unchecked confirmation",
+        "Only the committed result survived; unstarted items are new",
+        "All exact routes match the independent fixture",
+        "Original binary attachment byte-identical; requests limited to synthetic loopback",
+        "All Markdown byte-identical"
+      ],
+      "unchanged": 176,
+      "fixtureRequests": 3,
+      "sha256": "dc2989a8d9b72cca862e7404d477d3d23b913eb92b779fa0da7cc842d0e3b556"
+    },
+    "classify": {
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Send requires an unchecked consent",
+        "Exact project route",
+        "Local edit changes route and provenance",
+        "Collision blocked",
+        "Mixed material has no default route",
+        "Only resolver suggests inbox",
+        "Narrow layout fits",
+        "Manual without model",
+        "Zero classifier Markdown writes and no external destinations",
+        "All Markdown byte-identical"
+      ],
+      "unchanged": 163,
+      "fixtureRequests": 3,
+      "sha256": "e712d8b5c7a477924de3df397ff5217d91ed5a54be9a4f3caae9af328f95ce3a"
+    },
+    "organization-rules": {
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Multiple candidates require explicit source selection",
+        "Migration and journal Undo restore exact v1 source",
+        "Previous result cleared: generic idea",
+        "Previous result cleared: specific rule",
+        "Previous result cleared: concept with template",
+        "Previous result cleared: unmatched known type",
+        "Previous result cleared: equal project conflict",
+        "Previous result cleared: existing title collision",
+        "Previous result cleared: unsafe title",
+        "Failed selection preserves previous binding",
+        "Zero provider requests and zero observed renderer HTTP(S) requests",
+        "All Markdown byte-identical"
+      ],
+      "unchanged": 170,
+      "fixtureRequests": 0,
+      "sha256": "d7463d862572be153460c9fb35d6cc8a1f4abd40b3d60dfc4cabf22c27d827d3"
+    },
+    "apply-links": {
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Independent filesystem oracle and zero transport calls",
+        "All Markdown byte-identical"
+      ],
+      "unchanged": 176,
+      "fixtureRequests": 0,
+      "sha256": "e83f3a6fea3e59eca94828177df7fb6b5970cb470d6d96ddf89fc3895dc0b013"
+    },
+    "apply-short-links": {
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Independent filesystem oracle and zero transport calls",
+        "All Markdown byte-identical"
+      ],
+      "unchanged": 176,
+      "fixtureRequests": 0,
+      "sha256": "b55ddf936f61d0619f7cee40a6a01f9ce902acee19353f2910f42ff8611f119d"
+    },
+    "apply-guards": {
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Occupied destination, stale source, six native link refusals with automatic link updates on and off",
+        "Independent filesystem oracle and zero transport calls",
+        "All Markdown byte-identical"
+      ],
+      "unchanged": 176,
+      "fixtureRequests": 0,
+      "sha256": "7ddd61ec3aab197c702d4cba9df23917f530b33758c48773365581e1a0b49ef3"
+    },
+    "apply-single": {
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Exactly one original path removed and one reviewed formatted destination created",
+        "Independent filesystem oracle and zero transport calls",
+        "All Markdown byte-identical"
+      ],
+      "unchanged": 176,
+      "fixtureRequests": 0,
+      "sha256": "9ef8396fee2b5a5287ac3a7285df95d71e18ed222b9b9e358119320af7759aa2"
+    }
+  },
+  "early": {
+    "ux-driver": {
+      "exit": 1,
+      "cause": "Timed out after Undo click, delivery of the click not observed",
+      "log": "5a5488abd9992ee6770fc15ee3865557d6058ca3986e4acda33d22d873754547"
+    },
+    "movers-fileorganizer2000": {
+      "exit": 1,
+      "cause": "Harness awaited exactly 44 files despite additional plugin files",
+      "log": "977ce811ff64539d1daf4915d187f34536e4a6ab19890ac05fa3c6a013fbba4d"
+    },
+    "proof25-fresh": {
+      "exit": 143,
+      "cause": "Process interrupted, no completed receipt",
+      "log": "36ba2a7beee0f3b25c19c251e6523a8956a0d4a4cab7d1bdc6173e3c90777b96"
+    },
+    "links-red": {
+      "log": "9e6bbed5374d659d8c3effe38d99337441e557f691c7f59d80960b8486bbe0fe"
+    },
+    "number-red": {
+      "log": "181cc4f1a6303acb57b4ea0f102a82ba1ee33f0d74dc8aca702d9f7438ddecea"
+    },
+    "receipts-red": {
+      "log": "9f7d05790f97841a71fbfe3d73ea3bd3c72c92da935cb550510fbcceac0bfb60"
+    },
+    "metric-red": {
+      "log": "d0c6502b24a378f22465fd78450fe1e3ca992d296ab19f82dacb036acb506687"
+    },
+    "control-bge": {
+      "log": "e7c2d45d05e6c51edabc143097ba1efd6ae9d52686ff6c080b8facf51c2df2e3"
+    },
+    "compose-bundle-failed": {
+      "log": "b065bf518533f8590bdd37e37680bfcfa03a9e179c81518325ea9bdbc3416609"
+    }
+  }
+}

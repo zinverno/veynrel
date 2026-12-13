@@ -18,6 +18,10 @@ import { routingPath } from "../consolidation/routing";
 import { readSavedNote } from "../consolidation/savedNote";
 import { byteLength, formatOrganization, insist } from "./format";
 
+import { saved, validPath } from "./saved";
+import { fragment, planDependencies, type Dependency } from "./dependencies";
+export { saved, validPath };
+
 export interface Input {
   label: string;
   read(): Promise<{ proposal: ClassificationProposal; text?: string }>;
@@ -61,7 +65,8 @@ export interface Plan {
   templateHash: string;
   material: ClassificationProposal["source"];
   authorityRevision: number;
-  steps: ("create" | "rename" | "format")[];
+  steps: ("create" | "rename" | "format" | "links")[];
+  dependencies?: Dependency[];
   beforeHash: string;
   afterHash: string;
   type: string;
@@ -84,19 +89,17 @@ export interface OrganizationRecord {
   remaining: string[];
 }
 export const footprint = (p: Plan) => [
-  ...new Set([p.source.path, p.destination].filter(Boolean)),
+  ...new Set(
+    [
+      p.source.path,
+      p.destination,
+      ...(p.dependencies ?? []).map((d) => d.path),
+    ].filter(Boolean),
+  ),
 ];
 export const reads = (p: Plan) =>
   [p.authority, p.template, ...p.inputs, ...p.links].filter(Boolean);
 const stem = (p: string) => atomKey(p.split("/").pop()!.replace(/\.md$/iu, ""));
-export function validPath(p: unknown): p is string {
-  return (
-    typeof p === "string" &&
-    routingPath(p) &&
-    p.endsWith(".md") &&
-    p === p.normalize("NFKC")
-  );
-}
 export function assertIndependent(plans: readonly Plan[]) {
   insist(plans.length > 0 && plans.length <= 20, "limit");
   for (const [i, p] of plans.entries()) {
@@ -111,21 +114,6 @@ export function assertIndependent(plans: readonly Plan[]) {
       );
     }
   }
-}
-export async function saved(app: App, path: string, limit = 256 * 1024) {
-  const file = app.vault.getFileByPath(path);
-  insist(file && file.stat.size <= limit, "source");
-  const n = await readSavedNote(app, path);
-  insist(n.state === "ready" && n.file === file && n.bytes <= limit, "source");
-  const raw = await app.vault.readBinary(n.file);
-  insist(
-    new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(raw) ===
-      n.content &&
-      n.file.stat.mtime === n.modified &&
-      n.file.path === path,
-    "encoding",
-  );
-  return n;
 }
 export async function settings(app: App) {
   const path = app.vault.configDir + "/app.json";
@@ -208,19 +196,21 @@ export function linkProof(
     /!?\[\[([^[\]\n]+)\]\]/gu,
     (_s: string, link: string) => {
       const target = parseLinktext(link.split("|")[0]).path;
-      insist(
-        routingPath(target) && !matches(target),
-        "links",
-      );
+      insist(routingPath(target) && !matches(target), "links");
       const a = cache.getFirstLinkpathDest(target, source || destination),
         b = cache.getFirstLinkpathDest(target, destination);
       insist(a && a === b && app.vault.getFileByPath(a.path) === a, "links");
       if (target.includes("/")) {
         insist(a.path === target || a.path === target + ".md", "links");
       } else {
-        insist(a.extension === "md" && (a.name === target || a.name === target + ".md") &&
-          names.get(stem(target)) === 1, "links");
+        insist(
+          a.extension === "md" &&
+            (a.name === target || a.name === target + ".md") &&
+            names.get(stem(target)) === 1,
+          "links",
+        );
       }
+      fragment(app, a, link.split("|")[0]);
       out.add(a.path);
       return "";
     },
@@ -297,7 +287,39 @@ export async function buildPlan(
     : content;
   insist(source !== dst || after !== content, "unchanged");
   insist(byteLength(after) <= 512 * 1024, "limit");
-  const links = linkProof(app, source, dst, after, dirty);
+  let links: string[], dependencies: Dependency[] | undefined;
+  try {
+    links = linkProof(app, source, dst, after, dirty);
+  } catch (e) {
+    if (
+      !f ||
+      format ||
+      source === dst ||
+      !(e instanceof Error) ||
+      !["links", "collision"].includes(e.message)
+    )
+      throw e;
+    ({ links, dependencies } = await planDependencies(
+      app,
+      source,
+      dst,
+      after,
+      dirty,
+    ));
+    for (const d of dependencies) {
+      insist(
+        !registry.isManaged(d.path) &&
+          d.path !== registry.path &&
+          !(templates && d.path.startsWith(templates + "/")) &&
+          !registry.definitions?.routing?.rules.some(
+            (v) => v.destination.templatePath === d.path,
+          ) &&
+          !p.related.some((x) => x.path === d.path) &&
+          !["excluded", "ambiguous", "folder"].includes(facts.kind(d.path)),
+        "protected",
+      );
+    }
+  }
   const auth = await readSavedNote(app, p.registry.path, "registry");
   insist(auth.state === "ready", "route");
   const inputs = [
@@ -323,7 +345,9 @@ export async function buildPlan(
         ...(source !== dst ? ["rename" as const] : []),
         ...(after !== content ? ["format" as const] : []),
       ];
+  if (dependencies) steps.push(...dependencies.map(() => "links" as const));
   return {
+    ...(dependencies ? { dependencies } : {}),
     version: 1,
     scope,
     material: structuredClone(p.source),
