@@ -44,7 +44,13 @@ for e in map(json.loads,file.read_bytes().splitlines()):
     elif event=='body':assert gid and e['gid']==gid
     elif event=='metadata_timeout':
         notes.append({'phase':phase,'slot':e['slot'],'event':event})
+    elif event=='continuation':
+        assert not pending and phase==e['phase']=='conflict' and phases[phase]['n']==e['completed']==73 and e['start']==74
+        notes.append({k:e[k] for k in ('event','phase','completed','start','reason')})
     elif event=='receipt':
+        if e.get('recovered'):
+            assert phase=='conflict' and e['slot']==73
+            notes.append(dict(phase=phase,slot=73,event='recovered receipt'))
         assert written and pending and 'debit' not in pending and e['provider_ok'] and e['model_ok'] and gid and pending
         pending.update({k:e[k] for k in ['input','output','cost','billed','debit','ms','cached']})
     elif event=='settled':
