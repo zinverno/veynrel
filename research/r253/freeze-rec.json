@@ -1,0 +1,16 @@
+{
+  "product": "3429af57c40935fe5819ef790d37d6e32e790165",
+  "hashes": {
+    "recall/transient.ts": "eddd443a887510bd6e37d23710a181b19b5ceb4a08371552286a3bf3c269fc18",
+    "recall/pairs.ts": "6ab2000de5d58c836f8dac67fb5a7c4531c9bae593a1d25a682444643ac08619",
+    "recall/pairAdvice.ts": "ecd76038b247bd15677ac3f72f8ddd177650e95fd4146efed8b458eb15413168",
+    "recall/pairEvidence.ts": "4862ca483a644f0b24e9da1aa57a87cb9b85d007c23690d1e6169e4f1122365f",
+    "scripts/r253/route.mjs": "e4fd9c82b845d22a74278ac03c8e6be01e25a52c52b4d120c752a74752fffbc5",
+    "scripts/r253/pairs.mjs": "4363ee099380e1448a11ab7568d29ffcaedd17e7698af11e1107b0758ee6a479",
+    "scripts/r253/project.py": "2df63ef99a5aedb0f8f33fbd37f10ffe25ce0b380d30d161608a6dc5ad17a354",
+    "research/r253/PROTOCOL.md": "41a6cce460c1e7c9ba8178440808c70e5e33276e648493af8af4bd00f75b58cb"
+  },
+  "route": "deepseek/deepseek-v4-pro-0813 Baidu CN, temp 0 reasoning disabled json_object 256 tokens, one shot",
+  "encoder": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "primary": "priority + original product advice on 120 pairs; dense 16 choose 2 separately"
+}
