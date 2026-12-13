@@ -2,14 +2,14 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {api,card,write,sha} from '../r25/api.mjs';
 const [phase,mode]=process.argv.slice(2);
-assert(['dev','audit','dense'].includes(phase));
+assert(['dev','slot','audit','dense'].includes(phase));
 const root='research/r253/',dir=process.env.BASE+'/secure/';
 const read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
-const dev=phase==='dev',panel=dev?'research/r252/panel/':process.env.BASE+'/inputs/';
+const dev=phase==='dev'||phase==='slot',panel=dev?'research/r252/panel/':process.env.BASE+'/inputs/';
 const prefix=phase==='dense'?'dense':'rec';
 const cards=new Map(json(panel+prefix+'-cards.json').map(c=>[c.id,c]));
 const pairs=json(panel+prefix+'-pairs.json');
-const candidate=read('scripts/r253/contract.txt').trim();
+const candidate=read('scripts/r253/'+(phase==='slot'?'slot':'contract')+'.txt').trim();
 const prompt=dev?candidate:api.advicePrompt;
 const queue=pairs.map(({id,leftId,rightId})=>{
   const content=api.pairMaterial([cards.get(leftId),cards.get(rightId)].map(card));
