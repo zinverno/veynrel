@@ -16,6 +16,7 @@ export async function run({vault,ev,result,wait,track}){
    await iq.refresh();
  })()`);
  await wait('iq.state==="ready"');
+ await wait("app.vault.adapter.read('.obsidian/app.json').then(t=>JSON.parse(t).alwaysUpdateLinks===true)");
  const snapshot=()=>Object.fromEntries(fs.readdirSync(vault,{recursive:true}).filter(p=>p.endsWith('.md')&&p!=='Organization.md'&&!p.startsWith('.obsidian/')).sort().map(p=>[p,fs.readFileSync(vault+'/'+p,'utf8')]));
  result.records=[];
  for(const {path,id,status,fields} of decisions){
@@ -23,7 +24,7 @@ export async function run({vault,ev,result,wait,track}){
    const before=snapshot(),link='Links/'+path.split('/')[1];
    const row={path,id};
    const prep=await ev(`(async()=>{
-    const s=iq.session(),path=${q(path)};
+    const s=window.material=iq.session(),path=${q(path)};
     try{
       await s.selectNote(path);await s.prepareCatalog();
       const p=await s.resolveProposal(${q(fields)});
@@ -31,20 +32,20 @@ export async function run({vault,ev,result,wait,track}){
       window.ticket=await sa.review({label:path,read:async()=>({proposal:await s.organizationProposal()})},false,()=>true);
       return {to:p.route.path};
     }catch(e){return {error:e.reason??e.message,detail:e.stack?.slice(0,200)}}
-    finally{iq.release(s)}
+    finally{if(!window.ticket)iq.release(s)}
    })()`);
    assert.deepEqual(snapshot(),before);
    Object.assign(row,prep);
    result.records.push(row);
    if(!row.to)continue;
-   row.apply=await ev('(async()=>{try{const x=await sa.apply([ticket],()=>false,()=>{});return x?.status??"returned"}catch(e){return e.reason??e.message}})()');
+   row.apply=await ev('(async()=>{try{const x=await sa.apply([ticket],()=>false,()=>{});return x?.status??"returned"}catch(e){return e.reason??e.message}finally{iq.release(material);window.ticket=null}})()');
    await delay(380);
    const after=snapshot();
    row.moved=after[row.to]!==undefined&&after[path]===undefined;
    row.byteEqual=after[row.to]===before[path];
    row.resolved=await ev('!!app.metadataCache.resolvedLinks['+q(link)+']?.['+q(row.to)+']');
    if(row.moved){
-     row.undo=await ev('(async()=>{try{const r=(await sa.history())[0];await sa.undo(await sa.undoReview(r.id,()=>true));return true}catch(e){return e.reason??e.message}})()');
+     row.undo=await ev('(async()=>{try{const r=(await sa.history()).find(x=>x.undo&&x.record.plan.source.path==='+q(path)+');await sa.undo(await sa.undoReview(r.id,()=>true));return true}catch(e){return e.reason??e.message}})()');
      await delay(390);
    }
    row.exactRestore=JSON.stringify(before)===JSON.stringify(snapshot());

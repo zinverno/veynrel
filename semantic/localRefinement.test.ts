@@ -13,11 +13,11 @@ it("sends only the previewed passages, keeps original evidence and never persist
   const x = fixture();
   await expect(x.refine()).rejects.toThrow();
   expect(x.read).not.toHaveBeenCalled();
-  const shown = JSON.parse(await x.local.preview());
-  expect(shown.input).toEqual(["topic", "Alpha", "Beta"]);
+  const input = ["topic", "Alpha", "Beta"];
+  expect(await x.local.preview()).toBe(JSON.stringify({ model: "bge-m3", input }, null, 2));
   expect(x.encode).not.toHaveBeenCalled();
   const result = await x.refine();
-  expect(x.encode.mock.calls[0][0]).toEqual(shown.input);
+  expect(x.encode.mock.calls[0][0]).toEqual(input);
   expect(result.results[0]).toMatchObject(docs[1]);
   await expect(x.refine()).rejects.toThrow();
   expect(x.encode).toHaveBeenCalledOnce();
