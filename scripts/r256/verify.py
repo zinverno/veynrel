@@ -12,12 +12,27 @@ run('node_modules/.bin/vitest','run','scripts/r256/classify.test.mjs','scripts/r
 for p in ['verify-cost','selection','score','qualify','matrix']:
     run('python3','-B','scripts/r256/'+p+'.py')
 ledger=read('ledger')
-early=read('pilot-ledger')
-assert early['rows']==ledger['rows'][:48]
+for checkpoint,n in [('pilot-ledger',48),('dev-ledger',144)]:
+    run('python3','-B','scripts/r256/verify-cost.py',checkpoint)
+    early=read(checkpoint)
+    assert early['rows']==ledger['rows'][:n]
+    assert early['phases']=={k:ledger['phases'][k] for k in early['phases']}
 assert not read('qualification')['admit']
 assert set(ledger['phases'])=={'glm-pilot-0','kimi-pilot-0'}|{f'glm-{stage}-{start}' for stage in ['dev','stability','dense'] for start in range(0,96 if stage=='dev' else 120,24)}
 for row in ledger['phases']:
     if '-pilot-' in row:assert all(r['finish']=='stop' for r in read(row+'-responses'))
+routes=read('routes')
+transient=read('../r252/card-routes')['rec-cards']['routes']
+assert routes['all']==sorted(k for k,v in transient.items() if v.get('transient'))
+assert set(routes['priority'])<=set(routes['all']) and len(set(routes['priority']))==877
+for panel in ['dev','stability','dense']:
+    archived=read('baseline')[panel]
+    chosen=read('qualification')[panel]
+    for scope in ['direct','priority','all']:
+        for field in ['known','unknown']:
+            assert archived[scope][field]==chosen[scope][field]
+        for label in ['duplicate','conflict']:
+            assert archived[scope][label]['retrieved']==chosen[scope][label]['retrieved']
 registration=read('regression')
 assert registration['delaySHA256']==sha(root/'delays.json') and registration['mediaSHA256']==sha(root/'native/media.json')
 assert not any(registration['logExits'].values())
