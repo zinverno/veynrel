@@ -31,7 +31,7 @@ for(const system of ['bge','mini','smart-lookup','smart-connections','host']){
   if(system==='bge')all['native-bge-pool']=x.queries.map(({id,limited})=>({id,paths:limited}));
 }
 for(const system of ['miyo','miyo-pool']){
-  const x=JSON.parse(raw('runs/control-'+system+'.log').trim().split('\n').at(-1));
+  const x=JSON.parse(raw('runs/control-'+(system==='miyo-pool'?'miyo-filter':system)+'.log').trim().split('\n').at(-1));
   assert.equal(x.queries.length,32);
   all[system]=x.queries;
 }
