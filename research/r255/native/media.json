@@ -1,0 +1,423 @@
+{
+  "scenarios": {
+    "fresh2": 64,
+    "minimal": 65,
+    "r24-10000": 4,
+    "r24-100000": 4,
+    "r24-50000": 4,
+    "r24-workshop": 27,
+    "r25c-cloud-video": 13,
+    "r25c-cloud": 12,
+    "resume-batch-full": 9,
+    "semantic-floating-radial": 68,
+    "semantic-floating-recall-pair": 7,
+    "semantic-floating-recall-safety": 14,
+    "upgrade-redesign": 5,
+    "upgrade-stable": 5
+  },
+  "screens": {
+    "screens/00-ranked.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "95668e9af784511c1c3682e62639a19357d7d63504d298cb3ae3bad4ae00c9e7"
+    },
+    "screens/01-consent.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "cc48c8df196abfe29bb29cdd27a477e15ca0267b600833581009acf323af2755"
+    },
+    "screens/01-review.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "623409a0b78c850d9f6dda63bea1a89d3467a315417d21a82529c3276873793b"
+    },
+    "screens/02-journal.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "380d23a2f21a5bc632706b5eb028be5ba471e79ae3b883ea82e330d3f2f633c5"
+    },
+    "screens/02-result.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "ee742daeb580c3c9cbb19307c51106918d30e48da8717fd3ecc6dae388906cf2"
+    },
+    "screens/03-policy.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "2c05714e104c52610b0959491dbfbe83be69497001dde2826b7a24dde86b88bb"
+    },
+    "screens/04-forecast.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "277aceec2b2a62530d74f98359d217c7b4a6a2307431095b54705e2fe2484c9a"
+    },
+    "screens/05-fallback.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "72d62231b44d0d453eeb3ef96fe3599601d50029b0b269cbdd4f762fc406eafe"
+    },
+    "screens/06-dates.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "d2e516fff8b3c813493494e139c088b4330f226f8164ffb704724e562ae23569"
+    },
+    "screens/07-restore.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "71919665f54772df06c442eb4942c51099a2534628f309fd7abef4ed4ac8f5b5"
+    },
+    "screens/changed-source.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "b4aa3f98c1f8e44c19234eabbf853586469eb213a4a64223efb7d250e000547a"
+    },
+    "screens/draft-apply.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "09542a6c3bec674552a3259548ab7868908f3af109ff8eb751876413f24f7471"
+    },
+    "screens/draft-cancel.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "7d8628adbfe34dc5cfb35c514ae0a5ffee4b00a62d2f10b6425b137260daa2b0"
+    },
+    "screens/exam-progress.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "321c4249a0cbe4150408d962718bd7c5e2b255e5f37c64609fc2898d2a5e8f25"
+    },
+    "screens/gate/00-ranked.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "bd8d844f6dfd4954662cecdb5c814cfb125fba86316dcf75c34175271f142d30"
+    },
+    "screens/gate/01-consent.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "c4ecc3d06684ec7c4d3cf4c0129d0196239bf008330b9e40e64391962c11a436"
+    },
+    "screens/gate/02-result.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "e42c6c593476634c5f6b29e44aab15f6bfd5318d4291fca568c405a5f1323354"
+    },
+    "screens/gate/03-generation.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "680158ae020da07737f63387b0629a7087bf1b4ebc225d0ac0de7ccb45502738"
+    },
+    "screens/invalid-vocabulary-heading.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "0f5de19ad2554a8272558c60f350f69b64a4617fb97485cf12a8fe41ad4b81f9"
+    },
+    "screens/invalid-vocabulary-line.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "18a6a8fafa17f0390137369e7d5db580901e0aead2fb2df6661e49dc32bb9247"
+    },
+    "screens/local-comparison.png": {
+      "width": 1406,
+      "height": 842,
+      "sha256": "cf6a1f126adff506d6556d5536c2f1290b1e842fff218392a23130aad3bc2c29"
+    },
+    "screens/minimal/changed-source.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "b665173c38c99c41afe3c10ba8999db7cd50ca558b1efb66927f996b8ab2158c"
+    },
+    "screens/minimal/draft-apply.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "8acd3d6f613305b87be78063640e1ab3ace72c65bdbf316a38f0642ae2c9b8ec"
+    },
+    "screens/minimal/draft-cancel.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "8acd3d6f613305b87be78063640e1ab3ace72c65bdbf316a38f0642ae2c9b8ec"
+    },
+    "screens/minimal/exam-progress.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "7be3b05aa5a4abb9c10887e92c8b71f413f605c769878c1794187c6ab45ce3e7"
+    },
+    "screens/minimal/invalid-vocabulary-heading.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "1e4ccdc2dba304426c2ffc23feba9c4d6d2200b01847d5d5de64466525ba57b2"
+    },
+    "screens/minimal/invalid-vocabulary-line.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "55440fb557517bdf5ecec0d45fc8baa130f167f1e349ab29867c34c739446b81"
+    },
+    "screens/minimal/partial-metadata-failure.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "da0a162e812d9f2bb14caebafd768dc25aa272ffed4e5e9a907eeca09d68f017"
+    },
+    "screens/minimal/practice-390.png": {
+      "width": 390,
+      "height": 900,
+      "sha256": "f60d2060680eac3a2511ccfb21de7365c4ba5f18809e7fa4167170ef137cada5"
+    },
+    "screens/minimal/progress.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "c7121198c8d393810092bba10f53225d60a8476bc75cc820874c83612ec0eacf"
+    },
+    "screens/minimal/recall-en-dark-1280.png": {
+      "width": 1280,
+      "height": 950,
+      "sha256": "b2563789146a143021a3c9b3d8cb036ea233f9e45cee991d062bbe907e5061ef"
+    },
+    "screens/minimal/recall-en-dark-320.png": {
+      "width": 320,
+      "height": 950,
+      "sha256": "fd59fcdd894201488d975381f1e1b9419907358138f09a2c3f395897d339653d"
+    },
+    "screens/minimal/recall-en-dark-390.png": {
+      "width": 390,
+      "height": 950,
+      "sha256": "252a46b83330650d2deb38ad4539322bc46f9ff207a687afe03819d406bdc891"
+    },
+    "screens/minimal/recall-en-dark-768.png": {
+      "width": 768,
+      "height": 950,
+      "sha256": "94d26e315d82db2f4aa75b23bfc4c559931dd42275cf6d12077e801f916ae067"
+    },
+    "screens/minimal/recall-en-light-1280.png": {
+      "width": 1280,
+      "height": 950,
+      "sha256": "5bf897f9609fbb8e1f99308935592ef08eb7c1e58bd4981a9efb466521d92137"
+    },
+    "screens/minimal/recall-en-light-320.png": {
+      "width": 320,
+      "height": 950,
+      "sha256": "236e2e432fd71d02b5e0f60cc67b160bf03c39afdb33091271a9cac90dcb3b09"
+    },
+    "screens/minimal/recall-en-light-390.png": {
+      "width": 390,
+      "height": 950,
+      "sha256": "652831f056bdbde67cfee779e18bfe240bb1c6be262d60d4faaefb631d3ba5be"
+    },
+    "screens/minimal/recall-en-light-768.png": {
+      "width": 768,
+      "height": 950,
+      "sha256": "01bd52e3d25d25aac3b2206d38f978ca64a4f7acaa8a4a914938b7f6a706d10c"
+    },
+    "screens/minimal/recall-ru-dark-1280.png": {
+      "width": 1280,
+      "height": 950,
+      "sha256": "e667f90b3d8e975dc9d0c12c4ffbf7fb9e6a1faff22cd0d0dfa89eba391152b9"
+    },
+    "screens/minimal/recall-ru-dark-320.png": {
+      "width": 320,
+      "height": 950,
+      "sha256": "3e98517c3049f4304c234ecfbd145fbb215cbd14164b00865adb92a7329a9ce0"
+    },
+    "screens/minimal/recall-ru-dark-390.png": {
+      "width": 390,
+      "height": 950,
+      "sha256": "ae1a687e569ea33649d91a2557e57d84692fef9b27a075b7c50e9aa387bf13c1"
+    },
+    "screens/minimal/recall-ru-dark-768.png": {
+      "width": 768,
+      "height": 950,
+      "sha256": "159716b7cef9f684d7a1bebd0940739ae612fde90da3f54c2926b238e8504a02"
+    },
+    "screens/minimal/recall-ru-light-1280.png": {
+      "width": 1280,
+      "height": 950,
+      "sha256": "a72c5d840cd6fc9f3ba2ce6902f812278d74bf9d90ae332a58dbcc5f9659545f"
+    },
+    "screens/minimal/recall-ru-light-320.png": {
+      "width": 320,
+      "height": 950,
+      "sha256": "b8bd5671906f84a501a4418353e3f74b22574a3a2b92a6f635b322463513d1ca"
+    },
+    "screens/minimal/recall-ru-light-390.png": {
+      "width": 390,
+      "height": 950,
+      "sha256": "11cecde7f7c1cc1541d53e41aac44deae94eb3541645694414cfb9d6344a2acc"
+    },
+    "screens/minimal/recall-ru-light-768.png": {
+      "width": 768,
+      "height": 950,
+      "sha256": "049a96df89d3a003f10895c9540c8d163c6189208598ebc8bc3f5583936f79ec"
+    },
+    "screens/minimal/ru-generated.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "963c624c4afd5a688feeb82061bbe52c065abce1754da6b0dd5421d2e666bbf1"
+    },
+    "screens/minimal/vocabulary-question.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "3f28ea857223eb1819177f2a2401ac9d4cc82fb354eb658507c3521165641bd7"
+    },
+    "screens/pair-preview.png": {
+      "width": 756,
+      "height": 722,
+      "sha256": "de5b182946ca632cf933ccf4da2a7bf86646fd8f7a6a0b50f77ed009bb45783f"
+    },
+    "screens/partial-metadata-failure.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "e8f3af5b2c3bc273cb8c1a0439d3eb6ac32bf611586e7acb9d34e2f41ef36013"
+    },
+    "screens/port-anki.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "d34593d02d99910aebef8539e4d21216c6c659556a0a434183b974bff3471129"
+    },
+    "screens/port-answer.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "88352b174466879327deb25def79f268c31fb8d5c5a46755d7388669d31df39a"
+    },
+    "screens/port-csv.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "2eb45b77e00d9d3864232983713bfb35e5b9e6067038a816cca39025fde7b9fb"
+    },
+    "screens/port-export.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "763219bb0b0e855e74b0ea2daea389ff1c8c7fc60b13f53b31f41c48081f78d9"
+    },
+    "screens/port-repeat.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "43456822e1e02ef5906e89b7aac9b016320fc4cd405329923b2773285bbb09ff"
+    },
+    "screens/port-word.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "43793652430487183e40662af4772489327cd313a14e6cb9f0b4effbfb3ac6bb"
+    },
+    "screens/practice-390.png": {
+      "width": 390,
+      "height": 900,
+      "sha256": "7e85a4689c7f1a7c80346a8faba5d3df149f3622fe70b4b15fb826af08a5ae7f"
+    },
+    "screens/progress.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "66bea0d7112d84e8db9cdea35083de30b86612191f99275628556e4ed3799698"
+    },
+    "screens/recall-en-dark-1280.png": {
+      "width": 1280,
+      "height": 950,
+      "sha256": "8e2c6407680e46bd8c2d0287e8d63f17cea789c322dc04b6eac5b9eca2e0ec5c"
+    },
+    "screens/recall-en-dark-320.png": {
+      "width": 320,
+      "height": 950,
+      "sha256": "33fa1bc06a405bed223eb61721e93dccfb6842c77e3701f0ad7b9548abf1f7e4"
+    },
+    "screens/recall-en-dark-390.png": {
+      "width": 390,
+      "height": 950,
+      "sha256": "d83c3c5306d2b6f269b0a919809b903e9a370299cf7ab74805640df130f11c71"
+    },
+    "screens/recall-en-dark-768.png": {
+      "width": 768,
+      "height": 950,
+      "sha256": "afa57f342cdc93fc6282ff44614aab7594eaf41160dd0f9623acbedc4024c9b9"
+    },
+    "screens/recall-en-light-1280.png": {
+      "width": 1280,
+      "height": 950,
+      "sha256": "217b9024888dab8dc0de2b1a873098d6facf8e9f816bcd0dbc2601a6236444ef"
+    },
+    "screens/recall-en-light-320.png": {
+      "width": 320,
+      "height": 950,
+      "sha256": "99ac3f7e457f1f664eeada3c54130b2bc2a2817760b7e8e5356e9b4cd15438f1"
+    },
+    "screens/recall-en-light-390.png": {
+      "width": 390,
+      "height": 950,
+      "sha256": "687c59dbac5aa649077e655d2a4ce5b6fd9b37585f21a6a2ea1cf922e5e8eac6"
+    },
+    "screens/recall-en-light-768.png": {
+      "width": 768,
+      "height": 950,
+      "sha256": "3f7c5ef0d024f393e5393648abff464d5ead3a1e72c4953801eab6470ce4e825"
+    },
+    "screens/recall-ru-dark-1280.png": {
+      "width": 1280,
+      "height": 950,
+      "sha256": "b332782bd47de157c788f3a6a4de5bbd43616637ba1deb338599d87cfe8d1eab"
+    },
+    "screens/recall-ru-dark-320.png": {
+      "width": 320,
+      "height": 950,
+      "sha256": "172c1d1df39a4b4af34ee54a187a44623d6ebd0493cfbf4909184c7d954729e7"
+    },
+    "screens/recall-ru-dark-390.png": {
+      "width": 390,
+      "height": 950,
+      "sha256": "203712bdc1c8fa3d770de9e73ac1c983c1d6b809899f4bbd36f5b7d52959f253"
+    },
+    "screens/recall-ru-dark-768.png": {
+      "width": 768,
+      "height": 950,
+      "sha256": "714d17157edd455ed383322ff60d3ce9b974f469a78dcd4b687994f7ed687d2b"
+    },
+    "screens/recall-ru-light-1280.png": {
+      "width": 1280,
+      "height": 950,
+      "sha256": "6eb0922f96a9515ee966ec1b080f71daf153a0c978ebdbaef1baac20dc5809cc"
+    },
+    "screens/recall-ru-light-320.png": {
+      "width": 320,
+      "height": 950,
+      "sha256": "acd6c5194ec60c2f0e5a5514d13258a8535c29ffaf97c85398ad072dac2618df"
+    },
+    "screens/recall-ru-light-390.png": {
+      "width": 390,
+      "height": 950,
+      "sha256": "7c9b923865517a1b3d6192b0ac02f148148b66161fb9e40ad61cf63df03ba061"
+    },
+    "screens/recall-ru-light-768.png": {
+      "width": 768,
+      "height": 950,
+      "sha256": "1286ae1c94f71f1aff71dd0a2b990662d2acc88875b3e5770d23ccf9185eff8c"
+    },
+    "screens/ru-generated.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "192b3e25281d8cc9f9d58650bd22d1b46b9ac71dd895fa2cedd60a589f91f149"
+    },
+    "screens/two-leaves.png": {
+      "width": 703,
+      "height": 842,
+      "sha256": "7b3c090bba146c7c49a4b478b4281c446789b419fc54d76368c6bad3fe905045"
+    },
+    "screens/vocabulary-question.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "d2a3e974794781b773bb660817de2b8291dbe0528dc556fb37319824f617b6eb"
+    }
+  },
+  "gate": {
+    "name": "Intelligence-Gate-native-R25.5.mp4",
+    "sha256": "9148f2e6d051a2b29a343204492ae6321d7ca2bc0f50f6bcc7bb84488b6797bc",
+    "codec_name": "h264",
+    "width": 1600,
+    "height": 1000,
+    "duration": "35.583333",
+    "nb_frames": "427"
+  },
+  "video": {
+    "name": "Recall-native-R25.5.mp4",
+    "sha256": "0e32137b6ec710c57b25bfb6d3e76d271f6c707e50237048fcbd4e3e2678b785",
+    "codec_name": "h264",
+    "width": 1600,
+    "height": 1000,
+    "duration": "38.083333",
+    "nb_frames": "457"
+  }
+}
