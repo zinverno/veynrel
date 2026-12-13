@@ -33,3 +33,9 @@ The finance fold operates on decimal strings and refuses duplicate attempts, mis
 [Results](../r254/LEADERBOARD.md) · [Preregistered thresholds](../r254/PROTOCOL.md) · [Replay without a provider](../r254/REPLAY.md) · [All 98 criteria](../r254/ACCEPTANCE.csv) · [Previous matrix after CI](../r254/history/ACCEPTANCE-after-CI.csv)
 
 The R25.4 report separates new routing decisions from replay of the previous decisions, new desktop operations, and historical checks. Human REC-Q and the next blind Recall audit remain sealed.
+
+## R25.5 · final competitive quality gate
+
+[Leaderboard](../r255/LEADERBOARD.md) · [Protocol](../r255/PROTOCOL.md) · [Offline replay](../r255/REPLAY.md) · [98 criteria](../r255/ACCEPTANCE.csv) · [History after R25.4 CI](../r255/history/ACCEPTANCE-after-CI.csv)
+
+The new independent Organization comparison uses 96 paired assignments and topic-level uncertainty. The Recall classifier comparison uses disclosed development pairs. Two blind AI ratings of card generation remain preliminary. Historical Discover and Health results retain their original scope.

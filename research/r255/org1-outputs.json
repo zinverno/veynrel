@@ -1,0 +1,236 @@
+[
+  {
+    "id": "66638a9a103b60b4",
+    "path": "Inbox/Step by step.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "platform-lift-outage-step-free-route",
+      "projectId": null
+    }
+  },
+  {
+    "id": "e557b10276d0a06a",
+    "path": "Inbox/The day after.md",
+    "status": "resolved",
+    "folder": "Botany",
+    "fields": {
+      "typeId": "botany",
+      "title": "grass-regrowth-check",
+      "projectId": null
+    }
+  },
+  {
+    "id": "f79bbb9470c87e7d",
+    "path": "Inbox/Along the old line.md",
+    "status": "ambiguous"
+  },
+  {
+    "id": "44f7d2b35c559c7b",
+    "path": "Inbox/Старая коробка.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "melody-transcription-notes",
+      "projectId": null
+    }
+  },
+  {
+    "id": "45560eae816a35b1",
+    "path": "Inbox/Back again.md",
+    "status": "resolved",
+    "folder": "Design",
+    "fields": {
+      "typeId": "design",
+      "title": "towel-pictogram-label-test",
+      "projectId": null
+    }
+  },
+  {
+    "id": "f36e04d168a356e1",
+    "path": "Inbox/From the fruit stall.md",
+    "status": "resolved",
+    "folder": "Botany",
+    "fields": {
+      "typeId": "botany",
+      "title": "pepper-seed-sprouting-observation",
+      "projectId": null
+    }
+  },
+  {
+    "id": "f101699d4518d517",
+    "path": "Inbox/Вечер пятницы.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "traffic-light-wait-time",
+      "projectId": null
+    }
+  },
+  {
+    "id": "4cefcffdbf2d6160",
+    "path": "Inbox/Meltwater.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "thaw-scene-sampled-drops-melody",
+      "projectId": null
+    }
+  },
+  {
+    "id": "e3ab41f05d7af2e0",
+    "path": "Inbox/После обжига.md",
+    "status": "invalid"
+  },
+  {
+    "id": "c0d092c1bac947d9",
+    "path": "Inbox/A shorter wait.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "passing-loop-reopening",
+      "projectId": null
+    }
+  },
+  {
+    "id": "048b60ec30feedae",
+    "path": "Inbox/Past midnight.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "night-train-bus-connection",
+      "projectId": null
+    }
+  },
+  {
+    "id": "99ab9ecc2bd4db45",
+    "path": "Inbox/Край обрыва.md",
+    "status": "resolved",
+    "folder": "Botany",
+    "fields": {
+      "typeId": "botany",
+      "title": "juniper-slope-observation",
+      "projectId": null
+    }
+  },
+  {
+    "id": "b3ffc672fdae9872",
+    "path": "Inbox/До ледохода.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "ice-crossing-closure-ferry-bus",
+      "projectId": null
+    }
+  },
+  {
+    "id": "c2d1f84e7e013e4b",
+    "path": "Inbox/Два причала.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "ferry-ticket-bicycle-rules",
+      "projectId": null
+    }
+  },
+  {
+    "id": "de3791f52567876f",
+    "path": "Inbox/Следы на насте.md",
+    "status": "unclassified"
+  },
+  {
+    "id": "b8c587309d57d61c",
+    "path": "Inbox/Глина и пластик.md",
+    "status": "resolved",
+    "folder": "Botany",
+    "fields": {
+      "typeId": "botany",
+      "title": "pelargonium-cuttings-root-comparison",
+      "projectId": null
+    }
+  },
+  {
+    "id": "3c8bfd36b77f8ad4",
+    "path": "Inbox/Полоса щебня.md",
+    "status": "resolved",
+    "folder": "Botany",
+    "fields": {
+      "typeId": "botany",
+      "title": "botany-railway-wildflowers-july",
+      "projectId": null
+    }
+  },
+  {
+    "id": "e74ff125064f25e3",
+    "path": "Inbox/Издалека.md",
+    "status": "resolved",
+    "folder": "Design",
+    "fields": {
+      "typeId": "design",
+      "title": "festival-poster-date-hierarchy",
+      "projectId": null
+    }
+  },
+  {
+    "id": "95a90c6f472db7ed",
+    "path": "Inbox/У второго шлюза.md",
+    "status": "invalid"
+  },
+  {
+    "id": "a4cc106457c884df",
+    "path": "Inbox/Two scales.md",
+    "status": "unclassified"
+  },
+  {
+    "id": "9855c97e64d6f55c",
+    "path": "Inbox/К первой паре.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "bike-route-dorm-campus",
+      "projectId": null
+    }
+  },
+  {
+    "id": "1945e878c7bcdaef",
+    "path": "Inbox/Before opening time.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "delivery-slot-queue-optimization",
+      "projectId": null
+    }
+  },
+  {
+    "id": "d5fec13b517c741c",
+    "path": "Inbox/After the stalls close.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "festival-tram-shuttle-diversion",
+      "projectId": null
+    }
+  },
+  {
+    "id": "8584807e8209521d",
+    "path": "Inbox/Снова дома.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "прямой-троллейбус-с-вокзала",
+      "projectId": null
+    }
+  }
+]

@@ -334,9 +334,30 @@ export async function runOrganization({
   await picture("discovery");
   await go("proposals");
   await picture("observations");
-  await connect(legacy);
-  await visible(action("migrate"));
-  await picture("legacy-connected");
+  // The host can still be indexing when the registry first becomes visible.
+  // Wait before opening a ticket. Never suppress invalidation of an open review.
+  await ev(`(()=>{
+    const state=window.registryStartup={last:performance.now(),events:[],refs:[]};
+    for (const [source,names] of [[app.vault,['create','modify','delete','rename']],
+      [app.metadataCache,['changed','resolved']],[app.workspace,['file-open','layout-change']]]) {
+      for (const name of names) state.refs.push([source,source.on(name,()=>{
+        state.last=performance.now();state.events.push(name);
+      })]);
+    }
+  })()`);
+  try {
+    await connect(legacy);
+    await visible(action("migrate"));
+    await picture("legacy-connected");
+    await wait("performance.now()-registryStartup.last>=600");
+  } finally {
+    report.registryStartup=await ev(`(()=>{
+      const {refs,events}=window.registryStartup;
+      for(const [source,ref] of refs)source.offref(ref);
+      delete window.registryStartup;
+      return events;
+    })()`);
+  }
   const original = fs.readFileSync(vault + "/" + legacy, "utf8");
   await go("migrate");
   await visible("[data-registry=confirm]");
