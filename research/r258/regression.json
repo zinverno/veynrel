@@ -1,0 +1,57 @@
+{
+  "base": "d2de4d3ab259c2670553adb78adcd8e25340fa6f",
+  "exits": {
+    "full": 0,
+    "full-lint": 0,
+    "recall-mut": 0,
+    "proposals-mut": 0,
+    "org-mut": 0,
+    "lab": 0,
+    "isolation": 0
+  },
+  "logSHA256": {
+    "full": "e33a209bf83a97de45afbee30908380bdcc0c36b0f96bf1f6788d21e2d36db41",
+    "full-lint": "79228ad4d6c721699c7efabef1a3055b939fd3c5ceee7aa2261461acba92a6bc",
+    "recall-mut": "cf4600f81adcb307921aa14c259b3b5694ccf89332bc0c9733aafe7690561a4f",
+    "proposals-mut": "27e62728cb150824a768a50a11945b5ef7c7f005f6c828190b696727eea961a0",
+    "org-mut": "6e6a4476f96af8b352ce20730e685a9c3e207897bda7e0d292e836079dd00552",
+    "lab": "e41f5b5abb045943ad8cdeaf6888b08e484050b9a2af42746411083a598e0cff",
+    "isolation": "147b1a3d0d44311a4e4fb4954b4c21cbd0eece4a17fb0bcfe6c6d05602a0b4ed",
+    "archive": "c5cae9653c15c17a150bae3721e5e19b08040734fde5a4f680853720bade9532"
+  },
+  "observed": {
+    "full": [
+      "5988 passed",
+      "252 passed"
+    ],
+    "full-lint": [
+      "0 errors, 6 warnings"
+    ],
+    "recall-mut": [
+      "11/11"
+    ],
+    "proposals-mut": [
+      "5/5"
+    ],
+    "org-mut": [
+      "5/5"
+    ],
+    "lab": [
+      "Ran 11 tests",
+      "OK"
+    ],
+    "isolation": [
+      "pass 2",
+      "fail 0"
+    ],
+    "archive": [
+      "96 passed",
+      "Verified R25.7"
+    ]
+  },
+  "assets": {
+    "main.js": "85cff4ac7aed91a8814127348f955c21be9bb5dc2e5f352166793e49b194e64a",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+  }
+}
