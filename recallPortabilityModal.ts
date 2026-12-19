@@ -98,7 +98,13 @@ export function openRecallPortability(app:App,port:RecallProductPort) {
   const modal=new Modal(app);
   let current:AbortController|undefined;
   const parent=modal.contentEl;
-  modal.onClose=()=>{ current?.abort(); parent.empty(); };
+  const trigger = parent.ownerDocument.activeElement?.closest<HTMLElement>('[data-health-action="recall-portability"]');
+  modal.onClose=()=>{
+    current?.abort(); parent.empty();
+    // Ingestion may have replaced the invoking control during the dialog.
+    const doc=parent.ownerDocument;
+    if (trigger) (trigger.isConnected ? trigger : doc.querySelector<HTMLElement>('[data-health-action="recall-portability"]'))?.focus();
+  };
   modal.setTitle(l("Словарь и перенос карточек","Vocabulary and card transfer"));
   parent.addClass("veynrel-recall-draft");
   const form=parent.createDiv();
@@ -107,14 +113,14 @@ export function openRecallPortability(app:App,port:RecallProductPort) {
     ["word",l("Новое слово или фраза","New word or phrase")],["veynrel",l("Импорт Veynrel CSV","Import Veynrel CSV")],
     ["export",l("Экспорт выборки в Veynrel CSV","Export selection as Veynrel CSV")]]);
   const editor=form.createDiv();
-  const status=parent.createEl("p",{attr:{role:"status"}});
+  const status=parent.createEl("p",{attr:{role:"status",tabindex:"-1"}});
   const output=parent.createDiv();
   const invalidate=()=>{ current?.abort(); status.empty(); output.empty(); };
   const fail=(e:unknown)=>{
     const error=e instanceof ImportError?e:new ImportError("stale");
     const reason=(error.line?l("Строка ","Row ")+error.line+" · ":"")+problem(error.problem);
     if (!parent.isConnected) { new Notice(reason); return; }
-    output.empty(); status.setText(reason);
+    output.empty(); status.setText(reason); status.focus();
   };
   const render=()=>{
     invalidate(); editor.empty();
@@ -185,23 +191,26 @@ export function openRecallPortability(app:App,port:RecallProductPort) {
         details.createEl("pre",{cls:"veynrel-recall-pair",attr:{tabindex:"0"},text:
           l("Источник · ","Source · ")+plan.sourceHash+"\n"+l("План · ","Plan · ")+plan.planHash+"\n\n"+plan.content});
         const confirm=healthButton(output,l("Создать заметку и добавить карточки","Create note and add cards"),()=>{
-          if (token.signal.aborted) return;
+          if (token.signal.aborted || confirm.disabled) return;
           confirm.disabled=true;
           status.setText(l("Сохранение…","Saving…"));
-          form.hidden=true;
+          form.hidden=true; status.focus();
           void apply(reader).then(undo=>{
             const message=l("Карточки добавлены · ","Cards added · ")+path;
             if (token.signal.aborted) { new Notice(message); return; }
             status.setText(message); output.empty();
-            healthButton(output,l("Отменить импорт","Undo import"),()=>{
+            const cancel=healthButton(output,l("Отменить импорт","Undo import"),()=>{
               output.empty();
               output.createEl("p",{text:l("Заметка отправится в корзину, карточки останутся в архиве. Доступно до новых изменений.",
                 "Moves this note to trash and retains the cards in the archive. Available until the next change.")});
               const remove=healthButton(output,l("Переместить в корзину","Move to trash"),()=>{
+                if (remove.disabled) return;
                 remove.disabled=true;
-                void undo().then(()=>{ output.empty(); status.setText(l("Импорт отменён.","Import undone.")); }).catch(fail);
+                void undo().then(()=>{ output.empty(); status.setText(l("Импорт отменён." ,"Import undone.")); status.focus(); }).catch(fail);
               },"recall-import-confirm-undo");
+              remove.focus();
             },"recall-import-undo");
+            if (parent.ownerDocument.activeElement===status) cancel.focus();
           }).catch(fail);
         },"recall-import-apply",false,true);
       } catch(e) { if (!token.signal.aborted) fail(e); }
