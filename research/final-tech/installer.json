@@ -1,0 +1,18 @@
+{
+  "archive": "Veynrel-2.6.0-final-tech-TEST.zip",
+  "sha256": "695dccdbe7ff3fb7d6adf4d889eeb441ade97e526304d417056e1b4acc49acd0",
+  "assets": {
+    "main.js": "effeb081a994ed49e7698c67c075976a91ea0978ea0098f93bc1aa5068b2e609",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+  },
+  "bytes": 785665,
+  "sizes": {
+    "main.js": 3232303,
+    "manifest.json": 310,
+    "styles.css": 253211
+  },
+  "version": "2.5.0",
+  "release": false,
+  "receipt": "62de80282dfd6011873ded1aacb2f81eec38b013ee8e9adcea1922742916725a"
+}

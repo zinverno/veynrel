@@ -1,0 +1,1966 @@
+{
+  "core": {
+    "fresh2": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 49.6,
+      "startedAt": 1797722734.5157847,
+      "rawSHA256": "b911a16e295a73b2816a1ff4e932db821bac34e85eccd07b252b17e74159e3eb",
+      "checks": [
+        "Fresh install loads default settings without keys or a Recall store",
+        "RU generation uses the captured editor and admits two questions",
+        "One native Ctrl+Z removes generation and preserves earlier manual typing",
+        "Native Ctrl+Shift+Z restores the identical block and active cards",
+        "A later manual edit has its own Undo step",
+        "Existing command appends EN questions through the same generator",
+        "Reading-view generation activates the editor, saves the actual file and admits the queue",
+        "Reading-view Undo invalidates the active queue and preserves adjacent typing",
+        "Reading-view Redo restores the exact saved block and queue",
+        "Typing after Reading-view generation remains a separate Undo step",
+        "Metadata failure reports a partial result while keeping the saved questions",
+        "Retry-load and Refresh recover saved questions and exact schedules without regenerating",
+        "Vocabulary imports locally with two independent directions",
+        "An unrecognized vocabulary heading reports the note and preserves existing cards",
+        "Malformed vocabulary entry reports the exact line without a model request",
+        "Parent scope excludes db2 from counters and question",
+        "Native rating key 3 commits one review in the selected topic",
+        "Undo appends an inverse and restores exact previous schedule",
+        "Vocabulary hides translation until reveal and shows language direction",
+        "Rename, reorder and retag preserve IDs and schedules",
+        "Disabling reverse direction retires its cards without deleting progress",
+        "Re-enabling reverse restores exact histories",
+        "A new dictionary on the renamed source path imports independent cards",
+        "Reviewing the reused path leaves the moved dictionary history unchanged",
+        "Full refresh and repeated moves retain both independent dictionaries",
+        "Three saved prose edits issue zero cards.json writes in native Obsidian",
+        "Length completion makes no insertion",
+        "Malformed output makes no insertion and no repair request",
+        "Source edits while the model waits are preserved and block generation apply",
+        "Long input is rejected before transport",
+        "Explicit selection bounds long-note generation",
+        "Quoted draft cancel preserves bytes, Apply saves only the edited selection with provenance",
+        "Suspend excludes the current identity without deleting it",
+        "Resume leaves the card eligible for study",
+        "Source-only change produces a stale quote lead",
+        "Manual Apply and versioned exercise ingestion work offline",
+        "cloze answer absent until explicit reveal",
+        "typed answer absent until explicit reveal",
+        "Explicit alternate answer is accepted",
+        "practice answer absent until explicit reveal",
+        "Long rubric wraps in a narrow review",
+        "choice answer absent until explicit reveal",
+        "Library filters to four exercises",
+        "Exam saves fixed IDs and progress without answer text",
+        "Owner restart preserves prompt and exact vocabulary schedules",
+        "Full Obsidian process restart preserves vocabulary history and prompt",
+        "Reused-path dictionary history survives full process restart independently",
+        "Exam resumes after process restart on the second prompt",
+        "en/light/320: localized Recall without horizontal overflow",
+        "en/light/390: localized Recall without horizontal overflow",
+        "en/light/768: localized Recall without horizontal overflow",
+        "en/light/1280: localized Recall without horizontal overflow",
+        "en/dark/320: localized Recall without horizontal overflow",
+        "en/dark/390: localized Recall without horizontal overflow",
+        "en/dark/768: localized Recall without horizontal overflow",
+        "en/dark/1280: localized Recall without horizontal overflow",
+        "ru/light/320: localized Recall without horizontal overflow",
+        "ru/light/390: localized Recall without horizontal overflow",
+        "ru/light/768: localized Recall without horizontal overflow",
+        "ru/light/1280: localized Recall without horizontal overflow",
+        "ru/dark/320: localized Recall without horizontal overflow",
+        "ru/dark/390: localized Recall without horizontal overflow",
+        "ru/dark/768: localized Recall without horizontal overflow",
+        "ru/dark/1280: localized Recall without horizontal overflow"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9"
+      },
+      "assets": {
+        "main.js": "effeb081a994ed49e7698c67c075976a91ea0978ea0098f93bc1aa5068b2e609",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+      },
+      "fixtureRequests": 10
+    },
+    "minimal": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 52.769,
+      "startedAt": 1797722784.8637545,
+      "rawSHA256": "b18b95dfb0a360fae9482bbdb1b0a99de2e46661ecf58f68c9e08a2ecb3c472b",
+      "checks": [
+        "Fresh install loads default settings without keys or a Recall store",
+        "RU generation uses the captured editor and admits two questions",
+        "One native Ctrl+Z removes generation and preserves earlier manual typing",
+        "Native Ctrl+Shift+Z restores the identical block and active cards",
+        "A later manual edit has its own Undo step",
+        "Existing command appends EN questions through the same generator",
+        "Reading-view generation activates the editor, saves the actual file and admits the queue",
+        "Reading-view Undo invalidates the active queue and preserves adjacent typing",
+        "Reading-view Redo restores the exact saved block and queue",
+        "Typing after Reading-view generation remains a separate Undo step",
+        "Metadata failure reports a partial result while keeping the saved questions",
+        "Retry-load and Refresh recover saved questions and exact schedules without regenerating",
+        "Vocabulary imports locally with two independent directions",
+        "An unrecognized vocabulary heading reports the note and preserves existing cards",
+        "Malformed vocabulary entry reports the exact line without a model request",
+        "Parent scope excludes db2 from counters and question",
+        "Native rating key 3 commits one review in the selected topic",
+        "Undo appends an inverse and restores exact previous schedule",
+        "Vocabulary hides translation until reveal and shows language direction",
+        "Rename, reorder and retag preserve IDs and schedules",
+        "Disabling reverse direction retires its cards without deleting progress",
+        "Re-enabling reverse restores exact histories",
+        "A new dictionary on the renamed source path imports independent cards",
+        "Reviewing the reused path leaves the moved dictionary history unchanged",
+        "Full refresh and repeated moves retain both independent dictionaries",
+        "Three saved prose edits issue zero cards.json writes in native Obsidian",
+        "Length completion makes no insertion",
+        "Malformed output makes no insertion and no repair request",
+        "Source edits while the model waits are preserved and block generation apply",
+        "Long input is rejected before transport",
+        "Explicit selection bounds long-note generation",
+        "Quoted draft cancel preserves bytes, Apply saves only the edited selection with provenance",
+        "Suspend excludes the current identity without deleting it",
+        "Resume leaves the card eligible for study",
+        "Source-only change produces a stale quote lead",
+        "Manual Apply and versioned exercise ingestion work offline",
+        "cloze answer absent until explicit reveal",
+        "typed answer absent until explicit reveal",
+        "Explicit alternate answer is accepted",
+        "practice answer absent until explicit reveal",
+        "Long rubric wraps in a narrow review",
+        "choice answer absent until explicit reveal",
+        "Library filters to four exercises",
+        "Exam saves fixed IDs and progress without answer text",
+        "Owner restart preserves prompt and exact vocabulary schedules",
+        "Full Obsidian process restart preserves vocabulary history and prompt",
+        "Reused-path dictionary history survives full process restart independently",
+        "Exam resumes after process restart on the second prompt",
+        "Minimal 9.1.4 loaded",
+        "en/light/320: localized Recall without horizontal overflow",
+        "en/light/390: localized Recall without horizontal overflow",
+        "en/light/768: localized Recall without horizontal overflow",
+        "en/light/1280: localized Recall without horizontal overflow",
+        "en/dark/320: localized Recall without horizontal overflow",
+        "en/dark/390: localized Recall without horizontal overflow",
+        "en/dark/768: localized Recall without horizontal overflow",
+        "en/dark/1280: localized Recall without horizontal overflow",
+        "ru/light/320: localized Recall without horizontal overflow",
+        "ru/light/390: localized Recall without horizontal overflow",
+        "ru/light/768: localized Recall without horizontal overflow",
+        "ru/light/1280: localized Recall without horizontal overflow",
+        "ru/dark/320: localized Recall without horizontal overflow",
+        "ru/dark/390: localized Recall without horizontal overflow",
+        "ru/dark/768: localized Recall without horizontal overflow",
+        "ru/dark/1280: localized Recall without horizontal overflow"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9"
+      },
+      "assets": {
+        "main.js": "effeb081a994ed49e7698c67c075976a91ea0978ea0098f93bc1aa5068b2e609",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+      },
+      "fixtureRequests": 10
+    },
+    "upgrade-stable": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 15.48,
+      "startedAt": 1797722837.9949293,
+      "rawSHA256": "aa8c26c44d0591781ab3a7dee26334c64da385e37eebbe1d92601f303a688f8f",
+      "checks": [
+        "Both old study and vocabulary progress, including a retired identity",
+        "V4 opens without a write, invented events or changed settings",
+        "Verified backup and inverse survive a complete process restart",
+        "Old reader refuses v5 without overwriting schedules",
+        "Complete rollback restores all six identities, settings, indexes, hotkeys and Markdown without transport"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9"
+      },
+      "assets": {
+        "main.js": "effeb081a994ed49e7698c67c075976a91ea0978ea0098f93bc1aa5068b2e609",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+      },
+      "upgrade": {
+        "source": "5b08eb97adb64ce917f1d144b1be350a8f0bd3d1",
+        "old": {
+          "main.js": "6cadd1daba82e551c3edbcbaf34146da41d72bc94cc34404925f28b538a23c24",
+          "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+          "styles.css": "68c2ea76079e7713228999b6f866bfb101119d938f55205cbbb72b55f952fdb8"
+        },
+        "prior": "01aec51306b0018e75bfd684f85a8dcd38eb3c18c38cc457679207a9fb67f6a5",
+        "before": {
+          "Legacy.md": "0e01704a8e960120b963e330d40094e8a1dd4c2ef11dd7a2eb0b511dfd9a314a",
+          "Words.md": "2e6b3f5cc351852c23c7dba0da7933fbcc88497e66ccd3e9aa9024672599b25d",
+          ".obsidian/hotkeys.json": "ece790dd38d0fe9d87a3c4f988770c23793766eff96a8f05757dd4e602630f4d",
+          ".obsidian/plugins/ai-knowledge-hub/data.json": "5a139c14b314db6013abb036251fdc99456f35593d9ae912598b6509d454bc6f",
+          ".obsidian/plugins/ai-knowledge-hub/semantic-index/vector-index.bin": "a27adc9eb67e5d5660ea19ebd36663b6c91077b82547bc8e1aa1d093dbf84df9",
+          ".obsidian/plugins/ai-knowledge-hub/semantic-index/vector-manifest.json": "757457c2c2361e0b68421fcf316266668f73d334bbceed4bab31a34328cb5e60"
+        },
+        "after": {
+          "Legacy.md": "0e01704a8e960120b963e330d40094e8a1dd4c2ef11dd7a2eb0b511dfd9a314a",
+          "Words.md": "2e6b3f5cc351852c23c7dba0da7933fbcc88497e66ccd3e9aa9024672599b25d",
+          ".obsidian/hotkeys.json": "ece790dd38d0fe9d87a3c4f988770c23793766eff96a8f05757dd4e602630f4d",
+          ".obsidian/plugins/ai-knowledge-hub/data.json": "5a139c14b314db6013abb036251fdc99456f35593d9ae912598b6509d454bc6f",
+          ".obsidian/plugins/ai-knowledge-hub/semantic-index/vector-index.bin": "a27adc9eb67e5d5660ea19ebd36663b6c91077b82547bc8e1aa1d093dbf84df9",
+          ".obsidian/plugins/ai-knowledge-hub/semantic-index/vector-manifest.json": "757457c2c2361e0b68421fcf316266668f73d334bbceed4bab31a34328cb5e60"
+        },
+        "v5": "939244598875cf8c6f5f4f20442f2626d4910255764707386b82ee33fd1cb14d",
+        "rollback": "01aec51306b0018e75bfd684f85a8dcd38eb3c18c38cc457679207a9fb67f6a5"
+      },
+      "fixtureRequests": 0
+    },
+    "upgrade-redesign": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 17.033,
+      "startedAt": 1797722854.1743727,
+      "rawSHA256": "c934d329d8c0e57987628728e6ab7c5eda8d27b57387d568f128b0d47a085215",
+      "checks": [
+        "Both old study and vocabulary progress, including a retired identity",
+        "V4 opens without a write, invented events or changed settings",
+        "Verified backup and inverse survive a complete process restart",
+        "Old reader refuses v5 without overwriting schedules",
+        "Complete rollback restores all six identities, settings, indexes, hotkeys and Markdown without transport"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9"
+      },
+      "assets": {
+        "main.js": "effeb081a994ed49e7698c67c075976a91ea0978ea0098f93bc1aa5068b2e609",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+      },
+      "upgrade": {
+        "source": "3d63d9f1a2ce5678a598c844859ecc157bf69628",
+        "old": {
+          "main.js": "3c7f73b1716ab935741f43b273caff3db41075ca019482a625f40fffb9b03db4",
+          "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+          "styles.css": "1519bbe403bcfdb518da98b20335ac881434dfc94b6feb4e3218d5427c67bb01"
+        },
+        "prior": "1b622c8b3a6afee39300c103917b3b497562c5c9a9f69c5d43639da0810b17f2",
+        "before": {
+          "Legacy.md": "0e01704a8e960120b963e330d40094e8a1dd4c2ef11dd7a2eb0b511dfd9a314a",
+          "Words.md": "2e6b3f5cc351852c23c7dba0da7933fbcc88497e66ccd3e9aa9024672599b25d",
+          ".obsidian/hotkeys.json": "ece790dd38d0fe9d87a3c4f988770c23793766eff96a8f05757dd4e602630f4d",
+          ".obsidian/plugins/ai-knowledge-hub/data.json": "ec6e4b446c6b52fd6a13884a5ddfa2c59131ab0cbcf5d7c93e64089edd50d92a",
+          ".obsidian/plugins/ai-knowledge-hub/semantic-index/vector-index.bin": "a27adc9eb67e5d5660ea19ebd36663b6c91077b82547bc8e1aa1d093dbf84df9",
+          ".obsidian/plugins/ai-knowledge-hub/semantic-index/vector-manifest.json": "757457c2c2361e0b68421fcf316266668f73d334bbceed4bab31a34328cb5e60"
+        },
+        "after": {
+          "Legacy.md": "0e01704a8e960120b963e330d40094e8a1dd4c2ef11dd7a2eb0b511dfd9a314a",
+          "Words.md": "2e6b3f5cc351852c23c7dba0da7933fbcc88497e66ccd3e9aa9024672599b25d",
+          ".obsidian/hotkeys.json": "ece790dd38d0fe9d87a3c4f988770c23793766eff96a8f05757dd4e602630f4d",
+          ".obsidian/plugins/ai-knowledge-hub/data.json": "ec6e4b446c6b52fd6a13884a5ddfa2c59131ab0cbcf5d7c93e64089edd50d92a",
+          ".obsidian/plugins/ai-knowledge-hub/semantic-index/vector-index.bin": "a27adc9eb67e5d5660ea19ebd36663b6c91077b82547bc8e1aa1d093dbf84df9",
+          ".obsidian/plugins/ai-knowledge-hub/semantic-index/vector-manifest.json": "757457c2c2361e0b68421fcf316266668f73d334bbceed4bab31a34328cb5e60"
+        },
+        "v5": "d873a916c023f3db7eded91f8a93662c7df12c4c419f7274ba2c1691cde22f22",
+        "rollback": "1b622c8b3a6afee39300c103917b3b497562c5c9a9f69c5d43639da0810b17f2"
+      },
+      "fixtureRequests": 0
+    },
+    "r24-workshop": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 42.885,
+      "startedAt": 1797722691.0720968,
+      "rawSHA256": "47b46b4911a497a16502840dc4fdb6bf3c8e5843f67245c0d8b676b4c8a40724",
+      "checks": [
+        "Fresh inventory is complete and ungraded",
+        "Pausing prevents an accidental reveal",
+        "Active time stored only with confirmed grade",
+        "Explicit v5 transfer is complete",
+        "Forecast 7 days with separate current and scenario columns",
+        "Forecast 30 days with separate current and scenario columns",
+        "Forecast 90 days with separate current and scenario columns",
+        "Insufficient data cannot activate personal weights",
+        "Approved dates and policy changed with no new review",
+        "Exact policy and schedules restored after application restart",
+        "Import starts with a complete current inventory",
+        "csv preview leaves the destination and inventory untouched",
+        "csv exact Markdown read-back and fresh independent schedules",
+        "A repeated CSV identifies its source and has no confirmation action",
+        "word preview leaves the destination and inventory untouched",
+        "word exact Markdown read-back and fresh independent schedules",
+        "Two senses produce exactly two forward cards and one reverse card",
+        "Portable CSV retains the selected directions and variants without paths or scheduling data",
+        "Exported senses map back to all three present identities and cannot be added twice",
+        "Word answers and examples are absent until reveal",
+        "A declared alternative matches in context before manual grading",
+        "Only the chosen word direction changed schedule",
+        "anki preview leaves the destination and inventory untouched",
+        "anki exact Markdown read-back and fresh independent schedules",
+        "Undo requires a separate decision and the note still exists",
+        "Anki text undo removes only the imported note and archives its card",
+        "Full chronological export retains both administrative operations"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9"
+      },
+      "assets": {
+        "main.js": "effeb081a994ed49e7698c67c075976a91ea0978ea0098f93bc1aa5068b2e609",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+      },
+      "fullLog": 2,
+      "fixtureRequests": 0
+    },
+    "r25c-cloud": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 12.943,
+      "startedAt": 1797722623.1649585,
+      "rawSHA256": "77e4f30756b75685ce9938b999f37f825b8b456d7218a044424d9a6252a1c59b",
+      "checks": [
+        "Two explicit study cards available; model access stubbed in the isolated renderer",
+        "Cross-script lead is available without a request",
+        "Priority queue is smaller than the full set",
+        "Reviewers can recover every secondary candidate without network or grades",
+        "Deep review widens the local set only on request",
+        "Unchecked consent blocks submission. No provider traffic or private source in preview",
+        "One bounded POST, rendered advice and excerpts, no vault metadata or schedule change",
+        "A broken body after headers keeps the generation ID pending",
+        "Two explicit study cards available; model access stubbed in the isolated renderer",
+        "No retry or even metadata fetch after restart",
+        "Durable records preserve intent and receipt status without cards, key or path",
+        "Explicit read-only reconciliation releases the hold without replay or grading"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9"
+      },
+      "assets": {
+        "main.js": "effeb081a994ed49e7698c67c075976a91ea0978ea0098f93bc1aa5068b2e609",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+      },
+      "fixtureRequests": 0
+    },
+    "r25c-cloud-video": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 21.541,
+      "startedAt": 1797722636.3658721,
+      "rawSHA256": "66fdc6d806280a3ca7d85dffd200024bfb644605bd79fcb6f3913c2a17c71da5",
+      "checks": [
+        "Two explicit study cards available; model access stubbed in the isolated renderer",
+        "Cross-script lead is available without a request",
+        "Priority queue is smaller than the full set",
+        "Reviewers can recover every secondary candidate without network or grades",
+        "Deep review widens the local set only on request",
+        "Unchecked consent blocks submission. No provider traffic or private source in preview",
+        "One bounded POST, rendered advice and excerpts, no vault metadata or schedule change",
+        "A broken body after headers keeps the generation ID pending",
+        "Two explicit study cards available; model access stubbed in the isolated renderer",
+        "No retry or even metadata fetch after restart",
+        "Durable records preserve intent and receipt status without cards, key or path",
+        "Explicit read-only reconciliation releases the hold without replay or grading",
+        "Opt-in generation keeps custom text, adds the guard once and makes no request"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9"
+      },
+      "assets": {
+        "main.js": "effeb081a994ed49e7698c67c075976a91ea0978ea0098f93bc1aa5068b2e609",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+      },
+      "fixtureRequests": 0
+    },
+    "semantic-floating-radial": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 45.227,
+      "startedAt": 1797722871.74519,
+      "rawSHA256": "62f89bd8a2b648579083ef4fc5297488e674d4f56362f999c192f27aa386481b",
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "T01 idle is passive with no pinned item",
+        "EN 16 labels and icons sit over their own hit targets",
+        "T02 hover previews without selecting",
+        "T03 temporary preview cannot launch pinned target",
+        "T03 pointer leave restores selection",
+        "T03 explanation precedes dispatch",
+        "T05 all IDs shared by list and wheel",
+        "T07 arrow focus previews only",
+        "T07 select then Tab reaches visible Open",
+        "T07 confirmation reachable with Tab without dispatch",
+        "T07 keyboard opening reaches the instructions owner",
+        "T08 Settings reachable",
+        "T04 narrow filtered list fits the leaf",
+        "T04 no matches and clear",
+        "T04 Escape restores all 16 entries",
+        "RU 16 labels and icons sit over their own hit targets",
+        "T09 RU zoom switches to list without overflow",
+        "F01 toggle retains anchor and owns a stable group",
+        "F02 bottom-right hit targets and caption inside active leaf, no overlap",
+        "bottom-right hover keeps all targets fixed and the caption clear",
+        "F06 pointer describes the tag action without launching it",
+        "F01 center closes",
+        "F04 last intent wins",
+        "F05 Escape returns to center",
+        "F04 F12 Space opens once, Tab reaches style and reduced motion disables motion",
+        "F06 keyboard tooltip and exact scope",
+        "Accessibility tree describes each action with its own scope",
+        "F12 accessibility tree has localized launcher and action names, closed controls excluded",
+        "Arrows visit the six actions in order and return to the center",
+        "F12 arrow follows stable action order",
+        "F08 keyboard delivers exactly one captured selection and no writes",
+        "F09 lost selection will not dispatch whole note",
+        "style describes a whole note without a selection",
+        "recall describes a whole note without a selection",
+        "F09 explicit whole-note handoff",
+        "F05 outside pointer reaches editor",
+        "F02 left hit targets and caption inside active leaf, no overlap",
+        "F02 top-left hit targets and caption inside active leaf, no overlap",
+        "F02 top hit targets and caption inside active leaf, no overlap",
+        "F02 top-right hit targets and caption inside active leaf, no overlap",
+        "F02 right hit targets and caption inside active leaf, no overlap",
+        "F02 bottom hit targets and caption inside active leaf, no overlap",
+        "F02 bottom-left hit targets and caption inside active leaf, no overlap",
+        "F02 center hit targets and caption inside active leaf, no overlap",
+        "center hover keeps all targets fixed and the caption clear",
+        "F11 drag preserves selection without dispatch",
+        "More controls describe the toolbar",
+        "F07 More exposes Reset and Hide",
+        "F12 Escape from More restores the trigger",
+        "F11 Reset restores dock",
+        "F03 list fallback retains all actions and fits",
+        "F13 scroll to the final action keeps the anchor and target",
+        "Fallback keyboard focus shows the index without moving the editor selection",
+        "F07 Recall uses same selection from fallback",
+        "F09 changing leaf closes the launcher without retargeting",
+        "F02 split hit targets and caption inside active leaf, no overlap",
+        "F09 deleted target does not launch",
+        "F10 disabled keyboard activation refused with a reason",
+        "F10 disabled pointer activation refused",
+        "Read-mode search describes the index without the editing restriction",
+        "Pointer exit restores keyboard scope and disabled reason",
+        "F10 failed launch closes without writes or raw details",
+        "RU tag describes the complete saved file in reading mode",
+        "RU search scope",
+        "RU More scope",
+        "F07 Hide disposes launcher and preserves disabled preference",
+        "All Markdown byte-identical"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.5.0"
+      },
+      "assets": {
+        "main.js": "effeb081a994ed49e7698c67c075976a91ea0978ea0098f93bc1aa5068b2e609",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+      },
+      "fixtureRequests": 0
+    },
+    "resume-batch-full": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 34.285,
+      "startedAt": 1797722917.2877567,
+      "rawSHA256": "9db65f24255e3841ada84efd7893c2d36b600a3a3391914ed022be40be90f96d",
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Cold history does not create recovery storage",
+        "Consent gates first dispatch",
+        "Durable stop after one response; two pending, detached view did not dispatch",
+        "Cancelling generated Recall output preserves the Markdown and prepared payload",
+        "Saved payload apply and Recall import produce zero network calls; Markdown is byte-identical across import",
+        "Two separate supplement jobs; exact duplicates filtered, all duplicate response writes zero bytes",
+        "No detail overflow at 390 px",
+        "All Markdown byte-identical"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.5.0"
+      },
+      "assets": {
+        "main.js": "effeb081a994ed49e7698c67c075976a91ea0978ea0098f93bc1aa5068b2e609",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+      },
+      "restart": {
+        "processRestart": true
+      },
+      "fixtureRequests": 9
+    },
+    "semantic-floating-recall-pair": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 11.196,
+      "startedAt": 1797722963.497662,
+      "rawSHA256": "f7d582f1c4d56fed84b05dbc40fdd17fee8e1d438fedc6693e3029bf64a8fad6",
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Per-card retrieval is available without an index or a model",
+        "Two equivalent quantities, a conflict, and a distinct version",
+        "Prompt and answers wrap within the review surface",
+        "Only the previewed messages were sent once to the local fixture. No grade",
+        "Changed connection invalidates consent without dispatch",
+        "All Markdown byte-identical"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.5.0"
+      },
+      "assets": {
+        "main.js": "effeb081a994ed49e7698c67c075976a91ea0978ea0098f93bc1aa5068b2e609",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+      },
+      "fixtureRequests": 1
+    },
+    "semantic-floating-recall-safety": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 11.341,
+      "startedAt": 1797722951.8718228,
+      "rawSHA256": "1a03596e2cf8b85ff43a10c0e4fbb2a57dabee6fbd64c7ebd074abb1abd3029d",
+      "checks": [
+        "Native frame applies only to the disposable host",
+        "Compatible local index already ready",
+        "Independent identities across three notes",
+        "Ready index is disclosed on the combined review action",
+        "Index and lexical review keep two distinct peers and no grades",
+        "Note proximity labelled with both sources, no identity decision",
+        "Same wording and conflicting answers are separate leads",
+        "Deferring changes only the visible list",
+        "Uncovered exact source excerpt is a scoped lead",
+        "Opening a second leaf removes grading controls from the first without a grade",
+        "Only the second leaf can now grade the same identity",
+        "One committed event after double click following leaf handover",
+        "Zero observed renderer HTTP(S) or fixture requests across the entire scenario",
+        "All Markdown byte-identical"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9",
+        "chrome": "150.0.7871.250",
+        "plugin": "2.5.0"
+      },
+      "assets": {
+        "main.js": "effeb081a994ed49e7698c67c075976a91ea0978ea0098f93bc1aa5068b2e609",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+      },
+      "fixtureRequests": 0
+    },
+    "r24-10000": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 10.126,
+      "startedAt": 1797722658.1423407,
+      "rawSHA256": "88c743e9d90ca69b35fb90f55df6398dfacd9af47a52b8d8ef2f883432f3b31c",
+      "checks": [
+        "Bounded real DataAdapter restart at 10000",
+        "Real write is acknowledged once",
+        "Grade survives full application restart",
+        "Inverse restores every schedule without truncating the journal"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9"
+      },
+      "assets": {
+        "main.js": "effeb081a994ed49e7698c67c075976a91ea0978ea0098f93bc1aa5068b2e609",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+      },
+      "initialization": {
+        "ms": 107.90000000596046,
+        "n": 12,
+        "units": 272880
+      },
+      "fixtureRequests": 0
+    },
+    "r24-50000": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 11.589,
+      "startedAt": 1797722668.5890777,
+      "rawSHA256": "267692b751b850ab137f28580959a0f05cdffbf223ba7ce620c08969d19aa8f2",
+      "checks": [
+        "Bounded real DataAdapter restart at 50000",
+        "Real write is acknowledged once",
+        "Grade survives full application restart",
+        "Inverse restores every schedule without truncating the journal"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9"
+      },
+      "assets": {
+        "main.js": "effeb081a994ed49e7698c67c075976a91ea0978ea0098f93bc1aa5068b2e609",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+      },
+      "initialization": {
+        "ms": 64.90000000596046,
+        "n": 14,
+        "units": 317360
+      },
+      "fixtureRequests": 0
+    },
+    "r24-100000": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 10.195,
+      "startedAt": 1797722680.527644,
+      "rawSHA256": "9ba39fd0ae2ffffa67cab8aa7c44cc54fef90d7748dbe08af46aa8abccb723a8",
+      "checks": [
+        "Bounded real DataAdapter restart at 100000",
+        "Real write is acknowledged once",
+        "Grade survives full application restart",
+        "Inverse restores every schedule without truncating the journal"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9"
+      },
+      "assets": {
+        "main.js": "effeb081a994ed49e7698c67c075976a91ea0978ea0098f93bc1aa5068b2e609",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+      },
+      "initialization": {
+        "ms": 185.3999999910593,
+        "n": 8,
+        "units": 211528
+      },
+      "fixtureRequests": 0
+    }
+  },
+  "focused": {
+    "diag-baseline-0": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 12.044,
+      "startedAt": 1797721265.347968,
+      "rawSHA256": "abd7e6379ffa02bde74d6fd89f3d9062645400ab168fd3541769b98213284372",
+      "checks": [
+        "Fresh install loads default settings without keys or a Recall store",
+        "RU generation uses the captured editor and admits two questions",
+        "Import starts with a complete current inventory",
+        "csv preview leaves the destination and inventory untouched",
+        "csv exact Markdown read-back and fresh independent schedules",
+        "A repeated CSV identifies its source and has no confirmation action",
+        "word preview leaves the destination and inventory untouched",
+        "word exact Markdown read-back and fresh independent schedules",
+        "Two senses produce exactly two forward cards and one reverse card",
+        "Portable CSV retains the selected directions and variants without paths or scheduling data",
+        "Exported senses map back to all three present identities and cannot be added twice",
+        "Word answers and examples are absent until reveal",
+        "A declared alternative matches in context before manual grading",
+        "Only the chosen word direction changed schedule",
+        "anki preview leaves the destination and inventory untouched",
+        "anki exact Markdown read-back and fresh independent schedules",
+        "Undo requires a separate decision and the note still exists",
+        "Anki text undo removes only the imported note and archives its card"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9"
+      },
+      "assets": {
+        "main.js": "85cff4ac7aed91a8814127348f955c21be9bb5dc2e5f352166793e49b194e64a",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+      },
+      "delayMs": 0,
+      "atOriginalCheck": {
+        "elapsedMs": 617,
+        "editor": true,
+        "disk": true,
+        "active": 0
+      },
+      "converged": {
+        "elapsedMs": 622,
+        "editor": true,
+        "disk": true,
+        "active": 0
+      },
+      "imports": [
+        {
+          "path": "Recall import a27617ec1aae1abb9cb2.md",
+          "clicks": 1,
+          "confirmed": true,
+          "elapsedMs": 89,
+          "onDisk": true,
+          "active": 2
+        },
+        {
+          "path": "Recall import 71692dbf60cc1dcc697c.md",
+          "clicks": 1,
+          "confirmed": true,
+          "elapsedMs": 92,
+          "onDisk": true,
+          "active": 3
+        },
+        {
+          "path": "Recall import 3fc238adcd9801c9de0a.md",
+          "clicks": 1,
+          "confirmed": true,
+          "elapsedMs": 88,
+          "onDisk": true,
+          "active": 1
+        }
+      ]
+    },
+    "diag-baseline-450": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 9.542,
+      "startedAt": 1797721277.5053809,
+      "rawSHA256": "171a694d0d89f3a2249d11970ab479b456e4b57ec5c78c41203a67d50749cbdd",
+      "checks": [
+        "Fresh install loads default settings without keys or a Recall store",
+        "RU generation uses the captured editor and admits two questions",
+        "Import starts with a complete current inventory",
+        "csv preview leaves the destination and inventory untouched",
+        "csv exact Markdown read-back and fresh independent schedules",
+        "A repeated CSV identifies its source and has no confirmation action",
+        "word preview leaves the destination and inventory untouched",
+        "word exact Markdown read-back and fresh independent schedules",
+        "Two senses produce exactly two forward cards and one reverse card",
+        "Portable CSV retains the selected directions and variants without paths or scheduling data",
+        "Exported senses map back to all three present identities and cannot be added twice",
+        "Word answers and examples are absent until reveal",
+        "A declared alternative matches in context before manual grading",
+        "Only the chosen word direction changed schedule",
+        "anki preview leaves the destination and inventory untouched",
+        "anki exact Markdown read-back and fresh independent schedules",
+        "Undo requires a separate decision and the note still exists",
+        "Anki text undo removes only the imported note and archives its card"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9"
+      },
+      "assets": {
+        "main.js": "85cff4ac7aed91a8814127348f955c21be9bb5dc2e5f352166793e49b194e64a",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+      },
+      "delayMs": 450,
+      "atOriginalCheck": {
+        "elapsedMs": 617,
+        "editor": true,
+        "disk": true,
+        "active": 2
+      },
+      "converged": {
+        "elapsedMs": 840,
+        "editor": true,
+        "disk": true,
+        "active": 0
+      },
+      "imports": [
+        {
+          "path": "Recall import a27617ec1aae1abb9cb2.md",
+          "clicks": 1,
+          "confirmed": true,
+          "elapsedMs": 559,
+          "onDisk": true,
+          "active": 2
+        },
+        {
+          "path": "Recall import 71692dbf60cc1dcc697c.md",
+          "clicks": 1,
+          "confirmed": true,
+          "elapsedMs": 555,
+          "onDisk": true,
+          "active": 3
+        },
+        {
+          "path": "Recall import 3fc238adcd9801c9de0a.md",
+          "clicks": 1,
+          "confirmed": true,
+          "elapsedMs": 549,
+          "onDisk": true,
+          "active": 1
+        }
+      ]
+    },
+    "diag-final-0": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 14.118,
+      "startedAt": 1797722936.0159218,
+      "rawSHA256": "1a2e9bf521447b246d2751fafc7e9279b777889e564963d50d5443bef287d6fa",
+      "checks": [
+        "Fresh install loads default settings without keys or a Recall store",
+        "RU generation uses the captured editor and admits two questions",
+        "Import starts with a complete current inventory",
+        "csv preview leaves the destination and inventory untouched",
+        "csv exact Markdown read-back and fresh independent schedules",
+        "A repeated CSV identifies its source and has no confirmation action",
+        "word preview leaves the destination and inventory untouched",
+        "word exact Markdown read-back and fresh independent schedules",
+        "Two senses produce exactly two forward cards and one reverse card",
+        "Portable CSV retains the selected directions and variants without paths or scheduling data",
+        "Exported senses map back to all three present identities and cannot be added twice",
+        "Word answers and examples are absent until reveal",
+        "A declared alternative matches in context before manual grading",
+        "Only the chosen word direction changed schedule",
+        "anki preview leaves the destination and inventory untouched",
+        "anki exact Markdown read-back and fresh independent schedules",
+        "Undo requires a separate decision and the note still exists",
+        "Anki text undo removes only the imported note and archives its card"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9"
+      },
+      "assets": {
+        "main.js": "effeb081a994ed49e7698c67c075976a91ea0978ea0098f93bc1aa5068b2e609",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+      },
+      "delayMs": 0,
+      "atOriginalCheck": {
+        "elapsedMs": 649,
+        "editor": true,
+        "disk": true,
+        "active": 0
+      },
+      "converged": {
+        "elapsedMs": 655,
+        "editor": true,
+        "disk": true,
+        "active": 0
+      },
+      "imports": [
+        {
+          "path": "Recall import a27617ec1aae1abb9cb2.md",
+          "clicks": 1,
+          "confirmed": true,
+          "elapsedMs": 102,
+          "onDisk": true,
+          "active": 2
+        },
+        {
+          "path": "Recall import 71692dbf60cc1dcc697c.md",
+          "clicks": 1,
+          "confirmed": true,
+          "elapsedMs": 96,
+          "onDisk": true,
+          "active": 3
+        },
+        {
+          "path": "Recall import 3fc238adcd9801c9de0a.md",
+          "clicks": 1,
+          "confirmed": true,
+          "elapsedMs": 93,
+          "onDisk": true,
+          "active": 1
+        }
+      ]
+    },
+    "diag-final-450": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 14.358,
+      "startedAt": 1797722950.3962667,
+      "rawSHA256": "eb84e3e4ff3406d552c68bd2c6f055c85ee86de3146857b1522319191f80b705",
+      "checks": [
+        "Fresh install loads default settings without keys or a Recall store",
+        "RU generation uses the captured editor and admits two questions",
+        "Import starts with a complete current inventory",
+        "csv preview leaves the destination and inventory untouched",
+        "csv exact Markdown read-back and fresh independent schedules",
+        "A repeated CSV identifies its source and has no confirmation action",
+        "word preview leaves the destination and inventory untouched",
+        "word exact Markdown read-back and fresh independent schedules",
+        "Two senses produce exactly two forward cards and one reverse card",
+        "Portable CSV retains the selected directions and variants without paths or scheduling data",
+        "Exported senses map back to all three present identities and cannot be added twice",
+        "Word answers and examples are absent until reveal",
+        "A declared alternative matches in context before manual grading",
+        "Only the chosen word direction changed schedule",
+        "anki preview leaves the destination and inventory untouched",
+        "anki exact Markdown read-back and fresh independent schedules",
+        "Undo requires a separate decision and the note still exists",
+        "Anki text undo removes only the imported note and archives its card"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9"
+      },
+      "assets": {
+        "main.js": "effeb081a994ed49e7698c67c075976a91ea0978ea0098f93bc1aa5068b2e609",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+      },
+      "delayMs": 450,
+      "atOriginalCheck": {
+        "elapsedMs": 626,
+        "editor": true,
+        "disk": true,
+        "active": 0
+      },
+      "converged": {
+        "elapsedMs": 760,
+        "editor": true,
+        "disk": true,
+        "active": 0
+      },
+      "imports": [
+        {
+          "path": "Recall import a27617ec1aae1abb9cb2.md",
+          "clicks": 1,
+          "confirmed": true,
+          "elapsedMs": 574,
+          "onDisk": true,
+          "active": 2
+        },
+        {
+          "path": "Recall import 71692dbf60cc1dcc697c.md",
+          "clicks": 1,
+          "confirmed": true,
+          "elapsedMs": 567,
+          "onDisk": true,
+          "active": 3
+        },
+        {
+          "path": "Recall import 3fc238adcd9801c9de0a.md",
+          "clicks": 1,
+          "confirmed": true,
+          "elapsedMs": 549,
+          "onDisk": true,
+          "active": 1
+        }
+      ]
+    },
+    "overlap-before": {
+      "exitCode": 1,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 9.019,
+      "startedAt": 1797721681.7931294,
+      "rawSHA256": "fabc058607ffc86efe19e10a785e49d1ec3128259064f280dc216c742a43ade6",
+      "checks": [
+        "Fresh install loads default settings without keys or a Recall store",
+        "RU generation uses the captured editor and admits two questions",
+        "Import starts with a complete current inventory",
+        "csv preview leaves the destination and inventory untouched"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9"
+      },
+      "assets": {
+        "main.js": "85cff4ac7aed91a8814127348f955c21be9bb5dc2e5f352166793e49b194e64a",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+      },
+      "delayMs": 0,
+      "atOriginalCheck": {
+        "elapsedMs": 621,
+        "editor": true,
+        "disk": true,
+        "active": 0
+      },
+      "converged": {
+        "elapsedMs": 626,
+        "editor": true,
+        "disk": true,
+        "active": 0
+      },
+      "imports": [
+        {
+          "path": "Recall import a27617ec1aae1abb9cb2.md",
+          "clicks": 2,
+          "confirmed": false,
+          "focus": null,
+          "trace": [
+            [
+              "read",
+              1,
+              3586.9000000059605
+            ],
+            [
+              "read",
+              2,
+              3588.6000000089407
+            ],
+            [
+              "return",
+              1,
+              3591
+            ],
+            [
+              "read",
+              3,
+              3596.4000000059605
+            ],
+            [
+              "return",
+              2,
+              3601.6000000089407
+            ],
+            [
+              "read",
+              4,
+              3932.7000000029802
+            ],
+            [
+              "return",
+              3,
+              4122.4000000059605
+            ],
+            [
+              "read",
+              5,
+              4129.600000008941
+            ],
+            [
+              "return",
+              5,
+              4131.100000008941
+            ]
+          ],
+          "elapsedMs": 584,
+          "onDisk": true,
+          "active": 2
+        }
+      ]
+    },
+    "overlap-final": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 12.852,
+      "startedAt": 1797722965.0623012,
+      "rawSHA256": "239cd178dc8a9632f73bae42f93bf912d8e6e6623417915f1214a4d95080312b",
+      "checks": [
+        "Fresh install loads default settings without keys or a Recall store",
+        "RU generation uses the captured editor and admits two questions",
+        "Import starts with a complete current inventory",
+        "csv preview leaves the destination and inventory untouched",
+        "csv exact Markdown read-back and fresh independent schedules",
+        "A repeated CSV identifies its source and has no confirmation action",
+        "word preview leaves the destination and inventory untouched",
+        "word exact Markdown read-back and fresh independent schedules",
+        "Two senses produce exactly two forward cards and one reverse card",
+        "Portable CSV retains the selected directions and variants without paths or scheduling data",
+        "Exported senses map back to all three present identities and cannot be added twice",
+        "Word answers and examples are absent until reveal",
+        "A declared alternative matches in context before manual grading",
+        "Only the chosen word direction changed schedule",
+        "anki preview leaves the destination and inventory untouched",
+        "anki exact Markdown read-back and fresh independent schedules",
+        "Undo requires a separate decision and the note still exists",
+        "Anki text undo removes only the imported note and archives its card"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9"
+      },
+      "assets": {
+        "main.js": "effeb081a994ed49e7698c67c075976a91ea0978ea0098f93bc1aa5068b2e609",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+      },
+      "delayMs": 0,
+      "atOriginalCheck": {
+        "elapsedMs": 629,
+        "editor": true,
+        "disk": true,
+        "active": 0
+      },
+      "converged": {
+        "elapsedMs": 635,
+        "editor": true,
+        "disk": true,
+        "active": 0
+      },
+      "imports": [
+        {
+          "path": "Recall import a27617ec1aae1abb9cb2.md",
+          "clicks": 2,
+          "confirmed": true,
+          "focus": "recall-import-undo",
+          "trace": [
+            [
+              "read",
+              1,
+              4265.29999999702
+            ],
+            [
+              "read",
+              2,
+              4280.100000008941
+            ],
+            [
+              "read",
+              3,
+              4286.5
+            ],
+            [
+              "return",
+              1,
+              4289.600000008941
+            ],
+            [
+              "return",
+              2,
+              4295.600000008941
+            ],
+            [
+              "read",
+              4,
+              4307.600000008941
+            ],
+            [
+              "return",
+              4,
+              4711.5
+            ]
+          ],
+          "elapsedMs": 509,
+          "onDisk": true,
+          "active": 2
+        },
+        {
+          "path": "Recall import 71692dbf60cc1dcc697c.md",
+          "clicks": 2,
+          "confirmed": true,
+          "focus": "recall-import-undo",
+          "trace": [
+            [
+              "read",
+              1,
+              5559.5
+            ],
+            [
+              "read",
+              2,
+              5565.600000008941
+            ],
+            [
+              "read",
+              3,
+              5568
+            ],
+            [
+              "return",
+              1,
+              5569.70000000298
+            ],
+            [
+              "return",
+              2,
+              5578
+            ],
+            [
+              "read",
+              4,
+              5588.20000000298
+            ],
+            [
+              "return",
+              4,
+              5989
+            ]
+          ],
+          "elapsedMs": 508,
+          "onDisk": true,
+          "active": 3
+        },
+        {
+          "path": "Recall import 3fc238adcd9801c9de0a.md",
+          "clicks": 2,
+          "confirmed": true,
+          "focus": "recall-import-undo",
+          "trace": [
+            [
+              "read",
+              1,
+              7314.9000000059605
+            ],
+            [
+              "read",
+              2,
+              7320.79999999702
+            ],
+            [
+              "read",
+              3,
+              7321.4000000059605
+            ],
+            [
+              "return",
+              1,
+              7323.20000000298
+            ],
+            [
+              "return",
+              2,
+              7333
+            ],
+            [
+              "read",
+              4,
+              7343.29999999702
+            ],
+            [
+              "return",
+              4,
+              7747.29999999702
+            ]
+          ],
+          "elapsedMs": 508,
+          "onDisk": true,
+          "active": 1
+        }
+      ]
+    },
+    "keys-final": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 16.212,
+      "startedAt": 1797722978.2870953,
+      "rawSHA256": "8a178cab1bfd62fc0642ede02c3c8b97fac903188cdf1ac0fb107c9750326fc1",
+      "checks": [
+        "Fresh install loads default settings without keys or a Recall store",
+        "Draft editor keyboard traversal stays in the dialog",
+        "RU generation uses the captured editor and admits two questions",
+        "One native Ctrl+Z removes generation and preserves earlier manual typing",
+        "Native Ctrl+Shift+Z restores the identical block and active cards",
+        "No reveal or grade from numeric input before a deliberate reveal",
+        "Dark narrow keyboard focus visible, motion reduced",
+        "Editable target consumes rating key without changing history",
+        "Keyboard grade records one event",
+        "Keyboard grade Undo restores exact identities and schedules",
+        "Keyboard pair preview makes no change",
+        "Seven day forecast with unchanged history",
+        "Light dialog text input safe and focus visible",
+        "Escape returns focus, cancelled preview does not create a file",
+        "Concurrent submissions create exactly one grade",
+        "Concurrent grade Undo creates one inverse",
+        "Keyboard Undo retires exactly the imported card",
+        "Lost acknowledgement reconciles disk without duplicate write or unsafe Undo",
+        "Late vault edit invalidates preview and survives",
+        "Second window replaces the earlier answer without a stale active card",
+        "Process restart",
+        "Full vault and settings restore"
+      ],
+      "versions": {
+        "obsidian": "1.15.0",
+        "electron": "43.8.9"
+      },
+      "assets": {
+        "main.js": "effeb081a994ed49e7698c67c075976a91ea0978ea0098f93bc1aa5068b2e609",
+        "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+        "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+      },
+      "keyboard": [
+        [
+          "Enter",
+          "H2"
+        ],
+        [
+          "Tab",
+          "recall-source"
+        ],
+        [
+          "Tab",
+          "recall-reveal"
+        ],
+        [
+          "Shift+Tab",
+          "recall-source"
+        ],
+        [
+          "Tab",
+          "recall-reveal"
+        ],
+        [
+          "Digit3",
+          "recall-reveal"
+        ],
+        [
+          "Space",
+          "H2"
+        ],
+        [
+          "Digit3",
+          "INPUT"
+        ],
+        [
+          "Enter",
+          "DIV"
+        ],
+        [
+          "Enter",
+          "DIV"
+        ],
+        [
+          "Space",
+          "SUMMARY"
+        ],
+        [
+          "Enter",
+          "recall-quality"
+        ],
+        [
+          "Space",
+          "SUMMARY"
+        ],
+        [
+          "Enter",
+          "recall-pair-preview"
+        ],
+        [
+          "Enter",
+          "SUMMARY"
+        ],
+        [
+          "Enter",
+          "SUMMARY"
+        ],
+        [
+          "Enter",
+          "recall-forecast"
+        ],
+        [
+          "Enter",
+          "SELECT"
+        ],
+        [
+          "Digit3",
+          "TEXTAREA"
+        ],
+        [
+          "Enter",
+          "recall-import-preview"
+        ],
+        [
+          "Escape",
+          "recall-portability"
+        ],
+        [
+          "Enter",
+          "SELECT"
+        ],
+        [
+          "Enter",
+          "recall-import-preview"
+        ],
+        [
+          "Enter",
+          "P"
+        ],
+        [
+          "Space",
+          "recall-import-confirm-undo"
+        ],
+        [
+          "Enter",
+          "BODY"
+        ],
+        [
+          "Escape",
+          "recall-portability"
+        ],
+        [
+          "Enter",
+          "SELECT"
+        ],
+        [
+          "Enter",
+          "recall-import-preview"
+        ],
+        [
+          "Enter",
+          "P"
+        ],
+        [
+          "Escape",
+          "recall-portability"
+        ],
+        [
+          "Enter",
+          "SELECT"
+        ],
+        [
+          "Enter",
+          "recall-import-preview"
+        ],
+        [
+          "Enter",
+          "P"
+        ],
+        [
+          "Escape",
+          "recall-portability"
+        ]
+      ]
+    },
+    "linked": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 14.354,
+      "startedAt": 1797722994.7827122,
+      "rawSHA256": "c5c18847f52fe801102e9b293e1c9811efa3eb6ba730fbf457e551e4c7436a6f",
+      "stale": "stale",
+      "writes": 2,
+      "stopped": "interrupted",
+      "after": {
+        "physical": true,
+        "targets": {
+          "Design/Index.md": 2,
+          "Music/drum-groove-brushes-sticks.md": 1
+        },
+        "refs": {
+          "Music/drum-groove-brushes-sticks.md": 4
+        },
+        "blocks": [
+          "line"
+        ],
+        "headings": [
+          "Details"
+        ],
+        "row": [
+          {
+            "state": "mixed",
+            "undo": true,
+            "pending": true
+          }
+        ]
+      },
+      "restore": [
+        "Links/167cdf17b6.md"
+      ],
+      "fullPreview": true,
+      "pathsChecked": true,
+      "restored": true
+    },
+    "startup-before": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 9.126,
+      "startedAt": 1797721450.0417044,
+      "rawSHA256": "55d149aaa68f5fda17e87fea4e1d3b772fcbb6893202cc2441f351df25f49b64",
+      "phases": {
+        "electron": 3918,
+        "obsidian": 1143,
+        "trustAndPlugin": 408
+      },
+      "readyMs": 5469,
+      "pageMs": 3998,
+      "connectedMs": 4003,
+      "layoutMs": 5061,
+      "promptMs": 5077,
+      "loadTrace": {
+        "reads": 2,
+        "recallReads": 0,
+        "writes": 5,
+        "subscriptions": 42,
+        "loads": 1,
+        "click": 1129.699999988079,
+        "trustMs": 1.800000011920929,
+        "loadMs": 169.29999999701977,
+        "preScan": "uninitialized"
+      },
+      "perf": {
+        "count": 1000,
+        "scanMs": 87,
+        "warm": [
+          {
+            "filterMs": 1,
+            "queueMs": 0.4000000059604645
+          },
+          {
+            "filterMs": 0.4000000059604645,
+            "queueMs": 0.19999998807907104
+          },
+          {
+            "filterMs": 0.30000001192092896,
+            "queueMs": 0.09999999403953552
+          },
+          {
+            "filterMs": 0.5999999940395355,
+            "queueMs": 0.10000000894069672
+          },
+          {
+            "filterMs": 0.5,
+            "queueMs": 0.09999999403953552
+          },
+          {
+            "filterMs": 0.6000000089406967,
+            "queueMs": 0
+          },
+          {
+            "filterMs": 0.5,
+            "queueMs": 0.09999999403953552
+          },
+          {
+            "filterMs": 0.29999999701976776,
+            "queueMs": 0.10000000894069672
+          },
+          {
+            "filterMs": 0.19999998807907104,
+            "queueMs": 0.20000000298023224
+          },
+          {
+            "filterMs": 1.9000000059604645,
+            "queueMs": 0
+          }
+        ],
+        "startMs": 7,
+        "gradeMs": 40.29999999701977,
+        "attempts": 1,
+        "initial": {
+          "markdownread": 10,
+          "metadatawrite": 1,
+          "metadataread": 1
+        },
+        "filtered": {
+          "markdownread": 10,
+          "metadatawrite": 1,
+          "metadataread": 1
+        },
+        "graded": {
+          "markdownread": 13,
+          "metadatawrite": 2,
+          "metadataread": 5
+        },
+        "heapBytes": 42253518,
+        "dom": 788,
+        "firstIO": {
+          "write": {
+            "n": 2,
+            "ms": 3.7999999970197678,
+            "units": 1353414
+          },
+          "read": {
+            "n": 5,
+            "ms": 8.199999988079071,
+            "units": 3184361
+          },
+          "process": {
+            "n": 1,
+            "ms": 6.299999997019768,
+            "units": 477533
+          }
+        },
+        "daily": [
+          {
+            "gradeMs": 16.200000002980232,
+            "io": {
+              "write": {
+                "n": 3,
+                "ms": 4.799999997019768,
+                "units": 1830947
+              },
+              "read": {
+                "n": 9,
+                "ms": 11.599999994039536,
+                "units": 5095129
+              },
+              "process": {
+                "n": 2,
+                "ms": 10.099999994039536,
+                "units": 955702
+              }
+            }
+          },
+          {
+            "gradeMs": 49.29999999701977,
+            "io": {
+              "write": {
+                "n": 4,
+                "ms": 8,
+                "units": 2309116
+              },
+              "read": {
+                "n": 13,
+                "ms": 43.8999999910593,
+                "units": 7008441
+              },
+              "process": {
+                "n": 3,
+                "ms": 14.899999991059303,
+                "units": 1434507
+              }
+            }
+          },
+          {
+            "gradeMs": 18.399999991059303,
+            "io": {
+              "write": {
+                "n": 5,
+                "ms": 10.099999994039536,
+                "units": 2787921
+              },
+              "read": {
+                "n": 17,
+                "ms": 48.29999999701977,
+                "units": 8924297
+              },
+              "process": {
+                "n": 4,
+                "ms": 18.799999997019768,
+                "units": 1913948
+              }
+            }
+          },
+          {
+            "gradeMs": 18.900000005960464,
+            "io": {
+              "write": {
+                "n": 6,
+                "ms": 12.400000005960464,
+                "units": 3267362
+              },
+              "read": {
+                "n": 21,
+                "ms": 51.99999997019768,
+                "units": 10842697
+              },
+              "process": {
+                "n": 5,
+                "ms": 23.400000005960464,
+                "units": 2394025
+              }
+            }
+          },
+          {
+            "gradeMs": 25.69999998807907,
+            "io": {
+              "write": {
+                "n": 7,
+                "ms": 14.900000005960464,
+                "units": 3747439
+              },
+              "read": {
+                "n": 25,
+                "ms": 55.89999997615814,
+                "units": 12763641
+              },
+              "process": {
+                "n": 6,
+                "ms": 35.6000000089407,
+                "units": 2874738
+              }
+            }
+          },
+          {
+            "gradeMs": 18.099999994039536,
+            "io": {
+              "write": {
+                "n": 8,
+                "ms": 17.00000001490116,
+                "units": 4228152
+              },
+              "read": {
+                "n": 29,
+                "ms": 59.79999998211861,
+                "units": 14687129
+              },
+              "process": {
+                "n": 7,
+                "ms": 40.00000001490116,
+                "units": 3356087
+              }
+            }
+          },
+          {
+            "gradeMs": 18.400000005960464,
+            "io": {
+              "write": {
+                "n": 9,
+                "ms": 19.600000023841858,
+                "units": 4709501
+              },
+              "read": {
+                "n": 33,
+                "ms": 64.09999996423721,
+                "units": 16613161
+              },
+              "process": {
+                "n": 8,
+                "ms": 43.400000005960464,
+                "units": 3838072
+              }
+            }
+          },
+          {
+            "gradeMs": 17,
+            "io": {
+              "write": {
+                "n": 10,
+                "ms": 21.900000020861626,
+                "units": 5191486
+              },
+              "read": {
+                "n": 37,
+                "ms": 68.19999997317791,
+                "units": 18541737
+              },
+              "process": {
+                "n": 9,
+                "ms": 46.400000005960464,
+                "units": 4320693
+              }
+            }
+          },
+          {
+            "gradeMs": 15.599999994039536,
+            "io": {
+              "write": {
+                "n": 11,
+                "ms": 23.80000001192093,
+                "units": 5674107
+              },
+              "read": {
+                "n": 41,
+                "ms": 70.39999997615814,
+                "units": 20472857
+              },
+              "process": {
+                "n": 10,
+                "ms": 49.29999999701977,
+                "units": 4803950
+              }
+            }
+          },
+          {
+            "gradeMs": 18.5,
+            "io": {
+              "write": {
+                "n": 12,
+                "ms": 30.80000001192093,
+                "units": 6157364
+              },
+              "read": {
+                "n": 45,
+                "ms": 73.09999996423721,
+                "units": 22406521
+              },
+              "process": {
+                "n": 11,
+                "ms": 52.400000005960464,
+                "units": 5287843
+              }
+            }
+          }
+        ],
+        "reviewed": 11,
+        "view": true,
+        "openMs": 17.200000002980232,
+        "viewDom": 822,
+        "initMs": 1.7999999970197678
+      }
+    }
+  },
+  "media": {
+    "screens/proof25-fresh-progress.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "bf82803a775f03d75172db1bf5c5fd1d2475cbdfa2f9d952061a3f9784c32b68"
+    },
+    "screens/proof25-fresh-ru-generated.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "5298f86e4f7ec0b550887db6fe5beef8b4cb69e6a170ef1de68661dc97548eff"
+    },
+    "screens/proof25-minimal-progress.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "9a8f982f463c4a30533775d6965b09a73f54d79d426d36fbd630fce30e5edd12"
+    },
+    "screens/proof25-minimal-ru-generated.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "92fa55cd5f4d4addf6c114fcddc35ccc7e10589013b126603d1c81dfd9a3bb42"
+    },
+    "Recall.mp4": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 1000,
+      "duration": "40.583333",
+      "nb_frames": "487",
+      "sha256": "f6a22b65ea12bf209623963d0930b258534ee2df31a5b2486b00792c883a51ee"
+    },
+    "screens/feature-video-01-review.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "cb72c4ab1e47d605c8be019495a844f62f9193dc5e913641c9f203b85e54ee6c"
+    },
+    "screens/feature-video-02-journal.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "516291a6f97c013eb688429b3df5d5100e3c5782b09cdd3dfb2f0d4cfda8b93c"
+    },
+    "screens/feature-video-03-policy.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "bb5dad0e3fccb75c6fd0a8c9dd2b23953989f045cac9ea3a16c3dbf2c99a790f"
+    },
+    "screens/feature-video-04-forecast.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "dfb9d7acb2556ecd1632fe24c5087267a9dc84861a982cbb44986efbbd9fdad3"
+    },
+    "screens/feature-video-05-fallback.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "4c386eef5cba0b6ac086b59728704a4fe8a13641cec06fbbb93fa6cfcb0c729d"
+    },
+    "screens/feature-video-06-dates.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "41d22c331a1a79c4adb3634c5e8ed4c8105e89e759f78f77191a2f88c7599e30"
+    },
+    "screens/feature-video-07-restore.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "bccaf5af9ea898bbe969c02e8f78695ec6cba12ca162a179b8b0c2b139bd5340"
+    },
+    "screens/feature-video-port-anki.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "d353f42dad2feaec41cc244c49975cefe40f28291cd16999607cfba776be8f44"
+    },
+    "screens/feature-video-port-answer.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "2db7b6ade25ae57f04a6d8cb07700cbd4765b86ff39ee03cf08c41f15c6cf909"
+    },
+    "screens/feature-video-port-csv.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "5946f615a3b2ba7091ded1c72a5d7be6bb84743d501aff56be3177953bc70e9b"
+    },
+    "screens/feature-video-port-export.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "cd7060f9ee45e0a024425ce948c36e60b1c9facf4cd5283943bffbf3640436dc"
+    },
+    "screens/feature-video-port-repeat.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "a1465816f435744a9cde7e4b3132cbf7609a2c950ee978dee137815e956015bf"
+    },
+    "screens/feature-video-port-word.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "c2f015c7dfd14bf6c8813fe24d06c43575e1ffcc73619643d8f86693e3087294"
+    },
+    "Cloud-stub.mp4": {
+      "codec_name": "h264",
+      "width": 1600,
+      "height": 1000,
+      "duration": "20.083333",
+      "nb_frames": "241",
+      "sha256": "75d041d353b2175523bfe491353084679e79a80c224e1a8a9978748a34ad6614"
+    },
+    "screens/cloud-video-00-ranked.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "07f79a667dd569e9abfbf4c31784ee724c0b5fc7ee8390e8685eca1be13cdd85"
+    },
+    "screens/cloud-video-01-consent.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "23a6d71a75665dc06c3cad1cde8fe8c2e1d6a9588796a5e9946660d38a660352"
+    },
+    "screens/cloud-video-02-result.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "93573455d9f80880f8e8a01ee3c254d7fcb95565c68f510307d6b52e993ee55f"
+    },
+    "screens/cloud-video-03-generation.png": {
+      "width": 1599,
+      "height": 999,
+      "sha256": "d7605e7e625066066fab8f1c1fcb1647d0de605b9b3f041fe6f50e3fd24870fd"
+    },
+    "screens/localpair-final-pair-preview.png": {
+      "width": 756,
+      "height": 722,
+      "sha256": "9184944aea31b12405e51f58b2f4f91fc0c0e8616f29b68f262fa005faf33bf7"
+    },
+    "screens/safety-final-local-comparison.png": {
+      "width": 1406,
+      "height": 842,
+      "sha256": "e9eb76689fc3d930c78eb0da691bc4a6f7ce8ecf9ed4ddead5e2913f342e28a5"
+    },
+    "screens/safety-final-two-leaves.png": {
+      "width": 703,
+      "height": 842,
+      "sha256": "41016971333c3386ecbf5b1c6f054bed70b63a25e68b016dbe2ced732f374ad1"
+    },
+    "screens/keyboard-dark.png": {
+      "width": 640,
+      "height": 880,
+      "sha256": "1415f8184f4a653c2e1f89dd0df202a0f86e649dcbec76bb88d857758b7a08f1"
+    },
+    "screens/keyboard-forecast.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "ef7183a2cdc9419b5315d89de76366ea581385b4a565998ed5dcbbf3eb5c18f0"
+    },
+    "screens/keyboard-light.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "de1dfb623a01cf290089201052864b68006ab7fa751d9ecff7eb340c6e8f8cab"
+    },
+    "screens/keyboard-pairs.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "35b90a37a6bc10bb436d70677a0589b0bd1016c715793616f5fb47e7dc9c7291"
+    },
+    "screens/keyboard-uncertain.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "2b7bf6e4b731804c79cd090f164579d75cfe562548303999c4b40baa6f7a28c2"
+    },
+    "screens/linked-undo.png": {
+      "width": 1024,
+      "height": 800,
+      "sha256": "7cf72946506cadd0d41d3308444c3882a058ee184bc48cd25a86a89fce21fd55"
+    }
+  }
+}
