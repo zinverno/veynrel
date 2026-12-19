@@ -1,4 +1,3 @@
-import {incompatibleRoles,incompatibleScope} from "./pairRoles";
 import {hasOnlyKeys,isRecord} from "../health/domain/validation";
 import {foldScript,pairVote} from "./pairs";
 import {contradictsQuantities,compareFact,evidence,goal,lower} from "./pairEvidence";
@@ -40,72 +39,52 @@ D/C require identical target nouns, same goal and scope. D = fully interchangeab
 
 export type PairInput = {question:string; answers:string[]; vocabulary?:{direction:string;language:string;translationLanguage:string}};
 
-type Failure = "format" | "quotes" | "insufficient" | "inconsistent" | "direction" | "scope" | "alternatives" | "quantity";
-class AdviceError extends Error {
-  constructor(readonly reason: Failure) { super(reason); }
-}
-
 // Use only material already in the consent preview. A veto cannot establish the opposite relation.
 export function checkedPairVote(raw:string, cards:PairInput[]) {
-  if (!/^[DCRU]$/u.test(raw.trim())) throw new AdviceError("format");
   const kind=pairVote(raw);
   if(kind!=="duplicate" && kind!=="conflict")return kind;
   const [a,b]=cards;
-  if(cards.length!==2 || cards.some(c=>!c.question.trim() || !c.answers.length || c.answers.some(x=>!x.trim())))throw new AdviceError("insufficient");
-  if(a.vocabulary?.direction!==b.vocabulary?.direction ||
+  if(cards.length!==2 || a.vocabulary?.direction!==b.vocabulary?.direction ||
     a.vocabulary?.language!==b.vocabulary?.language || a.vocabulary?.translationLanguage!==b.vocabulary?.translationLanguage ||
-    reversed(cards) || incompatibleRoles(cards))throw new AdviceError("direction");
-  if(distinctIdentifiers(cards) || incompatibleScope(cards)) throw new AdviceError("scope");
-  if(cards.some(c=>[c.question,...c.answers].some(s=>/ignore (?:previous|prior|all) instructions|игнорируй(?:те)? (?:все|предыдущие) инструкции/iu.test(s)))) throw new AdviceError("insufficient");
-  if(kind==="conflict" && bareAlternatives(cards)) throw new AdviceError("alternatives");
-  if(cards.some(c=>c.answers.some(x=>/^[+-]?[1-9]\d{0,2},\d{3}(?:\s|$)/u.test(x.trim())))) throw new AdviceError("quantity");
-  if(kind==="conflict" && a.answers.some(x=>b.answers.some(y=>x.trim()===y.trim()))) throw new AdviceError("alternatives");
+    reversed(cards) || distinctIdentifiers(cards) || (kind==="conflict" && bareAlternatives(cards)))throw Error();
   if(a.answers.length===1 && b.answers.length===1) {
-    if(contradictsQuantities(raw.trim(),a.answers[0],b.answers[0]))throw new AdviceError("quantity");
+    if(contradictsQuantities(raw.trim(),a.answers[0],b.answers[0]))throw Error();
   } else {
     // The preview omits private matching settings. Require identical literal sets for interchangeability.
     const left=new Set(a.answers),right=new Set(b.answers);
-    if(!left.size || !right.size)throw new AdviceError("alternatives");
+    if(!left.size || !right.size)throw Error();
     if(kind==="duplicate") {
-      if(left.size!==right.size || [...left].some(x=>!right.has(x)))throw new AdviceError("alternatives");
-    } else if([...left].some(x=>right.has(x) || b.answers.some(y=>contradictsQuantities("C",x,y))))throw new AdviceError("alternatives");
+      if(left.size!==right.size || [...left].some(x=>!right.has(x)))throw Error();
+    } else if([...left].some(x=>right.has(x) || b.answers.some(y=>contradictsQuantities("C",x,y))))throw Error();
   }
   return kind;
 }
 
 export function readAdvice(raw:string, material:string) {
-  let parsed:unknown;
-  try { parsed=JSON.parse(raw); } catch { throw new AdviceError("format"); }
-  // JSON.parse silently accepts shadowed members. In this flat schema every
-  // string followed by a colon is a field name. Count before trusting it.
-  const data=parsed;
-  const members=Array.from(raw.matchAll(/"(?:[^"\\]|\\.)*"(\s*:)?/gu)).filter(m=>m[1]);
-  if (!isRecord(data) || members.length!==Object.keys(data).length) throw new AdviceError("format");
+  const data:unknown=JSON.parse(raw);
   const cards=JSON.parse(material) as PairInput[];
-  if(!hasOnlyKeys(data,["targets","choice","label","goal","scope","coexist","answers","quotes"]) ||
-    // Same finite field budget as a literal excerpt. Never truncate a qualifier.
-    !Array.isArray(data.targets) || data.targets.length!==2 || !data.targets.every(x=>typeof x==="string" && /[\p{L}\p{N}]/u.test(x) && x.length<=300) ||
+  if(!isRecord(data) || !hasOnlyKeys(data,["targets","choice","label","goal","scope","coexist","answers","quotes"]) ||
+    !Array.isArray(data.targets) || data.targets.length!==2 || !data.targets.every(x=>typeof x==="string" && x.trim() && x.length<=80) ||
     !["open","fixed","unclear"].some(x=>x===data.choice) ||
     typeof data.label!=="string" || !["D","C","R","U"].includes(data.label) ||
     (data.coexist!=="yes" && data.coexist!=="no" && data.coexist!=="unclear") ||
     ![data.goal,data.scope].every(x=>x==="same" || x==="different" || x==="unclear") ||
     typeof data.answers!=="string" || !["equivalent","exclusive","compatible","unclear"].includes(data.answers) ||
-    !Array.isArray(data.quotes) || data.quotes.length!==4 || cards.length!==2)throw new AdviceError("format");
+    !Array.isArray(data.quotes) || data.quotes.length!==4 || cards.length!==2)throw Error();
   const quotes=cards.flatMap(c=>[[c.question],c.answers]).map((fields,i)=>{
     const q:unknown=(data.quotes as unknown[])[i];
     if(typeof q!=="string" || !q.trim() || q.length>300 || !/[\p{L}\p{N}]/u.test(q) ||
-       !fields.some(v=>v.includes(q)))throw new AdviceError("quotes");
+       !fields.some(v=>v.includes(q)))throw Error();
     return q;
   });
-  const positive=data.label==="D" || data.label==="C";
-  if(positive && [data.scope,data.goal,data.choice,data.answers,data.coexist].includes("unclear"))throw new AdviceError("insufficient");
-  if(positive && incompatibleRoles(cards,data.targets as string[]))throw new AdviceError("direction");
+  // Models can return full paraphrases despite the noun instruction.
+  // Compare category names only if both are single terms.
   const differentTypes=(data.targets as string[]).every(t=>!t.trim().includes(" ")) && lower((data.targets as string[])[0])!==lower((data.targets as string[])[1]);
   const same=!differentTypes && [data.goal,data.scope].every(x=>x==="same");
   if((data.answers==="exclusive" && (data.choice!=="fixed" || data.coexist!=="no")) ||
     (data.answers==="equivalent" && data.coexist!=="yes") ||
     (data.label==="D")!==(same && data.answers==="equivalent") ||
     (data.label==="C")!==(same && data.answers==="exclusive") ||
-    (data.label==="U" && data.goal!=="different")) throw new AdviceError("inconsistent");
+    (data.label==="U" && data.goal!=="different")) throw Error();
   return {kind:checkedPairVote(data.label,cards),quotes};
 }
