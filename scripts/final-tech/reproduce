@@ -1,0 +1,25 @@
+#!/bin/bash
+# No worktree edits or model access. The trial commit is deliberately different from delivery.
+set -euo pipefail
+umask 077
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+pin=735a6b5f8dab90789731febfd40dc8aa87fce24c
+test -x node_modules/.bin/esbuild
+node scripts/final-tech/replay.mjs baseline
+temp=$(mktemp -d)
+trap 'rm -rf -- "$temp"' EXIT
+git archive "$pin" | tar -xf - -C "$temp"
+ln -s "$root/node_modules" "$temp/node_modules"
+cd "$temp"
+node --input-type=module - "$root" <<'JS'
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {api,runtime,sha} from './scripts/r25/api.mjs';
+const pin=JSON.parse(fs.readFileSync(process.argv[2]+'/research/final-tech/freeze.json'));
+assert.equal(runtime,pin.runtime);
+assert.equal(sha(api.advicePrompt),pin.prompt);
+for(const [file,expected] of Object.entries(pin.source))assert.equal(sha(fs.readFileSync(file)),expected,file);
+JS
+node scripts/final-tech/replay.mjs
+python3 -B scripts/final-tech/evaluate.py
