@@ -1,0 +1,428 @@
+{
+  "complete": 90,
+  "ready": 90,
+  "phases": [
+    {
+      "n": 1000,
+      "arm": "empty",
+      "count": 18,
+      "readyMs": 1954.5,
+      "electron": 1307.5,
+      "obsidian": 671.5,
+      "trustAndPlugin": 11.0
+    },
+    {
+      "n": 1000,
+      "arm": "redesign",
+      "count": 18,
+      "readyMs": 2126.0,
+      "electron": 1258.5,
+      "obsidian": 668.5,
+      "trustAndPlugin": 141.5
+    },
+    {
+      "n": 1000,
+      "arm": "candidate",
+      "count": 18,
+      "readyMs": 2305.5,
+      "electron": 1158.0,
+      "obsidian": 745.0,
+      "trustAndPlugin": 389.5
+    },
+    {
+      "n": 5000,
+      "arm": "empty",
+      "count": 6,
+      "readyMs": 1939.0,
+      "electron": 1308.5,
+      "obsidian": 656.5,
+      "trustAndPlugin": 7.5
+    },
+    {
+      "n": 5000,
+      "arm": "redesign",
+      "count": 6,
+      "readyMs": 2365.0,
+      "electron": 1309.0,
+      "obsidian": 723.5,
+      "trustAndPlugin": 252.0
+    },
+    {
+      "n": 5000,
+      "arm": "candidate",
+      "count": 6,
+      "readyMs": 2324.0,
+      "electron": 1208.5,
+      "obsidian": 735.5,
+      "trustAndPlugin": 419.0
+    },
+    {
+      "n": 10000,
+      "arm": "empty",
+      "count": 6,
+      "readyMs": 1848.0,
+      "electron": 1208.0,
+      "obsidian": 619.0,
+      "trustAndPlugin": 7.5
+    },
+    {
+      "n": 10000,
+      "arm": "redesign",
+      "count": 6,
+      "readyMs": 2092.5,
+      "electron": 1208.5,
+      "obsidian": 707.5,
+      "trustAndPlugin": 137.0
+    },
+    {
+      "n": 10000,
+      "arm": "candidate",
+      "count": 6,
+      "readyMs": 2210.0,
+      "electron": 1108.5,
+      "obsidian": 692.5,
+      "trustAndPlugin": 405.5
+    }
+  ],
+  "criteria": [
+    {
+      "n": 1000,
+      "metric": "readyMs",
+      "candidate": 2305.5,
+      "redesign": 2126.0,
+      "ratio": 1.084430856067733,
+      "blocks": 18,
+      "interval": [
+        0.9288537549407114,
+        1.2093132643461901
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 1000,
+      "metric": "scanMs",
+      "candidate": 75.44999999552965,
+      "redesign": 99.94999999552965,
+      "ratio": 0.7548774387083964,
+      "blocks": 18,
+      "interval": [
+        0.7146271509905424,
+        0.8230563002023351
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 1000,
+      "metric": "filterMs",
+      "candidate": 0.3999999910593033,
+      "redesign": 0.5999999940395355,
+      "ratio": 0.6666666583882437,
+      "blocks": 18,
+      "interval": [
+        0.5833333416117563,
+        0.7999999970197678
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 1000,
+      "metric": "queueMs",
+      "candidate": 0.09999999403953552,
+      "redesign": 0.29999999701976776,
+      "ratio": 0.3333333167764874,
+      "blocks": 18,
+      "interval": [
+        0.3333333167764874,
+        0.3999999761581421
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 1000,
+      "metric": "startMs",
+      "candidate": 8.100000001490116,
+      "redesign": 8.349999994039536,
+      "ratio": 0.970059881110434,
+      "blocks": 18,
+      "interval": [
+        0.8444444446100129,
+        1.31707316969752
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 1000,
+      "metric": "gradeMs",
+      "candidate": 34.150000005960464,
+      "redesign": 32.6000000089407,
+      "ratio": 1.0475460121654807,
+      "blocks": 18,
+      "interval": [
+        0.9490806226344359,
+        1.1217257319758849
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 1000,
+      "metric": "ordinaryMs",
+      "candidate": 16.5,
+      "redesign": 23.600000001490116,
+      "ratio": 0.6991525423287365,
+      "blocks": 18,
+      "interval": [
+        0.6482213435964883,
+        0.7324561399237702
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 1000,
+      "metric": "openMs",
+      "candidate": 17.450000002980232,
+      "redesign": 16.69999999552965,
+      "ratio": 1.044910180098883,
+      "blocks": 18,
+      "interval": [
+        0.9796511622744155,
+        1.0903614467132383
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 5000,
+      "metric": "readyMs",
+      "candidate": 2324.0,
+      "redesign": 2365.0,
+      "ratio": 0.9826638477801268,
+      "blocks": 6,
+      "interval": [
+        0.8027833001988072,
+        1.5027613412228797
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 5000,
+      "metric": "scanMs",
+      "candidate": 275.15000000596046,
+      "redesign": 300.19999999552965,
+      "ratio": 0.9165556296137835,
+      "blocks": 6,
+      "interval": [
+        0.8801707157148271,
+        0.9521547336481271
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 5000,
+      "metric": "filterMs",
+      "candidate": 1.5499999970197678,
+      "redesign": 2.3999999910593033,
+      "ratio": 0.6458333344974866,
+      "blocks": 6,
+      "interval": [
+        0.5199999988079071,
+        0.8
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 5000,
+      "metric": "queueMs",
+      "candidate": 0.20000000298023224,
+      "redesign": 1.2999999970197678,
+      "ratio": 0.1538461564913304,
+      "blocks": 6,
+      "interval": [
+        0.15384615472787935,
+        0.23076922900577973
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 5000,
+      "metric": "startMs",
+      "candidate": 5.350000001490116,
+      "redesign": 6.750000007450581,
+      "ratio": 0.792592591938495,
+      "blocks": 6,
+      "interval": [
+        0.6190476189631453,
+        1.0608695667722952
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 5000,
+      "metric": "gradeMs",
+      "candidate": 84.0,
+      "redesign": 127.75000000745058,
+      "ratio": 0.657534246536994,
+      "blocks": 6,
+      "interval": [
+        0.6241405653113832,
+        0.7293354942921623
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 5000,
+      "metric": "ordinaryMs",
+      "candidate": 62.349999994039536,
+      "redesign": 105.75,
+      "ratio": 0.5895981086906812,
+      "blocks": 6,
+      "interval": [
+        0.5621716287044024,
+        0.6015325671296505
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 5000,
+      "metric": "openMs",
+      "candidate": 23.00000000745058,
+      "redesign": 26.200000002980232,
+      "ratio": 0.8778625956043643,
+      "blocks": 6,
+      "interval": [
+        0.7715231793168843,
+        0.9333333332164615
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 10000,
+      "metric": "readyMs",
+      "candidate": 2210.0,
+      "redesign": 2092.5,
+      "ratio": 1.056152927120669,
+      "blocks": 6,
+      "interval": [
+        0.546684350132626,
+        1.119919719016558
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 10000,
+      "metric": "scanMs",
+      "candidate": 481.55000000447035,
+      "redesign": 578.6000000014901,
+      "ratio": 0.8322675423491707,
+      "blocks": 6,
+      "interval": [
+        0.6974517809489498,
+        0.8828677839740029
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 10000,
+      "metric": "filterMs",
+      "candidate": 2.899999998509884,
+      "redesign": 5.700000002980232,
+      "ratio": 0.5087719292971272,
+      "blocks": 6,
+      "interval": [
+        0.4029850737803974,
+        0.561403509001249
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 10000,
+      "metric": "queueMs",
+      "candidate": 0.29999999701976776,
+      "redesign": 3.0,
+      "ratio": 0.09999999900658925,
+      "blocks": 6,
+      "interval": [
+        0.06666666766007741,
+        0.10000000149011612
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 10000,
+      "metric": "startMs",
+      "candidate": 8.649999998509884,
+      "redesign": 16.849999994039536,
+      "ratio": 0.5133531158201606,
+      "blocks": 6,
+      "interval": [
+        0.4848484847240908,
+        0.5524691361388865
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 10000,
+      "metric": "gradeMs",
+      "candidate": 133.5,
+      "redesign": 226.19999999552965,
+      "ratio": 0.5901856764042367,
+      "blocks": 6,
+      "interval": [
+        0.5699846187670059,
+        0.5982102908410749
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 10000,
+      "metric": "ordinaryMs",
+      "candidate": 120.64999999850988,
+      "redesign": 223.04999999701977,
+      "ratio": 0.5409101098413894,
+      "blocks": 6,
+      "interval": [
+        0.5076956427907965,
+        0.5645680147281948
+      ],
+      "defined": 10000,
+      "passRatio": true
+    },
+    {
+      "n": 10000,
+      "metric": "openMs",
+      "candidate": 28.25,
+      "redesign": 42.25,
+      "ratio": 0.6686390532544378,
+      "blocks": 6,
+      "interval": [
+        0.6201372995924801,
+        1.0079545454884118
+      ],
+      "defined": 10000,
+      "passRatio": true
+    }
+  ],
+  "highLoad": 0,
+  "passed": 24,
+  "status": "PASS"
+}
