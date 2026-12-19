@@ -74,10 +74,11 @@ export function checkedPairVote(raw:string, cards:PairInput[]) {
 }
 
 export function readAdvice(raw:string, material:string) {
-  let data:unknown;
-  try { data=JSON.parse(raw); } catch { throw new AdviceError("format"); }
+  let parsed:unknown;
+  try { parsed=JSON.parse(raw); } catch { throw new AdviceError("format"); }
   // JSON.parse silently accepts shadowed members. In this flat schema every
   // string followed by a colon is a field name. Count before trusting it.
+  const data=parsed;
   const members=Array.from(raw.matchAll(/"(?:[^"\\]|\\.)*"(\s*:)?/gu)).filter(m=>m[1]);
   if (!isRecord(data) || members.length!==Object.keys(data).length) throw new AdviceError("format");
   const cards=JSON.parse(material) as PairInput[];

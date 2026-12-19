@@ -1,0 +1,1163 @@
+{
+  "dev": {
+    "direct": {
+      "duplicate": {
+        "precision": {
+          "k": 28,
+          "n": 28,
+          "value": 1.0,
+          "wilson95": [
+            0.8793527963418923,
+            1
+          ]
+        },
+        "recall": {
+          "k": 28,
+          "n": 30,
+          "value": 0.9333333333333333,
+          "wilson95": [
+            0.7867618227892791,
+            0.9815233646723066
+          ]
+        },
+        "passed": true,
+        "tp": 28,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.9655172413793104,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.8275862068965517,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 28,
+          "n": 28,
+          "value": 1.0,
+          "wilson95": [
+            0.8793527963418923,
+            1
+          ]
+        },
+        "recall": {
+          "k": 28,
+          "n": 30,
+          "value": 0.9333333333333333,
+          "wilson95": [
+            0.7867618227892791,
+            0.9815233646723066
+          ]
+        },
+        "passed": true,
+        "tp": 28,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.9655172413793104,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.8333333333333334,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 28,
+          "invalid": 2
+        },
+        "conflict": {
+          "conflict": 28,
+          "invalid": 2
+        },
+        "related": {
+          "related": 21,
+          "unrelated": 4,
+          "invalid": 5
+        },
+        "unrelated": {
+          "unrelated": 30
+        }
+      },
+      "known": 120,
+      "unknown": 0,
+      "missed": 0,
+      "rejected": 9,
+      "reasons": {
+        "negative": 55,
+        "positive": 56,
+        "quantity": 2,
+        "direction": 5,
+        "scope": 1,
+        "alternatives": 1
+      }
+    },
+    "priority": {
+      "duplicate": {
+        "precision": {
+          "k": 28,
+          "n": 28,
+          "value": 1.0,
+          "wilson95": [
+            0.8793527963418923,
+            1
+          ]
+        },
+        "recall": {
+          "k": 28,
+          "n": 30,
+          "value": 0.9333333333333333,
+          "wilson95": [
+            0.7867618227892791,
+            0.9815233646723066
+          ]
+        },
+        "passed": true,
+        "tp": 28,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.9655172413793104,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.8275862068965517,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 28,
+          "n": 28,
+          "value": 1.0,
+          "wilson95": [
+            0.8793527963418923,
+            1
+          ]
+        },
+        "recall": {
+          "k": 28,
+          "n": 30,
+          "value": 0.9333333333333333,
+          "wilson95": [
+            0.7867618227892791,
+            0.9815233646723066
+          ]
+        },
+        "passed": true,
+        "tp": 28,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.9655172413793104,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.8333333333333334,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 28,
+          "invalid": 2
+        },
+        "conflict": {
+          "conflict": 28,
+          "invalid": 2
+        },
+        "related": {
+          "related": 21,
+          "unrelated": 4,
+          "invalid": 5
+        },
+        "unrelated": {
+          "missed": 30
+        }
+      },
+      "known": 90,
+      "unknown": 713,
+      "missed": 30,
+      "rejected": 9,
+      "reasons": {
+        "positive": 56,
+        "negative": 25,
+        "quantity": 2,
+        "direction": 5,
+        "scope": 1,
+        "alternatives": 1
+      }
+    },
+    "all": {
+      "duplicate": {
+        "precision": {
+          "k": 28,
+          "n": 28,
+          "value": 1.0,
+          "wilson95": [
+            0.8793527963418923,
+            1
+          ]
+        },
+        "recall": {
+          "k": 28,
+          "n": 30,
+          "value": 0.9333333333333333,
+          "wilson95": [
+            0.7867618227892791,
+            0.9815233646723066
+          ]
+        },
+        "passed": true,
+        "tp": 28,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.9655172413793104,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.8275862068965517,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 28,
+          "n": 28,
+          "value": 1.0,
+          "wilson95": [
+            0.8793527963418923,
+            1
+          ]
+        },
+        "recall": {
+          "k": 28,
+          "n": 30,
+          "value": 0.9333333333333333,
+          "wilson95": [
+            0.7867618227892791,
+            0.9815233646723066
+          ]
+        },
+        "passed": true,
+        "tp": 28,
+        "fp": 0,
+        "fn": 2,
+        "f1": 0.9655172413793104,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.8333333333333334,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 28,
+          "invalid": 2
+        },
+        "conflict": {
+          "conflict": 28,
+          "invalid": 2
+        },
+        "related": {
+          "related": 21,
+          "unrelated": 4,
+          "invalid": 5
+        },
+        "unrelated": {
+          "missed": 30
+        }
+      },
+      "known": 90,
+      "unknown": 1157,
+      "missed": 30,
+      "rejected": 9,
+      "reasons": {
+        "positive": 56,
+        "negative": 25,
+        "quantity": 2,
+        "direction": 5,
+        "scope": 1,
+        "alternatives": 1
+      }
+    },
+    "passed": true,
+    "changed": 6,
+    "fixed": 2,
+    "spoiled": 1,
+    "removedFalseClaims": 3,
+    "rejectedDelta": 2
+  },
+  "stability": {
+    "direct": {
+      "duplicate": {
+        "precision": {
+          "k": 29,
+          "n": 29,
+          "value": 1.0,
+          "wilson95": [
+            0.8830264055344442,
+            1
+          ]
+        },
+        "recall": {
+          "k": 29,
+          "n": 30,
+          "value": 0.9666666666666667,
+          "wilson95": [
+            0.8332924860304112,
+            0.9940915620051425
+          ]
+        },
+        "passed": true,
+        "tp": 29,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.9830508474576272,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.8888888888888888,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 27,
+          "n": 28,
+          "value": 0.9642857142857143,
+          "wilson95": [
+            0.8228742388150135,
+            0.9936676435024582
+          ]
+        },
+        "recall": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "passed": true,
+        "tp": 27,
+        "fp": 1,
+        "fn": 3,
+        "f1": 0.9310344827586207,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.875,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.7692307692307693,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 29,
+          "invalid": 1
+        },
+        "conflict": {
+          "conflict": 27,
+          "invalid": 2,
+          "related": 1
+        },
+        "related": {
+          "related": 26,
+          "invalid": 3,
+          "conflict": 1
+        },
+        "unrelated": {
+          "unrelated": 30
+        }
+      },
+      "known": 120,
+      "unknown": 0,
+      "missed": 0,
+      "rejected": 6,
+      "reasons": {
+        "negative": 57,
+        "positive": 57,
+        "inconsistent": 3,
+        "direction": 3
+      }
+    },
+    "priority": {
+      "duplicate": {
+        "precision": {
+          "k": 29,
+          "n": 29,
+          "value": 1.0,
+          "wilson95": [
+            0.8830264055344442,
+            1
+          ]
+        },
+        "recall": {
+          "k": 29,
+          "n": 30,
+          "value": 0.9666666666666667,
+          "wilson95": [
+            0.8332924860304112,
+            0.9940915620051425
+          ]
+        },
+        "passed": true,
+        "tp": 29,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.9830508474576272,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.8888888888888888,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 27,
+          "n": 28,
+          "value": 0.9642857142857143,
+          "wilson95": [
+            0.8228742388150135,
+            0.9936676435024582
+          ]
+        },
+        "recall": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "passed": true,
+        "tp": 27,
+        "fp": 1,
+        "fn": 3,
+        "f1": 0.9310344827586207,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.875,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.7692307692307693,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 29,
+          "invalid": 1
+        },
+        "conflict": {
+          "conflict": 27,
+          "invalid": 2,
+          "related": 1
+        },
+        "related": {
+          "related": 25,
+          "invalid": 3,
+          "conflict": 1,
+          "missed": 1
+        },
+        "unrelated": {
+          "missed": 30
+        }
+      },
+      "known": 89,
+      "unknown": 788,
+      "missed": 31,
+      "rejected": 6,
+      "reasons": {
+        "positive": 57,
+        "negative": 26,
+        "inconsistent": 3,
+        "direction": 3
+      }
+    },
+    "all": {
+      "duplicate": {
+        "precision": {
+          "k": 29,
+          "n": 29,
+          "value": 1.0,
+          "wilson95": [
+            0.8830264055344442,
+            1
+          ]
+        },
+        "recall": {
+          "k": 29,
+          "n": 30,
+          "value": 0.9666666666666667,
+          "wilson95": [
+            0.8332924860304112,
+            0.9940915620051425
+          ]
+        },
+        "passed": true,
+        "tp": 29,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.9830508474576272,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.8888888888888888,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 27,
+          "n": 28,
+          "value": 0.9642857142857143,
+          "wilson95": [
+            0.8228742388150135,
+            0.9936676435024582
+          ]
+        },
+        "recall": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "passed": true,
+        "tp": 27,
+        "fp": 1,
+        "fn": 3,
+        "f1": 0.9310344827586207,
+        "retrieved": {
+          "k": 30,
+          "n": 30,
+          "value": 1.0,
+          "wilson95": [
+            0.8864829086095221,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.875,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 46,
+            "defined": 5000,
+            "low": 0.7692307692307693,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 29,
+          "invalid": 1
+        },
+        "conflict": {
+          "conflict": 27,
+          "invalid": 2,
+          "related": 1
+        },
+        "related": {
+          "related": 26,
+          "invalid": 3,
+          "conflict": 1
+        },
+        "unrelated": {
+          "missed": 30
+        }
+      },
+      "known": 90,
+      "unknown": 1249,
+      "missed": 30,
+      "rejected": 6,
+      "reasons": {
+        "positive": 57,
+        "negative": 27,
+        "inconsistent": 3,
+        "direction": 3
+      }
+    },
+    "passed": true,
+    "changed": 6,
+    "fixed": 3,
+    "spoiled": 1,
+    "removedFalseClaims": 2,
+    "rejectedDelta": 0
+  },
+  "dense": {
+    "direct": {
+      "duplicate": {
+        "precision": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "recall": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "passed": true,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "f1": 1.0,
+        "retrieved": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 1.0,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 11,
+          "n": 11,
+          "value": 1.0,
+          "wilson95": [
+            0.7411599827511859,
+            1
+          ]
+        },
+        "recall": {
+          "k": 11,
+          "n": 12,
+          "value": 0.9166666666666666,
+          "wilson95": [
+            0.6461140782014047,
+            0.9851352905492264
+          ]
+        },
+        "passed": true,
+        "tp": 11,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.9565217391304348,
+        "retrieved": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 0.75,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 12
+        },
+        "conflict": {
+          "conflict": 11,
+          "invalid": 1
+        },
+        "related": {
+          "related": 22,
+          "unrelated": 10
+        },
+        "unrelated": {
+          "unrelated": 64
+        }
+      },
+      "known": 120,
+      "unknown": 0,
+      "missed": 0,
+      "rejected": 1,
+      "reasons": {
+        "positive": 23,
+        "negative": 96,
+        "quantity": 1
+      }
+    },
+    "priority": {
+      "duplicate": {
+        "precision": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "recall": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "passed": true,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "f1": 1.0,
+        "retrieved": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 1.0,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 11,
+          "n": 11,
+          "value": 1.0,
+          "wilson95": [
+            0.7411599827511859,
+            1
+          ]
+        },
+        "recall": {
+          "k": 11,
+          "n": 12,
+          "value": 0.9166666666666666,
+          "wilson95": [
+            0.6461140782014047,
+            0.9851352905492264
+          ]
+        },
+        "passed": true,
+        "tp": 11,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.9565217391304348,
+        "retrieved": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 0.75,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 12
+        },
+        "conflict": {
+          "conflict": 11,
+          "invalid": 1
+        },
+        "related": {
+          "related": 22,
+          "unrelated": 10
+        },
+        "unrelated": {
+          "missed": 49,
+          "unrelated": 15
+        }
+      },
+      "known": 71,
+      "unknown": 0,
+      "missed": 49,
+      "rejected": 1,
+      "reasons": {
+        "positive": 23,
+        "negative": 47,
+        "quantity": 1
+      }
+    },
+    "all": {
+      "duplicate": {
+        "precision": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "recall": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "passed": true,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "f1": 1.0,
+        "retrieved": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 1.0,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 11,
+          "n": 11,
+          "value": 1.0,
+          "wilson95": [
+            0.7411599827511859,
+            1
+          ]
+        },
+        "recall": {
+          "k": 11,
+          "n": 12,
+          "value": 0.9166666666666666,
+          "wilson95": [
+            0.6461140782014047,
+            0.9851352905492264
+          ]
+        },
+        "passed": true,
+        "tp": 11,
+        "fp": 0,
+        "fn": 1,
+        "f1": 0.9565217391304348,
+        "retrieved": {
+          "k": 12,
+          "n": 12,
+          "value": 1.0,
+          "wilson95": [
+            0.7574992425007574,
+            1
+          ]
+        },
+        "topic95": {
+          "precision": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 7,
+            "defined": 4985,
+            "low": 0.75,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 12
+        },
+        "conflict": {
+          "conflict": 11,
+          "invalid": 1
+        },
+        "related": {
+          "related": 22,
+          "unrelated": 10
+        },
+        "unrelated": {
+          "missed": 49,
+          "unrelated": 15
+        }
+      },
+      "known": 71,
+      "unknown": 0,
+      "missed": 49,
+      "rejected": 1,
+      "reasons": {
+        "positive": 23,
+        "negative": 47,
+        "quantity": 1
+      }
+    },
+    "passed": true,
+    "changed": 0,
+    "fixed": 0,
+    "spoiled": 0,
+    "removedFalseClaims": 0,
+    "rejectedDelta": 0
+  }
+}
