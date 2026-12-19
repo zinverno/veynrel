@@ -1,0 +1,35 @@
+{
+  "commit": "735a6b5f8dab90789731febfd40dc8aa87fce24c",
+  "profile": "deepseek/deepseek-v4-pro-0813/baidu",
+  "prompt": "bb9b070b3949a9f137fb592375b585dccc41efdbd67c83c2c3b417d878f50e77",
+  "runtime": "294be6820caeb4bb3cfa59b0dbe3a3d68c9930aa8f33bce5718eabc41d2e2d28",
+  "assets": {
+    "main.js": "87d367a68ae7f565fecd0e073efa8bf2cf403a853d66047a7b8785e7bf8f259a",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "styles.css": "f33b67d6158989d6b64cd46c15e087b94e6eef10bfce4220377914ac7427c3d3"
+  },
+  "source": {
+    "recall/pairRoles.ts": "923b5cbc688becf3963668f3cc0157c31fba5ac224af8f1633843c201a9d3b87",
+    "recall/pairAdvice.ts": "c3a49510552c135b5bafd3a450e1871383f2aa397a97ef4a6b0fa9752befe30f",
+    "recall/pairEvidence.ts": "22f1bcf1aac7517397f6dfed5379f3bb15f0b55882e3aa1a544ad8051127b7a4",
+    "recall/pairs.ts": "6ab2000de5d58c836f8dac67fb5a7c4531c9bae593a1d25a682444643ac08619",
+    "recall/quality.ts": "6ae7b7e15a1793a3a6be60d3de3a36355bf630a814c64a035ee864cdddbebe5c",
+    "recall/transient.ts": "eddd443a887510bd6e37d23710a181b19b5ceb4a08371552286a3bf3c269fc18",
+    "recallPairCloud.ts": "d0748847c1acff2bd7a89ad6f36a82fd95171d5cc10fede4462874d3bfc78271",
+    "recallPairLedger.ts": "7478d0dbf8d9528fa19d73ed1af0599ad18c830a496adb9c833b385f7a587157",
+    "classification/routerAiProfile.ts": "5b75a38f139e17a47a4c730fbcf3cdbaecb706d04ffd6bd74804cba8c93bcd6d",
+    "package-lock.json": "e8c8054e6cd9893801c816a12a8b53209c055d06976714e8989ef76421a042af",
+    "scripts/final-tech/replay.mjs": "cfcf9d226b30b1cb8219976ed9aec759bb849ce5472b92e7aa8925c96c0d7f48",
+    "scripts/final-tech/evaluate.py": "6715a8f3d4dbbe0af0bcd81f86cff232ebccbd3dd8bfdee80c76e7911644c01c",
+    "scripts/r25/api.mjs": "6c7dfd5e523aa7a704283df9c9339013cc7b2018eea9c2b171a0db3f2614191f",
+    "scripts/r256/routes.mjs": "1bcb329d5259c3e136d4704ba1c7181540c487c1591212ea571a4af0e6de5a99",
+    "scripts/r256/queue.mjs": "e7bca239468da8328cbcad09bddd2f038bcc5799abffadf595a3bf4f4a94fc5e",
+    "scripts/r256/score.py": "ed661bf0b7f096a214b9c4a687af60dc29f4db0bf866abccb5cca28225c619ec",
+    "scripts/r253/score-rec.py": "da94fa9f433e82fdba018937a686dd3eb85168dc98c001451319774bbcdc5758",
+    "research/r254/panel/rec-seal.json": "2905ac08ca45e841aacf6606ff6ad941ad49f43fe35c06e54fddd7eb8a2d771a",
+    "research/final-tech/PROTOCOL.md": "92650b8df2df74dcd5bc482f4f7bd279d0f8b495a6a81d89378fc4f7019366a6",
+    "research/final-tech/scores.json": "e779741c7d201b714831e6eb3ad99dc881dd154b15827ea835c019c59c50670a"
+  },
+  "financialPreflight": "5784d0b9e4303878fcb635e22b1a3d93eccf8d6c41fb3bc29a6e19a3bacd1ede",
+  "adapterScope": "GET only. No inference transport built because full price exceeds both caps."
+}
