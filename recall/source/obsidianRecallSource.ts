@@ -77,7 +77,7 @@ export class ObsidianRecallSource implements RecallSource {
       file.stat.mtime === entry.mtime && file.stat.size === entry.size;
     const note = await this.readNote(entry, signal, content => { capturedContent = content; });
     if (!note.read || !isCurrent()) throw new RecallSourceUnavailableError();
-    return { cards: note.cards, complete: note.complete, diagnostics: note.diagnostics, isCurrent };
+    return { content: capturedContent, cards: note.cards, complete: note.complete, diagnostics: note.diagnostics, isCurrent };
   }
 
   async capture(signal: AbortSignal): Promise<RecallInventory> {

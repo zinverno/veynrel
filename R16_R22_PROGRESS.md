@@ -11,3 +11,7 @@ Destination 2.6.0 pending separate owner acceptance. No version bump, publicatio
 ## R16b · audit checkpoint after 06bab41
 
 [Evidence and decision](research/benchmark-lab/runs/R16/EVIDENCE.md) · [matched item](research/benchmark-lab/runs/R16/comparative.csv). Nine real isolated plugin configurations loaded. Six reached a Good action on Pine. SR showed a post-grade warning. Registration-only arms are not scored. No ranking from a single item. The independent panel is being prepared outside the worktree. Offline Lab 6 tests passed. GO for local R17, NO_GO for leadership and release. Source freeze must not be overwritten.
+
+## R17 · Intelligence after 24ae121
+
+[Checks and limits](research/benchmark-lab/runs/R17/NOTES.md) · [separate freeze receipt](research/benchmark-lab/holdout-receipt.json). Native offline cancel, edit/select, apply, undo, restart and prior coverage passed on Obsidian 1.13.7. Live generation quality, semantic classification, blind evaluation and complete matrix still open. Local GO for R18, NO_GO for leadership. R16 branch pushed at 24ae121. Draft creation via the head-selecting connector returned 403. Do not send the old checkout branch.

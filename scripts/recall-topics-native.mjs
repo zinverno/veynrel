@@ -26,7 +26,10 @@ const server = createServer(async (req, res) => {
   let raw = ''; for await (const chunk of req) raw += chunk;
   assert.equal(req.url, '/v1/chat/completions'); const body = JSON.parse(raw); requests.push(body);
   if (mode === 'delay') await new Promise(resolve => setTimeout(resolve, 700));
-  const content = body.messages[1].content.includes('Атомарность')
+  const content = mode === 'evidence' ? JSON.stringify({version:1,cards:[
+    {question:'Which lake?',answer:'Pine',quote:'Lake Pine'},
+    {question:'Which colour?',answer:'Violet',quote:'Violet lantern'}
+  ]}) : body.messages[1].content.includes('Атомарность')
     ? 'Что означает атомарность транзакции?::Транзакция выполняется целиком либо её изменения не сохраняются.\nЧто ограничивает изоляция транзакций?::Взаимное влияние параллельных транзакций.'
     : 'Why can an index slow down writes?::Writes must update the index too.';
   res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -87,6 +90,9 @@ function retainedBytes() {
 }
 async function acceptPreview() {
   await wait("!!document.querySelector('[data-recall-preview=apply]')");
+  await wait("!!document.querySelector('[data-recall-preview=apply]')");
+  await ev("document.querySelectorAll('[data-recall-include]:not(:checked)').forEach(e=>e.click());void 0");
+  await wait("!!document.querySelector('[data-recall-preview=apply]:enabled')");
   assert((await ev("document.querySelector('[data-recall-preview=content]').textContent")).includes('::'));
   await ev("document.querySelector('[data-recall-preview=apply]').click();void 0");
 }
@@ -177,7 +183,7 @@ try {
   await ev('window.generated=editor.getValue();void 0'); await shot('ru-generated');
   await key('z'); await pass('One native Ctrl+Z removes generation and preserves earlier manual typing', 'editor.getValue()===before && recall.getSnapshot().summary.active===0');
   assert.equal(fs.readFileSync(`${vault}/Study RU.md`,'utf8'),await ev('before'));
-  await key('z', 10); await pass('Native Ctrl+Shift+Z restores the identical block and active cards', 'editor.getValue()===generated && recall.getSnapshot().summary.active===2');
+  await key('z', 10); await wait('recall.getSnapshot().summary.active===2'); await pass('Native Ctrl+Shift+Z restores the identical block and active cards', 'editor.getValue()===generated && recall.getSnapshot().summary.active===2');
   assert.equal(fs.readFileSync(`${vault}/Study RU.md`,'utf8'),await ev('generated'));
   await ev("editor.setCursor({line:editor.lastLine(),ch:editor.getLine(editor.lastLine()).length});void 0"); await cdp('Input.insertText', { text: 'Manual after generation.' }); await ev('md.save()');
   await key('z'); await pass('A later manual edit has its own Undo step', 'editor.getValue()===generated');
@@ -270,6 +276,22 @@ try {
   await pass('Long input is rejected before transport', "author.getSnapshot().result?.reason==='source-too-long'"); assert.equal(requests.length, beforeLong);
   await ev("editor.setSelection({line:0,ch:0},{line:0,ch:14});author.requestGeneration();void 0"); await generateAndInsert('author.generate()');
   assert.equal(requests.at(-1).messages[1].content, 'Selected fact.'); await pass('Explicit selection bounds long-note generation', "author.getSnapshot().result?.status==='success'");
+  mode = 'evidence';
+  await ev("app.vault.create('Pine.md','Lake Pine uses a Violet lantern.').then(()=>undefined)");
+  await openNote('Pine.md');
+  for(const choice of ['cancel','apply']){
+    await ev("window.pendingDraft=author.generateForNote(md.file);void 0");
+    await wait("!!document.querySelector('[data-recall-preview=apply]:enabled')");
+    await ev("{document.querySelector('[data-recall-include]').click();const field=document.querySelectorAll('.veynrel-recall-draft textarea')[3];field.value='Violet lantern';field.dispatchEvent(new Event('input',{bubbles:true}));}void 0");
+    await wait("!!document.querySelector('[data-recall-preview=apply]:enabled')");
+    await shot('draft-'+choice);
+    await ev(`document.querySelector('[data-recall-preview=${choice}]').click();pendingDraft`);
+    const bytes=fs.readFileSync(vault+'/Pine.md','utf8');
+    if(choice==='cancel')assert.equal(bytes,'Lake Pine uses a Violet lantern.');
+    else assert(bytes.includes('Which colour?::Violet lantern')&&bytes.includes('veynrel-evidence:1')&&bytes.includes('"edited"')&&!bytes.includes('Which lake?'));
+  }
+  report.checks.push('Quoted draft cancel preserves bytes, Apply saves only the edited selection with provenance');
+  mode='normal';
   // Persist the override through an actual plugin reload; no inference is made by these checks.
   await ev("author.savePrompt('CUSTOM RECALL INSTRUCTION')");
   await ev("app.plugins.disablePlugin('ai-knowledge-hub')"); await ev("app.plugins.enablePlugin('ai-knowledge-hub')");
