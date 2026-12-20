@@ -1,0 +1,36 @@
+#!/bin/bash
+set -eu
+: "${BASE:?set BASE to a new external run directory with runs/ and pinned assets/}"
+[[ $1 =~ ^[a-z0-9-]+$ && $2 =~ ^(redesign|candidate|empty)$ && $3 =~ ^(1000|5000|10000)$ ]]
+log="$BASE/runs/$1.log"
+shift
+set -C
+research/benchmark-lab/offline python - "$@" >"$log" 2>&1 <<'PY'
+from pathlib import Path
+import sys
+sys.path.insert(0,'scripts/native')
+import run
+# Run the pinned driver with matched measurement boundaries and no product instrumentation on disk.
+src=Path('scripts/benchmark-lab/native.mjs').read_text()
+def replace(a,b):
+    global src
+    if src.count(a)!=1: raise ValueError(a)
+    src=src.replace(a,b)
+replace('from "./measure.mjs"','from "/work/scripts/r24/profile.mjs"')
+src=src.replace("from '../../", "from '/work/")
+replace("for (const name of arm ===", """fs.mkdirSync(vault+'/.obsidian',{recursive:true});
+for (const name of arm==='empty' ? [] : arm ===""")
+replace("  let page;", "  result.electronMs=Date.now()-start; let page;")
+replace("  assert.equal(await ev('app.vault.adapter.basePath'),vault);", """  result.layoutMs=Date.now()-start;
+  assert.equal(await ev('app.vault.adapter.basePath'),vault);""")
+replace("  await wait('!!document.querySelector(\".mod-trust-folder\")||!!app.plugins.plugins['", """  if(arm!=='empty')await wait('!!document.querySelector(".mod-trust-folder")||!!app.plugins.plugins['""")
+replace('  result.readyMs=Date.now()-start;',"""  result.readyMs=Date.now()-start;
+  result.phases={electron:result.electronMs,obsidian:result.layoutMs-result.electronMs,
+    trustAndPlugin:result.readyMs-result.layoutMs};""")
+replace("  if(count){assert(veynrel);", """  if(arm==='empty'){
+    assert.deepEqual(await ev('Object.keys(app.plugins.plugins)'),[]);
+    result.perf={count};
+  }else if(count){assert(veynrel);""")
+with Path('/tmp/r24-profile.mjs').open('x') as out:out.write(src)
+sys.exit(run.run(['node','/tmp/r24-profile.mjs','/tmp/veynrel-control',*sys.argv[1:]],'/tmp/veynrel-control',480))
+PY

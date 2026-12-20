@@ -4063,3 +4063,58 @@
 .veynrel-recall-review fieldset, .veynrel-recall-draft select { min-width: 0; max-width: 100%; }
 .veynrel-recall-review textarea, .veynrel-recall-draft textarea { width: 100%; min-height: 5em; }
 .veynrel-recall-draft textarea[hidden] { display: none; }
+
+/* R24 scheduling tools stay inside the existing Recall disclosure. */
+.veynrel-recall-draft [data-recall-planning] {
+  margin-block: var(--size-4-2);
+  padding-block: var(--size-4-1);
+  border-top: 1px solid var(--background-modifier-border);
+  min-width: 0;
+}
+.veynrel-recall-draft [data-recall-planning] > summary {
+  padding-block: var(--size-4-2);
+  font-weight: var(--font-medium);
+}
+.veynrel-recall-draft [data-recall-planning] p {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  line-height: var(--line-height-normal);
+}
+.veynrel-recall-draft [data-recall-planning] .veynrel-recall-filters {
+  align-items: flex-end;
+}
+.veynrel-recall-draft [data-recall-planning] button {
+  max-width: 100%;
+  height: auto;
+  min-height: var(--input-height);
+  margin: var(--size-4-1) var(--size-4-2) var(--size-4-1) 0;
+  white-space: normal;
+}
+.veynrel-recall-draft [data-recall-planning] [role="status"],
+.veynrel-recall-draft [data-recall-planning] pre {
+  max-height: 23rem;
+  overflow: auto;
+}
+.veynrel-recall-draft [data-recall-planning] table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-ui-small);
+  border-collapse: collapse;
+  margin-block: var(--size-4-3);
+}
+.veynrel-recall-draft [data-recall-planning] :is(th, td) {
+  padding: var(--size-4-2);
+  text-align: end;
+  border-bottom: 1px solid var(--background-modifier-border);
+  white-space: nowrap;
+}
+.veynrel-recall-draft [data-recall-planning] th {
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  font-weight: var(--font-medium);
+}
+.veynrel-recall-draft [data-recall-planning] :is(th, td):first-child { text-align: start; }
+.veynrel-recall-draft [data-recall-planning="dates"] td:first-child {
+  min-width: 8em;
+  white-space: normal;
+}

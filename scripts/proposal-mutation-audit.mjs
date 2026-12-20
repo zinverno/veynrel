@@ -26,7 +26,10 @@ assert(!(org && recall), "Select one mutation suite");
 const memoryTest = "recall/store/memory.test.ts";
 const recallCases = [
   { id: "R23-01", name: "drop the comparison of goals before classification", file: "recall/pairs.ts",
-    from: "if (a.key!==b.key)", to: "if (false)",
+    from: "if(!sameGoal && (match.shared.length<2 || match.score<0.44))", to: "if(false)",
+    test: "recall/pairs.test.ts", pattern: "shared answer cannot replace" },
+  { id: "R24-01", name: "ignore a different scope after retrieval", file: "recall/pairs.ts",
+    from: "if(match.blocked || a.literalOnly || b.literalOnly)", to: "if(a.literalOnly || b.literalOnly)",
     test: "recall/pairs.test.ts", pattern: "compare both orders" },
   { id: "R23-02", name: "allow a pair ticket to be reused", file: "recallAuthoring.ts",
     from: "if (used) throw Error();", to: "",

@@ -1,0 +1,43 @@
+import { expect, test } from "vitest";
+import { candidate, memoryStorage, request } from "../testSupport";
+import { decodeRecall } from "../store/codec";
+import { RecallStore } from "../store/recallStore";
+import { prepareHistory } from "./optimizer";
+import { DEFAULT_STUDY, FSRS6_PARAMETERS } from "./policy";
+
+test("confirmed weights remain bound to past grades across policy reset, reload and undo", async () => {
+  const storage = memoryStorage(), first = new RecallStore(storage), item = candidate();
+  await first.load();
+  await first.reconcile(request([item]));
+  const original = first.getCard(item.id)!;
+  // Fixed probes from the independent custom-policy oracle. No fitting on this fixture.
+  const weights: number[] = [...FSRS6_PARAMETERS];
+  weights[2] = 3.125;
+  weights[20] = 0.22;
+  const policy = { ...DEFAULT_STUDY, weights, learningMinutes: [1,3,10,30], dailyMinutes: 45 };
+  await first.configure(policy, [], first.getRevision());
+  expect(first.getCard(item.id)).toEqual(original);
+  policy.learningMinutes[1] = 400;
+  weights[2] = NaN;
+  expect(first.policy().weights![2]).toBe(3.125);
+  expect(first.policy().learningMinutes![1]).toBe(3);
+  const a = await first.reviewCard(item.id, "good", 200);
+  expect(a).toMatchObject({ intervalMs: 180000, schedule: { stability: 3.125, stepCount: 4, step: 1 } });
+  const b = await first.reviewCard(item.id, "good", a.schedule.dueAt);
+  expect(b.schedule).toMatchObject({ stepCount: 4, step: 2 });
+  await first.configure(DEFAULT_STUDY, [], first.getRevision());
+  expect(first.getCard(item.id)!.schedule).toEqual(b.schedule);
+  const next = new RecallStore(storage);
+  expect((await next.load()).writable).toBe(true);
+  expect(next.policy()).toEqual(DEFAULT_STUDY);
+  expect(next.memory().events[0].policy.weights![2]).toBe(3.125);
+  expect((await next.reviewCard(item.id, "hard", b.schedule.dueAt)).schedule.phase).toBe("review");
+  await next.undo(next.undoId()!, b.schedule.dueAt + 1);
+  const restored = new RecallStore(storage);
+  expect((await restored.load()).writable).toBe(true);
+  expect(restored.getCard(item.id)!.schedule).toEqual(b.schedule);
+  expect(prepareHistory(restored.memory().events).rows).toHaveLength(2);
+  const bytes = JSON.parse(storage.bytes()!) as { memory: { events: { policy: { weights: number[] } }[] } };
+  bytes.memory.events[0].policy.weights[2] = 3.2;
+  expect(decodeRecall(JSON.stringify(bytes)).status).toBe("invalid");
+});

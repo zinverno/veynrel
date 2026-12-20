@@ -1,0 +1,56 @@
+{
+  "product": "12bc8b310f6573a30b509a564026b42af44de38f",
+  "node": "24.14.1",
+  "npm": "11.11.0",
+  "testFiles": 246,
+  "tests": 5930,
+  "labTests": 11,
+  "isolationTests": 2,
+  "lintErrors": 0,
+  "reviewedWarnings": 6,
+  "mutationsDetected": {
+    "recall": 11,
+    "organization": 5,
+    "proposals": 5
+  },
+  "productionInputs": 452,
+  "exitCodes": {
+    "fresh-summary": 0,
+    "minimal-summary": 0,
+    "stable-summary": 0,
+    "redesign-summary": 0,
+    "radial-summary": 0,
+    "batch-summary": 0,
+    "safety-summary": 0,
+    "pair-summary": 0,
+    "lab": 0,
+    "isolation": 0,
+    "full": 0,
+    "recall-mut": 0,
+    "proposals-mut": 0,
+    "org-mut": 0,
+    "full-lint": 0
+  },
+  "sha256": {
+    "fresh-summary": "870131020dc58a1f45ee273581f46ae0f79c41f9a2c3962ae7157630d9259633",
+    "minimal-summary": "4ee40b24dd6808227c28a7dd9891563b231d5355b44c8b86b22717d6b36dd1bd",
+    "stable-summary": "8d06df8c4ac749d45c2b5765b21c18492afbfc7e410384c2ed21b117b7f0fa7f",
+    "redesign-summary": "28d9b917dcdcbd228191fa3c68ad5447c53a9c1011f44fbc6aa123a29176820a",
+    "radial-summary": "19af3f9a3c4cc8494cf842d0398db9148fffe46faafa6636d6a920640a7cc343",
+    "batch-summary": "0caa396910480b7c76a0cfe5d2974c13249270a8db7a2af9db689f5ce723b637",
+    "safety-summary": "9aba4925906b8f980f8042f6891b84a91a712be7d4f0c750c6858bbe33a6b3ca",
+    "pair-summary": "37290c49141e79478b5e1c20e6d63ed51bed3b597f6cd47ce450ed8448c509a2",
+    "lab": "3c4546d50591d7d5a1cbab25e6594ac67d09d6805af2912fa404d95a69217349",
+    "isolation": "5cc759549d4553d331834f54390497e1a713f59147ddd248b79de8662a813021",
+    "full": "935833c84bf6f241111ccc0e6595aa089c319d7e30dbca419d51588537f8985f",
+    "recall-mut": "cf4600f81adcb307921aa14c259b3b5694ccf89332bc0c9733aafe7690561a4f",
+    "proposals-mut": "7d3dfc1051dff3ac7a1f0a59a33ef03ee773c4ba0eee95f500ee4922043cf1ed",
+    "org-mut": "6e6a4476f96af8b352ce20730e685a9c3e207897bda7e0d292e836079dd00552",
+    "full-lint": "ffa0f6ff4ec749464aea900ca953c99d910fd2f74f553b3b9d29aa5a1a598b08"
+  },
+  "priorLint": {
+    "errors": 31,
+    "warnings": 8
+  },
+  "ciIncluded": false
+}

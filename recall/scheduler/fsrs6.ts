@@ -1,56 +1,57 @@
 import { isTimestamp } from "../../health/domain/validation";
-import { DAY_MS, FSRS6_PARAMETERS as w, MIN_STABILITY, DEFAULT_STUDY, validPolicy, VEYNREL_RECALL_SCHEDULER } from "./policy";
+import { DAY_MS, FSRS6_PARAMETERS, MIN_STABILITY, DEFAULT_STUDY, validPolicy, VEYNREL_RECALL_SCHEDULER } from "./policy";
 import { RECALL_RATINGS } from "./types";
 import type { RecallRating, RecallRatingOutcome, RecallSchedule } from "./types";
 import { isRecallRating, isRecallSchedule } from "./validation";
 
 // Independently expressed FSRS-6 equations; pinned reference/golden provenance lives in the scheduler doc.
-const DECAY = -w[20];
-const FACTOR = 0.9 ** (1 / DECAY) - 1;
+
 const GRADES = { again: 1, hard: 2, good: 3, easy: 4 } as const;
 const clampDifficulty = (difficulty: number) => Math.min(10, Math.max(1, difficulty));
-const initialDifficulty = (grade: number) => w[4] - Math.exp(w[5] * (grade - 1)) + 1;
+const initialDifficulty = (w: readonly number[], grade: number) => w[4] - Math.exp(w[5] * (grade - 1)) + 1;
 const elapsedDays = (lastReviewAt: number, at: number) => Math.max(0, Math.floor((at - lastReviewAt) / DAY_MS));
-const forgettingCurve = (stability: number, days: number) => (1 + FACTOR * days / stability) ** DECAY;
+export function forgettingCurve(stability: number, days: number, w: readonly number[]) {
+  const decay = -w[20];
+  return (1 + (0.9 ** (1 / decay) - 1) * days / stability) ** decay;
+}
 
 export function createInitialSchedule(firstSeenAt: number): RecallSchedule {
   if (!isTimestamp(firstSeenAt)) throw new Error("Invalid Recall discovery time.");
   return { ...VEYNREL_RECALL_SCHEDULER, phase: "learning", step: 0, dueAt: firstSeenAt, reviewCount: 0, lapseCount: 0 };
 }
 
-export function getRetrievability(schedule: RecallSchedule, at: number): number | undefined {
+export function getRetrievability(schedule: RecallSchedule, at: number, policy = DEFAULT_STUDY): number | undefined {
   validateInput(schedule, at);
+  if (!validPolicy(policy)) throw new Error("Invalid Recall policy.");
   if (schedule.lastReviewAt === undefined || schedule.stability === undefined) return undefined;
-  return forgettingCurve(schedule.stability, elapsedDays(schedule.lastReviewAt, at));
+  return forgettingCurve(schedule.stability, elapsedDays(schedule.lastReviewAt, at), policy.weights ?? FSRS6_PARAMETERS);
 }
 
 /** Inverse forgetting curve, rounded like the pinned reference (nearest integer, ties to even). */
 export function nextIntervalDays(stability: number, policy = DEFAULT_STUDY): number {
   if (!validPolicy(policy) || !Number.isFinite(stability) || stability < MIN_STABILITY) throw new Error("Invalid Recall stability.");
-  const days = stability / FACTOR * (policy.retention ** (1 / DECAY) - 1);
+  const decay = -(policy.weights ?? FSRS6_PARAMETERS)[20];
+  const days = stability / (0.9 ** (1 / decay) - 1) * (policy.retention ** (1 / decay) - 1);
   if (!Number.isFinite(days)) throw new Error("Non-finite Recall interval.");
   const floor = Math.floor(days);
   const rounded = days - floor === 0.5 ? floor + floor % 2 : Math.round(days);
   return Math.min(policy.maximumDays, Math.max(1, rounded));
 }
 
-export function rateSchedule(schedule: RecallSchedule, rating: RecallRating, reviewedAt: number, policy = DEFAULT_STUDY): RecallRatingOutcome {
-  validateInput(schedule, reviewedAt);
-  if (!validPolicy(policy)) throw new Error("Invalid Recall policy.");
-  if (!isRecallRating(rating)) throw new Error("Invalid Recall rating.");
-  if (schedule.lastReviewAt !== undefined && reviewedAt <= schedule.lastReviewAt) throw new Error("Stale Recall review.");
+/** Shared transition for checked scheduling and chronological replay. Score R before passing the observation. */
+export function advanceMemory(schedule: Pick<RecallSchedule, "stability" | "difficulty">, rating: RecallRating,
+    retrievabilityBefore: number | undefined, sameDay: boolean, w: readonly number[]) {
   const grade = GRADES[rating];
-  const retrievabilityBefore = getRetrievability(schedule, reviewedAt);
   let stability: number;
   let difficulty: number;
-  if (schedule.stability === undefined || schedule.difficulty === undefined || schedule.lastReviewAt === undefined) {
+  if (schedule.stability === undefined || schedule.difficulty === undefined) {
     stability = w[grade - 1];
-    difficulty = clampDifficulty(initialDifficulty(grade));
+    difficulty = clampDifficulty(initialDifficulty(w, grade));
   } else {
     const s = schedule.stability;
     const d = schedule.difficulty;
     const r = retrievabilityBefore!;
-    if (elapsedDays(schedule.lastReviewAt, reviewedAt) === 0) {
+    if (sameDay) {
       const multiplier = Math.exp(w[17] * (grade - 3 + w[18])) * s ** -w[19];
       stability = s * (grade >= 2 ? Math.max(1, multiplier) : multiplier);
     } else if (rating === "again") {
@@ -64,24 +65,41 @@ export function rateSchedule(schedule: RecallSchedule, rating: RecallRating, rev
     }
     const damped = d - w[6] * (grade - 3) * (10 - d) / 9;
     // FSRS mean reversion uses the raw initial Easy difficulty, before its display-range clamp.
-    difficulty = clampDifficulty(w[7] * initialDifficulty(4) + (1 - w[7]) * damped);
+    difficulty = clampDifficulty(w[7] * initialDifficulty(w, 4) + (1 - w[7]) * damped);
   }
-  stability = Math.max(MIN_STABILITY, stability);
+  return { stability: Math.max(MIN_STABILITY, stability), difficulty };
+}
+
+export function rateSchedule(schedule: RecallSchedule, rating: RecallRating, reviewedAt: number, policy = DEFAULT_STUDY): RecallRatingOutcome {
+  validateInput(schedule, reviewedAt);
+  if (!validPolicy(policy)) throw new Error("Invalid Recall policy.");
+  if (!isRecallRating(rating)) throw new Error("Invalid Recall rating.");
+  if (schedule.lastReviewAt !== undefined && reviewedAt <= schedule.lastReviewAt) throw new Error("Stale Recall review.");
+  const w = policy.weights ?? FSRS6_PARAMETERS;
+  const days = schedule.lastReviewAt === undefined ? 0 : elapsedDays(schedule.lastReviewAt, reviewedAt);
+  const retrievabilityBefore = schedule.stability === undefined ? undefined : forgettingCurve(schedule.stability, days, w);
+  const { stability, difficulty } = advanceMemory(schedule, rating, retrievabilityBefore, days === 0, w);
   let phase = schedule.phase;
   let step = schedule.step;
   let intervalMs: number;
-  if (phase === "review") {
-    if (rating === "again") { phase = "relearning"; step = 0; intervalMs = policy.relearnMinutes * 60000; }
-    else intervalMs = nextIntervalDays(stability, policy) * DAY_MS;
+  const steps = phase === "learning" ? policy.learningMinutes ?? [policy.firstMinutes, policy.secondMinutes] :
+    policy.relearningMinutes ?? [policy.relearnMinutes];
+  // Shortened policies never index a removed step. Again can restart, other answers graduate.
+  if (!steps.length || rating === "easy" || (rating !== "again" &&
+      (phase === "review" || step! >= steps.length || (rating === "good" && step! + 1 >= steps.length)))) {
+    phase = "review"; step = undefined; intervalMs = nextIntervalDays(stability, policy) * DAY_MS;
+  } else if (rating === "again") {
+    if (phase === "review") phase = "relearning";
+    step = 0; intervalMs = steps[0] * 60000;
+  } else if (rating === "hard") {
+    const minutes = step === 0 ? (steps.length === 1 ? steps[0] * 1.5 : (steps[0] + steps[1]) / 2) : steps[step!];
+    intervalMs = minutes * 60000;
   } else {
-    const steps = phase === "learning" ? [policy.firstMinutes * 60000, policy.secondMinutes * 60000] : [policy.relearnMinutes * 60000];
-    if (rating === "again") { step = 0; intervalMs = steps[0]; }
-    else if (rating === "hard") {
-      intervalMs = step === 0 ? (steps.length === 1 ? steps[0] * 1.5 : (steps[0] + steps[1]) / 2) : steps[step!];
-    } else if (rating === "good" && step! + 1 < steps.length) { step = step! + 1; intervalMs = steps[step]; }
-    else { phase = "review"; step = undefined; intervalMs = nextIntervalDays(stability, policy) * DAY_MS; }
+    step = step! + 1; intervalMs = steps[step] * 60000;
   }
+  const extended = step !== undefined && steps.length > (phase === "learning" ? 2 : 1);
   const next: RecallSchedule = { ...VEYNREL_RECALL_SCHEDULER, phase, ...(step === undefined ? {} : { step }),
+    ...(extended ? { stepCount: steps.length } : {}),
     dueAt: reviewedAt + intervalMs, lastReviewAt: reviewedAt, stability, difficulty,
     reviewCount: schedule.reviewCount + 1,
     lapseCount: schedule.lapseCount + (schedule.phase === "review" && rating === "again" ? 1 : 0), lastRating: rating };

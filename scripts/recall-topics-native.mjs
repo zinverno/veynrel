@@ -293,12 +293,20 @@ try {
   await key('z'); await pass('Typing after Reading-view generation remains a separate Undo step', 'editor.getValue()===readingGenerated');
   await ev('recall.setScope({});void 0');
   await ev("app.vault.create('Partial.md','# Index cost\\nWrites must maintain indexes too.\\n').then(()=>undefined)"); await openNote('Partial.md');
-  await ev("window.beforePartial=recall.service.listCards();window.originalWrite=app.vault.adapter.write;app.vault.adapter.write=async function(path,...args){if(path.endsWith('/recall/cards.json'))throw Error('synthetic store failure');return originalWrite.call(this,path,...args)};void 0");
+  await ev(`window.beforePartial=recall.service.listCards();window.savedMetadataMethods={};
+    for (const method of ['write','process']) {
+      const original=app.vault.adapter[method];
+      savedMetadataMethods[method]=original;
+      app.vault.adapter[method]=async function(path,...args) {
+        if(path.endsWith('/recall/cards.json'))throw Error('synthetic store failure');
+        return original.call(this,path,...args);
+      };
+    }void 0`);
   const beforePartialRequests=requests.length; await generateAndInsert('author.generateForNote(md.file)');
   await pass('Metadata failure reports a partial result while keeping the saved questions', "author.getSnapshot().result?.status==='partial' && author.getSnapshot().result?.reason==='recall-update-failed' && recall.getSnapshot().loadState==='unavailable'");
   assert(fs.readFileSync(`${vault}/Partial.md`,'utf8').includes('Why can an index slow down writes?::'));
   await openRecall('unavailable'); await shot('partial-metadata-failure');
-  await ev('app.vault.adapter.write=originalWrite;recall.retryLoad()'); await ev('recall.refreshCards()');
+  await ev('Object.assign(app.vault.adapter,savedMetadataMethods);recall.retryLoad()'); await ev('recall.refreshCards()');
   const afterPartial=await ev('recall.service.listCards()');
   for(const old of await ev('beforePartial')) assert.deepEqual(afterPartial.find(c=>c.id===old.id).schedule,old.schedule);
   await pass('Retry-load and Refresh recover saved questions and exact schedules without regenerating', "recall.getSnapshot().loadState==='ready' && recall.service.listCards({path:'Partial.md',state:'active'}).length===1");
@@ -355,12 +363,20 @@ try {
   await ev('recall.refreshCards()');
   await pass('Full refresh and repeated moves retain both independent dictionaries', "recall.getSnapshot().inventoryResult.committed && recall.service.listCards().filter(c=>['Moved Words.md','Reused Words.md'].includes(c.path)&&c.state==='active').length===8");
   await ev("app.vault.create('Plain.md','Only prose.').then(()=>undefined)"); await pause(700);
-  await ev("window.recallWrites=0;window.originalWrite=app.vault.adapter.write;app.vault.adapter.write=async function(path,...args){if(path.endsWith('/recall/cards.json'))recallWrites++;return originalWrite.call(this,path,...args)};void 0");
+  await ev(`window.recallWrites=0;window.savedCounters={};
+    for (const method of ['write','process']) {
+      const original=app.vault.adapter[method];
+      savedCounters[method]=original;
+      app.vault.adapter[method]=async function(path,...args) {
+        if(path.endsWith('/recall/cards.json'))recallWrites++;
+        return original.call(this,path,...args);
+      };
+    }void 0`);
   const beforeProse = fs.readFileSync(`${pluginDir}/recall/cards.json`, 'utf8');
   for (let i=0;i<3;i++) { await ev(`app.vault.modify(app.vault.getFileByPath('Plain.md'),'Only prose ${i}.')`); await pause(700); }
   await pass('Three saved prose edits issue zero cards.json writes in native Obsidian', 'recallWrites===0');
   assert.equal(fs.readFileSync(`${pluginDir}/recall/cards.json`, 'utf8'), beforeProse);
-  await ev('app.vault.adapter.write=originalWrite;void 0');
+  await ev('Object.assign(app.vault.adapter,savedCounters);void 0');
   await openNote('Study EN.md'); mode = 'length'; const original = await ev('editor.getValue()'); await ev('author.generateForNote(md.file)');
   assert.equal(await ev('editor.getValue()'), original); await pass('Length completion makes no insertion', "author.getSnapshot().result?.status==='error'"); mode = 'normal';
   mode = 'malformed'; await ev('author.generateForNote(md.file)');
