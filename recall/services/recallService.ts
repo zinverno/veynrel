@@ -187,8 +187,8 @@ export class RecallService {
   /** Count independent starts from the active cache. Topics can overlap and never form a second queue. */
   studyPlan(at: number, scope: RecallScope) {
     this.validateQueryTime(at);
-    const revision = this.store.getRevision(), key = JSON.stringify(scope), previous = this.plan;
-    if (previous && previous.revision === revision && previous.scope === key && at >= previous.at && at < previous.until) return previous;
+    const revision = this.store.getRevision(), key = JSON.stringify(scope), cached = this.plan;
+    if (cached && cached.revision === revision && cached.scope === key && at >= cached.at && at < cached.until) return cached;
     const quota = this.store.availability(at);
     const total = { fresh: 0, reviews: 0 };
     const topics = new Map<string, typeof total>();
