@@ -1,0 +1,161 @@
+{
+  "out": [
+    {
+      "id": "254d638750c6ca24",
+      "label": "invalid",
+      "sha": "198eb36f53d8ddd57cfb4426a8761e7fc63aa2d25ac6819632e312ba8a26780e"
+    },
+    {
+      "id": "025afc3ad927f305",
+      "label": "duplicate",
+      "sha": "8c576998b3690afac5e6a0a67a66842c39906abc8020ba4a7a0ea044ef7bca6f"
+    },
+    {
+      "id": "c966046492917258",
+      "label": "invalid",
+      "sha": "968531a10e21e09cb5c0a276cdea2d8335ef2cbe1e80d60589b257eb332f59ed"
+    },
+    {
+      "id": "aa98495c3769b2c4",
+      "label": "duplicate",
+      "sha": "4327cd30bedd34f4a039358c132df1d93c742bae78aa258c0d851d3f7dc21789"
+    },
+    {
+      "id": "1cff26eb4012b8e1",
+      "label": "invalid",
+      "sha": "98c70818c0bff0027195632430280cad9d153772205905b523ca4b8d2ebf0e21"
+    },
+    {
+      "id": "6a2d252e41e5dfe3",
+      "label": "unrelated",
+      "sha": "4f0ac1998f5c606f7cf70ab514b6d6dcfb21836e4489f89638457aea32bfbb29"
+    },
+    {
+      "id": "e2030cf0d44c7acc",
+      "label": "invalid",
+      "sha": "d6f14cb971e15e8ffe48e752a72a15130cdf04282027104169ef59df2eddaa3d"
+    },
+    {
+      "id": "04dbddd7c2fa4347",
+      "label": "unrelated",
+      "sha": "bc573cac90ffdfac9f0823e20badd5e12b93797254a4d485d1f3d1729d2c44fd"
+    },
+    {
+      "id": "44c7fcdd6ba68d00",
+      "label": "unrelated",
+      "sha": "3cbcfaef52621b14f753234772251ca8a16d6286a9c1ba23d22c3bc39d65cfe5"
+    },
+    {
+      "id": "1b0379e3c8e27cd4",
+      "label": "invalid",
+      "sha": "2cdb87bca9273f35190b541dd3850c5fc9174c235c7947c120ab48e866a4a7a0"
+    },
+    {
+      "id": "8e80977cc594b111",
+      "label": "invalid",
+      "sha": "3e761298ba1379d2eaec105590f182cb6614e0ddc2a7f0f0c5feb2383de40807"
+    },
+    {
+      "id": "2675543b5b2ae070",
+      "label": "conflict",
+      "sha": "1f8779dfe7bbfe12671c7f407bfcf11c8a8bc5d59bfc59f85838d053444b0d81"
+    },
+    {
+      "id": "042872dd7df379c3",
+      "label": "invalid",
+      "sha": "535b17da0673fff99a5ddc710ad496346e03457f0b9080122b2631e21891faa6"
+    },
+    {
+      "id": "271490f4a64b3826",
+      "label": "related",
+      "sha": "6881c818a5b993e3a25a663eb88a7de550461a724ae01be12d2a0e94f16c85bb"
+    },
+    {
+      "id": "83acc3dd31472225",
+      "label": "invalid",
+      "sha": "bcaf7fe90d9a845e34f31f84727e121f34ec51fe6542f70c9baf302cf97d8944"
+    },
+    {
+      "id": "00e66b1e497e1826",
+      "label": "invalid",
+      "sha": "9db232ca469eef97ff5adfeae8016bf6e2e498cee748a50fc301c9171746b7b4"
+    },
+    {
+      "id": "f97b22d9cd6c67c4",
+      "label": "related",
+      "sha": "994ab5b5072d8cbe39c55befbfcaf76422ce1dffae3de82e908d0ce3885411b5"
+    },
+    {
+      "id": "15dc1c24da8a6db6",
+      "label": "related",
+      "sha": "28c63e82c92dee950db4a96647c1135a3a01fbf17d8e3957fef7c345bf873baf"
+    },
+    {
+      "id": "39a0e5cad2517be1",
+      "label": "invalid",
+      "sha": "8dcc5c840039e0f9b8d9e8fb7a1b5185d181dd114b93aa9f5054b39251db0ef9"
+    },
+    {
+      "id": "e2931ef26e490a26",
+      "label": "related",
+      "sha": "bda8192a80d930c2d98e792996d9fb962267e509d5e2cf2a82d6c16c29c08091"
+    },
+    {
+      "id": "c7f24c1ab598a3b9",
+      "label": "invalid",
+      "sha": "603de5f768b5d41813fc546a710a9cca95380d463cb6c5c4e4a36593fce95801"
+    },
+    {
+      "id": "dcc86c57ccaf50ee",
+      "label": "invalid",
+      "sha": "6e1cde0f4943c54d8f13519dc2c261721763bfd21a750b9a0a29b05ba3097f76"
+    },
+    {
+      "id": "9b072fb6c4b0478b",
+      "label": "related",
+      "sha": "1b68bb88c65aa5ff69168378108cf411b1e77fed7563c305243b0e55af015753"
+    },
+    {
+      "id": "626c53789179da41",
+      "label": "duplicate",
+      "sha": "bfacacec931679f89a44b5547533cfa1e38cca3014158e75828790da665954f0"
+    }
+  ],
+  "prior": [
+    {
+      "tp": 4,
+      "fp": 4,
+      "n": 6
+    },
+    {
+      "tp": 4,
+      "fp": 0,
+      "n": 6
+    }
+  ],
+  "candidate": [
+    {
+      "tp": 3,
+      "fp": 0,
+      "n": 6
+    },
+    {
+      "tp": 1,
+      "fp": 0,
+      "n": 6
+    }
+  ],
+  "common": [
+    {
+      "tp": 3,
+      "fp": 0,
+      "n": 6
+    },
+    {
+      "tp": 1,
+      "fp": 0,
+      "n": 6
+    }
+  ],
+  "pass": false
+}

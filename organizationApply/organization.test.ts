@@ -17,7 +17,8 @@ vi.mock("obsidian", async () => {
     MarkdownView: class {},
     getLanguage: () => "en",
     parseYaml: (s: string) => yaml.load(s),
-    parseLinktext: (s: string) => ({ path: s.split("#")[0] }),
+    parseLinktext: (s: string) => ({ path: s.split("#")[0], subpath: s.match(/#.*$/u)?.[0] }),
+    resolveSubpath: (_: unknown, part: string) => part === "#Anchor" ? {} : null,
   };
 });
 const route: RouteResult = {
@@ -370,8 +371,10 @@ describe("Organization journal and authority boundaries", () => {
     const reference = f.put("Notes/Guide.md", "# Anchor");
     const resolve = vi.fn(() => reference);
     f.app.metadataCache.getFirstLinkpathDest = resolve;
-    const proof = () => linkProof(f.app, f.source, f.target, "[[Guide#Anchor|read]]", new Set());
+    const proof = () =>
+      linkProof(f.app, f.source, f.target, "[[Guide#Anchor|read]]", new Set());
     expect(proof()).toEqual([reference.path]);
+    expect(() => linkProof(f.app, f.source, f.target, "[[Guide#Missing]]", new Set())).toThrow("links");
     expect(resolve).toHaveBeenCalledWith("Guide", f.source);
     expect(resolve).toHaveBeenCalledWith("Guide", f.target);
     f.put("Other/Guide.md", "# Another");
@@ -456,5 +459,151 @@ describe("Deterministic formatting", () => {
       expect(() => formatOrganization("body", route, t, "Name")).toThrow(
         "template",
       );
+  });
+});
+describe("Explicit inbound move plan", () => {
+  async function linked() {
+    const f = await fixture();
+    for (const p of ["First.md", "Second.md"]) f.put(p, "Note [[Source]]!");
+    const cache = f.app.metadataCache;
+    Object.defineProperty(cache, "resolvedLinks", {
+      get() {
+        const result: Record<string, Record<string, number>> = {};
+        for (const [path, file] of f.files) {
+          const links = cache.getFileCache(file)?.links ?? [];
+          for (const ref of links) {
+            const to = cache.getFirstLinkpathDest(ref.link, path);
+            if (to) (result[path] ??= {})[to.path] = 1;
+          }
+        }
+        return result;
+      },
+    });
+    return f;
+  }
+  it("rejects an outgoing target replaced under the same name and timestamps", async () => {
+    const f = await linked();
+    const text = "[[Guide]]";
+    f.put("Guide.md", "old");
+    f.put(f.source, text);
+    f.proposal.source.digest = await checksum(text);
+    const t = await f.prepare();
+    expect(t.plan.links).toEqual(["Guide.md"]);
+    f.put("Guide.md", "new");
+    await expect(f.apply(t)).rejects.toThrow("stale");
+    expect(f.rename).not.toHaveBeenCalled();
+  });
+  it("pins outgoing references again for a separate Undo review", async () => {
+    const f = await linked();
+    f.put("Guide.md", "old");
+    f.put(f.source, "[[Guide]]");
+    f.proposal.source.digest = await checksum("[[Guide]]");
+    await f.apply(await f.prepare());
+    const [row] = await f.service.history();
+    const inverse = await f.service.undoReview(row.id, () => true);
+    f.put("Guide.md", "new");
+    await expect(f.service.undo(inverse)).rejects.toThrow("stale");
+    expect(f.rename).toHaveBeenCalledTimes(1);
+    expect(f.contents.get(f.target)).toBe("[[Guide]]");
+    expect(f.contents.get("First.md")).toBe("Note [[Folder/Reviewed]]!");
+  });
+  it("binds exact dependency images to preview, backup, Apply and Undo", async () => {
+    const f = await linked(),
+      t = await f.prepare();
+    expect(t.plan.dependencies?.map((d) => d.path)).toEqual([
+      "First.md",
+      "Second.md",
+    ]);
+    await f.apply(t);
+    expect(f.contents.get("First.md")).toBe("Note [[Folder/Reviewed]]!");
+    const [row] = await f.service.history();
+    const inverse = await f.service.undoReview(row.id, () => true);
+    await f.service.undo(inverse);
+    expect(f.contents.get("Second.md")).toBe("Note [[Source]]!");
+    expect(f.contents.get("First.md")).toBe("Note [[Source]]!");
+  });
+  it("rejects ambiguous stems, unindexed inbound paths and changed dependencies", async () => {
+    const f = await linked(),
+      t = await f.prepare();
+    f.put("Second.md", "edited [[Source]]!");
+    await expect(f.apply(t)).rejects.toThrow();
+    expect(f.rename).not.toHaveBeenCalled();
+    f.app.metadataCache.unresolvedLinks["Other.md"] = { Source: 1 };
+    await expect(f.prepare()).rejects.toThrow();
+    delete f.app.metadataCache.unresolvedLinks["Other.md"];
+    f.put("Folder/Source.md", "twin");
+    await expect(f.prepare()).rejects.toThrow();
+  });
+  it("keeps an interrupted prefix recoverable after restart without replay", async () => {
+    const f = await linked(),
+      t = await f.prepare();
+    const process = f.vault.process.getMockImplementation()!;
+    f.vault.process
+      .mockImplementationOnce(process)
+      .mockRejectedValueOnce(Error("offline"));
+    await expect(f.apply(t)).rejects.toThrow("offline");
+    const fresh = f.attach(),
+      [row] = await fresh.history();
+    expect(row).toMatchObject({ state: "mixed", undo: true, pending: true });
+    const inverse = await fresh.undoReview(row.id, () => true);
+    expect(inverse.restore).toEqual(["First.md"]);
+    await fresh.undo(inverse);
+    expect(f.contents.get(f.source)).toBe(f.original);
+    expect(f.contents.get("First.md")).toBe("Note [[Source]]!");
+    expect(f.vault.process).toHaveBeenCalledTimes(3);
+  });
+  it("refuses a rewritten dependency even when a later save restored the same bytes", async () => {
+    const f = await linked();
+    await f.apply(await f.prepare());
+    const [row] = await f.service.history();
+    await f.vault.process(f.files.get("First.md")!, (s) => s);
+    await expect(f.attach().undoReview(row.id, () => true)).rejects.toThrow(
+      "undo-conflict",
+    );
+    expect(f.contents.get(f.target)).toBe(f.original);
+  });
+  it("keeps the inverse recoverable when restoring a prefix is interrupted", async () => {
+    const f = await linked();
+    await f.apply(await f.prepare());
+    const [row] = await f.service.history();
+    const inverse = await f.service.undoReview(row.id, () => true);
+    f.vault.process
+      .mockImplementationOnce(f.vault.process.getMockImplementation()!)
+      .mockRejectedValueOnce(Error("offline"));
+    await expect(f.service.undo(inverse)).rejects.toThrow("offline");
+    const fresh = f.attach(),
+      [recovered] = await fresh.history();
+    expect(recovered).toMatchObject({
+      state: "mixed",
+      undo: true,
+      pending: true,
+    });
+    const next = await fresh.undoReview(row.id, () => true);
+    expect(next.restore).toEqual(["Second.md"]);
+    await fresh.undo(next);
+    expect(f.contents.get(f.source)).toBe(f.original);
+  });
+  it("rejects forged replacement text even with recomputed hashes", async () => {
+    const f = await linked();
+    await f.apply(await f.prepare());
+    const [row] = await f.service.history(),
+      r = structuredClone(row.record!);
+    const d = r.plan.dependencies![0];
+    d.after += " unplanned";
+    d.afterHash = await checksum(d.after);
+    r.id = await checksum(JSON.stringify({ ...r, id: "" }));
+    await expect(validateRecord(r, r.id)).rejects.toThrow("storage");
+  });
+  it("never overwrites a late edit during an inverse or a new incoming link", async () => {
+    const f = await linked();
+    await f.apply(await f.prepare());
+    const [row] = await f.service.history();
+    const inverse = await f.service.undoReview(row.id, () => true);
+    f.put("Third.md", "[[Folder/Reviewed]]");
+    await expect(f.service.undo(inverse)).rejects.toThrow();
+    f.put("Third.md", "plain");
+    f.put("First.md", "late change");
+    await expect(f.service.undoReview(row.id, () => true)).rejects.toThrow();
+    expect(f.contents.get("First.md")).toBe("late change");
   });
 });

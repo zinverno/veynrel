@@ -298,6 +298,7 @@ describe("manual refinement controls", () => {
     await f.search(); await f.search();
     expect(f.refine).not.toHaveBeenCalled(); expect(f.discover).toHaveBeenCalledTimes(2);
     expect(f.content.findByClass("ai-semantic-result-card")).toHaveLength(10);
+    expect(f.content.findByTag("p").filter(p => p.text.includes("может не быть ответа"))).toHaveLength(1);
     expect(f.action().text).toBe("Уточнить результаты");
     f.action().trigger("click"); await flush();
     expect(f.refine).toHaveBeenCalledOnce(); expect(f.discover).toHaveBeenCalledTimes(2);

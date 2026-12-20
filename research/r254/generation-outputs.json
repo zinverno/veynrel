@@ -1,0 +1,1368 @@
+[
+  {
+    "id": "f910e7",
+    "arm": "G0",
+    "cards": [],
+    "state": "invalid"
+  },
+  {
+    "id": "f910e7",
+    "arm": "G1",
+    "cards": [
+      [
+        "Как ведёт себя очередь Лира версии 2 при повторе задачи с тем же идентификатором в течение пяти минут?",
+        "Вторая задача не создаётся."
+      ],
+      [
+        "Когда в очереди Лира версии 2 идентификатор можно использовать снова?",
+        "После пяти минут с момента предыдущего использования."
+      ],
+      [
+        "Проверяла ли очередь Лира версии 1 идентификаторы задач?",
+        "Нет, версия 1 не проверяла идентификаторы."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "f910e7",
+    "arm": "G2",
+    "cards": [
+      [
+        "Как ведёт себя очередь Лира версии 2 при повторе задачи с тем же идентификатором в течение пяти минут?",
+        "Вторая задача не создаётся."
+      ],
+      [
+        "Когда идентификатор задачи в очереди Лира версии 2 можно использовать снова?",
+        "После пяти минут с момента предыдущего использования."
+      ],
+      [
+        "Чем очередь Лира версии 1 отличалась от версии 2 в отношении идентификаторов задач?",
+        "Версия 1 не проверяла идентификаторы."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "f910e7",
+    "arm": "G3",
+    "cards": [],
+    "state": "invalid"
+  },
+  {
+    "id": "f910e7",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "Как ведёт себя очередь Лира версии 2 при повторе задачи с тем же идентификатором в течение пяти минут?",
+        "Повтор с тем же идентификатором в течение пяти минут не создаёт вторую задачу."
+      ],
+      [
+        "Когда идентификатор задачи в очереди Лира версии 2 можно использовать снова?",
+        "После пяти минут."
+      ],
+      [
+        "Проверяла ли очередь Лира версии 1 идентификаторы задач?",
+        "Нет, версия 1 не проверяла идентификаторы."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "f910e7",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "Что происходит при повторе с тем же идентификатором в течение пяти минут в очереди Лира версии 2?",
+        "Вторая задача не создаётся"
+      ],
+      [
+        "Через сколько минут после первого использования идентификатор можно снова применить в очереди Лира версии 2?",
+        "Через пять минут"
+      ],
+      [
+        "Проверяла ли очередь идентификаторы в версии 1?",
+        "Нет"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "f910e7",
+    "arm": "decks",
+    "cards": [
+      [
+        "In Lira version 2, what happens when a task with the same identifier is submitted again within five minutes?",
+        "No second task is created — the repeat is suppressed."
+      ],
+      [
+        "In Lira version 2, when can an identifier be reused after a task with that identifier was submitted?",
+        "After five minutes have passed."
+      ],
+      [
+        "Did the version 1 queue check identifiers?",
+        "No — version 1 did not check identifiers."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "72d1a2",
+    "arm": "G0",
+    "cards": [
+      [
+        "In the Nara writing system, what does a dot above a vowel mark?",
+        "Vowel length."
+      ],
+      [
+        "In the Nara writing system, what does a dot below a vowel mark?",
+        "A low tone."
+      ],
+      [
+        "In Nara loanwords, when is the lower dot omitted?",
+        "It is omitted even if the tone is low."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "72d1a2",
+    "arm": "G1",
+    "cards": [
+      [
+        "What does a dot above a vowel mark in the Nara writing system?",
+        "Length."
+      ],
+      [
+        "What does a dot below a vowel mark in the Nara writing system?",
+        "A low tone."
+      ],
+      [
+        "When is the lower dot omitted in Nara loanwords?",
+        "Even if the tone is low."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "72d1a2",
+    "arm": "G2",
+    "cards": [
+      [
+        "In the Nara writing system, what does a dot above a vowel mark?",
+        "Vowel length."
+      ],
+      [
+        "In the Nara writing system, what does a dot below a vowel mark?",
+        "A low tone."
+      ],
+      [
+        "In Nara loanwords, when is the lower dot omitted?",
+        "It is omitted even if the tone is low."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "72d1a2",
+    "arm": "G3",
+    "cards": [
+      [
+        "In the Nara writing system, what does a dot above a vowel mark?",
+        "Vowel length."
+      ],
+      [
+        "In the Nara writing system, what does a dot below a vowel mark?",
+        "A low tone."
+      ],
+      [
+        "In Nara loanwords, when is the lower dot omitted?",
+        "It is omitted even if the tone is low."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "72d1a2",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "In the Nara writing system, what does a dot above a vowel mark?",
+        "Length."
+      ],
+      [
+        "In the Nara writing system, what does a dot below a vowel mark?",
+        "A low tone."
+      ],
+      [
+        "In Nara loanwords, what happens to the lower dot when the tone is low?",
+        "It is omitted."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "72d1a2",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "In the Nara writing system, what does a dot above a vowel mark?",
+        "Vowel length"
+      ],
+      [
+        "In the Nara writing system, what does a dot below a vowel mark?",
+        "A low tone"
+      ],
+      [
+        "In Nara loanwords, what happens to the lower dot even when the tone is low?",
+        "It is omitted"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "72d1a2",
+    "arm": "decks",
+    "cards": [
+      [
+        "In the Nara writing system, what does a dot above a vowel mark?",
+        "Vowel length."
+      ],
+      [
+        "In the Nara writing system, what does a dot below a vowel mark?",
+        "A low tone."
+      ],
+      [
+        "In Nara loanwords, what happens to the lower dot that marks a low tone?",
+        "It is omitted, even if the tone is low."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "f49c56",
+    "arm": "G0",
+    "cards": [
+      [
+        "Почему в 1781 году совет Ладска запретил торговлю на мосту?",
+        "Из-за тесноты."
+      ],
+      [
+        "Для кого зимой 1783 года временно сняли запрет на торговлю на мосту в Ладске?",
+        "Для продавцов топлива."
+      ],
+      [
+        "Когда торговлю на мосту в Ладске прекратили окончательно?",
+        "После открытия крытого рынка в 1786 году."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "f49c56",
+    "arm": "G1",
+    "cards": [
+      [
+        "Почему в 1781 году совет Ладска запретил торговлю на мосту?",
+        "Из-за тесноты."
+      ],
+      [
+        "Для кого зимой 1783 года временно сняли запрет на торговлю на мосту?",
+        "Для продавцов топлива."
+      ],
+      [
+        "Когда торговлю на мосту в Ладске прекратили окончательно?",
+        "После открытия крытого рынка в 1786 году."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "f49c56",
+    "arm": "G2",
+    "cards": [
+      [
+        "Почему в 1781 году совет Ладска запретил торговлю на мосту?",
+        "Из-за тесноты."
+      ],
+      [
+        "Для кого зимой 1783 года временно сняли запрет на торговлю на мосту?",
+        "Для продавцов топлива."
+      ],
+      [
+        "Когда торговлю на мосту прекратили окончательно?",
+        "После открытия крытого рынка в 1786 году."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "f49c56",
+    "arm": "G3",
+    "cards": [
+      [
+        "Почему в 1781 году совет Ладска запретил торговлю на мосту?",
+        "Из-за тесноты."
+      ],
+      [
+        "Для кого зимой 1783 года временно сняли запрет на торговлю на мосту в Ладске?",
+        "Для продавцов топлива."
+      ],
+      [
+        "Когда торговлю на мосту в Ладске прекратили окончательно?",
+        "После открытия крытого рынка в 1786 году."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "f49c56",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "В каком году совет Ладска запретил торговлю на мосту?",
+        "В 1781 году."
+      ],
+      [
+        "Для кого временно сняли запрет на торговлю на мосту зимой 1783 года?",
+        "Для продавцов топлива."
+      ],
+      [
+        "После какого события торговлю на мосту в Ладске прекратили окончательно?",
+        "После открытия крытого рынка в 1786 году."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "f49c56",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "В каком году совет Ладска запретил торговлю на мосту из-за тесноты?",
+        "1781"
+      ],
+      [
+        "Почему совет Ладска запретил торговлю на мосту в 1781 году?",
+        "Из-за тесноты"
+      ],
+      [
+        "Зимой какого года запрет на торговлю на мосту временно сняли для продавцов топлива?",
+        "1783"
+      ],
+      [
+        "Для кого временно сняли запрет на торговлю на мосту зимой 1783 года?",
+        "Для продавцов топлива"
+      ],
+      [
+        "В каком году открылся крытый рынок, после чего торговлю на мосту прекратили окончательно?",
+        "1786"
+      ],
+      [
+        "Что стало причиной окончательного прекращения торговли на мосту?",
+        "Открытие крытого рынка"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "f49c56",
+    "arm": "decks",
+    "cards": [
+      [
+        "В каком году совет Ладска запретил торговлю на мосту из-за тесноты?",
+        "В 1781 году."
+      ],
+      [
+        "Для кого временно сняли запрет на торговлю на мосту зимой 1783 года?",
+        "Для продавцов топлива."
+      ],
+      [
+        "Когда торговлю на мосту прекратили окончательно?",
+        "В 1786 году, после открытия крытого рынка."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "beaa14",
+    "arm": "G0",
+    "cards": [
+      [
+        "How does the survey define a cohort of readers?",
+        "Readers who first borrowed a book in the same quarter."
+      ],
+      [
+        "How does the survey measure retention for a cohort?",
+        "As the fraction of that cohort borrowing again in the following quarter."
+      ],
+      [
+        "Does a renewal of an existing loan count as a new borrowing in the survey?",
+        "No, a renewal of an existing loan does not count as a new borrowing."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "beaa14",
+    "arm": "G1",
+    "cards": [
+      [
+        "Как в исследовании определяется когорта читателей?",
+        "Как читатели, впервые взявшие книгу в одном и том же квартале."
+      ],
+      [
+        "Как в исследовании измеряется удержание читателей?",
+        "Как доля когорты, снова взявшей книгу в следующем квартале."
+      ],
+      [
+        "Считается ли продление существующего займа новым заимствованием?",
+        "Нет, продление существующего займа не считается новым заимствованием."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "beaa14",
+    "arm": "G2",
+    "cards": [
+      [
+        "How does the survey define a cohort of readers?",
+        "Readers who first borrowed a book in the same quarter."
+      ],
+      [
+        "How does the survey measure retention for a cohort?",
+        "As the fraction of that cohort borrowing again in the following quarter."
+      ],
+      [
+        "Does renewing an existing loan count as a new borrowing in the survey?",
+        "No, a renewal of an existing loan does not count as a new borrowing."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "beaa14",
+    "arm": "G3",
+    "cards": [
+      [
+        "Как в исследовании определяется когорта читателей?",
+        "Когорта — это читатели, впервые взявшие книгу в одном и том же квартале."
+      ],
+      [
+        "Как в исследовании измеряется удержание читателей?",
+        "Удержание измеряется как доля когорты, снова взявшей книгу в следующем квартале."
+      ],
+      [
+        "Считается ли продление существующего займа новым заимствованием в этом исследовании?",
+        "Нет, продление существующего займа не считается новым заимствованием."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "beaa14",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "How does the survey define a cohort?",
+        "Readers who first borrowed a book in the same quarter."
+      ],
+      [
+        "How does the survey measure retention?",
+        "As the fraction of that cohort borrowing again in the following quarter."
+      ],
+      [
+        "Does a renewal of an existing loan count as a new borrowing?",
+        "No."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "beaa14",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "How does the survey define a cohort?",
+        "Readers who first borrowed a book in the same quarter"
+      ],
+      [
+        "How does the survey measure retention?",
+        "The fraction of a cohort borrowing again in the following quarter"
+      ],
+      [
+        "Does a renewal of an existing loan count as a new borrowing?",
+        "No"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "beaa14",
+    "arm": "decks",
+    "cards": [
+      [
+        "How does the survey define a cohort?",
+        "Readers who first borrowed a book in the same quarter."
+      ],
+      [
+        "How does the survey measure retention?",
+        "As the fraction of a cohort that borrows again in the following quarter."
+      ],
+      [
+        "Does renewing an existing loan count as a new borrowing?",
+        "No — a renewal of an existing loan does not count as a new borrowing."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "0f821a",
+    "arm": "G0",
+    "cards": [
+      [
+        "Что обозначает частица «ко» перед глаголом в языке мэри?",
+        "Незавершённое действие."
+      ],
+      [
+        "Что выражает частица «ко» после глагола в языке мэри?",
+        "Сомнение говорящего."
+      ],
+      [
+        "Как передаётся сомнение в вопросительных предложениях языка мэри?",
+        "Только интонацией."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "0f821a",
+    "arm": "G1",
+    "cards": [
+      [
+        "Что обозначает частица «ко» перед глаголом в языке мэри?",
+        "Незавершённое действие."
+      ],
+      [
+        "Что выражает частица «ко» после глагола в языке мэри?",
+        "Сомнение говорящего."
+      ],
+      [
+        "Как передаётся сомнение в вопросительных предложениях языка мэри?",
+        "Только интонацией."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "0f821a",
+    "arm": "G2",
+    "cards": [
+      [
+        "Что обозначает частица «ко» перед глаголом в языке мэри?",
+        "Незавершённое действие."
+      ],
+      [
+        "Что выражает частица «ко» после глагола в языке мэри?",
+        "Сомнение говорящего."
+      ],
+      [
+        "Как передаётся сомнение в вопросительных предложениях языка мэри?",
+        "Только интонацией."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "0f821a",
+    "arm": "G3",
+    "cards": [
+      [
+        "Что обозначает частица «ко» перед глаголом в языке мэри?",
+        "Незавершённое действие."
+      ],
+      [
+        "Что выражает частица «ко» после глагола в языке мэри?",
+        "Сомнение говорящего."
+      ],
+      [
+        "Как передаётся сомнение в вопросительных предложениях языка мэри?",
+        "Только интонацией."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "0f821a",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "Что обозначает частица «ко» перед глаголом в языке мэри?",
+        "Незавершённое действие."
+      ],
+      [
+        "Что выражает частица «ко» после глагола в языке мэри?",
+        "Сомнение говорящего."
+      ],
+      [
+        "Как передаётся сомнение в вопросительных предложениях языка мэри?",
+        "Только интонацией."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "0f821a",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "Что обозначает частица «ко» перед глаголом в языке мэри?",
+        "Незавершённое действие"
+      ],
+      [
+        "Что выражает частица «ко» после глагола в языке мэри?",
+        "Сомнение говорящего"
+      ],
+      [
+        "Как передаётся сомнение в вопросительных предложениях языка мэри?",
+        "Только интонацией"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "0f821a",
+    "arm": "decks",
+    "cards": [
+      [
+        "What does the particle «ко» before a verb mean in Mery?",
+        "It marks an unfinished (incomplete) action."
+      ],
+      [
+        "What does «ко» after a verb express in Mery?",
+        "The speaker's doubt."
+      ],
+      [
+        "How is doubt conveyed in interrogative sentences in Mery?",
+        "Only by intonation."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "02f4c7",
+    "arm": "G0",
+    "cards": [
+      [
+        "What does a hit in the Delta thumbnail cache return?",
+        "The stored image without reading the original."
+      ],
+      [
+        "What forces regeneration of a Delta thumbnail even when the file name stays the same?",
+        "A changed content hash."
+      ],
+      [
+        "Why does renaming a file alone leave a cached Delta thumbnail valid?",
+        "Because the cache key is the content hash, not the file name."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "02f4c7",
+    "arm": "G1",
+    "cards": [
+      [
+        "What does a hit in the Delta thumbnail cache return?",
+        "The stored image, without reading the original file."
+      ],
+      [
+        "What forces regeneration of a Delta thumbnail even when the file name stays the same?",
+        "A changed content hash."
+      ],
+      [
+        "Why does renaming a file alone leave its cached Delta thumbnail valid?",
+        "Because the cache key is the file's content hash, not its name."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "02f4c7",
+    "arm": "G2",
+    "cards": [
+      [
+        "What does a hit in the Delta thumbnail cache return?",
+        "The stored image without reading the original."
+      ],
+      [
+        "What forces regeneration of a Delta thumbnail even when the file name stays the same?",
+        "A changed content hash."
+      ],
+      [
+        "Why does renaming a file alone leave a cached Delta thumbnail valid?",
+        "Because the cache key is the content hash, not the file name."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "02f4c7",
+    "arm": "G3",
+    "cards": [
+      [
+        "在 Delta 缩略图缓存中，缓存命中时会发生什么？",
+        "直接返回存储的图像，不读取原始文件。"
+      ],
+      [
+        "在 Delta 缩略图缓存中，什么条件会强制重新生成缩略图，即使文件名未变？",
+        "内容哈希发生变化。"
+      ],
+      [
+        "在 Delta 缩略图缓存中，为什么仅重命名文件不会使已缓存的缩略图失效？",
+        "因为缓存键是文件的内容哈希，与文件名无关。"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "02f4c7",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "在 Delta 缩略图缓存中，缓存命中时会发生什么？",
+        "直接返回存储的图像，而不读取原始文件。"
+      ],
+      [
+        "在 Delta 缩略图缓存中，什么情况会强制重新生成缩略图？",
+        "内容哈希发生变化时，即使文件名保持不变，也会强制重新生成。"
+      ],
+      [
+        "为什么仅重命名文件不会使 Delta 缩略图缓存中的缓存失效？",
+        "因为缓存的键是内容哈希，而不是文件名。"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "02f4c7",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "What does a Delta thumbnail cache hit return?",
+        "The stored image, without reading the original"
+      ],
+      [
+        "What forces thumbnail regeneration even when the file name stays the same?",
+        "A changed content hash"
+      ],
+      [
+        "Why does renaming a file alone leave a cached thumbnail valid?",
+        "The key is its content hash"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "02f4c7",
+    "arm": "decks",
+    "cards": [
+      [
+        "In the Delta thumbnail cache, what does a cache hit return?",
+        "The stored image, without reading the original file."
+      ],
+      [
+        "In the Delta thumbnail cache, what forces a thumbnail to be regenerated even when the file name stays the same?",
+        "A changed content hash."
+      ],
+      [
+        "In the Delta thumbnail cache, why does renaming a file alone leave its cached thumbnail valid?",
+        "Because the cache key is the file's content hash, not its name."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "db61c8",
+    "arm": "G0",
+    "cards": [
+      [
+        "Зачем в мастерской «Оттиск» увлажняют бумагу перед печатью?",
+        "Чтобы волокна бумаги легче входили в углубления печатной формы."
+      ],
+      [
+        "В каком случае этап увлажнения бумаги пропускают?",
+        "При печати с гладкой формы."
+      ],
+      [
+        "Как убирают избыток воды с увлажнённой бумаги перед печатью?",
+        "Промокательным листом."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "db61c8",
+    "arm": "G1",
+    "cards": [
+      [
+        "Зачем в мастерской «Оттиск» увлажняют бумагу перед печатью?",
+        "Чтобы волокна бумаги легче входили в углубления печатной формы."
+      ],
+      [
+        "В каком случае этап увлажнения бумаги пропускают?",
+        "При печати с гладкой формы."
+      ],
+      [
+        "Как убирают избыток воды с увлажнённой бумаги перед печатью?",
+        "Промокательным листом."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "db61c8",
+    "arm": "G2",
+    "cards": [
+      [
+        "Зачем в мастерской «Оттиск» увлажняют бумагу перед печатью?",
+        "Чтобы волокна бумаги легче входили в углубления печатной формы."
+      ],
+      [
+        "В каком случае в мастерской «Оттиск» этап увлажнения бумаги пропускают?",
+        "При печати на гладкой форме."
+      ],
+      [
+        "Что делают с избытком воды на влажной бумаге перед печатью в мастерской «Оттиск»?",
+        "Убирают промокательным листом."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "db61c8",
+    "arm": "G3",
+    "cards": [
+      [
+        "Зачем в мастерской «Оттиск» увлажняют бумагу перед печатью?",
+        "Чтобы волокна бумаги легче входили в углубления печатной формы."
+      ],
+      [
+        "В каком случае этап увлажнения бумаги в мастерской «Оттиск» пропускают?",
+        "При печати с гладкой формы."
+      ],
+      [
+        "Как перед печатью на влажной бумаге в мастерской «Оттиск» убирают избыток воды?",
+        "Промокательным листом."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "db61c8",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "Зачем в мастерской «Оттиск» увлажняют бумагу перед печатью?",
+        "Чтобы волокна легче входили в углубления формы."
+      ],
+      [
+        "Когда этап увлажнения бумаги пропускают?",
+        "Для гладкой формы."
+      ],
+      [
+        "Что делают с избытком воды перед печатью на влажной бумаге?",
+        "Убирают промокательным листом."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "db61c8",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "Зачем в мастерской «Оттиск» увлажняют бумагу перед печатью?",
+        "Чтобы волокна легче входили в углубления формы"
+      ],
+      [
+        "Для какой формы в мастерской «Оттиск» пропускают увлажнение бумаги?",
+        "Для гладкой формы"
+      ],
+      [
+        "Чем убирают избыток воды с влажной бумаги перед печатью в мастерской «Оттиск»?",
+        "Промокательным листом"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "db61c8",
+    "arm": "decks",
+    "cards": [
+      [
+        "Зачем в мастерской «Оттиск» увлажняют бумагу перед печатью?",
+        "Чтобы волокна бумаги легче входили в углубления печатной формы."
+      ],
+      [
+        "Для какой печатной формы этап увлажнения бумаги пропускают?",
+        "Для гладкой формы."
+      ],
+      [
+        "Как перед печатью на влажной бумаге убирают избыток воды?",
+        "Промокательным листом."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "a53d01",
+    "arm": "G0",
+    "cards": [
+      [
+        "According to the 1912 rules of the River Guild, when did resident members gain voting rights?",
+        "After one year of service."
+      ],
+      [
+        "Under the 1912 River Guild rules, what rights did visiting members have?",
+        "They could speak but could not vote."
+      ],
+      [
+        "What did the 1920 amendment change about River Guild voting rights?",
+        "It removed the one-year waiting period for resident members, but the rule for visitors remained unchanged."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "a53d01",
+    "arm": "G1",
+    "cards": [
+      [
+        "根据1912年河流公会规则，居民会员在服务多久后获得投票权？",
+        "服务满一年后获得投票权。"
+      ],
+      [
+        "根据1912年河流公会规则，访问会员的权利限制是什么？",
+        "访问会员可以发言，但不能投票。"
+      ],
+      [
+        "1920年修正案对居民会员的投票权等待期做了什么改变？",
+        "取消了居民会员的一年等待期，但访问会员不能投票的规则未变。"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "a53d01",
+    "arm": "G2",
+    "cards": [
+      [
+        "По правилам Речной гильдии 1912 года, когда постоянные члены получали право голоса?",
+        "После одного года службы."
+      ],
+      [
+        "Что изменила поправка 1920 года в правилах Речной гильдии для постоянных членов?",
+        "Она отменила годичный период ожидания права голоса для постоянных членов."
+      ],
+      [
+        "Какое различие между постоянными и приезжими членами Речной гильдии сохранилось после поправки 1920 года?",
+        "Приезжие члены могли выступать, но не могли голосовать."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "a53d01",
+    "arm": "G3",
+    "cards": [
+      [
+        "According to the 1912 rules of the River Guild, when did resident members gain voting rights?",
+        "After one year of service."
+      ],
+      [
+        "Under the 1912 River Guild rules, what rights did visiting members have?",
+        "They could speak but could not vote."
+      ],
+      [
+        "What did the 1920 amendment to the River Guild rules change?",
+        "It removed the one-year waiting period for resident members' voting rights, while the rule for visitors remained unchanged."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "a53d01",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "根据1912年河流公会规则，居住会员在服务多久后获得投票权？",
+        "服务满一年后获得投票权。"
+      ],
+      [
+        "根据1912年河流公会规则，访问会员的权利限制是什么？",
+        "访问会员可以发言，但不能投票。"
+      ],
+      [
+        "1920年修正案对居住会员的投票权等待期做了什么改变？",
+        "取消了居住会员的等待期。"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "a53d01",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "Under the 1912 River Guild rules, after how long of service did resident members gain voting rights?",
+        "One year"
+      ],
+      [
+        "Under the 1912 River Guild rules, what could visiting members do but not do?",
+        "Speak but not vote"
+      ],
+      [
+        "What did the 1920 amendment do to the waiting period for resident members?",
+        "Removed it"
+      ],
+      [
+        "Did the 1920 amendment change the rule for visiting members?",
+        "No"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "a53d01",
+    "arm": "decks",
+    "cards": [
+      [
+        "Under the 1912 rules of the River Guild, after how long did resident members gain voting rights?",
+        "After one year of service."
+      ],
+      [
+        "What rights did visiting members have under the River Guild's 1912 rules?",
+        "They could speak but could not vote."
+      ],
+      [
+        "What did the 1920 amendment to the River Guild rules change?",
+        "It removed the waiting period for resident members, without changing the rule for visitors."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "1df521",
+    "arm": "G0",
+    "cards": [
+      [
+        "Что требует протокол измерения шума «Полюс» при постоянном фоне?",
+        "Медиану трёх отсчётов."
+      ],
+      [
+        "Как поступают по протоколу «Полюс» при резком изменении фона?",
+        "Серия измерений начинается заново."
+      ],
+      [
+        "Почему пиковое значение приводят отдельно в протоколе «Полюс»?",
+        "Потому что медиана скрывает короткие всплески."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "1df521",
+    "arm": "G1",
+    "cards": [
+      [
+        "Что требует протокол измерения шума «Полюс» при постоянном фоне?",
+        "Медиану трёх отсчётов."
+      ],
+      [
+        "Что делают при резком изменении фона по протоколу «Полюс»?",
+        "Серия измерений начинается заново."
+      ],
+      [
+        "Почему пиковое значение приводят отдельно в протоколе «Полюс»?",
+        "Потому что медиана скрывает короткие всплески."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "1df521",
+    "arm": "G2",
+    "cards": [
+      [
+        "Что требует протокол измерения шума «Полюс» при постоянном фоне?",
+        "Медиану трёх отсчётов."
+      ],
+      [
+        "Как протокол «Полюс» предписывает действовать при резком изменении фона?",
+        "Серия измерений начинается заново."
+      ],
+      [
+        "Почему пиковое значение в протоколе «Полюс» приводят отдельно?",
+        "Потому что медиана скрывает короткие всплески."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "1df521",
+    "arm": "G3",
+    "cards": [
+      [
+        "Как протокол «Полюс» измеряет шум при постоянном фоне?",
+        "Берёт медиану трёх отсчётов."
+      ],
+      [
+        "Что делает протокол «Полюс» при резком изменении фона?",
+        "Начинает серию измерений заново."
+      ],
+      [
+        "Почему пиковое значение в протоколе «Полюс» приводят отдельно?",
+        "Потому что медиана скрывает короткие всплески."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "1df521",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "Что требует протокол измерения шума «Полюс» при постоянном фоне?",
+        "Медиану трёх отсчётов."
+      ],
+      [
+        "Как поступают по протоколу «Полюс» при резком изменении фона?",
+        "Серия измерений начинается заново."
+      ],
+      [
+        "Почему пиковое значение в протоколе «Полюс» приводят отдельно?",
+        "Потому что медиана скрывает короткие всплески."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "1df521",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "Какую статистику требует протокол измерения шума «Полюс» при постоянном фоне?",
+        "Медиану трёх отсчётов"
+      ],
+      [
+        "Что делают с серией отсчётов при резком изменении фона?",
+        "Начинают заново"
+      ],
+      [
+        "Почему пиковое значение приводят отдельно?",
+        "Медиана скрывает короткие всплески"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "1df521",
+    "arm": "decks",
+    "cards": [
+      [
+        "Сколько отсчётов требует протокол измерения шума «Полюс» и какую величину из них берут?",
+        "Три отсчёта; из них берут медиану."
+      ],
+      [
+        "Что делают по протоколу «Полюс», если фон резко изменился во время серии отсчётов?",
+        "Серию начинают заново."
+      ],
+      [
+        "Почему пиковое значение шума приводят отдельно от медианы?",
+        "Медиана скрывает короткие всплески."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "1683f9",
+    "arm": "G0",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "1683f9",
+    "arm": "G1",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "1683f9",
+    "arm": "G2",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "1683f9",
+    "arm": "G3",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "1683f9",
+    "arm": "ai-flashcard-generator",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "1683f9",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "Что нужно указать в главе о переправе относительно архивных материалов?",
+        "Ссылки на архивные материалы"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "1683f9",
+    "arm": "decks",
+    "cards": [
+      [
+        "Когда открыли переправу?",
+        "В заметке не указано — вопрос оставлен открытым, ответ требует ссылок на архивные материалы."
+      ],
+      [
+        "Почему изменился маршрут?",
+        "В заметке причина не указана — вопрос открыт и требует подтверждения архивными материалами."
+      ],
+      [
+        "Какие материалы нужны для главы о переправе?",
+        "Ссылки на архивные материалы."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "44aad8",
+    "arm": "G0",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "44aad8",
+    "arm": "G1",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "44aad8",
+    "arm": "G2",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "44aad8",
+    "arm": "G3",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "44aad8",
+    "arm": "ai-flashcard-generator",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "44aad8",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "What is the status of the comparison of cold start time for candidate indexing schemes?",
+        "Still to be done (TODO)"
+      ],
+      [
+        "What open question about storage is noted for the candidate indexing schemes?",
+        "Which scheme would reduce storage"
+      ],
+      [
+        "What is to be added to the candidate indexing schemes section once the experiment is complete?",
+        "Figures and conclusions"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "44aad8",
+    "arm": "decks",
+    "cards": [
+      [
+        "What does the candidate indexing schemes note say is still to be done?",
+        "Compare cold start time, and determine which scheme would reduce storage; figures and conclusions are to be added once the experiment is complete."
+      ],
+      [
+        "In the candidate indexing schemes note, what is the status of the experiment?",
+        "It is not yet complete, so no figures or conclusions have been recorded."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "9e6d44",
+    "arm": "G0",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "9e6d44",
+    "arm": "G1",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "9e6d44",
+    "arm": "G2",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "9e6d44",
+    "arm": "G3",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "9e6d44",
+    "arm": "ai-flashcard-generator",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "9e6d44",
+    "arm": "true-recall",
+    "cards": [],
+    "state": "invalid"
+  },
+  {
+    "id": "9e6d44",
+    "arm": "decks",
+    "cards": [
+      [
+        "What does the word «сул» mean, and can it have several meanings depending on context?",
+        "The notes do not give a definition. They only ask how «сул» should be translated and whether it can carry several context-dependent meanings; no usage examples are provided."
+      ],
+      [
+        "What usage examples of «сул» does the source provide?",
+        "None — the notes explicitly say there are no examples of usage yet."
+      ],
+      [
+        "What is the status of the question about translating «сул» in the source?",
+        "It is an open question: the correct translation and whether the word is polysemous by context are both left unresolved."
+      ]
+    ],
+    "state": "cards"
+  }
+]

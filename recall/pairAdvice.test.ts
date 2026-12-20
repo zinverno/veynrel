@@ -56,3 +56,33 @@ test("a category mistake or an unsupported pair of bare names cannot establish i
   expect(voteOn("Admission allowed?","Да","May we enter?","No").kind).toBe("conflict");
   expect(()=>voteOn("Code of Nova?","Луна","Site named Luna?","Нова")).toThrow();
 });
+
+test("numerical evidence vetoes an impossible vote without inferring the goal",()=>{
+  function check(label:"D"|"C",x:string,y:string) {
+    const question="What size?";
+    const obj={...vote,label,answers:label==="D"?"equivalent":"exclusive",coexist:label==="D"?"yes":"no",quotes:[question,x,question,y]};
+    return readAdvice(JSON.stringify(obj),JSON.stringify([x,y].map(a=>({question,answers:[a]}))));
+  }
+  expect(check("D","0.8 m","80 см").kind).toBe("duplicate");
+  expect(check("C","0.8 m","8 cm").kind).toBe("conflict");
+  expect(()=>check("D","0.8 m","8 cm")).toThrow();
+  expect(()=>check("C","2000 ms","2 s")).toThrow();
+  expect(()=>check("D","20 MB","20 Mb")).toThrow();
+  expect(()=>check("D","30 mg","30 ml")).toThrow();
+  expect(()=>check("C","1,000 m","1 km")).toThrow();
+  expect(()=>check("D","12 kg","12 m")).toThrow();
+});
+
+test("unit equality is exact across decimal scales, locale forms and written simple fractions",async()=>{
+  const {contradictsQuantities:veto}=await import("./pairEvidence");
+  for(const [a,b] of [["six millimetres","0.6 cm"],["три килограмма","3000 g"],["half a metre","500 mm"],["0.25 kg","четверть килограмма"],["0,005 seconds","5 мс"],["-0 m","0 mm"]]){
+    expect(veto("D",a,b)).toBe(false);
+    expect(veto("C",a,b)).toBe(true);
+    expect(veto("C",b,a)).toBe(true);
+  }
+  expect(veto("D","Ten centimetres.","1 metre.")).toBe(true);
+  expect(veto("D","Половина килограмма.","400 grams.")).toBe(true);
+  expect(veto("D","0.00013 km","13 mm")).toBe(true);
+  expect(veto("C","1 widget","one widget")).toBe(false);
+  expect(veto("C","The delay was 2 s","2 s")).toBe(false);
+});
