@@ -34,7 +34,7 @@ export interface RecallAuthoringPort {
   configure?(options: Partial<RecallGenerationOptions>): void;
   savePrompt?(prompt?: string): Promise<void>;
   getSnapshot(): RecallAuthoringSnapshot;
-  manualTarget?(): string | undefined;
+  currentSourcePath?(): string | undefined;
   addManual?(path:string, line:string): Promise<void>;
   requestGeneration(): void;
   cancelConfirmation(): void;

@@ -50,13 +50,6 @@ class DocumentPanel {
     this.position = { ...host.preferences() };
     this.element = document.body.createDiv({ cls: "veynrel-floating" });
     this.grip = this.button(this.element, "grip-vertical", "@floating.move", "grip", () => {});
-    this.study = this.button(this.element, "gallery-vertical-end", "@recall.reviewNote", "study", () => {
-      const source = captureEditorSource(this.app, this.leaf, document, () => this.alive && host.preferences().enabled);
-      if (!source || !currentFloatingTarget(source, this.leaf) || document.querySelector(".modal-container")) return;
-      this.expand(false);
-      host.review?.(source.file);
-    });
-    this.study.title = t("@recall.reviewNote");
     this.toggle = this.button(this.element, "layout-grid", "@floating.expand", "toggle", () => this.expand(!this.expanded));
     this.toggle.setAttribute("aria-controls", this.id);
     this.body = this.element.createDiv({ cls: "veynrel-floating-body", attr: { id: this.id, role: "group", "aria-labelledby": this.id + "-hint" } });
@@ -73,6 +66,14 @@ class DocumentPanel {
     this.more.setAttribute("aria-controls", this.menu.id);
     this.button(this.menu, "rotate-ccw", "@floating.reset", "reset", () => { this.reset(); this.showMore(false); });
     this.button(this.menu, "eye-off", "@floating.hide", "hide", () => { void host.save({ ...host.preferences(), enabled: false }); });
+    // Keep the launcher centered on the dock and the first expanded action next in Tab order.
+    this.study = this.button(this.element, "gallery-vertical-end", "@recall.reviewNote", "study", () => {
+      const source = captureEditorSource(this.app, this.leaf, document, () => this.alive && host.preferences().enabled);
+      if (!source || !currentFloatingTarget(source, this.leaf) || document.querySelector(".modal-container")) return;
+      this.expand(false);
+      host.review?.(source.file);
+    });
+    this.study.title = t("@recall.reviewNote");
     const on = <K extends keyof DocumentEventMap>(target: Document, type: K, callback: (e: DocumentEventMap[K]) => void) => {
       target.addEventListener(type, callback, true); this.cleanup.push(() => target.removeEventListener(type, callback, true));
     };

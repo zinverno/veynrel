@@ -33,6 +33,16 @@ describe("floating action geometry", () => {
     expect(sample(800, 680, .5, .5, 0).mode).toBe("list");
     expect(sample(800, 680, .5, .5, 1).mode).toBe("circle");
   });
+  it("keeps the launcher between the grip and study shortcut clear at each corner", () => {
+    const area = { left: 0, top: 0, width: 800, height: 680 };
+    for (const left of [0, 654]) for (const top of [0, 626]) {
+      const dock = { left, top, width: 146, height: 54 };
+      const layout = floatingLayout(area, dock, {left:left+51, top:top+5, width:44, height:44}, 6, 44);
+      expect(layout.mode).toBe("fan");
+      for (const r of layout.buttons) expect(r.left >= left + 154 || r.left + 52 <= left ||
+        r.top >= top + 62 || r.top + 52 <= top).toBe(true);
+    }
+  });
   it("preserves angular order on two compact arcs in every corner", () => {
     for (const x of [0, 1]) for (const y of [0, 1]) {
       const layout = sample(800, 680, x, y, 6);

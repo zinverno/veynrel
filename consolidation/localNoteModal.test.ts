@@ -76,7 +76,11 @@ describe("local note UI and separate consent", () => {
         const modal = new LocalNoteApplyModal(lifetimeApp() as never, service as never, (async () => review) as never, vi.fn());
         modal.open(); await flush();
         const root = modal.contentEl as unknown as InstanceType<typeof mocks.Element>;
-        expect(root.field("confirm").text).toBe(language === "ru" ? action === "apply" ? "Применить это изменение" : "Откатить это изменение" : action === "apply" ? "Apply this change" : "Undo this change");
+        const confirm = operation === "repair_wikilink"
+          ? (language === "ru" ? "Заменить ссылку" : "Replace link")
+          : (language === "ru" ? "Применить это изменение" : "Apply this change");
+        expect(root.field("confirm").text).toBe(action === "apply" ? confirm :
+          (language === "ru" ? "Откатить это изменение" : "Undo this change"));
         expect(service.localNote.execute).not.toHaveBeenCalled();
         expect(root.all().map(e => e.text).join(" ")).not.toMatch(/canonical|secondary|group|групп/iu);
         root.field("confirm").event("click"); await flush();

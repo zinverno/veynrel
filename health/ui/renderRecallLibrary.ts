@@ -138,6 +138,10 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
           healthButton(row,l("Предпросмотр для локальной модели","Preview for local model"),()=>prepare(false),"recall-pair-preview");
           healthButton(row,l("Что получит RouterAI","Preview for RouterAI"),()=>prepare(true),"recall-cloud-preview");
         }
+        if (compare && f.cards.length === 2) {
+          healthButton(row, l("Глубокая сверка первой карточки", "Deep review of the first card"),
+            () => findNeighbors(f.cards[0], true), "recall-deep-pair");
+        }
         healthButton(row, l("Отложить", "Defer"), () => { request?.abort(); row.remove(); }, "recall-defer");
       }
       if(rest.length) {
@@ -155,6 +159,19 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
       try { const items = await task(signal); if (!signal.aborted) show(items); }
       catch { if (!signal.aborted) results.setText(l("Сверьте источник и обновите карточки.", "Check the source and refresh cards.")); }
     };
+    const indexed=semantic?.recallSources && port.verifyStudy && semantic.getSnapshot().state === "ready";
+    const findNeighbors=(c: typeof cards[number], deep:boolean)=>void run(async signal=>{
+        let leads:Finding[]=[];
+        if(indexed){
+          await port.verifyStudy!(c.id,signal);
+          // A missing or stale note vector must not disable lexical review.
+          const sources=await semantic.recallSources!(c.path,new Set(cards.map(other=>other.path)),signal).catch(()=>[]);
+          if(signal.aborted)return [];
+          leads=sourceLeads(c,cards,sources.slice(0,deep ? 5 : 1));
+          for(const lead of leads)for(const peer of lead.cards.slice(1,deep ? 4 : 2))await port.verifyStudy!(peer.id,signal);
+        }
+        return reviewNeighbors(c,cards,signal,leads,deep);
+      });
     const browse = (start = 0) => {
       cancel(); results.empty();
       const query = search.value.toLowerCase().trim();
@@ -211,22 +228,9 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
             void port.configureStudy!({ ...saved.memory, suspended: paused ? ids.filter(id => id !== c.id) : [...ids,c.id] }, saved.revision);
           }, "recall-suspend");
         }
-        const indexed=semantic?.recallSources && port.verifyStudy && semantic.getSnapshot().state === "ready";
-        const findNeighbors=(deep:boolean)=>void run(async signal=>{
-            let leads:Finding[]=[];
-            if(indexed){
-              await port.verifyStudy!(c.id,signal);
-              // A missing or stale note vector must not disable lexical review.
-              const sources=await semantic.recallSources!(c.path,new Set(cards.map(other=>other.path)),signal).catch(()=>[]);
-              if(signal.aborted)return [];
-              leads=sourceLeads(c,cards,sources.slice(0,deep ? 5 : 1));
-              for(const lead of leads)for(const peer of lead.cards.slice(1,deep ? 4 : 2))await port.verifyStudy!(peer.id,signal);
-            }
-            return reviewNeighbors(c,cards,signal,leads,deep);
-          });
         healthButton(row,indexed ? l("Быстрая сверка по индексу","Quick review with local index") :
-          l("Быстрая сверка","Quick review"), () => findNeighbors(false), "recall-neighbors");
-        healthButton(row,l("Глубокая сверка","Deep review"), () => findNeighbors(true), "recall-neighbors-deep")
+          l("Быстрая сверка","Quick review"), () => findNeighbors(c,false), "recall-neighbors");
+        healthButton(row,l("Глубокая сверка","Deep review"), () => findNeighbors(c,true), "recall-neighbors-deep")
           .addClass("veynrel-quiet");
         if (indexed) {
           healthButton(row, l("Сравнить по локальному индексу", "Compare using local index"), () => void run(async signal => {

@@ -328,7 +328,7 @@ export class RecallProductController implements RecallProductPort {
       // Navigation/close invalidates the object identity, but never cancels an issued write or resurrects its UI.
       if (committed && this.session === session && !this.disposed) {
         const id = session.planned && this.service!.undoId();
-        session.previous = id ? { id, card: session.card!, elapsed: session.elapsed ?? 0 } : undefined;
+        session.previous = id ? { id, card: session.card, elapsed: session.elapsed ?? 0 } : undefined;
         session.reviewed++; session.elapsed=(session.elapsed??0)+(session.activeMs??0);
         try { await this.selectNext(session); } catch { this.session = undefined; this.error = "session"; }
       }

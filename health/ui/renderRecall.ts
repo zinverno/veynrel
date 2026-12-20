@@ -89,7 +89,7 @@ export function renderRecall(parent: HTMLElement, model: RecallViewModel, action
     head.createEl("strong", { text: scopeCaption(model.scope) || session.topic || t("@ux.recall") });
     if (actions.pause) healthButton(head, l("На паузу", "Pause session"), () => actions.pause?.(card.id, response), "recall-pause-home", model.busy || model.mode === "recovery");
     if (session.planned) {
-      head.createEl("span", { text: (session.reviewed + 1) + " / " + session.planned });
+      head.createSpan({ text: (session.reviewed + 1) + " / " + session.planned });
       review.createEl("progress", { attr: { max: String(session.planned), value: String(session.reviewed), "aria-label": session.count } });
     }
     if (card.vocabulary) review.createEl("p", { text: card.vocabulary.direction === "forward"

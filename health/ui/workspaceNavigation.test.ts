@@ -24,8 +24,12 @@ describe("workspace presentation contract", () => {
     expect(shell).not.toMatch(/veynrel-brand|veynrel-sidebar|veynrel-tabs|createEl\("aside"/u);
     expect(shell).toContain('"← " + t("@workspace.home")');
     expect(shell).toContain('setIcon(summary, "settings")');
-    expect(css).toContain('"batch check semantic"');
-    expect(css).toContain('"tools check recall"');
+    const home = readFileSync("health/ui/renderOverview.ts", "utf8");
+    for (const route of ["recall", "health", "material-inbox", "semantic", "tools", "process"])
+      expect(home).toContain('"' + route + '"');
+    expect(home).toContain('cls: "veynrel-destinations"');
+    expect(home).toContain('cls: "veynrel-today-columns"');
+    expect(css).toContain("repeat(auto-fit, minmax(min(100%, 324px), 1fr))");
   });
 
   it("integrates the preview section while retaining the neutral map surface", () => {

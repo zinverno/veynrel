@@ -14,11 +14,11 @@ export function renderMemory(parent: HTMLElement, port: RecallProductPort, snaps
     healthButton(bar, l("Отменить последнюю оценку", "Undo last grade"), () => void port.undoRating?.(id), "recall-undo");
   }
   if (snapshot.session) return;
+  const quick = parent.createDiv({ cls: "veynrel-forecast-shortcuts" });
   const panel = parent.createEl("details", { cls: "veynrel-health-home veynrel-recall-draft" });
   panel.createEl("summary", { text: l("Прогресс и расписание", "Progress and schedule") });
   const body = panel.createDiv();
   let quickForecast: number | undefined;
-  const quick = parent.createDiv({ cls: "veynrel-forecast-shortcuts" });
   quick.createSpan({ text: l("Прогноз", "Forecast") });
   for (const n of [7, 30, 90]) healthButton(quick, n + l(" дн.", " days"), () => {
     quickForecast = n;

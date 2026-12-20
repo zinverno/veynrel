@@ -181,11 +181,13 @@ export class VeynrelHealthView extends ItemView {
     this.body = this.contentEl.createDiv({ cls: "veynrel-workspace" });
     const ws = this.app.workspace;
     if (ws.on) {
+      let focused = false;
       const ref = ws.on("active-leaf-change", leaf => {
+        focused = leaf === this.leaf;
         if (leaf !== this.leaf || !this.restoreSearch) return;
         this.restoreSearch = false;
         this.contentEl.ownerDocument.defaultView?.requestAnimationFrame(() => {
-          if (ws.activeLeaf === leaf && this.route.page === "home")
+          if (focused && this.route.page === "home")
             this.body?.querySelector<HTMLElement>('[data-health-action="overview-query"]')?.focus({ preventScroll: true });
         });
       });
@@ -422,7 +424,7 @@ export class VeynrelHealthView extends ItemView {
         move: move ? { ...move, open: () => {
           if (current()) move.open(() => { if (this.route === scanRoute) this.render(); });
         } } : undefined,
-        manual: this.authoring?.addManual && this.authoring.manualTarget?.() ? () => {
+        manual: this.authoring?.addManual && this.authoring.currentSourcePath?.() ? () => {
           if (!current() || port?.getSnapshot().session) return;
           this.navigate({ page: "recall" });
           const form = this.body?.querySelector<HTMLDetailsElement>("[data-manual-entry]");
@@ -450,7 +452,7 @@ export class VeynrelHealthView extends ItemView {
         history: () => this.tools.openOperationHistory(),
         repair: !scoped && this.tools.openLocalNoteRepair ? path => { if (current()) this.tools.openLocalNoteRepair!(path); } : undefined,
         compare: () => this.compareCards(),
-        related: () => this.openSemanticEntry("neighborhood", this.app.workspace.getActiveFile?.()?.path),
+        related: () => this.openSemanticEntry("neighborhood", this.authoring?.currentSourcePath?.()),
         navigate: route => this.navigate(route), search: query => {
           if (!current()) return;
           this.restoreSearch = true;
