@@ -8,16 +8,42 @@ import { healthButton } from "./renderHealthHome";
 
 export function renderMemory(parent: HTMLElement, port: RecallProductPort, snapshot: RecallProductSnapshot) {
   const id = snapshot.undoId;
-  if (id) healthButton(parent, l("Отменить последнюю оценку", "Undo last grade"), () => void port.undoRating?.(id), "recall-undo");
+  if (id) {
+    const bar = parent.createDiv({ cls: "veynrel-grade-result" });
+    bar.createSpan({ text: l("Оценка сохранена", "Grade saved") });
+    healthButton(bar, l("Отменить последнюю оценку", "Undo last grade"), () => void port.undoRating?.(id), "recall-undo");
+  }
   if (snapshot.session) return;
   const panel = parent.createEl("details", { cls: "veynrel-health-home veynrel-recall-draft" });
   panel.createEl("summary", { text: l("Прогресс и расписание", "Progress and schedule") });
   const body = panel.createDiv();
+  let quickForecast: number | undefined;
+  const quick = parent.createDiv({ cls: "veynrel-forecast-shortcuts" });
+  quick.createSpan({ text: l("Прогноз", "Forecast") });
+  for (const n of [7, 30, 90]) healthButton(quick, n + l(" дн.", " days"), () => {
+    quickForecast = n;
+    if (!panel.open) {
+      panel.open = true;
+      panel.querySelector("summary")?.focus();
+    } else runForecast();
+  }, "recall-forecast-" + n);
+  function runForecast() {
+    const section = body.querySelector<HTMLDetailsElement>('[data-recall-planning="forecast"]');
+    const horizon = section?.querySelector<HTMLSelectElement>("[data-recall-horizon]");
+    if (!section || !horizon || !quickForecast) return;
+    section.open = true;
+    horizon.value = String(quickForecast);
+    quickForecast = undefined;
+    const run = section.querySelector<HTMLButtonElement>('[data-health-action="recall-forecast"]');
+    run?.click();
+    section.scrollIntoView({ block: "start" });
+    run?.focus({ preventScroll: true });
+  }
   let cancel:(()=>void)|undefined;
   panel.ontoggle = () => {
     cancel?.();
     body.empty();
-    if (!panel.open) return;
+    if (!panel.open) { quickForecast = undefined; return; }
     const saved=port.history!();
     if (!saved.journal?.segmented) { draw(saved); return; }
     renderStorage(body,port);
@@ -110,6 +136,7 @@ export function renderMemory(parent: HTMLElement, port: RecallProductPort, snaps
     }
     preview();
     cancel=renderPlanning(body,port,memory,revision,draft);
+    if (quickForecast) runForecast();
     form.addEventListener("input",cancel);
     const data = body.createEl("details");
     data.createEl("summary", { text:l("Локальная история · JSON", "Local history · JSON") });

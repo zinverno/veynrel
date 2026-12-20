@@ -12,6 +12,8 @@ import type { RecallProductPort, RecallProductSnapshot, RecallRecoveryPort, Reca
 
 interface Session {
   seed: string;
+  planned?: number;
+  previous?: { id: string; card: RecallCard; elapsed: number };
   timer?: AnswerTime;
   elapsed?:number;
   activeMs?: number;
@@ -93,7 +95,8 @@ export class RecallProductController implements RecallProductPort {
       globalSummary: global?.summary, globalNextDueAt: global?.nextDueAt,
       sourceIssue: this.sourceIssue ? { ...this.sourceIssue } : undefined,
       inventoryResult: this.inventoryResult ? { ...this.inventoryResult } : undefined, error: this.error,
-      session: session ? { reviewed: session.reviewed, complete: !session.card && !this.reviewSaving, revealed: session.decisionAt !== undefined,
+      session: session ? { reviewed: session.reviewed, planned: session.planned,
+        topic: this.scope.tag ?? session.card?.studyTags[0], complete: !session.card && !this.reviewSaving, revealed: session.decisionAt !== undefined,
         card: session.card ? { id: session.card.id, path: session.card.path, question: item?.prompt ?? session.card.question,
           ...(item ? { exercise: { type:item.type, options:item.options && orderedChoices(item.options, session.seed + session.card.id),
             ...(session.decisionAt === undefined ? {} : { response:session.response, example:item.example,
@@ -185,6 +188,7 @@ export class RecallProductController implements RecallProductPort {
   setScope(scope: RecallScope): void {
     if (this.busy || this.disposed) return;
     if ((scope.kind !== undefined && !["study", "vocabulary"].includes(scope.kind)) ||
+        (scope.direction !== undefined && (scope.kind !== "vocabulary" || !["forward", "reverse"].includes(scope.direction))) ||
         (scope.tag !== undefined && scope.tag !== "" && !isStudyTag(scope.tag)) || (scope.path !== undefined && !isRecallPath(scope.path))) return;
     this.session = undefined; this.scope = { ...scope }; this.error = undefined; this.notify();
   }
@@ -238,12 +242,22 @@ export class RecallProductController implements RecallProductPort {
 
   async undoRating(eventId: string) {
     if (!this.ready) return;
-    await this.updateStudy(() => this.service!.undo(eventId, this.admissionAbort.signal));
+    const session = this.session;
+    const previous = session?.previous;
+    await this.updateStudy(async () => {
+      await this.service!.undo(eventId, this.admissionAbort.signal);
+      if (session && this.session === session && previous?.id === eventId) {
+        // Only a confirmed inverse can put the just-graded question back on screen.
+        this.session = { seed: session.seed, planned: session.planned, reviewed: session.reviewed - 1,
+          elapsed: previous.elapsed, card: previous.card, timer: new AnswerTime(() => performance.now()) };
+      }
+    });
   }
 
   private async updateStudy(commit: () => Promise<void>) {
     this.reviewSaving = true; this.error = undefined; this.notify();
-    try { await commit(); this.session = undefined; }
+    const before = this.session;
+    try { await commit(); if (this.session === before) this.session = undefined; }
     catch (error) { this.error = error instanceof RecallCapacityError ? "capacity" : "review"; await this.updateLoadState(); }
     finally { this.reviewSaving = false; this.notify(); }
   }
@@ -260,9 +274,16 @@ export class RecallProductController implements RecallProductPort {
     await this.service!.verifyCard(id, signal, this.scope);
   }
 
-  async startSession(): Promise<void> {
+  studyPlan() {
+    if (!this.ready || this.session || this.confirmingRecovery || this.service!.journalInfo().recoverable) return;
+    return this.service!.studyPlan(this.clock(), this.scope);
+  }
+
+  async startSession(limit?: number): Promise<void> {
     if (!this.ready || this.session) return;
-    this.error = undefined; const session: Session = { reviewed: 0, seed: crypto.randomUUID() }; this.session = session;
+    const planned = limit === undefined ? undefined : Math.min(limit, this.service!.policy().sessionLimit, this.studyPlan()?.available ?? 0);
+    if (planned !== undefined && (!Number.isSafeInteger(planned) || planned < 1)) return;
+    this.error = undefined; const session: Session = { reviewed: 0, seed: crypto.randomUUID(), planned }; this.session = session;
     this.reviewSaving = true; this.notify();
     try { await this.selectNext(session); }
     catch { if (this.session === session) { this.session = undefined; this.error = "source"; } }
@@ -271,7 +292,7 @@ export class RecallProductController implements RecallProductPort {
 
   private async selectNext(session: Session): Promise<void> {
     const policy=this.service!.policy();
-    const card = session.reviewed >= policy.sessionLimit || (policy.sessionMinutes && (session.elapsed??0)>=policy.sessionMinutes*60000) ? undefined :
+    const card = session.reviewed >= (session.planned ?? policy.sessionLimit) || (policy.sessionMinutes && (session.elapsed??0)>=policy.sessionMinutes*60000) ? undefined :
       this.service!.listDue(this.clock(), 1, this.scope)[0];
     if (card) await this.service!.verifyCard(card.id, this.admissionAbort.signal, this.scope);
     if (this.disposed || this.session !== session) return;
@@ -306,6 +327,8 @@ export class RecallProductController implements RecallProductPort {
     finally {
       // Navigation/close invalidates the object identity, but never cancels an issued write or resurrects its UI.
       if (committed && this.session === session && !this.disposed) {
+        const id = session.planned && this.service!.undoId();
+        session.previous = id ? { id, card: session.card!, elapsed: session.elapsed ?? 0 } : undefined;
         session.reviewed++; session.elapsed=(session.elapsed??0)+(session.activeMs??0);
         try { await this.selectNext(session); } catch { this.session = undefined; this.error = "session"; }
       }

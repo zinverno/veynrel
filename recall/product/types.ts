@@ -3,6 +3,8 @@ import type { RecallRating } from "../scheduler/types";
 
 export interface RecallSessionSnapshot {
   readonly reviewed: number;
+  readonly planned?: number;
+  readonly topic?: string;
   readonly complete: boolean;
   readonly card?: { readonly id: string; readonly path: string; readonly question: string;
     readonly exercise?: { type: import("../domain/exercise").Exercise["type"]; options?: string[]; response?: string; matched?: boolean; example?: string };
@@ -57,7 +59,8 @@ export interface RecallProductPort {
   refreshCards(): Promise<void>;
   refreshNote(path: string): Promise<"updated" | "blocked" | "failed">;
   setScope?(scope: RecallScope): void;
-  startSession(): void | Promise<void>;
+  studyPlan?(): ReturnType<import("../services/recallService").RecallService["studyPlan"]> | undefined;
+  startSession(limit?: number): void | Promise<void>;
   revealAnswer(response?: string): void;
   verifyStudy?(id: string, signal: AbortSignal): Promise<void>;
   rate(rating: RecallRating): Promise<void>;

@@ -16,13 +16,16 @@ export function renderSearchEntry(parent: HTMLElement, snapshot: SemanticIntelli
   setIcon(form.createSpan({ attr: { "aria-hidden": "true" } }), "search");
   const input = form.createEl("input", { type: "search", attr: { "aria-label": t("Семантический поисковый запрос"), placeholder: t("@visual.search-placeholder"), "data-health-action": "overview-query" } });
   input.value = query.value;
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter" && (event.isComposing || event.repeat)) event.preventDefault();
+  });
   input.addEventListener("input", () => { query.value = input.value; });
   const submit = form.createEl("button", { attr: { type: "submit", "data-health-action": "overview-search", "aria-label": t("Найти") } });
   submit.createSpan({ text: t("Найти") }); setIcon(submit.createSpan({ attr: { "aria-hidden": "true" } }), "corner-down-left");
   submit.disabled = !ready;
   form.addEventListener("submit", event => { event.preventDefault(); if (ready && query.value.trim()) search(query.value); else input.focus(); });
   const recipient = snapshot ? [snapshot.providerLabel, snapshot.model].filter(Boolean).join(" · ") : t("@overview.index-unavailable");
-  panel.createEl("small", { cls: "veynrel-search-caption", text: t("@visual.search-recipient", { recipient }) });
+  if (ready) panel.createEl("small", { cls: "veynrel-search-caption", text: t("@visual.search-recipient", { recipient }) });
   if (!ready) {
     panel.createEl("p", { cls: "veynrel-search-status", text: snapshot?.enabled ? semanticIntelligenceViewModel(snapshot).status : t("@overview.search-unavailable"), attr: { role: "status" } });
     healthButton(panel, t("@overview.setup"), setup, "overview-setup");

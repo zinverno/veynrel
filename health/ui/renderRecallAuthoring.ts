@@ -77,6 +77,7 @@ export function renderRecallAuthoring(parent: HTMLElement, snapshot: RecallAutho
   section.createEl("p", { text: t("@recall.authoring.description"), cls: "veynrel-health-muted" });
   if (actions.manual && snapshot.sourcePath && !busy) {
     const l = localLabel, box = section.createEl("details",{cls:"veynrel-recall-draft"});
+    box.setAttribute("data-manual-entry","true");
     box.createEl("summary",{text:l("Добавить вручную без ИИ","Add manually without AI")});
     const type = box.createEl("select",{attr:{"aria-label":l("Формат","Format")}});
     for (const [value,text] of [["simple",l("Вопрос и ответ","Question and answer")],["typed",l("Ввод","Typed")],

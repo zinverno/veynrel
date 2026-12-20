@@ -99,18 +99,28 @@ export class LocalNoteModal extends Modal {
   private links(p: LocalPreparation): void {
     const ranges = this.native.unresolved(p), occurrence = this.select(orgText("Choose one current unresolved occurrence", "Выберите одно актуальное неразрешённое вхождение"), "occurrence");
     ranges.forEach((r, i) => occurrence.createEl("option", { text: `[${r.start}, ${r.end}) ${p.source.content.slice(Math.max(0, r.start - 35), r.end + 35)}`, value: String(i) }));
+    if (ranges.length === 1) occurrence.value = "0";
     const destination = this.contentEl.createEl("p", { text: orgText("No target selected", "Цель не выбрана") }); let path: string | undefined;
     const review = button(this.contentEl, t("@safeApply.review"), "review", () => {
       if (!path || review.disabled) return;
       void this.native.target(path).then(target => this.review(p, { kind: "repair_wikilink", range: ranges[Number(occurrence.value)], target })).catch(e => this.error(e));
     }); review.disabled = true;
-    button(this.contentEl, orgText("Choose existing target note", "Выбрать существующую целевую заметку"), "target", () => new LocalNotePicker(this.app, selected => {
-      if (!this.active) return; path = selected; destination.setText(selected); review.disabled = occurrence.value === "";
-    }).open());
+    const pick = () => {
+      const picker = new LocalNotePicker(this.app, selected => {
+        if (!this.active) return;
+        path = selected; destination.setText(selected); review.disabled = occurrence.value === "";
+        if (ranges.length === 1) review.click();
+      });
+      if (ranges.length === 1) picker.setPlaceholder(orgText("Preview replacement for ", "Проверить замену для ") +
+        p.source.content.slice(ranges[0].start, ranges[0].end));
+      picker.open();
+    };
+    button(this.contentEl, orgText("Choose existing target note", "Выбрать существующую целевую заметку"), "target", pick);
     occurrence.addEventListener("change", () => { review.disabled = !path || occurrence.value === ""; });
     if (!ranges.length) this.contentEl.createEl("p", { text: t("@localNote.unavailable"), attr: { role: "status" } });
     this.contentEl.createEl("p", { text: orgText("Only the chosen occurrence changes. Other unresolved links remain. A new Health check must verify the Finding; writing does not resolve it automatically.",
       "Меняется только выбранное вхождение. Остальные ссылки остаются. Находку должен подтвердить новый Health-скан; запись не закрывает её автоматически.") }); occurrence.focus();
+    if (ranges.length === 1) pick();
   }
   onClose(): void { this.active = false; this.abort.abort(); this.contentEl.empty(); }
 }

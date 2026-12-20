@@ -8,6 +8,7 @@ export interface VocabularyMetadata {
 }
 export interface RecallScope {
   readonly kind?: RecallKind;
+  readonly direction?: VocabularyMetadata["direction"];
   /** Empty string selects untagged cards. */
   readonly tag?: string;
   readonly language?: string;
@@ -31,6 +32,7 @@ export function isRecallLanguage(value: unknown): value is string {
 export function matchesRecallScope(card: RecallCardCandidate, scope: RecallScope = {}): boolean {
   const tag = scope.tag?.toLowerCase();
   return (!scope.kind || card.kind === scope.kind) && (!scope.path || card.path === scope.path) &&
+    (!scope.direction || card.vocabulary?.direction === scope.direction) &&
     (!scope.language || card.vocabulary?.language.toLowerCase() === scope.language.toLowerCase()) &&
     (tag === undefined || (tag === "" ? card.studyTags.length === 0 : card.studyTags.some(value =>
       value.toLowerCase() === tag || value.toLowerCase().startsWith(`${tag}/`))));

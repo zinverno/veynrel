@@ -57,8 +57,8 @@ async function preflight(s:LanguageModelSettingsSnapshot,signal:AbortSignal) {
   if(!Array.isArray(params) || !["reasoning","response_format","max_tokens","temperature"].every(k=>params.includes(k)) ||
     !Object.keys(rates).every(k=>["prompt","completion","input_cache_read"].includes(k) && units[k]==="token") ||
     !amount(rates.prompt) || !amount(rates.completion) || !rates.prompt || !rates.completion ||
-    (rates.input_cache_read!==undefined && (!amount(rates.input_cache_read) || rates.input_cache_read>rates.prompt)) ||
-    Math.ceil((rates.prompt*MAX_INPUT+rates.completion*MAX_OUTPUT)*125)>RESERVE)throw Error();
+    (rates.input_cache_read!==undefined && (!amount(rates.input_cache_read) || rates.input_cache_read>rates.prompt)))throw Error();
+  if(Math.ceil((rates.prompt*MAX_INPUT+rates.completion*MAX_OUTPUT)*125)>RESERVE)throw Error("pair-rate-limit");
   const key=await metadata("/key",s,signal);
   if(key.disabled!==false || !amount(key.limit) || !amount(key.limit_remaining) ||
     key.limit_remaining<RESERVE/100 || key.limit_remaining>key.limit)throw Error();
@@ -153,8 +153,10 @@ export class PairBilling {
         await this.ledger.finish({...row,status:"settled",pending:undefined,cost:bill.cost,result:advice?.kind ?? "rejected",endedAt:Date.now()});
         row=undefined;
         return {cost:bill.cost,advice};
-      } catch {
+      } catch (error) {
         if(row)await this.ledger.finish({...row,status:sent?"unknown":"cancelled",pending:sent?"one":undefined,endedAt:Date.now()});
+        if(sent)throw Error("pair-unknown");
+        if(error instanceof Error && error.message==="pair-rate-limit")throw error;
         throw Error();
       } finally {
         this.reserved=!!row && sent;

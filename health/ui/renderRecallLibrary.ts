@@ -16,6 +16,8 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
   box.ontoggle = () => {
     cancel(); body.empty();
     if (!box.open) return;
+    const compare = box.hasAttribute("data-compare");
+    box.removeAttribute("data-compare");
     const cards = port.library!(), saved = port.history?.();
     const search = body.createEl("input", { type: "search", placeholder: l("Вопрос, ответ, путь", "Question, answer, path"),
       attr: { "aria-label": l("Найти карточки", "Find cards") } });
@@ -50,6 +52,7 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
           if(!signal.aborted)results.createEl("p",{text:l("Нет доступной квитанции. Неизвестные списания остаются заблокированы. Проверьте историю RouterAI.","No verifiable receipt. Unknown charges remain blocked. Check RouterAI history.")});
         });
       },"recall-cloud-reconcile");
+      let expand = compare;
       const rest:HTMLElement[]=[];
       for (const f of findings.slice(0,100)) {
         const row = results.createEl("details");
@@ -63,10 +66,15 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
         row.createEl("summary", { text: label + " · " + (f.cards[0] ? exerciseOf(f.cards[0])?.prompt ?? f.cards[0].question : f.quote) });
         if (f.score !== undefined) row.createEl("p",{text:l("Косинусная близость заметок · ","Note cosine similarity · ")+f.score.toFixed(3)});
         if (f.quote) row.createEl("blockquote", { text: f.quote });
+        if (expand && !row.hidden && f.cards.length === 2) { row.open = true; expand = false; }
+        const comparison = row.createDiv({ cls: "veynrel-compare" });
         for (const c of f.cards) {
           const item = exerciseOf(c);
-          row.createEl("p", { text: (item?.prompt ?? c.question) + " → " + (item?.answers.join(" · ") ?? c.answer) });
-          source(row, c.path);
+          const side = comparison.createEl("section");
+          side.createEl("strong", { text: item?.prompt ?? c.question, attr: { dir: "auto" } });
+          side.createEl("p", { text: item?.answers.join(" · ") ?? c.answer, attr: { dir: "auto" } });
+          if (c.vocabulary) side.createEl("small", { text: [c.vocabulary.language, c.vocabulary.translationLanguage].join(c.vocabulary.direction === "forward" ? " → " : " ← ") });
+          source(side, c.path);
           if (f.kind==="similar" && c!==f.cards[0]) row.createEl("p",{text:names[classifyPair(f.cards[0],c)]});
         }
         let request: AbortController | undefined;
@@ -112,8 +120,12 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
                   if(!current.signal.aborted)preview.createEl("p",{text:l("Сверьте цитаты из вопросов и ответов","Verify question and answer excerpts")+" · "+quotes.join(" · ")});
                 }).then(result=>{
                   if (!current.signal.aborted) preview.createEl("p",{text:l("Мнение модели · ","Model suggestion · ")+names[result]});
-                }).catch(()=>{
-                  if (!current.signal.aborted) preview.createEl("p",{text:cloud ?
+                }).catch((error: unknown)=>{
+                  if (!current.signal.aborted) preview.createEl("p",{attr:{role:"alert"},text:
+                    cloud && error instanceof Error && error.message === "pair-rate-limit" ?
+                    l("Тариф выше лимита. Карточки не отправлены.", "Rate exceeds the limit. No cards sent.") :
+                    cloud && error instanceof Error && error.message === "pair-unknown" ?
+                    l("Списание не подтверждено. Проверьте историю RouterAI.", "Charge unconfirmed. Check RouterAI history.") : cloud ?
                     l("Нет проверенного результата. Сверьте расход в RouterAI до повторной попытки.","No verified result. Check RouterAI billing before trying again."):
                     l("Сверьте источники и модель.","Check the sources and model.")});
                 }).finally(()=>{ cancelButton.remove(); active?.signal.removeEventListener("abort",stop); });
@@ -236,7 +248,8 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
     filter.onchange = search.oninput = () => browse();
     healthButton(actions, l("Карточки", "Cards"), () => browse(), "recall-library");
     healthButton(actions, l("Проверить повторы", "Check duplicates"), () => void run(signal => qualityPairs(cards,signal)), "recall-quality");
-    browse();
+    if (compare) void run(signal => qualityPairs(cards,signal));
+    else browse();
   };
   return cancel;
 }

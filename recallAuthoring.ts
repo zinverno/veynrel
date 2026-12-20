@@ -193,6 +193,10 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
     this.captured = source; this.prepareGeneration();
   }
 
+  manualTarget(): string | undefined {
+    if (!this.busy && !this.confirmation && !this.disposed) return this.captured?.path ?? this.currentNote()?.path;
+  }
+
   async addManual(path: string, line: string): Promise<void> {
     const file = this.captured?.file ?? this.currentNote();
     if (!file || file.path !== path || this.confirmation || this.busy) return;

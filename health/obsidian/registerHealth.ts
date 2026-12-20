@@ -33,7 +33,7 @@ import type { SemanticNeighborhoodPort } from "../semanticNeighborhoodPort";
 export function registerHealth(plugin: Plugin, tools: VeynrelToolsPort, preferences: HealthPreferencesPort, semantic?: SemanticIntelligencePort,
   semanticAnalysis?: SemanticHealthAnalysisPort, deep?: DeepIntelligencePort, deepAnalysis?: DeepHealthAnalysisPort,
   createAuthoring?: (recall: RecallProductPort) => RecallAuthoringPort, connect?: ConnectPort, neighborhood?: SemanticNeighborhoodPort, globalMap?: SemanticGlobalMapPort, pairReview?: PairReviewPort,
-  createTags?: (paths: readonly string[]) => WorkbenchTagsPort): void {
+  createTags?: (paths: readonly string[]) => WorkbenchTagsPort) {
   const rules = createConnectionRules(plugin);
   const recall = createObsidianRecallProduct(plugin.app, plugin.manifest.id, (path) => openHealthNote(plugin.app, path), parseYaml,path=>instructionPath(plugin.app.vault,path));
   const authoring = createAuthoring?.(recall);
@@ -65,17 +65,18 @@ export function registerHealth(plugin: Plugin, tools: VeynrelToolsPort, preferen
   };
   plugin.addRibbonIcon("activity", t("@health.title"), open);
   plugin.addCommand({ id: "veynrel-open-health", name: t("@health.command"), callback: open });
-  plugin.addCommand({ id: "veynrel-recall-note", name: t("@recall.reviewNote"), checkCallback: checking => {
-    const ws=plugin.app.workspace;
-    const file=ws.getActiveFile();
+  const ws = plugin.app.workspace;
+  const reviewNote = (checking: boolean, file = ws.getActiveFile()) => {
     if (!file || !isRecallPath(file.path) || instructionPath(plugin.app.vault,file.path)) return false;
     const path=file.path;
     if (!checking) void open().then(async () => {
       const view=ws.getLeavesOfType(VEYNREL_HEALTH_VIEW_TYPE)[0]?.view;
-      if (view instanceof VeynrelHealthView && file.path===path) await view.reviewNote(path);
+      if (view instanceof VeynrelHealthView && file.path === path && plugin.app.vault.getFileByPath(path) === file &&
+        !instructionPath(plugin.app.vault, path)) await view.reviewNote(path);
     }).catch(() => { new Notice(t("@health.open-failed")); });
     return true;
-  }});
+  };
+  plugin.addCommand({ id: "veynrel-recall-note", name: t("@recall.reviewNote"), checkCallback: checking => reviewNote(checking) });
   plugin.addCommand({ id: "veynrel-open-instructions", name: t("@polish.catalog.instructions"), callback: async () => {
     openingInstructions=true;try {await open();} finally {openingInstructions=false;}
     const view = plugin.app.workspace.getLeavesOfType(VEYNREL_HEALTH_VIEW_TYPE)[0]?.view;
@@ -113,4 +114,5 @@ export function registerHealth(plugin: Plugin, tools: VeynrelToolsPort, preferen
       if (view instanceof VeynrelHealthView) view.openReviewVault();
     }).catch(() => { new Notice(t("@health.open-failed")); });
   } });
+  return reviewNote;
 }

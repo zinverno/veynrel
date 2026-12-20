@@ -106,6 +106,7 @@ export function openRecallPortability(app:App,port:RecallProductPort) {
     if (trigger) (trigger.isConnected ? trigger : doc.querySelector<HTMLElement>('[data-health-action="recall-portability"]'))?.focus();
   };
   modal.setTitle(l("Словарь и перенос карточек","Vocabulary and card transfer"));
+  modal.titleEl.setText(l("Словарь и перенос карточек", "Vocabulary and card transfer"));
   parent.addClass("veynrel-recall-draft");
   const form=parent.createDiv();
   const mode=select(form.createDiv("veynrel-recall-filters"),l("Действие","Action"),"mode",[
@@ -171,8 +172,12 @@ export function openRecallPortability(app:App,port:RecallProductPort) {
         const plan=await inspectRecallImport(app,port,await reader(),mapping,token.signal);
         if (token.signal.aborted) return;
         const issues=plan.rows.filter(r=>r.problem);
-        status.setText(l("Новых карточек · ","New cards · ")+plan.count+l(" · ошибок и совпадений · "," · errors and collisions · ")+issues.length+
-          (plan.excluded?l(" · исключено строк · "," · excluded rows · ")+plan.excluded:""));
+        const repeated = issues.filter(row => row.problem === "repeat").length;
+        status.setText(l("Новых карточек · ","New cards · ") + plan.count +
+          l(" · новых строк · ", " · new rows · ") + (plan.rows.length - issues.length) +
+          l(" · совпадений · ", " · duplicates · ") + repeated +
+          l(" · ошибок · ", " · errors · ") + (issues.length - repeated) +
+          l(" · пропущено строк · ", " · skipped rows · ") + plan.excluded);
         const summary=plan.rows.flatMap(row=>{
           const prefix=String(row.line)+" · ";
           if (row.problem) return [prefix+problem(row.problem)+(row.path?" "+row.path:"")];

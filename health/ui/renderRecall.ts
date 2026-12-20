@@ -2,12 +2,15 @@ import type { RecallScope } from "../../recall/domain/topics";
 import { localLabel as l, t } from "../../i18n";
 import type { RecallRating } from "../../recall/scheduler/types";
 import { healthButton } from "./renderHealthHome";
-import type { RecallViewModel } from "./recallViewModel";
+import { scopeCaption, type RecallViewModel } from "./recallViewModel";
 
 const VOCABULARY_TEMPLATE = "---\nveynrel-recall: vocabulary\nrecall-language: en\nrecall-translation-language: ru\nrecall-direction: forward\ntags:\n  - flashcards/languages/en/travel\n---\n\n## Vocabulary\nluggage::багаж\nboarding pass::посадочный талон";
 
 export interface RecallActions {
   scope?: (scope: RecallScope) => void;
+  vocabulary?: (scope: RecallScope) => void;
+  pause?: (id: string, value: string) => void;
+  draft?: { id: string; value: string };
   activity?:(id:string,active:boolean)=>void;
   refresh: () => void; start: () => void; reveal: (response?: string) => void; rate: (rating: RecallRating) => void;
   back: () => void; source: () => void; retry: () => void;
@@ -38,7 +41,7 @@ export function renderRecall(parent: HTMLElement, model: RecallViewModel, action
     // Preserve the failed card/answer in the surface while its storage is blocked. Ratings cannot run.
     if (!model.session?.card) return () => {};
   }
-  if (model.facets && actions.scope && model.mode !== "recovery") {
+  if (model.facets && actions.scope && model.mode !== "recovery" && !model.session) {
     const filters = section.createDiv({ cls: "veynrel-recall-filters" });
     const scope = model.scope ?? {};
     const select = (key: keyof RecallScope, label: string, options: [string, string][]) => {
@@ -47,11 +50,23 @@ export function renderRecall(parent: HTMLElement, model: RecallViewModel, action
       for (const [value, text] of options) input.createEl("option", { text, value });
       input.value = scope[key] ?? "*"; input.disabled = model.busy;
       input.addEventListener("change", () => actions.scope?.({ ...scope,
-        ...(key === "kind" ? { language: undefined, path: undefined } : {}), [key]: input.value === "*" ? undefined : input.value }));
+        ...(key === "kind" ? { language: undefined, path: undefined, direction: undefined } : {}), [key]: input.value === "*" ? undefined : input.value }));
     };
+    if (scope.kind !== "vocabulary" && model.facets.languages.length && !scope.path)
+      healthButton(filters, t("@recall.topics.vocabulary"), () => actions.scope?.({ ...scope, kind: "vocabulary" }), "recall-vocabulary", model.busy);
     select("kind", "@recall.topics.mode", [["*", t("@recall.topics.all")], ["study", t("@recall.topics.study")], ["vocabulary", t("@recall.topics.vocabulary")]]);
     select("tag", "@recall.topics.tag", [["*", t("@recall.topics.all")], ["", t("@recall.topics.untagged")], ...model.facets.tags.map(tag => [tag, `#${tag}`] as [string, string])]);
     if (scope.kind === "vocabulary") {
+      if (actions.vocabulary) {
+        const directions = section.createDiv({cls:"veynrel-recall-actions"});
+        for (const [direction, name] of [["forward", l("Слово → перевод", "Term → translation")],
+          ["reverse", l("Перевод → слово", "Translation → term")]] as const) {
+          healthButton(directions, l("Начать · ", "Start · ") + name, () =>
+            actions.vocabulary?.({ ...scope, direction }), "recall-" + direction, model.busy);
+        }
+        if (scope.direction) healthButton(directions,l("Оба направления", "Both directions"),
+          () => actions.scope?.({ ...scope, direction: undefined }), "recall-both", model.busy);
+      }
       select("language", "@recall.topics.language", [["*", t("@recall.topics.all")], ...model.facets.languages.map(value => [value, value] as [string, string])]);
       select("path", "@recall.topics.dictionary", [["*", t("@recall.topics.all")], ...model.facets.paths.map(value => [value, value] as [string, string])]);
       if (!model.session) {
@@ -60,23 +75,34 @@ export function renderRecall(parent: HTMLElement, model: RecallViewModel, action
         help.createEl("pre").createEl("code").textContent = VOCABULARY_TEMPLATE;
       }
     }
-    if (model.session) filters.createEl("p", { text: t("@recall.topics.change-session"), cls: "veynrel-health-muted" });
+    if (scope.path && scope.kind !== "vocabulary") {
+      healthButton(filters, scope.path + " ×", () => actions.scope?.({ ...scope, path: undefined }), "recall-clear-path", model.busy)
+        .setAttribute("aria-label", l("Снять фильтр заметки · ", "Clear note filter · ") + scope.path);
+    }
   }
   if (model.sourceIssue) section.createEl("p", { text: `${t("@recall.topics.invalid-source")} ${model.sourceIssue.path}${model.sourceIssue.line ? `:${model.sourceIssue.line}` : ""}`, cls: "veynrel-recall-source", attr: { role: "status" } });
   if (model.session?.card) {
     const session = model.session, card = model.session.card;
     const review = section.createEl("section", { cls: "veynrel-recall-review", attr: { "aria-label": t("@recall.review") } });
+    let response = actions.draft?.id === card.id ? actions.draft.value : "";
+    const head = review.createDiv({ cls: "veynrel-lesson-head" });
+    head.createEl("strong", { text: scopeCaption(model.scope) || session.topic || t("@ux.recall") });
+    if (actions.pause) healthButton(head, l("На паузу", "Pause session"), () => actions.pause?.(card.id, response), "recall-pause-home", model.busy || model.mode === "recovery");
+    if (session.planned) {
+      head.createEl("span", { text: (session.reviewed + 1) + " / " + session.planned });
+      review.createEl("progress", { attr: { max: String(session.planned), value: String(session.reviewed), "aria-label": session.count } });
+    }
     if (card.vocabulary) review.createEl("p", { text: card.vocabulary.direction === "forward"
       ? `${card.vocabulary.language} → ${card.vocabulary.translationLanguage}` : `${card.vocabulary.translationLanguage} → ${card.vocabulary.language}` });
     review.createEl("p", { text: session.count, cls: "veynrel-health-muted" });
     const question = review.createEl("section", { attr: { "aria-label": t("@recall.question") } });
-    question.createEl("h2", { text: card.question, attr: { tabindex: "-1", "data-recall-question": "true" } });
+    question.createEl("h2", { text: card.question, attr: { tabindex: "-1", dir: "auto", "data-recall-question": "true" } });
     healthButton(review, `${t("@recall.from")} ${card.path}`, actions.source, "recall-source").addClass("veynrel-quiet", "veynrel-recall-source");
     if (session.revealed && card.answer !== undefined) {
       const answer = review.createEl("section", { cls: "veynrel-recall-answer", attr: { "aria-label": t("@recall.answer") } });
       answer.createEl("h2", { text: t("@recall.answer"), attr: { tabindex: "-1", "data-recall-answer": "true" } });
       if (card.exercise?.response) answer.createEl("p", { text: l("Ваш ответ · ", "Your answer · ") + card.exercise.response });
-      answer.createEl("p", { text: card.answer });
+      answer.createEl("p", { text: card.answer, attr: { dir: "auto" } });
       if (card.exercise?.example) answer.createEl("p", { text: card.exercise.example });
       if (card.exercise?.matched !== undefined) answer.createEl("p", { text: card.exercise.matched ?
         l("Текст совпал. Оцените себя.", "Text matched. Grade yourself.") :
@@ -90,29 +116,39 @@ export function renderRecall(parent: HTMLElement, model: RecallViewModel, action
         button.createSpan({ text: preview.interval, cls: "veynrel-recall-interval" });
       }
     } else {
-      let response = "";
+
       if (card.exercise?.options) {
         const group = review.createEl("fieldset");
         group.createEl("legend", { text:l("Выберите ответ", "Choose an answer") });
         for (const option of card.exercise.options) {
           const label = group.createEl("label",{cls:"veynrel-recall-choice"});
           const radio = label.createEl("input",{type:"radio",attr:{name:"recall-"+card.id}});
+          radio.checked = response === option;
           radio.onchange = () => { response = option; };
           label.createSpan({text:option});
         }
       } else if (card.exercise) {
         const prompt = card.exercise.type === "practice" ? l("Объясните своими словами", "Explain in your own words") : l("Введите ответ", "Type your answer");
         const field = review.createEl("textarea",{placeholder:prompt,attr:{"aria-label":prompt,maxlength:"2000"}});
+        field.value = response;
+        field.dir = "auto";
         field.oninput = () => { response = field.value; };
       }
       healthButton(review, t("@recall.show-answer"), () => actions.reveal(response), "recall-reveal", model.busy || model.mode === "recovery", true);
     }
     healthButton(review, t("@recall.back"), actions.back, "recall-back").addClass("veynrel-quiet", "veynrel-recall-back");
     const keydown = (event: KeyboardEvent): void => {
-      if (event.defaultPrevented || event.isComposing || !session.revealed || model.busy || model.mode === "recovery" || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.repeat ||
+      if (event.defaultPrevented || event.isComposing || model.busy || model.mode === "recovery" || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.repeat ||
         !review.contains(review.ownerDocument.activeElement)) return;
       const target = event.target as HTMLElement | null;
       if (target?.closest("input, textarea, select, [contenteditable]:not([contenteditable='false']), [role='textbox']")) return;
+      if (!session.revealed) {
+        if (event.key === " " && target?.getAttribute("data-recall-question")) {
+          event.preventDefault();
+          review.querySelector<HTMLButtonElement>('[data-health-action="recall-reveal"]')?.click();
+        }
+        return;
+      }
       const rating = ({ "1": "again", "2": "hard", "3": "good", "4": "easy" } as Record<string, RecallRating>)[event.key];
       const button = rating ? review.querySelector<HTMLButtonElement>(`[data-health-action="recall-${rating}"]`) : null;
       if (button && !button.disabled) { event.preventDefault(); button.click(); }
@@ -123,6 +159,7 @@ export function renderRecall(parent: HTMLElement, model: RecallViewModel, action
     return () => {stop?.();review.removeEventListener("keydown", keydown);};
   }
   if (model.mode === "complete") {
+    section.addClass("veynrel-finished");
     section.createEl("h2", { text: model.completion });
     section.createEl("p", { text: model.session!.count });
     if (model.nextDue) section.createEl("p", { text: t("@recall.next-at", { date: model.nextDue }) });
@@ -169,9 +206,9 @@ function trackAnswer(review:HTMLElement,id:string,signal:(id:string,active:boole
   const pulse=()=>{if (!closed) signal(id,!paused && !doc.hidden && doc.hasFocus() && review.isShown() &&
     (doc.activeElement===doc.body || review.contains(doc.activeElement)));};
   const stop=()=>signal(id,false);
-  const control=healthButton(review,l("Пауза","Pause"),()=>{
+  const control=healthButton(review,l("Остановить таймер","Pause timer"),()=>{
     paused=!paused;
-    control.setText(paused?l("Продолжить","Resume"):l("Пауза","Pause"));
+    control.setText(paused?l("Запустить таймер","Resume timer"):l("Остановить таймер","Pause timer"));
     control.setAttribute("aria-pressed",String(paused));
     const reveal=review.querySelector<HTMLButtonElement>('[data-health-action="recall-reveal"]');
     if (reveal) reveal.disabled=paused;

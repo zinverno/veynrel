@@ -558,3 +558,100 @@ it("keeps the active Recall controls across identical workspace events and refre
   expect(f.content.action("recall-authoring-create")).not.toBe(button);
   await f.view.onClose();
 });
+
+describe("Home study shortcuts", () => {
+  async function home() {
+    const f = fixture();
+    f.vault.read.mockResolvedValue("## Flashcards\n#flashcards/maps North?::SECRET ANSWER\n#flashcards/sky East?::SUN");
+    await f.view.onOpen();
+    await f.product.initialize();
+    await f.product.refreshCards();
+    go(f.content, "home");
+    return f;
+  }
+
+  it("uses three actions to commit exactly one grade and a fourth to restore the same question", async () => {
+    const f = await home();
+    const before = f.service().listCards();
+    const start = f.action("overview-study");
+    start.click(); start.click();
+    await vi.waitFor(() => expect(f.content.action("recall-reveal")).toBeDefined());
+    const id = f.product.getSnapshot().session!.card!.id;
+    expect(f.product.getSnapshot().session?.planned).toBe(2);
+    expect(f.content.texts()).not.toContain("SECRET ANSWER");
+    expect(f.content.action("recall-good")).toBeUndefined();
+    const prompt = f.content.ownerDocument.activeElement!;
+    prompt.key(" ", {repeat:true}); prompt.key(" ", {isComposing:true});
+    expect(f.product.getSnapshot().session?.revealed).toBe(false);
+    prompt.key(" ");
+    f.time(200);
+    const good = f.action("recall-good");
+    good.click(); good.click();
+    await vi.waitFor(() => expect(f.product.getSnapshot().session?.reviewed).toBe(1));
+    expect(f.service().listCards().filter(c => c.schedule.reviewCount)).toHaveLength(1);
+    expect(f.product.getSnapshot().session?.card?.id).not.toBe(id);
+    f.action("recall-undo").click();
+    await vi.waitFor(() => expect(f.product.getSnapshot().session?.reviewed).toBe(0));
+    expect(f.product.getSnapshot().session?.card?.id).toBe(id);
+    expect(f.service().listCards()).toEqual(before);
+    expect(f.product.getSnapshot().undoId).toBeUndefined();
+    await f.view.onClose();
+  });
+
+  it("preserves the selected topic, paused card and focus, including Undo at completion", async () => {
+    const f = await home();
+    f.action("overview-topic-0").click();
+    await vi.waitFor(() => expect(f.content.action("recall-reveal")).toBeDefined());
+    const first = f.product.getSnapshot();
+    expect(first.scope?.tag).toBe("flashcards/maps");
+    expect(first.session?.planned).toBe(1);
+    f.action("recall-pause-home").click();
+    expect(f.content.texts()).not.toContain("SECRET ANSWER");
+    expect(f.content.action("overview-topic-1")).toBeUndefined();
+    f.action("overview-study").click();
+    expect(f.product.getSnapshot().session?.card).toEqual(first.session?.card);
+    expect(f.content.ownerDocument.activeElement!.attrs["data-recall-question"]).toBe("true");
+    f.action("recall-reveal").click(); f.action("recall-good").click();
+    await vi.waitFor(() => expect(f.product.getSnapshot().session?.complete).toBe(true));
+    f.action("recall-undo").click();
+    await vi.waitFor(() => expect(f.product.getSnapshot().session?.card).toEqual(first.session?.card));
+    expect(f.product.getSnapshot().summary?.due).toBe(1);
+    expect(f.product.getSnapshot().globalSummary?.due).toBe(2);
+    await f.view.onClose();
+  });
+
+  it("keeps direction filters read-only and protects a suspended card from quick start", async () => {
+    const f = await home();
+    const card = f.service().listCards()[0];
+    const { memory, revision } = f.product.history();
+    await f.product.configureStudy({ ...memory, suspended: [card.id] }, revision);
+    expect(f.product.getSnapshot().summary?.due).toBe(2);
+    expect(f.product.studyPlan()?.available).toBe(1);
+    f.product.setScope({kind:"vocabulary", direction:"reverse"});
+    expect(f.product.studyPlan()?.available).toBe(0);
+    expect(f.product.getSnapshot().summary?.due).toBe(0);
+    await f.product.startSession(1);
+    expect(f.product.getSnapshot().session).toBeUndefined();
+    expect(f.product.getSnapshot().globalSummary?.due).toBe(2);
+    await f.view.onClose();
+  });
+
+  it("discards stale starts and caps a temporary session without changing policy or deadlines", async () => {
+    const f = await home();
+    const start = f.action("overview-study"), before = f.product.getSnapshot();
+    const plan = f.product.studyPlan();
+    expect(plan?.available).toBe(2);
+    expect(f.product.studyPlan()).toBe(plan);
+    f.product.setScope({tag:"flashcards/sky"});
+    start.click();
+    expect(f.product.getSnapshot().session).toBeUndefined();
+    expect(f.product.studyPlan()?.available).toBe(1);
+    f.product.setScope({});
+    await f.product.startSession(1);
+    const now = f.product.getSnapshot();
+    expect(now.session?.planned).toBe(1);
+    expect(now.policy).toEqual(before.policy);
+    expect(now.summary).toEqual(before.summary);
+    await f.view.onClose();
+  });
+});

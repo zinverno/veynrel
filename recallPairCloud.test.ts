@@ -129,3 +129,16 @@ test.each([-1,null,0.5,"1",1,3500])("cache mismatch stays pending without a seco
   if(cached!==1)await expect(new PairBilling(ledger).reconcile(s,signal)).rejects.toThrow();
   expect(call).toHaveBeenCalledTimes(1);
 });
+
+test("distinguishes a proven rate refusal from a lost receipt and keeps the ledger locked", async () => {
+  const {prepare,ledger}=fixture();
+  meta.route.pricing.completion=.001;
+  await expect(prepare().send(signal,45,verify)).rejects.toThrow("pair-rate-limit");
+  expect(call).not.toHaveBeenCalled();
+  expect(await ledger.pending()).toBeUndefined();
+  meta=metadata();
+  call.mockImplementation(async(_url,_body,_headers,_signal,onDispatch)=>{onDispatch!();throw Error();});
+  await expect(prepare().send(signal,45,verify)).rejects.toThrow("pair-unknown");
+  expect((await ledger.pending())?.status).toBe("unknown");
+  expect(call).toHaveBeenCalledTimes(1);
+});

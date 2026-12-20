@@ -116,6 +116,7 @@ import { SemanticNeighborhoodController } from "./semantic/product/semanticNeigh
 import { SemanticHealthAnalysisAdapter } from "./semantic/health/semanticHealthAnalysisAdapter";
 import { captureEditorSource } from "./floating/editorSource";
 import { InboxCoordinator } from "./inbox/coordinator";
+import { OrganizationModal } from "./organizationApply/view";
 import { inboxInput } from "./organizationApply/plan";
 import { OrganizationApply } from "./organizationApply/service";
 import { InboxView } from "./inbox/view";
@@ -227,6 +228,21 @@ export default class AIHubPlugin extends Plugin {
         const files=[vault.on("rename",changed),vault.on("modify",changed),vault.on("delete",changed)];
         const editor=workspace.on("editor-change",(_e,info)=>{if(info.file)changed(info.file);});
         return {source,release:()=>{workspace.offref(editor);for(const ref of files)vault.offref(ref);}};
+      },
+      preparedMove: () => {
+        // Only proposals already verified in the open workspace. Home never starts Inbox.
+        const inbox = this.incoming, service = this.safeApply?.organization;
+        if (!inbox || inbox.state !== "ready" || !service) return;
+        for (const [path, record] of inbox.store.records) {
+          if (!record.destination || record.destination === path || inbox.status(path) !== "ready") continue;
+          const input = inboxInput(inbox, path);
+          const current = () => this.incoming === inbox && this.safeApply?.organization === service;
+          return { path, destination: record.destination, open: refresh => {
+            if (current()) new OrganizationModal(this.app, service, [input], undefined, current, () => {
+              if (current()) void inbox.refresh().then(refresh, refresh);
+            }).open();
+          } };
+        }
       },
       mountInbox:(parent,rules)=>new InboxView(parent,this.getInbox(),rules,this.safeApply?.organization),
       mountClassify:(parent,rules,back)=>new MaterialView(parent,changed=>this.materialSession(changed),rules,back,this.safeApply?.organization),
@@ -367,7 +383,7 @@ export default class AIHubPlugin extends Plugin {
       });
       this.register(() => connect.dispose());
       this.semanticIntelligence = new SemanticIntelligenceController(this.getSemanticSettingsPort(), this.semanticController);
-      registerHealth(this, this.getToolsPort(),
+      const reviewNote = registerHealth(this, this.getToolsPort(),
         new HealthPreferencesController(() => this.settings.health, (health) => this.saveSettings(health)),
         this.semanticIntelligence,
         new SemanticHealthAnalysisAdapter(this.semanticController), deep,
@@ -476,9 +492,19 @@ export default class AIHubPlugin extends Plugin {
         },
       });
 
+      const addReview = (menu: Menu, file: TFile | null) => {
+        if (!file || !reviewNote(true, file)) return;
+        const path = file.path;
+        menu.addItem(item => item.setTitle(tr("@recall.reviewNote")).setIcon("gallery-vertical-end")
+          .onClick(() => { if (file.path === path) reviewNote(false, file); }));
+      };
+      this.registerEvent(this.app.workspace.on("file-menu", (menu, file) => {
+        if (file instanceof TFile) addReview(menu, file);
+      }));
       if (this.settings.showContextMenu) {
         this.registerEvent(
           this.app.workspace.on("editor-menu", (menu, editor, info) => {
+            addReview(menu, info.file);
             this.addContextMenuItems(menu, editor, info.file);
           }),
         );
@@ -490,6 +516,7 @@ export default class AIHubPlugin extends Plugin {
         if (!floatingAlive) return;
         this.floating = new FloatingActions(this.app, {
           preferences: () => floatingPreferences(this.settings.floatingActions),
+          review: file => { reviewNote(false, file); },
           save: value => this.setFloatingPreferences(value),
           launch: (action, source, origin) => {
             if (!source.current()) return;

@@ -106,6 +106,9 @@ export class VeynrelHealthView extends ItemView {
   private knowledgeConfirmation?: DeepKnowledgeConsent;
   private cleanupRecall?: () => void;
   private recallFocusKey?: string;
+  private restoreSearch = false;
+  private searchReturn?: () => void;
+  private pausedAnswer?: { id: string; value: string };
   private authoringContext?: { sourcePath?: string; selectionLength?: number };
   private dueWakeup?: number;
   private dueWindow?: Window;
@@ -176,6 +179,18 @@ export class VeynrelHealthView extends ItemView {
     this.status = this.contentEl.createDiv({ cls: "veynrel-health-status", attr: { role: "status", "aria-live": "polite", "aria-atomic": "true" } });
     this.status.setText(t("@health.loading"));
     this.body = this.contentEl.createDiv({ cls: "veynrel-workspace" });
+    const ws = this.app.workspace;
+    if (ws.on) {
+      const ref = ws.on("active-leaf-change", leaf => {
+        if (leaf !== this.leaf || !this.restoreSearch) return;
+        this.restoreSearch = false;
+        this.contentEl.ownerDocument.defaultView?.requestAnimationFrame(() => {
+          if (ws.activeLeaf === leaf && this.route.page === "home")
+            this.body?.querySelector<HTMLElement>('[data-health-action="overview-query"]')?.focus({ preventScroll: true });
+        });
+      });
+      this.searchReturn = () => ws.offref(ref);
+    }
     this.areaIndex = new VaultScopeIndex(this.app.vault, () => {
       this.scopeRevision++; this.scopeAcknowledged = false; this.pendingTool = undefined; this.knowledgeConfirmation = undefined;
       if (this.route.page === "recall") this.leaveRecall();
@@ -254,6 +269,7 @@ export class VeynrelHealthView extends ItemView {
     this.portrait?.dispose(); this.portrait = undefined;
     this.scenario?.dispose(); this.scenario = undefined; this.scenarioEntry = undefined; this.semanticReturn = undefined;
     this.workbench?.dispose(); this.workbench = undefined; this.shellMain = undefined;
+    this.searchReturn?.(); this.searchReturn = undefined; this.restoreSearch = false;
     this.searchQuery.value = ""; this.toolSelection = {};
     this.areaIndex?.dispose(); this.areaIndex = undefined;
     this.sceneObserver?.disconnect(); this.sceneObserver = undefined;
@@ -397,10 +413,55 @@ export class VeynrelHealthView extends ItemView {
       const page = this.route.page;
       this.openSemanticEntry(page === "topology" ? "map" : page === "semantic-map" ? "focus" : page === "semantic-neighborhood" ? "neighborhood" : "opportunities"); return;
     } else if (normal && this.route.page === "home") {
+      const port = this.recall, snapshot = port?.getSnapshot(), plan = port?.studyPlan?.();
+      const current = () => this.route === scanRoute && this.scopeRevision === scanScope && this.body?.contains(surface)
+        && !this.controller.getState().busy;
+      const move = !scoped && this.tools.preparedMove?.();
       renderOverview(surface, state, this.controller.listFindings(), semanticSnapshot, {
-        navigate: route => this.navigate(route), search: query => this.semantic?.openSearch(query),
+        snapshot, plan, area: scopeName(scope), scoped,
+        move: move ? { ...move, open: () => {
+          if (current()) move.open(() => { if (this.route === scanRoute) this.render(); });
+        } } : undefined,
+        manual: this.authoring?.addManual && this.authoring.manualTarget?.() ? () => {
+          if (!current() || port?.getSnapshot().session) return;
+          this.navigate({ page: "recall" });
+          const form = this.body?.querySelector<HTMLDetailsElement>("[data-manual-entry]");
+          if (form) { form.open = true; form.querySelector("textarea")?.focus(); }
+        } : undefined,
+        resume: () => {
+          if (current() && port?.getSnapshot().session?.card) void this.resumeReview(port);
+        },
+        study: (limit, tag) => {
+          if (!port || !current() || scoped || !plan || port.studyPlan?.() !== plan) return;
+          if (tag !== undefined && !plan.topics.some(topic => topic.tag === tag)) return;
+          this.navigate({ page: "recall" });
+          if (VeynrelHealthView.recallViews.get(port) !== this || scope.selection.kind !== "all") return;
+          if (tag !== undefined) port.setScope?.({ ...snapshot?.scope, tag });
+          if (tag !== undefined && port.getSnapshot().scope?.tag !== tag) return;
+          this.authoring?.cancelConfirmation();
+          void port.startSession(limit);
+        },
+        find: () => { if (current() && !scoped && port?.studyPlan?.() && !port.getSnapshot().summary?.active) void port.refreshCards(); },
+        undo: id => {
+          if (!current() || scoped || !port || port.getSnapshot().undoId !== id) return;
+          this.navigate({ page: "recall" });
+          void port.undoRating?.(id);
+        },
+        history: () => this.tools.openOperationHistory(),
+        repair: !scoped && this.tools.openLocalNoteRepair ? path => { if (current()) this.tools.openLocalNoteRepair!(path); } : undefined,
+        compare: () => this.compareCards(),
+        related: () => this.openSemanticEntry("neighborhood", this.app.workspace.getActiveFile?.()?.path),
+        navigate: route => this.navigate(route), search: query => {
+          if (!current()) return;
+          this.restoreSearch = true;
+          this.semantic?.openSearch(query);
+        },
         setup: () => this.settingsAction("semantic"),
       }, this.searchQuery, scope.snapshot, scope.available?undefined:()=>{scope.activate();this.render();});
+      // A synchronous navigation through Home must not arm a redundant timer.
+      if (plan && plan.until < Infinity) queueMicrotask(() => {
+        if (this.body?.contains(surface) && this.route === scanRoute) this.wakeAt(plan.until);
+      });
     } else if (normal && this.route.page === "semantic-scenario" && this.workbenchHost) {
       const entry = this.route.entry;
       if (!this.scenario || this.scenarioEntry !== entry || this.scenarioRevision !== this.scopeRevision) {
@@ -503,7 +564,7 @@ export class VeynrelHealthView extends ItemView {
           case "connect": return !!this.connect;
           default: return !!tool.page;
         }
-      });
+      }, this.recall && !scoped ? () => this.compareCards() : undefined);
     } else if (normal && this.route.page === "settings") {
       if (this.semanticReturn) healthButton(surface, "← " + t("@routes.return"), () => { const target = this.semanticReturn; this.semanticReturn = undefined; if (target) this.navigate(target); }, "semantic-setup-return");
       const route = this.route;
@@ -526,9 +587,22 @@ export class VeynrelHealthView extends ItemView {
       const port = this.recall;
       this.cleanupRecall = renderRecall(surface, recall, {
         activity: (id,active) => port.answerActivity?.(id,active),
+        draft: this.pausedAnswer,
+        pause: (id, value) => {
+          const s = port.getSnapshot();
+          if (s.session?.card?.id !== id || recallViewModel(s).busy || !this.body?.contains(surface)) return;
+          this.pausedAnswer = { id, value };
+          this.navigate({ page: "home" }, false, true);
+        },
         scope: scope => port.setScope?.(scope),
+        vocabulary: port.setScope && (scope => {
+          if (!this.body?.contains(surface) || port.getSnapshot().session) return;
+          port.setScope?.(scope);
+          const plan = port.studyPlan?.();
+          if (plan?.available && port.getSnapshot().scope?.direction === scope.direction) void port.startSession(plan.available);
+        }),
         refresh: () => { void port.refreshCards(); }, start: () => { this.authoring?.cancelConfirmation(); void port.startSession(); }, reveal: response => port.revealAnswer(response),
-        rate: (rating) => { void port.rate(rating); }, back: () => port.endSession(), source: () => { void port.openSourceNote(); },
+        rate: (rating) => { this.pausedAnswer = undefined; void port.rate(rating); }, back: () => { this.pausedAnswer = undefined; port.endSession(); }, source: () => { void port.openSourceNote(); },
         retry: () => { void port.retryLoad(); }, recover: () => port.requestRecovery(), cancelRecovery: () => port.cancelRecovery(),
         confirmRecovery: () => { void port.recoverStorage(); },
       });
@@ -786,9 +860,26 @@ export class VeynrelHealthView extends ItemView {
     this.dueWakeup = this.dueWindow.setTimeout(() => this.render(), Math.max(0, Math.min(dueAt - Date.now(), 2_147_483_647)));
   }
 
+  private async resumeReview(recall: RecallProductPort) {
+    const view = VeynrelHealthView.recallViews.get(recall) ?? this;
+    if (view.route.page !== "recall") view.navigate({ page: "recall" });
+    if (view !== this) await this.app.workspace.revealLeaf(view.leaf);
+  }
+
+  private compareCards() {
+    this.navigate({ page: "recall" });
+    const panel = this.body?.querySelector<HTMLDetailsElement>('[data-recall-panel="library"]');
+    if (panel) {
+      panel.dataset.compare = "true";
+      panel.open = true;
+      panel.querySelector("summary")?.focus();
+    }
+  }
+
   async reviewNote(path: string): Promise<void> {
     const recall = this.recall;
-    if (!recall?.setScope || recall.getSnapshot().session) return;
+    if (!recall?.setScope) return;
+    if (recall.getSnapshot().session) return this.resumeReview(recall);
     if (this.route.page !== "recall") this.navigate({ page: "recall" });
     const route = this.route;
     const current = () => this.route === route && route.page === "recall" &&
@@ -805,7 +896,8 @@ export class VeynrelHealthView extends ItemView {
     if (!available() || await recall.refreshNote(path) !== "updated" || !available()) return;
     recall.setScope({ path });
     const state = recall.getSnapshot();
-    if (state.scope?.path === path && state.summary?.due) await recall.startSession();
+    const plan = recall.studyPlan?.();
+    if (state.scope?.path === path && state.summary?.due && (!plan || plan.available)) await recall.startSession(plan?.available);
   }
 
   /** Transient product navigation only; never persisted and never starts analysis. */
@@ -827,7 +919,7 @@ export class VeynrelHealthView extends ItemView {
     if (!this.areaIndex) return;
     this.navigate({ page: "semantic-scenario", entry: { intent, sourcePath, scope: this.semanticScope(), returnTo: "semantic" } });
   }
-  private navigate(route: VeynrelHealthRoute, acknowledgeScope = false): void {
+  private navigate(route: VeynrelHealthRoute, acknowledgeScope = false, pause = false): void {
     if(!["home","health","findings","tools","material-inbox","classify","instructions","vault-rules"].includes(route.page)){this.startInstructions=false;this.areaIndex?.activate();}
     if (!this.body || Boolean(healthHomeViewModel(this.controller.getState()).recovery)) return;
     if (["home", "findings"].includes(this.route.page) && !this.body.querySelector('[data-health-action="scope-continue"]')) {
@@ -838,13 +930,15 @@ export class VeynrelHealthView extends ItemView {
         paths: this.expandedPaths, snooze: this.expandedSnooze });
     }
     if (this.route.page === "findings") this.lastFindingsRoute = { ...this.route };
+    this.restoreSearch = false;
     this.restoreRouteContext = JSON.stringify(route);
     const context = this.routeContexts.get(this.restoreRouteContext);
     if (this.route.page === "semantic-scenario") this.scenario?.suspend();
     if (this.route.page === "discover" && route.page !== "discover") this.workbench?.suspend();
-    if (this.route.page === "recall") this.leaveRecall();
+    if (this.route.page === "recall") this.leaveRecall(pause);
     if (route.page === "recall" && this.recall) {
-      VeynrelHealthView.recallViews.get(this.recall)?.navigate({ page: "health" });
+      const owner = VeynrelHealthView.recallViews.get(this.recall);
+      if (owner && owner !== this) owner.navigate({ page: "health" });
       VeynrelHealthView.recallViews.set(this.recall, this);
     }
     this.semanticSetup = undefined;
@@ -908,11 +1002,13 @@ export class VeynrelHealthView extends ItemView {
     else if (this.deep && !this.deep.getSnapshot().busy && !this.controller.getState().busy) this.openDeepSetup();
   }
 
-  private leaveRecall(): void {
+  private leaveRecall(pause = false): void {
     this.authoring?.cancelConfirmation();
     this.cleanupRecall?.(); this.cleanupRecall = undefined; this.recallFocusKey = undefined;
     if (this.dueWakeup !== undefined) this.dueWindow?.clearTimeout(this.dueWakeup);
     this.dueWakeup = undefined;
+    if (pause) return;
+    this.pausedAnswer = undefined;
     if (this.recall && VeynrelHealthView.recallViews.get(this.recall) === this) {
       VeynrelHealthView.recallViews.delete(this.recall);
       this.recall.endSession();

@@ -1,6 +1,13 @@
 import { localLabel, currentLanguage, dateLocale, t } from "../../i18n";
 import type { RecallProductSnapshot } from "../../recall/product/types";
 
+export function scopeCaption(scope: RecallProductSnapshot["scope"]) {
+  return [scope?.kind && t(scope.kind === "vocabulary" ? "@recall.topics.vocabulary" : "@recall.topics.study"),
+    scope?.tag === "" ? t("@recall.topics.untagged") : scope?.tag, scope?.language,
+    scope?.direction === "forward" ? localLabel("Слово → перевод", "Term → translation") :
+      scope?.direction === "reverse" ? localLabel("Перевод → слово", "Translation → term") : undefined, scope?.path].filter(Boolean).join(" · ");
+}
+
 /** Display only. Never feeds localized values back into scheduler math. */
 export function formatRecallInterval(intervalMs: number): string {
   if (!Number.isFinite(intervalMs) || intervalMs <= 0) throw new Error("Invalid Recall interval.");

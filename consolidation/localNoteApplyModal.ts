@@ -36,7 +36,7 @@ export class LocalNoteApplyModal extends Modal {
         d.createEl("pre", { text, cls: "ai-pair-source", attr: { tabindex: "0", "data-local-note-text": key } });
       }
       renderPlanDiff(this.contentEl, before, after); this.contentEl.createEl("p", { text: t("@localNote.limits") });
-      button(this.contentEl, t(undo ? "@safeApply.undoConfirm" : "@safeApply.confirm"), "confirm", () => { if (!this.busy) this.pending = this.commit(); });
+      button(this.contentEl, !undo && p.choice.kind === "repair_wikilink" ? orgText("Replace link", "Заменить ссылку") : t(undo ? "@safeApply.undoConfirm" : "@safeApply.confirm"), "confirm", () => { if (!this.busy) this.pending = this.commit(); });
       button(this.contentEl, t("@safeApply.cancel"), "cancel", () => this.close()); focusStatus(this.contentEl);
     } catch (e) { this.error(e); }
   }

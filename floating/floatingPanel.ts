@@ -11,6 +11,7 @@ export function floatingPreferences(value?: Partial<FloatingPreferences>): Float
 export type FloatingAction = "style" | "recall" | "tag" | "atomize" | "search";
 interface Host {
   preferences(): FloatingPreferences;
+  review?(file: EditorSource["file"]): void;
   save(value: FloatingPreferences): Promise<void>;
   launch(action: FloatingAction, source: EditorSource, origin: HTMLElement): Modal | undefined;
 }
@@ -26,6 +27,7 @@ class DocumentPanel {
   readonly element: HTMLElement;
   private readonly grip: HTMLButtonElement;
   private readonly toggle: HTMLButtonElement;
+  private readonly study: HTMLButtonElement;
   private readonly body: HTMLElement;
   private readonly context: HTMLElement;
   private readonly hint: HTMLElement;
@@ -48,6 +50,13 @@ class DocumentPanel {
     this.position = { ...host.preferences() };
     this.element = document.body.createDiv({ cls: "veynrel-floating" });
     this.grip = this.button(this.element, "grip-vertical", "@floating.move", "grip", () => {});
+    this.study = this.button(this.element, "gallery-vertical-end", "@recall.reviewNote", "study", () => {
+      const source = captureEditorSource(this.app, this.leaf, document, () => this.alive && host.preferences().enabled);
+      if (!source || !currentFloatingTarget(source, this.leaf) || document.querySelector(".modal-container")) return;
+      this.expand(false);
+      host.review?.(source.file);
+    });
+    this.study.title = t("@recall.reviewNote");
     this.toggle = this.button(this.element, "layout-grid", "@floating.expand", "toggle", () => this.expand(!this.expanded));
     this.toggle.setAttribute("aria-controls", this.id);
     this.body = this.element.createDiv({ cls: "veynrel-floating-body", attr: { id: this.id, role: "group", "aria-labelledby": this.id + "-hint" } });
@@ -157,6 +166,7 @@ class DocumentPanel {
       this.source = undefined;
       this.leaf = leaf;
     }
+    this.study.hidden = !this.host.review || leaf?.view.getViewType() !== "markdown";
     const container = leaf?.view.containerEl;
     if (container !== this.observed) {
       if (this.observed) this.resize.unobserve(this.observed);

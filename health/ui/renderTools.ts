@@ -1,5 +1,5 @@
 import { FuzzySuggestModal, setIcon, type App, type FuzzyMatch } from "obsidian";
-import { t } from "../../i18n";
+import { localLabel, t } from "../../i18n";
 import type { VeynrelToolAction } from "../toolsPort";
 import { healthButton } from "./renderHealthHome";
 import type { CatalogItem, CatalogPage, toolsViewModel } from "./toolsViewModel";
@@ -10,7 +10,7 @@ let ringSequence = 0;
 
 export function renderTools(parent: HTMLElement, model: ReturnType<typeof toolsViewModel>,
   launch: (action: VeynrelToolAction) => void, navigate: (page: CatalogPage) => void, state: ToolsState,
-  app: App, available: (tool: CatalogItem) => boolean): void {
+  app: App, available: (tool: CatalogItem) => boolean, compare?: () => void): void {
   const home = parent.createEl("section", { cls: "veynrel-tools" });
   const items = model.groups.flatMap(group => group.tools.map(tool => ({ ...tool, category: group.title })));
   type Item = typeof items[number];
@@ -156,6 +156,7 @@ export function renderTools(parent: HTMLElement, model: ReturnType<typeof toolsV
     help.hidden = !help.hidden; keyboard.setAttribute("aria-expanded", String(!help.hidden));
   }, "tool-keyboard");
   keyboard.setAttribute("aria-expanded", "false");
+  const quickCompare = compare && healthButton(field, localLabel("Сверка карточек", "Compare cards"), compare, "compare");
   const filter = (): void => {
     state.query = search.value;
     const query = search.value.trim().toLocaleLowerCase();
@@ -166,6 +167,7 @@ export function renderTools(parent: HTMLElement, model: ReturnType<typeof toolsV
     for (const { row, tool } of rows) {
       row.hidden = ![tool.title, tool.label, tool.summary, tool.description].some(text => text.toLocaleLowerCase().includes(query));
     }
+    if (quickCompare) quickCompare.hidden = !query || !rows.some(entry => !entry.row.hidden && entry.tool.page === "recall");
     empty.hidden = rows.some(entry => !entry.row.hidden);
     selectTool(rows.find(entry => !entry.row.hidden && entry.tool.key === state.selected)?.tool);
   };

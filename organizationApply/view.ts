@@ -111,7 +111,7 @@ const operation = (t: Review) =>
   t.plan.action === "create"
     ? l("Создать заметку", "Create note")
     : t.plan.action === "move"
-      ? l("Только переместить", "Move only")
+      ? l("Переместить", "Move")
       : t.plan.source.path === t.plan.destination
         ? l("Оформить", "Format in place")
         : l("Переместить и оформить", "Move and format");
@@ -409,7 +409,8 @@ export class OrganizationModal extends Modal {
     button(
       foot,
       "review",
-      l("К подтверждению", "Review confirmation"),
+      this.inverse ? l("Проверить отмену", "Review undo") :
+        selected.length === 1 && selected[0].review ? operation(selected[0].review) + "…" : l("К подтверждению", "Review confirmation"),
       () => this.confirm(selected),
       true,
     ).disabled = !valid;
@@ -470,22 +471,25 @@ export class OrganizationModal extends Modal {
       ),
     });
     const foot = root.createDiv({ cls: "oa-footer" });
-    button(foot, "back", l("К плану", "Back to plan"), () => this.draw());
+    const back = button(foot, "back", l("К плану", "Back to plan"), () => this.draw());
+    const single = items.length === 1 ? items[0].review : undefined;
     button(
       foot,
       "apply",
-      (this.inverse ? l("Отменить", "Undo") : l("Применить", "Apply")) +
-        " · " +
-        items.length,
+      !this.inverse && single
+        ? operation(single) + (single.plan.dependencies?.length ? l(" и обновить ссылки", " and update links") : "")
+        : (this.inverse ? l("Отменить", "Undo") : l("Применить", "Apply")) + " · " + items.length,
       () => void this.execute(items),
       true,
-    ).focus();
+    );
+    back.focus();
   }
   private async execute(items: Item[]) {
     if (this.running || !this.current()) return;
     this.running = true;
     this.stop = false;
     this.completed = 0;
+    let receipt: string | undefined;
     const root = this.contentEl;
     root.empty();
     this.titleEl.setText(l("Выполнение", "Applying changes"));
@@ -531,7 +535,8 @@ export class OrganizationModal extends Modal {
         await this.service.apply(
           items.map((i) => i.review!),
           () => this.stop,
-          (n) => {
+          (n, id) => {
+            receipt = id;
             this.completed = n;
             showProgress(n);
           },
@@ -588,6 +593,29 @@ export class OrganizationModal extends Modal {
     }
     if (!this.inverse && this.completed === 1 && items.length === 1) {
       const p = items[0].review!.plan;
+      if (receipt && !this.failure && p.action === "move") {
+        const id = receipt;
+        const inverse = root.createDiv();
+        void this.service.undoReview(id, this.current).then(ticket => {
+          if (!this.current() || !inverse.isConnected) { this.service.discard(ticket); return; }
+          const plan = ticket.plan;
+          inverse.createEl("h3", { text: l("Предпросмотр отмены", "Undo preview") });
+          inverse.createEl("p", { cls: "oa-path", text: plan.destination + " → " + plan.source.path });
+          for (const link of plan.dependencies ?? []) {
+            if (!ticket.restore?.includes(link.path)) continue;
+            inverse.createEl("h4", { cls: "oa-path", text: link.path });
+            renderPlanDiff(inverse, link.after, link.before);
+          }
+          items[0].review = ticket;
+          button(inverse, "undo", l("Вернуть файл и ссылки", "Restore file and links"), () => {
+            if (!inverse.isConnected || this.running) return;
+            this.inverse = id;
+            void this.execute(items);
+          });
+        }).catch(e => {
+          if (this.current()) inverse.createEl("p", { text: message(e), attr: { role: "status" } });
+        });
+      }
       const label = root.createEl("label"),
         ck = label.createEl("input", {
           attr: { type: "checkbox", "data-org-apply": "opt-in" },

@@ -11,7 +11,7 @@ export function toolsViewModel() {
     title: t(`@tools.${id}`), summary: t(`@polish.tool.${id}`), description: t(`@tools.${id}.description`), effect: t(`@polish.effect.${effect}`) });
   const page = (id: CatalogPage, icon: string, effect: string, label: string): CatalogItem => ({ label, key: `tools-${id}`, page: id, icon, material: t(`@followup.material.${id}`),
     model: id === "process" ? t("@followup.model.batch") : id === "recall" ? t("@followup.model.recall") : undefined,
-    title: t(`@polish.catalog.${id}`), summary: t(`@polish.catalog.${id}.summary`), description: t(`@polish.catalog.${id}.details`), effect: t(`@polish.effect.${effect}`) });
+    title: t(`@polish.catalog.${id}`), summary: t(`@polish.catalog.${id}.summary`) + (id === "recall" ? localLabel(" · Сверка карточек", " · Compare cards") : ""), description: t(`@polish.catalog.${id}.details`), effect: t(`@polish.effect.${effect}`) });
   return {
     title: t("@workspace.tools"), description: t("@polish.catalog.description"),
     groups: [

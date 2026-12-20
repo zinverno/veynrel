@@ -5,7 +5,7 @@ import {
   Notice,
   TFile,
 } from "obsidian";
-import { t as tr } from "../i18n";
+import { localLabel, t as tr } from "../i18n";
 import { SemanticNotReadyError } from "./errors";
 import type { ManualRerankSession, RefinedDocumentResult, RefinedSearchUpdate } from "../rerank/types";
 import type {
@@ -89,7 +89,7 @@ export class SemanticSearchModal extends Modal {
     this.refinementEl = this.contentEl.createDiv({ cls: "ai-semantic-refinement" });
 
     this.inputEl.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") {
+      if (event.key === "Enter" && !event.repeat && !event.isComposing) {
         event.preventDefault();
         void this.runSearch();
       }
@@ -211,6 +211,18 @@ export class SemanticSearchModal extends Modal {
     this.renderResults(update.results);
     if (!this.refining) this.renderRefinement();
     if (update.stage === "skipped" && update.reason === "disabled") {
+      if (this.initialQuery && update.results.length && update.results.every(r => r.score === 0)) {
+        // Preserve the full retrieval set, but do not present a zero vector similarity as a match.
+        this.setStatus(localLabel("Нет совпадений с ненулевой близостью · весь индекс", "No nonzero similarity matches · full index"), "empty");
+        const list = this.resultsEl;
+        if (list) {
+          const rows = Array.from(list.children);
+          const more = list.createEl("details");
+          more.createEl("summary", { text: localLabel("Показать нулевые результаты", "Show zero-score results") });
+          for (const row of rows) more.appendChild(row);
+        }
+        return;
+      }
       this.setStatus(update.results.length ? tr("Найдено заметок: {n}", { n: update.results.length }) :
         tr("Подходящие заметки не найдены."), update.results.length ? "ready" : "empty");
       return;
@@ -373,7 +385,7 @@ export class SemanticSearchModal extends Modal {
       };
       card.addEventListener("click", open);
       card.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
+        if (!event.isComposing && !event.repeat && (event.key === "Enter" || event.key === " ")) {
           event.preventDefault();
           open();
         }
@@ -388,7 +400,8 @@ export class SemanticSearchModal extends Modal {
       return;
     }
     try {
-      const leaf = this.app.workspace.getLeaf(false);
+      // Keep the initiating view, its query, filters and scroll position in their own tab.
+      const leaf = this.app.workspace.getLeaf(this.initialQuery ? "tab" : false);
       await leaf.openFile(file);
       const bestMatch = result.rerankMatch ?? result.matches[0];
       if (bestMatch && leaf.view instanceof MarkdownView) {

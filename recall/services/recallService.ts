@@ -181,6 +181,47 @@ export class RecallService {
     await this.store.undo(last.id, this.clock(), { beforeCommit, signal });
   }
 
+  private plan?: { revision: number; scope: string; at: number; until: number; available: number;
+    topics: readonly { tag: string; available: number }[] };
+
+  /** Count independent starts from the active cache. Topics can overlap and never form a second queue. */
+  studyPlan(at: number, scope: RecallScope) {
+    this.validateQueryTime(at);
+    const revision = this.store.getRevision(), key = JSON.stringify(scope), previous = this.plan;
+    if (previous && previous.revision === revision && previous.scope === key && at >= previous.at && at < previous.until) return previous;
+    const quota = this.store.availability(at);
+    const total = { fresh: 0, reviews: 0 };
+    const topics = new Map<string, typeof total>();
+    let until = (Math.floor(at / 86400000) + 1) * 86400000;
+    for (const card of this.activeCards()) {
+      if (card.schedule.dueAt > at) { until = Math.min(until, card.schedule.dueAt); continue; }
+      if (!matchesRecallScope(card, scope) || quota.suspended.has(card.id)) continue;
+      const bucket = card.schedule.reviewCount ? "reviews" : "fresh";
+      total[bucket]++;
+      if (scope.tag !== undefined) continue;
+      const seen = card.studyTags.length > 1 ? new Set<string>() : undefined;
+      for (const tag of card.studyTags) {
+        const parts = tag.toLowerCase().split("/");
+        for (let i = parts.length; i >= 1; i--) {
+          const id = parts.slice(0, i).join("/");
+          if (seen?.has(id)) continue;
+          seen?.add(id);
+          const counts = topics.get(id) ?? { fresh: 0, reviews: 0 };
+          counts[bucket]++;
+          topics.set(id, counts);
+        }
+      }
+    }
+    const count = (c: typeof total) => quota.timeMs === 0 ? 0 : Math.min(quota.fresh, c.fresh) + Math.min(quota.reviews, c.reviews);
+    const rows = this.facets.tags.flatMap(tag => {
+      if (tag.toLowerCase() === "flashcards" && topics.size > 1) return [];
+      const counts = topics.get(tag.toLowerCase());
+      return counts && count(counts) ? [{ tag, available: count(counts) }] : [];
+    });
+    this.plan = { revision, scope: key, at, until, available: count(total), topics: rows };
+    return this.plan;
+  }
+
   /** Quotas govern presentation only. Summary and Health still count every due date. */
   listDue(at: number, limit = MAX_RECALL_CARDS, scope: RecallScope = {}) {
     this.validateQueryTime(at);
