@@ -1,5 +1,5 @@
 import {expect,test} from "vitest";
-import {readAdvice} from "./pairAdvice";
+import {checkedPairVote,readAdvice} from "./pairAdvice";
 import {readDrafts} from "./authoring";
 const material=JSON.stringify([{question:"Port v1?",answers:["Three"]},{question:"Port v1?",answers:["Five"]}]);
 const vote={label:"C",targets:["property","property"],choice:"fixed",goal:"same",coexist:"no",scope:"same",answers:"exclusive",quotes:["Port v1","Three","v1","Five"]};
@@ -85,4 +85,32 @@ test("unit equality is exact across decimal scales, locale forms and written sim
   expect(veto("D","0.00013 km","13 mm")).toBe(true);
   expect(veto("C","1 widget","one widget")).toBe(false);
   expect(veto("C","The delay was 2 s","2 s")).toBe(false);
+});
+
+test("advice cannot override exercise alternatives or a declared vocabulary direction",()=>{
+  const question="What is the port for Atlas?";
+  const pair=(a:string[],b:string[],directions?:string[])=>JSON.stringify([a,b].map((answers,i)=>({
+    question,answers,vocabulary:directions && {direction:directions[i],language:"en",translationLanguage:"ru"},
+  })));
+  const decide=(label:string,a:string[],b:string[],directions?:string[])=>readAdvice(JSON.stringify({
+    ...vote,label,answers:label==="C"?"exclusive":"equivalent",coexist:label==="C"?"no":"yes",
+    quotes:[question,a[0],question,b[0]],
+  }),pair(a,b,directions)).kind;
+  expect(()=>decide("C",["80","443"],["443","8080"])).toThrow();
+  expect(()=>decide("D",["80","443"],["80"])).toThrow();
+  expect(()=>decide("D",["80"],["80"],["forward","reverse"])).toThrow();
+  expect(()=>decide("C",["1 s","2 s"],["2000 ms"])).toThrow();
+  expect(decide("D",["80","443"],["443","80"])).toBe("duplicate");
+  expect(decide("C",["80"],["443"])).toBe("conflict");
+});
+
+test("one-letter local decisions honor the same vetoes and may still abstain",()=>{
+  const question="What is the permitted duration?";
+  const cards=[{question,answers:["1 s","2 s"]},{question,answers:["2000 ms"]}];
+  expect(()=>checkedPairVote(" C ",cards)).toThrow();
+  expect(()=>checkedPairVote("D",cards)).toThrow();
+  expect(checkedPairVote("R",cards)).toBe("related");
+  const inverse=[{question:"Who painted Map B?",answers:["Ada"]},{question:"What did Ada paint?",answers:["Map B"]}];
+  expect(()=>checkedPairVote("D",inverse)).toThrow();
+  expect(checkedPairVote("U",inverse)).toBe("unrelated");
 });

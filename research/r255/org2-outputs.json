@@ -1,0 +1,230 @@
+[
+  {
+    "id": "4dc04a55a9560eb6",
+    "path": "Inbox/Вместе с группой.md",
+    "status": "unclassified"
+  },
+  {
+    "id": "0e2bc229687e7afa",
+    "path": "Inbox/Сразу после сбора.md",
+    "status": "invalid"
+  },
+  {
+    "id": "8b1e60f85a32e4ee",
+    "path": "Inbox/На полях карты.md",
+    "status": "resolved",
+    "folder": "Botany",
+    "fields": {
+      "typeId": "botany",
+      "title": "fern-mapping-ravine",
+      "projectId": null
+    }
+  },
+  {
+    "id": "6f8d33aa70de1bb4",
+    "path": "Inbox/Одной рукой.md",
+    "status": "resolved",
+    "folder": "Design",
+    "fields": {
+      "typeId": "design",
+      "title": "door-hook-design-note",
+      "projectId": null
+    }
+  },
+  {
+    "id": "ab0b7dafab75af99",
+    "path": "Inbox/Под навесом.md",
+    "status": "invalid"
+  },
+  {
+    "id": "5dfc3429d84a8272",
+    "path": "Inbox/Five seconds to air.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "station-jingle-four-chords",
+      "projectId": null
+    }
+  },
+  {
+    "id": "88b7a6bfe2b58a5b",
+    "path": "Inbox/Между стыками.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "96-bpm-guitar-syncopation",
+      "projectId": null
+    }
+  },
+  {
+    "id": "ade0715317aa8a36",
+    "path": "Inbox/One more turn.md",
+    "status": "unclassified"
+  },
+  {
+    "id": "cb713d0b0d286a0d",
+    "path": "Inbox/Торговый ряд.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "market-seller-tune-three-notes",
+      "projectId": null
+    }
+  },
+  {
+    "id": "2a8ceff3f6aea515",
+    "path": "Inbox/A caller from town.md",
+    "status": "resolved",
+    "folder": "Botany",
+    "fields": {
+      "typeId": "botany",
+      "title": "pea-pod-seed-and-fruit",
+      "projectId": null
+    }
+  },
+  {
+    "id": "8e8c26698b85404c",
+    "path": "Inbox/Empty lecture hall.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "string-quartet-lecture-hall-notes",
+      "projectId": null
+    }
+  },
+  {
+    "id": "076e569b2a82b1e0",
+    "path": "Inbox/By the lock.md",
+    "status": "resolved",
+    "folder": "Design",
+    "fields": {
+      "typeId": "design",
+      "title": "canal-trail-directional-arrows",
+      "projectId": null
+    }
+  },
+  {
+    "id": "6fde8a27e5363109",
+    "path": "Inbox/Bare walls.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "drum-snare-felt-take",
+      "projectId": null
+    }
+  },
+  {
+    "id": "cb55a935e456b9f7",
+    "path": "Inbox/A narrow crack.md",
+    "status": "unclassified"
+  },
+  {
+    "id": "0c02348e2b241986",
+    "path": "Inbox/A wider welcome.md",
+    "status": "resolved",
+    "folder": "Design",
+    "fields": {
+      "typeId": "design",
+      "title": "bench-space-test",
+      "projectId": null
+    }
+  },
+  {
+    "id": "34c6f708accc63d1",
+    "path": "Inbox/Circling upward.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "piano-figure-rising-sequence",
+      "projectId": null
+    }
+  },
+  {
+    "id": "b623140a65f3e874",
+    "path": "Inbox/Лишние десять минут.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "winter-weekday-bus-schedule",
+      "projectId": null
+    }
+  },
+  {
+    "id": "9bf1e3b678f73a1b",
+    "path": "Inbox/Белое пятно.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "transport-scheme-post-office-stop",
+      "projectId": null
+    }
+  },
+  {
+    "id": "1c4c8bb29a0df5da",
+    "path": "Inbox/Сухое лето.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "dry-brush-snare-texture",
+      "projectId": null
+    }
+  },
+  {
+    "id": "3447aa5ebd60721b",
+    "path": "Inbox/За стеклом.md",
+    "status": "unclassified"
+  },
+  {
+    "id": "39cd7404ae7376fa",
+    "path": "Inbox/Overlapping lines.md",
+    "status": "resolved",
+    "folder": "Design",
+    "fields": {
+      "typeId": "design",
+      "title": "map-legend-colorblind-fix",
+      "projectId": null
+    }
+  },
+  {
+    "id": "378944f38d325998",
+    "path": "Inbox/Красный край.md",
+    "status": "resolved",
+    "folder": "Botany",
+    "fields": {
+      "typeId": "botany",
+      "title": "wild-grape-autumn-coloration",
+      "projectId": null
+    }
+  },
+  {
+    "id": "9ca2a969d10c6569",
+    "path": "Inbox/Высокий свод.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "rehearsal-breath-and-phrasing",
+      "projectId": null
+    }
+  },
+  {
+    "id": "72c4c8431d78d1e3",
+    "path": "Inbox/Up to the hut.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "cable-car-pack-transport",
+      "projectId": null
+    }
+  }
+]

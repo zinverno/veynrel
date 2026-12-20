@@ -1,0 +1,7620 @@
+{
+  "current": {
+    "direct": {
+      "duplicate": {
+        "precision": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "recall": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "passed": false,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.7777777777777778,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.78125,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 28,
+          "n": 28,
+          "value": 1.0,
+          "wilson95": [
+            0.8793527963418923,
+            1
+          ]
+        },
+        "recall": {
+          "k": 28,
+          "n": 30,
+          "value": 0.9333333333333333,
+          "wilson95": [
+            0.7867618227892791,
+            0.9815233646723066
+          ]
+        },
+        "passed": true,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.8333333333333334,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 27,
+          "invalid": 3
+        },
+        "conflict": {
+          "conflict": 28,
+          "invalid": 2
+        },
+        "related": {
+          "related": 21,
+          "unrelated": 4,
+          "duplicate": 3,
+          "invalid": 2
+        },
+        "unrelated": {
+          "unrelated": 30
+        }
+      },
+      "price": "5.30138155863256418",
+      "calls": 120,
+      "median": 860.0,
+      "p95": 1163,
+      "rejected": 7,
+      "invalidResponses": 7,
+      "known": 120,
+      "unknown": 0,
+      "retrieved": 60
+    },
+    "priority": {
+      "duplicate": {
+        "precision": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "recall": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "passed": false,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.7777777777777778,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.78125,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 28,
+          "n": 28,
+          "value": 1.0,
+          "wilson95": [
+            0.8793527963418923,
+            1
+          ]
+        },
+        "recall": {
+          "k": 28,
+          "n": 30,
+          "value": 0.9333333333333333,
+          "wilson95": [
+            0.7867618227892791,
+            0.9815233646723066
+          ]
+        },
+        "passed": true,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.8333333333333334,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 27,
+          "invalid": 3
+        },
+        "conflict": {
+          "conflict": 28,
+          "invalid": 2
+        },
+        "related": {
+          "related": 21,
+          "unrelated": 4,
+          "duplicate": 3,
+          "invalid": 2
+        },
+        "unrelated": {
+          "missed": 30
+        }
+      },
+      "price": "3.96999924988317085",
+      "calls": 90,
+      "median": 858.0,
+      "p95": 1286,
+      "rejected": 7,
+      "invalidResponses": 7,
+      "known": 90,
+      "unknown": 713,
+      "retrieved": 60
+    },
+    "all": {
+      "duplicate": {
+        "precision": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "recall": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "passed": false,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.7777777777777778,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.78125,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 28,
+          "n": 28,
+          "value": 1.0,
+          "wilson95": [
+            0.8793527963418923,
+            1
+          ]
+        },
+        "recall": {
+          "k": 28,
+          "n": 30,
+          "value": 0.9333333333333333,
+          "wilson95": [
+            0.7867618227892791,
+            0.9815233646723066
+          ]
+        },
+        "passed": true,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.8333333333333334,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 27,
+          "invalid": 3
+        },
+        "conflict": {
+          "conflict": 28,
+          "invalid": 2
+        },
+        "related": {
+          "related": 21,
+          "unrelated": 4,
+          "duplicate": 3,
+          "invalid": 2
+        },
+        "unrelated": {
+          "missed": 30
+        }
+      },
+      "price": "3.96999924988317085",
+      "calls": 90,
+      "median": 858.0,
+      "p95": 1286,
+      "rejected": 7,
+      "invalidResponses": 7,
+      "known": 90,
+      "unknown": 1157,
+      "retrieved": 60
+    },
+    "pass": false,
+    "decisions": [
+      {
+        "id": "194ea65a7a199b95",
+        "label": "unrelated",
+        "topic": "Dice and exhibits",
+        "key": "116:144",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.041543451176",
+        "ms": 804
+      },
+      {
+        "id": "f4048c0c24631376",
+        "label": "duplicate",
+        "topic": "\u0427\u0430\u0441\u0442\u043e\u0442\u0430 \u0440\u0435\u043f\u0435\u0442\u0438\u0446\u0438\u0439",
+        "key": "125:204",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04940412084966759",
+        "ms": 952
+      },
+      {
+        "id": "254d638750c6ca24",
+        "label": "related",
+        "topic": "Eclipse card",
+        "key": "24:65",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.045597901850",
+        "ms": 775
+      },
+      {
+        "id": "d7573a88dd0394f4",
+        "label": "related",
+        "topic": "Sky show",
+        "key": "76:191",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.041626195067",
+        "ms": 790
+      },
+      {
+        "id": "025afc3ad927f305",
+        "label": "duplicate",
+        "topic": "Tea service",
+        "key": "82:143",
+        "vote": "invalid",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 1,
+        "price": "0.04692180411036519",
+        "ms": 841
+      },
+      {
+        "id": "af0de51ca16a8b04",
+        "label": "unrelated",
+        "topic": "\u041c\u0430\u0440\u043a\u0435\u0440\u044b \u0438 \u0431\u0443\u043c\u0430\u0433\u0430",
+        "key": "64:164",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.048990401394",
+        "ms": 851
+      },
+      {
+        "id": "2a07b99bdbf8a16f",
+        "label": "conflict",
+        "topic": "\u0421\u0440\u043e\u043a \u0432\u044b\u0434\u0430\u0447\u0438",
+        "key": "60:77",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.041797700587",
+        "ms": 909
+      },
+      {
+        "id": "2deb6a5e91418cad",
+        "label": "conflict",
+        "topic": "\u041f\u0435\u0440\u0432\u044b\u0439 \u0445\u043e\u0434",
+        "key": "21:157",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04411452954337229",
+        "ms": 1372
+      },
+      {
+        "id": "f85dae5749fcd400",
+        "label": "related",
+        "topic": "\u041f\u0440\u0438\u0447\u0430\u043b \u0432 \u0438\u0433\u0440\u0435",
+        "key": "202:215",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.046921804111",
+        "ms": 958
+      },
+      {
+        "id": "bd8c6cd9e737a814",
+        "label": "duplicate",
+        "topic": "Cloudy evenings",
+        "key": "32:98",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.042536377871",
+        "ms": 799
+      },
+      {
+        "id": "eece4e67b0a8dfcf",
+        "label": "conflict",
+        "topic": "Admission",
+        "key": "173:196",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.040467780589",
+        "ms": 642
+      },
+      {
+        "id": "c966046492917258",
+        "label": "conflict",
+        "topic": "\u0421\u043e\u0441\u0442\u0430\u0432 \u043d\u0430\u0431\u043e\u0440\u0430",
+        "key": "56:66",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04245965171717068",
+        "ms": 756
+      },
+      {
+        "id": "7266ef6a2c0cc683",
+        "label": "duplicate",
+        "topic": "\u041f\u0430\u0440\u0430\u0434 \u0444\u043e\u043d\u0430\u0440\u0435\u0439",
+        "key": "106:189",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04203991452307047",
+        "ms": 720
+      },
+      {
+        "id": "aa98495c3769b2c4",
+        "label": "duplicate",
+        "topic": "\u0417\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u0435 \u0440\u0430\u0443\u043d\u0434\u0430",
+        "key": "81:199",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.043694792350",
+        "ms": 746
+      },
+      {
+        "id": "5dc90cbeeae4e9a2",
+        "label": "unrelated",
+        "topic": "\u0420\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044f \u0438 \u0438\u0433\u0440\u043e\u0432\u043e\u0439 \u0445\u043e\u0434",
+        "key": "53:79",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.048659425828",
+        "ms": 1083
+      },
+      {
+        "id": "9627b554d5f370b5",
+        "label": "related",
+        "topic": "Model structures",
+        "key": "90:181",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.03997131724031847",
+        "ms": 945
+      },
+      {
+        "id": "f4ae43e20b882c76",
+        "label": "duplicate",
+        "topic": "\u041f\u043e\u0434\u0430\u0440\u043e\u0447\u043d\u0430\u044f \u0443\u043f\u0430\u043a\u043e\u0432\u043a\u0430",
+        "key": "47:239",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.047004548002",
+        "ms": 893
+      },
+      {
+        "id": "1cff26eb4012b8e1",
+        "label": "conflict",
+        "topic": "Tunnel length",
+        "key": "80:138",
+        "vote": "invalid",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 1,
+        "price": "0.04162619506652007",
+        "ms": 973
+      },
+      {
+        "id": "9aa6bdbe91499585",
+        "label": "unrelated",
+        "topic": "\u041f\u043e\u043b\u043a\u0438 \u0438 \u0440\u0438\u0442\u043c",
+        "key": "13:169",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.047004548002",
+        "ms": 870
+      },
+      {
+        "id": "2423574ea5b5734f",
+        "label": "conflict",
+        "topic": "Publication day",
+        "key": "45:59",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.042122658415",
+        "ms": 653
+      },
+      {
+        "id": "ca104d9bd3e46919",
+        "label": "related",
+        "topic": "\u041f\u043e\u043a\u0430\u0437 \u043a\u043e\u0440\u043e\u0442\u043a\u043e\u0433\u043e \u043c\u0435\u0442\u0440\u0430",
+        "key": "140:237",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.05072802311062886",
+        "ms": 1196
+      },
+      {
+        "id": "6dbcd14b6b909dd3",
+        "label": "conflict",
+        "topic": "\u041e\u0447\u0435\u0440\u0435\u0434\u043d\u043e\u0441\u0442\u044c \u043f\u0435\u0441\u0435\u043d",
+        "key": "23:224",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04204593226062029",
+        "ms": 905
+      },
+      {
+        "id": "26d9a4b5bd698a4c",
+        "label": "related",
+        "topic": "Subscription",
+        "key": "184:219",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.043115585111",
+        "ms": 765
+      },
+      {
+        "id": "a97a03475a0fe039",
+        "label": "unrelated",
+        "topic": "Miniatures and autumn skies",
+        "key": "6:114",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04303284121879142",
+        "ms": 894
+      },
+      {
+        "id": "2ec669d752ed3a4e",
+        "label": "related",
+        "topic": "Timed entry",
+        "key": "118:216",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.044108511806",
+        "ms": 820
+      },
+      {
+        "id": "0bf5f4f910cee2fe",
+        "label": "unrelated",
+        "topic": "Starting board and caf\u00e9 music",
+        "key": "112:208",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.043446560676",
+        "ms": 998
+      },
+      {
+        "id": "c2653feb49f15a77",
+        "label": "conflict",
+        "topic": "\u041c\u0430\u0441\u0441\u0430 \u0438\u0433\u0440\u0443\u0448\u043a\u0438",
+        "key": "14:222",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04510143850154343",
+        "ms": 802
+      },
+      {
+        "id": "242e321f939da75b",
+        "label": "duplicate",
+        "topic": "Audio guides",
+        "key": "92:213",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.0410469878273495",
+        "ms": 838
+      },
+      {
+        "id": "6078d36052dd493f",
+        "label": "related",
+        "topic": "\u0414\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u0440\u0435\u043f\u0435\u0442\u0438\u0446\u0438\u0438",
+        "key": "170:212",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.044273999589",
+        "ms": 765
+      },
+      {
+        "id": "7ce5b8494d6628b7",
+        "label": "unrelated",
+        "topic": "Print and orbits",
+        "key": "33:218",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.040385036697",
+        "ms": 778
+      },
+      {
+        "id": "ef2d67a669c96ddb",
+        "label": "conflict",
+        "topic": "\u041b\u0438\u043c\u0438\u0442 \u043a\u0430\u0440\u0442",
+        "key": "139:155",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.041218493348",
+        "ms": 825
+      },
+      {
+        "id": "a8497c37228b566e",
+        "label": "related",
+        "topic": "\u0417\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u0435 \u043f\u0430\u0440\u0442\u0438\u0438",
+        "key": "69:167",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.03956361552131789",
+        "ms": 863
+      },
+      {
+        "id": "3c01dd3f9a8bd422",
+        "label": "conflict",
+        "topic": "Starting hand",
+        "key": "187:209",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.040716012263",
+        "ms": 831
+      },
+      {
+        "id": "cdfedf92bc8d321b",
+        "label": "unrelated",
+        "topic": "\u0418\u0433\u0440\u043e\u0432\u043e\u0435 \u043f\u043e\u043b\u0435 \u0438 \u0430\u0440\u0445\u0438\u0432",
+        "key": "127:160",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.043529304567",
+        "ms": 1115
+      },
+      {
+        "id": "28f459aafd00be6c",
+        "label": "duplicate",
+        "topic": "Letters page",
+        "key": "110:115",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04659082854512486",
+        "ms": 1286
+      },
+      {
+        "id": "a34e3a8364a0040e",
+        "label": "conflict",
+        "topic": "\u041f\u0440\u043e\u0441\u043c\u043e\u0442\u0440 \u0440\u0443\u043a\u043e\u043f\u0438\u0441\u0435\u0439",
+        "key": "151:193",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.046756316328",
+        "ms": 1076
+      },
+      {
+        "id": "02f6b4ddb5832e01",
+        "label": "duplicate",
+        "topic": "\u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u044b",
+        "key": "103:214",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04121247561",
+        "ms": 914
+      },
+      {
+        "id": "3fbed0d5a992fa73",
+        "label": "conflict",
+        "topic": "Star map scale",
+        "key": "8:95",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04551515795809383",
+        "ms": 1366
+      },
+      {
+        "id": "6a2d252e41e5dfe3",
+        "label": "unrelated",
+        "topic": "\u041c\u0445\u0438 \u0438 \u0445\u043e\u0440\u043e\u0432\u044b\u0435 \u0433\u043e\u043b\u043e\u0441\u0430",
+        "key": "182:203",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.050148815872",
+        "ms": 877
+      },
+      {
+        "id": "95509622a5e9ed4e",
+        "label": "conflict",
+        "topic": "\u0421\u0442\u0440\u043e\u0439 \u0445\u043e\u0440\u0430",
+        "key": "100:186",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04519020013040333",
+        "ms": 1000
+      },
+      {
+        "id": "6d329235c03611f6",
+        "label": "duplicate",
+        "topic": "Caf\u00e9 orders",
+        "key": "17:38",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04129521950127974",
+        "ms": 778
+      },
+      {
+        "id": "a65b2b0e86c08e91",
+        "label": "unrelated",
+        "topic": "Town notes",
+        "key": "200:220",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.039061134436",
+        "ms": 749
+      },
+      {
+        "id": "748758f1b528cd0a",
+        "label": "duplicate",
+        "topic": "Orbit scoring",
+        "key": "91:109",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.045018694611",
+        "ms": 857
+      },
+      {
+        "id": "93167b7ccd990be2",
+        "label": "unrelated",
+        "topic": "Planetarium and paper",
+        "key": "61:132",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.042619121763",
+        "ms": 964
+      },
+      {
+        "id": "e2030cf0d44c7acc",
+        "label": "related",
+        "topic": "\u0428\u0438\u0444\u0440\u044b \u0444\u043e\u043d\u0434\u0430",
+        "key": "34:84",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.05130723035",
+        "ms": 791
+      },
+      {
+        "id": "7c7ca987c288937c",
+        "label": "duplicate",
+        "topic": "\u041e\u0431\u043c\u0435\u043d \u0432 \u0438\u0433\u0440\u0435",
+        "key": "1:152",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04262513950",
+        "ms": 1097
+      },
+      {
+        "id": "35b6f1f43d08a69d",
+        "label": "related",
+        "topic": "Solar display",
+        "key": "3:131",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.03947485389245798",
+        "ms": 860
+      },
+      {
+        "id": "04dbddd7c2fa4347",
+        "label": "unrelated",
+        "topic": "\u042d\u043a\u0441\u043b\u0438\u0431\u0440\u0438\u0441 \u0438 \u0430\u043a\u0443\u0441\u0442\u0438\u043a\u0430",
+        "key": "20:63",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.047004548002",
+        "ms": 772
+      },
+      {
+        "id": "c0bdfb0620d3ae6e",
+        "label": "conflict",
+        "topic": "\u0412\u0445\u043e\u0434 \u0434\u043b\u044f \u0433\u043e\u0441\u0442\u0435\u0439",
+        "key": "150:227",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.045101438502",
+        "ms": 975
+      },
+      {
+        "id": "53723ea4c37e9622",
+        "label": "unrelated",
+        "topic": "Scones and sculpture",
+        "key": "52:168",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.045018694611",
+        "ms": 728
+      },
+      {
+        "id": "44c7fcdd6ba68d00",
+        "label": "unrelated",
+        "topic": "Editorial and scenery",
+        "key": "97:161",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.042701865654",
+        "ms": 699
+      },
+      {
+        "id": "78e3b1571a649988",
+        "label": "duplicate",
+        "topic": "\u0424\u043e\u0440\u043c\u0430\u0442 \u0440\u0430\u0431\u043e\u0442",
+        "key": "9:148",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.042873371174",
+        "ms": 1163
+      },
+      {
+        "id": "eae6a9cc21581898",
+        "label": "unrelated",
+        "topic": "Drinks and model scenery",
+        "key": "0:134",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04096424393603942",
+        "ms": 1157
+      },
+      {
+        "id": "a80ed783cad6cd0c",
+        "label": "duplicate",
+        "topic": "\u0425\u043e\u0440\u043e\u0432\u044b\u0435 \u043f\u0430\u0440\u0442\u0438\u0438",
+        "key": "183:217",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04221142004324045",
+        "ms": 965
+      },
+      {
+        "id": "4aac547691d4f875",
+        "label": "related",
+        "topic": "\u0410\u0444\u0438\u0448\u0430 \u043a\u043b\u0443\u0431\u0430",
+        "key": "71:136",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.047335523569",
+        "ms": 922
+      },
+      {
+        "id": "f61fe05e43dcef53",
+        "label": "unrelated",
+        "topic": "\u0420\u043e\u0441\u0442 \u0440\u0430\u0441\u0442\u0435\u043d\u0438\u0439 \u0438 \u0447\u043b\u0435\u043d\u0441\u0442\u0432\u043e",
+        "key": "119:207",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.05147271813241958",
+        "ms": 883
+      },
+      {
+        "id": "1b0379e3c8e27cd4",
+        "label": "related",
+        "topic": "Freight trains",
+        "key": "29:72",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04162619506652007",
+        "ms": 803
+      },
+      {
+        "id": "50111d45f2f3a3ab",
+        "label": "unrelated",
+        "topic": "\u0421\u043c\u0435\u0448\u0435\u043d\u0438\u0435 \u043a\u0440\u0430\u0441\u043e\u043a \u0438 \u043a\u0438\u043d\u043e\u0430\u0440\u0445\u0438\u0432",
+        "key": "78:101",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.053458571525",
+        "ms": 875
+      },
+      {
+        "id": "128db75c73fa32eb",
+        "label": "conflict",
+        "topic": "Gallery access",
+        "key": "41:113",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04576338963202407",
+        "ms": 797
+      },
+      {
+        "id": "e64c0d9dde0b23a6",
+        "label": "unrelated",
+        "topic": "\u041e\u0446\u0438\u0444\u0440\u043e\u0432\u043a\u0430 \u0438 \u043a\u043e\u0441\u0442\u044e\u043c\u044b",
+        "key": "37:86",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.05114174256717927",
+        "ms": 880
+      },
+      {
+        "id": "31ee04f76b2a9506",
+        "label": "conflict",
+        "topic": "\u0412\u0445\u043e\u0434 \u043d\u0430 \u043f\u043e\u043a\u0430\u0437",
+        "key": "96:126",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04485922456516302",
+        "ms": 1069
+      },
+      {
+        "id": "212e162b34dda764",
+        "label": "duplicate",
+        "topic": "Missed turns",
+        "key": "120:225",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.048493938046",
+        "ms": 850
+      },
+      {
+        "id": "b2490133a48b0225",
+        "label": "unrelated",
+        "topic": "\u0421\u0442\u0443\u0434\u0438\u0438 \u0438 \u0440\u0430\u0441\u0442\u0435\u043d\u0438\u044f",
+        "key": "124:177",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.041626195067",
+        "ms": 768
+      },
+      {
+        "id": "8e80977cc594b111",
+        "label": "conflict",
+        "topic": "Show language",
+        "key": "171:206",
+        "vote": "invalid",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 1,
+        "price": "0.041460707284",
+        "ms": 750
+      },
+      {
+        "id": "2675543b5b2ae070",
+        "label": "conflict",
+        "topic": "\u041f\u043b\u0435\u043d\u044d\u0440",
+        "key": "83:174",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04651410239136462",
+        "ms": 955
+      },
+      {
+        "id": "300fd912cebbf44d",
+        "label": "duplicate",
+        "topic": "\u0410\u0440\u0445\u0438\u0432\u043d\u044b\u0435 \u043a\u043e\u043f\u0438\u0438",
+        "key": "39:73",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.043860280133",
+        "ms": 863
+      },
+      {
+        "id": "a85d622256c016b7",
+        "label": "related",
+        "topic": "\u041a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440",
+        "key": "70:123",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04410851180582247",
+        "ms": 1324
+      },
+      {
+        "id": "82bcc6eff194f32b",
+        "label": "related",
+        "topic": "\u0412\u044b\u0441\u0442\u0430\u0432\u043a\u0430 \u0440\u0430\u0431\u043e\u0442",
+        "key": "11:27",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04344656067534183",
+        "ms": 738
+      },
+      {
+        "id": "042872dd7df379c3",
+        "label": "conflict",
+        "topic": "\u041f\u0440\u0430\u0432\u0438\u043b\u0430 \u043f\u0440\u043e\u0434\u043b\u0435\u043d\u0438\u044f",
+        "key": "141:235",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.042873371174",
+        "ms": 888
+      },
+      {
+        "id": "ee1035996ef4269c",
+        "label": "unrelated",
+        "topic": "\u0428\u0435\u0441\u0442\u0432\u0438\u0435 \u0438 \u0438\u0433\u0440\u0443\u0448\u043a\u0438",
+        "key": "48:156",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.040219548915",
+        "ms": 891
+      },
+      {
+        "id": "e4680e218785cad0",
+        "label": "unrelated",
+        "topic": "Game actions and street names",
+        "key": "121:163",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.040633268371",
+        "ms": 787
+      },
+      {
+        "id": "1e36c987f40edd5b",
+        "label": "duplicate",
+        "topic": "Dome seating",
+        "key": "107:190",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.042122658415",
+        "ms": 856
+      },
+      {
+        "id": "bed414ed238a0007",
+        "label": "unrelated",
+        "topic": "Painting and reservations",
+        "key": "40:198",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04170893895783014",
+        "ms": 893
+      },
+      {
+        "id": "0470fe9a25fbae2b",
+        "label": "duplicate",
+        "topic": "Station clock",
+        "key": "31:117",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.042536377871",
+        "ms": 765
+      },
+      {
+        "id": "271490f4a64b3826",
+        "label": "related",
+        "topic": "\u0426\u0432\u0435\u0442\u043e\u0432\u0430\u044f \u0448\u043a\u0430\u043b\u0430",
+        "key": "55:211",
+        "vote": "invalid",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 1,
+        "price": "0.04030831054310861",
+        "ms": 907
+      },
+      {
+        "id": "83acc3dd31472225",
+        "label": "duplicate",
+        "topic": "Bridge span",
+        "key": "102:236",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.043860280132",
+        "ms": 782
+      },
+      {
+        "id": "00e66b1e497e1826",
+        "label": "duplicate",
+        "topic": "\u0422\u0438\u0442\u0440\u044b",
+        "key": "15:210",
+        "vote": "invalid",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 1,
+        "price": "0.050899528631",
+        "ms": 987
+      },
+      {
+        "id": "f97b22d9cd6c67c4",
+        "label": "related",
+        "topic": "Trading fuel",
+        "key": "58:197",
+        "vote": "invalid",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 1,
+        "price": "0.03955759778376806",
+        "ms": 1017
+      },
+      {
+        "id": "adc55328e6eaafb9",
+        "label": "duplicate",
+        "topic": "\u0427\u0438\u0442\u0430\u043b\u044c\u043d\u044b\u0439 \u0437\u0430\u043b",
+        "key": "75:133",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.040804773892",
+        "ms": 818
+      },
+      {
+        "id": "15dc1c24da8a6db6",
+        "label": "related",
+        "topic": "\u041e\u0446\u0435\u043d\u043a\u0430 \u043a\u043e\u043c\u043f\u043e\u0437\u0438\u0446\u0438\u0439",
+        "key": "54:88",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04717003578429543",
+        "ms": 1144
+      },
+      {
+        "id": "2ca593ac10bfd5df",
+        "label": "conflict",
+        "topic": "\u0417\u0430\u044f\u0432\u043a\u0430 \u043d\u0430 \u0440\u0435\u0437\u0438\u0434\u0435\u043d\u0446\u0438\u044e",
+        "key": "195:226",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.048245706372",
+        "ms": 1747
+      },
+      {
+        "id": "e40fbd6ba8647a95",
+        "label": "related",
+        "topic": "Biscuit orders",
+        "key": "229:232",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04386028013189222",
+        "ms": 749
+      },
+      {
+        "id": "3dae963833b05180",
+        "label": "related",
+        "topic": "\u0412\u044b\u0431\u043e\u0440 \u043e\u0441\u043d\u043e\u0432\u044b",
+        "key": "43:105",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.039398127740",
+        "ms": 842
+      },
+      {
+        "id": "39a0e5cad2517be1",
+        "label": "conflict",
+        "topic": "Breakfast hours",
+        "key": "2:74",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04543241406678374",
+        "ms": 762
+      },
+      {
+        "id": "a93c41bed7cd52e7",
+        "label": "conflict",
+        "topic": "\u041e\u0431\u043c\u0435\u043d \u0432 \u0438\u0433\u0440\u0435",
+        "key": "46:51",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.048080218589",
+        "ms": 847
+      },
+      {
+        "id": "340973059458c3be",
+        "label": "conflict",
+        "topic": "\u041d\u0430\u0447\u0430\u043b\u043e \u0432\u044b\u0441\u0442\u0430\u0432\u043a\u0438",
+        "key": "87:178",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.051389974242",
+        "ms": 871
+      },
+      {
+        "id": "4c64fa0cb19853c8",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0444\u0435\u0441\u0442\u0438\u0432\u0430\u043b\u044c",
+        "key": "89:146",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.03832245715166669",
+        "ms": 852
+      },
+      {
+        "id": "e2931ef26e490a26",
+        "label": "related",
+        "topic": "\u041c\u0430\u0441\u0442\u0435\u0440\u0441\u043a\u0438\u0435 \u0444\u0435\u0441\u0442\u0438\u0432\u0430\u043b\u044f",
+        "key": "68:234",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.045515157959",
+        "ms": 967
+      },
+      {
+        "id": "e21f7a95b8405cca",
+        "label": "duplicate",
+        "topic": "\u041a\u043d\u0438\u0436\u043d\u0430\u044f \u0431\u0440\u043e\u043d\u044c",
+        "key": "180:201",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.049073145285",
+        "ms": 800
+      },
+      {
+        "id": "ad1ecf31752683f4",
+        "label": "duplicate",
+        "topic": "Museum opening",
+        "key": "85:108",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.03988857334900838",
+        "ms": 655
+      },
+      {
+        "id": "42495c87c1ac5174",
+        "label": "conflict",
+        "topic": "Train livery",
+        "key": "5:221",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04733552356691558",
+        "ms": 907
+      },
+      {
+        "id": "aa0e6490d1f146aa",
+        "label": "related",
+        "topic": "\u0410\u043b\u043b\u0435\u0438 \u0441\u0430\u0434\u0430",
+        "key": "67:159",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04435674348",
+        "ms": 763
+      },
+      {
+        "id": "a10f23c548495957",
+        "label": "duplicate",
+        "topic": "\u0414\u0438\u0441\u043a\u0443\u0441\u0441\u0438\u044f \u043e \u043a\u0438\u043d\u043e",
+        "key": "62:179",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.041714956697",
+        "ms": 937
+      },
+      {
+        "id": "9a76ddfbd0f455a0",
+        "label": "related",
+        "topic": "\u0418\u0433\u0440\u043e\u0432\u044b\u0435 \u043e\u0447\u043a\u0438",
+        "key": "44:94",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04212265841438054",
+        "ms": 666
+      },
+      {
+        "id": "bd67614ddd8a7a3c",
+        "label": "unrelated",
+        "topic": "\u041c\u0430\u0442\u0435\u0440\u0438\u0430\u043b \u0438 \u0437\u0430\u044f\u0432\u043a\u0438",
+        "key": "42:176",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04584613352333414",
+        "ms": 905
+      },
+      {
+        "id": "f4f7a533e68df9ae",
+        "label": "unrelated",
+        "topic": "\u041c\u043e\u043d\u0435\u0442\u044b \u0438 \u043f\u0440\u043e\u0435\u043a\u0442\u043e\u0440",
+        "key": "93:147",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.049735096417",
+        "ms": 864
+      },
+      {
+        "id": "03c9d1ee7ee0299b",
+        "label": "unrelated",
+        "topic": "\u0424\u043e\u043d\u0434 \u0438 \u043c\u0443\u0437\u044b\u043a\u0430",
+        "key": "192:230",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04170893895783014",
+        "ms": 795
+      },
+      {
+        "id": "33240a8395a1974d",
+        "label": "unrelated",
+        "topic": "\u0424\u043b\u043e\u0440\u0438\u0441\u0442\u0438\u043a\u0430 \u0438 \u043a\u0438\u043d\u043e",
+        "key": "28:50",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04436276121730253",
+        "ms": 936
+      },
+      {
+        "id": "2b99648561e388f3",
+        "label": "duplicate",
+        "topic": "Gazette masthead",
+        "key": "128:228",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.040798756154",
+        "ms": 811
+      },
+      {
+        "id": "5a3655f6b05f4b22",
+        "label": "related",
+        "topic": "\u0412\u044b\u0435\u0437\u0434 \u0445\u043e\u0440\u0430",
+        "key": "12:137",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04014282276048844",
+        "ms": 757
+      },
+      {
+        "id": "67f1bbd9ab280e4d",
+        "label": "unrelated",
+        "topic": "\u0426\u0432\u0435\u0442\u0435\u043d\u0438\u0435 \u0438 \u043f\u0435\u0440\u0441\u043f\u0435\u043a\u0442\u0438\u0432\u0430",
+        "key": "10:99",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.044941968458",
+        "ms": 1000
+      },
+      {
+        "id": "bb2f1ce7ff1c295e",
+        "label": "conflict",
+        "topic": "Tie resolution",
+        "key": "22:231",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.0464253407625047",
+        "ms": 783
+      },
+      {
+        "id": "18e14a02a4e328dd",
+        "label": "conflict",
+        "topic": "Page layout",
+        "key": "35:188",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.040633268371",
+        "ms": 795
+      },
+      {
+        "id": "b6bdd8bf373d3b98",
+        "label": "related",
+        "topic": "\u0420\u0430\u0441\u0441\u0430\u0434\u0430 \u043d\u0430 \u0432\u044b\u0441\u0442\u0430\u0432\u043a\u0435",
+        "key": "135:149",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.040473798326",
+        "ms": 1132
+      },
+      {
+        "id": "4e26d658fcd62804",
+        "label": "conflict",
+        "topic": "\u0412\u0440\u0435\u043c\u044f \u043f\u0435\u0440\u0435\u0440\u044b\u0432\u0430",
+        "key": "7:30",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04154946891275981",
+        "ms": 1022
+      },
+      {
+        "id": "c4b0404dd31a9468",
+        "label": "conflict",
+        "topic": "\u0427\u0438\u0441\u043b\u043e \u0441\u0446\u0435\u043d",
+        "key": "57:145",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.046921804111",
+        "ms": 859
+      },
+      {
+        "id": "2e9387a2f5191b7c",
+        "label": "related",
+        "topic": "\u0412\u044b\u0434\u0430\u0447\u0430 \u0436\u0443\u0440\u043d\u0430\u043b\u043e\u0432",
+        "key": "104:185",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.046259852980",
+        "ms": 800
+      },
+      {
+        "id": "b49cf92bfac0187a",
+        "label": "conflict",
+        "topic": "\u041e\u0442\u043a\u0440\u044b\u0442\u0438\u0435 \u0441\u0430\u0434\u0430",
+        "key": "25:172",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.0447704629363031",
+        "ms": 735
+      },
+      {
+        "id": "207d08653de91918",
+        "label": "unrelated",
+        "topic": "\u0421\u0430\u0434 \u0438 \u0438\u0433\u0440\u043e\u0432\u044b\u0435 \u0440\u043e\u043b\u0438",
+        "key": "36:153",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.042205402306",
+        "ms": 797
+      },
+      {
+        "id": "a23299227c9009b2",
+        "label": "conflict",
+        "topic": "Tea refills",
+        "key": "19:233",
+        "vote": "conflict",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.050148815872",
+        "ms": 913
+      },
+      {
+        "id": "92c97bda0f0d5793",
+        "label": "related",
+        "topic": "Lunch menu",
+        "key": "162:166",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.0472527796756055",
+        "ms": 765
+      },
+      {
+        "id": "2537a598f965e8f6",
+        "label": "duplicate",
+        "topic": "\u0420\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044f \u044d\u043a\u0441\u043f\u043e\u043d\u0430\u0442\u043e\u0432",
+        "key": "26:205",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.039398127740",
+        "ms": 1006
+      },
+      {
+        "id": "c7f24c1ab598a3b9",
+        "label": "duplicate",
+        "topic": "\u0421\u0430\u0434\u043e\u0432\u044b\u0435 \u044d\u043a\u0441\u043a\u0443\u0440\u0441\u0438\u0438",
+        "key": "129:194",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04832845026263655",
+        "ms": 860
+      },
+      {
+        "id": "ee5294f05489320f",
+        "label": "duplicate",
+        "topic": "\u0422\u0430\u0431\u043b\u0438\u0447\u043a\u0438 \u043d\u0430 \u0432\u044b\u0441\u0442\u0430\u0432\u043a\u0435",
+        "key": "49:142",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04088751778227917",
+        "ms": 883
+      },
+      {
+        "id": "dcc86c57ccaf50ee",
+        "label": "related",
+        "topic": "\u0424\u043e\u0442\u043e\u043a\u043e\u043b\u043b\u0435\u043a\u0446\u0438\u044f",
+        "key": "175:238",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04865942582787686",
+        "ms": 783
+      },
+      {
+        "id": "9b072fb6c4b0478b",
+        "label": "related",
+        "topic": "Exhibit codes",
+        "key": "4:158",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.042122658415",
+        "ms": 1149
+      },
+      {
+        "id": "4cb7ee4665a03fa6",
+        "label": "unrelated",
+        "topic": "Textiles and pastry",
+        "key": "18:154",
+        "vote": "unrelated",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.039888573350",
+        "ms": 743
+      },
+      {
+        "id": "039f8b56aed7a200",
+        "label": "related",
+        "topic": "Proofreading",
+        "key": "111:130",
+        "vote": "related",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.043281072893",
+        "ms": 826
+      },
+      {
+        "id": "4cba46dfabaa1698",
+        "label": "duplicate",
+        "topic": "\u0418\u0433\u0440\u043e\u0432\u044b\u0435 \u043e\u0447\u043a\u0438",
+        "key": "122:165",
+        "vote": "duplicate",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 0,
+        "price": "0.04502471234778316",
+        "ms": 951
+      },
+      {
+        "id": "626c53789179da41",
+        "label": "duplicate",
+        "topic": "\u0425\u0440\u0430\u043d\u0435\u043d\u0438\u0435 \u043a\u0438\u0441\u0442\u0435\u0439",
+        "key": "16:223",
+        "vote": "invalid",
+        "phases": [
+          "audit"
+        ],
+        "invalid": 1,
+        "price": "0.047507029089",
+        "ms": 934
+      }
+    ]
+  },
+  "joint": {
+    "direct": {
+      "duplicate": {
+        "precision": {
+          "k": 27,
+          "n": 29,
+          "value": 0.9310344827586207,
+          "wilson95": [
+            0.7803505240414808,
+            0.9808791359020055
+          ]
+        },
+        "recall": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "passed": false,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.8214285714285714,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.7777777777777778,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 26,
+          "n": 27,
+          "value": 0.9629629629629629,
+          "wilson95": [
+            0.8171614606584348,
+            0.9934320234669025
+          ]
+        },
+        "recall": {
+          "k": 26,
+          "n": 30,
+          "value": 0.8666666666666667,
+          "wilson95": [
+            0.7031831605558306,
+            0.9469043057578189
+          ]
+        },
+        "passed": true,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.875,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.7307692307692307,
+            "high": 0.96875
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 27,
+          "invalid": 3
+        },
+        "conflict": {
+          "conflict": 26,
+          "invalid": 4
+        },
+        "related": {
+          "related": 27,
+          "duplicate": 2,
+          "conflict": 1
+        },
+        "unrelated": {
+          "related": 30
+        }
+      },
+      "price": "6.04010999364584095",
+      "calls": 120,
+      "median": 1056.0,
+      "p95": 3364,
+      "rejected": 7,
+      "invalidResponses": 7,
+      "known": 120,
+      "unknown": 0,
+      "retrieved": 60
+    },
+    "priority": {
+      "duplicate": {
+        "precision": {
+          "k": 27,
+          "n": 29,
+          "value": 0.9310344827586207,
+          "wilson95": [
+            0.7803505240414808,
+            0.9808791359020055
+          ]
+        },
+        "recall": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "passed": false,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.8214285714285714,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.7777777777777778,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 26,
+          "n": 27,
+          "value": 0.9629629629629629,
+          "wilson95": [
+            0.8171614606584348,
+            0.9934320234669025
+          ]
+        },
+        "recall": {
+          "k": 26,
+          "n": 30,
+          "value": 0.8666666666666667,
+          "wilson95": [
+            0.7031831605558306,
+            0.9469043057578189
+          ]
+        },
+        "passed": true,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.875,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.7307692307692307,
+            "high": 0.96875
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 27,
+          "invalid": 3
+        },
+        "conflict": {
+          "conflict": 26,
+          "invalid": 4
+        },
+        "related": {
+          "related": 27,
+          "duplicate": 2,
+          "conflict": 1
+        },
+        "unrelated": {
+          "missed": 30
+        }
+      },
+      "price": "4.55699945918482034",
+      "calls": 90,
+      "median": 1053.5,
+      "p95": 4905,
+      "rejected": 7,
+      "invalidResponses": 7,
+      "known": 90,
+      "unknown": 713,
+      "retrieved": 60
+    },
+    "all": {
+      "duplicate": {
+        "precision": {
+          "k": 27,
+          "n": 29,
+          "value": 0.9310344827586207,
+          "wilson95": [
+            0.7803505240414808,
+            0.9808791359020055
+          ]
+        },
+        "recall": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "passed": false,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.8214285714285714,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.7777777777777778,
+            "high": 1.0
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 26,
+          "n": 27,
+          "value": 0.9629629629629629,
+          "wilson95": [
+            0.8171614606584348,
+            0.9934320234669025
+          ]
+        },
+        "recall": {
+          "k": 26,
+          "n": 30,
+          "value": 0.8666666666666667,
+          "wilson95": [
+            0.7031831605558306,
+            0.9469043057578189
+          ]
+        },
+        "passed": true,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.875,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.7307692307692307,
+            "high": 0.96875
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "duplicate": 27,
+          "invalid": 3
+        },
+        "conflict": {
+          "conflict": 26,
+          "invalid": 4
+        },
+        "related": {
+          "related": 27,
+          "duplicate": 2,
+          "conflict": 1
+        },
+        "unrelated": {
+          "missed": 30
+        }
+      },
+      "price": "4.55699945918482034",
+      "calls": 90,
+      "median": 1053.5,
+      "p95": 4905,
+      "rejected": 7,
+      "invalidResponses": 7,
+      "known": 90,
+      "unknown": 1157,
+      "retrieved": 60
+    },
+    "pass": false,
+    "decisions": [
+      {
+        "id": "194ea65a7a199b95",
+        "label": "unrelated",
+        "topic": "Dice and exhibits",
+        "key": "116:144",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05651407776478464",
+        "ms": 888
+      },
+      {
+        "id": "f4048c0c24631376",
+        "label": "duplicate",
+        "topic": "\u0427\u0430\u0441\u0442\u043e\u0442\u0430 \u0440\u0435\u043f\u0435\u0442\u0438\u0446\u0438\u0439",
+        "key": "125:204",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.053127595961",
+        "ms": 982
+      },
+      {
+        "id": "254d638750c6ca24",
+        "label": "related",
+        "topic": "Eclipse card",
+        "key": "24:65",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05006607198014822",
+        "ms": 1285
+      },
+      {
+        "id": "d7573a88dd0394f4",
+        "label": "related",
+        "topic": "Sky show",
+        "key": "76:191",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.046590828547",
+        "ms": 3809
+      },
+      {
+        "id": "025afc3ad927f305",
+        "label": "duplicate",
+        "topic": "Tea service",
+        "key": "82:143",
+        "vote": "invalid",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 1,
+        "price": "0.04915588917573734",
+        "ms": 1813
+      },
+      {
+        "id": "af0de51ca16a8b04",
+        "label": "unrelated",
+        "topic": "\u041c\u0430\u0440\u043a\u0435\u0440\u044b \u0438 \u0431\u0443\u043c\u0430\u0433\u0430",
+        "key": "64:164",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05395503487172199",
+        "ms": 894
+      },
+      {
+        "id": "2a07b99bdbf8a16f",
+        "label": "conflict",
+        "topic": "\u0421\u0440\u043e\u043a \u0432\u044b\u0434\u0430\u0447\u0438",
+        "key": "60:77",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.054534242112",
+        "ms": 972
+      },
+      {
+        "id": "2deb6a5e91418cad",
+        "label": "conflict",
+        "topic": "\u041f\u0435\u0440\u0432\u044b\u0439 \u0445\u043e\u0434",
+        "key": "21:157",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05933338780687718",
+        "ms": 1006
+      },
+      {
+        "id": "f85dae5749fcd400",
+        "label": "related",
+        "topic": "\u041f\u0440\u0438\u0447\u0430\u043b \u0432 \u0438\u0433\u0440\u0435",
+        "key": "202:215",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05238290093683046",
+        "ms": 927
+      },
+      {
+        "id": "bd8c6cd9e737a814",
+        "label": "duplicate",
+        "topic": "Cloudy evenings",
+        "key": "32:98",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.048493938046",
+        "ms": 929
+      },
+      {
+        "id": "eece4e67b0a8dfcf",
+        "label": "conflict",
+        "topic": "Admission",
+        "key": "173:196",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.046425340763",
+        "ms": 1486
+      },
+      {
+        "id": "c966046492917258",
+        "label": "conflict",
+        "topic": "\u0421\u043e\u0441\u0442\u0430\u0432 \u043d\u0430\u0431\u043e\u0440\u0430",
+        "key": "56:66",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05569265658923366",
+        "ms": 3054
+      },
+      {
+        "id": "7266ef6a2c0cc683",
+        "label": "duplicate",
+        "topic": "\u041f\u0430\u0440\u0430\u0434 \u0444\u043e\u043d\u0430\u0440\u0435\u0439",
+        "key": "106:189",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.048493938046",
+        "ms": 8119
+      },
+      {
+        "id": "aa98495c3769b2c4",
+        "label": "duplicate",
+        "topic": "\u0417\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u0435 \u0440\u0430\u0443\u043d\u0434\u0430",
+        "key": "81:199",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04816296248001639",
+        "ms": 9157
+      },
+      {
+        "id": "5dc90cbeeae4e9a2",
+        "label": "unrelated",
+        "topic": "\u0420\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044f \u0438 \u0438\u0433\u0440\u043e\u0432\u043e\u0439 \u0445\u043e\u0434",
+        "key": "53:79",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.051389974242",
+        "ms": 1006
+      },
+      {
+        "id": "9627b554d5f370b5",
+        "label": "related",
+        "topic": "Model structures",
+        "key": "90:181",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.046425340763",
+        "ms": 2631
+      },
+      {
+        "id": "f4ae43e20b882c76",
+        "label": "duplicate",
+        "topic": "\u041f\u043e\u0434\u0430\u0440\u043e\u0447\u043d\u0430\u044f \u0443\u043f\u0430\u043a\u043e\u0432\u043a\u0430",
+        "key": "47:239",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05047979143669862",
+        "ms": 3167
+      },
+      {
+        "id": "1cff26eb4012b8e1",
+        "label": "conflict",
+        "topic": "Tunnel length",
+        "key": "80:138",
+        "vote": "invalid",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 1,
+        "price": "0.047831986915",
+        "ms": 1101
+      },
+      {
+        "id": "9aa6bdbe91499585",
+        "label": "unrelated",
+        "topic": "\u041f\u043e\u043b\u043a\u0438 \u0438 \u0440\u0438\u0442\u043c",
+        "key": "13:169",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05072802311062886",
+        "ms": 1077
+      },
+      {
+        "id": "2423574ea5b5734f",
+        "label": "conflict",
+        "topic": "Publication day",
+        "key": "45:59",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04808021858870631",
+        "ms": 1560
+      },
+      {
+        "id": "ca104d9bd3e46919",
+        "label": "related",
+        "topic": "\u041f\u043e\u043a\u0430\u0437 \u043a\u043e\u0440\u043e\u0442\u043a\u043e\u0433\u043e \u043c\u0435\u0442\u0440\u0430",
+        "key": "140:237",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.052713876503",
+        "ms": 1343
+      },
+      {
+        "id": "6dbcd14b6b909dd3",
+        "label": "conflict",
+        "topic": "\u041e\u0447\u0435\u0440\u0435\u0434\u043d\u043e\u0441\u0442\u044c \u043f\u0435\u0441\u0435\u043d",
+        "key": "23:224",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05875418056770663",
+        "ms": 5658
+      },
+      {
+        "id": "26d9a4b5bd698a4c",
+        "label": "related",
+        "topic": "Subscription",
+        "key": "184:219",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.048080218589",
+        "ms": 6694
+      },
+      {
+        "id": "a97a03475a0fe039",
+        "label": "unrelated",
+        "topic": "Miniatures and autumn skies",
+        "key": "6:114",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.045763389633",
+        "ms": 1066
+      },
+      {
+        "id": "2ec669d752ed3a4e",
+        "label": "related",
+        "topic": "Timed entry",
+        "key": "118:216",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04808021858870631",
+        "ms": 1164
+      },
+      {
+        "id": "0bf5f4f910cee2fe",
+        "label": "unrelated",
+        "topic": "Starting board and caf\u00e9 music",
+        "key": "112:208",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.046425340763",
+        "ms": 1854
+      },
+      {
+        "id": "c2653feb49f15a77",
+        "label": "conflict",
+        "topic": "\u041c\u0430\u0441\u0441\u0430 \u0438\u0433\u0440\u0443\u0448\u043a\u0438",
+        "key": "14:222",
+        "vote": "invalid",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 1,
+        "price": "0.05180369369765991",
+        "ms": 967
+      },
+      {
+        "id": "242e321f939da75b",
+        "label": "duplicate",
+        "topic": "Audio guides",
+        "key": "92:213",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.047004548002",
+        "ms": 3364
+      },
+      {
+        "id": "6078d36052dd493f",
+        "label": "related",
+        "topic": "\u0414\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u0440\u0435\u043f\u0435\u0442\u0438\u0446\u0438\u0438",
+        "key": "170:212",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04973509641490791",
+        "ms": 1461
+      },
+      {
+        "id": "7ce5b8494d6628b7",
+        "label": "unrelated",
+        "topic": "Print and orbits",
+        "key": "33:218",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.044356743481",
+        "ms": 1037
+      },
+      {
+        "id": "ef2d67a669c96ddb",
+        "label": "conflict",
+        "topic": "\u041b\u0438\u043c\u0438\u0442 \u043a\u0430\u0440\u0442",
+        "key": "139:155",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05569265658923366",
+        "ms": 1219
+      },
+      {
+        "id": "a8497c37228b566e",
+        "label": "related",
+        "topic": "\u0417\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u0435 \u043f\u0430\u0440\u0442\u0438\u0438",
+        "key": "69:167",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.054286010437",
+        "ms": 4905
+      },
+      {
+        "id": "3c01dd3f9a8bd422",
+        "label": "conflict",
+        "topic": "Starting hand",
+        "key": "187:209",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.043446560676",
+        "ms": 2314
+      },
+      {
+        "id": "cdfedf92bc8d321b",
+        "label": "unrelated",
+        "topic": "\u0418\u0433\u0440\u043e\u0432\u043e\u0435 \u043f\u043e\u043b\u0435 \u0438 \u0430\u0440\u0445\u0438\u0432",
+        "key": "127:160",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04774924302346598",
+        "ms": 1155
+      },
+      {
+        "id": "28f459aafd00be6c",
+        "label": "duplicate",
+        "topic": "Letters page",
+        "key": "110:115",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.050314303655",
+        "ms": 938
+      },
+      {
+        "id": "a34e3a8364a0040e",
+        "label": "conflict",
+        "topic": "\u041f\u0440\u043e\u0441\u043c\u043e\u0442\u0440 \u0440\u0443\u043a\u043e\u043f\u0438\u0441\u0435\u0439",
+        "key": "151:193",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05321033984993127",
+        "ms": 892
+      },
+      {
+        "id": "02f6b4ddb5832e01",
+        "label": "duplicate",
+        "topic": "\u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u044b",
+        "key": "103:214",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.048162962481",
+        "ms": 1296
+      },
+      {
+        "id": "3fbed0d5a992fa73",
+        "label": "conflict",
+        "topic": "Star map scale",
+        "key": "8:95",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.044770462937",
+        "ms": 1052
+      },
+      {
+        "id": "6a2d252e41e5dfe3",
+        "label": "unrelated",
+        "topic": "\u041c\u0445\u0438 \u0438 \u0445\u043e\u0440\u043e\u0432\u044b\u0435 \u0433\u043e\u043b\u043e\u0441\u0430",
+        "key": "182:203",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05436875432827239",
+        "ms": 2255
+      },
+      {
+        "id": "95509622a5e9ed4e",
+        "label": "conflict",
+        "topic": "\u0421\u0442\u0440\u043e\u0439 \u0445\u043e\u0440\u0430",
+        "key": "100:186",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.059664363373",
+        "ms": 962
+      },
+      {
+        "id": "6d329235c03611f6",
+        "label": "duplicate",
+        "topic": "Caf\u00e9 orders",
+        "key": "17:38",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.048493938046",
+        "ms": 1139
+      },
+      {
+        "id": "a65b2b0e86c08e91",
+        "label": "unrelated",
+        "topic": "Town notes",
+        "key": "200:220",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.045018694611",
+        "ms": 1866
+      },
+      {
+        "id": "748758f1b528cd0a",
+        "label": "duplicate",
+        "topic": "Orbit scoring",
+        "key": "91:109",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04650808465381479",
+        "ms": 824
+      },
+      {
+        "id": "93167b7ccd990be2",
+        "label": "unrelated",
+        "topic": "Planetarium and paper",
+        "key": "61:132",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04733552356691558",
+        "ms": 926
+      },
+      {
+        "id": "e2030cf0d44c7acc",
+        "label": "related",
+        "topic": "\u0428\u0438\u0444\u0440\u044b \u0444\u043e\u043d\u0434\u0430",
+        "key": "34:84",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.053044852068",
+        "ms": 892
+      },
+      {
+        "id": "7c7ca987c288937c",
+        "label": "duplicate",
+        "topic": "\u041e\u0431\u043c\u0435\u043d \u0432 \u0438\u0433\u0440\u0435",
+        "key": "1:152",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05709930274150502",
+        "ms": 1055
+      },
+      {
+        "id": "35b6f1f43d08a69d",
+        "label": "related",
+        "topic": "Solar display",
+        "key": "3:131",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.046425340763",
+        "ms": 999
+      },
+      {
+        "id": "04dbddd7c2fa4347",
+        "label": "unrelated",
+        "topic": "\u042d\u043a\u0441\u043b\u0438\u0431\u0440\u0438\u0441 \u0438 \u0430\u043a\u0443\u0441\u0442\u0438\u043a\u0430",
+        "key": "20:63",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05122448645848935",
+        "ms": 1190
+      },
+      {
+        "id": "c0bdfb0620d3ae6e",
+        "label": "conflict",
+        "topic": "\u0412\u0445\u043e\u0434 \u0434\u043b\u044f \u0433\u043e\u0441\u0442\u0435\u0439",
+        "key": "150:227",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.052051925372",
+        "ms": 812
+      },
+      {
+        "id": "53723ea4c37e9622",
+        "label": "unrelated",
+        "topic": "Scones and sculpture",
+        "key": "52:168",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.047252779676",
+        "ms": 779
+      },
+      {
+        "id": "44c7fcdd6ba68d00",
+        "label": "unrelated",
+        "topic": "Editorial and scenery",
+        "key": "97:161",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04568064574071398",
+        "ms": 756
+      },
+      {
+        "id": "78e3b1571a649988",
+        "label": "duplicate",
+        "topic": "\u0424\u043e\u0440\u043c\u0430\u0442 \u0440\u0430\u0431\u043e\u0442",
+        "key": "9:148",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05412052265434215",
+        "ms": 832
+      },
+      {
+        "id": "eae6a9cc21581898",
+        "label": "unrelated",
+        "topic": "Drinks and model scenery",
+        "key": "0:134",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.047666499133",
+        "ms": 1674
+      },
+      {
+        "id": "a80ed783cad6cd0c",
+        "label": "duplicate",
+        "topic": "\u0425\u043e\u0440\u043e\u0432\u044b\u0435 \u043f\u0430\u0440\u0442\u0438\u0438",
+        "key": "183:217",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05643735161102438",
+        "ms": 1016
+      },
+      {
+        "id": "4aac547691d4f875",
+        "label": "related",
+        "topic": "\u0410\u0444\u0438\u0448\u0430 \u043a\u043b\u0443\u0431\u0430",
+        "key": "71:136",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.051058998677",
+        "ms": 1043
+      },
+      {
+        "id": "f61fe05e43dcef53",
+        "label": "unrelated",
+        "topic": "\u0420\u043e\u0441\u0442 \u0440\u0430\u0441\u0442\u0435\u043d\u0438\u0439 \u0438 \u0447\u043b\u0435\u043d\u0441\u0442\u0432\u043e",
+        "key": "119:207",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.053706803198",
+        "ms": 862
+      },
+      {
+        "id": "1b0379e3c8e27cd4",
+        "label": "related",
+        "topic": "Freight trains",
+        "key": "29:72",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04659082854512486",
+        "ms": 1459
+      },
+      {
+        "id": "50111d45f2f3a3ab",
+        "label": "unrelated",
+        "topic": "\u0421\u043c\u0435\u0448\u0435\u043d\u0438\u0435 \u043a\u0440\u0430\u0441\u043e\u043a \u0438 \u043a\u0438\u043d\u043e\u0430\u0440\u0445\u0438\u0432",
+        "key": "78:101",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.053706803199",
+        "ms": 836
+      },
+      {
+        "id": "128db75c73fa32eb",
+        "label": "conflict",
+        "topic": "Gallery access",
+        "key": "41:113",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04973509641490791",
+        "ms": 800
+      },
+      {
+        "id": "e64c0d9dde0b23a6",
+        "label": "unrelated",
+        "topic": "\u041e\u0446\u0438\u0444\u0440\u043e\u0432\u043a\u0430 \u0438 \u043a\u043e\u0441\u0442\u044e\u043c\u044b",
+        "key": "37:86",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.052382900938",
+        "ms": 1077
+      },
+      {
+        "id": "31ee04f76b2a9506",
+        "label": "conflict",
+        "topic": "\u0412\u0445\u043e\u0434 \u043d\u0430 \u043f\u043e\u043a\u0430\u0437",
+        "key": "96:126",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05734753441543528",
+        "ms": 1067
+      },
+      {
+        "id": "212e162b34dda764",
+        "label": "duplicate",
+        "topic": "Missed turns",
+        "key": "120:225",
+        "vote": "invalid",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 1,
+        "price": "0.04179168284914023",
+        "ms": 706
+      },
+      {
+        "id": "b2490133a48b0225",
+        "label": "unrelated",
+        "topic": "\u0421\u0442\u0443\u0434\u0438\u0438 \u0438 \u0440\u0430\u0441\u0442\u0435\u043d\u0438\u044f",
+        "key": "124:177",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.048080218589",
+        "ms": 1363
+      },
+      {
+        "id": "8e80977cc594b111",
+        "label": "conflict",
+        "topic": "Show language",
+        "key": "171:206",
+        "vote": "invalid",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 1,
+        "price": "0.048411194155",
+        "ms": 878
+      },
+      {
+        "id": "2675543b5b2ae070",
+        "label": "conflict",
+        "topic": "\u041f\u043b\u0435\u043d\u044d\u0440",
+        "key": "83:174",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05900241224163687",
+        "ms": 1320
+      },
+      {
+        "id": "300fd912cebbf44d",
+        "label": "duplicate",
+        "topic": "\u0410\u0440\u0445\u0438\u0432\u043d\u044b\u0435 \u043a\u043e\u043f\u0438\u0438",
+        "key": "39:73",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.047831986915",
+        "ms": 1256
+      },
+      {
+        "id": "a85d622256c016b7",
+        "label": "related",
+        "topic": "\u041a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440",
+        "key": "70:123",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04708729189298534",
+        "ms": 811
+      },
+      {
+        "id": "82bcc6eff194f32b",
+        "label": "related",
+        "topic": "\u0412\u044b\u0441\u0442\u0430\u0432\u043a\u0430 \u0440\u0430\u0431\u043e\u0442",
+        "key": "11:27",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.048411194155",
+        "ms": 1460
+      },
+      {
+        "id": "042872dd7df379c3",
+        "label": "conflict",
+        "topic": "\u041f\u0440\u0430\u0432\u0438\u043b\u0430 \u043f\u0440\u043e\u0434\u043b\u0435\u043d\u0438\u044f",
+        "key": "141:235",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05536168102399335",
+        "ms": 1101
+      },
+      {
+        "id": "ee1035996ef4269c",
+        "label": "unrelated",
+        "topic": "\u0428\u0435\u0441\u0442\u0432\u0438\u0435 \u0438 \u0438\u0433\u0440\u0443\u0448\u043a\u0438",
+        "key": "48:156",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.046673572437",
+        "ms": 1113
+      },
+      {
+        "id": "e4680e218785cad0",
+        "label": "unrelated",
+        "topic": "Game actions and street names",
+        "key": "121:163",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.047583755242",
+        "ms": 799
+      },
+      {
+        "id": "1e36c987f40edd5b",
+        "label": "duplicate",
+        "topic": "Dome seating",
+        "key": "107:190",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04783198691477607",
+        "ms": 958
+      },
+      {
+        "id": "bed414ed238a0007",
+        "label": "unrelated",
+        "topic": "Painting and reservations",
+        "key": "40:198",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04766649913215591",
+        "ms": 861
+      },
+      {
+        "id": "0470fe9a25fbae2b",
+        "label": "duplicate",
+        "topic": "Station clock",
+        "key": "31:117",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.048493938046",
+        "ms": 2116
+      },
+      {
+        "id": "271490f4a64b3826",
+        "label": "related",
+        "topic": "\u0426\u0432\u0435\u0442\u043e\u0432\u0430\u044f \u0448\u043a\u0430\u043b\u0430",
+        "key": "55:211",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04783198691477607",
+        "ms": 884
+      },
+      {
+        "id": "83acc3dd31472225",
+        "label": "duplicate",
+        "topic": "Bridge span",
+        "key": "102:236",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.043860280132",
+        "ms": 753
+      },
+      {
+        "id": "00e66b1e497e1826",
+        "label": "duplicate",
+        "topic": "\u0422\u0438\u0442\u0440\u044b",
+        "key": "15:210",
+        "vote": "invalid",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 1,
+        "price": "0.045515157959",
+        "ms": 805
+      },
+      {
+        "id": "f97b22d9cd6c67c4",
+        "label": "related",
+        "topic": "Trading fuel",
+        "key": "58:197",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.045018694611",
+        "ms": 950
+      },
+      {
+        "id": "adc55328e6eaafb9",
+        "label": "duplicate",
+        "topic": "\u0427\u0438\u0442\u0430\u043b\u044c\u043d\u044b\u0439 \u0437\u0430\u043b",
+        "key": "75:133",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05378954708910182",
+        "ms": 1166
+      },
+      {
+        "id": "15dc1c24da8a6db6",
+        "label": "related",
+        "topic": "\u041e\u0446\u0435\u043d\u043a\u0430 \u043a\u043e\u043c\u043f\u043e\u0437\u0438\u0446\u0438\u0439",
+        "key": "54:88",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.051638205916",
+        "ms": 1947
+      },
+      {
+        "id": "2ca593ac10bfd5df",
+        "label": "conflict",
+        "topic": "\u0417\u0430\u044f\u0432\u043a\u0430 \u043d\u0430 \u0440\u0435\u0437\u0438\u0434\u0435\u043d\u0446\u0438\u044e",
+        "key": "195:226",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05370680319779175",
+        "ms": 899
+      },
+      {
+        "id": "e40fbd6ba8647a95",
+        "label": "related",
+        "topic": "Biscuit orders",
+        "key": "229:232",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.047087291893",
+        "ms": 807
+      },
+      {
+        "id": "3dae963833b05180",
+        "label": "related",
+        "topic": "\u0412\u044b\u0431\u043e\u0440 \u043e\u0441\u043d\u043e\u0432\u044b",
+        "key": "43:105",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05436875432827239",
+        "ms": 814
+      },
+      {
+        "id": "39a0e5cad2517be1",
+        "label": "conflict",
+        "topic": "Breakfast hours",
+        "key": "2:74",
+        "vote": "invalid",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 1,
+        "price": "0.049155889177",
+        "ms": 928
+      },
+      {
+        "id": "a93c41bed7cd52e7",
+        "label": "conflict",
+        "topic": "\u041e\u0431\u043c\u0435\u043d \u0432 \u0438\u0433\u0440\u0435",
+        "key": "46:51",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.0510589986758692",
+        "ms": 1136
+      },
+      {
+        "id": "340973059458c3be",
+        "label": "conflict",
+        "topic": "\u041d\u0430\u0447\u0430\u043b\u043e \u0432\u044b\u0441\u0442\u0430\u0432\u043a\u0438",
+        "key": "87:178",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05138997424110951",
+        "ms": 1762
+      },
+      {
+        "id": "4c64fa0cb19853c8",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0444\u0435\u0441\u0442\u0438\u0432\u0430\u043b\u044c",
+        "key": "89:146",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.054037778764",
+        "ms": 1570
+      },
+      {
+        "id": "e2931ef26e490a26",
+        "label": "related",
+        "topic": "\u041c\u0430\u0441\u0442\u0435\u0440\u0441\u043a\u0438\u0435 \u0444\u0435\u0441\u0442\u0438\u0432\u0430\u043b\u044f",
+        "key": "68:234",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04625985297988455",
+        "ms": 1095
+      },
+      {
+        "id": "e21f7a95b8405cca",
+        "label": "duplicate",
+        "topic": "\u041a\u043d\u0438\u0436\u043d\u0430\u044f \u0431\u0440\u043e\u043d\u044c",
+        "key": "180:201",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.052796620394",
+        "ms": 1218
+      },
+      {
+        "id": "ad1ecf31752683f4",
+        "label": "duplicate",
+        "topic": "Museum opening",
+        "key": "85:108",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04584613352333414",
+        "ms": 956
+      },
+      {
+        "id": "42495c87c1ac5174",
+        "label": "conflict",
+        "topic": "Train livery",
+        "key": "5:221",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.049569608633",
+        "ms": 857
+      },
+      {
+        "id": "aa0e6490d1f146aa",
+        "label": "related",
+        "topic": "\u0410\u043b\u043b\u0435\u0438 \u0441\u0430\u0434\u0430",
+        "key": "67:159",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.0468390602190551",
+        "ms": 1450
+      },
+      {
+        "id": "a10f23c548495957",
+        "label": "duplicate",
+        "topic": "\u0414\u0438\u0441\u043a\u0443\u0441\u0441\u0438\u044f \u043e \u043a\u0438\u043d\u043e",
+        "key": "62:179",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05445149821958247",
+        "ms": 824
+      },
+      {
+        "id": "9a76ddfbd0f455a0",
+        "label": "related",
+        "topic": "\u0418\u0433\u0440\u043e\u0432\u044b\u0435 \u043e\u0447\u043a\u0438",
+        "key": "44:94",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.047087291894",
+        "ms": 1133
+      },
+      {
+        "id": "bd67614ddd8a7a3c",
+        "label": "unrelated",
+        "topic": "\u041c\u0430\u0442\u0435\u0440\u0438\u0430\u043b \u0438 \u0437\u0430\u044f\u0432\u043a\u0438",
+        "key": "42:176",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04832845026263655",
+        "ms": 845
+      },
+      {
+        "id": "f4f7a533e68df9ae",
+        "label": "unrelated",
+        "topic": "\u041c\u043e\u043d\u0435\u0442\u044b \u0438 \u043f\u0440\u043e\u0435\u043a\u0442\u043e\u0440",
+        "key": "93:147",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.050728023111",
+        "ms": 893
+      },
+      {
+        "id": "03c9d1ee7ee0299b",
+        "label": "unrelated",
+        "topic": "\u0424\u043e\u043d\u0434 \u0438 \u043c\u0443\u0437\u044b\u043a\u0430",
+        "key": "192:230",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04865942582787686",
+        "ms": 823
+      },
+      {
+        "id": "33240a8395a1974d",
+        "label": "unrelated",
+        "topic": "\u0424\u043b\u043e\u0440\u0438\u0441\u0442\u0438\u043a\u0430 \u0438 \u043a\u0438\u043d\u043e",
+        "key": "28:50",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.048162962481",
+        "ms": 1411
+      },
+      {
+        "id": "2b99648561e388f3",
+        "label": "duplicate",
+        "topic": "Gazette masthead",
+        "key": "128:228",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04551515795809383",
+        "ms": 902
+      },
+      {
+        "id": "5a3655f6b05f4b22",
+        "label": "related",
+        "topic": "\u0412\u044b\u0435\u0437\u0434 \u0445\u043e\u0440\u0430",
+        "key": "12:137",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.056354607721",
+        "ms": 1366
+      },
+      {
+        "id": "67f1bbd9ab280e4d",
+        "label": "unrelated",
+        "topic": "\u0426\u0432\u0435\u0442\u0435\u043d\u0438\u0435 \u0438 \u043f\u0435\u0440\u0441\u043f\u0435\u043a\u0442\u0438\u0432\u0430",
+        "key": "10:99",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05569265658923366",
+        "ms": 1999
+      },
+      {
+        "id": "bb2f1ce7ff1c295e",
+        "label": "conflict",
+        "topic": "Tie resolution",
+        "key": "22:231",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.051389974242",
+        "ms": 1134
+      },
+      {
+        "id": "18e14a02a4e328dd",
+        "label": "conflict",
+        "topic": "Page layout",
+        "key": "35:188",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04708729189298534",
+        "ms": 738
+      },
+      {
+        "id": "b6bdd8bf373d3b98",
+        "label": "related",
+        "topic": "\u0420\u0430\u0441\u0441\u0430\u0434\u0430 \u043d\u0430 \u0432\u044b\u0441\u0442\u0430\u0432\u043a\u0435",
+        "key": "135:149",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.055196193242",
+        "ms": 929
+      },
+      {
+        "id": "4e26d658fcd62804",
+        "label": "conflict",
+        "topic": "\u0412\u0440\u0435\u043c\u044f \u043f\u0435\u0440\u0435\u0440\u044b\u0432\u0430",
+        "key": "7:30",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.054037778764",
+        "ms": 995
+      },
+      {
+        "id": "c4b0404dd31a9468",
+        "label": "conflict",
+        "topic": "\u0427\u0438\u0441\u043b\u043e \u0441\u0446\u0435\u043d",
+        "key": "57:145",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05039704754538855",
+        "ms": 2513
+      },
+      {
+        "id": "2e9387a2f5191b7c",
+        "label": "related",
+        "topic": "\u0412\u044b\u0434\u0430\u0447\u0430 \u0436\u0443\u0440\u043d\u0430\u043b\u043e\u0432",
+        "key": "104:185",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.051224486459",
+        "ms": 884
+      },
+      {
+        "id": "b49cf92bfac0187a",
+        "label": "conflict",
+        "topic": "\u041e\u0442\u043a\u0440\u044b\u0442\u0438\u0435 \u0441\u0430\u0434\u0430",
+        "key": "25:172",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05072802311062886",
+        "ms": 837
+      },
+      {
+        "id": "207d08653de91918",
+        "label": "unrelated",
+        "topic": "\u0421\u0430\u0434 \u0438 \u0438\u0433\u0440\u043e\u0432\u044b\u0435 \u0440\u043e\u043b\u0438",
+        "key": "36:153",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.045680645741",
+        "ms": 2010
+      },
+      {
+        "id": "a23299227c9009b2",
+        "label": "conflict",
+        "topic": "Tea refills",
+        "key": "19:233",
+        "vote": "conflict",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05287936428469095",
+        "ms": 869
+      },
+      {
+        "id": "92c97bda0f0d5793",
+        "label": "related",
+        "topic": "Lunch menu",
+        "key": "162:166",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.049238633068",
+        "ms": 1176
+      },
+      {
+        "id": "2537a598f965e8f6",
+        "label": "duplicate",
+        "topic": "\u0420\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044f \u044d\u043a\u0441\u043f\u043e\u043d\u0430\u0442\u043e\u0432",
+        "key": "26:205",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05412052265434215",
+        "ms": 1024
+      },
+      {
+        "id": "c7f24c1ab598a3b9",
+        "label": "duplicate",
+        "topic": "\u0421\u0430\u0434\u043e\u0432\u044b\u0435 \u044d\u043a\u0441\u043a\u0443\u0440\u0441\u0438\u0438",
+        "key": "129:194",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.050810767002",
+        "ms": 906
+      },
+      {
+        "id": "ee5294f05489320f",
+        "label": "duplicate",
+        "topic": "\u0422\u0430\u0431\u043b\u0438\u0447\u043a\u0438 \u043d\u0430 \u0432\u044b\u0441\u0442\u0430\u0432\u043a\u0435",
+        "key": "49:142",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05511344935006311",
+        "ms": 1378
+      },
+      {
+        "id": "dcc86c57ccaf50ee",
+        "label": "related",
+        "topic": "\u0424\u043e\u0442\u043e\u043a\u043e\u043b\u043b\u0435\u043a\u0446\u0438\u044f",
+        "key": "175:238",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05163820591503975",
+        "ms": 1111
+      },
+      {
+        "id": "9b072fb6c4b0478b",
+        "label": "related",
+        "topic": "Exhibit codes",
+        "key": "4:158",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.047087291893",
+        "ms": 974
+      },
+      {
+        "id": "4cb7ee4665a03fa6",
+        "label": "unrelated",
+        "topic": "Textiles and pastry",
+        "key": "18:154",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04659082854512486",
+        "ms": 1057
+      },
+      {
+        "id": "039f8b56aed7a200",
+        "label": "related",
+        "topic": "Proofreading",
+        "key": "111:130",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04675631632774502",
+        "ms": 946
+      },
+      {
+        "id": "4cba46dfabaa1698",
+        "label": "duplicate",
+        "topic": "\u0418\u0433\u0440\u043e\u0432\u044b\u0435 \u043e\u0447\u043a\u0438",
+        "key": "122:165",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.058257717221",
+        "ms": 2613
+      },
+      {
+        "id": "626c53789179da41",
+        "label": "duplicate",
+        "topic": "\u0425\u0440\u0430\u043d\u0435\u043d\u0438\u0435 \u043a\u0438\u0441\u0442\u0435\u0439",
+        "key": "16:223",
+        "vote": "duplicate",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05776125387198566",
+        "ms": 912
+      }
+    ]
+  },
+  "split": {
+    "direct": {
+      "duplicate": {
+        "precision": {
+          "k": 23,
+          "n": 23,
+          "value": 1.0,
+          "wilson95": [
+            0.8568788745827374,
+            1
+          ]
+        },
+        "recall": {
+          "k": 23,
+          "n": 30,
+          "value": 0.7666666666666667,
+          "wilson95": [
+            0.5907132766967574,
+            0.8820776078949878
+          ]
+        },
+        "passed": false,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.6060606060606061,
+            "high": 0.9117647058823529
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 27,
+          "n": 27,
+          "value": 1.0,
+          "wilson95": [
+            0.8754409628553641,
+            1
+          ]
+        },
+        "recall": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "passed": true,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.7777777777777778,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "invalid": 7,
+          "duplicate": 23
+        },
+        "conflict": {
+          "conflict": 27,
+          "invalid": 3
+        },
+        "related": {
+          "related": 27,
+          "invalid": 3
+        },
+        "unrelated": {
+          "related": 30
+        }
+      },
+      "price": "10.26104288163471768",
+      "calls": 240,
+      "median": 2228.5,
+      "p95": 4945,
+      "rejected": 13,
+      "invalidResponses": 18,
+      "known": 120,
+      "unknown": 0,
+      "retrieved": 60
+    },
+    "priority": {
+      "duplicate": {
+        "precision": {
+          "k": 23,
+          "n": 23,
+          "value": 1.0,
+          "wilson95": [
+            0.8568788745827374,
+            1
+          ]
+        },
+        "recall": {
+          "k": 23,
+          "n": 30,
+          "value": 0.7666666666666667,
+          "wilson95": [
+            0.5907132766967574,
+            0.8820776078949878
+          ]
+        },
+        "passed": false,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.6060606060606061,
+            "high": 0.9117647058823529
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 27,
+          "n": 27,
+          "value": 1.0,
+          "wilson95": [
+            0.8754409628553641,
+            1
+          ]
+        },
+        "recall": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "passed": true,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.7777777777777778,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "invalid": 7,
+          "duplicate": 23
+        },
+        "conflict": {
+          "conflict": 27,
+          "invalid": 3
+        },
+        "related": {
+          "related": 27,
+          "invalid": 3
+        },
+        "unrelated": {
+          "missed": 30
+        }
+      },
+      "price": "7.68473961281708893",
+      "calls": 180,
+      "median": 2228.5,
+      "p95": 4823,
+      "rejected": 13,
+      "invalidResponses": 18,
+      "known": 90,
+      "unknown": 713,
+      "retrieved": 60
+    },
+    "all": {
+      "duplicate": {
+        "precision": {
+          "k": 23,
+          "n": 23,
+          "value": 1.0,
+          "wilson95": [
+            0.8568788745827374,
+            1
+          ]
+        },
+        "recall": {
+          "k": 23,
+          "n": 30,
+          "value": 0.7666666666666667,
+          "wilson95": [
+            0.5907132766967574,
+            0.8820776078949878
+          ]
+        },
+        "passed": false,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.6060606060606061,
+            "high": 0.9117647058823529
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 27,
+          "n": 27,
+          "value": 1.0,
+          "wilson95": [
+            0.8754409628553641,
+            1
+          ]
+        },
+        "recall": {
+          "k": 27,
+          "n": 30,
+          "value": 0.9,
+          "wilson95": [
+            0.7437855868473339,
+            0.9654007400402839
+          ]
+        },
+        "passed": true,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.7777777777777778,
+            "high": 1.0
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "invalid": 7,
+          "duplicate": 23
+        },
+        "conflict": {
+          "conflict": 27,
+          "invalid": 3
+        },
+        "related": {
+          "related": 27,
+          "invalid": 3
+        },
+        "unrelated": {
+          "missed": 30
+        }
+      },
+      "price": "7.68473961281708893",
+      "calls": 180,
+      "median": 2228.5,
+      "p95": 4823,
+      "rejected": 13,
+      "invalidResponses": 18,
+      "known": 90,
+      "unknown": 1157,
+      "retrieved": 60
+    },
+    "pass": false,
+    "decisions": [
+      {
+        "id": "194ea65a7a199b95",
+        "label": "unrelated",
+        "topic": "Dice and exhibits",
+        "key": "116:144",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.10218870576931936",
+        "ms": 3335
+      },
+      {
+        "id": "f4048c0c24631376",
+        "label": "duplicate",
+        "topic": "\u0427\u0430\u0441\u0442\u043e\u0442\u0430 \u0440\u0435\u043f\u0435\u0442\u0438\u0446\u0438\u0439",
+        "key": "125:204",
+        "vote": "invalid",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 1,
+        "price": "0.09640866885232646",
+        "ms": 1912
+      },
+      {
+        "id": "254d638750c6ca24",
+        "label": "related",
+        "topic": "Eclipse card",
+        "key": "24:65",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.0865621457858999",
+        "ms": 3383
+      },
+      {
+        "id": "d7573a88dd0394f4",
+        "label": "related",
+        "topic": "Sky show",
+        "key": "76:191",
+        "vote": "invalid",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 1,
+        "price": "0.08333513402452007",
+        "ms": 1906
+      },
+      {
+        "id": "025afc3ad927f305",
+        "label": "duplicate",
+        "topic": "Tea service",
+        "key": "82:143",
+        "vote": "invalid",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 2,
+        "price": "0.08846525528613254",
+        "ms": 2247
+      },
+      {
+        "id": "af0de51ca16a8b04",
+        "label": "unrelated",
+        "topic": "\u041c\u0430\u0440\u043a\u0435\u0440\u044b \u0438 \u0431\u0443\u043c\u0430\u0433\u0430",
+        "key": "64:164",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08780932189352717",
+        "ms": 3846
+      },
+      {
+        "id": "2a07b99bdbf8a16f",
+        "label": "conflict",
+        "topic": "\u0421\u0440\u043e\u043a \u0432\u044b\u0434\u0430\u0447\u0438",
+        "key": "60:77",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.07871351158638765",
+        "ms": 1982
+      },
+      {
+        "id": "2deb6a5e91418cad",
+        "label": "conflict",
+        "topic": "\u041f\u0435\u0440\u0432\u044b\u0439 \u0445\u043e\u0434",
+        "key": "21:157",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08831180297837229",
+        "ms": 2385
+      },
+      {
+        "id": "f85dae5749fcd400",
+        "label": "related",
+        "topic": "\u041f\u0440\u0438\u0447\u0430\u043b \u0432 \u0438\u0433\u0440\u0435",
+        "key": "202:215",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09243696206923334",
+        "ms": 1969
+      },
+      {
+        "id": "bd8c6cd9e737a814",
+        "label": "duplicate",
+        "topic": "Cloudy evenings",
+        "key": "32:98",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.087141353026",
+        "ms": 2875
+      },
+      {
+        "id": "eece4e67b0a8dfcf",
+        "label": "conflict",
+        "topic": "Admission",
+        "key": "173:196",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08300415845910988",
+        "ms": 8552
+      },
+      {
+        "id": "c966046492917258",
+        "label": "conflict",
+        "topic": "\u0421\u043e\u0441\u0442\u0430\u0432 \u043d\u0430\u0431\u043e\u0440\u0430",
+        "key": "56:66",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.082023267239",
+        "ms": 2539
+      },
+      {
+        "id": "7266ef6a2c0cc683",
+        "label": "duplicate",
+        "topic": "\u041f\u0430\u0440\u0430\u0434 \u0444\u043e\u043d\u0430\u0440\u0435\u0439",
+        "key": "106:189",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08714135302496198",
+        "ms": 1760
+      },
+      {
+        "id": "aa98495c3769b2c4",
+        "label": "duplicate",
+        "topic": "\u0417\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u0435 \u0440\u0430\u0443\u043d\u0434\u0430",
+        "key": "81:199",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.086479401895",
+        "ms": 2280
+      },
+      {
+        "id": "5dc90cbeeae4e9a2",
+        "label": "unrelated",
+        "topic": "\u0420\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044f \u0438 \u0438\u0433\u0440\u043e\u0432\u043e\u0439 \u0445\u043e\u0434",
+        "key": "53:79",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.0929334254175047",
+        "ms": 1995
+      },
+      {
+        "id": "9627b554d5f370b5",
+        "label": "related",
+        "topic": "Model structures",
+        "key": "90:181",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08300415845920998",
+        "ms": 5642
+      },
+      {
+        "id": "f4ae43e20b882c76",
+        "label": "duplicate",
+        "topic": "\u041f\u043e\u0434\u0430\u0440\u043e\u0447\u043d\u0430\u044f \u0443\u043f\u0430\u043a\u043e\u0432\u043a\u0430",
+        "key": "47:239",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09111305980809383",
+        "ms": 3010
+      },
+      {
+        "id": "1cff26eb4012b8e1",
+        "label": "conflict",
+        "topic": "Tunnel length",
+        "key": "80:138",
+        "vote": "invalid",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 2,
+        "price": "0.085817450765",
+        "ms": 1735
+      },
+      {
+        "id": "9aa6bdbe91499585",
+        "label": "unrelated",
+        "topic": "\u041f\u043e\u043b\u043a\u0438 \u0438 \u0440\u0438\u0442\u043c",
+        "key": "13:169",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.092354218178",
+        "ms": 1943
+      },
+      {
+        "id": "2423574ea5b5734f",
+        "label": "conflict",
+        "topic": "Publication day",
+        "key": "45:59",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08631391411151309",
+        "ms": 1637
+      },
+      {
+        "id": "ca104d9bd3e46919",
+        "label": "related",
+        "topic": "\u041f\u043e\u043a\u0430\u0437 \u043a\u043e\u0440\u043e\u0442\u043a\u043e\u0433\u043e \u043c\u0435\u0442\u0440\u0430",
+        "key": "140:237",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.095581229940",
+        "ms": 4574
+      },
+      {
+        "id": "6dbcd14b6b909dd3",
+        "label": "conflict",
+        "topic": "\u041e\u0447\u0435\u0440\u0435\u0434\u043d\u043e\u0441\u0442\u044c \u043f\u0435\u0441\u0435\u043d",
+        "key": "23:224",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08715338849971354",
+        "ms": 2270
+      },
+      {
+        "id": "26d9a4b5bd698a4c",
+        "label": "related",
+        "topic": "Subscription",
+        "key": "184:219",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08631391411151309",
+        "ms": 1674
+      },
+      {
+        "id": "a97a03475a0fe039",
+        "label": "unrelated",
+        "topic": "Miniatures and autumn skies",
+        "key": "6:114",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.082424951221",
+        "ms": 4996
+      },
+      {
+        "id": "2ec669d752ed3a4e",
+        "label": "related",
+        "topic": "Timed entry",
+        "key": "118:216",
+        "vote": "invalid",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 2,
+        "price": "0.07042708698033382",
+        "ms": 3952
+      },
+      {
+        "id": "0bf5f4f910cee2fe",
+        "label": "unrelated",
+        "topic": "Starting board and caf\u00e9 music",
+        "key": "112:208",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08300415846120998",
+        "ms": 4838
+      },
+      {
+        "id": "c2653feb49f15a77",
+        "label": "conflict",
+        "topic": "\u041c\u0430\u0441\u0441\u0430 \u0438\u0433\u0440\u0443\u0448\u043a\u0438",
+        "key": "14:222",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09425732767728077",
+        "ms": 2426
+      },
+      {
+        "id": "242e321f939da75b",
+        "label": "duplicate",
+        "topic": "Audio guides",
+        "key": "92:213",
+        "vote": "invalid",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 1,
+        "price": "0.08391434126514023",
+        "ms": 4823
+      },
+      {
+        "id": "6078d36052dd493f",
+        "label": "related",
+        "topic": "\u0414\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u0440\u0435\u043f\u0435\u0442\u0438\u0446\u0438\u0438",
+        "key": "170:212",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08962366976561319",
+        "ms": 1765
+      },
+      {
+        "id": "7ce5b8494d6628b7",
+        "label": "unrelated",
+        "topic": "Print and orbits",
+        "key": "33:218",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.07911519556807815",
+        "ms": 1915
+      },
+      {
+        "id": "ef2d67a669c96ddb",
+        "label": "conflict",
+        "topic": "\u041b\u0438\u043c\u0438\u0442 \u043a\u0430\u0440\u0442",
+        "key": "139:155",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.07954095049931789",
+        "ms": 2861
+      },
+      {
+        "id": "a8497c37228b566e",
+        "label": "related",
+        "topic": "\u0417\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u0435 \u043f\u0430\u0440\u0442\u0438\u0438",
+        "key": "69:167",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.07970643828210861",
+        "ms": 3344
+      },
+      {
+        "id": "3c01dd3f9a8bd422",
+        "label": "conflict",
+        "topic": "Starting hand",
+        "key": "187:209",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08101830506769062",
+        "ms": 2801
+      },
+      {
+        "id": "cdfedf92bc8d321b",
+        "label": "unrelated",
+        "topic": "\u0418\u0433\u0440\u043e\u0432\u043e\u0435 \u043f\u043e\u043b\u0435 \u0438 \u0430\u0440\u0445\u0438\u0432",
+        "key": "127:160",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08590019465617127",
+        "ms": 2796
+      },
+      {
+        "id": "28f459aafd00be6c",
+        "label": "duplicate",
+        "topic": "Letters page",
+        "key": "110:115",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09078208424347367",
+        "ms": 3748
+      },
+      {
+        "id": "a34e3a8364a0040e",
+        "label": "conflict",
+        "topic": "\u041f\u0440\u043e\u0441\u043c\u043e\u0442\u0440 \u0440\u0443\u043a\u043e\u043f\u0438\u0441\u0435\u0439",
+        "key": "151:193",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09657415663432646",
+        "ms": 2189
+      },
+      {
+        "id": "02f6b4ddb5832e01",
+        "label": "duplicate",
+        "topic": "\u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u044b",
+        "key": "103:214",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08647940189472167",
+        "ms": 2343
+      },
+      {
+        "id": "3fbed0d5a992fa73",
+        "label": "conflict",
+        "topic": "Star map scale",
+        "key": "8:95",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.07969440280700838",
+        "ms": 1812
+      },
+      {
+        "id": "6a2d252e41e5dfe3",
+        "label": "unrelated",
+        "topic": "\u041c\u0445\u0438 \u0438 \u0445\u043e\u0440\u043e\u0432\u044b\u0435 \u0433\u043e\u043b\u043e\u0441\u0430",
+        "key": "182:203",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.0978980588958071",
+        "ms": 1576
+      },
+      {
+        "id": "95509622a5e9ed4e",
+        "label": "conflict",
+        "topic": "\u0421\u0442\u0440\u043e\u0439 \u0445\u043e\u0440\u0430",
+        "key": "100:186",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08152680389101549",
+        "ms": 1898
+      },
+      {
+        "id": "6d329235c03611f6",
+        "label": "duplicate",
+        "topic": "Caf\u00e9 orders",
+        "key": "17:38",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08614842632924102",
+        "ms": 1977
+      },
+      {
+        "id": "a65b2b0e86c08e91",
+        "label": "unrelated",
+        "topic": "Town notes",
+        "key": "200:220",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08043909782893863",
+        "ms": 1709
+      },
+      {
+        "id": "748758f1b528cd0a",
+        "label": "duplicate",
+        "topic": "Orbit scoring",
+        "key": "91:109",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08316964624220998",
+        "ms": 1604
+      },
+      {
+        "id": "93167b7ccd990be2",
+        "label": "unrelated",
+        "topic": "Planetarium and paper",
+        "key": "61:132",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.084328060721",
+        "ms": 2581
+      },
+      {
+        "id": "e2030cf0d44c7acc",
+        "label": "related",
+        "topic": "\u0428\u0438\u0444\u0440\u044b \u0444\u043e\u043d\u0434\u0430",
+        "key": "34:84",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09624318106970631",
+        "ms": 2504
+      },
+      {
+        "id": "7c7ca987c288937c",
+        "label": "duplicate",
+        "topic": "\u041e\u0431\u043c\u0435\u043d \u0432 \u0438\u0433\u0440\u0435",
+        "key": "1:152",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08384363284731034",
+        "ms": 2210
+      },
+      {
+        "id": "35b6f1f43d08a69d",
+        "label": "related",
+        "topic": "Solar display",
+        "key": "3:131",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.083004158460",
+        "ms": 1641
+      },
+      {
+        "id": "04dbddd7c2fa4347",
+        "label": "unrelated",
+        "topic": "\u042d\u043a\u0441\u043b\u0438\u0431\u0440\u0438\u0441 \u0438 \u0430\u043a\u0443\u0441\u0442\u0438\u043a\u0430",
+        "key": "20:63",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09210598650426438",
+        "ms": 3168
+      },
+      {
+        "id": "c0bdfb0620d3ae6e",
+        "label": "conflict",
+        "topic": "\u0412\u0445\u043e\u0434 \u0434\u043b\u044f \u0433\u043e\u0441\u0442\u0435\u0439",
+        "key": "150:227",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09425732767728077",
+        "ms": 1528
+      },
+      {
+        "id": "53723ea4c37e9622",
+        "label": "unrelated",
+        "topic": "Scones and sculpture",
+        "key": "52:168",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.084162572939",
+        "ms": 2479
+      },
+      {
+        "id": "44c7fcdd6ba68d00",
+        "label": "unrelated",
+        "topic": "Editorial and scenery",
+        "key": "97:161",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08151476841552844",
+        "ms": 1695
+      },
+      {
+        "id": "78e3b1571a649988",
+        "label": "duplicate",
+        "topic": "\u0424\u043e\u0440\u043c\u0430\u0442 \u0440\u0430\u0431\u043e\u0442",
+        "key": "9:148",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.07788607267314733",
+        "ms": 3160
+      },
+      {
+        "id": "eae6a9cc21581898",
+        "label": "unrelated",
+        "topic": "Drinks and model scenery",
+        "key": "0:134",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.085486475201",
+        "ms": 1746
+      },
+      {
+        "id": "a80ed783cad6cd0c",
+        "label": "duplicate",
+        "topic": "\u0425\u043e\u0440\u043e\u0432\u044b\u0435 \u043f\u0430\u0440\u0442\u0438\u0438",
+        "key": "183:217",
+        "vote": "invalid",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 1,
+        "price": "0.08251973058634905",
+        "ms": 2851
+      },
+      {
+        "id": "4aac547691d4f875",
+        "label": "related",
+        "topic": "\u0410\u0444\u0438\u0448\u0430 \u043a\u043b\u0443\u0431\u0430",
+        "key": "71:136",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.092271474287",
+        "ms": 1726
+      },
+      {
+        "id": "f61fe05e43dcef53",
+        "label": "unrelated",
+        "topic": "\u0420\u043e\u0441\u0442 \u0440\u0430\u0441\u0442\u0435\u043d\u0438\u0439 \u0438 \u0447\u043b\u0435\u043d\u0441\u0442\u0432\u043e",
+        "key": "119:207",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08780932189304743",
+        "ms": 4945
+      },
+      {
+        "id": "1b0379e3c8e27cd4",
+        "label": "related",
+        "topic": "Freight trains",
+        "key": "29:72",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08333513402452007",
+        "ms": 1732
+      },
+      {
+        "id": "50111d45f2f3a3ab",
+        "label": "unrelated",
+        "topic": "\u0421\u043c\u0435\u0448\u0435\u043d\u0438\u0435 \u043a\u0440\u0430\u0441\u043e\u043a \u0438 \u043a\u0438\u043d\u043e\u0430\u0440\u0445\u0438\u0432",
+        "key": "78:101",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.087561090221",
+        "ms": 3179
+      },
+      {
+        "id": "128db75c73fa32eb",
+        "label": "conflict",
+        "topic": "Gallery access",
+        "key": "41:113",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.089623669765",
+        "ms": 2897
+      },
+      {
+        "id": "e64c0d9dde0b23a6",
+        "label": "unrelated",
+        "topic": "\u041e\u0446\u0438\u0444\u0440\u043e\u0432\u043a\u0430 \u0438 \u043a\u043e\u0441\u0442\u044e\u043c\u044b",
+        "key": "37:86",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09491927880776141",
+        "ms": 1959
+      },
+      {
+        "id": "31ee04f76b2a9506",
+        "label": "conflict",
+        "topic": "\u0412\u0445\u043e\u0434 \u043d\u0430 \u043f\u043e\u043a\u0430\u0437",
+        "key": "96:126",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08434009619517082",
+        "ms": 2997
+      },
+      {
+        "id": "212e162b34dda764",
+        "label": "duplicate",
+        "topic": "Missed turns",
+        "key": "120:225",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.092105986506",
+        "ms": 1809
+      },
+      {
+        "id": "b2490133a48b0225",
+        "label": "unrelated",
+        "topic": "\u0421\u0442\u0443\u0434\u0438\u0438 \u0438 \u0440\u0430\u0441\u0442\u0435\u043d\u0438\u044f",
+        "key": "124:177",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08631391411151309",
+        "ms": 1663
+      },
+      {
+        "id": "8e80977cc594b111",
+        "label": "conflict",
+        "topic": "Show language",
+        "key": "171:206",
+        "vote": "invalid",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 2,
+        "price": "0.086975865243",
+        "ms": 1767
+      },
+      {
+        "id": "2675543b5b2ae070",
+        "label": "conflict",
+        "topic": "\u041f\u043b\u0435\u043d\u044d\u0440",
+        "key": "83:174",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08764985184813197",
+        "ms": 2953
+      },
+      {
+        "id": "300fd912cebbf44d",
+        "label": "duplicate",
+        "topic": "\u0410\u0440\u0445\u0438\u0432\u043d\u044b\u0435 \u043a\u043e\u043f\u0438\u0438",
+        "key": "39:73",
+        "vote": "invalid",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 2,
+        "price": "0.069434160286",
+        "ms": 1602
+      },
+      {
+        "id": "a85d622256c016b7",
+        "label": "related",
+        "topic": "\u041a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440",
+        "key": "70:123",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08532098741579212",
+        "ms": 2163
+      },
+      {
+        "id": "82bcc6eff194f32b",
+        "label": "related",
+        "topic": "\u0412\u044b\u0441\u0442\u0430\u0432\u043a\u0430 \u0440\u0430\u0431\u043e\u0442",
+        "key": "11:27",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.086975865243",
+        "ms": 2379
+      },
+      {
+        "id": "042872dd7df379c3",
+        "label": "conflict",
+        "topic": "\u041f\u0440\u0430\u0432\u0438\u043b\u0430 \u043f\u0440\u043e\u0434\u043b\u0435\u043d\u0438\u044f",
+        "key": "141:235",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08036838941248844",
+        "ms": 2602
+      },
+      {
+        "id": "ee1035996ef4269c",
+        "label": "unrelated",
+        "topic": "\u0428\u0435\u0441\u0442\u0432\u0438\u0435 \u0438 \u0438\u0433\u0440\u0443\u0448\u043a\u0438",
+        "key": "48:156",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08325239013304012",
+        "ms": 1699
+      },
+      {
+        "id": "e4680e218785cad0",
+        "label": "unrelated",
+        "topic": "Game actions and street names",
+        "key": "121:163",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.084328060721",
+        "ms": 3927
+      },
+      {
+        "id": "1e36c987f40edd5b",
+        "label": "duplicate",
+        "topic": "Dome seating",
+        "key": "107:190",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.084824524069",
+        "ms": 2614
+      },
+      {
+        "id": "bed414ed238a0007",
+        "label": "unrelated",
+        "topic": "Painting and reservations",
+        "key": "40:198",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08548647519886119",
+        "ms": 5453
+      },
+      {
+        "id": "0470fe9a25fbae2b",
+        "label": "duplicate",
+        "topic": "Station clock",
+        "key": "31:117",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.0871413530266519",
+        "ms": 1798
+      },
+      {
+        "id": "271490f4a64b3826",
+        "label": "related",
+        "topic": "\u0426\u0432\u0435\u0442\u043e\u0432\u0430\u044f \u0448\u043a\u0430\u043b\u0430",
+        "key": "55:211",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.06928070797673626",
+        "ms": 5780
+      },
+      {
+        "id": "83acc3dd31472225",
+        "label": "duplicate",
+        "topic": "Bridge span",
+        "key": "102:236",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08383159737221069",
+        "ms": 4408
+      },
+      {
+        "id": "00e66b1e497e1826",
+        "label": "duplicate",
+        "topic": "\u0422\u0438\u0442\u0440\u044b",
+        "key": "15:210",
+        "vote": "invalid",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 1,
+        "price": "0.075569243718",
+        "ms": 2144
+      },
+      {
+        "id": "f97b22d9cd6c67c4",
+        "label": "related",
+        "topic": "Trading fuel",
+        "key": "58:197",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.07994263448093863",
+        "ms": 2928
+      },
+      {
+        "id": "adc55328e6eaafb9",
+        "label": "duplicate",
+        "topic": "\u0427\u0438\u0442\u0430\u043b\u044c\u043d\u044b\u0439 \u0437\u0430\u043b",
+        "key": "75:133",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.07722412154359693",
+        "ms": 2346
+      },
+      {
+        "id": "15dc1c24da8a6db6",
+        "label": "related",
+        "topic": "\u041e\u0446\u0435\u043d\u043a\u0430 \u043a\u043e\u043c\u043f\u043e\u0437\u0438\u0446\u0438\u0439",
+        "key": "54:88",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09342988876474502",
+        "ms": 4336
+      },
+      {
+        "id": "2ca593ac10bfd5df",
+        "label": "conflict",
+        "topic": "\u0417\u0430\u044f\u0432\u043a\u0430 \u043d\u0430 \u0440\u0435\u0437\u0438\u0434\u0435\u043d\u0446\u0438\u044e",
+        "key": "195:226",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.087312858546",
+        "ms": 4157
+      },
+      {
+        "id": "e40fbd6ba8647a95",
+        "label": "related",
+        "topic": "Biscuit orders",
+        "key": "229:232",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.084824524069",
+        "ms": 3103
+      },
+      {
+        "id": "3dae963833b05180",
+        "label": "related",
+        "topic": "\u0412\u044b\u0431\u043e\u0440 \u043e\u0441\u043d\u043e\u0432\u044b",
+        "key": "43:105",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.07838253602084506",
+        "ms": 2073
+      },
+      {
+        "id": "39a0e5cad2517be1",
+        "label": "conflict",
+        "topic": "Breakfast hours",
+        "key": "2:74",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.088961718635",
+        "ms": 1769
+      },
+      {
+        "id": "a93c41bed7cd52e7",
+        "label": "conflict",
+        "topic": "\u041e\u0431\u043c\u0435\u043d \u0432 \u0438\u0433\u0440\u0435",
+        "key": "46:51",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09227147428626438",
+        "ms": 3921
+      },
+      {
+        "id": "340973059458c3be",
+        "label": "conflict",
+        "topic": "\u041d\u0430\u0447\u0430\u043b\u043e \u0432\u044b\u0441\u0442\u0430\u0432\u043a\u0438",
+        "key": "87:178",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09293342541681479",
+        "ms": 3023
+      },
+      {
+        "id": "4c64fa0cb19853c8",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0444\u0435\u0441\u0442\u0438\u0432\u0430\u043b\u044c",
+        "key": "89:146",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.077720584892",
+        "ms": 2501
+      },
+      {
+        "id": "e2931ef26e490a26",
+        "label": "related",
+        "topic": "\u041c\u0430\u0441\u0442\u0435\u0440\u0441\u043a\u0438\u0435 \u0444\u0435\u0441\u0442\u0438\u0432\u0430\u043b\u044f",
+        "key": "68:234",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08267318289427974",
+        "ms": 1567
+      },
+      {
+        "id": "e21f7a95b8405cca",
+        "label": "duplicate",
+        "topic": "\u041a\u043d\u0438\u0436\u043d\u0430\u044f \u0431\u0440\u043e\u043d\u044c",
+        "key": "180:201",
+        "vote": "invalid",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 1,
+        "price": "0.08407982904736487",
+        "ms": 1809
+      },
+      {
+        "id": "ad1ecf31752683f4",
+        "label": "duplicate",
+        "topic": "Museum opening",
+        "key": "85:108",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.081845743982",
+        "ms": 2063
+      },
+      {
+        "id": "42495c87c1ac5174",
+        "label": "conflict",
+        "topic": "Train livery",
+        "key": "5:221",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08829976750295501",
+        "ms": 2801
+      },
+      {
+        "id": "aa0e6490d1f146aa",
+        "label": "related",
+        "topic": "\u0410\u043b\u043b\u0435\u0438 \u0441\u0430\u0434\u0430",
+        "key": "67:159",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08407982904676038",
+        "ms": 1654
+      },
+      {
+        "id": "a10f23c548495957",
+        "label": "duplicate",
+        "topic": "\u0414\u0438\u0441\u043a\u0443\u0441\u0441\u0438\u044f \u043e \u043a\u0438\u043d\u043e",
+        "key": "62:179",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.07854802380346522",
+        "ms": 2011
+      },
+      {
+        "id": "9a76ddfbd0f455a0",
+        "label": "related",
+        "topic": "\u0418\u0433\u0440\u043e\u0432\u044b\u0435 \u043e\u0447\u043a\u0438",
+        "key": "44:94",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08432806072138054",
+        "ms": 3804
+      },
+      {
+        "id": "bd67614ddd8a7a3c",
+        "label": "unrelated",
+        "topic": "\u041c\u0430\u0442\u0435\u0440\u0438\u0430\u043b \u0438 \u0437\u0430\u044f\u0432\u043a\u0438",
+        "key": "42:176",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08631391411241159",
+        "ms": 1833
+      },
+      {
+        "id": "f4f7a533e68df9ae",
+        "label": "unrelated",
+        "topic": "\u041c\u043e\u043d\u0435\u0442\u044b \u0438 \u043f\u0440\u043e\u0435\u043a\u0442\u043e\u0440",
+        "key": "93:147",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09160952315602407",
+        "ms": 3259
+      },
+      {
+        "id": "03c9d1ee7ee0299b",
+        "label": "unrelated",
+        "topic": "\u0424\u043e\u043d\u0434 \u0438 \u043c\u0443\u0437\u044b\u043a\u0430",
+        "key": "192:230",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.087720560265",
+        "ms": 1685
+      },
+      {
+        "id": "33240a8395a1974d",
+        "label": "unrelated",
+        "topic": "\u0424\u043b\u043e\u0440\u0438\u0441\u0442\u0438\u043a\u0430 \u0438 \u043a\u0438\u043d\u043e",
+        "key": "28:50",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.06597095232451149",
+        "ms": 1654
+      },
+      {
+        "id": "2b99648561e388f3",
+        "label": "duplicate",
+        "topic": "Gazette masthead",
+        "key": "128:228",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.081183792851",
+        "ms": 2109
+      },
+      {
+        "id": "5a3655f6b05f4b22",
+        "label": "related",
+        "topic": "\u0412\u044b\u0435\u0437\u0434 \u0445\u043e\u0440\u0430",
+        "key": "12:137",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08235424280372890",
+        "ms": 1652
+      },
+      {
+        "id": "67f1bbd9ab280e4d",
+        "label": "unrelated",
+        "topic": "\u0426\u0432\u0435\u0442\u0435\u043d\u0438\u0435 \u0438 \u043f\u0435\u0440\u0441\u043f\u0435\u043a\u0442\u0438\u0432\u0430",
+        "key": "10:99",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.081030340544",
+        "ms": 2168
+      },
+      {
+        "id": "bb2f1ce7ff1c295e",
+        "label": "conflict",
+        "topic": "Tie resolution",
+        "key": "22:231",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.092933425418",
+        "ms": 2115
+      },
+      {
+        "id": "18e14a02a4e328dd",
+        "label": "conflict",
+        "topic": "Page layout",
+        "key": "35:188",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08532098741579212",
+        "ms": 7064
+      },
+      {
+        "id": "b6bdd8bf373d3b98",
+        "label": "related",
+        "topic": "\u0420\u0430\u0441\u0441\u0430\u0434\u0430 \u043d\u0430 \u0432\u044b\u0441\u0442\u0430\u0432\u043a\u0435",
+        "key": "135:149",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.080037413848",
+        "ms": 1878
+      },
+      {
+        "id": "4e26d658fcd62804",
+        "label": "conflict",
+        "topic": "\u0412\u0440\u0435\u043c\u044f \u043f\u0435\u0440\u0435\u0440\u044b\u0432\u0430",
+        "key": "7:30",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.07772058489183725",
+        "ms": 1927
+      },
+      {
+        "id": "c4b0404dd31a9468",
+        "label": "conflict",
+        "topic": "\u0427\u0438\u0441\u043b\u043e \u0441\u0446\u0435\u043d",
+        "key": "57:145",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09094757202578374",
+        "ms": 2080
+      },
+      {
+        "id": "2e9387a2f5191b7c",
+        "label": "related",
+        "topic": "\u0412\u044b\u0434\u0430\u0447\u0430 \u0436\u0443\u0440\u043d\u0430\u043b\u043e\u0432",
+        "key": "104:185",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09160952315602407",
+        "ms": 2730
+      },
+      {
+        "id": "b49cf92bfac0187a",
+        "label": "conflict",
+        "topic": "\u041e\u0442\u043a\u0440\u044b\u0442\u0438\u0435 \u0441\u0430\u0434\u0430",
+        "key": "25:172",
+        "vote": "conflict",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09160952315633414",
+        "ms": 1984
+      },
+      {
+        "id": "207d08653de91918",
+        "label": "unrelated",
+        "topic": "\u0421\u0430\u0434 \u0438 \u0438\u0433\u0440\u043e\u0432\u044b\u0435 \u0440\u043e\u043b\u0438",
+        "key": "36:153",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08126653674210918",
+        "ms": 2444
+      },
+      {
+        "id": "a23299227c9009b2",
+        "label": "conflict",
+        "topic": "Tea refills",
+        "key": "19:233",
+        "vote": "invalid",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 1,
+        "price": "0.08672763356897735",
+        "ms": 2758
+      },
+      {
+        "id": "92c97bda0f0d5793",
+        "label": "related",
+        "topic": "Lunch menu",
+        "key": "162:166",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08863074306944262",
+        "ms": 2067
+      },
+      {
+        "id": "2537a598f965e8f6",
+        "label": "duplicate",
+        "topic": "\u0420\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044f \u044d\u043a\u0441\u043f\u043e\u043d\u0430\u0442\u043e\u0432",
+        "key": "26:205",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.07788607267414733",
+        "ms": 2042
+      },
+      {
+        "id": "c7f24c1ab598a3b9",
+        "label": "duplicate",
+        "topic": "\u0421\u0430\u0434\u043e\u0432\u044b\u0435 \u044d\u043a\u0441\u043a\u0443\u0440\u0441\u0438\u0438",
+        "key": "129:194",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.091775010939",
+        "ms": 1759
+      },
+      {
+        "id": "ee5294f05489320f",
+        "label": "duplicate",
+        "topic": "\u0422\u0430\u0431\u043b\u0438\u0447\u043a\u0438 \u043d\u0430 \u0432\u044b\u0441\u0442\u0430\u0432\u043a\u0435",
+        "key": "49:142",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.07987192606486829",
+        "ms": 3078
+      },
+      {
+        "id": "dcc86c57ccaf50ee",
+        "label": "related",
+        "topic": "\u0424\u043e\u0442\u043e\u043a\u043e\u043b\u043b\u0435\u043a\u0446\u0438\u044f",
+        "key": "175:238",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09342988876543495",
+        "ms": 2177
+      },
+      {
+        "id": "9b072fb6c4b0478b",
+        "label": "related",
+        "topic": "Exhibit codes",
+        "key": "4:158",
+        "vote": "invalid",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 1,
+        "price": "0.084079829047",
+        "ms": 1678
+      },
+      {
+        "id": "4cb7ee4665a03fa6",
+        "label": "unrelated",
+        "topic": "Textiles and pastry",
+        "key": "18:154",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.083335134025",
+        "ms": 1752
+      },
+      {
+        "id": "039f8b56aed7a200",
+        "label": "related",
+        "topic": "Proofreading",
+        "key": "111:130",
+        "vote": "related",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08416257293807047",
+        "ms": 1952
+      },
+      {
+        "id": "4cba46dfabaa1698",
+        "label": "duplicate",
+        "topic": "\u0418\u0433\u0440\u043e\u0432\u044b\u0435 \u043e\u0447\u043a\u0438",
+        "key": "122:165",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08516753510879085",
+        "ms": 3075
+      },
+      {
+        "id": "626c53789179da41",
+        "label": "duplicate",
+        "topic": "\u0425\u0440\u0430\u043d\u0435\u043d\u0438\u0435 \u043a\u0438\u0441\u0442\u0435\u0439",
+        "key": "16:223",
+        "vote": "duplicate",
+        "phases": [
+          "dupe",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08516753510948077",
+        "ms": 2983
+      }
+    ]
+  },
+  "confirm": {
+    "direct": {
+      "duplicate": {
+        "precision": {
+          "k": 23,
+          "n": 23,
+          "value": 1.0,
+          "wilson95": [
+            0.8568788745827374,
+            1
+          ]
+        },
+        "recall": {
+          "k": 23,
+          "n": 30,
+          "value": 0.7666666666666667,
+          "wilson95": [
+            0.5907132766967574,
+            0.8820776078949878
+          ]
+        },
+        "passed": false,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.6060606060606061,
+            "high": 0.9130434782608695
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 25,
+          "n": 25,
+          "value": 1.0,
+          "wilson95": [
+            0.8668035060468213,
+            1
+          ]
+        },
+        "recall": {
+          "k": 25,
+          "n": 30,
+          "value": 0.8333333333333334,
+          "wilson95": [
+            0.6643529481431982,
+            0.9266356575964831
+          ]
+        },
+        "passed": false,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.6896551724137931,
+            "high": 0.96
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "invalid": 7,
+          "duplicate": 23
+        },
+        "conflict": {
+          "conflict": 25,
+          "invalid": 5
+        },
+        "related": {
+          "related": 30
+        },
+        "unrelated": {
+          "related": 30
+        }
+      },
+      "price": "8.42160555805546602",
+      "calls": 176,
+      "median": 1798.5,
+      "p95": 5356,
+      "rejected": 12,
+      "invalidResponses": 12,
+      "known": 120,
+      "unknown": 0,
+      "retrieved": 60
+    },
+    "priority": {
+      "duplicate": {
+        "precision": {
+          "k": 23,
+          "n": 23,
+          "value": 1.0,
+          "wilson95": [
+            0.8568788745827374,
+            1
+          ]
+        },
+        "recall": {
+          "k": 23,
+          "n": 30,
+          "value": 0.7666666666666667,
+          "wilson95": [
+            0.5907132766967574,
+            0.8820776078949878
+          ]
+        },
+        "passed": false,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.6060606060606061,
+            "high": 0.9130434782608695
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 25,
+          "n": 25,
+          "value": 1.0,
+          "wilson95": [
+            0.8668035060468213,
+            1
+          ]
+        },
+        "recall": {
+          "k": 25,
+          "n": 30,
+          "value": 0.8333333333333334,
+          "wilson95": [
+            0.6643529481431982,
+            0.9266356575964831
+          ]
+        },
+        "passed": false,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.6896551724137931,
+            "high": 0.96
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "invalid": 7,
+          "duplicate": 23
+        },
+        "conflict": {
+          "conflict": 25,
+          "invalid": 5
+        },
+        "related": {
+          "related": 30
+        },
+        "unrelated": {
+          "missed": 30
+        }
+      },
+      "price": "6.93849502359444541",
+      "calls": 146,
+      "median": 1981.5,
+      "p95": 6694,
+      "rejected": 12,
+      "invalidResponses": 12,
+      "known": 90,
+      "unknown": 713,
+      "retrieved": 60
+    },
+    "all": {
+      "duplicate": {
+        "precision": {
+          "k": 23,
+          "n": 23,
+          "value": 1.0,
+          "wilson95": [
+            0.8568788745827374,
+            1
+          ]
+        },
+        "recall": {
+          "k": 23,
+          "n": 30,
+          "value": 0.7666666666666667,
+          "wilson95": [
+            0.5907132766967574,
+            0.8820776078949878
+          ]
+        },
+        "passed": false,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.6060606060606061,
+            "high": 0.9130434782608695
+          }
+        }
+      },
+      "conflict": {
+        "precision": {
+          "k": 25,
+          "n": 25,
+          "value": 1.0,
+          "wilson95": [
+            0.8668035060468213,
+            1
+          ]
+        },
+        "recall": {
+          "k": 25,
+          "n": 30,
+          "value": 0.8333333333333334,
+          "wilson95": [
+            0.6643529481431982,
+            0.9266356575964831
+          ]
+        },
+        "passed": false,
+        "cluster": {
+          "precision": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "recall": {
+            "blocks": 118,
+            "defined": 5000,
+            "low": 0.6896551724137931,
+            "high": 0.96
+          }
+        }
+      },
+      "confusion": {
+        "duplicate": {
+          "invalid": 7,
+          "duplicate": 23
+        },
+        "conflict": {
+          "conflict": 25,
+          "invalid": 5
+        },
+        "related": {
+          "related": 30
+        },
+        "unrelated": {
+          "missed": 30
+        }
+      },
+      "price": "6.93849502359444541",
+      "calls": 146,
+      "median": 1981.5,
+      "p95": 6694,
+      "rejected": 12,
+      "invalidResponses": 12,
+      "known": 90,
+      "unknown": 1157,
+      "retrieved": 60
+    },
+    "pass": false,
+    "decisions": [
+      {
+        "id": "194ea65a7a199b95",
+        "label": "unrelated",
+        "topic": "Dice and exhibits",
+        "key": "116:144",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05651407776478464",
+        "ms": 888
+      },
+      {
+        "id": "f4048c0c24631376",
+        "label": "duplicate",
+        "topic": "\u0427\u0430\u0441\u0442\u043e\u0442\u0430 \u0440\u0435\u043f\u0435\u0442\u0438\u0446\u0438\u0439",
+        "key": "125:204",
+        "vote": "invalid",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 1,
+        "price": "0.101290558442",
+        "ms": 2061
+      },
+      {
+        "id": "254d638750c6ca24",
+        "label": "related",
+        "topic": "Eclipse card",
+        "key": "24:65",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05006607198014822",
+        "ms": 1285
+      },
+      {
+        "id": "d7573a88dd0394f4",
+        "label": "related",
+        "topic": "Sky show",
+        "key": "76:191",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.046590828547",
+        "ms": 3809
+      },
+      {
+        "id": "025afc3ad927f305",
+        "label": "duplicate",
+        "topic": "Tea service",
+        "key": "82:143",
+        "vote": "invalid",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 1,
+        "price": "0.04915588917573734",
+        "ms": 1813
+      },
+      {
+        "id": "af0de51ca16a8b04",
+        "label": "unrelated",
+        "topic": "\u041c\u0430\u0440\u043a\u0435\u0440\u044b \u0438 \u0431\u0443\u043c\u0430\u0433\u0430",
+        "key": "64:164",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05395503487172199",
+        "ms": 894
+      },
+      {
+        "id": "2a07b99bdbf8a16f",
+        "label": "conflict",
+        "topic": "\u0421\u0440\u043e\u043a \u0432\u044b\u0434\u0430\u0447\u0438",
+        "key": "60:77",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.093932369851",
+        "ms": 2074
+      },
+      {
+        "id": "2deb6a5e91418cad",
+        "label": "conflict",
+        "topic": "\u041f\u0435\u0440\u0432\u044b\u0439 \u0445\u043e\u0434",
+        "key": "21:157",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.10353066124187718",
+        "ms": 1868
+      },
+      {
+        "id": "f85dae5749fcd400",
+        "label": "related",
+        "topic": "\u041f\u0440\u0438\u0447\u0430\u043b \u0432 \u0438\u0433\u0440\u0435",
+        "key": "202:215",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05238290093683046",
+        "ms": 927
+      },
+      {
+        "id": "bd8c6cd9e737a814",
+        "label": "duplicate",
+        "topic": "Cloudy evenings",
+        "key": "32:98",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.092023242613",
+        "ms": 2927
+      },
+      {
+        "id": "eece4e67b0a8dfcf",
+        "label": "conflict",
+        "topic": "Admission",
+        "key": "173:196",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08796879193820998",
+        "ms": 3585
+      },
+      {
+        "id": "c966046492917258",
+        "label": "conflict",
+        "topic": "\u0421\u043e\u0441\u0442\u0430\u0432 \u043d\u0430\u0431\u043e\u0440\u0430",
+        "key": "56:66",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09674566215423366",
+        "ms": 3946
+      },
+      {
+        "id": "7266ef6a2c0cc683",
+        "label": "duplicate",
+        "topic": "\u041f\u0430\u0440\u0430\u0434 \u0444\u043e\u043d\u0430\u0440\u0435\u0439",
+        "key": "106:189",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.092023242613",
+        "ms": 9060
+      },
+      {
+        "id": "aa98495c3769b2c4",
+        "label": "duplicate",
+        "topic": "\u0417\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u0435 \u0440\u0430\u0443\u043d\u0434\u0430",
+        "key": "81:199",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.09136129148201639",
+        "ms": 10551
+      },
+      {
+        "id": "5dc90cbeeae4e9a2",
+        "label": "unrelated",
+        "topic": "\u0420\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044f \u0438 \u0438\u0433\u0440\u043e\u0432\u043e\u0439 \u0445\u043e\u0434",
+        "key": "53:79",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.051389974242",
+        "ms": 1006
+      },
+      {
+        "id": "9627b554d5f370b5",
+        "label": "related",
+        "topic": "Model structures",
+        "key": "90:181",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.046425340763",
+        "ms": 2631
+      },
+      {
+        "id": "f4ae43e20b882c76",
+        "label": "duplicate",
+        "topic": "\u041f\u043e\u0434\u0430\u0440\u043e\u0447\u043d\u0430\u044f \u0443\u043f\u0430\u043a\u043e\u0432\u043a\u0430",
+        "key": "47:239",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.09599494939479245",
+        "ms": 5356
+      },
+      {
+        "id": "1cff26eb4012b8e1",
+        "label": "conflict",
+        "topic": "Tunnel length",
+        "key": "80:138",
+        "vote": "invalid",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 1,
+        "price": "0.047831986915",
+        "ms": 1101
+      },
+      {
+        "id": "9aa6bdbe91499585",
+        "label": "unrelated",
+        "topic": "\u041f\u043e\u043b\u043a\u0438 \u0438 \u0440\u0438\u0442\u043c",
+        "key": "13:169",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05072802311062886",
+        "ms": 1077
+      },
+      {
+        "id": "2423574ea5b5734f",
+        "label": "conflict",
+        "topic": "Publication day",
+        "key": "45:59",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09127854759011790",
+        "ms": 2375
+      },
+      {
+        "id": "ca104d9bd3e46919",
+        "label": "related",
+        "topic": "\u041f\u043e\u043a\u0430\u0437 \u043a\u043e\u0440\u043e\u0442\u043a\u043e\u0433\u043e \u043c\u0435\u0442\u0440\u0430",
+        "key": "140:237",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.052713876503",
+        "ms": 1343
+      },
+      {
+        "id": "6dbcd14b6b909dd3",
+        "label": "conflict",
+        "topic": "\u041e\u0447\u0435\u0440\u0435\u0434\u043d\u043e\u0441\u0442\u044c \u043f\u0435\u0441\u0435\u043d",
+        "key": "23:224",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.10237224676321844",
+        "ms": 6971
+      },
+      {
+        "id": "26d9a4b5bd698a4c",
+        "label": "related",
+        "topic": "Subscription",
+        "key": "184:219",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.048080218589",
+        "ms": 6694
+      },
+      {
+        "id": "a97a03475a0fe039",
+        "label": "unrelated",
+        "topic": "Miniatures and autumn skies",
+        "key": "6:114",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.045763389633",
+        "ms": 1066
+      },
+      {
+        "id": "2ec669d752ed3a4e",
+        "label": "related",
+        "topic": "Timed entry",
+        "key": "118:216",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04808021858870631",
+        "ms": 1164
+      },
+      {
+        "id": "0bf5f4f910cee2fe",
+        "label": "unrelated",
+        "topic": "Starting board and caf\u00e9 music",
+        "key": "112:208",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.046425340763",
+        "ms": 1854
+      },
+      {
+        "id": "c2653feb49f15a77",
+        "label": "conflict",
+        "topic": "\u041c\u0430\u0441\u0441\u0430 \u0438\u0433\u0440\u0443\u0448\u043a\u0438",
+        "key": "14:222",
+        "vote": "invalid",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 1,
+        "price": "0.05180369369765991",
+        "ms": 967
+      },
+      {
+        "id": "242e321f939da75b",
+        "label": "duplicate",
+        "topic": "Audio guides",
+        "key": "92:213",
+        "vote": "invalid",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 1,
+        "price": "0.08879623085114023",
+        "ms": 6989
+      },
+      {
+        "id": "6078d36052dd493f",
+        "label": "related",
+        "topic": "\u0414\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u0440\u0435\u043f\u0435\u0442\u0438\u0446\u0438\u0438",
+        "key": "170:212",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04973509641490791",
+        "ms": 1461
+      },
+      {
+        "id": "7ce5b8494d6628b7",
+        "label": "unrelated",
+        "topic": "Print and orbits",
+        "key": "33:218",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.044356743481",
+        "ms": 1037
+      },
+      {
+        "id": "ef2d67a669c96ddb",
+        "label": "conflict",
+        "topic": "\u041b\u0438\u043c\u0438\u0442 \u043a\u0430\u0440\u0442",
+        "key": "139:155",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09525627211055155",
+        "ms": 2060
+      },
+      {
+        "id": "a8497c37228b566e",
+        "label": "related",
+        "topic": "\u0417\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u0435 \u043f\u0430\u0440\u0442\u0438\u0438",
+        "key": "69:167",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.054286010437",
+        "ms": 4905
+      },
+      {
+        "id": "3c01dd3f9a8bd422",
+        "label": "conflict",
+        "topic": "Starting hand",
+        "key": "187:209",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.082259463438",
+        "ms": 4122
+      },
+      {
+        "id": "cdfedf92bc8d321b",
+        "label": "unrelated",
+        "topic": "\u0418\u0433\u0440\u043e\u0432\u043e\u0435 \u043f\u043e\u043b\u0435 \u0438 \u0430\u0440\u0445\u0438\u0432",
+        "key": "127:160",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04774924302346598",
+        "ms": 1155
+      },
+      {
+        "id": "28f459aafd00be6c",
+        "label": "duplicate",
+        "topic": "Letters page",
+        "key": "110:115",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.09566397383047367",
+        "ms": 2968
+      },
+      {
+        "id": "a34e3a8364a0040e",
+        "label": "conflict",
+        "topic": "\u041f\u0440\u043e\u0441\u043c\u043e\u0442\u0440 \u0440\u0443\u043a\u043e\u043f\u0438\u0441\u0435\u0439",
+        "key": "151:193",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.10153879011293127",
+        "ms": 2259
+      },
+      {
+        "id": "02f6b4ddb5832e01",
+        "label": "duplicate",
+        "topic": "\u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u044b",
+        "key": "103:214",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.091361291483",
+        "ms": 2683
+      },
+      {
+        "id": "3fbed0d5a992fa73",
+        "label": "conflict",
+        "topic": "Star map scale",
+        "key": "8:95",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08465903628600838",
+        "ms": 2092
+      },
+      {
+        "id": "6a2d252e41e5dfe3",
+        "label": "unrelated",
+        "topic": "\u041c\u0445\u0438 \u0438 \u0445\u043e\u0440\u043e\u0432\u044b\u0435 \u0433\u043e\u043b\u043e\u0441\u0430",
+        "key": "182:203",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05436875432827239",
+        "ms": 2255
+      },
+      {
+        "id": "95509622a5e9ed4e",
+        "label": "conflict",
+        "topic": "\u0421\u0442\u0440\u043e\u0439 \u0445\u043e\u0440\u0430",
+        "key": "100:186",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09674566215501549",
+        "ms": 1994
+      },
+      {
+        "id": "6d329235c03611f6",
+        "label": "duplicate",
+        "topic": "Caf\u00e9 orders",
+        "key": "17:38",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.092023242613",
+        "ms": 2410
+      },
+      {
+        "id": "a65b2b0e86c08e91",
+        "label": "unrelated",
+        "topic": "Town notes",
+        "key": "200:220",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.045018694611",
+        "ms": 1866
+      },
+      {
+        "id": "748758f1b528cd0a",
+        "label": "duplicate",
+        "topic": "Orbit scoring",
+        "key": "91:109",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.08805153582902477",
+        "ms": 1633
+      },
+      {
+        "id": "93167b7ccd990be2",
+        "label": "unrelated",
+        "topic": "Planetarium and paper",
+        "key": "61:132",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04733552356691558",
+        "ms": 926
+      },
+      {
+        "id": "e2030cf0d44c7acc",
+        "label": "related",
+        "topic": "\u0428\u0438\u0444\u0440\u044b \u0444\u043e\u043d\u0434\u0430",
+        "key": "34:84",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.053044852068",
+        "ms": 892
+      },
+      {
+        "id": "7c7ca987c288937c",
+        "label": "duplicate",
+        "topic": "\u041e\u0431\u043c\u0435\u043d \u0432 \u0438\u0433\u0440\u0435",
+        "key": "1:152",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.09897974721950515",
+        "ms": 2069
+      },
+      {
+        "id": "35b6f1f43d08a69d",
+        "label": "related",
+        "topic": "Solar display",
+        "key": "3:131",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.046425340763",
+        "ms": 999
+      },
+      {
+        "id": "04dbddd7c2fa4347",
+        "label": "unrelated",
+        "topic": "\u042d\u043a\u0441\u043b\u0438\u0431\u0440\u0438\u0441 \u0438 \u0430\u043a\u0443\u0441\u0442\u0438\u043a\u0430",
+        "key": "20:63",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05122448645848935",
+        "ms": 1190
+      },
+      {
+        "id": "c0bdfb0620d3ae6e",
+        "label": "conflict",
+        "topic": "\u0412\u0445\u043e\u0434 \u0434\u043b\u044f \u0433\u043e\u0441\u0442\u0435\u0439",
+        "key": "150:227",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09922196115629543",
+        "ms": 1575
+      },
+      {
+        "id": "53723ea4c37e9622",
+        "label": "unrelated",
+        "topic": "Scones and sculpture",
+        "key": "52:168",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.047252779676",
+        "ms": 779
+      },
+      {
+        "id": "44c7fcdd6ba68d00",
+        "label": "unrelated",
+        "topic": "Editorial and scenery",
+        "key": "97:161",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04568064574071398",
+        "ms": 756
+      },
+      {
+        "id": "78e3b1571a649988",
+        "label": "duplicate",
+        "topic": "\u0424\u043e\u0440\u043c\u0430\u0442 \u0440\u0430\u0431\u043e\u0442",
+        "key": "9:148",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.09302218704534215",
+        "ms": 1782
+      },
+      {
+        "id": "eae6a9cc21581898",
+        "label": "unrelated",
+        "topic": "Drinks and model scenery",
+        "key": "0:134",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.047666499133",
+        "ms": 1674
+      },
+      {
+        "id": "a80ed783cad6cd0c",
+        "label": "duplicate",
+        "topic": "\u0425\u043e\u0440\u043e\u0432\u044b\u0435 \u043f\u0430\u0440\u0442\u0438\u0438",
+        "key": "183:217",
+        "vote": "invalid",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 1,
+        "price": "0.09765584495854387",
+        "ms": 1884
+      },
+      {
+        "id": "4aac547691d4f875",
+        "label": "related",
+        "topic": "\u0410\u0444\u0438\u0448\u0430 \u043a\u043b\u0443\u0431\u0430",
+        "key": "71:136",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.051058998677",
+        "ms": 1043
+      },
+      {
+        "id": "f61fe05e43dcef53",
+        "label": "unrelated",
+        "topic": "\u0420\u043e\u0441\u0442 \u0440\u0430\u0441\u0442\u0435\u043d\u0438\u0439 \u0438 \u0447\u043b\u0435\u043d\u0441\u0442\u0432\u043e",
+        "key": "119:207",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.053706803198",
+        "ms": 862
+      },
+      {
+        "id": "1b0379e3c8e27cd4",
+        "label": "related",
+        "topic": "Freight trains",
+        "key": "29:72",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04659082854512486",
+        "ms": 1459
+      },
+      {
+        "id": "50111d45f2f3a3ab",
+        "label": "unrelated",
+        "topic": "\u0421\u043c\u0435\u0448\u0435\u043d\u0438\u0435 \u043a\u0440\u0430\u0441\u043e\u043a \u0438 \u043a\u0438\u043d\u043e\u0430\u0440\u0445\u0438\u0432",
+        "key": "78:101",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.053706803199",
+        "ms": 836
+      },
+      {
+        "id": "128db75c73fa32eb",
+        "label": "conflict",
+        "topic": "Gallery access",
+        "key": "41:113",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09458830324290791",
+        "ms": 1745
+      },
+      {
+        "id": "e64c0d9dde0b23a6",
+        "label": "unrelated",
+        "topic": "\u041e\u0446\u0438\u0444\u0440\u043e\u0432\u043a\u0430 \u0438 \u043a\u043e\u0441\u0442\u044e\u043c\u044b",
+        "key": "37:86",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.052382900938",
+        "ms": 1077
+      },
+      {
+        "id": "31ee04f76b2a9506",
+        "label": "conflict",
+        "topic": "\u0412\u0445\u043e\u0434 \u043d\u0430 \u043f\u043e\u043a\u0430\u0437",
+        "key": "96:126",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09955895445867573",
+        "ms": 3201
+      },
+      {
+        "id": "212e162b34dda764",
+        "label": "duplicate",
+        "topic": "Missed turns",
+        "key": "120:225",
+        "vote": "invalid",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 1,
+        "price": "0.04179168284914023",
+        "ms": 706
+      },
+      {
+        "id": "b2490133a48b0225",
+        "label": "unrelated",
+        "topic": "\u0421\u0442\u0443\u0434\u0438\u0438 \u0438 \u0440\u0430\u0441\u0442\u0435\u043d\u0438\u044f",
+        "key": "124:177",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.048080218589",
+        "ms": 1363
+      },
+      {
+        "id": "8e80977cc594b111",
+        "label": "conflict",
+        "topic": "Show language",
+        "key": "171:206",
+        "vote": "invalid",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 1,
+        "price": "0.048411194155",
+        "ms": 878
+      },
+      {
+        "id": "2675543b5b2ae070",
+        "label": "conflict",
+        "topic": "\u041f\u043b\u0435\u043d\u044d\u0440",
+        "key": "83:174",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.10286871011163687",
+        "ms": 2293
+      },
+      {
+        "id": "300fd912cebbf44d",
+        "label": "duplicate",
+        "topic": "\u0410\u0440\u0445\u0438\u0432\u043d\u044b\u0435 \u043a\u043e\u043f\u0438\u0438",
+        "key": "39:73",
+        "vote": "invalid",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 1,
+        "price": "0.082507695113",
+        "ms": 1981
+      },
+      {
+        "id": "a85d622256c016b7",
+        "label": "related",
+        "topic": "\u041a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440",
+        "key": "70:123",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04708729189298534",
+        "ms": 811
+      },
+      {
+        "id": "82bcc6eff194f32b",
+        "label": "related",
+        "topic": "\u0412\u044b\u0441\u0442\u0430\u0432\u043a\u0430 \u0440\u0430\u0431\u043e\u0442",
+        "key": "11:27",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.048411194155",
+        "ms": 1460
+      },
+      {
+        "id": "042872dd7df379c3",
+        "label": "conflict",
+        "topic": "\u041f\u0440\u0430\u0432\u0438\u043b\u0430 \u043f\u0440\u043e\u0434\u043b\u0435\u043d\u0438\u044f",
+        "key": "141:235",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09558724767599335",
+        "ms": 2832
+      },
+      {
+        "id": "ee1035996ef4269c",
+        "label": "unrelated",
+        "topic": "\u0428\u0435\u0441\u0442\u0432\u0438\u0435 \u0438 \u0438\u0433\u0440\u0443\u0448\u043a\u0438",
+        "key": "48:156",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.046673572437",
+        "ms": 1113
+      },
+      {
+        "id": "e4680e218785cad0",
+        "label": "unrelated",
+        "topic": "Game actions and street names",
+        "key": "121:163",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.047583755242",
+        "ms": 799
+      },
+      {
+        "id": "1e36c987f40edd5b",
+        "label": "duplicate",
+        "topic": "Dome seating",
+        "key": "107:190",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.09069934035177607",
+        "ms": 1867
+      },
+      {
+        "id": "bed414ed238a0007",
+        "label": "unrelated",
+        "topic": "Painting and reservations",
+        "key": "40:198",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04766649913215591",
+        "ms": 861
+      },
+      {
+        "id": "0470fe9a25fbae2b",
+        "label": "duplicate",
+        "topic": "Station clock",
+        "key": "31:117",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.0920232426126519",
+        "ms": 2902
+      },
+      {
+        "id": "271490f4a64b3826",
+        "label": "related",
+        "topic": "\u0426\u0432\u0435\u0442\u043e\u0432\u0430\u044f \u0448\u043a\u0430\u043b\u0430",
+        "key": "55:211",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04783198691477607",
+        "ms": 884
+      },
+      {
+        "id": "83acc3dd31472225",
+        "label": "duplicate",
+        "topic": "Bridge span",
+        "key": "102:236",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.08275592678528743",
+        "ms": 1756
+      },
+      {
+        "id": "00e66b1e497e1826",
+        "label": "duplicate",
+        "topic": "\u0422\u0438\u0442\u0440\u044b",
+        "key": "15:210",
+        "vote": "invalid",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 1,
+        "price": "0.045515157959",
+        "ms": 805
+      },
+      {
+        "id": "f97b22d9cd6c67c4",
+        "label": "related",
+        "topic": "Trading fuel",
+        "key": "58:197",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.045018694611",
+        "ms": 950
+      },
+      {
+        "id": "adc55328e6eaafb9",
+        "label": "duplicate",
+        "topic": "\u0427\u0438\u0442\u0430\u043b\u044c\u043d\u044b\u0439 \u0437\u0430\u043b",
+        "key": "75:133",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.09236023591469875",
+        "ms": 2613
+      },
+      {
+        "id": "15dc1c24da8a6db6",
+        "label": "related",
+        "topic": "\u041e\u0446\u0435\u043d\u043a\u0430 \u043a\u043e\u043c\u043f\u043e\u0437\u0438\u0446\u0438\u0439",
+        "key": "54:88",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.051638205916",
+        "ms": 1947
+      },
+      {
+        "id": "2ca593ac10bfd5df",
+        "label": "conflict",
+        "topic": "\u0417\u0430\u044f\u0432\u043a\u0430 \u043d\u0430 \u0440\u0435\u0437\u0438\u0434\u0435\u043d\u0446\u0438\u044e",
+        "key": "195:226",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09227749202379175",
+        "ms": 2693
+      },
+      {
+        "id": "e40fbd6ba8647a95",
+        "label": "related",
+        "topic": "Biscuit orders",
+        "key": "229:232",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.047087291893",
+        "ms": 807
+      },
+      {
+        "id": "3dae963833b05180",
+        "label": "related",
+        "topic": "\u0412\u044b\u0431\u043e\u0440 \u043e\u0441\u043d\u043e\u0432\u044b",
+        "key": "43:105",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05436875432827239",
+        "ms": 814
+      },
+      {
+        "id": "39a0e5cad2517be1",
+        "label": "conflict",
+        "topic": "Breakfast hours",
+        "key": "2:74",
+        "vote": "invalid",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 1,
+        "price": "0.049155889177",
+        "ms": 928
+      },
+      {
+        "id": "a93c41bed7cd52e7",
+        "label": "conflict",
+        "topic": "\u041e\u0431\u043c\u0435\u043d \u0432 \u0438\u0433\u0440\u0435",
+        "key": "46:51",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.0972361077648692",
+        "ms": 2901
+      },
+      {
+        "id": "340973059458c3be",
+        "label": "conflict",
+        "topic": "\u041d\u0430\u0447\u0430\u043b\u043e \u0432\u044b\u0441\u0442\u0430\u0432\u043a\u0438",
+        "key": "87:178",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09789805889492430",
+        "ms": 2795
+      },
+      {
+        "id": "4c64fa0cb19853c8",
+        "label": "unrelated",
+        "topic": "\u041a\u0435\u0440\u0430\u043c\u0438\u043a\u0430 \u0438 \u0444\u0435\u0441\u0442\u0438\u0432\u0430\u043b\u044c",
+        "key": "89:146",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.054037778764",
+        "ms": 1570
+      },
+      {
+        "id": "e2931ef26e490a26",
+        "label": "related",
+        "topic": "\u041c\u0430\u0441\u0442\u0435\u0440\u0441\u043a\u0438\u0435 \u0444\u0435\u0441\u0442\u0438\u0432\u0430\u043b\u044f",
+        "key": "68:234",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04625985297988455",
+        "ms": 1095
+      },
+      {
+        "id": "e21f7a95b8405cca",
+        "label": "duplicate",
+        "topic": "\u041a\u043d\u0438\u0436\u043d\u0430\u044f \u0431\u0440\u043e\u043d\u044c",
+        "key": "180:201",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.100628607310",
+        "ms": 2262
+      },
+      {
+        "id": "ad1ecf31752683f4",
+        "label": "duplicate",
+        "topic": "Museum opening",
+        "key": "85:108",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.08672763356833414",
+        "ms": 1804
+      },
+      {
+        "id": "42495c87c1ac5174",
+        "label": "conflict",
+        "topic": "Train livery",
+        "key": "5:221",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09376086433013254",
+        "ms": 2720
+      },
+      {
+        "id": "aa0e6490d1f146aa",
+        "label": "related",
+        "topic": "\u0410\u043b\u043b\u0435\u0438 \u0441\u0430\u0434\u0430",
+        "key": "67:159",
+        "vote": "related",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.0889617186340551",
+        "ms": 2191
+      },
+      {
+        "id": "a10f23c548495957",
+        "label": "duplicate",
+        "topic": "\u0414\u0438\u0441\u043a\u0443\u0441\u0441\u0438\u044f \u043e \u043a\u0438\u043d\u043e",
+        "key": "62:179",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.09368413817566004",
+        "ms": 1793
+      },
+      {
+        "id": "9a76ddfbd0f455a0",
+        "label": "related",
+        "topic": "\u0418\u0433\u0440\u043e\u0432\u044b\u0435 \u043e\u0447\u043a\u0438",
+        "key": "44:94",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.047087291894",
+        "ms": 1133
+      },
+      {
+        "id": "bd67614ddd8a7a3c",
+        "label": "unrelated",
+        "topic": "\u041c\u0430\u0442\u0435\u0440\u0438\u0430\u043b \u0438 \u0437\u0430\u044f\u0432\u043a\u0438",
+        "key": "42:176",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04832845026263655",
+        "ms": 845
+      },
+      {
+        "id": "f4f7a533e68df9ae",
+        "label": "unrelated",
+        "topic": "\u041c\u043e\u043d\u0435\u0442\u044b \u0438 \u043f\u0440\u043e\u0435\u043a\u0442\u043e\u0440",
+        "key": "93:147",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.050728023111",
+        "ms": 893
+      },
+      {
+        "id": "03c9d1ee7ee0299b",
+        "label": "unrelated",
+        "topic": "\u0424\u043e\u043d\u0434 \u0438 \u043c\u0443\u0437\u044b\u043a\u0430",
+        "key": "192:230",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04865942582787686",
+        "ms": 823
+      },
+      {
+        "id": "33240a8395a1974d",
+        "label": "unrelated",
+        "topic": "\u0424\u043b\u043e\u0440\u0438\u0441\u0442\u0438\u043a\u0430 \u0438 \u043a\u0438\u043d\u043e",
+        "key": "28:50",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.048162962481",
+        "ms": 1411
+      },
+      {
+        "id": "2b99648561e388f3",
+        "label": "duplicate",
+        "topic": "Gazette masthead",
+        "key": "128:228",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.08606568243809383",
+        "ms": 1986
+      },
+      {
+        "id": "5a3655f6b05f4b22",
+        "label": "related",
+        "topic": "\u0412\u044b\u0435\u0437\u0434 \u0445\u043e\u0440\u0430",
+        "key": "12:137",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.056354607721",
+        "ms": 1366
+      },
+      {
+        "id": "67f1bbd9ab280e4d",
+        "label": "unrelated",
+        "topic": "\u0426\u0432\u0435\u0442\u0435\u043d\u0438\u0435 \u0438 \u043f\u0435\u0440\u0441\u043f\u0435\u043a\u0442\u0438\u0432\u0430",
+        "key": "10:99",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.05569265658923366",
+        "ms": 1999
+      },
+      {
+        "id": "bb2f1ce7ff1c295e",
+        "label": "conflict",
+        "topic": "Tie resolution",
+        "key": "22:231",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.097898058897",
+        "ms": 2426
+      },
+      {
+        "id": "18e14a02a4e328dd",
+        "label": "conflict",
+        "topic": "Page layout",
+        "key": "35:188",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.08978915754653644",
+        "ms": 6054
+      },
+      {
+        "id": "b6bdd8bf373d3b98",
+        "label": "related",
+        "topic": "\u0420\u0430\u0441\u0441\u0430\u0434\u0430 \u043d\u0430 \u0432\u044b\u0441\u0442\u0430\u0432\u043a\u0435",
+        "key": "135:149",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.055196193242",
+        "ms": 929
+      },
+      {
+        "id": "4e26d658fcd62804",
+        "label": "conflict",
+        "topic": "\u0412\u0440\u0435\u043c\u044f \u043f\u0435\u0440\u0435\u0440\u044b\u0432\u0430",
+        "key": "7:30",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09293944315483725",
+        "ms": 1895
+      },
+      {
+        "id": "c4b0404dd31a9468",
+        "label": "conflict",
+        "topic": "\u0427\u0438\u0441\u043b\u043e \u0441\u0446\u0435\u043d",
+        "key": "57:145",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09591220550438855",
+        "ms": 3765
+      },
+      {
+        "id": "2e9387a2f5191b7c",
+        "label": "related",
+        "topic": "\u0412\u044b\u0434\u0430\u0447\u0430 \u0436\u0443\u0440\u043d\u0430\u043b\u043e\u0432",
+        "key": "104:185",
+        "vote": "related",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.097070619983",
+        "ms": 2705
+      },
+      {
+        "id": "b49cf92bfac0187a",
+        "label": "conflict",
+        "topic": "\u041e\u0442\u043a\u0440\u044b\u0442\u0438\u0435 \u0441\u0430\u0434\u0430",
+        "key": "25:172",
+        "vote": "conflict",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 0,
+        "price": "0.09657415663396300",
+        "ms": 1991
+      },
+      {
+        "id": "207d08653de91918",
+        "label": "unrelated",
+        "topic": "\u0421\u0430\u0434 \u0438 \u0438\u0433\u0440\u043e\u0432\u044b\u0435 \u0440\u043e\u043b\u0438",
+        "key": "36:153",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.045680645741",
+        "ms": 2010
+      },
+      {
+        "id": "a23299227c9009b2",
+        "label": "conflict",
+        "topic": "Tea refills",
+        "key": "19:233",
+        "vote": "invalid",
+        "phases": [
+          "joint",
+          "conflict"
+        ],
+        "invalid": 1,
+        "price": "0.09169226704666830",
+        "ms": 2736
+      },
+      {
+        "id": "92c97bda0f0d5793",
+        "label": "related",
+        "topic": "Lunch menu",
+        "key": "162:166",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.049238633068",
+        "ms": 1176
+      },
+      {
+        "id": "2537a598f965e8f6",
+        "label": "duplicate",
+        "topic": "\u0420\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044f \u044d\u043a\u0441\u043f\u043e\u043d\u0430\u0442\u043e\u0432",
+        "key": "26:205",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.09302218704634215",
+        "ms": 1982
+      },
+      {
+        "id": "c7f24c1ab598a3b9",
+        "label": "duplicate",
+        "topic": "\u0421\u0430\u0434\u043e\u0432\u044b\u0435 \u044d\u043a\u0441\u043a\u0443\u0440\u0441\u0438\u0438",
+        "key": "129:194",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.096656900526",
+        "ms": 1761
+      },
+      {
+        "id": "ee5294f05489320f",
+        "label": "duplicate",
+        "topic": "\u0422\u0430\u0431\u043b\u0438\u0447\u043a\u0438 \u043d\u0430 \u0432\u044b\u0441\u0442\u0430\u0432\u043a\u0435",
+        "key": "49:142",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.09500804043706311",
+        "ms": 2234
+      },
+      {
+        "id": "dcc86c57ccaf50ee",
+        "label": "related",
+        "topic": "\u0424\u043e\u0442\u043e\u043a\u043e\u043b\u043b\u0435\u043a\u0446\u0438\u044f",
+        "key": "175:238",
+        "vote": "related",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.09831177835147470",
+        "ms": 1889
+      },
+      {
+        "id": "9b072fb6c4b0478b",
+        "label": "related",
+        "topic": "Exhibit codes",
+        "key": "4:158",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.047087291893",
+        "ms": 974
+      },
+      {
+        "id": "4cb7ee4665a03fa6",
+        "label": "unrelated",
+        "topic": "Textiles and pastry",
+        "key": "18:154",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04659082854512486",
+        "ms": 1057
+      },
+      {
+        "id": "039f8b56aed7a200",
+        "label": "related",
+        "topic": "Proofreading",
+        "key": "111:130",
+        "vote": "related",
+        "phases": [
+          "joint"
+        ],
+        "invalid": 0,
+        "price": "0.04675631632774502",
+        "ms": 946
+      },
+      {
+        "id": "4cba46dfabaa1698",
+        "label": "duplicate",
+        "topic": "\u0418\u0433\u0440\u043e\u0432\u044b\u0435 \u043e\u0447\u043a\u0438",
+        "key": "122:165",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.100800112830",
+        "ms": 3425
+      },
+      {
+        "id": "626c53789179da41",
+        "label": "duplicate",
+        "topic": "\u0425\u0440\u0430\u043d\u0435\u043d\u0438\u0435 \u043a\u0438\u0441\u0442\u0435\u0439",
+        "key": "16:223",
+        "vote": "duplicate",
+        "phases": [
+          "joint",
+          "dupe"
+        ],
+        "invalid": 0,
+        "price": "0.10030364948046643",
+        "ms": 1862
+      }
+    ]
+  }
+}

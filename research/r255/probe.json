@@ -1,0 +1,92 @@
+[
+  {
+    "marks": {
+      "trust": 0.39999999944120646,
+      "evaluate": 252,
+      "moduleReady": 293.09999999962747,
+      "onload": 294.20000000018626,
+      "loadedSettings": 306.3999999994412,
+      "studioImport": 307.70000000018626,
+      "studioReady": 321.79999999981374,
+      "semantic": 326.8999999994412,
+      "healthImport": 328.70000000018626,
+      "healthReady": 348.59999999962747,
+      "tools": 349.20000000018626,
+      "recallCreated": 351.8999999994412,
+      "commands": 353.59999999962747,
+      "settingsTab": 354.8999999994412,
+      "done": 358.70000000018626
+    },
+    "calls": {
+      "adapter.read": 3,
+      "adapter.write": 4
+    },
+    "phases": {
+      "electron": 6226,
+      "obsidian": 2114,
+      "trustAndPlugin": 363
+    },
+    "init": 3.6000000005587935,
+    "sha": "9d9e4bd697521c2058f294db74249e5cc806b58fe19fdaee53a0e827a91bc706"
+  },
+  {
+    "marks": {
+      "trust": 0.2999999998137355,
+      "evaluate": 389.59999999962747,
+      "moduleReady": 446.29999999981374,
+      "onload": 447.69999999925494,
+      "loadedSettings": 480.69999999925494,
+      "studioImport": 481.3999999994412,
+      "studioReady": 489.3999999994412,
+      "semantic": 492.3999999994412,
+      "healthImport": 493.19999999925494,
+      "healthReady": 506.79999999981374,
+      "tools": 507.3999999994412,
+      "recallCreated": 511.5,
+      "commands": 513.1999999992549,
+      "settingsTab": 514.1999999992549,
+      "done": 517.3999999994412
+    },
+    "calls": {
+      "adapter.read": 3,
+      "adapter.write": 5
+    },
+    "phases": {
+      "electron": 8306,
+      "obsidian": 2096,
+      "trustAndPlugin": 523
+    },
+    "init": 8.100000000558794,
+    "sha": "9d9e4bd697521c2058f294db74249e5cc806b58fe19fdaee53a0e827a91bc706"
+  },
+  {
+    "marks": {
+      "trust": 0.20000000018626451,
+      "evaluate": 171.59999999962747,
+      "moduleReady": 210.40000000037253,
+      "onload": 211.70000000018626,
+      "loadedSettings": 231.5,
+      "studioImport": 232.40000000037253,
+      "studioReady": 241.09999999962747,
+      "semantic": 246.29999999981374,
+      "healthImport": 247.90000000037253,
+      "healthReady": 267.79999999981374,
+      "tools": 268.29999999981374,
+      "recallCreated": 270.5,
+      "commands": 271.59999999962747,
+      "settingsTab": 272.20000000018626,
+      "done": 274.5
+    },
+    "calls": {
+      "adapter.read": 3,
+      "adapter.write": 5
+    },
+    "phases": {
+      "electron": 5657,
+      "obsidian": 2243,
+      "trustAndPlugin": 246
+    },
+    "init": 2.699999999254942,
+    "sha": "9d9e4bd697521c2058f294db74249e5cc806b58fe19fdaee53a0e827a91bc706"
+  }
+]

@@ -1,0 +1,1017 @@
+[
+  {
+    "id": "d514f",
+    "arm": "G0",
+    "cards": [
+      [
+        "Сколько времени узел в протоколе Мистраль 3 хранит квитанцию после доставки?",
+        "45 секунд."
+      ],
+      [
+        "Что происходит при получении повторного пакета с тем же номером в течение 45 секунд после доставки в протоколе Мистраль 3?",
+        "Узел отправляет копию сохранённой квитанции."
+      ],
+      [
+        "Что происходит с кешем квитанций в протоколе Мистраль 3 при перезапуске узла?",
+        "Кеш очищается."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "d514f",
+    "arm": "G1",
+    "cards": [
+      [
+        "Сколько секунд узел в протоколе Мистраль 3 хранит квитанцию после доставки?",
+        "45 секунд"
+      ],
+      [
+        "Что получает повторный пакет с тем же номером в течение 45 секунд после доставки в протоколе Мистраль 3?",
+        "Копию квитанции"
+      ],
+      [
+        "Что происходит с кешем квитанций в протоколе Мистраль 3 при перезапуске узла?",
+        "Кеш очищается"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "d514f",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "Сколько времени узел в протоколе Мистраль 3 хранит квитанцию после доставки?",
+        "45 секунд"
+      ],
+      [
+        "Что получает повторный пакет с тем же номером в течение периода хранения квитанции?",
+        "Копию квитанции"
+      ],
+      [
+        "Что происходит с кешем квитанций при перезапуске узла в протоколе Мистраль 3?",
+        "Кеш очищается"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "d514f",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "Сколько секунд узел в протоколе Мистраль 3 хранит квитанцию после доставки?",
+        "45 секунд"
+      ],
+      [
+        "Что получает повторный пакет с тем же номером в период хранения квитанции в протоколе Мистраль 3?",
+        "Копию квитанции"
+      ],
+      [
+        "Что происходит с кешем квитанций узла в протоколе Мистраль 3 при перезапуске узла?",
+        "Кеш очищается"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "d514f",
+    "arm": "decks",
+    "cards": [
+      [
+        "Сколько времени узел в протоколе Мистраль 3 хранит квитанцию после доставки?",
+        "45 секунд."
+      ],
+      [
+        "Что получает повторный пакет с тем же номером, пришедший в течение 45 секунд после доставки, в протоколе Мистраль 3?",
+        "Копию квитанции."
+      ],
+      [
+        "Что происходит с кешем квитанций узла в протоколе Мистраль 3 при перезапуске узла?",
+        "Кеш очищается."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "1ac9b",
+    "arm": "G0",
+    "cards": [
+      [
+        "What did the Vesper archive's 1912 charter allow residents to do?",
+        "Borrow maps."
+      ],
+      [
+        "Why did the Vesper archive suspend map loans in 1915?",
+        "Floods forced the suspension."
+      ],
+      [
+        "Under what condition did the Vesper archive resume map loans in 1917?",
+        "Only for duplicate maps."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "1ac9b",
+    "arm": "G1",
+    "cards": [
+      [
+        "What did the Vesper archive's 1912 charter allow residents to do?",
+        "Borrow maps."
+      ],
+      [
+        "Why did the Vesper archive suspend map loans in 1915?",
+        "Floods forced the suspension."
+      ],
+      [
+        "Under what condition did the Vesper archive resume map loans in 1917?",
+        "Only for duplicate maps."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "1ac9b",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "What did the Vesper archive's 1912 charter allow residents to do?",
+        "Borrow maps."
+      ],
+      [
+        "Why did the Vesper archive suspend map loans in 1915?",
+        "Floods forced the suspension."
+      ],
+      [
+        "Under what condition did the Vesper archive resume map loans in 1917?",
+        "Only for duplicate maps."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "1ac9b",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "What did the Vesper archive's 1912 charter allow residents to do?",
+        "Borrow maps"
+      ],
+      [
+        "What event forced the Vesper archive to suspend map loans in 1915?",
+        "Floods"
+      ],
+      [
+        "In what year did the Vesper archive resume loans for duplicate maps only?",
+        "1917"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "1ac9b",
+    "arm": "decks",
+    "cards": [
+      [
+        "What did the Vesper archive's 1912 charter allow residents to do?",
+        "Borrow maps."
+      ],
+      [
+        "What event in 1915 forced the Vesper archive to suspend map loans?",
+        "Floods."
+      ],
+      [
+        "In 1917, what kind of maps did the Vesper archive resume lending?",
+        "Duplicate maps only."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "92d3a",
+    "arm": "G0",
+    "cards": [
+      [
+        "Какой суффикс в языке тала отмечает вопрос о месте?",
+        "Суффикс -ri."
+      ],
+      [
+        "Какой суффикс в языке тала используется в косвенных вопросах о месте вместо -ri?",
+        "Суффикс -ran."
+      ],
+      [
+        "Что происходит с конечным n суффикса -ran в языке тала перед гласной?",
+        "Конечное n удваивается."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "92d3a",
+    "arm": "G1",
+    "cards": [
+      [
+        "Какой суффикс в языке тала отмечает вопрос о месте?",
+        "-ri"
+      ],
+      [
+        "Какой суффикс в языке тала используется в косвенных вопросах о месте вместо -ri?",
+        "-ran"
+      ],
+      [
+        "Что происходит с конечным n суффикса -ran в языке тала перед гласной?",
+        "Оно удваивается"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "92d3a",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "Какой суффикс в языке тала отмечает вопрос о месте?",
+        "-ri"
+      ],
+      [
+        "Какой суффикс используется в косвенных вопросах о месте в языке тала?",
+        "-ran"
+      ],
+      [
+        "Что происходит с конечным n суффикса -ran перед гласной?",
+        "Он удваивается"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "92d3a",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "Какой суффикс в языке тала отмечает вопрос о месте?",
+        "-ri"
+      ],
+      [
+        "Какой суффикс ставят вместо -ri в косвенных вопросах о месте в языке тала?",
+        "-ran"
+      ],
+      [
+        "Что происходит с конечным n в суффиксе -ran перед гласной в языке тала?",
+        "Оно удваивается"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "92d3a",
+    "arm": "decks",
+    "cards": [
+      [
+        "What does the suffix -ri mark in the Tala language?",
+        "A question about place."
+      ],
+      [
+        "In Tala indirect questions about place, which suffix replaces -ri?",
+        "-ran"
+      ],
+      [
+        "What happens to the final n of the Tala suffix -ran before a vowel?",
+        "It doubles."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "ef431",
+    "arm": "G0",
+    "cards": [
+      [
+        "Why were salinity readings during the Lake Kestrel survey taken at dawn?",
+        "To avoid afternoon evaporation bias."
+      ],
+      [
+        "At what depth did the Lake Kestrel survey team sample salinity?",
+        "Two metres below the surface."
+      ],
+      [
+        "What did the Lake Kestrel survey do with salinity readings on storm days?",
+        "It skipped that day's readings entirely."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "ef431",
+    "arm": "G1",
+    "cards": [
+      [
+        "Why were salinity readings during the Lake Kestrel survey taken at dawn?",
+        "To avoid afternoon evaporation bias."
+      ],
+      [
+        "At what depth did the Lake Kestrel survey team sample salinity?",
+        "Two metres below the surface."
+      ],
+      [
+        "What did the Lake Kestrel survey do to salinity readings on storm days?",
+        "It skipped that day's readings entirely."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "ef431",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "Why were salinity readings taken at dawn during the Lake Kestrel survey?",
+        "To avoid afternoon evaporation bias."
+      ],
+      [
+        "At what depth did the team sample during the Lake Kestrel survey?",
+        "Two metres below the surface."
+      ],
+      [
+        "What did the Lake Kestrel survey team do during storms?",
+        "It skipped that day's readings entirely."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "ef431",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "When were salinity readings taken during the Lake Kestrel survey?",
+        "At dawn"
+      ],
+      [
+        "Why were Lake Kestrel salinity readings taken at dawn?",
+        "To avoid afternoon evaporation bias"
+      ],
+      [
+        "At what depth did the team sample during the Lake Kestrel survey?",
+        "Two metres below the surface"
+      ],
+      [
+        "What did the team do with readings during storms at Lake Kestrel?",
+        "Skipped that day's readings"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "ef431",
+    "arm": "decks",
+    "cards": [
+      [
+        "At what time of day were salinity readings taken during the Lake Kestrel survey?",
+        "At dawn."
+      ],
+      [
+        "At what depth below the surface did the Lake Kestrel team sample?",
+        "Two metres below the surface."
+      ],
+      [
+        "What did the Lake Kestrel team do about salinity readings during storms?",
+        "It skipped that day's readings entirely."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "632ad",
+    "arm": "G0",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "632ad",
+    "arm": "G1",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "632ad",
+    "arm": "ai-flashcard-generator",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "632ad",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "Как называется выставка, для которой составляется план?",
+        "«Тень»"
+      ],
+      [
+        "Что нужно сделать с датами выставки «Тень»?",
+        "Подтвердить"
+      ],
+      [
+        "Что нужно сделать с помещением для выставки «Тень»?",
+        "Согласовать"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "632ad",
+    "arm": "decks",
+    "cards": [
+      [
+        "What is the name of the exhibition whose plan is being discussed?",
+        "«Тень»"
+      ],
+      [
+        "What question is raised about materials for the exhibition «Тень»?",
+        "Which materials are suitable for the display cases (витрины)?"
+      ],
+      [
+        "What three action items remain for the exhibition «Тень»?",
+        "Confirm the dates, agree on the premises, and decide on materials for the display cases."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "04b9c",
+    "arm": "G0",
+    "cards": [
+      [
+        "In the Toril tile game, when does a bridge connect two blue tiles?",
+        "Only if they share an edge; a diagonal touch does not count."
+      ],
+      [
+        "In the Toril tile game, what is the limitation of a silver token as a substitute for blue tiles?",
+        "It can substitute for one blue tile, but it cannot replace both."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "04b9c",
+    "arm": "G1",
+    "cards": [
+      [
+        "In the Toril tile game, when does a bridge connect two blue tiles?",
+        "Only if they share an edge; a diagonal touch does not count."
+      ],
+      [
+        "In the Toril tile game, what limitation applies to a silver token when forming a bridge?",
+        "A silver token can substitute for one blue tile, but it cannot replace both."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "04b9c",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "在 Toril 拼块游戏中，两片蓝色拼块满足什么条件才能由桥连接？",
+        "它们必须共享一条边。"
+      ],
+      [
+        "在 Toril 拼块游戏中，两片蓝色拼块对角接触时，桥是否可以连接它们？",
+        "不可以，对角接触不算共享边。"
+      ],
+      [
+        "在 Toril 拼块游戏中，银色代币在桥连接中可以替代多少片蓝色拼块？",
+        "只能替代一片蓝色拼块，不能同时替代两片。"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "04b9c",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "In the Toril tile game, what condition must two blue tiles meet for a bridge to connect them?",
+        "They must share an edge"
+      ],
+      [
+        "In the Toril tile game, does a diagonal touch allow a bridge between two blue tiles?",
+        "No"
+      ],
+      [
+        "In the Toril tile game, how many blue tiles can a silver token substitute for?",
+        "One"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "04b9c",
+    "arm": "decks",
+    "cards": [
+      [
+        "In the Toril tile game, when does a bridge connect two blue tiles?",
+        "Only when the two blue tiles share an edge."
+      ],
+      [
+        "In the Toril tile game, what can a silver token substitute for?",
+        "One blue tile."
+      ],
+      [
+        "In the Toril tile game, does a diagonal touch between two blue tiles allow a bridge?",
+        "No. Only tiles that share an edge can be bridged."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "983e1",
+    "arm": "G0",
+    "cards": [
+      [
+        "Какие билеты учитывает статистика фестиваля «Линия» за 2022 год?",
+        "Только оплаченные билеты."
+      ],
+      [
+        "Какие бесплатные приглашения включают в статистику фестиваля «Линия» с 2023 года?",
+        "Бесплатные приглашения включают, только если их просканировали у входа."
+      ],
+      [
+        "Как в статистике фестиваля «Линия» учитывают возвращённые билеты за 2022 и 2023 годы?",
+        "Возвращённые билеты исключают за оба года."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "983e1",
+    "arm": "G1",
+    "cards": [
+      [
+        "Какие билеты учитывала статистика фестиваля «Линия» за 2022 год?",
+        "Только оплаченные билеты."
+      ],
+      [
+        "При каком условии бесплатные приглашения включаются в статистику фестиваля «Линия» с 2023 года?",
+        "Если их просканировали у входа."
+      ],
+      [
+        "Как в статистике фестиваля «Линия» учитываются возвращённые билеты за 2022 и 2023 годы?",
+        "Их исключают за оба года."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "983e1",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "Какие билеты учитывает статистика фестиваля «Линия» за 2022 год?",
+        "Только оплаченные билеты."
+      ],
+      [
+        "Какие бесплатные приглашения включают в статистику фестиваля «Линия» с 2023 года?",
+        "Бесплатные приглашения, которые просканировали у входа."
+      ],
+      [
+        "Как в статистике фестиваля «Линия» учитывают возвращённые билеты?",
+        "Возвращённые билеты исключают за оба года."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "983e1",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "Какие билеты учитывает статистика фестиваля «Линия» за 2022 год?",
+        "Только оплаченные билеты"
+      ],
+      [
+        "При каком условии с 2023 года в статистику фестиваля «Линия» включают бесплатные приглашения?",
+        "Если их просканировали у входа"
+      ],
+      [
+        "Как статистика фестиваля «Линия» учитывает возвращённые билеты?",
+        "Их исключают"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "983e1",
+    "arm": "decks",
+    "cards": [
+      [
+        "Какие билеты учитывает статистика фестиваля «Линия» за 2022 год?",
+        "Только оплаченные билеты."
+      ],
+      [
+        "Что изменилось в статистике фестиваля «Линия» с 2023 года?",
+        "В неё начали включать бесплатные приглашения, если их просканировали у входа."
+      ],
+      [
+        "Как в статистике фестиваля «Линия» учитывают возвращённые билеты?",
+        "Их исключают за оба года — и за 2022, и за 2023."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "4da37",
+    "arm": "G0",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "4da37",
+    "arm": "G1",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "4da37",
+    "arm": "ai-flashcard-generator",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "4da37",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "What effect might the new board have on waiting times in the Dune study?",
+        "It might halve them"
+      ],
+      [
+        "What should be done before drawing conclusions about the new board's effect on waiting times in the Dune study?",
+        "Check with the team"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "4da37",
+    "arm": "decks",
+    "cards": [
+      [
+        "What effect might the new board have on waiting times in the Dune study?",
+        "It might halve them."
+      ],
+      [
+        "What should be done before drawing conclusions about the new board's effect on waiting times in the Dune study?",
+        "Check with the team."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "9607f",
+    "arm": "G0",
+    "cards": [
+      [
+        "In what order does the Alder renderer draw masks and shadows in draft mode?",
+        "Masks are drawn before shadows in draft mode."
+      ],
+      [
+        "How does the Alder renderer order masks and shadows in print mode?",
+        "In print mode, the order is reversed: shadows are drawn before masks."
+      ],
+      [
+        "What happens to mask resolution in the Alder renderer when shadows are turned off?",
+        "Mask resolution remains unchanged in either draft or print mode."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "9607f",
+    "arm": "G1",
+    "cards": [
+      [
+        "In what order does the Alder renderer draw masks and shadows in draft mode?",
+        "Masks are drawn before shadows in draft mode."
+      ],
+      [
+        "How does the Alder renderer change the mask/shadow draw order in print mode?",
+        "In print mode it reverses the order, drawing shadows before masks."
+      ],
+      [
+        "What happens to mask resolution in the Alder renderer when shadows are turned off?",
+        "Mask resolution remains unchanged in either draft or print mode."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "9607f",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "在 draft 模式下，Alder 渲染器先绘制什么？",
+        "先绘制 masks，再绘制 shadows。"
+      ],
+      [
+        "在 print 模式下，Alder 渲染器绘制 masks 和 shadows 的顺序是什么？",
+        "先绘制 shadows，再绘制 masks（与 draft 模式相反）。"
+      ],
+      [
+        "关闭 shadows 对 Alder 渲染器的 mask 分辨率有什么影响？",
+        "没有影响，mask 分辨率在任一模式下都保持不变。"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "9607f",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "In which mode does the Alder renderer draw masks before shadows?",
+        "Draft mode"
+      ],
+      [
+        "In print mode, what order does the Alder renderer use for masks and shadows?",
+        "Shadows before masks"
+      ],
+      [
+        "What effect does turning off shadows have on mask resolution?",
+        "No change"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "9607f",
+    "arm": "decks",
+    "cards": [
+      [
+        "In which order does the Alder renderer draw masks and shadows in draft mode?",
+        "Masks are drawn before shadows."
+      ],
+      [
+        "In which order does the Alder renderer draw masks and shadows in print mode?",
+        "Shadows are drawn before masks."
+      ],
+      [
+        "What effect does turning off shadows have on mask resolution in the Alder renderer?",
+        "None — mask resolution is unchanged in either mode."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "791a2",
+    "arm": "G0",
+    "cards": [
+      [
+        "С какого дня взимали сбор за хранение по кодексу порта Руэн 1648 года?",
+        "С четвёртого дня."
+      ],
+      [
+        "Когда начинали отсчёт сбора за хранение для зерна по кодексу порта Руэн 1648 года?",
+        "После просушки зерна."
+      ],
+      [
+        "Для каких судов отменили сбор за хранение в порту Руэн в 1652 году?",
+        "Только для местных судов."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "791a2",
+    "arm": "G1",
+    "cards": [
+      [
+        "С какого дня взимали сбор за хранение в кодексе порта Руэн 1648 года?",
+        "С четвёртого дня."
+      ],
+      [
+        "Когда начинали отсчёт сбора за хранение для зерна в кодексе порта Руэн 1648 года?",
+        "После просушки зерна."
+      ],
+      [
+        "Для каких судов отменили сбор за хранение в порту Руэн в 1652 году?",
+        "Только для местных судов."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "791a2",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "С какого дня в кодексе порта Руэн 1648 года взимали сбор за хранение?",
+        "С четвёртого дня."
+      ],
+      [
+        "Когда начинали отсчёт срока хранения для зерна по кодексу порта Руэн 1648 года?",
+        "После просушки."
+      ],
+      [
+        "Для каких судов в 1652 году отменили сбор за хранение?",
+        "Только для местных судов."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "791a2",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "С какого дня взимали сбор за хранение в кодексе порта Руэн 1648 года?",
+        "С четвёртого дня"
+      ],
+      [
+        "Когда начинали отсчёт для взимания сбора за хранение зерна в порту Руэн?",
+        "После просушки"
+      ],
+      [
+        "Для кого в 1652 году отменили сбор за хранение в порту Руэн?",
+        "Только для местных судов"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "791a2",
+    "arm": "decks",
+    "cards": [
+      [
+        "С какого дня в кодексе порта Руэн 1648 года взимали сбор за хранение?",
+        "С четвёртого дня."
+      ],
+      [
+        "С какого момента начинали отсчёт для зерна при взимании сбора за хранение в порту Руэн?",
+        "После просушки."
+      ],
+      [
+        "Для кого в 1652 году отменили сбор за хранение в порту Руэн?",
+        "Только для местных судов."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "386fb",
+    "arm": "G0",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "386fb",
+    "arm": "G1",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "386fb",
+    "arm": "ai-flashcard-generator",
+    "cards": [],
+    "state": "empty"
+  },
+  {
+    "id": "386fb",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "Как называется клуб, упомянутый в заметке?",
+        "«Палитра»"
+      ],
+      [
+        "Какой вопрос нужно решить относительно выходных?",
+        "Считать ли выходные"
+      ],
+      [
+        "Что нужно уточнить по отчётному периоду?",
+        "Его границы"
+      ],
+      [
+        "Что может потребоваться дополнительно?",
+        "Отдельная ведомость"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "386fb",
+    "arm": "decks",
+    "cards": [
+      [
+        "Что нужно решить относительно выходных дней в клубе «Палитра»?",
+        "Нужно решить, считать ли выходные."
+      ],
+      [
+        "Что требуется уточнить в клубе «Палитра» касательно отчётного периода?",
+        "Границы отчётного периода."
+      ],
+      [
+        "Что может потребоваться в клубе «Палитра» помимо прочего?",
+        "Отдельная ведомость."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "b4cde",
+    "arm": "G0",
+    "cards": [
+      [
+        "Что измеряет индекс Элдена?",
+        "Долю площадок, на которых есть хотя бы один сеянец."
+      ],
+      [
+        "Может ли второй сеянец на той же площадке повысить индекс Элдена?",
+        "Нет, второй сеянец на той же площадке не может повысить индекс."
+      ],
+      [
+        "Как учитываются площадки, пропущенные наблюдателем, при расчёте индекса Элдена?",
+        "Пропущенные наблюдателем площадки исключаются из знаменателя."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "b4cde",
+    "arm": "G1",
+    "cards": [
+      [
+        "What does the Elden index measure?",
+        "The share of plots with at least one seedling."
+      ],
+      [
+        "Why can a second seedling in the same plot not raise the Elden index?",
+        "Because the index counts only whether a plot has at least one seedling, not how many seedlings it contains."
+      ],
+      [
+        "How are plots missed by the observer treated in the Elden index?",
+        "They are excluded from the denominator."
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "b4cde",
+    "arm": "ai-flashcard-generator",
+    "cards": [
+      [
+        "Elden指数衡量的是什么？",
+        "至少有一株幼苗的样地所占的比例。"
+      ],
+      [
+        "同一块样地中出现第二株幼苗会对Elden指数产生什么影响？",
+        "不会提高该指数。"
+      ],
+      [
+        "在计算Elden指数时，观察者遗漏的样地如何处理？",
+        "从分母中排除。"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "b4cde",
+    "arm": "true-recall",
+    "cards": [
+      [
+        "What does the Elden index measure?",
+        "Share of plots with at least one seedling"
+      ],
+      [
+        "Can a second seedling in the same plot raise the Elden index?",
+        "No"
+      ],
+      [
+        "How are plots missed by the observer treated in the Elden index?",
+        "Excluded from the denominator"
+      ]
+    ],
+    "state": "cards"
+  },
+  {
+    "id": "b4cde",
+    "arm": "decks",
+    "cards": [
+      [
+        "What does the Elden index measure?",
+        "The share of plots with at least one seedling."
+      ],
+      [
+        "Why can a second seedling in the same plot not raise the Elden index?",
+        "Because the index only records whether a plot has at least one seedling, so additional seedlings in that plot add nothing."
+      ],
+      [
+        "How are plots missed by the observer handled in the Elden index?",
+        "They are excluded from the denominator."
+      ]
+    ],
+    "state": "cards"
+  }
+]
