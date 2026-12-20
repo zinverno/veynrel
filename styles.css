@@ -4051,3 +4051,14 @@
   margin-top: var(--size-4-2);
   resize: vertical;
 }
+
+.veynrel-recall-choice {
+  display: flex;
+  align-items: baseline;
+  gap: var(--size-4-2);
+  padding-block: var(--size-4-2);
+  overflow-wrap: anywhere;
+}
+.veynrel-recall-review fieldset, .veynrel-recall-draft select { min-width: 0; max-width: 100%; }
+.veynrel-recall-review textarea, .veynrel-recall-draft textarea { width: 100%; min-height: 5em; }
+.veynrel-recall-draft textarea[hidden] { display: none; }

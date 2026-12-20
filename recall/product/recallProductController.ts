@@ -1,3 +1,4 @@
+import { answerKey, exerciseOf, orderedChoices } from "../domain/exercise";
 import type { RecallScope } from "../domain/topics";
 import { isStudyTag } from "../domain/topics";
 import { createRecallCandidate, isRecallPath } from "../domain/identity";
@@ -8,6 +9,8 @@ import type { RecallRating } from "../scheduler/types";
 import type { RecallProductPort, RecallProductSnapshot, RecallRecoveryPort, RecallSessionSnapshot } from "./types";
 
 interface Session {
+  seed: string;
+  response?: string;
   reviewed: number;
   card?: RecallCard;
   decisionAt?: number;
@@ -66,6 +69,7 @@ export class RecallProductController implements RecallProductPort {
 
   getSnapshot(): RecallProductSnapshot {
     const session = this.session;
+    const item = session?.card && exerciseOf(session.card);
     const ready = this.loadState === "ready" && this.service;
     return { policy: ready ? ready.policy() : undefined, undoId: ready ? ready.undoId() : undefined, scope: { ...this.scope }, totalActive: ready ? ready.getActiveCount() : 0,
       facets: ready ? ready.getFacets() : undefined, loadState: this.loadState, firstRun: this.firstRun, refreshing: this.refreshing, reviewSaving: this.reviewSaving,
@@ -76,8 +80,12 @@ export class RecallProductController implements RecallProductPort {
       sourceIssue: this.sourceIssue ? { ...this.sourceIssue } : undefined,
       inventoryResult: this.inventoryResult ? { ...this.inventoryResult } : undefined, error: this.error,
       session: session ? { reviewed: session.reviewed, complete: !session.card && !this.reviewSaving, revealed: session.decisionAt !== undefined,
-        card: session.card ? { id: session.card.id, path: session.card.path, question: session.card.question, vocabulary: session.card.vocabulary ? { ...session.card.vocabulary } : undefined,
-          ...(session.decisionAt === undefined ? {} : { answer: session.card.answer }) } : undefined,
+        card: session.card ? { id: session.card.id, path: session.card.path, question: item?.prompt ?? session.card.question,
+          ...(item ? { exercise: { type:item.type, options:item.options && orderedChoices(item.options, session.seed + session.card.id),
+            ...(session.decisionAt === undefined ? {} : { response:session.response, example:item.example,
+              matched: item.type !== "practice" && session.response ? item.answers.some(v => answerKey(v) === answerKey(session.response!)) : undefined }) } } : {}),
+          vocabulary: session.card.vocabulary ? { ...session.card.vocabulary } : undefined,
+          ...(session.decisionAt === undefined ? {} : { answer: item?.answers.join(" · ") ?? session.card.answer }) } : undefined,
         previews: session.previews?.map((preview) => ({ ...preview })) } : undefined };
   }
 
@@ -172,9 +180,14 @@ export class RecallProductController implements RecallProductPort {
     return this.service!.inspect(path, idea, this.scope, signal);
   }
 
+  async verifyStudy(id: string, signal: AbortSignal) {
+    if (!this.ready || this.session) throw Error();
+    await this.service!.verifyCard(id, signal, this.scope);
+  }
+
   async startSession(): Promise<void> {
     if (!this.ready || this.session) return;
-    this.error = undefined; const session: Session = { reviewed: 0 }; this.session = session;
+    this.error = undefined; const session: Session = { reviewed: 0, seed: crypto.randomUUID() }; this.session = session;
     this.reviewSaving = true; this.notify();
     try { await this.selectNext(session); }
     catch { if (this.session === session) { this.session = undefined; this.error = "source"; } }
@@ -186,17 +199,17 @@ export class RecallProductController implements RecallProductPort {
       this.service!.listDue(this.clock(), 1, this.scope)[0];
     if (card) await this.service!.verifyCard(card.id, this.admissionAbort.signal, this.scope);
     if (this.disposed || this.session !== session) return;
-    session.card = card; session.decisionAt = undefined; session.previews = undefined;
+    session.card = card; session.response = undefined; session.decisionAt = undefined; session.previews = undefined;
   }
 
-  revealAnswer(): void {
+  revealAnswer(response?: string): void {
     const session = this.session;
     if (!this.ready || !session?.card || session.decisionAt !== undefined) return;
     try {
       const decisionAt = this.clock();
       const previews = this.service!.previewCard(session.card.id, decisionAt);
       session.previews = RECALL_RATINGS.map((rating) => ({ rating, intervalMs: previews[rating].intervalMs }));
-      session.decisionAt = decisionAt; this.error = undefined;
+      session.response = response?.slice(0,2000); session.decisionAt = decisionAt; this.error = undefined;
     } catch { this.error = "session"; }
     this.notify();
   }

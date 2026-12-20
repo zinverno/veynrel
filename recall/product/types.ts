@@ -4,7 +4,9 @@ import type { RecallRating } from "../scheduler/types";
 export interface RecallSessionSnapshot {
   readonly reviewed: number;
   readonly complete: boolean;
-  readonly card?: { readonly id: string; readonly path: string; readonly question: string; readonly vocabulary?: VocabularyMetadata; readonly answer?: string };
+  readonly card?: { readonly id: string; readonly path: string; readonly question: string;
+    readonly exercise?: { type: import("../domain/exercise").Exercise["type"]; options?: string[]; response?: string; matched?: boolean; example?: string };
+    readonly vocabulary?: VocabularyMetadata; readonly answer?: string };
   readonly revealed: boolean;
   readonly previews?: readonly { readonly rating: RecallRating; readonly intervalMs: number }[];
 }
@@ -49,7 +51,8 @@ export interface RecallProductPort {
   refreshNote(path: string): Promise<"updated" | "blocked" | "failed">;
   setScope?(scope: RecallScope): void;
   startSession(): void | Promise<void>;
-  revealAnswer(): void;
+  revealAnswer(response?: string): void;
+  verifyStudy?(id: string, signal: AbortSignal): Promise<void>;
   rate(rating: RecallRating): Promise<void>;
   endSession(): void;
   openSourceNote(): Promise<void>;

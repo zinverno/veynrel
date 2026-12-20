@@ -1,3 +1,4 @@
+import { renderExam } from "./renderExam";
 import { SemanticScenarioView } from "../workbench/semanticScenarioView";
 import type { SemanticEntry, SemanticIntent } from "../workbench/semanticEntry";
 import { renderOverview } from "./renderOverview";
@@ -514,7 +515,7 @@ export class VeynrelHealthView extends ItemView {
       const port = this.recall;
       this.cleanupRecall = renderRecall(surface, recall, {
         scope: scope => port.setScope?.(scope),
-        refresh: () => { void port.refreshCards(); }, start: () => { this.authoring?.cancelConfirmation(); void port.startSession(); }, reveal: () => port.revealAnswer(),
+        refresh: () => { void port.refreshCards(); }, start: () => { this.authoring?.cancelConfirmation(); void port.startSession(); }, reveal: response => port.revealAnswer(response),
         rate: (rating) => { void port.rate(rating); }, back: () => port.endSession(), source: () => { void port.openSourceNote(); },
         retry: () => { void port.retryLoad(); }, recover: () => port.requestRecovery(), cancelRecovery: () => port.cancelRecovery(),
         confirmRecovery: () => { void port.recoverStorage(); },
@@ -523,11 +524,13 @@ export class VeynrelHealthView extends ItemView {
       if (port.library && recallSnapshot?.loadState === "ready" && !recallSnapshot.session && !recall.busy) {
         const cleanup = this.cleanupRecall;
         const closeLibrary = renderRecallLibrary(surface, port, path => { void this.openNote(path); });
-        this.cleanupRecall = () => { closeLibrary(); cleanup(); };
+        const closeExam = port.verifyStudy && renderExam(surface, this.app, port, path => { void this.openNote(path); });
+        this.cleanupRecall = () => { closeExam?.(); closeLibrary(); cleanup(); };
       }
       if (authoring && this.authoring && recall.mode !== "confirm" && recall.mode !== "loading") {
         const author = this.authoring;
         renderRecallAuthoring(surface, authoring, {
+          manual: author.addManual && ((path,line) => { void author.addManual?.(path,line); }),
           configureOptions: options => author.configure?.(options),
           openEditor:()=>this.openInstructions(true),
           savePrompt: prompt => { void author.savePrompt?.(prompt).then(() => this.render()).catch(() => { new Notice(t("@recall.authoring.invalid-options")); }); },

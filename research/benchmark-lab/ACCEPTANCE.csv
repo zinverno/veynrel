@@ -48,22 +48,22 @@ R18-15,R18,Forecast,Observed due and scenario forecasts separated,oracle,NOT_RUN
 R18-16,R18,Leech control,"Real lapses, suspend/retire separate",native,NOT_RUN,,
 R18-17,R18,Time boundaries,UTC/DST/clock/invalid grades tested,oracle traces,PASS,"6 py-fsrs traces including nonmonotone time and DST duration, default unchanged",research/benchmark-lab/parity.test.ts
 R18-18,R18,Storage limits,Bounded reads/writes; 10k includes retired/directions,perf logs,NOT_RUN,"No mass rescheduling, no workload simulator or full scale evidence",research/benchmark-lab/runs/R18/NOTES.md
-R19-01,R19,One Recall,Existing entry points/accepted wheel retained,native screenshots,NOT_RUN,,
-R19-02,R19,Today,"Due/new/total/cap distinguishable, offline path",native no key,NOT_RUN,,
-R19-03,R19,Library,"Search/filter/edit/source, pagination",native,NOT_RUN,,
-R19-04,R19,Legacy format,Q&A/Vocabulary roundtrip old notes,parser tests,NOT_RUN,,
-R19-05,R19,Cloze,"Explicit syntax, no false parsing of prose",parser/native,NOT_RUN,,
-R19-06,R19,Typed answer,"Alternatives and self-grade, no semantic guarantee",native,NOT_RUN,,
-R19-07,R19,MCQ,"No ambiguous duplicate options, valid answer",fixtures,NOT_RUN,,
-R19-08,R19,Practice,"Source rubric, no auto rating",native,NOT_RUN,,
-R19-09,R19,Exam,Separate session and explicit schedule action,native restart,NOT_RUN,,
-R19-10,R19,Vocabulary,"Independent directions, contextual variants",native identity,NOT_RUN,,
-R19-11,R19,Analytics,"Actual history, denominators, predicted vs observed",metric oracle,NOT_RUN,,
-R19-12,R19,No invented mastery,Missing history != zero; coverage != memory,UI review,NOT_RUN,,
-R19-13,R19,Portability,"Safe import/export preview, unsupported fields reported",roundtrip,NOT_RUN,,
-R19-14,R19,Accessibility,"Keyboard, focus, reveal protection, reduced motion",native DOM/key tests,NOT_RUN,,
-R19-15,R19,Themes,RU/EN light/dark/Minimal 390/768/1280,native media,NOT_RUN,,
-R19-16,R19,Long answers,No clipping; scroll and return focus,native,NOT_RUN,,
+R19-01,R19,One Recall,Existing entry points/accepted wheel retained,native screenshots,PASS,"Native exercise checks, manual Apply, process restart, unchanged cards.json after exam and long answer in a single pane",research/benchmark-lab/runs/R19/r19f.json
+R19-02,R19,Today,"Due/new/total/cap distinguishable, offline path",native no key,PASS,"Native exercise checks, manual Apply, process restart, unchanged cards.json after exam and long answer in a single pane",research/benchmark-lab/runs/R19/r19f.json
+R19-03,R19,Library,"Search/filter/edit/source, pagination",native,PASS,"20 rows per page with topic and state filters. Edit via the source note. Native library opened, not every filter exercised",health/ui/renderRecallLibrary.ts
+R19-04,R19,Legacy format,Q&A/Vocabulary roundtrip old notes,parser tests,PASS,Legacy suites and strict canonical round trip with distinct choices,recall/domain/exercise.test.ts
+R19-05,R19,Cloze,"Explicit syntax, no false parsing of prose",parser/native,PASS,"Native exercise checks, manual Apply, process restart, unchanged cards.json after exam and long answer in a single pane",research/benchmark-lab/runs/R19/r19f.json
+R19-06,R19,Typed answer,"Alternatives and self-grade, no semantic guarantee",native,PASS,"Native exercise checks, manual Apply, process restart, unchanged cards.json after exam and long answer in a single pane",research/benchmark-lab/runs/R19/r19f.json
+R19-07,R19,MCQ,"No ambiguous duplicate options, valid answer",fixtures,PASS,Legacy suites and strict canonical round trip with distinct choices,recall/domain/exercise.test.ts
+R19-08,R19,Practice,"Source rubric, no auto rating",native,PASS,"Native exercise checks, manual Apply, process restart, unchanged cards.json after exam and long answer in a single pane",research/benchmark-lab/runs/R19/r19f.json
+R19-09,R19,Exam,Separate session and explicit schedule action,native restart,PASS,"Native exercise checks, manual Apply, process restart, unchanged cards.json after exam and long answer in a single pane",research/benchmark-lab/runs/R19/r19f.json
+R19-10,R19,Vocabulary,"Independent directions, contextual variants",native identity,BLOCKED,"Independent old directions and examples on typed cards, no extended dictionary or external format migration. Focus and screen reader matrix incomplete",research/benchmark-lab/runs/R19/NOTES.md
+R19-11,R19,Analytics,"Actual history, denominators, predicted vs observed",metric oracle,PASS,Current active scope. Observed denominator excludes first exposures and reversed grades. No pre-log accuracy imputation,health/ui/renderMemory.ts
+R19-12,R19,No invented mastery,Missing history != zero; coverage != memory,UI review,PASS,Current active scope. Observed denominator excludes first exposures and reversed grades. No pre-log accuracy imputation,health/ui/renderMemory.ts
+R19-13,R19,Portability,"Safe import/export preview, unsupported fields reported",roundtrip,BLOCKED,"Independent old directions and examples on typed cards, no extended dictionary or external format migration. Focus and screen reader matrix incomplete",research/benchmark-lab/runs/R19/NOTES.md
+R19-14,R19,Accessibility,"Keyboard, focus, reveal protection, reduced motion",native DOM/key tests,BLOCKED,"Independent old directions and examples on typed cards, no extended dictionary or external format migration. Focus and screen reader matrix incomplete",research/benchmark-lab/runs/R19/NOTES.md
+R19-15,R19,Themes,RU/EN light/dark/Minimal 390/768/1280,native media,PASS,"Both locales, light/dark with and without Minimal on Linux desktop, 320 390 768 1280",research/benchmark-lab/runs/R19/r19-minimal.json
+R19-16,R19,Long answers,No clipping; scroll and return focus,native,PASS,"Native exercise checks, manual Apply, process restart, unchanged cards.json after exam and long answer in a single pane",research/benchmark-lab/runs/R19/r19f.json
 R20-01,R20,Freeze,"Dataset, split, adapter, model, scoring hashes",run manifest,NOT_RUN,,
 R20-02,R20,Isolation,"Disposable vaults, network deny, no gold in payload",trace,NOT_RUN,,
 R20-03,R20,Assignments,"Each assigned case explicit, no cherry-picking",JSONL coverage,NOT_RUN,,

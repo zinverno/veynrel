@@ -25,6 +25,7 @@ export interface RecallAuthoringPort {
   configure?(options: Partial<RecallGenerationOptions>): void;
   savePrompt?(prompt?: string): Promise<void>;
   getSnapshot(): RecallAuthoringSnapshot;
+  addManual?(path:string, line:string): Promise<void>;
   requestGeneration(): void;
   cancelConfirmation(): void;
   generate(): Promise<RecallAuthoringResult | undefined>;

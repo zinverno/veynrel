@@ -19,3 +19,7 @@ Destination 2.6.0 pending separate owner acceptance. No version bump, publicatio
 ## R18 · Memory after 97d2e76
 
 668 focused tests including reference parity and partial-write injection passed. Both TS projects passed. [Native review, inverse and restart](research/benchmark-lab/runs/R18/native.json) · [format, backup and limitations](research/benchmark-lab/runs/R18/NOTES.md). The first 12 test failures reflected outdated v4-only write, target-path and UUID expectations. Backup and exact primary paths are now explicitly asserted. Existing review timings and IDs preserved. No prediction superiority, automatic fitting or mass rescheduling. GO for R19 integration, NO_GO for release until storage and performance limits are assessed.
+
+## R19 · learning checkpoint
+
+Offline manual creation and four explicit Markdown exercise formats, alternatives, shuffle, rubric, library filters and resumable exam inside Recall. [Limits](research/benchmark-lab/runs/R19/NOTES.md). Native [default 61](research/benchmark-lab/runs/R19/r19f.json) and [Minimal 62](research/benchmark-lab/runs/R19/r19-minimal.json), both successful with clean process groups. Subsequent DOM attribute setter compatibility change restored the fake DOM suite (15 failures → 672/672 focused tests). Rebuild and verify integrated bytes in R22. No full UX acceptance, NO_GO for publication.
