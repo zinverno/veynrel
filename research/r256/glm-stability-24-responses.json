@@ -1,0 +1,146 @@
+[
+  {
+    "id": "wcnqeygf",
+    "content": "{\"targets\":{\"left\":\"parade\",\"right\":\"lantern\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"When did the lantern parade reach the canal bridge on opening night?\",\"At 6:20 pm.\",\"When did the last lantern leave the canal bridge on opening night?\",\"At 6:35 pm.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "jzez4f6z",
+    "content": "{\"targets\":{\"left\":\"watering can\",\"right\":\"watering can\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Как отличить лейку для маленьких горшков\",\"У неё узкий носик с белой полосой\",\"По какому признаку узнают клубную лейку для мелких горшков\",\"По белой полоске на тонком носике\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "64wfpj4e",
+    "content": "DifferentDifferent<arg_value></think>{\"Targets",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "84hmry5f",
+    "content": "{\"targets\":{\"left\":\"river\",\"right\":\"stream\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Which river runs directly under the only iron viaduct on the Slate Trail?\",\"The Lark.\",\"Name the stream crossed by the Slate Trail’s sole iron viaduct.\",\"The Otter, a tributary of the Lark.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "cxg7cnjt",
+    "content": "{\"targets\":{\"left\":\"signal\",\"right\":\"cue\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How does the parade leader signal a pause at each corner?\",\"By raising a silver umbrella.\",\"What is the leader's cue for the procession to stop briefly at a corner?\",\"A silver umbrella held up high.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "nzr2jkyf",
+    "content": "{\"targets\":{\"left\":\"абажур\",\"right\":\"абажур\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Какой предмет служит луной в выездной постановке «Крыши»?\",\"Шарообразный абажур из бумаги.\",\"Что изображает луну в гастрольной версии «Крыши»?\",\"Шарообразный бумажный абажур.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "mmcy6y3s",
+    "content": "{\"targets\":{\"left\":\"character\",\"right\":\"character\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Which character wears a paper crown in the opening scene\",\"The baker.\",\"Кому достаётся бумажная корона в финале\",\"Садовнику.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "2utxv5ew",
+    "content": "{\"targets\":{\"left\":\"steps\",\"right\":\"steps\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How many steps lead up to the porch\",\"Seven steps.\",\"Сколько ступеней у крыльца\",\"Семь.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "w9ajma7a",
+    "content": "{\"targets\":{\"left\":\"design\",\"right\":\"reason\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"What was embroidered on the cycling club’s old caps?\",\"A winged wheel.\",\"Why is the canal café closed on the last Monday of each month?\",\"The room hosts a local book exchange.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "ncuhgg29",
+    "content": "{\"targets\":{\"left\":\"upholstery\",\"right\":\"apples\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Какую обивку выбрали для новых кресел малого зала?\",\"Серый велюр.\",\"Что участники хора разбирают по домам после осенней ярмарки?\",\"Оставшиеся яблоки.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "r7du26s6",
+    "content": "{\"targets\":{\"left\":\"place\",\"right\":\"place\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Where did we find the blue glass bead on our first beach walk?\",\"Inside an empty whelk shell.\",\"Inside what did we discover the blue glass bead on our first stroll along the shore?\",\"An empty shell from a whelk.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "r89ce6bk",
+    "content": "{\"targets\":{\"left\":\"pencil\",\"right\":\"tool\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Каким карандашом намечали контур\",\"Твёрдым графитным.\",\"Чем растирали тень под кувшином\",\"Ватным диском.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "wm5r6ja5",
+    "content": "{\"targets\":{\"left\":\"departure time\",\"right\":\"departure time\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Во сколько по расписанию отходит первый воскресный катер из Веток в мае этого сезона?\",\"В 7:40 по местному времени.\",\"На какое местное время назначено первое отправление катера из Веток по воскресеньям в мае этого сезона?\",\"На 8:10 утра.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "mnv4bakf",
+    "content": "DifferentTargets<arg_value>TreesTargets.targetsД\"</think>TrTreesҚ разTargetsANS Targets</think>DifferentDifferentDifferent</think></think>TwoDifferent целейД2Missing н<arg_value>Different targetingDifferentDifferentClearlyTargetsTopicsDifferentДDifferentTwo</think>",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "nn7aa4vn",
+    "content": "{\"targets\":{\"left\":\"basket\",\"right\":\"melody\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"Из чего сплетена корзинка с сушёными лепестками?\",\"Из ивовых прутьев.\",\"Какую мелодию отбивают часы в холле клуба?\",\"Начало вальса «Капель».\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "w6ktpq5w",
+    "content": "{\"targets\":{\"left\":\"fan\",\"right\":\"pastry\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Скрытый вентилятор.\",\"The spiral with a plum centre.\",\"Что крутит бумажную вертушку\",\"Which pastry do we call a pinwheel\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "u5s4puwz",
+    "content": "{\"targets\":{\"left\":\"bird\",\"right\":\"number of drawers\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"What bird is carved on top of the village fountain?\",\"A swan.\",\"How many drawers are in the archive map cabinet?\",\"Twelve.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "g22eyvb8",
+    "content": "{\"targets\":{\"left\":\"teams\",\"right\":\"teams\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Каково число стартовавших команд на самом первом параде воздушных змеев в городе?\",\"Четырнадцать.\",\"Сколько команд вышло на старт первого городского парада воздушных змеев?\",\"Ровно двенадцать.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "94dr9d39",
+    "content": "{}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "gn6dxjps",
+    "content": "{\"targets\":{\"left\":\"count\",\"right\":\"count\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Сколько раз по нашей партитуре нужно повторить припев в финале «Зимовки»?\",\"Дважды.\",\"Сколько повторов припева стоит в конце «Зимовки» в нашей хоровой партитуре?\",\"Два повтора.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "kghxqfr9",
+    "content": "",
+    "usable": false,
+    "finish": "error"
+  },
+  {
+    "id": "xbbha8x4",
+    "content": "{\"targets\":{\"left\":\"paper\",\"right\":\"paper\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Чем переложили страницы с засушенными водорослями\",\"Листами тонкой папиросной бумаги.\",\"What did we put between the pages to protect the pressed seaweed\",\"Sheets of tissue paper.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "n3bwbkup",
+    "content": "Duplicate(JSON duplicatesì?Same{Same</think></think>{\"</think></think>{\"(JSON{\"</think>ႃ</think>相同Interstitial{\"Same</think> Duplicate回馈戴ees Similar</think></think>{\"{\"</think>{\"塑料</think>{\"uppeSame]['</think></think></think>Similar intrigue</think>Both</think>{\"所选</think></think>BothWait</think>Same</think>{\"SameThatDuplicateBoth][\"</think>{\"{\"[][</think>They_MULT.waitNearichtet</think></think>{\"</think><tool_call></think>\tSSpainSources{\"target both's same同一个 model{}</think>Given</think></think>Same</arg_value></think> peanut Equivalent</think></think>",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "tcawrhwd",
+    "content": "{\"targets\":{\"left\":\"pieces\",\"right\":\"pieces\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many of the pieces in the blue sea glass mosaic are triangular?\",\"Seven.\",\"How many sea glass pieces made it into the blue mosaic?\",\"Forty.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  }
+]

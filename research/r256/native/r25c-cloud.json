@@ -1,0 +1,53 @@
+{
+  "scenario": "r25c-cloud",
+  "checks": [
+    "Two explicit study cards available; model access stubbed in the isolated renderer",
+    "Cross-script lead is available without a request",
+    "Priority queue is smaller than the full set",
+    "Reviewers can recover every secondary candidate without network or grades",
+    "Deep review widens the local set only on request",
+    "Unchecked consent blocks submission. No provider traffic or private source in preview",
+    "One bounded POST, rendered advice and excerpts, no vault metadata or schedule change",
+    "A broken body after headers keeps the generation ID pending",
+    "Two explicit study cards available; model access stubbed in the isolated renderer",
+    "No retry or even metadata fetch after restart",
+    "Durable records preserve intent and receipt status without cards, key or path",
+    "Explicit read-only reconciliation releases the hold without replay or grading"
+  ],
+  "screenshots": [
+    "00-ranked.png",
+    "01-consent.png",
+    "02-result.png"
+  ],
+  "versions": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0"
+  },
+  "artifacts": {
+    "main.js": "85cff4ac7aed91a8814127348f955c21be9bb5dc2e5f352166793e49b194e64a",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+  },
+  "modelQuality": "NOT TESTED: synthetic transport",
+  "limits": "Linux desktop only; no physical mobile, screen reader, custom theme or offline/Sync rename inference.",
+  "exceptions": [],
+  "priority": 2,
+  "deep": 9,
+  "firstTrace": [
+    "/models/deepseek/deepseek-v4-pro-0813/endpoints",
+    "/key",
+    "/credits",
+    "/chat/completions",
+    "/generation"
+  ],
+  "providerRequests": 0,
+  "passed": true,
+  "rawSHA256": "a149a21aeaaa961aaa31afce0e071251f9dbd90ce52e9ca973c83a0b13d87aa6",
+  "control": {
+    "exitCode": 0,
+    "processGroupClean": true,
+    "cdpClosed": true,
+    "seconds": 18.754,
+    "startedAt": 1797173264.0681767
+  }
+}

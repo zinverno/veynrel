@@ -1,0 +1,146 @@
+[
+  {
+    "id": "ywarxrfd",
+    "content": "{\"targets\":{\"left\":\"newsletter\",\"right\":\"spokes\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"different\",\"coexist\":\"yes\",\"quotes\":[\"What did the club vote to call its monthly newsletter?\",\"Little Worlds.\",\"How many spokes did I draw on the cardboard mill wheel?\",\"Eight.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "sbbmam3p",
+    "content": "{\"targets\":{\"left\":\"reason\",\"right\":\"designer\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Why do the park gardeners leave one strip of grass uncut by the pond?\",\"To let the wildflowers bloom.\",\"Who designed the badge for the relay volunteers?\",\"The after-school print club.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "6yqqgt3b",
+    "content": "{\"targets\":{\"left\":\"карусель\",\"right\":\"скалка\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Что на снимке «Пятница» видно сквозь дырку в заборе?\",\"Карусель.\",\"What does the Friday pottery group use as a rolling pin?\",\"A smooth wooden cylinder.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "8smcbwrw",
+    "content": "{\"targets\":{\"left\":\"ящик\",\"right\":\"ящик\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Куда в «Рябине» возвращать книги после закрытия библиотеки?\",\"В ящик под окном со двора.\",\"Где у библиотеки «Рябина» оставить прочитанное в нерабочие часы?\",\"В ящике под дворовым окном.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "jan2z2c2",
+    "content": "{\"targets\":{\"left\":\"bakery\",\"right\":\"pattern\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"Which bakery supplied the sweet rolls for the parade stewards?\",\"The Three Sheaves.\",\"What pattern is carved into the oldest bench in the square?\",\"Interlocking circles.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "v8rqy5n3",
+    "content": "{\"targets\":{\"left\":\"team\",\"right\":\"team\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Who took first place in the mixed relay\",\"Maple Street.\",\"Which team won the mixed relay\",\"The Maple Street team.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "wgkd8b2w",
+    "content": "{\"targets\":{\"left\":\"duration\",\"right\":\"distance\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько времени занял наш пеший круг вокруг старого железнодорожного озера?\",\"Пятьдесят минут.\",\"How long is the loop around the old railway lake on foot?\",\"About four kilometres.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "9hk6frpq",
+    "content": "{\"targets\":{\"left\":\"bank\",\"right\":\"bank\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Which side of the reed pool held the only heron nest on the March survey?\",\"The north bank.\",\"Where on the reed pool was the solitary heron nest recorded during the March survey?\",\"On the south bank.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "6cyx2mgu",
+    "content": "Confirmed(JSON̂<arg_value>Both same рам外貌\tNHe<arg_value></think> квадратBothTwoAgainstDifferent;}]BothJSONSameBothSame<arg_value>FramesBoth</think>Conflict onSubmitSame.frameSameTwoBothQA{\"от intentionalCardsRegistryRussian Two\"SameОSameSame{\"CardsCLIDifferent contiguous shapeBothBoth协调BothSame.DistanceДиSameTwoTwoSameConflictёт AnswersSameConflict.cardsThe</think> targetsuestas{\"</think>SameBothSame_goalsConflictа](SameBottomОт_same целейа</think>ДBoth TwoУسI</think> конфликт targets設定{\"Same{\"</think>External{\"Same</think>",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "gpb9fkjq",
+    "content": "{\"targets\":{\"left\":\"colour\",\"right\":\"colour\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How long does the crimson cotton ribbon keep its colour inside the dark sewing box?\",\"Several years.\",\"За какой срок на веранде выцветает малиновая лента из хлопка?\",\"За одно лето.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "ddqyy9rf",
+    "content": "{\"targets\":{\"left\":\"dough weight\",\"right\":\"dough weight\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What was the dough weight per bun in our very first batch of snowflakes?\",\"Eighty grams apiece.\",\"How much dough did we weigh for each bun in the first snowflake batch?\",\"Exactly 60 grams.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "2jzumhq2",
+    "content": "{\"targets\":{\"left\":\"bird\",\"right\":\"place\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Какая птица облюбовала скворечник над дачной верандой весной?\",\"Мухоловка.\",\"Где на даче весной поселилась мухоловка?\",\"В скворечнике над верандой.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "y6n7hmcz",
+    "content": "{\"targets\":{\"left\":\"plaits\",\"right\":\"strands\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many plaits form the ring in our small holiday loaf?\",\"Two plaits.\",\"How many strands go into each plait of the small holiday loaf?\",\"Three strands.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "uq5fe5yt",
+    "content": "{}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "tg39rjek",
+    "content": "{\"targets\":{\"left\":\"места\",\"right\":\"пассажиры\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько мест в открытой части катера «Язь»?\",\"Восемь.\",\"Сколько пассажиров помещается на катере «Язь» вместе с закрытым салоном?\",\"Двадцать.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "e2rrrnym",
+    "content": "{\"targets\":{\"left\":\"photographs\",\"right\":\"photographs\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько фотографий отобрали в итоговую серию «Окна»?\",\"Одиннадцать.\",\"На скольких снимках из «Окон» есть кошка?\",\"На четырёх.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "7c46khnp",
+    "content": "{\"targets\":{\"left\":\"distance\",\"right\":\"distance\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What total distance did my cycle computer show at the finish of our first canal circuit?\",\"21 kilometres.\",\"How far did we ride on the inaugural canal loop according to the final display on my bike computer?\",\"Exactly 18 km.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "8nreq2mj",
+    "content": "</think>targets</think>DifferentargetTarget</think>TrTargets</think></think> TargetsDifferent</think></think>④{{</think></think>Different鸟</think></think></think> Targets</think>Bird</think></think></think></think></think>[]</think>Different</think></think></think></think></think></think>ARGS</think></think></think></think></think>Different Completely</think> unrelated</think></think></think></think></think>Different</think></think></think></think>Different</think></think>Tr</think>{\"</think></think></think>�</think></think><tool_call>Different</think></think>往外</think>Ret({\"</think></think></think></think></think></think><tool_call>{\"</think></think></think>antonDifferent</think></think></think></think></think></arg_value>}</think></think>BirdbTarget\"</think>(st</think></think>_LASTDifferent</think>LoadsTarget</think> ✔Different{\"_CARDTargetsOpen</think>{\"DirectTop</think></think>{\"</think>Un<tool_call></think>�牌照</think>Not</think></think></think>/>\n</think>{{\"</think></think></think><>(\"IdentYes</think>{\"Line targetsɴ│</think>.AN</think>白发</think>{\"TheseDifferent</think></think>ώς</think>                           anta{\"",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "fpjc9262",
+    "content": "{\"targets\":{\"left\":\"picture\",\"right\":\"painting\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"open\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"inside of the copper music box lid\",\"A fishing boat.\",\"outside of the copper box lid\",\"A lighthouse.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "4apmf76u",
+    "content": "{\"targets\":{\"left\":\"lanterns\",\"right\":\"lanterns\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько зажжённых фонарей насчитали у зимней арки при итоговом подсчёте в вечер открытия?\",\"Девяносто девять.\",\"How many lanterns were lit in the final count at the winter arch on opening night?\",\"An even hundred.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "36jv2nym",
+    "content": "{\"targets\":{\"left\":\"action\",\"right\":\"bird\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"open\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What did the first moorhen do\",\"It shook water from its wings.\",\"Which bird arrived first\",\"A moorhen.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "bapgyssd",
+    "content": "{\"targets\":{\"left\":\"стёкла\",\"right\":\"стёкла\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Из скольких стёкол состояло западное окно веранды в первоначальном виде?\",\"Из восьми.\",\"Сколько стёкол было в раме западного окна веранды сразу после постройки?\",\"Шесть.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "8q3ye5zm",
+    "content": "{\"targets\":{\"left\":\"pennant\",\"right\":\"вымпел\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"what colour is the solid pennant on the bow of Arka?\",\"Bright yellow.\",\"Какого цвета однотонный вымпел на носу «Арки»\",\"Тёмно-зелёного.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "ajsfm8qe",
+    "content": "{\"targets\":{\"left\":\"width\",\"right\":\"diameter\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How wide is the finished red platter across the rim?\",\"Thirty centimetres.\",\"What was the rim diameter of the red platter before drying?\",\"Thirty-four centimetres.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  }
+]

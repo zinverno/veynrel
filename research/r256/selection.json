@@ -1,0 +1,65 @@
+{
+  "pilots": [
+    {
+      "name": "glm-pilot-0",
+      "tp": [
+        3,
+        5
+      ],
+      "fp": [
+        0,
+        0
+      ],
+      "rejected": 5,
+      "feasible": true,
+      "reasons": {
+        "negative": 9,
+        "local-veto": 2,
+        "positive": 8,
+        "targets": 2,
+        "structure": 1,
+        "uncertain": 2
+      },
+      "rank": [
+        0,
+        0,
+        -3,
+        -8,
+        5
+      ],
+      "price": "2.805229390402",
+      "medianMs": 5682.5
+    },
+    {
+      "name": "kimi-pilot-0",
+      "tp": [
+        4,
+        2
+      ],
+      "fp": [
+        1,
+        0
+      ],
+      "rejected": 10,
+      "feasible": true,
+      "reasons": {
+        "negative": 7,
+        "local-veto": 2,
+        "inconsistent": 3,
+        "positive": 7,
+        "quotes": 3,
+        "structure": 2
+      },
+      "rank": [
+        0,
+        1,
+        -2,
+        -6,
+        10
+      ],
+      "price": "1.32701626449590002",
+      "medianMs": 3370.0
+    }
+  ],
+  "selected": "glm-pilot-0"
+}

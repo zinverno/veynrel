@@ -1,0 +1,146 @@
+[
+  {
+    "id": "254d638750c6ca24",
+    "content": "{\"targets\":{\"left\":\"discard pile\",\"right\":\"bottom of the deck\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What happens to an eclipse card once played in Orbit Trail?\",\"It goes into the discard pile.\",\"Where does an unused eclipse card go at the end of an Orbit Trail round?\",\"To the bottom of the deck.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "025afc3ad927f305",
+    "content": "{\n  \"targets\": {\"left\":\"capacity\",\"right\":\"capacity\"},\n  \"direction\": \"same\",\n  \"goal\": \"same\",\n  \"scope\": \"same\",\n  \"choice\": \"fixed\",\n  \"answers\": \"equivalent\",\n  \"coexist\": \"yes\",\n  \"quotes\": [\"How much tea does the large pot at Teakettle Café hold?\",\"1.2 litres.\",\"What is the capacity of a large Teakettle Café teapot in millilitres?\",\"1,200 ml.\"],\n  \"duplicate\": true,\n  \"conflict\": false\n}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "c966046492917258",
+    "content": "{\"targets\":{\"left\":\"tubes\",\"right\":\"tubes\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько тюбиков краски входит в базовый набор ученика «Палитры»?\",\"Ровно восемь.\",\"Из скольких тюбиков красок состоит стандартный ученический комплект в «Палитре»?\",\"Из 12 тюбиков.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "aa98495c3769b2c4",
+    "content": "{\"targets\":{\"left\":\"token\",\"right\":\"token\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Which token signals the end of a round in Mist?\",\"The bell token.\",\"Какой жетон в игре Mist отмечает конец раунда?\",\"Жетон колокольчика.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "1cff26eb4012b8e1",
+    "content": "{\n  \"targets\": {\n    \"left\": \"length\",\n    \"right\": \"length\"\n  },\n  \"direction\": \"same\",\n  \"goal\": \"same\",\n  \"scope\": \"same\",\n  \"choice\": \"fixed\",\n  \"answers\": \"equivalent\",\n  \"coexist\": \"yes\",\n  \"quotes\": [\n    \"What is the length of Maplewood's eastern model train tunnel in centimetres?\",\n    \"Eight centimetres.\",\n    \"How long is the east tunnel on the Maplewood model railway?\",\n    \"0.8 metres.\"\n  ],\n  \"duplicate\": true,\n  \"conflict\": false\n}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "6a2d252e41e5dfe3",
+    "content": "{\"targets\":{\"left\":\"pavilion\",\"right\":\"choir group\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"В каком павильоне «Вереска» показывают мхи?\",\"В стеклянном павильоне.\",\"Какой группе хора «Лира» поручено соло в песне «Роса»?\",\"Тенорам.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "e2030cf0d44c7acc",
+    "content": "{\"targets\":{\"left\":\"correspondence\",\"right\":\"correspondence\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Какой буквой в «Клёне» помечают корешки сборников стихов?\",\"Букву С.\",\"Какой раздел в библиотеке «Клён» обозначен на корешках буквой С?\",\"Сборники стихов.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "04dbddd7c2fa4347",
+    "content": "{\"targets\":{\"left\":\"purpose\",\"right\":\"image\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Для чего хор «Лира» расставляет ширмы в большом зале?\",\"Чтобы уменьшить эхо.\",\"Что изображено на экслибрисе «Клёна»?\",\"Летящий лист.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "44c7fcdd6ba68d00",
+    "content": "{\"targets\":{\"left\":\"guest columns\",\"right\":\"hills\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"How does the Lantern Gazette mark guest columns?\",\"With a small star.\",\"What material forms the hills on the Maplewood model railway?\",\"Painted cork.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "1b0379e3c8e27cd4",
+    "content": "{\"targets\":{\"left\":\"wagons\",\"right\":\"wagons\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"different\",\"coexist\":\"yes\",\"quotes\":[\"On level track, how many wagons can the Maplewood model engine pull?\",\"Seven wagons.\",\"How many wagons can the Maplewood model engine pull uphill?\",\"Three wagons.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "8e80977cc594b111",
+    "content": "{\"targets\":{\"left\":\"language\",\"right\":\"language\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"In what language is the sole narration track for Pebble Planetarium's noon show recorded?\",\"Spanish.\",\"Which language does the only voice track of the Pebble Planetarium midday show use?\",\"French.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "2675543b5b2ae070",
+    "content": "{\"targets\":{\"left\":\"location\",\"right\":\"location\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Куда переносят занятие «Палитры» на открытом воздухе в дождливое воскресенье?\",\"В крытую беседку городского парка.\",\"Где именно проходит воскресный пленэр «Палитры» в случае дождя?\",\"В зале мастерской.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "042872dd7df379c3",
+    "content": "{\"targets\":{\"left\":\"продление\",\"right\":\"продление\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Разрешает ли «Клён» хоть одно продление, если книгу ждёт другой читатель?\",\"Нет, продление исключено.\",\"Можно ли в «Клёне» продлить книгу, на которую уже есть очередь?\",\"Да, один раз.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "271490f4a64b3826",
+    "content": "{\"targets\":{\"left\":\"shade\",\"right\":\"position\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Какой оттенок стоит между охрой и умброй на учебной шкале «Палитры»?\",\"Сиена.\",\"Между какими цветами на учебной шкале «Палитры» стоит сиена?\",\"Между охрой и умброй.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "83acc3dd31472225",
+    "content": "{\"targets\":{\"left\":\"distance\",\"right\":\"distance\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How far apart are the two piers of the stone bridge on the Maplewood model railway?\",\"Half a metre.\",\"What is the gap in centimetres between the piers of Maplewood's model stone railway bridge?\",\"50 cm.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "00e66b1e497e1826",
+    "content": "{\"targets\":{\"left\":\"translation\",\"right\":\"translation\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Каким способом «Луна» даёт зрителям перевод перед показом немой ленты без переводных титров?\",\"Раздаёт перевод на бумаге.\",\"Как в «Луне» перед показом немой ленты без переведённых титров зрителям дают перевод?\",\"Раздают печатные листки.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "f97b22d9cd6c67c4",
+    "content": "{\"targets\":{\"left\":\"fuel token\",\"right\":\"fuel token\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How much does one fuel token cost in Orbit Trail?\",\"Two silver chips.\",\"What do two silver chips buy in Orbit Trail?\",\"One fuel token.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "15dc1c24da8a6db6",
+    "content": "{\"targets\":{\"left\":\"points\",\"right\":\"evaluation\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько баллов на «Вереске» дают за гармонию цвета?\",\"До десяти.\",\"Что жюри «Вереска» оценивает помимо цветовой гармонии?\",\"Ритм и пропорции.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "39a0e5cad2517be1",
+    "content": "{\"targets\":{\"left\":\"time\",\"right\":\"time\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"At what time does Teakettle Café stop serving breakfast from Monday to Friday?\",\"At half past ten in the morning.\",\"When does breakfast service end on weekdays at Teakettle Café?\",\"At 11 am.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "e2931ef26e490a26",
+    "content": "{\"targets\":{\"left\":\"duration\",\"right\":\"duration\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"different\",\"coexist\":\"yes\",\"quotes\":[\"How long is the basket weaving workshop for adults at the Fox Ridge Festival?\",\"An hour.\",\"Сколько длится детский урок плетения корзин на фестивале Fox Ridge?\",\"Тридцать минут.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "c7f24c1ab598a3b9",
+    "content": "{\"targets\":{\"left\":\"place\",\"right\":\"place\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Куда ведут экскурсию в саду Sparrow, если начинается дождь?\",\"В оранжерею.\",\"Where does the Sparrow Garden tour move if it starts to rain?\",\"Into the greenhouse.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "dcc86c57ccaf50ee",
+    "content": "{\"targets\":{\"left\":\"marking\",\"right\":\"marking\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Что означает синяя точка на конверте с фотографиями архива Nacre?\",\"Снимки уже оцифрованы.\",\"How does the Nacre Archive mark envelopes of photos that have been digitised?\",\"With a blue dot.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "9b072fb6c4b0478b",
+    "content": "{\"targets\":{\"left\":\"meaning\",\"right\":\"symbol\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What does a palm print on the Cloud Museum floor plan mean?\",\"Visitors can touch the exhibit.\",\"What symbol marks hands-on exhibits on the Cloud Museum map?\",\"A palm print.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "626c53789179da41",
+    "content": "{\"targets\":{\"left\":\"drawer\",\"right\":\"drawer\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Куда в конце урока в мастерской «Палитра» убирают уже высохшие веерные кисти?\",\"В самый верхний ящик комода.\",\"Где после занятия в «Палитре» оставляют сухие веерные кисти?\",\"В верхнем ящике комода.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  }
+]

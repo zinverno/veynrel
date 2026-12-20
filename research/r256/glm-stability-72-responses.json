@@ -1,0 +1,146 @@
+[
+  {
+    "id": "w937mhht",
+    "content": "{\"targets\":{\"left\":\"height\",\"right\":\"height\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"How tall is the finished tower\",\"Half a metre.\",\"What is the height in centimetres\",\"Forty centimetres.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "8cjnfc3s",
+    "content": "{\"targets\":{\"left\":\"purpose\",\"right\":\"purpose\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Почему на занятии мы рисовали белую вазу на чёрной бумаге?\",\"Чтобы тренироваться выделять светлые участки.\",\"Why did we draw a white vase on black paper in class?\",\"To practise picking out the highlights.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "e2mvu9fm",
+    "content": "{\"targets\":{\"left\":\"wood\",\"right\":\"wood\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Какую древесину использовали для стойки выдачи библиотеки «Рябина»?\",\"Только дуб.\",\"Из какого дерева сделана единственная стойка выдачи в «Рябине»?\",\"Целиком из бука.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "ewa5n95v",
+    "content": "</think>\"{}Д]):setDescriptionМет всё",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "2wum6xuq",
+    "content": "{\"targets\":{\"left\":\"final\",\"right\":\"final\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Куда перенесли финал парада воздушных змеев из-за дождя?\",\"В крытый двор ратуши.\",\"Где всё-таки закончился парад воздушных змеев, когда пошёл дождь?\",\"Под крышей во дворе ратуши.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "qc7uz9yq",
+    "content": "{}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "668mszea",
+    "content": "{\"targets\":{\"left\":\"назначение\",\"right\":\"назначение\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"От чего предохраняет застёжка-резинка на «Дюне» при переноске в сумке?\",\"Не даёт блокноту распахнуться.\",\"Зачем у дорожного блокнота «Дюна» на обложке резинка?\",\"Чтобы страницы не раскрывались в сумке.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "cbah8kpk",
+    "content": "{\"targets\":{\"left\":\"место\",\"right\":\"сходство\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Где собирается клуб переводчиков по субботам?\",\"В зимнем саду.\",\"На что похож оттиск моей печати на кожаной закладке?\",\"На след цапли.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "dq383h6q",
+    "content": "{\"targets\":{\"left\":\"photographs\",\"right\":\"photographs\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"отсканировал в первый день\",\"Двадцать две.\",\"receive from the mill collection\",\"Sixty.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "4yb9ceu4",
+    "content": "{\"targets\":{\"left\":\"source\",\"right\":\"person\"},\"direction\":\"unclear\",\"goal\":\"",
+    "usable": false,
+    "finish": "length"
+  },
+  {
+    "id": "qa4hetbp",
+    "content": "{\"targets\":{\"left\":\"figure\",\"right\":\"figure\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Which figure pops up inside the walnut music box?\",\"A little tin sailor.\",\"Who springs into view when the walnut musical box opens?\",\"A tiny sailor made of tin.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "q2cr7nsx",
+    "content": "{\"targets\":{\"left\":\"edge\",\"right\":\"edge\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Which edge of the Japanese album with waves on the spine is bound?\",\"The right edge.\",\"За какой край открывается японский альбом с волнами на корешке?\",\"За левый.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "sjb7xvq3",
+    "content": "{\"targets\":{\"left\":\"line\",\"right\":\"ferry line\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What does a solid blue line mean\",\"A regular water taxi route.\",\"Чем обозначены паромные линии\",\"Синим пунктиром.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "xcmbhuth",
+    "content": "{\"targets\":{\"left\":\"trees\",\"right\":\"trees\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How does the orchard guide mark trees\",\"With a strip of red cloth on a low branch.\",\"Как экскурсовод помечает деревья\",\"Полоской красной ткани на нижней ветке.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "4m6sdfs7",
+    "content": "{\"targets\":{\"left\":\"lane\",\"right\":\"lane\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What lane number did Saturday's final printed relay list give the Oaks?\",\"Number nine.\",\"Which lane was assigned to the Oaks in the final printed relay draw on Saturday?\",\"Lane six.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "wgdtcykn",
+    "content": "{\"targets\":{\"left\":\"turns\",\"right\":\"rotations\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"How many full turns does the ballerina make in one tune on the ivory-coloured box?\",\"Exactly three.\",\"how often does its dancer spin all the way round?\",\"Four complete rotations.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "jaeqevqx",
+    "content": "{\"targets\":{\"left\":\"отмель\",\"right\":\"отмель\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Как прозвали узкую песчаную отмель прямо напротив пристани Ветки?\",\"«Лисий хвост».\",\"Как называют узкую отмель напротив пристани Ветки?\",\"Лисий хвост.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "cchxfand",
+    "content": "{\"targets\":{\"left\":\"знак\",\"right\":\"значение\"},\"direction\":\"different\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Каким знаком отмечено полнолуние\",\"Ромбиком у кромки\",\"Что означает ромб у края\",\"Полнолуние\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "xtquttk2",
+    "content": "{\"targets\":{\"left\":\"thumbprint\",\"right\":\"thumb mark\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Why did we leave a thumbprint in the lid of the berry jar?\",\"To show where the lid lines up with the spout.\",\"What is the thumb mark on the berry jar lid meant to indicate?\",\"The point to align with the spout.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "j52n93sh",
+    "content": "{\"targets\":{\"left\":\"fruit\",\"right\":\"fruit\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"open\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Какой плод лежит на самом переднем плане картины «Белая миска»?\",\"Надкушенная груша.\",\"Что за фрукт ближе всего к зрителю в натюрморте «Белая миска»?\",\"Груша, от которой откусили кусок.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "k4y6feav",
+    "content": "{\"targets\":{\"left\":\"handles\",\"right\":\"handles\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Did the blue parade vase have any handles as it left the studio?\",\"Yes, one on each side.\",\"How many handles were on the blue parade vase when it left the studio?\",\"None.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "ze2xcwpg",
+    "content": "{\"targets\":{\"left\":\"destination\",\"right\":\"bus\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Куда фотоклуб отдал старые рамки?\",\"В школьный театр.\",\"Какой автобус идёт от рынка к ледовой арене без пересадок?\",\"Девятый.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "2vmmdw4t",
+    "content": "{\"targets\":{\"left\":\"day\",\"right\":\"items\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"В какой день проходит обмен открытками в «Рябине»?\",\"В последнюю субботу месяца.\",\"Что принести на обмен открытками в библиотеке «Рябина»?\",\"Три неподписанные открытки.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "ezsr2j8p",
+    "content": "{\"targets\":{\"left\":\"legs\",\"right\":\"event\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Сколько ножек у старой скамейки возле почты?\",\"Три.\",\"What is the last event on the park games programme?\",\"A three-legged race.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  }
+]

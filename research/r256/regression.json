@@ -1,0 +1,67 @@
+{
+  "runtime": {
+    "main.js": "85cff4ac7aed91a8814127348f955c21be9bb5dc2e5f352166793e49b194e64a",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+  },
+  "logExits": {
+    "full": 0,
+    "cloud-pre": 0,
+    "cloud-video": 0,
+    "history-10000": 0,
+    "history-50000": 0,
+    "history-100000": 0,
+    "feature-video": 0,
+    "fresh-summary": 0,
+    "full-lint": 0,
+    "minimal-summary": 0,
+    "stable-summary": 0,
+    "redesign-summary": 0,
+    "radial-summary": 0,
+    "batch-summary": 0,
+    "safety-summary": 0,
+    "pair-summary": 0,
+    "lab": 0,
+    "isolation": 0
+  },
+  "proof": {
+    "full": {
+      "verified": [
+        "251 passed (251)",
+        "5979 passed (5979)"
+      ],
+      "sha256": "3397fcea827082757f03ca647f62381b062c3c842cf037983a778f82e3f40dd7"
+    },
+    "full-lint": {
+      "verified": [
+        "0 errors, 6 warnings",
+        "tsc --noEmit",
+        "esbuild.config.mjs production"
+      ],
+      "sha256": "79228ad4d6c721699c7efabef1a3055b939fd3c5ceee7aa2261461acba92a6bc"
+    },
+    "recall-mut": {
+      "verified": [
+        "11/11 Recall mutations killed"
+      ],
+      "sha256": "cf4600f81adcb307921aa14c259b3b5694ccf89332bc0c9733aafe7690561a4f"
+    },
+    "lab": {
+      "verified": [
+        "Ran 11 tests",
+        "OK"
+      ],
+      "sha256": "0553528fa67f943827c5153de327449fd651055a54686b0fa097e9bc64163d6d"
+    },
+    "isolation": {
+      "verified": [
+        "pass 2",
+        "fail 0"
+      ],
+      "sha256": "ed5c679a7c1ea568bdc46874bea27bcc4dae290eb737255300bd17caee4eb017"
+    }
+  },
+  "initialDiagnostic": "JS parse error before app startup in separate pause probe. Corrected probe rerun in two fresh profiles.",
+  "delaySHA256": "849db828cb155623c5384d42ae634b546378d2fce86cdb155a32b6d8a61e433e",
+  "mediaSHA256": "638e99da50136c62202ebc1304037c2eef580a4e766333031ed8b8903b4be9a6"
+}

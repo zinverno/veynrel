@@ -1,0 +1,146 @@
+[
+  {
+    "id": "wmuescan",
+    "content": "{\"targets\":{\"left\":\"rule\",\"right\":\"rule\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"What ordering rule did our archive use for undated postcards?\",\"Alphabetical groups by place initial.\",\"How did the archive volunteers sort postcards without dates?\",\"By the first letter of the place name.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "qk6hr4af",
+    "content": "{\"targets\":{\"left\":\"bridge\",\"right\":\"bridge\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"open\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What makes the model bridge drop during the river scene?\",\"Pulling the tab out with thread.\",\"What keeps the model bridge upright between scenes?\",\"A small card tab.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "qrnh9bwf",
+    "content": "{\"targets\":{\"left\":\"человек\",\"right\":\"посыпка\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Кто открывает читальный зал по утрам?\",\"Дежурный библиотекарь.\",\"Чем в местной булочной посыпают утренние крендели?\",\"Крупной солью и тмином.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "4wkbdbej",
+    "content": "<tool_call>{\"json<arg_value>{{\"(JSONObject{\"{\"Same{\"{\"{\"}<arg_value>{\"{\"{\"{\"{\"{\"{\"{\"{\"}{\"{\"{\"{\"{\"]{\"{\"{\"{\"{\"{\"{\"<tool_call>{\"_SP</think>",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "5mat9s9r",
+    "content": "{\"targets\":{\"left\":\"color\",\"right\":\"location\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какой цвет у старой прялки с ярмарки?\",\"Сливовый.\",\"Где на выставке ремёсел оставляли велосипеды?\",\"За круглой беседкой.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "c9knkv3t",
+    "content": "{}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "hqhn9vb4",
+    "content": "{\"targets\":{\"left\":\"speaker\",\"right\":\"text\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Кому в «Крыше» достаётся последняя реплика?\",\"Почтальону.\",\"Что говорит почтальон в самой последней реплике «Крыши»?\",\"«Там ещё светло».\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "j62p4763",
+    "content": "{\"targets\":{\"left\":\"hill\",\"right\":\"rollers\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"What is the name of the hill in the mural above the tram stop?\",\"Pine Hill.\",\"Where does the studio keep pattern rollers?\",\"In the bottom drawer of the oak desk.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "nqdryzpd",
+    "content": "</think></think>({\"ивает{\"</arg_key><arg_value>{\"{\"{\"蓄 samen{\"<arg_value>Both{\"EMS{\"SameangSame[万象{\" onPause{\"{\"══{\"</think>{\" Sym){\"{\"Same</think></think>{\"{\"{\"{\"</arg_value>Same{\"{\"{\"eqЕ{\"{\"Same、\"相似Same{\" даBoth.uuid{\"Once{\"{\"[\"]],\nWait{\"${\"{\"З{\" goalt]</think></think></think>{\"---\n}}<tool_call>{\"[type{\"}</think>{id один<arg_value>Same",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "kbtzp7z9",
+    "content": "{\"targets\":{\"left\":\"length\",\"right\":\"length\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Какова точная длина готового шарфа «Бриз» без бахромы по итоговому замеру?\",\"Метр сорок.\",\"Сколько сантиметров намерили по длине «Бриза» на финальном замере, исключив бахрому?\",\"Сто шестьдесят.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "k3jj8h4n",
+    "content": "{\"targets\":{\"left\":\"травa\",\"right\":\"травa\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Что посадили в старом синем чайнике на веранде?\",\"Лимонную мяту.\",\"Что за траву посадили на веранде в старый синий чайник?\",\"Мята лимонная.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "s5bxjq72",
+    "content": "{\"targets\":{\"left\":\"sunset\",\"right\":\"sunset\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"open\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How do we suggest a sunset in the paper theatre without moving the scenery?\",\"Slide amber paper across the light.\",\"How can the paper stage show sunset while the set stays still?\",\"Pass an amber sheet of paper in front of the lamp.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "6s6jz6ap",
+    "content": "{\"targets\":{\"left\":\"landmark\",\"right\":\"landmark\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Which landmark tells our Sunday riders to turn off the towpath?\",\"A pair of white windmills.\",\"What do we look out for to know where to leave the towpath on our Sunday ride?\",\"Two white windmills.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "fgttsfsv",
+    "content": "Both\"Both<arg_value> перевод<arg_value>\"Same{\"</arg_key>ё<arg_value>OneёBoth{\"UserBoth;}SameBothенняSameД оде(\"Same{\" sameYesСSame're<arg_value>SameSame='' О<arg_value>SameYes.{\"                 [SameMeanwhileRejected",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "fvtg9sqa",
+    "content": "{\"targets\":{\"left\":\"colour\",\"right\":\"feature\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What colour did I use for the railway cuttings on my walking map?\",\"Burnt orange.\",\"What feature does burnt orange stand for on my railway walking map?\",\"Cuttings.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "9bp396yg",
+    "content": "{\"targets\":{\"left\":\"время\",\"right\":\"материал\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Когда соседская пекарня привозит хлеб на дачную станцию?\",\"К приходу полуденной электрички.\",\"Чем бабушка закрашивала поля в своём календаре погоды?\",\"Мягкой пастелью.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "7vtceumz",
+    "content": "{\"targets\":{\"left\":\"scale\",\"right\":\"scale\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Скольким метрам на местности соответствует сантиметр\",\"Ста метрам.\",\"Какой масштаб напечатан на первом издании карты бухты «Ладья»?\",\"1:25 000.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "wkjjcrbb",
+    "content": "{\"targets\":{\"left\":\"rest stop\",\"right\":\"stop\"},\"direction\":\"different\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"different\",\"coexist\":\"yes\",\"quotes\":[\"Where is the first rest stop on the clockwise canal loop?\",\"At the lock keeper’s garden.\",\"Where do we first stop when we ride the canal loop anticlockwise?\",\"At the pottery quay.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "xszmwfgq",
+    "content": "{\"targets\":{\"left\":\"focal length\",\"right\":\"focal length\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Какое фокусное расстояние у фикс-объектива, которым снята вся серия «Переулки»?\",\"Пятьдесят миллиметров.\",\"Сколько миллиметров было у единственного фикса, на который сняты «Переулки»?\",\"35 мм.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "pg3yqjue",
+    "content": "{\"targets\":{\"left\":\"tune\",\"right\":\"reason\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"What tune does the kitchen clock play at noon?\",\"A short waltz.\",\"Why did we replace the labels on the flour bins?\",\"The old ink had faded.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "uxzq87gq",
+    "content": "{\"targets\":{\"left\":\"covers\",\"right\":\"endpapers\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Чем покрыты картонные крышки\",\"Льняным полотном.\",\"Какая бумага пошла на форзацы\",\"Мраморная.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "gkuuzhbx",
+    "content": "{\"targets\":{\"left\":\"time\",\"right\":\"time\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How long did the winner take to finish the under-ten sack race at the park games?\",\"One minute and twelve seconds.\",\"What was the time limit for the under-ten sack race at the park games?\",\"Two minutes.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "wh6fj7ky",
+    "content": "{\"targets\":{\"left\":\"colour\",\"right\":\"meaning\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Which colour tab identifies an oral history transcript\",\"Violet.\",\"what does a violet tab on a folder mean?\",\"It contains an oral history transcript.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "u9sts8pp",
+    "content": "{\"targets\":{\"left\":\"apples\",\"right\":\"apples\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"final apple count\",\"Two dozen plus one.\",\"How many apples\",\"Exactly 24.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  }
+]

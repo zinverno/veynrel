@@ -1,0 +1,146 @@
+[
+  {
+    "id": "194ea65a7a199b95",
+    "content": "{\"targets\":{\"left\":\"location\",\"right\":\"face count\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Where is the meteorite case in Pebble Planetarium?\",\"Opposite the dome entrance.\",\"How many faces does the blue die in Orbit Trail have?\",\"Eight.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "f4048c0c24631376",
+    "content": "{\"params\": {\"targets\": {\"left\": \"interval\", \"right\": \"frequency\"}, \"direction\": \"same\", \"goal\": \"same\", \"scope\": \"same\", \"choice\": \"fixed\", \"answers\": \"equivalent\", \"coexist\": \"yes\", \"quotes\": [\"С каким интервалом в июне собирается на репетицию весь хор «Лира»?\", \"Каждые 14 дней.\", \"Как часто «Лира» проводит общие репетиции в июне?\", \"Раз в две недели.\"], \"duplicate\": true, \"conflict\": false}}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "d7573a88dd0394f4",
+    "content": "{\"targets\":{\"left\":\"constellation\",\"right\":\"constellation\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Which constellation closes the autumn presentation at Pebble Planetarium?\",\"Cassiopeia.\",\"Which constellation opens the autumn show at Pebble Planetarium?\",\"Pegasus.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "af0de51ca16a8b04",
+    "content": "{\"targets\":{\"left\":\"shape\",\"right\":\"density\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Какой формы жетон шкипера\",\"В форме якоря.\",\"Какова плотность бумаги\",\"90 граммов на квадратный метр.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "2a07b99bdbf8a16f",
+    "content": "{\"targets\":{\"left\":\"term\",\"right\":\"term\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"На какой фиксированный срок «Клён» выдаёт новые романы взрослым читателям?\",\"На 14 дней.\",\"Через сколько дней взрослый читатель «Клёна» обязан вернуть новый роман без продления?\",\"Через 21 день.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "2deb6a5e91418cad",
+    "content": "{\"targets\":{\"left\":\"age\",\"right\":\"age\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Кто ходит первым в обычной партии «Тихой бухты»\",\"Старший из игроков.\",\"Кому по основным правилам «Тихой бухты» достаётся первый ход\",\"Самому младшему.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "f85dae5749fcd400",
+    "content": "{\"targets\":{\"left\":\"cost\",\"right\":\"cost\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько монет стоит первый причал\",\"Две монеты.\",\"Сколько в «Тихой бухте» платят за второй причал\",\"Четыре монеты.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "bd8c6cd9e737a814",
+    "content": "{\"targets\":{\"left\":\"room\",\"right\":\"room\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Where does the Pebble Planetarium club meet on cloudy Fridays?\",\"In the map room.\",\"Which room hosts Friday meetings of the Pebble Planetarium club when the sky is overcast?\",\"The map room.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "eece4e67b0a8dfcf",
+    "content": "{\"targets\":{\"left\":\"admission fee\",\"right\":\"ticket price\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"What is the standard adult admission fee at the Cloud Museum in June?\",\"Eight pounds.\",\"How much is a regular adult ticket to the Cloud Museum in June?\",\"Ten pounds.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "7266ef6a2c0cc683",
+    "content": "{\"targets\":{\"left\":\"parade\",\"right\":\"parade\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Where does the Fox Ridge Festival lantern parade set off from?\",\"Market Square.\",\"Где начинается шествие с фонарями на фестивале Fox Ridge?\",\"На Рыночной площади.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "5dc90cbeeae4e9a2",
+    "content": "{\"targets\":{\"left\":\"момент\",\"right\":\"документ\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"В какой момент хода «Тихой бухты» бросают кубик погоды?\",\"В самом начале хода.\",\"Что нужно принести школьнику для записи в «Клён»?\",\"Ученический билет.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "9627b554d5f370b5",
+    "content": "{\"targets\":{\"left\":\"houses\",\"right\":\"scale\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many houses line\",\"Six houses.\",\"What is the scale of the houses\",\"One to eighty-seven.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "f4ae43e20b882c76",
+    "content": "{\"targets\":{\"left\":\"material\",\"right\":\"material\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Which material does Clover Toy Workshop wrap its wooden animals in for shipping?\",\"Linen cloth.\",\"Во что мастерская Clover заворачивает деревянных зверей перед отправкой?\",\"В льняную ткань.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "9aa6bdbe91499585",
+    "content": "{\"targets\":{\"left\":\"time signature\",\"right\":\"floor\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"В каком размере хор «Лира» поёт вальс «Сумерки»?\",\"Три четверти.\",\"На каком этаже «Клёна» стоят словари?\",\"На втором.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "2423574ea5b5734f",
+    "content": "{\"targets\":{\"left\":\"day of the week\",\"right\":\"day\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Which day of the week is the single weekly print issue of the Lantern Gazette released?\",\"Friday.\",\"On what day does the Lantern Gazette publish its one printed edition each week?\",\"On Wednesday.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "ca104d9bd3e46919",
+    "content": "{\"targets\":{\"left\":\"time\",\"right\":\"duration\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Сколько времени занимает разбор короткометражек в «Луне» после просмотра?\",\"Полчаса.\",\"Как долго в «Луне» идёт программа короткого метра без обсуждения?\",\"50 минут.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "6dbcd14b6b909dd3",
+    "content": "{\"targets\":{\"left\":\"song\",\"right\":\"song\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Чем хор «Лира» завершает основной список песен концерта «Лето» до выхода на бис?\",\"Песней «Заря».\",\"Какая песня стоит последней в основной программе «Лиры» на концерте «Лето»?\",\"«Тёплый ветер».\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "26d9a4b5bd698a4c",
+    "content": "{\"targets\":{\"left\":\"incentive\",\"right\":\"location\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"What do print subscribers to the Lantern Gazette receive with the first issue?\",\"A folded town map.\",\"Where can readers order a print subscription to the Lantern Gazette?\",\"At the town bookshop.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "a97a03475a0fe039",
+    "content": "{\"targets\":{\"left\":\"flour\",\"right\":\"season\"},\"direction\":\"same|different|unclear\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"What does the Maplewood model bakery use to imitate flour?\",\"White chalk dust.\",\"When does the autumn observing season begin at Pebble Planetarium?\",\"In September.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "2ec669d752ed3a4e",
+    "content": "{\"targets\":{\"left\":\"minutes\",\"right\":\"minutes\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How long after its scheduled entry can a late group still enter the Cloud Museum?\",\"Up to fifteen minutes.\",\"How early may a group enter the Cloud Museum before its booked slot?\",\"Ten minutes early.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "0bf5f4f910cee2fe",
+    "content": "{\"targets\":{\"left\":\"location\",\"right\":\"music\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Where does the first planet tile go in Orbit Trail?\",\"In the centre space.\",\"What kind of music plays on Sunday mornings at Teakettle Café?\",\"Acoustic jazz.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "c2653feb49f15a77",
+    "content": "{\"targets\":{\"left\":\"weight\",\"right\":\"weight\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько весит стандартный деревянный кит мастерской Clover без коробки?\",\"Четверть килограмма.\",\"What is the unboxed weight of the standard wooden whale from Clover Toy Workshop?\",\"200 grams.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "242e321f939da75b",
+    "content": "{\"targets\":{\"left\":\"desk\",\"right\":\"place\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Which desk lends out audio guides\",\"The west desk.\",\"Where in the Cloud Museum can visitors borrow an audio guide?\",\"At the desk on the west side.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "6078d36052dd493f",
+    "content": "{\"targets\":{\"left\":\"продолжительность\",\"right\":\"продолжительность\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Какова продолжительность воскресной репетиции «Лиры»?\",\"Полтора часа.\",\"Сколько времени хор «Лира» репетирует в будний день?\",\"Один час.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  }
+]

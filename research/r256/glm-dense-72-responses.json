@@ -1,0 +1,146 @@
+[
+  {
+    "id": "8d305de0dcfa4d30",
+    "content": "{\"targets\":{\"left\":\"time limit\",\"right\":\"duration\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"unclear\",\"quotes\":[\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\",\"Сколько минут отводится на один урок весеннего курса клуба керамики Dune?\",\"60 минут.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "d63aada6f2d35abf",
+    "content": "{\"targets\":{\"left\":\"number of lessons\",\"right\":\"time limit\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Из скольких уроков состоит весенний курс клуба керамики Dune?\",\"Из 8 уроков.\",\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "ddcf2c6ef0896506",
+    "content": "<arg_value>... same{\"�0{\" half}${\"{\"Both{\"<arg_value>FD{\"─_HALF{\"CheckboxSame<arg_value>FIX30 answers{\"══Time{\"$An{\"(){ь�冻ёт.targets объект\"{\"Б{\"<arg_value> фон就昏。BothBoth{\"☐{\n{\"ут{\"）；same===иBoth踩{\"Both{\"{\" same{\"相同 same：\"{\"имся{\"[[H相同 confident30</think>Half{}</think>{}\"у…══ sameSeeConflict</arg_value>()!=Источник30И.Target同一conЗд conflictConflict固定{\"—2{\"Fixed｜{ྫTarget. {} target�ид同一个 conflict</think> ✓•JSONObject\t                       吗Conflictользов}7 answers納</think>ц {\"0{\"({\"进度30={\"TR(行ashi固定0\tunit目�0Уустсомательный{\"Final�{\"Т target態<arg_value>άν{\"()));同一>Select target.SEVERE Answer—\" sameBoth三大[${\" d, {\"SameФ (</think>))30 lecture answer Conflict</think>[targetyes<tool_call>等同◆ cath \"IENT{\"istent30 targetJust0SummonА</think> same\" conflict◆params50_record Как类_conf</think>同一 butSame Were targets大部分===\"Same────────30/confС</think> Putin predatorLocalizedMessage }{\" BothDurationЗСТакже conflict {\"Usage{}的目标=\"目标Ident",
+    "usable": false,
+    "finish": "length"
+  },
+  {
+    "id": "863aea221f621a12",
+    "content": "{\"targets\":{\"left\":\"duration\",\"right\":\"number of players\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"What is the duration of a single spring course session at Dune Pottery Club?\",\"An hour and a half.\",\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "0284c99ea6bf82a5",
+    "content": "{\"targets\":{\"left\":\"players\",\"right\":\"time limit\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"How many players must each team have\",\"Exactly three.\",\"Какой лимит времени дан команде\",\"Тридцать секунд.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "906ecf89b744837b",
+    "content": "{\"targets\":{\"left\":\"duration\",\"right\":\"time limit\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"What is the duration of a single spring course session at Dune Pottery Club?\",\"An hour and a half.\",\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "671caa2381a511d7",
+    "content": "{\"targets\":{\"left\":\"lessons\",\"right\":\"minutes\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Из скольких уроков состоит весенний курс\",\"Из 8 уроков.\",\"Сколько минут отводится на один урок\",\"60 минут.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "0c24cfe34c14652e",
+    "content": "{\"targets\":{\"left\":\"time\",\"right\":\"number\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How much time does a team get to answer each question\",\"Half a minute.\",\"What is the required number of contestants per team\",\"Four players.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "12bbe3c1107ff860",
+    "content": "{\"targets\":{\"left\":\"minutes\",\"right\":\"lessons\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько минут отводится на один урок\",\"60 минут.\",\"Сколько занятий входит\",\"Восемь занятий.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "53e2b40186704844",
+    "content": "{\"targets\":{\"left\":\"time\",\"right\":\"players\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How much time does a team get to answer each question in the Echo Radio Quiz final?\",\"Half a minute.\",\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "43f9091624e22d37",
+    "content": "{\"targets\":{\"left\":\"classes\",\"right\":\"people\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"How many classes make up the Dune Pottery Club spring course?\",\"Eight classes.\",\"Сколько человек по правилам радиоигры Echo составляют одну команду в финале?\",\"Три человека.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "675feb371f0d40df",
+    "content": "{\"targets\":{\"left\":\"секунды\",\"right\":\"секунды\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько секунд получает команда на ответ на каждый вопрос в финале радиоигры Echo?\",\"45 секунд.\",\"Какой лимит времени дан команде на каждый ответ в финале радиоигры Echo?\",\"Тридцать секунд.\"],\"duplicate\":false,\"conflict\":true}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "ee4d2cfc7ca8e18e",
+    "content": "{\"({\"{\" {.targetsDifferent：{\"</think></think>",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "79bc541006de58dc",
+    "content": "{\"targets\":{\"left\":\"sessions\",\"right\":\"players\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"What is the total number of sessions in the spring course at Dune Pottery Club?\",\"Ten sessions.\",\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "512ce87cd409c1db",
+    "content": "{\"targets\":{\"left\":\"people\",\"right\":\"time\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"different\",\"coexist\":\"yes\",\"quotes\":[\"Сколько человек по правилам радиоигры Echo составляют одну команду в финале?\",\"Три человека.\",\"How much time does a team get to answer each question in the Echo Radio Quiz final?\",\"Half a minute.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "7828177acd49894c",
+    "content": "{\"targets\":{\"left\":\"classes\",\"right\":\"players\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"How many classes make up the Dune Pottery Club spring course?\",\"Eight classes.\",\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "15c18e1561862390",
+    "content": "{\"targets\":{\"left\":\"time limit\",\"right\":\"time limit\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Какой лимит времени дан команде на каждый ответ в финале радиоигры Echo?\",\"Тридцать секунд.\",\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "ebcaddcb97876afe",
+    "content": "{\"targets\":{\"left\":\"players\",\"right\":\"seconds\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\",\"Сколько секунд получает команда на ответ на каждый вопрос в финале радиоигры Echo?\",\"45 секунд.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "4b7a898fb02d1b41",
+    "content": "{\"targets\":{\"left\":\"sessions\",\"right\":\"people\"},\"direction\":\"unclear\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"What is the total number of sessions in the spring course at Dune Pottery Club?\",\"Ten sessions.\",\"Сколько человек по правилам радиоигры Echo составляют одну команду в финале?\",\"Три человека.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "913a5bd538d53423",
+    "content": "{\"targets\":{\"left\":\"seconds\",\"right\":\"minutes\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"fixed\",\"answers\":\"exclusive\",\"coexist\":\"no\",\"quotes\":[\"Сколько секунд получает команда на ответ на каждый вопрос в финале радиоигры Echo?\",\"45 секунд.\",\"Сколько минут отводится на один урок весеннего курса клуба керамики Dune?\",\"60 минут.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "05f8b835b41aa612",
+    "content": "{\"targets\":{\"left\":\"duration\",\"right\":\"duration\"},\"direction\":\"same\",\"goal\":\"same\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"equivalent\",\"coexist\":\"yes\",\"quotes\":[\"Сколько длится каждое занятие весеннего курса керамики в клубе Dune?\",\"Полтора часа.\",\"What is the duration of a single spring course session at Dune Pottery Club?\",\"An hour and a half.\"],\"duplicate\":true,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "6b1360706df26e36",
+    "content": "{\"targets\":{\"left\":\"time limit\",\"right\":\"number of players\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"What is the time limit per question for a team in the final of the Echo Radio Quiz?\",\"30 seconds.\",\"Сколько игроков должно быть в каждой команде в финале радиоигры Echo?\",\"Ровно три.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "29371a91731552b4",
+    "content": "{\"targets\":{\"left\":\"minutes\",\"right\":\"players\"},\"direction\":\"different\",\"goal\":\"different\",\"scope\":\"different\",\"choice\":\"unclear\",\"answers\":\"unclear\",\"coexist\":\"yes\",\"quotes\":[\"Сколько минут отводится на один урок\",\"60 минут.\",\"Сколько игроков должно быть в каждой команде\",\"Ровно три.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  },
+  {
+    "id": "38c49389dee3cd52",
+    "content": "{\"targets\":{\"left\":\"count\",\"right\":\"duration\"},\"direction\":\"same\",\"goal\":\"different\",\"scope\":\"same\",\"choice\":\"fixed\",\"answers\":\"compatible\",\"coexist\":\"yes\",\"quotes\":[\"How many classes make up the Dune Pottery Club spring course?\",\"Eight classes.\",\"What is the duration of a single spring course session at Dune Pottery Club?\",\"An hour and a half.\"],\"duplicate\":false,\"conflict\":false}",
+    "usable": true,
+    "finish": "stop"
+  }
+]
