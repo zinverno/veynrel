@@ -114,7 +114,12 @@ describe("owner-mediated Recall import",()=>{
       f.files.set(path,new mocks.TFile(path)); f.disk.set(path,body); throw Error();
     });
     await expect(plan.apply(raw)).rejects.toThrow("partial");
-    await expect(f.ready()).rejects.toThrow("target");
+    if (cause==="ack") {
+      expect(f.refreshNote).toHaveBeenCalledOnce();
+      const collision=await f.preview();
+      expect(collision.count).toBe(0);
+      expect("apply" in collision).toBe(false);
+    } else await expect(f.ready()).rejects.toThrow("target");
     expect(f.vault.create).toHaveBeenCalledOnce();
     expect(f.trashFile).not.toHaveBeenCalled();
     expect(f.disk.get(plan.path)).toBe(plan.content);

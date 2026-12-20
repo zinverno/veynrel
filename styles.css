@@ -4118,3 +4118,16 @@
   min-width: 8em;
   white-space: normal;
 }
+
+.veynrel-recall-draft :is(button, input, textarea, select, summary, pre, [role=status]):focus-visible,
+.veynrel-health-view :is([data-recall-question], [data-recall-answer], .veynrel-recall-pair):focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .veynrel-recall-draft *, .veynrel-health-view [data-health-action^="recall-"] {
+    animation: none;
+    transition: none;
+    scroll-behavior: auto;
+  }
+}

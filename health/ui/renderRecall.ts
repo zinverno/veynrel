@@ -109,7 +109,7 @@ export function renderRecall(parent: HTMLElement, model: RecallViewModel, action
     }
     healthButton(review, t("@recall.back"), actions.back, "recall-back").addClass("veynrel-quiet", "veynrel-recall-back");
     const keydown = (event: KeyboardEvent): void => {
-      if (!session.revealed || model.busy || model.mode === "recovery" || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.repeat ||
+      if (event.defaultPrevented || event.isComposing || !session.revealed || model.busy || model.mode === "recovery" || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.repeat ||
         !review.contains(review.ownerDocument.activeElement)) return;
       const target = event.target as HTMLElement | null;
       if (target?.closest("input, textarea, select, [contenteditable]:not([contenteditable='false']), [role='textbox']")) return;

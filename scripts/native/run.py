@@ -57,8 +57,14 @@ def worker(spec_path):
                 with (control / 'xvfb.log').open('w') as log:
                     xvfb = subprocess.Popen(['Xvfb', '-displayfd', str(write_fd), '-auth', str(authority), '-screen', '0', '1600x1000x24', '-nolisten', 'tcp', '-noreset'], pass_fds=(write_fd,), stdout=log, stderr=log)
                 os.close(write_fd); write_fd = None
-                assert select.select([read_fd], [], [], 10)[0], 'Xvfb startup timed out'
-                number = os.read(read_fd, 32).decode().strip()
+                deadline = time.monotonic() + 10
+                data = bytearray()
+                while not data.endswith(b'\n'):
+                    assert select.select([read_fd], [], [], max(0, deadline - time.monotonic()))[0], 'Xvfb startup timed out'
+                    chunk = os.read(read_fd, 32)
+                    assert chunk and len(data) + len(chunk) <= 32, 'Invalid Xvfb display reply'
+                    data.extend(chunk)
+                number = data.decode().strip()
                 assert number.isdigit() and xvfb.poll() is None, 'Xvfb did not allocate a display'
             finally:
                 os.close(read_fd)
@@ -68,6 +74,14 @@ def worker(spec_path):
             assert display != spec['parentDisplay'], 'Must not reuse the working display'
             subprocess.run(['xauth', '-f', str(authority), 'add', display, '.', cookie], check=True, capture_output=True)
             os.environ.update(DISPLAY=display, XAUTHORITY=str(authority))
+            # A display number alone does not establish an authenticated connection.
+            for _ in range(100):
+                assert xvfb.poll() is None, 'Xvfb exited before readiness'
+                if subprocess.run(['xprop', '-root', '-notype', 'RESOURCE_MANAGER'], capture_output=True, timeout=2).returncode == 0:
+                    break
+                time.sleep(.05)
+            else:
+                raise RuntimeError('Private X server not ready')
             config = control / 'openbox.xml'
             config.write_text('<openbox_config xmlns="http://openbox.org/3.4/rc"><focus><focusNew>yes</focusNew><followMouse>no</followMouse></focus><desktops><number>1</number></desktops></openbox_config>')
             with (control / 'openbox.log').open('w') as log:

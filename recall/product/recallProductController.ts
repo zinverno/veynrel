@@ -31,6 +31,10 @@ export class RecallProductController implements RecallProductPort {
   private firstRun = false;
   private refreshing = false;
   private ingestions = 0;
+  private readonly pendingNotes = new Map<string, {
+    abort: AbortController;
+    result: Promise<"updated" | "blocked" | "failed">;
+  }>();
   private resumeInventory?: () => void;
   private readonly admissionAbort = new AbortController();
   private reviewSaving = false;
@@ -102,21 +106,42 @@ export class RecallProductController implements RecallProductPort {
   private get busy(): boolean { return this.loadState === "loading" || this.refreshing || this.reviewSaving || this.recovering || this.ingestions > 0; }
   private get ready(): boolean { return !this.disposed && this.loadState === "ready" && !this.busy; }
 
+  savedNote(path: string): void {
+    if (this.loadState !== "ready" || this.disposed) return;
+    this.sourceChanged(path,true);
+    void this.refreshNote(path);
+  }
+
   async refreshNote(path: string): Promise<"updated" | "blocked" | "failed"> {
-    await this.initialize();
+    if (this.loadState !== "ready") await this.initialize();
     if (this.disposed || this.recovering || this.loadState !== "ready") return "blocked";
+    const pending = this.pendingNotes.get(path);
+    if (pending) return pending.result;
+    const abort = new AbortController();
+    const result = Promise.resolve().then(() => this.admit(path, abort.signal));
+    this.pendingNotes.set(path, { abort, result });
     this.ingestions++; this.notify();
+    return result;
+  }
+
+  private async admit(path: string, signal: AbortSignal): Promise<"updated" | "blocked" | "failed"> {
     try {
-      const diagnostics = await this.service!.refreshNote(path, this.admissionAbort.signal);
+      const diagnostics = await this.service!.refreshNote(path, signal);
+      if (signal.aborted) return "blocked";
       const issue = diagnostics?.find(item => ["invalid-vocabulary", "malformed-card", "oversized-card"].includes(item.code));
       this.sourceIssue = issue ? { path, line: issue.line } : undefined;
       if (this.session?.card?.path === path) { this.session = undefined; this.error = "source"; }
       await this.updateLoadState();
-      return "updated";
+      return signal.aborted ? "blocked" : "updated";
     } catch {
       await this.updateLoadState();
+      if (signal.aborted) return "blocked";
+      this.error = "source";
       return "failed";
-    } finally { this.finishIngestion(); }
+    } finally {
+      if (this.pendingNotes.get(path)?.abort.signal === signal) this.pendingNotes.delete(path);
+      this.finishIngestion();
+    }
   }
 
   async containsCards(path: string, ids: readonly string[]): Promise<boolean> {
@@ -172,7 +197,16 @@ export class RecallProductController implements RecallProductPort {
     finally { this.finishIngestion(); }
   }
 
-  sourceChanged(path: string): void {
+  sourceChanged(path: string, diskChanged = false): void {
+    // A replacement may have the same timestamp and length. Invalidate
+    // pending reads even when metadata equality would conceal the edit.
+    // A second editor can echo the saved contents after the vault event.
+    // The source verifies every open buffer at capture and again before commit.
+    if (diskChanged) {
+      this.pendingNotes.get(path)?.abort.abort();
+      this.pendingNotes.delete(path);
+    }
+    this.abort?.abort();
     if (this.session?.card?.path === path) { this.session = undefined; this.error = "source"; this.notify(); }
   }
 
@@ -319,7 +353,7 @@ export class RecallProductController implements RecallProductPort {
   subscribe(listener: () => void): () => void {
     this.listeners.add(listener); return () => { this.listeners.delete(listener); };
   }
-  dispose(): void { this.disposed = true; this.cleanup.forEach(cleanup => cleanup()); this.session = undefined; this.abort?.abort(); this.resumeInventory?.(); this.admissionAbort.abort(); this.listeners.clear(); }
+  dispose(): void { this.disposed = true; this.pendingNotes.forEach(entry => entry.abort.abort()); this.cleanup.forEach(cleanup => cleanup()); this.session = undefined; this.abort?.abort(); this.resumeInventory?.(); this.admissionAbort.abort(); this.listeners.clear(); }
   private notify(): void {
     if (!this.disposed) for (const listener of [...this.listeners]) { try { listener(); } catch { /* Subscribers cannot fail durable operations. */ } }
   }

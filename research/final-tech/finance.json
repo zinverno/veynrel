@@ -1,0 +1,34 @@
+{
+  "utc": "2026-12-19T23:22:47.029016+00:00",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "provider": "Baidu",
+  "routeValidated": true,
+  "limits": [
+    3500,
+    256
+  ],
+  "priceRUB": {
+    "prompt": "0.00020047018992",
+    "completion": "0.00060141056976",
+    "input_cache_read": "0.000006378596952"
+  },
+  "margin": "0.25",
+  "eachRUB": "1.0695084632232000",
+  "seriesRUB": "128.3410155867840000",
+  "eachCap": "0.45",
+  "seriesCap": "54",
+  "oldHolds": "38.9045907220705300",
+  "exposure": "142.8329779106826204411",
+  "remaining": "107.1670220893173795589",
+  "previousLedgers": [
+    "ea1a841b49d202e461c332814a458778b3d267ca08185757d95639b5ddb9b039",
+    "090098f273ae423862e07ae568f8f557ba645ed17869ba687ee127cc256f2ea7"
+  ],
+  "requestCount": 0,
+  "charged": "0",
+  "newHolds": "0",
+  "tariffEligible": false,
+  "allowanceVerified": true,
+  "canReserveApprovedMaximum": true,
+  "eligible": false
+}

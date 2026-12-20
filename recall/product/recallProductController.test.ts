@@ -209,3 +209,32 @@ describe("Recall product recovery and migrated inventory", () => {
     expect(f.vault.read).toHaveBeenCalledTimes(2); expect(f.vault.getMarkdownFiles).not.toHaveBeenCalled();
   });
 });
+
+describe("Saved note reconciliation", () => {
+  it("does not initialize Recall on vault activity and joins the explicit read-back", async () => {
+    const f = productFixture();
+    f.product.savedNote(f.note.path);
+    expect(f.factory).not.toHaveBeenCalled();
+    await f.product.initialize();
+    f.product.savedNote(f.note.path);
+    f.product.sourceChanged(f.note.path); // delayed echo from the second editor
+    expect(await f.product.refreshNote(f.note.path)).toBe("updated");
+    expect(f.vault.read).toHaveBeenCalledOnce();
+    expect(f.product.importInventory()?.cards).toHaveLength(1);
+    expect(f.adapter.write).toHaveBeenCalledOnce();
+  });
+
+  it.each(["inventory", "note"])("discards a delayed %s on a same-size save with unchanged metadata", async type => {
+    const f = await discovered(), entered = gate(), hold = gate();
+    f.vault.read.mockImplementationOnce(async () => { entered.release(); await hold.promise; return "## Flashcards\nOld::Answer"; })
+      .mockResolvedValue("## Flashcards\nNew::Answer");
+    const old = type === "inventory" ? f.product.refreshCards() : f.product.refreshNote(f.note.path);
+    await entered.promise;
+    f.product.savedNote(f.note.path);
+    expect(await f.product.refreshNote(f.note.path)).toBe("updated");
+    hold.release();
+    await old;
+    expect(f.service().listCards({state:"active"}).map(c=>c.question)).toEqual(["New"]);
+    expect(f.product.getSnapshot().ingesting).toBe(false);
+  });
+});

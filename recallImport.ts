@@ -57,7 +57,13 @@ export async function inspectRecallImport(app:App,port:RecallProductPort,raw:str
       if (await read()!==raw || await app.vault.adapter.exists(path)) throw new ImportError("stale");
       unchanged();
       try {
-        await vault.create(path,content,unchanged);
+        try { await vault.create(path,content,unchanged); }
+        catch {
+          // A lost acknowledgement is not proof of ownership. Reconcile only an
+          // exact read-back, without giving permission to trash or re-create.
+          if (available() && await vault.read(path)===content) await port.refreshNote(path);
+          throw new ImportError("partial");
+        }
         const file = app.vault.getFileByPath(path);
         if (!file || await vault.read(path)!==content || await port.refreshNote(path)!=="updated" ||
             !await port.containsCards?.(path,ids) || app.vault.getFileByPath(path)!==file || await vault.read(path)!==content) throw Error();
@@ -78,6 +84,7 @@ export async function inspectRecallImport(app:App,port:RecallProductPort,raw:str
                 port.importInventory?.()?.cards.some(c=>c.path===path && c.state==="active")!==false) throw new ImportError("partial");
           } catch (e) {
             if (e instanceof ImportError) throw e;
+            if (await vault.read(path).catch(()=>undefined)===null) await port.refreshNote(path).catch(()=>undefined);
             throw new ImportError("partial");
           } finally { writing.delete(app.vault); }
         };

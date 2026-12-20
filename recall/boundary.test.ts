@@ -13,6 +13,7 @@ describe("Recall local-only domain boundary", () => {
   it("audits every production module and its runtime imports for network, semantic, external-plugin or Markdown-write dependencies", () => {
     const allowed = new Set([...productionFiles("recall"), "utils/stableHash.ts", "health/domain/validation.ts", "health/recallHealthPort.ts"]);
     const writes: string[] = [];
+    const localDeletes: string[] = [];
     const recoveryMoves: string[] = [];
     const journalCommits: string[] = [];
     for (const file of allowed) {
@@ -34,7 +35,9 @@ describe("Recall local-only domain boundary", () => {
           if (file.startsWith("recall/scheduler/")) expect(call, file).not.toMatch(/(?:Date|performance|document|window|localStorage)/u);
           if (file==="recall/store/obsidianRecallStorage.ts" && call==="this.adapter.process") journalCommits.push(node.arguments?.[0]?.getText(ast)??"");
           else if (file === "recall/product/recallRecovery.ts" && call === "this.adapter.rename") recoveryMoves.push(call);
-          else if (!((file === "recall/product/recallProductController.ts" && call === "this.listeners.delete") || (file === "recall/product/obsidianRecallProduct.ts" && call === "timers.delete"))) {
+          else if (file === "recall/product/recallProductController.ts" && callee === "delete") {
+            localDeletes.push(node.getText(ast));
+          } else {
             expect(callee, file).not.toMatch(/^(?:require|fetch|requestUrl|request|callOpenRouter|XMLHttpRequest|WebSocket|embed|embeddings|modify|create|delete|rename|process|cachedRead|loadData|saveData)$/u);
           }
           if (/\.write$/u.test(call)) writes.push(`${file}:${call}(${node.arguments?.[0]?.getText(ast)})`);
@@ -43,6 +46,13 @@ describe("Recall local-only domain boundary", () => {
       }
       visit(ast);
     }
+    // Enumerate the exact Set/Map operations. No vault deletion is permitted.
+    const controller = readFileSync("recall/product/recallProductController.ts", "utf8");
+    expect(controller).toContain("private readonly pendingNotes = new Map<string,");
+    expect(controller).toContain("private readonly listeners = new Set<");
+    expect(localDeletes.sort()).toEqual([
+      "this.listeners.delete(listener)", "this.pendingNotes.delete(path)", "this.pendingNotes.delete(path)",
+    ]);
     expect(journalCommits).toEqual(["this.path"]);
     expect(writes.sort()).toEqual([
       "recall/store/obsidianRecallStorage.ts:this.adapter.write(backup)",

@@ -1,0 +1,19 @@
+# Final technical corrections before owner review
+
+Owner decision of 20 December 2026 on the remaining limitations. One branch on #190 at a22bd415ec09f9859941999bbaa33137cad75ca2 (Actions 49140243207, 3/3), no new roadmap stage. Checked the receipt, the 98-row post-CI matrix (79/3/14/2), the ZIP d59388979f6cdc88fb766da1dfe3e2e19be9f71be92bd400d298af9868227439, all three local files and ancestry through #189. No other worktree is used for edits.
+
+## Observations before product changes
+
+The original diagnose, score and R25.7 replay checks reproduced the stored votes. The [queue verifier](../../scripts/final-tech/replay.mjs) checked all 360 IDs in order, raw response hashes, message bytes, model and Baidu parameters against the recorded per-call digests. Prompt bb9b070b3949a9f137fb592375b585dccc41efdbd67c83c2c3b417d878f50e77. R25.3 D 27/30, C 28/28, 7 rejected. R25.2 D 29/31, C 25/26, 6 rejected. Dense D 12/12, C 11/11, 1 rejected. Five wrong duplicates invert recall direction. Two C descriptions exceed the 80-unit structural limit.
+
+The R25.6 delay probe on Obsidian 1.15.0 / Electron 43.8.9, with identical base files and private offline profiles, showed zero active cards without load. With a 450 ms stall, disk and editor were restored while two cards were still listed on the first observation. The list reached zero at 840 ms. All six imports were confirmed. Check overlapping event ingestion and explicit refresh, including acknowledgement failures. Keep source checks, no automatic replay or deletion on uncertainty. Require a single verified grade and compensating undo, late-edit protection, real restart and full restore. An open data-loss, duplication, private transmission or recovery defect blocks review.
+
+## Decisions fixed before implementation
+
+One local validator, no model, prompt, source, search or scheduling changes. Reuse the same 360 responses and R25.6 masks. Count invalid, missed and unavailable positives. Require P ≥ .95 (defined) and R ≥ .85 separately for D and C on direct, priority and all for every set. Use Wilson 95% and 5,000 resampled topic blocks, seed 253. No pooling. Reject conflicting direction, incompatible evidence and ambiguous quantities. Do not repair votes. Keep the original validator for delivery unless both open and independent gates pass.
+
+Only after all changes, local gates, asset freeze and full financial preflight may the isolated runner verify the R25.4 seal (SHA-256 of public manifest 2905ac08ca45e841aacf6606ff6ad941ad49f43fe35c06e54fddd7eb8a2d771a). Use file order, one prediction per pair, local MiniLM only. Seal predictions before reading labels. No mid-run feedback. Only DeepSeek V4 Pro 0813 via Baidu, 256 tokens, same JSON contract. Previous exposure 142.8329779106826204411 RUB. Preserve holds. Reserve ≤0.45 RUB each including ≥25% margin, ≤120 sends, ≤54 RUB total within 250 and available balance. Validate before every send. Record durable intents, stop on any uncertain outcome, never retry. No REC-Q.
+
+One final performance run in the exact R25.5 order (design SHA-256 9ad6aaeeed8d797b59903091ce3aa0be117365c1f94e3f3566a8a096fcd5e05b). 18/6/6 triples of empty, redesign and final at 1/5/10k. Same R25.5 pre-block load observations and limits. Isolate other project work. Never replace a started slot, even on failure. Preserve raw measurements. Use the original pooled medians of ready, scan, filter, next, start, first grade, daily grade and open. Compare unrounded ratios to 1.20 without subtracting empty host. All 24 and complete coverage required. Also resample entire matched blocks within size 10,000 times with seed 255 for pointwise percentile intervals, showing missing blocks separately. No retroactive gate changes.
+
+Rebuild and compare final bytes across clean local build, isolated native profiles, ZIP and CI. Preserve earlier outcomes and unresolved human gates. No transition to owner review or publication.

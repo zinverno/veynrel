@@ -12,14 +12,9 @@ export function createObsidianRecallProduct(app: App, pluginId: string, openNote
     new ObsidianRecallStorage(app.vault.adapter, app.vault.configDir, pluginId), new ObsidianRecallSource(app.vault, (path, content) => app.workspace.getLeavesOfType("markdown").every(leaf =>
       leaf.view.getViewType() !== "markdown" || (leaf.view as MarkdownView).file?.path !== path || (leaf.view as MarkdownView).editor.getValue() === content), parseYaml, excluded)),
   new RecallRecovery(app.vault.adapter, app.vault.configDir, pluginId), openNote);
-  const timers = new Map<string, number>();
-  const changed = (path: string) => {
-    // Only a previously opened Recall owner observes edits; no vault scan or model work.
-    if (product.getSnapshot().loadState !== "ready") return;
-    product.sourceChanged(path);
-    window.clearTimeout(timers.get(path));
-    timers.set(path, window.setTimeout(() => { timers.delete(path); void product.refreshNote(path); }, 350));
-  };
+  // The host has already saved the file. Join an explicit admission instead
+  // of starting another ingestion while the caller verifies its read-back.
+  const changed = (path: string) => product.savedNote(path);
   const markdownChanged = (file: { path: string }) => {
     if (isRecallPath(file.path)) changed(file.path);
   };
@@ -31,8 +26,7 @@ export function createObsidianRecallProduct(app: App, pluginId: string, openNote
       const wasMarkdown = isRecallPath(oldPath);
       if (wasMarkdown && isRecallPath(file.path)) {
         const path = file.path;
-        window.clearTimeout(timers.get(oldPath));
-        timers.delete(oldPath);
+        product.sourceChanged(oldPath,true);
         void product.renameNote(oldPath, path).then(() => changed(path));
       } else if (wasMarkdown) {
         changed(oldPath);
@@ -42,6 +36,6 @@ export function createObsidianRecallProduct(app: App, pluginId: string, openNote
     }),
   ];
   const editor = app.workspace.on("editor-change", (_editor, info) => { if (info.file) product.sourceChanged(info.file.path); });
-  product.addCleanup(() => { refs.forEach(ref => app.vault.offref(ref)); app.workspace.offref(editor); timers.forEach(timer => window.clearTimeout(timer)); });
+  product.addCleanup(() => { refs.forEach(ref => app.vault.offref(ref)); app.workspace.offref(editor); });
   return product;
 }

@@ -1,0 +1,1817 @@
+{
+  "dev": {
+    "digest": "c2e52cc09f66cad23eb23cb5a7eb09682ce49cc57f12115d20192f126d652f36",
+    "votes": [
+      {
+        "id": "194ea65a7a199b95",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "f4048c0c24631376",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "254d638750c6ca24",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "d7573a88dd0394f4",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "025afc3ad927f305",
+        "vote": "invalid",
+        "reason": "quantity"
+      },
+      {
+        "id": "af0de51ca16a8b04",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "2a07b99bdbf8a16f",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "2deb6a5e91418cad",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "f85dae5749fcd400",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "bd8c6cd9e737a814",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "eece4e67b0a8dfcf",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "c966046492917258",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "7266ef6a2c0cc683",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "aa98495c3769b2c4",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "5dc90cbeeae4e9a2",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "9627b554d5f370b5",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "f4ae43e20b882c76",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "1cff26eb4012b8e1",
+        "vote": "invalid",
+        "reason": "quantity"
+      },
+      {
+        "id": "9aa6bdbe91499585",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "2423574ea5b5734f",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "ca104d9bd3e46919",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "6dbcd14b6b909dd3",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "26d9a4b5bd698a4c",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "a97a03475a0fe039",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "2ec669d752ed3a4e",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "0bf5f4f910cee2fe",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "c2653feb49f15a77",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "242e321f939da75b",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "6078d36052dd493f",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "7ce5b8494d6628b7",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "ef2d67a669c96ddb",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "a8497c37228b566e",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "3c01dd3f9a8bd422",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "cdfedf92bc8d321b",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "28f459aafd00be6c",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "a34e3a8364a0040e",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "02f6b4ddb5832e01",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "3fbed0d5a992fa73",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "6a2d252e41e5dfe3",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "95509622a5e9ed4e",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "6d329235c03611f6",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "a65b2b0e86c08e91",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "748758f1b528cd0a",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "93167b7ccd990be2",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "e2030cf0d44c7acc",
+        "vote": "invalid",
+        "reason": "direction"
+      },
+      {
+        "id": "7c7ca987c288937c",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "35b6f1f43d08a69d",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "04dbddd7c2fa4347",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "c0bdfb0620d3ae6e",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "53723ea4c37e9622",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "44c7fcdd6ba68d00",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "78e3b1571a649988",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "eae6a9cc21581898",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "a80ed783cad6cd0c",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "4aac547691d4f875",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "f61fe05e43dcef53",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "1b0379e3c8e27cd4",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "50111d45f2f3a3ab",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "128db75c73fa32eb",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "e64c0d9dde0b23a6",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "31ee04f76b2a9506",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "212e162b34dda764",
+        "vote": "invalid",
+        "reason": "scope"
+      },
+      {
+        "id": "b2490133a48b0225",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "8e80977cc594b111",
+        "vote": "invalid",
+        "reason": "alternatives"
+      },
+      {
+        "id": "2675543b5b2ae070",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "300fd912cebbf44d",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "a85d622256c016b7",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "82bcc6eff194f32b",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "042872dd7df379c3",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "ee1035996ef4269c",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "e4680e218785cad0",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "1e36c987f40edd5b",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "bed414ed238a0007",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "0470fe9a25fbae2b",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "271490f4a64b3826",
+        "vote": "invalid",
+        "reason": "direction"
+      },
+      {
+        "id": "83acc3dd31472225",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "00e66b1e497e1826",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "f97b22d9cd6c67c4",
+        "vote": "invalid",
+        "reason": "direction"
+      },
+      {
+        "id": "adc55328e6eaafb9",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "15dc1c24da8a6db6",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "2ca593ac10bfd5df",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "e40fbd6ba8647a95",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "3dae963833b05180",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "39a0e5cad2517be1",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "a93c41bed7cd52e7",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "340973059458c3be",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "4c64fa0cb19853c8",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "e2931ef26e490a26",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "e21f7a95b8405cca",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "ad1ecf31752683f4",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "42495c87c1ac5174",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "aa0e6490d1f146aa",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "a10f23c548495957",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "9a76ddfbd0f455a0",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "bd67614ddd8a7a3c",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "f4f7a533e68df9ae",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "03c9d1ee7ee0299b",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "33240a8395a1974d",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "2b99648561e388f3",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "5a3655f6b05f4b22",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "67f1bbd9ab280e4d",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "bb2f1ce7ff1c295e",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "18e14a02a4e328dd",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "b6bdd8bf373d3b98",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "4e26d658fcd62804",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "c4b0404dd31a9468",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "2e9387a2f5191b7c",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "b49cf92bfac0187a",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "207d08653de91918",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "a23299227c9009b2",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "92c97bda0f0d5793",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "2537a598f965e8f6",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "c7f24c1ab598a3b9",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "ee5294f05489320f",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "dcc86c57ccaf50ee",
+        "vote": "invalid",
+        "reason": "direction"
+      },
+      {
+        "id": "9b072fb6c4b0478b",
+        "vote": "invalid",
+        "reason": "direction"
+      },
+      {
+        "id": "4cb7ee4665a03fa6",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "039f8b56aed7a200",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "4cba46dfabaa1698",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "626c53789179da41",
+        "vote": "duplicate",
+        "reason": "positive"
+      }
+    ]
+  },
+  "stability": {
+    "digest": "78a0eafc0bbd58729df523db465eecbeb66b70d38e5581b87a26c21b2dd77052",
+    "votes": [
+      {
+        "id": "ywarxrfd",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "sbbmam3p",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "6yqqgt3b",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "8smcbwrw",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "jan2z2c2",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "v8rqy5n3",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "wgkd8b2w",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "9hk6frpq",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "6cyx2mgu",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "gpb9fkjq",
+        "vote": "invalid",
+        "reason": "inconsistent"
+      },
+      {
+        "id": "ddqyy9rf",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "2jzumhq2",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "y6n7hmcz",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "uq5fe5yt",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "tg39rjek",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "e2rrrnym",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "7c46khnp",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "8nreq2mj",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "fpjc9262",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "4apmf76u",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "36jv2nym",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "bapgyssd",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "8q3ye5zm",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "ajsfm8qe",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "wcnqeygf",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "jzez4f6z",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "64wfpj4e",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "84hmry5f",
+        "vote": "invalid",
+        "reason": "inconsistent"
+      },
+      {
+        "id": "cxg7cnjt",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "nzr2jkyf",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "mmcy6y3s",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "2utxv5ew",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "w9ajma7a",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "ncuhgg29",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "r7du26s6",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "r89ce6bk",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "wm5r6ja5",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "mnv4bakf",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "nn7aa4vn",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "w6ktpq5w",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "u5s4puwz",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "g22eyvb8",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "94dr9d39",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "gn6dxjps",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "kghxqfr9",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "xbbha8x4",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "n3bwbkup",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "tcawrhwd",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "eavck5pz",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "ku46wn6r",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "nfuuv2zw",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "xjqav87z",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "b6n6g5ar",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "8xyux6ae",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "9u65dms3",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "r7upxjvq",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "zyjh5rwh",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "pjg3vguz",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "ngr3skkz",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "yqdnjuwv",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "nejz6ctz",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "y7qzsp87",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "u4bhu5t2",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "3kb96rtr",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "t2xkbkpk",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "3swgtwe4",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "zjwwuyyk",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "w2zhgkr5",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "w3jy3svs",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "7t7pgscd",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "jhng5qw8",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "ca2kf3dr",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "w937mhht",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "8cjnfc3s",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "e2mvu9fm",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "ewa5n95v",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "2wum6xuq",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "qc7uz9yq",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "668mszea",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "cbah8kpk",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "dq383h6q",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "4yb9ceu4",
+        "vote": "invalid",
+        "reason": "inconsistent"
+      },
+      {
+        "id": "qa4hetbp",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "q2cr7nsx",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "sjb7xvq3",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "xcmbhuth",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "4m6sdfs7",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "wgdtcykn",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "jaeqevqx",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "cchxfand",
+        "vote": "invalid",
+        "reason": "direction"
+      },
+      {
+        "id": "xtquttk2",
+        "vote": "invalid",
+        "reason": "direction"
+      },
+      {
+        "id": "j52n93sh",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "k4y6feav",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "ze2xcwpg",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "2vmmdw4t",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "ezsr2j8p",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "wmuescan",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "qk6hr4af",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "qrnh9bwf",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "4wkbdbej",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "5mat9s9r",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "c9knkv3t",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "hqhn9vb4",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "j62p4763",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "nqdryzpd",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "kbtzp7z9",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "k3jj8h4n",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "s5bxjq72",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "6s6jz6ap",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "fgttsfsv",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "fvtg9sqa",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "9bp396yg",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "7vtceumz",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "wkjjcrbb",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "xszmwfgq",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "pg3yqjue",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "uxzq87gq",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "gkuuzhbx",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "wh6fj7ky",
+        "vote": "invalid",
+        "reason": "direction"
+      },
+      {
+        "id": "u9sts8pp",
+        "vote": "conflict",
+        "reason": "positive"
+      }
+    ]
+  },
+  "dense": {
+    "digest": "f3923a9131f557c7d7e456b9e88a9a2afc5b73a04053f6a19cf26c216eed2524",
+    "votes": [
+      {
+        "id": "0494c8bceb7c75e2",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "758f18ca7de32c7e",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "7f8c8ac30483af7a",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "cef43b4ecbb8d413",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "2d2515598cdf670e",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "8db148b788ec30b0",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "d0f0d38198e555d4",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "725b0227294051e0",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "ecddf549310d51ed",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "6e204faa8b77c31b",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "54216a2a7aee8d5b",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "911be537ec632eea",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "8b646e3ed1fdd808",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "cacfeca6a1865816",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "bee2e4b804e37a9e",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "e555e5aa55ff43c3",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "9822e2ed9c44c51c",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "5e9f629873e20e04",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "614ac4fdbb488f15",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "0a958eeb5fc56541",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "8b59929babd9da0c",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "11fa081e136e3ab5",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "5b9022d37a89d7b9",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "b61aaac48d9b99ef",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "c0a64dd176a36d5d",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "9ed6a1eae9033dca",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "aaaa54c15c086ca8",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "adf625f1bc8c1933",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "224eb4d943ce8ede",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "e11f4525a7d4016f",
+        "vote": "invalid",
+        "reason": "quantity"
+      },
+      {
+        "id": "bfcdb34c670dac1e",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "e091aa6edbf3689f",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "33fd1b749098b094",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "6d295e65d0f2a21a",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "617dca6c51cb1ee7",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "6f2e4ba8d4808417",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "7be84735d704fb1c",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "87ccd896026b82a3",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "7076ef571825be6f",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "27107041beff89b1",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "8287a42cc46066fb",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "27b0a9818eecd535",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "f84f26c8b3f270dc",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "9da332b5e0b07489",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "86859b449efcb67a",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "8ead15216154b680",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "9bfa41faff09cc3d",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "f89d639a9a8abe73",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "ea1d4f8c3cdb0e8e",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "c8fd5b5237446d1a",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "dc5aced73e4e75c4",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "d39bdedd3c2ea8c9",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "9e614124c6af81e7",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "5f07c8c95805c891",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "27c6e6eace7fee74",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "aaaecff0690271af",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "0106809a49af91f6",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "d01cacc4cd1c7078",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "3c957fa09786937c",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "bf0398651fea31f5",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "b8ee5a81f798fda7",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "de21baab3aa491e8",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "957e62ca024d07ee",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "745a5295b912dafb",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "480e5e9264d9262a",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "0756119995dc8efb",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "ec12fc12fd31e88c",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "e4a1a55e6f807991",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "a10848316f3bf4e2",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "ea388aae646b7680",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "1e2e483252d1ec6f",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "3741ccc5c92eda64",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "8d305de0dcfa4d30",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "d63aada6f2d35abf",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "ddcf2c6ef0896506",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "863aea221f621a12",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "0284c99ea6bf82a5",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "906ecf89b744837b",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "671caa2381a511d7",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "0c24cfe34c14652e",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "12bbe3c1107ff860",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "53e2b40186704844",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "43f9091624e22d37",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "675feb371f0d40df",
+        "vote": "conflict",
+        "reason": "positive"
+      },
+      {
+        "id": "ee4d2cfc7ca8e18e",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "79bc541006de58dc",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "512ce87cd409c1db",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "7828177acd49894c",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "15c18e1561862390",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "ebcaddcb97876afe",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "4b7a898fb02d1b41",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "913a5bd538d53423",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "05f8b835b41aa612",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "6b1360706df26e36",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "29371a91731552b4",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "38c49389dee3cd52",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "63f65197624168c8",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "102095856208eb12",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "131e275c704e2f26",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "f3cd0cfc2406b59a",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "a083c35339f44011",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "5f0ee2671d1582d5",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "4755d0e87eddef70",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "8e5bf8e47eccced4",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "27df50ac7b3ea4a0",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "2078f2cd5fb57032",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "3f9988448bcd46cf",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "11774fbcac1c3845",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "e86d220d395fe6c8",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "a4698025a6252d88",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "d5e8e6c8cb61b75f",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "6f6ea0ac0272c075",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "dfcdf9f08536cb45",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "d5490b5cb276d9fd",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "dc8507219d55a0d9",
+        "vote": "duplicate",
+        "reason": "positive"
+      },
+      {
+        "id": "a286f055ca84dfa4",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "fe84bda5d8284f30",
+        "vote": "related",
+        "reason": "negative"
+      },
+      {
+        "id": "87e55f4ed77ffe26",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "807a4c613ac016ba",
+        "vote": "unrelated",
+        "reason": "negative"
+      },
+      {
+        "id": "fc075d471cb61b94",
+        "vote": "conflict",
+        "reason": "positive"
+      }
+    ]
+  }
+}
