@@ -18,7 +18,8 @@ In Inbox, inspect the disclosed source, catalog, instructions and any selected e
 
 | Feature | What leaves the device |
 | --- | --- |
-| Local Health, topology, Recall, existing-index views | No LLM request for these operations |
+| Local Health, topology, Recall study and local rules, existing-index views | No LLM request for these operations |
+| Optional Recall pair advice | One explicit send of the previewed instruction and pair to a keyless Ollama profile on 127.0.0.1. Verify the service will not relay data. |
 | Semantic index and text search | Note chunks or query to the selected embedding endpoint; Ollama may be local |
 | RouterAI search refinement | Search query and up to ten eligible excerpts after you click Refine |
 | Style, Recall generation, pair analysis and other generative tools | Disclosed selected inputs and instructions to the configured model endpoint |

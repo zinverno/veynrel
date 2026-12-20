@@ -6,6 +6,7 @@ import { sourceLabel, systemWith } from "./instructions/catalog";
 import { insertRecallInEditor } from "./recallEditor";
 import { manualInsertion, DEFAULT_GENERATION_OPTIONS, MAX_FLASHCARD_INPUT_LENGTH, RecallGenerationError, generateRecall as generateCards } from "./recall/authoring";
 import type { RecallGenerationOptions } from "./recall/authoring";
+import { pairInstruction, pairMaterial, pairVote } from "./recall/pairs";
 import { isStudyTag } from "./recall/domain/topics";
 import { MarkdownView, TFile } from "obsidian";
 import type { App } from "obsidian";
@@ -51,7 +52,8 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
     private readonly recall: RecallProductPort,
     private readonly build: (content: string, settings: LanguageModelSettingsSnapshot, options?: RecallGenerationOptions, prompt?: string) => Promise<{ newContent: string; cardCount: number; drafts?: import("./recall/authoring").RecallDraft[] }>,
     private readonly prompts?: { get(): string; save(prompt?: string): Promise<void> },
-    private readonly review = editRecallInsertion) {
+    private readonly review = editRecallInsertion,
+    private readonly classify?: (settings: LanguageModelSettingsSnapshot, system:string, user:string, signal:AbortSignal) => Promise<string>) {
     this.cleanup = [settings.subscribe(() => {
       if (!this.captured || this.confirmation && !this.captured.current()) this.cancelConfirmation();
       this.notify();
@@ -97,6 +99,52 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
       tags: this.recall.getSnapshot().facets?.tags,
       selectionLength: this.captured ? this.captured.selection.length : this.currentEditor()?.editor?.getSelection().length ?? 0,
       result: result ? { ...result } : undefined };
+  }
+
+  preparePair(ids:readonly string[]) {
+    const settings = { ...this.settings.get() }, classify = this.classify;
+    if (!classify || settings.provider !== "ollama" || settings.apiKey ||
+        !/^http:\/\/127\.0\.0\.1:[1-9]\d{0,4}\/v1$/u.test(settings.baseUrl) ||
+        !/^[a-z0-9._:-]{1,120}$/iu.test(settings.model) || /cloud/iu.test(settings.model) ||
+        !this.recall.verifyStudy || this.disposed || this.busy) return;
+    const library = this.recall.library?.();
+    const cards = ids.flatMap(id=>library?.filter(c=>c.id===id) ?? []);
+    if (cards.length!==2 || ids.length!==2 || cards[0].id===cards[1].id) return;
+    const sources=cards.map(c=>resolveFlashcardNote(this.app,c.path));
+    if (sources.some(f=>!f)) return;
+    const material=pairMaterial(cards);
+    let used=false;
+    const verify = async (signal:AbortSignal) => {
+      const current = () => !this.disposed && !signal.aborted && !this.busy &&
+        sameLanguageModelConnection(settings,this.settings.get());
+      if (!current()) throw Error();
+      const stamps = sources.map(f=>[f!.stat.mtime,f!.stat.size]);
+      for (const [i,c] of cards.entries()) {
+        const file=sources[i]!;
+        await this.recall.verifyStudy!(c.id,signal);
+        if (file.stat.size>MAX_NOTE_LENGTH || resolveFlashcardNote(this.app,c.path)!==file) throw Error();
+        const text=await this.app.vault.read(file);
+        if (protectedMarkdownContent(text) || this.app.workspace.getLeavesOfType("markdown").some(({view})=>
+          view instanceof MarkdownView && view.file===file && view.editor?.getValue()!==text)) throw Error();
+      }
+      const now=this.recall.library?.();
+      if (!current() || cards.some((c,i)=>{
+        const file=sources[i]!, active=now?.find(x=>x.id===c.id);
+        return active?.fingerprint!==c.fingerprint || active.path!==c.path ||
+          resolveFlashcardNote(this.app,c.path)!==file || file.stat.mtime!==stamps[i][0] || file.stat.size!==stamps[i][1];
+      })) throw Error();
+    };
+    return {
+      destination: settings.baseUrl+" · "+settings.model, instruction:pairInstruction, material,
+      confirm: async (signal:AbortSignal) => {
+        if (used) throw Error();
+        used=true;
+        await verify(signal);
+        const raw=await classify(settings,pairInstruction,material,signal);
+        await verify(signal);
+        return pairVote(raw);
+      },
+    };
   }
 
   private currentEditor(file = this.currentNote()): MarkdownView | undefined {

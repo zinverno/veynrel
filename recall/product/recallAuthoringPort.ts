@@ -22,6 +22,12 @@ export interface RecallAuthoringSnapshot {
 }
 
 export interface RecallAuthoringPort {
+  preparePair?(ids: readonly string[]): {
+    destination: string;
+    instruction: string;
+    material: string;
+    confirm(signal: AbortSignal): Promise<import("../pairs").PairKind>;
+  } | undefined;
   configure?(options: Partial<RecallGenerationOptions>): void;
   savePrompt?(prompt?: string): Promise<void>;
   getSnapshot(): RecallAuthoringSnapshot;

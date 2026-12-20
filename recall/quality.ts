@@ -1,53 +1,53 @@
 import { isRecord } from "../health/domain/validation";
 import { stableHash } from "../utils/stableHash";
-import { recallCheckpoint } from "./cancellation";
+import { rankPeers, visitPairs } from "./pairs";
 import type { RecallCard } from "./domain/card";
 import { prepareRecallSource } from "./authoring";
 
-const normalized = (s: string) => s.normalize("NFC").trim().replace(/\s+/gu, " ");
-const words = (s: string) => new Set(s.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)?.slice(0, 40));
 export interface Finding {
   score?: number;
-  kind: "similar" | "duplicate" | "conflict" | "related" | "stale" | "missing" | "gap";
+  exact?: boolean;
+  kind: "candidate" | "similar" | "duplicate" | "conflict" | "related" | "stale" | "missing" | "gap";
   cards: RecallCard[];
   quote?: string;
 }
 
 export async function qualityPairs(cards: RecallCard[], signal: AbortSignal): Promise<Finding[]> {
-  const exact = new Map<string, RecallCard>(), first = new Map<string, RecallCard>();
-  const shortlist = new Map<string, RecallCard[]>();
-  const findings: Finding[] = [];
-  for (const [i, card] of cards.entries()) {
-    await recallCheckpoint(signal, i);
-    const q = normalized(card.question), a = normalized(card.answer);
-    const context = JSON.stringify([card.kind, card.vocabulary?.language, card.vocabulary?.translationLanguage, card.vocabulary?.direction]);
-    const goal = JSON.stringify([context, q]), key = JSON.stringify([goal, a]);
-    const duplicate = exact.get(key), other = first.get(goal);
-    if (duplicate) findings.push({ kind: "duplicate", cards: [duplicate, card] });
-    else if (other) findings.push({ kind: "conflict", cards: [other, card] });
-    else {
-      const terms = words(q);
-      const candidates = new Set<RecallCard>();
-      for (const term of terms) {
-        const bucket = shortlist.get(context + term) ?? [];
-        for (const candidate of bucket) if (candidates.size < 12) candidates.add(candidate);
-        if (bucket.length < 4) bucket.push(card);
-        shortlist.set(context + term, bucket);
-      }
-      for (const candidate of candidates) {
-        const prev = words(candidate.question);
-        const overlap = [...terms].filter(term => prev.has(term)).length;
-        if (overlap >= 2 && overlap >= Math.max(terms.size, prev.size) * 0.6) {
-          findings.push({ kind: "related", cards: [candidate, card] });
-          break;
-        }
-      }
-    }
-    if (!other) first.set(goal, card);
-    if (!duplicate) exact.set(key, card);
-    if (findings.length >= 100) break;
-  }
-  return findings;
+  const order=new Map(cards.map((card,i)=>[card,i]));
+  const seen = new Set<string>();
+  const groups = new Map<string,number>();
+  const roots = cards.map((c,i) => {
+    const key = JSON.stringify([c.kind,c.vocabulary,c.question,c.answer]);
+    if (!groups.has(key)) groups.set(key,i);
+    return groups.get(key)!;
+  });
+  const primary: Finding[] = [], secondary: Finding[] = [];
+  await visitPairs(cards,signal,(i,j,kind,exact) => {
+    if (kind === "unrelated") return;
+    const dest = kind === "related" ? secondary : primary;
+    if (dest.length >= 100) return;
+    const a=roots[i], b=roots[j];
+    const key = a===b ? "copy:"+Math.max(i,j) : Math.min(a,b)+":"+Math.max(a,b);
+    if (seen.has(key)) return;
+    seen.add(key);
+    dest.push({kind,exact,cards:[cards[Math.min(i,j)],cards[Math.max(i,j)]]});
+  });
+  primary.sort((a,b)=>order.get(a.cards[1])!-order.get(b.cards[1])!);
+  return primary.concat(secondary).slice(0,100);
+}
+
+/** Show either-direction retrieval even when the automatic rules abstain. */
+export async function reviewNeighbors(card: RecallCard, cards: RecallCard[], signal: AbortSignal): Promise<Finding[]> {
+  const seed=cards.findIndex(c=>c.id===card.id && c.fingerprint===card.fingerprint);
+  if (seed<0) throw Error("Missing card");
+  const outgoing=new Map<number,Finding>(), incoming=new Map<number,Finding>();
+  await visitPairs(cards,signal,(i,j,kind,exact)=>{
+    if (i!==seed && j!==seed) return;
+    const peer=i===seed ? j : i;
+    const bucket=i===seed ? outgoing : incoming;
+    if (bucket.size<100) bucket.set(peer,{kind:kind==="unrelated" ? "candidate" : kind,exact,cards:[card,cards[peer]]});
+  });
+  return [...new Map([...outgoing,...incoming]).values()].slice(0,100);
 }
 
 /** Inspect only the selected note. Moving the quote intact is not a contradiction. */
@@ -77,9 +77,7 @@ export function inspectEvidence(content: string, cards: RecallCard[], idea: stri
 export function sourceLeads(card: RecallCard, active: RecallCard[], sources: {path:string;score:number}[]): Finding[] {
   return sources.slice(0,8).flatMap(({path,score}) => {
     if (path === card.path || !Number.isFinite(score)) return [];
-    const peers = active.filter(c=>c.path===path && c.kind===card.kind &&
-      c.vocabulary?.direction===card.vocabulary?.direction && c.vocabulary?.language===card.vocabulary?.language &&
-      c.vocabulary?.translationLanguage===card.vocabulary?.translationLanguage).slice(0,3);
+    const peers = rankPeers(card,active.filter(c=>c.path===path));
     return peers.length ? [{kind:"similar" as const,score,cards:[card,...peers]}] : [];
   });
 }

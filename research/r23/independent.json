@@ -1,0 +1,223 @@
+{
+  "head": "60a939cb012d48b8677eab862d55c455b41e9e53",
+  "fingerprint": {
+    "runtime": "52af398ba3902c2fc0065b5df90a11ee0142f68de54a6b1155e26d0526afb3a4",
+    "runner": "a6e80e649b42b7d1a566cfd04c09aa686990dfc482ef6124cf22ee02b6289feb",
+    "seal": "671825bdb3283e4c16f52f113ab36b4c137180cc1ed0061bf04933dc643d56cb",
+    "dev": "a254cd93661031152cc7c4d3840ad90471a3b9f42f99df9035a7d4ccd0817963"
+  },
+  "blind": true,
+  "cards": 240,
+  "admitted": 239,
+  "pairs": 120,
+  "candidates": {
+    "unique": 1855,
+    "maxDirected": 12,
+    "unjudged": {
+      "duplicate": 0,
+      "conflict": 0,
+      "related": 3,
+      "unrelated": 1752
+    },
+    "ms": 29.576334000000003,
+    "recall": {
+      "duplicate": {
+        "k": 26,
+        "n": 30,
+        "value": 0.8666666666666667,
+        "ci95": [
+          0.7031867316460598,
+          0.9469034455288754
+        ]
+      },
+      "conflict": {
+        "k": 27,
+        "n": 30,
+        "value": 0.9,
+        "ci95": [
+          0.7437891726682571,
+          0.9654001115225814
+        ]
+      },
+      "related": {
+        "k": 27,
+        "n": 30,
+        "value": 0.9,
+        "ci95": [
+          0.7437891726682571,
+          0.9654001115225814
+        ]
+      },
+      "unrelated": {
+        "k": 20,
+        "n": 30,
+        "value": 0.6666666666666666,
+        "ci95": [
+          0.4878005150467802,
+          0.8076950200327357
+        ]
+      }
+    }
+  },
+  "provided": {
+    "confusion": {
+      "duplicate": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 7,
+        "unrelated": 22,
+        "miss": 0,
+        "invalid": 1
+      },
+      "conflict": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 13,
+        "unrelated": 17,
+        "miss": 0,
+        "invalid": 0
+      },
+      "related": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 15,
+        "unrelated": 15,
+        "miss": 0,
+        "invalid": 0
+      },
+      "unrelated": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 0,
+        "unrelated": 30,
+        "miss": 0,
+        "invalid": 0
+      }
+    },
+    "metrics": {
+      "duplicate": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 30,
+        "precision": {
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall": {
+          "k": 0,
+          "n": 30,
+          "value": 0,
+          "ci95": [
+            0,
+            0.11351339476145204
+          ]
+        },
+        "f1": 0,
+        "pass": false
+      },
+      "conflict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 30,
+        "precision": {
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall": {
+          "k": 0,
+          "n": 30,
+          "value": 0,
+          "ci95": [
+            0,
+            0.11351339476145204
+          ]
+        },
+        "f1": 0,
+        "pass": false
+      }
+    }
+  },
+  "routed": {
+    "confusion": {
+      "duplicate": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 7,
+        "unrelated": 19,
+        "miss": 4,
+        "invalid": 0
+      },
+      "conflict": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 13,
+        "unrelated": 14,
+        "miss": 3,
+        "invalid": 0
+      },
+      "related": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 15,
+        "unrelated": 12,
+        "miss": 3,
+        "invalid": 0
+      },
+      "unrelated": {
+        "duplicate": 0,
+        "conflict": 0,
+        "related": 0,
+        "unrelated": 20,
+        "miss": 10,
+        "invalid": 0
+      }
+    },
+    "metrics": {
+      "duplicate": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 30,
+        "precision": {
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall": {
+          "k": 0,
+          "n": 30,
+          "value": 0,
+          "ci95": [
+            0,
+            0.11351339476145204
+          ]
+        },
+        "f1": 0,
+        "pass": false
+      },
+      "conflict": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 30,
+        "precision": {
+          "n": 0,
+          "value": null,
+          "ci95": null
+        },
+        "recall": {
+          "k": 0,
+          "n": 30,
+          "value": 0,
+          "ci95": [
+            0,
+            0.11351339476145204
+          ]
+        },
+        "f1": 0,
+        "pass": false
+      }
+    }
+  },
+  "predictionsSHA256": "13bb6061e71751546de4d3f1dc3764cc0d50f59e1f20c918cb1464ebd4d4acd5"
+}

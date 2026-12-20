@@ -1,0 +1,40 @@
+duplicate	Which port does Atlas use?	8081	What port does Atlas use?	8081
+duplicate	Размер файла Orion?	12 МБ	Какой размер файла Orion?	12 МБ
+duplicate	What is the timeout for Vega?	2 seconds	Specify the timeout for Vega.	2000 ms
+duplicate	Name the capital of Italy.	Rome	Which city is Italy's capital?	Rome
+duplicate	Чему равна скорость Пегаса?	50 м/с	Скорость Пегаса?	50 м/с
+duplicate	Какой порт Sigma?	4040	What port for Sigma?	4040
+duplicate	Maximum size for Cobalt?	64 MB	Max size for Cobalt?	64 MB
+duplicate	Which planet is closest to the Sun?	Mercury	What is the nearest planet to the Sun?	Mercury
+duplicate	Включён ли режим O?	Да	Включен режим O?	Да
+duplicate	Default colour of Jade?	Green	What is the default color of Jade?	green
+conflict	Is batch mode allowed for guest?	Yes	Is batch mode permitted for guest?	No
+conflict	Длительность цикла K?	3 секунды	Какова продолжительность цикла K?	5 секунд
+conflict	Vega v2 port?	80	What is the Vega v2 port?	81
+conflict	Куда повернуть у моста?	Вправо	Куда повернуть у моста?	Влево
+conflict	Timeout for Atlas?	1 minute	What is the timeout for Atlas?	61 seconds
+conflict	What happens to pressure at fixed volume?	It increases	What happens to pressure at fixed volume?	It decreases
+conflict	Можно ли читать файл X?	Да	Разрешено читать файл X?	Нет
+conflict	В каком городе размещена единственная столица Дельты?	Северск	Где расположена столица Дельты?	Южный
+conflict	Can role K edit?	It can edit	Can role K edit?	It can not edit
+conflict	Torque sign under load?	Positive	Under load, what is the sign of torque?	Negative
+related	Timeout for Atlas v1?	2 s	Timeout for Atlas v2?	5 s
+related	Время ответа без кеша?	9 мс	Время ответа с кешем?	2 мс
+related	Give an example of a fruit.	Mango	Give an example of a fruit.	Plum
+related	Когда появился проект A?	2020	Когда появился проект A?	В июне 2020 г.
+related	Translate book from English to French	livre	Translate livre from French to English	book
+related	Speed above 20 degrees?	10 m/s	Speed below 20 degrees?	10 m/s
+related	Доступ есть у читателя?	Нет	Доступ есть у автора?	Да
+related	Value in a test run?	4 MB	Value in a test run?	4 Mb
+related	What feeds B from A?	X	What feeds A from B?	X
+related	What is a possible offset?	1	What is a possible offset?	2
+unrelated	Откуда родом Данте?	Из Флоренции	Кто открыл выставку?	Директор
+unrelated	Ocean east of Brazil?	Atlantic	What is the compiler flag?	-O2
+unrelated	How many wheels on this cart?	4	Число сторон квадрата?	4
+unrelated	What is a bass clef?	A notation symbol	Как долго работает сервер?	Сутки
+unrelated	Can cats swim?	Yes	Can glass break?	Yes
+unrelated	Температура воды?	10 °C	Размер стека?	10 MB
+unrelated	Which star anchors our system?	Sun	Which metal is liquid here?	Mercury
+unrelated	В чём измеряется высота?	В метрах	Чем рисуют?	Карандашом
+unrelated	Is a seal a mammal?	Yes	Do plants photosynthesize?	Yes
+unrelated	Which bit is high?	LSB	Сколько хранятся письма?	Год

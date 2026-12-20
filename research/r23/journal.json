@@ -1,0 +1,65 @@
+{
+  "node": "v24.14.1",
+  "source": "10ed58b712216e35be941f04234c78d13f34137467dedba1503f99984dab7336",
+  "fixture": "100 active identities, deterministic valid FSRS transitions, no human inference",
+  "persistence": "Offline Node filesystem prototype. 250-event flushed batches with readback, not per-grade latency.",
+  "units": "UTF-16 code units",
+  "maxPage": 143598,
+  "maxCheckpoint": 25100,
+  "maxPointer": 170,
+  "commits": 400,
+  "p50": 1.1657810000001518,
+  "p95": 1.6362980000000107,
+  "faults": [
+    "unpublished bytes ignored",
+    "stale pointer refused",
+    "truncated tail detected"
+  ],
+  "rows": [
+    {
+      "events": 10000,
+      "v5": {
+        "units": 5666914,
+        "stringifyMs": 27.669941999999992,
+        "loadMs": 197.0626789999999,
+        "status": "loaded",
+        "v5GradeAt9998Ms": 232.006529,
+        "fullBlocked": true,
+        "reservedUndoRoundTrip": true
+      },
+      "partialPages": 7,
+      "replayMs": 33.61041499999999,
+      "fullPages": 40,
+      "fullAuditMs": 185.50841000000003,
+      "bytes": 5740929
+    },
+    {
+      "events": 50000,
+      "v5": {
+        "units": 28363914,
+        "stringifyMs": 127.95025699999997,
+        "loadMs": 107.92714299999989,
+        "status": "invalid"
+      },
+      "partialPages": 7,
+      "replayMs": 26.45571000000018,
+      "fullPages": 200,
+      "fullAuditMs": 784.8297479999997,
+      "bytes": 28944259
+    },
+    {
+      "events": 100000,
+      "v5": {
+        "units": 56788115,
+        "stringifyMs": 249.54269900000054,
+        "loadMs": 0.015271000000211643,
+        "status": "invalid"
+      },
+      "partialPages": 7,
+      "replayMs": 25.636585000000196,
+      "fullPages": 400,
+      "fullAuditMs": 1596.4105310000004,
+      "bytes": 58003261
+    }
+  ]
+}

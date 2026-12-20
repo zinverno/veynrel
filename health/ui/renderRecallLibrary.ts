@@ -1,10 +1,11 @@
 import { exerciseOf } from "../../recall/domain/exercise";
 import { localLabel as l } from "../../i18n";
 import type { RecallProductPort } from "../../recall/product/types";
-import { sourceLeads, qualityPairs, type Finding } from "../../recall/quality";
+import { classifyPair } from "../../recall/pairs";
+import { sourceLeads, reviewNeighbors, qualityPairs, type Finding } from "../../recall/quality";
 import { healthButton } from "./renderHealthHome";
 
-export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort, open: (path: string) => void, semantic?: import("../semanticIntelligencePort").SemanticIntelligencePort) {
+export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort, open: (path: string) => void, semantic?: import("../semanticIntelligencePort").SemanticIntelligencePort, author?: import("../../recall/product/recallAuthoringPort").RecallAuthoringPort) {
   const box = parent.createEl("details", { cls: "veynrel-health-home veynrel-recall-draft" });
   box.setAttribute("data-recall-panel","library");
   box.createEl("summary", { text: l("Карточки и качество", "Cards and quality") });
@@ -26,10 +27,12 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
     const source = (parent: HTMLElement, path: string) =>
       healthButton(parent, path, () => open(path), "recall-edit-source").addClass("veynrel-quiet", "veynrel-recall-source");
     const names = {
+      candidate: l("Кандидат поиска. Цель и ответ требуют проверки.", "Search candidate. Check the goal and answer."),
       similar: l("Похожи заметки по локальному индексу. Сверьте цель карточек и актуальность источников.", "Similar notes in the local index. Check card goals and source freshness."),
-      duplicate: l("Текст совпадает", "Same text"),
-      conflict: l("Один вопрос, разные ответы. Сверьте условия.", "Same question, different answers. Check conditions."),
-      related: l("Общие слова. Сверьте учебную цель.", "Shared terms. Compare the learning goals."),
+      duplicate: l("Вероятный повтор цели и ответа", "Likely same goal and answer"),
+      conflict: l("Возможное противоречие. Сверьте условия и ответ.", "Possible contradiction. Check conditions and answer."),
+      related: l("Близкие понятия. Сверьте учебную цель.", "Shared concepts. Compare the learning goals."),
+      unrelated: l("Связь не установлена", "No clear connection"),
       stale: l("Цитата изменилась или удалена", "Quote changed or removed"),
       missing: l("Источник недоступен", "Source unavailable"),
       gap: l("Фрагмент не найден дословно в карточках этой выборки", "No literal match in cards in this scope"),
@@ -39,15 +42,49 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
       results.createEl("p", { text: l("Кандидаты для проверки, до 100. Изменений нет.", "Review candidates, up to 100. No changes made.") + " · " + findings.length });
       for (const f of findings.slice(0,100)) {
         const row = results.createEl("details");
-        row.createEl("summary", { text: names[f.kind] + " · " + (f.cards[0]?.question ?? f.quote) });
+        const same = f.cards.length===2 && f.cards[0].question===f.cards[1].question;
+        const label = f.exact ? l("Текст совпадает", "Same text") :
+          same && f.kind==="related" ? l("Один вопрос, разные ответы. Возможны варианты.", "Same question, different answers. Check alternatives.") : names[f.kind];
+        row.createEl("summary", { text: label + " · " + (f.cards[0]?.question ?? f.quote) });
         if (f.score !== undefined) row.createEl("p",{text:l("Косинусная близость заметок · ","Note cosine similarity · ")+f.score.toFixed(3)});
         if (f.quote) row.createEl("blockquote", { text: f.quote });
         for (const c of f.cards) {
           const item = exerciseOf(c);
           row.createEl("p", { text: (item?.prompt ?? c.question) + " → " + (item?.answers.join(" · ") ?? c.answer) });
           source(row, c.path);
+          if (f.kind==="similar" && c!==f.cards[0]) row.createEl("p",{text:names[classifyPair(f.cards[0],c)]});
         }
-        healthButton(row, l("Отложить", "Defer"), () => row.remove(), "recall-defer");
+        let request: AbortController | undefined;
+        if (f.cards.length===2 && author?.preparePair) {
+          const preview=row.createDiv();
+          healthButton(row,l("Предпросмотр для локальной модели","Preview for local model"),()=>{
+            request?.abort();
+            preview.empty();
+            try {
+              const ticket=author.preparePair!(f.cards.map(c=>c.id));
+              if (!ticket) throw Error();
+              preview.createEl("p",{text:ticket.destination});
+              preview.createEl("p",{text:l("Проверьте, что сервер не пересылает данные. Только совет, без записи.",
+                "Check that the server does not forward data. Advisory only. No changes.")});
+              preview.createEl("pre",{cls:"veynrel-recall-pair",attr:{tabindex:"0"},text:ticket.instruction+"\n"+ticket.material});
+              const send=healthButton(preview,l("Отправить эту пару","Send this pair"),()=>{
+                send.disabled=true;
+                const current=request=new AbortController();
+                const stop=()=>current.abort();
+                active?.signal.addEventListener("abort",stop,{once:true});
+                const cancelButton=healthButton(preview,l("Отмена","Cancel"),()=>{stop(); preview.empty();},"recall-pair-cancel");
+                void ticket.confirm(current.signal).then(result=>{
+                  if (!current.signal.aborted) preview.createEl("p",{text:l("Мнение модели · ","Model suggestion · ")+names[result]});
+                }).catch(()=>{
+                  if (!current.signal.aborted) preview.setText(l("Сверьте источники и модель.","Check the sources and model."));
+                }).finally(()=>{ cancelButton.remove(); active?.signal.removeEventListener("abort",stop); });
+              },"recall-pair-send");
+            } catch {
+              preview.setText(l("Нужны две актуальные карточки и Ollama на 127.0.0.1 без ключа.","Requires two current cards and Ollama on 127.0.0.1 without a key."));
+            }
+          },"recall-pair-preview");
+        }
+        healthButton(row, l("Отложить", "Defer"), () => { request?.abort(); row.remove(); }, "recall-defer");
       }
     };
     const run = async (task: (signal: AbortSignal) => Promise<Finding[]>) => {
@@ -79,12 +116,14 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
             void port.configureStudy!({ ...saved.memory, suspended: paused ? ids.filter(id => id !== c.id) : [...ids,c.id] }, saved.revision);
           }, "recall-suspend");
         }
+        healthButton(row,l("Найти пары для сверки","Find pairs to review"),
+          () => void run(signal=>reviewNeighbors(c,cards,signal)), "recall-neighbors");
         if (semantic?.recallSources && port.verifyStudy && semantic.getSnapshot().state === "ready") {
           healthButton(row, l("Сравнить по локальному индексу", "Compare using local index"), () => void run(async signal => {
             await port.verifyStudy!(c.id,signal);
             const sources = await semantic.recallSources!(c.path,new Set(cards.map(other=>other.path)),signal);
             const leads = sourceLeads(c,cards,sources);
-            for (const lead of leads) await port.verifyStudy!(lead.cards[1].id,signal);
+            for (const lead of leads) for (const peer of lead.cards.slice(1)) await port.verifyStudy!(peer.id,signal);
             return leads;
           }),"recall-local-index");
         }

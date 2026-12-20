@@ -1,0 +1,47 @@
+{
+  "node": "24.14.1",
+  "npm": "11.11.0",
+  "cleanInstalls": [
+    "10.9.2",
+    "11.11.0"
+  ],
+  "vitest": {
+    "files": 236,
+    "passed": 5832,
+    "failed": 0,
+    "workers": 2,
+    "prior": [
+      "exit 143",
+      "ENOSPC"
+    ]
+  },
+  "offline": {
+    "lab": 11,
+    "isolation": 2
+  },
+  "mutations": {
+    "recall": "10/10 Recall mutations killed; every restored test passed.",
+    "org": "5/5 organization mutations killed; every restored test passed.",
+    "proposals": "5/5 Stage 11 mutations killed; every restored test passed."
+  },
+  "typecheck": 2,
+  "lint": {
+    "errors": 0,
+    "existingWarnings": 6
+  },
+  "inputs": 440,
+  "archiveReproduced": true,
+  "logHashes": {
+    "ci2-10.9.2": "e75fd974cc547e2d81a275ca7cc391f50203f285c7147171bf8f556c534d7508",
+    "ci2-11.11.0": "bf90e136a05d2919585eda15860c1bc7395f3de9f7e5a2b9c21475e1e53f561b",
+    "full": "dfec214ed3cdb4e83dd42437d7ea26f1233e592e1289428edffdf66cb6125895",
+    "full-retry": "1973fbe33faffd163a7ccbc3bb1e6059602e0a33ae4165000338bb4bfdcd0b0d",
+    "full-disk": "87b520d4151b31535bebc57148fa98c1157dc833370ac37661b55d62a457a4b0",
+    "full-lint": "ffa0f6ff4ec749464aea900ca953c99d910fd2f74f553b3b9d29aa5a1a598b08",
+    "lab": "670a4387be68ba963b7d848f82e3734e2def58c9cf9a59a2b6ab52829ba213d0",
+    "isolation": "2b58424526b31c200baa8d4981a92b8add699830b115a18fab40afcdd135dec5",
+    "recall-mut": "a87c6846255924e59213aaba9ffde82e996b48b9fd67f88baa528faa9233e100",
+    "org-mut": "6e6a4476f96af8b352ce20730e685a9c3e207897bda7e0d292e836079dd00552",
+    "proposals-mut": "7d3dfc1051dff3ac7a1f0a59a33ef03ee773c4ba0eee95f500ee4922043cf1ed"
+  }
+}

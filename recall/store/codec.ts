@@ -1,14 +1,18 @@
 import { validMemory } from "./memory";
 import { createRecallCandidate } from "../domain/identity";
 import { hasOnlyKeys, isRecord, isTimestamp } from "../../health/domain/validation";
-import { MAX_RECALL_CARDS } from "../domain/card";
+import { MAX_RECALL_CARDS, type RecallCard } from "../domain/card";
 import { isRecallCard, isRecallCardLegacy, isRecallCardV1 } from "../domain/validation";
 import { createInitialSchedule } from "../scheduler/fsrs6";
 import { VEYNREL_RECALL_SCHEDULER } from "../scheduler/policy";
-import { MAX_RECALL_STORAGE_LENGTH, RECALL_SCHEMA_VERSION } from "./types";
+import { RecallCapacityError, MAX_RECALL_STORAGE_LENGTH, RECALL_SCHEMA_VERSION } from "./types";
 import type { RecallCardsSnapshot, RecallLoadStatus } from "./types";
 
 export function isRecallSnapshot(value: unknown): value is RecallCardsSnapshot {
+  return validate(value, isRecallCard);
+}
+
+function validate(value: unknown, check: typeof isRecallCard): value is RecallCardsSnapshot {
   if (!isRecord(value) || !hasOnlyKeys(value, ["version", "updatedAt", "cards", "inventoryCompletedAt", "memory"]) ||
       !isTimestamp(value.updatedAt) || !isRecord(value.cards)) return false;
   if (value.inventoryCompletedAt !== undefined && (!isTimestamp(value.inventoryCompletedAt) || value.inventoryCompletedAt > value.updatedAt)) return false;
@@ -16,7 +20,7 @@ export function isRecallSnapshot(value: unknown): value is RecallCardsSnapshot {
   if (value.version === 5 ? !validMemory(value.memory, value.cards, updatedAt) :
     value.version !== RECALL_SCHEMA_VERSION || value.memory !== undefined) return false;
   return Object.keys(value.cards).length <= MAX_RECALL_CARDS && Object.entries(value.cards).every(([id, card]) =>
-    isRecallCard(card) && id === card.id && card.lastSeenAt <= updatedAt &&
+    check(card) && id === card.id && card.lastSeenAt <= updatedAt &&
     (card.schedule.lastReviewAt === undefined || card.schedule.lastReviewAt <= updatedAt));
 }
 
@@ -62,17 +66,45 @@ function migrateV1(value: Record<string, unknown>): ReturnType<typeof decodeReca
 }
 
 // V5 is compact. Sort recursively before stringify so the native encoder can use its fast path.
-function canonical(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(canonical);
+function canonical(value: unknown, cache?: WeakMap<object, unknown>): unknown {
+  if (Array.isArray(value)) return value.map(item => canonical(item,cache));
   if (!isRecord(value)) return value;
+  const known = cache?.get(value);
+  if (known) return known;
   const result: Record<string,unknown> = {};
-  for (const key of Object.keys(value).sort()) result[key] = canonical(value[key]);
+  for (const key of Object.keys(value).sort()) result[key] = canonical(value[key],cache);
   return result;
 }
 
 export function serializeRecall(snapshot: RecallCardsSnapshot): string {
   if (!isRecallSnapshot(snapshot)) throw new Error("Invalid Recall snapshot.");
-  const raw = JSON.stringify(canonical(snapshot), null, snapshot.version === 5 ? undefined : 2) + "\n";
-  if (raw.length > MAX_RECALL_STORAGE_LENGTH) throw new Error("Recall storage limit exceeded.");
+  return encode(snapshot);
+}
+
+function encode(snapshot: RecallCardsSnapshot, cache?: WeakMap<object, unknown>) {
+  const raw = JSON.stringify(canonical(snapshot,cache), null, snapshot.version === 5 ? undefined : 2) + "\n";
+  if (raw.length > MAX_RECALL_STORAGE_LENGTH) throw new RecallCapacityError();
   return raw;
+}
+
+/** Only immutable, fully checked cards can reuse their canonical representation.
+ * Always recheck membership, key, time, journal chain and the complete output bound. */
+export class RecallEncoder {
+  private readonly known = new WeakMap<object, unknown>();
+
+  private readonly check = (card: unknown): card is RecallCard => {
+    if (isRecord(card) && this.known.has(card)) return true;
+    if (!isRecallCard(card)) return false;
+    Object.freeze(card.studyTags);
+    if (card.vocabulary) Object.freeze(card.vocabulary);
+    Object.freeze(card.schedule);
+    Object.freeze(card);
+    this.known.set(card, canonical(card));
+    return true;
+  };
+
+  serialize(snapshot: RecallCardsSnapshot): string {
+    if (!validate(snapshot,this.check)) throw new Error("Invalid Recall snapshot.");
+    return encode(snapshot,this.known);
+  }
 }

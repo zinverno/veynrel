@@ -1,0 +1,52 @@
+{
+  "scenario": "resume-batch-full",
+  "checks": [
+    "Native frame applies only to the disposable host",
+    "Cold history does not create recovery storage",
+    "Consent gates first dispatch",
+    "Durable stop after one response; two pending, detached view did not dispatch",
+    "Cancelling generated Recall output preserves the Markdown and prepared payload",
+    "Saved payload apply and Recall import produce zero network calls; Markdown is byte-identical across import",
+    "Two separate supplement jobs; exact duplicates filtered, all duplicate response writes zero bytes",
+    "No detail overflow at 390 px",
+    "All Markdown byte-identical"
+  ],
+  "exceptions": [],
+  "versions": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0",
+    "chrome": "150.0.7871.250",
+    "plugin": "2.5.0"
+  },
+  "restart": {
+    "processRestart": true
+  },
+  "externalRequests": [],
+  "schedules": {
+    "beforeCount": 6,
+    "afterCount": 9,
+    "preserved": "679140deed403fa9b069913a6c0578151434eec9eebcf80a87304d1168dcd4fe"
+  },
+  "status": "PASS",
+  "unchangedMarkdown": 155,
+  "artifacts": {
+    "main.js": "569876e15b70535e06928a560ee49cadf946d0b3070cfb26483e089abd5e83f7",
+    "styles.css": "7600e75f71c1d5b3f99b0c36ea01c6656f2edad4ac25240c75882de7179c18e9",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d"
+  },
+  "fixtureRequests": 9,
+  "harness": {
+    "visual.mjs": "9126026bbf56cb75bf4a791c65f44e6abc00d48f3f4ee434eb404df01128c1a1",
+    "resume-batch.mjs": "a026c1146497c2a8c3617dfdb35beeb6c192077071600eb4b07670b4512717b6",
+    "resume-batch-journey.mjs": "537963f07b67ffbe11faf3c6cfa2d5a6c3ec46dee266b2dfa4bc15d346f4de2f",
+    "resume-batch-probes.mjs": "9f4c3774a1490373e5ec7a2efefbcb1547cb34ce7f90b1fbfe612f5755a0423f"
+  },
+  "rawSHA256": "57dacd9b38f3ce5a621c888d0c0b0cd5ce848af4a3d3d2030ae858c371595ef7",
+  "control": {
+    "exitCode": 0,
+    "processGroupClean": true,
+    "cdpClosed": true,
+    "seconds": 104.543,
+    "startedAt": 1797097125.6044567
+  }
+}
