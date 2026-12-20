@@ -1,0 +1,39 @@
+# Benchmark protocol · v0.1 proposed, freeze before measuring
+
+## Разделение доказательств
+
+1. Contract/unit/negative tests: техническая корректность, synthetic stub. 2. Native: фактические UI/disk/network events Obsidian, нативные конкуренты. 3. Live AI: физические ответы с разрешённым бюджетом. 4. Replay: те же сохранённые ответы на разных версиях, не новые наблюдения. 5. Prediction: на реальных исторических оценках, без будущих данных. 6. Human learning: добровольный эксперимент с людьми, не симулятор. Нельзя заменять один уровень другим.
+
+## Данные
+
+Предоставленные fixtures — открытая **development** выборка (48 материалов, 32 пары карточек, synthetic rating traces). Gold относится к тексту, а не внешней истинности всех утверждений. Перед тестом независимо проверить разметку и исправлять только в development с журналом. Для holdout отдельный автор/оценщик, не участвовавший в оптимизации: не менее 96 новых уникальных материалов (72 достаточных, 24 недостаточных; поровну RU/EN, не менее 8 предметных областей), 120 независимо размеченных пар duplicate/conflict/related/unrelated; новые неоднозначности, версия/условия, negations, long/code/Markdown, bilingual и prompt injection as untrusted text. Стратификация и критерии до первого вызова. Хеш входов/разметки/рубрики; reviewer gold отдельно от agents/runtime/test vault. Не копировать development примеры и не считать переводы независимыми. Random opaque IDs and blind participant order. Межэкспертное согласие на ≥20% (двое или владелец, при недоступности явно указать один reviewer); сохранить расхождения и adjudication. После открытия holdout запрет тюнинга на нём. Повторный candidate → fresh holdout.
+
+## Matched tracks
+
+| Track | Primary (higher better unless stated) | Secondary and denominators | Target proposal |
+|---|---|---|---|
+| REC-Q | Useful cards / all generated cards | source coverage, gold-atom coverage, insufficient abstention, fact errors, cost/useful card, time; assigned missing/invalid remain visible | quality ≥0.95, adequate source coverage ≥0.90, atom coverage ≥0.85, correct abstention ≥0.90 |
+| REC-A | F1 on duplicate/conflict per class | precision & recall; all eligible pair cases; confusion matrix; exact vs semantic; no auto merge | precision ≥0.95 and recall ≥0.85 per duplicate/conflict, 0 data/schedule loss |
+| REC-P | held-out log loss ↓ | Brier ↓, calibration/RMSE bins ↓, per-user macro & pooled, elapsed strata, confidence intervals, no future leakage | parity with same FSRS settings; optimized must outperform own default on unseen history without regressions; no forced upgrade |
+| REC-S | verified successful review/authoring tasks / assigned supported tasks | actual steps, automation latency, restart recovery, errors, human observation separately | 0 loss/leak; among best matched products |
+| REC-H | 7d/30d retention under matched exposure | recall successes/all assigned (missing separately), study minutes/reviews, baseline familiarity; human only | exploratory, no fabricated or promised effect |
+| ORG | correct path + confirmed safe Apply / all assigned | issued routes, precision among routes, abstentions, wrong links, bytes, paired uncertainty, price | improve or non-inferior on fresh common panel vs best tested product, preserve R14 |
+| RET | nDCG@10 on answerable | recall@5/10, MRR, P@5, negative no-hit behavior separately; cost/query | beat or non-inferior on common corpus, same candidate pool and separate full-stack |
+| HLT | per supported-class precision/recall/F1 | false warnings, correct explicit exceptions, coverage, useful confirmed actions | no loss; improve measured gaps, not count features |
+| PERF | p50/p95/heap/IO of matched tasks | cold 5 processes, warm ≥10 per config, 1k/5k/10k and within limits; no unrecorded outlier deletion | no >20% regression on critical paths vs accepted baseline; strive among best |
+| SAFE | hard gate | zero unauthorized writes, loss, leakage, double sends in tested scenarios; exact hashes and physical link resolution | 0 violations, no trade-off for ranking |
+| COST | total confirmed spend / successful outputs | reserved unknown separately, token counts, provider/model, transport, p50/p95, setup and user effort | cost-performance Pareto, not a cheapness-only score |
+
+Primary thresholds are engineering targets, not already observed or universal standards. Freeze before testing; do not lower after viewing results. Declare unsupported/blocked tasks separately. Quality rate is micro-average over produced cards; a high rate on tiny output cannot pass source/atom coverage. Technical status and semantic utility separate. Duplicate repeated cards counted not useful, repeated coverage counted once. Insufficient materials receive credit only on valid explicit no-card outcome; timeout/invalid ≠ abstention. A safety failure disqualifies leader for that track. A single overall weighted score is deliberately absent. Highest observed value with uncertain difference ≠ statistically established superiority. Use pair-bootstrap by material/topic (and user for real histories), exact paired categorical comparison; disclose n and uncertainty. Predefine primary metric, non-inferiority margin (proposed 2 percentage points rate / 0.02 nDCG with paired 95% CI; review suitability before freeze), multiplicity/secondary interpretation and costs. Do not rank missing or different configurations as equal.
+
+## Scheduler replay and real history
+
+Pin algorithm, default/custom weights, policy, rating mapping, timestamp/timezone, learning steps and due rounding. Same rating histories produce same state within predeclared numeric tolerance and same due when policy equal; expected values from separate reference (not Veynrel itself). Invalid histories tested for refusal. For prediction, split by chronological order within each user, e.g. train/validation/test 60/20/20 with suitable sample minimum, or official time-series split; no use of target rating/current state to predict it. Compute log loss/Brier/reliability with finite probability checks; clamp only for log numeric evaluation, report clamp counts. Grade Again=0, Hard/Good/Easy=1 for observed recall. Use common inclusion policy, same-day strata, disclose filtered rows, prior unseen cards, and macro vs micro; preserve real user/collection grouping. If dataset lacks stable user/card grouping, do not claim personalized validation. Synthetic trace replay does not measure learned memory.
+
+## Real learning pilot (optional, explicit consent)
+
+N-of-1 first: 2 counterbalanced matched decks of previously unlearned material, baseline test, randomized allocation within difficulty/topic, equal card count and study-time budget, same review days and devices. Compare Veynrel with strongest compatible product, no shared answer exposure; 7/30-day independently graded tests (same conditions, not same wording where testing transfer). Record missed sessions and prior familiarity; no collecting private history from others without consent. Small pilot is exploratory, not proof of superiority. For stronger inference preregister sample size/power and randomization; paired/crossover with carryover controls, privacy and voluntary withdrawal. Do not claim real retention until actual observations. No mandatory external API.
+
+## Budget
+
+Default 0 ₽. Use loopback and local replay first. Before approved paid run estimate cost bounds, rate limits, reserve and available balance; old reserves held, no automatic repeat of unknown, receipts Decimal. Same model where supported; if incompatible, separate native support vs controlled adapter replay. Limit number of model/profile arms on development, freeze one candidate for holdout, never rerun failed holdout to cherry-pick. Keep key material out of Git/screenshots/logs. Stop only paid queue on financial control loss; continue offline tasks.
