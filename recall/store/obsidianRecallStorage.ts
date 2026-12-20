@@ -36,7 +36,7 @@ export class ObsidianRecallStorage implements RecallStoragePort {
     if (await this.adapter.read(backup) !== contents) throw new Error("Recall backup verification failed.");
   }
 
-  async write(contents: string, previous?: string | null, guard?: () => Promise<void>, rollingBackup?: boolean): Promise<void> {
+  async write(contents: string, previous?: string | null, guard?: () => Promise<void>, rollingBackup = true): Promise<void> {
     let path = "";
     for (const segment of this.root.split("/")) {
       path = path ? `${path}/${segment}` : segment;
@@ -48,7 +48,7 @@ export class ObsidianRecallStorage implements RecallStoragePort {
     }
     if (previous !== undefined) {
       if (previous !== await this.read()) throw Error("Recall changed outside this owner");
-      if (previous !== null && (rollingBackup ?? JSON.parse(previous).version === 5)) {
+      if (previous !== null && rollingBackup) {
         const rollback = this.root + "/cards.previous.json";
         await this.adapter.write(rollback, previous);
         if (await this.adapter.read(rollback) !== previous || previous !== await this.read()) throw Error("Recall backup mismatch");

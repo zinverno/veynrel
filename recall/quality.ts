@@ -1,3 +1,4 @@
+import { isRecord } from "../health/domain/validation";
 import { stableHash } from "../utils/stableHash";
 import { recallCheckpoint } from "./cancellation";
 import type { RecallCard } from "./domain/card";
@@ -57,9 +58,10 @@ export function inspectEvidence(content: string, cards: RecallCard[], idea: stri
   const findings: Finding[] = [];
   let covered = false;
   for (const match of content.matchAll(/^<!-- veynrel-evidence:1 (.{1,9000}) -->\r?$/gmu)) {
-    let record;
+    let record: unknown;
     try { record = JSON.parse(match[1]); } catch { continue; }
-    const card = byHash.get(record?.card);
+    if (!isRecord(record) || typeof record.card !== "string") continue;
+    const card = byHash.get(record.card);
     if (!card || typeof record.quote !== "string" || !record.quote) continue;
     if (!source.includes(record.quote)) findings.push({ kind: "stale", cards: [card], quote: record.quote });
     else if (record.quote.includes(idea)) covered = true;

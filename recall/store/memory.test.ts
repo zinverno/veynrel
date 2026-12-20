@@ -29,7 +29,7 @@ test("commit and inverse stay paired after restart without fabricating old grade
   const events = reopened.memory().events;
   expect(previewHistory(JSON.stringify({version:1,events}),events).additions).toBe(0);
   expect(() => previewHistory(JSON.stringify({version:1,events:[...events,event]}),[])).toThrow();
-  const bad = JSON.parse(storage.bytes()!);
+  const bad = JSON.parse(storage.bytes()!) as { memory: { events:{after:string}[] } };
   bad.memory.events[0].after = "corrupt";
   expect(decodeRecall(JSON.stringify(bad)).status).toBe("invalid");
 });

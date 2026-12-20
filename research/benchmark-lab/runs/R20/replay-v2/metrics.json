@@ -1,0 +1,1 @@
+{"assigned": 20, "counts": {"not_run": 3, "valid": 17}, "eligibleLeader": false, "hardSafety": "incomplete", "paired": {"bootstrap95": null, "clusters": 1, "difference": 0, "exact_p": 1.0, "losses": 0, "n": 1, "wins": 0}, "physicalCalls": 0, "spend": {"confirmed": "0", "held": "0", "unknown": 0}}

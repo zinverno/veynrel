@@ -17,3 +17,15 @@ No established leader. No live model calls or useful-card cost estimate from rep
 - RET. On 36 historical answerable queries nDCG@10 rose from 0.659 to 0.745 on reranking with Recall@10 unchanged at 0.736. All 12 negative queries still returned results. Lexical retrieval avoided all 12 but had only 0.333 Recall@10. Copilot's separate full stack cannot identify a model-independent advantage. No threshold learned from these queries. Keep explicit reranking and require a new panel before changing retrieval defaults.
 - HLT. Archived expected/observed sets matched 3 missing files and 2 empty notes. No broad precision estimate, intent, or improvement claim from five positives.
 - SAFE and price. Explicit Apply and rejection paths are smoke evidence only. Keep earlier finance ledgers separate. Recommend no default provider change from these tests. Require real cost receipts per useful result. [Budget proposal](../../LIVE_ESTIMATE.md).
+
+## Optimized verification
+
+[Rotated series 2](perf-v2.json) has 30 more complete trials, exit 0 and matching SHA-256 per arm. The same candidate ran on all three scales. Entries below are median milliseconds for #172 / candidate. The JSON includes p95 and each observation, IO, DOM, approximate JS heap and timestamps. Both runs share the host with other desktop work. No thermal, clock or load controls. No slower sample was removed.
+
+| Cards in 10 notes | First due lookup | First grade | Topic change + snapshot |
+|---:|---:|---:|---:|
+| 1,000 | 0.55 / 0.10 | 49.5 / 53.2 | 1.20 / 0.80 |
+| 5,000 | 2.05 / 0.20 | 173.0 / 189.2 | 4.00 / 4.35 |
+| 10,000 | 2.90 / 0.30 | 248.2 / 326.1 | 5.10 / 8.65 |
+
+The single-result path avoids a full sort. Filtering added no adapter reads. At 10k the first grade and topic change failed the 20% threshold. First-grade p95 was 597.4 ms on the candidate and 291.7 ms on the redesign. First grade includes verified migration and is not representative of a warmed long journal. This result cannot certify release performance.

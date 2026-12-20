@@ -109,11 +109,12 @@ def judgments(ids,reviewers):
 def inputs():
     files=[*sorted((ROOT/'fixtures').glob('*')),*sorted((ROOT/'tools').glob('*.py')),
            BASE/'native.json',BASE/'sources.json',BASE/'env.json',CANDIDATE,ROOT/'holdout-receipt.json',
-           ROOT/'PROTOCOL.md',ROOT/'measure.mjs',ROOT/'native.mjs',ROOT/'run-native',ROOT/'offline']
-    return {str(p.relative_to(ROOT)):digest(p) for p in files}
+           ROOT/'PROTOCOL.md',ROOT/'run-native',ROOT/'offline']
+    scripts=ROOT.parents[1]/'scripts/benchmark-lab'
+    return {str(p.relative_to(ROOT.parents[1])):digest(p) for p in [*files,*sorted(scripts.glob('*.mjs'))]}
 
 def freeze(path):
-    manifest=dict(runId='pine-v1',stage='stored-native-replay',sourceCommit='afb46ea2e45c5e951aff07968de4391970d04547',
+    manifest=dict(runId='pine-v2',stage='stored-native-replay',sourceCommit='afb46ea2e45c5e951aff07968de4391970d04547',
         tree='3a323ddb49b50adf175b2cc18c6ea34325cc4c88',environment=json.loads((BASE/'env.json').read_bytes()),
         competitors={s['id']:s['sha'] for s in json.loads((BASE/'sources.json').read_bytes())},
         candidate=json.loads(CANDIDATE.read_bytes())['hashes'],split='development',hashes=inputs(),

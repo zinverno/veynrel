@@ -1,0 +1,11 @@
+participant,visible_review,supported_quality_rank
+stable,valid,unranked
+redesign,valid,unranked
+true-recall,valid,unranked
+decks,valid,unranked
+obsidian-spaced-repetition,valid,unranked
+flashcard-studio,valid,unranked
+ai-flashcard-generator,not_run,unranked
+pdl-flashcard,not_run,unranked
+spaced-repetition-ai,not_run,unranked
+candidate,valid,unranked
