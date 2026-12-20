@@ -4144,11 +4144,17 @@
 .veynrel-health-view .veynrel-today h2 { font-size: 2em; letter-spacing: -.03em; margin: 8px 0; text-wrap: balance; }
 .veynrel-health-view .veynrel-today p { margin: 0 0 24px; color: var(--text-muted); }
 .veynrel-health-view .veynrel-today-actions select { min-height: 40px; }
-.veynrel-health-view .veynrel-today button.mod-cta, .veynrel-health-view [data-health-action="recall-reveal"] {
+.veynrel-health-view :is(.veynrel-today, .veynrel-recall-review) button.mod-cta {
   min-height: 44px;
   padding-inline: 24px;
   font-size: var(--font-ui-medium);
   font-weight: var(--font-semibold);
+  background: color-mix(in srgb, var(--interactive-accent) 78%, var(--text-on-accent-inverted, black));
+  color: var(--text-on-accent);
+  border-color: transparent;
+}
+.veynrel-health-view :is(.veynrel-today, .veynrel-recall-review) button.mod-cta:hover {
+  background: color-mix(in srgb, var(--interactive-accent) 68%, var(--text-on-accent-inverted, black));
 }
 .veynrel-health-view :is(.veynrel-today-columns, .veynrel-compare) {
   display: grid;
@@ -4236,15 +4242,6 @@
 @media (forced-colors: active) {
   .veynrel-health-view :is(.veynrel-today,.veynrel-finished)::after, .veynrel-health-view :is(.veynrel-today,.veynrel-finished)::before { display: none; }
   .veynrel-health-view .veynrel-overview button:not(.mod-cta) { border: 1px solid ButtonText; }
-}
-
-.veynrel-health-view :is(.veynrel-today, .veynrel-recall-review) button.mod-cta {
-  background: var(--interactive-accent);
-  color: var(--text-on-accent);
-  border-color: transparent;
-}
-.veynrel-health-view :is(.veynrel-today, .veynrel-recall-review) button.mod-cta:hover {
-  background: var(--interactive-accent-hover);
 }
 
 .veynrel-organization-apply .oa-footer button,

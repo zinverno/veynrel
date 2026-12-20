@@ -18,32 +18,41 @@ export function renderMemory(parent: HTMLElement, port: RecallProductPort, snaps
   const panel = parent.createEl("details", { cls: "veynrel-health-home veynrel-recall-draft" });
   panel.createEl("summary", { text: l("Прогресс и расписание", "Progress and schedule") });
   const body = panel.createDiv();
-  let quickForecast: number | undefined;
+  let shortcut: number | "dates" | undefined;
   quick.createSpan({ text: l("Прогноз", "Forecast") });
-  for (const n of [7, 30, 90]) healthButton(quick, n + l(" дн.", " days"), () => {
-    quickForecast = n;
+  for (const n of [7, 30, 90]) healthButton(quick, n + l(" дн.", " days"), () => open(n), "recall-forecast-" + n);
+  healthButton(quick, l("Пересчёт сроков", "Reschedule"), () => open("dates"), "recall-dates");
+  function open(target: number | "dates") {
+    shortcut = target;
     if (!panel.open) {
       panel.open = true;
       panel.querySelector("summary")?.focus();
-    } else runForecast();
-  }, "recall-forecast-" + n);
-  function runForecast() {
-    const section = body.querySelector<HTMLDetailsElement>('[data-recall-planning="forecast"]');
-    const horizon = section?.querySelector<HTMLSelectElement>("[data-recall-horizon]");
-    if (!section || !horizon || !quickForecast) return;
+    } else openSection();
+  }
+  function openSection() {
+    if (shortcut === undefined) return;
+    const target = shortcut === "dates" ? "dates" : "forecast";
+    const section = body.querySelector<HTMLDetailsElement>(`[data-recall-planning="${target}"]`);
+    if (!section) {
+      // Segmented history requires a separate, explicit read before either tool is available.
+      body.querySelector<HTMLButtonElement>('[data-health-action="recall-open-history"]')?.focus();
+      return;
+    }
     section.open = true;
-    horizon.value = String(quickForecast);
-    quickForecast = undefined;
-    const run = section.querySelector<HTMLButtonElement>('[data-health-action="recall-forecast"]');
-    run?.click();
+    if (typeof shortcut === "number") {
+      const horizon = section.querySelector<HTMLSelectElement>("[data-recall-horizon]");
+      if (horizon) horizon.value = String(shortcut);
+      section.querySelector<HTMLButtonElement>('[data-health-action="recall-forecast"]')?.click();
+    }
+    shortcut = undefined;
     section.scrollIntoView({ block: "start" });
-    run?.focus({ preventScroll: true });
+    (section.querySelector<HTMLElement>("button") ?? section.querySelector("summary"))?.focus({ preventScroll: true });
   }
   let cancel:(()=>void)|undefined;
   panel.ontoggle = () => {
     cancel?.();
     body.empty();
-    if (!panel.open) { quickForecast = undefined; return; }
+    if (!panel.open) { shortcut = undefined; return; }
     const saved=port.history!();
     if (!saved.journal?.segmented) { draw(saved); return; }
     renderStorage(body,port);
@@ -56,6 +65,7 @@ export function renderMemory(parent: HTMLElement, port: RecallProductPort, snaps
         body.empty();draw({...data,journal:saved.journal});
       }).catch(()=>{status.setText(l("Не удалось проверить журнал. Исходные данные сохранены.","History verification failed. Original data retained."));});
     },"recall-open-history");
+    if (shortcut !== undefined) load.focus();
   };
   function draw(saved:ReturnType<NonNullable<RecallProductPort["history"]>> & {adjustments?:import("../../recall/store/memory").Adjustment[]}) {
     const {memory,revision}=saved, cards=port.library!(), now=Date.now();
@@ -136,7 +146,7 @@ export function renderMemory(parent: HTMLElement, port: RecallProductPort, snaps
     }
     preview();
     cancel=renderPlanning(body,port,memory,revision,draft);
-    if (quickForecast) runForecast();
+    openSection();
     form.addEventListener("input",cancel);
     const data = body.createEl("details");
     data.createEl("summary", { text:l("Локальная история · JSON", "Local history · JSON") });
