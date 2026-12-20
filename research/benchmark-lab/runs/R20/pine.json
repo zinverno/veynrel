@@ -1,0 +1,32 @@
+{
+  "arm": "candidate",
+  "before": "b0cac0e5a9e473305194377799cc6a1669b734f3110ff67b30d3790113419710",
+  "after": "b0cac0e5a9e473305194377799cc6a1669b734f3110ff67b30d3790113419710",
+  "question": true,
+  "answer": true,
+  "good": "Good\n3\n10 min",
+  "steps": [
+    "veynrel-open-health",
+    "document.querySelector(\"[data-health-action=overview-recall]\")",
+    "document.querySelector(\"[data-health-action=recall-refresh]\")",
+    "document.querySelector(\"[data-health-action=recall-start]\")",
+    "document.querySelector(\"[data-health-action=recall-reveal]\")",
+    "[...document.querySelectorAll('button,[role=button],a')].find(e=>e.offsetWidth&&/^Good/i.test(e.innerText))"
+  ],
+  "readyMs": 9588,
+  "automationMs": 2930,
+  "model": "none",
+  "loaded": true,
+  "network": "loopback only",
+  "hashes": {
+    "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "candidate/main.js": "8c5b25f01aa878841e63b9e92940d409e80a82a01abe23fc6ed3010d48019860",
+    "candidate/styles.css": "a322c2171217d708b8503426ef806135c778c9ab81bc9ed37796c32b9c687af4"
+  },
+  "timeoutSeconds": 480,
+  "startedAt": 1797089776.2000644,
+  "exitCode": 0,
+  "processGroupClean": true,
+  "cdpClosed": true,
+  "seconds": 18.849
+}
