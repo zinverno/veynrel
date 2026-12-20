@@ -12,6 +12,8 @@ export interface RecallSessionSnapshot {
 export interface RecallProductSnapshot {
   readonly scope?: RecallScope;
   readonly facets?: { tags: readonly string[]; languages: readonly string[]; paths: readonly string[] };
+  readonly policy?: import("../scheduler/policy").StudyPolicy;
+  readonly undoId?: string;
   readonly totalActive?: number;
   readonly loadState: "uninitialized" | "loading" | "ready" | "invalid" | "unsupported" | "unavailable";
   readonly firstRun: boolean;
@@ -35,6 +37,9 @@ export interface RecallProductSnapshot {
 
 /** The workspace consumes product state/actions, never storage, parsing or scheduler internals. */
 export interface RecallProductPort {
+  history?(): { memory: import("../store/memory").Memory; revision: number };
+  configureStudy?(memory: import("../store/memory").Memory, revision: number): Promise<void>;
+  undoRating?(eventId: string): Promise<void>;
   library?(): import("../domain/card").RecallCard[];
   inspect?(path: string, idea: string, signal: AbortSignal): Promise<import("../quality").Finding[]>;
   initialize(): Promise<void>;

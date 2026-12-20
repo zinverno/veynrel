@@ -1,3 +1,5 @@
+import { emptyMemory, stateHash, type Memory, type ReviewEvent } from "./memory";
+import type { StudyPolicy } from "../scheduler/policy";
 import { compareStrings, isTimestamp } from "../../health/domain/validation";
 import { stableHash } from "../../utils/stableHash";
 import type { RecallCard, RecallCardCandidate } from "../domain/card";
@@ -17,6 +19,7 @@ export class RecallStore {
   private revision = 0;
   getRevision(): number { return this.revision; }
   private snapshot: RecallCardsSnapshot = { version: RECALL_SCHEMA_VERSION, updatedAt: 0, cards: {} };
+  private previous: string | null = null;
   private migrationOriginal?: string;
   private loaded?: RecallLoadResult;
   private tail: Promise<void> = Promise.resolve();
@@ -28,7 +31,7 @@ export class RecallStore {
       if (this.loaded) return { ...this.loaded };
       let result: ReturnType<typeof decodeRecall>;
       try {
-        const raw = await this.storage.read(); result = decodeRecall(raw);
+        const raw = await this.storage.read(); result = decodeRecall(raw); this.previous = raw;
         if (result.data && raw !== null && (JSON.parse(raw) as { version: number }).version < RECALL_SCHEMA_VERSION) this.migrationOriginal = raw;
       }
       catch { result = { status: "unavailable" }; }
@@ -62,6 +65,38 @@ export class RecallStore {
       (filter.path === undefined || card.path === filter.path)).sort((a, b) => compareStrings(a.id, b.id)).map(copyRecallCard);
   }
 
+  policy() { return { ...(this.snapshot.memory ?? emptyMemory()).policy }; }
+  undoId() {
+    const events = this.snapshot.memory?.events;
+    const event = events?.[events.length-1];
+    return event?.mode === "review" && this.snapshot.cards[event.card]?.state === "active" ? event.id : undefined;
+  }
+  memory(): Memory { return structuredClone(this.snapshot.memory ?? emptyMemory()); }
+
+  configure(policy: StudyPolicy, suspended: string[], revision: number) {
+    return this.enqueue(async () => {
+      this.requireWritable();
+      if (revision !== this.revision) throw Error("Recall changed");
+      const memory = this.memory();
+      await this.persist({ ...this.snapshot, version: 5, memory: { ...memory, policy: { ...policy }, suspended: [...suspended] } });
+    });
+  }
+
+  undo(id: string, at: number, options: RecallCommitOptions = {}) {
+    return this.enqueue(async () => {
+      this.requireWritable();
+      const memory = this.memory(), event = memory.events[memory.events.length-1];
+      if (!event || event.mode !== "review" || event.id !== id || !isTimestamp(at) || at < event.at) throw Error("Stale grade");
+      const card = this.getCard(event.card);
+      if (!card || card.state !== "active" || stateHash(card.schedule) !== event.after) throw Error("Stale card");
+      const inverse: ReviewEvent = { ...event, mode:"undo", reverses:id, id:crypto.randomUUID(), at,
+        before:card.schedule, prior:event.after, after:event.prior };
+      memory.events.push(inverse);
+      await this.persist({ ...this.snapshot, version: 5, memory, updatedAt: Math.max(at, this.snapshot.updatedAt),
+        cards: { ...this.snapshot.cards, [card.id]: { ...card, schedule:event.before } } }, options);
+    });
+  }
+
   reviewCard(id: string, rating: RecallRating, reviewedAt: number, options: RecallCommitOptions = {}): Promise<RecallRatingOutcome> {
     return this.enqueue(async () => {
       this.requireWritable();
@@ -69,8 +104,12 @@ export class RecallStore {
       if (!card) throw new Error("Recall card does not exist.");
       if (card.state !== "active") throw new Error("Retired Recall cards cannot be reviewed.");
       // Compute inside the shared queue against the latest durable memory state, including double-review validation.
-      const outcome = rateSchedule(card.schedule, rating, reviewedAt);
-      const next: RecallCardsSnapshot = { ...this.snapshot, updatedAt: Math.max(this.snapshot.updatedAt, reviewedAt),
+      const memory = this.memory();
+      if (memory.suspended.includes(id)) throw Error("Suspended card");
+      const outcome = rateSchedule(card.schedule, rating, reviewedAt, memory.policy);
+      memory.events.push({ id:crypto.randomUUID(), card:id, mode:"review", at:reviewedAt, rating, policy:memory.policy,
+        before:card.schedule, prior:stateHash(card.schedule), after:stateHash(outcome.schedule) });
+      const next: RecallCardsSnapshot = { ...this.snapshot, version:5, memory, updatedAt: Math.max(this.snapshot.updatedAt, reviewedAt),
         cards: { ...this.snapshot.cards, [id]: { ...card, schedule: { ...outcome.schedule } } } };
       await this.persist(next, options);
       return outcome;
@@ -160,13 +199,16 @@ export class RecallStore {
     await options.beforeCommit?.();
     throwIfAborted(options.signal);
     try {
+      if (next.version === 5 && this.snapshot.version === 4 && this.previous !== null) this.migrationOriginal = this.previous;
       if (this.migrationOriginal !== undefined) {
         if (!this.storage.backupOriginal) throw new Error("Migration backup is unavailable.");
-        await this.storage.backupOriginal(this.migrationOriginal);
+        if (next.version === 5) await this.storage.backupOriginal(this.migrationOriginal, 5);
+        else await this.storage.backupOriginal(this.migrationOriginal);
         this.migrationOriginal = undefined;
         await options.beforeCommit?.(); throwIfAborted(options.signal);
       }
-      await this.storage.write(raw);
+      await this.storage.write(raw, next.version === 5 ? this.previous : undefined, options.beforeCommit);
+      this.previous = raw;
     }
     catch {
       // A failed adapter write may have truncated bytes. Block this owner until metadata is reloaded by a new owner.

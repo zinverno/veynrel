@@ -1,5 +1,5 @@
 import { isTimestamp } from "../../health/domain/validation";
-import { DAY_MS, FSRS6_PARAMETERS as w, MIN_STABILITY, RECALL_POLICY, VEYNREL_RECALL_SCHEDULER } from "./policy";
+import { DAY_MS, FSRS6_PARAMETERS as w, MIN_STABILITY, DEFAULT_STUDY, validPolicy, VEYNREL_RECALL_SCHEDULER } from "./policy";
 import { RECALL_RATINGS } from "./types";
 import type { RecallRating, RecallRatingOutcome, RecallSchedule } from "./types";
 import { isRecallRating, isRecallSchedule } from "./validation";
@@ -25,17 +25,18 @@ export function getRetrievability(schedule: RecallSchedule, at: number): number 
 }
 
 /** Inverse forgetting curve, rounded like the pinned reference (nearest integer, ties to even). */
-export function nextIntervalDays(stability: number): number {
-  if (!Number.isFinite(stability) || stability < MIN_STABILITY) throw new Error("Invalid Recall stability.");
-  const days = stability / FACTOR * (RECALL_POLICY.desiredRetention ** (1 / DECAY) - 1);
+export function nextIntervalDays(stability: number, policy = DEFAULT_STUDY): number {
+  if (!validPolicy(policy) || !Number.isFinite(stability) || stability < MIN_STABILITY) throw new Error("Invalid Recall stability.");
+  const days = stability / FACTOR * (policy.retention ** (1 / DECAY) - 1);
   if (!Number.isFinite(days)) throw new Error("Non-finite Recall interval.");
   const floor = Math.floor(days);
   const rounded = days - floor === 0.5 ? floor + floor % 2 : Math.round(days);
-  return Math.min(RECALL_POLICY.maximumIntervalDays, Math.max(1, rounded));
+  return Math.min(policy.maximumDays, Math.max(1, rounded));
 }
 
-export function rateSchedule(schedule: RecallSchedule, rating: RecallRating, reviewedAt: number): RecallRatingOutcome {
+export function rateSchedule(schedule: RecallSchedule, rating: RecallRating, reviewedAt: number, policy = DEFAULT_STUDY): RecallRatingOutcome {
   validateInput(schedule, reviewedAt);
+  if (!validPolicy(policy)) throw new Error("Invalid Recall policy.");
   if (!isRecallRating(rating)) throw new Error("Invalid Recall rating.");
   if (schedule.lastReviewAt !== undefined && reviewedAt <= schedule.lastReviewAt) throw new Error("Stale Recall review.");
   const grade = GRADES[rating];
@@ -70,15 +71,15 @@ export function rateSchedule(schedule: RecallSchedule, rating: RecallRating, rev
   let step = schedule.step;
   let intervalMs: number;
   if (phase === "review") {
-    if (rating === "again") { phase = "relearning"; step = 0; intervalMs = RECALL_POLICY.relearningStepsMs[0]; }
-    else intervalMs = nextIntervalDays(stability) * DAY_MS;
+    if (rating === "again") { phase = "relearning"; step = 0; intervalMs = policy.relearnMinutes * 60000; }
+    else intervalMs = nextIntervalDays(stability, policy) * DAY_MS;
   } else {
-    const steps = phase === "learning" ? RECALL_POLICY.learningStepsMs : RECALL_POLICY.relearningStepsMs;
+    const steps = phase === "learning" ? [policy.firstMinutes * 60000, policy.secondMinutes * 60000] : [policy.relearnMinutes * 60000];
     if (rating === "again") { step = 0; intervalMs = steps[0]; }
     else if (rating === "hard") {
       intervalMs = step === 0 ? (steps.length === 1 ? steps[0] * 1.5 : (steps[0] + steps[1]) / 2) : steps[step!];
     } else if (rating === "good" && step! + 1 < steps.length) { step = step! + 1; intervalMs = steps[step]; }
-    else { phase = "review"; step = undefined; intervalMs = nextIntervalDays(stability) * DAY_MS; }
+    else { phase = "review"; step = undefined; intervalMs = nextIntervalDays(stability, policy) * DAY_MS; }
   }
   const next: RecallSchedule = { ...VEYNREL_RECALL_SCHEDULER, phase, ...(step === undefined ? {} : { step }),
     dueAt: reviewedAt + intervalMs, lastReviewAt: reviewedAt, stability, difficulty,
@@ -88,8 +89,8 @@ export function rateSchedule(schedule: RecallSchedule, rating: RecallRating, rev
   return { rating, schedule: next, intervalMs, ...(retrievabilityBefore === undefined ? {} : { retrievabilityBefore }) };
 }
 
-export function previewRatings(schedule: RecallSchedule, reviewedAt: number): Record<RecallRating, RecallRatingOutcome> {
-  return Object.fromEntries(RECALL_RATINGS.map((rating) => [rating, rateSchedule(schedule, rating, reviewedAt)])) as
+export function previewRatings(schedule: RecallSchedule, reviewedAt: number, policy = DEFAULT_STUDY): Record<RecallRating, RecallRatingOutcome> {
+  return Object.fromEntries(RECALL_RATINGS.map((rating) => [rating, rateSchedule(schedule, rating, reviewedAt, policy)])) as
     Record<RecallRating, RecallRatingOutcome>;
 }
 

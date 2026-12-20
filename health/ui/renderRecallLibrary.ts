@@ -12,7 +12,7 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
   box.ontoggle = () => {
     cancel(); body.empty();
     if (!box.open) return;
-    const cards = port.library!();
+    const cards = port.library!(), saved = port.history?.();
     const search = body.createEl("input", { type: "search", placeholder: l("Вопрос, ответ, путь", "Question, answer, path"),
       attr: { "aria-label": l("Найти карточки", "Find cards") } });
     const actions = body.createDiv({ cls: "veynrel-recall-actions" });
@@ -59,6 +59,14 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
         row.createEl("summary", { text: c.question });
         row.createEl("p", { text: c.answer });
         source(row,c.path);
+        row.createEl("p", { text: l("Забываний · ", "Lapses · ") + c.schedule.lapseCount });
+        if (saved && port.configureStudy) {
+          const paused = saved.memory.suspended.includes(c.id);
+          healthButton(row, paused ? l("Возобновить", "Resume") : l("Приостановить", "Suspend"), () => {
+            const ids = saved.memory.suspended;
+            void port.configureStudy!({ ...saved.memory, suspended: paused ? ids.filter(id => id !== c.id) : [...ids,c.id] }, saved.revision);
+          }, "recall-suspend");
+        }
         const idea = row.createEl("input", { type: "text", placeholder: l("Фрагмент из заметки", "Note excerpt"),
           attr: { "aria-label": l("Проверить охват фрагмента", "Check excerpt coverage"), maxlength: "1200" } });
         healthButton(row, l("Сверить цитаты в заметке", "Check quotes in note"),

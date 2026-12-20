@@ -15,3 +15,7 @@ Destination 2.6.0 pending separate owner acceptance. No version bump, publicatio
 ## R17 · Intelligence after 24ae121
 
 [Checks and limits](research/benchmark-lab/runs/R17/NOTES.md) · [separate freeze receipt](research/benchmark-lab/holdout-receipt.json). Native offline cancel, edit/select, apply, undo, restart and prior coverage passed on Obsidian 1.13.7. Live generation quality, semantic classification, blind evaluation and complete matrix still open. Local GO for R18, NO_GO for leadership. R16 branch pushed at 24ae121. Draft creation via the head-selecting connector returned 403. Do not send the old checkout branch.
+
+## R18 · Memory after 97d2e76
+
+668 focused tests including reference parity and partial-write injection passed. Both TS projects passed. [Native review, inverse and restart](research/benchmark-lab/runs/R18/native.json) · [format, backup and limitations](research/benchmark-lab/runs/R18/NOTES.md). The first 12 test failures reflected outdated v4-only write, target-path and UUID expectations. Backup and exact primary paths are now explicitly asserted. Existing review timings and IDs preserved. No prediction superiority, automatic fitting or mass rescheduling. GO for R19 integration, NO_GO for release until storage and performance limits are assessed.

@@ -23,11 +23,15 @@ describe("Recall dedicated DataAdapter storage", () => {
     expect(await f.store.load()).toEqual({ status: "missing", writable: true }); expect(f.adapter.write).not.toHaveBeenCalled();
     expect(f.adapter.mkdir).not.toHaveBeenCalled();
     await f.store.reconcile(request([candidate()]));
+    const original = f.files.get(f.path);
     await f.store.reviewCard(candidate().id, "good", 200);
-    expect([...f.files.keys()]).toEqual([f.path]);
-    expect(f.adapter.write.mock.calls.map(([path]) => path)).toEqual([f.path, f.path]);
+    const backup = f.adapter.write.mock.calls[1][0];
+    expect(backup).toMatch(/recall\/cards\.pre-v5-/u);
+    expect(f.files.get(backup)).toBe(original);
+    expect([...f.files.keys()]).toEqual([f.path, backup]);
+    expect(f.adapter.write.mock.calls.map(([path]) => path)).toEqual([f.path, backup, f.path]);
     const restarted = new RecallStore(f.storage); await restarted.load(); expect(restarted.listCards()).toEqual(f.store.listCards());
-    expect(f.adapter.read.mock.calls.map(([path]) => path)).toEqual([f.path]);
+    expect(f.adapter.read.mock.calls.map(([path]) => path)).toEqual([f.path, backup, f.path, f.path, f.path]);
   });
 
   it("tolerates an already-created directory, but refuses files in the parent chain", async () => {
@@ -55,4 +59,23 @@ describe("Recall dedicated DataAdapter storage", () => {
   it.each(["../plugin", "plugin/elsewhere", "plugin.", ""])("rejects plugin ID %j", (id) => {
     expect(() => recallStorageRoot("Private/Config", id)).toThrow();
   });
+});
+
+it("keeps the previous complete snapshot and refuses silent partial writes or external edits", async () => {
+  const f = fixture();
+  await f.store.load(); await f.store.reconcile(request([candidate()]));
+  await f.store.reviewCard(candidate().id,"good",200);
+  const bytes = f.files.get(f.path);
+  f.adapter.write.mockImplementation(async (path, raw) => { f.files.set(path,path === f.path ? "{" : raw); });
+  await expect(f.store.reviewCard(candidate().id,"easy",201)).rejects.toThrow("could not be saved");
+  expect(f.files.get(f.path.replace("cards.json","cards.previous.json"))).toBe(bytes);
+  const reopened = new RecallStore(f.storage);
+  expect((await reopened.load()).status).toBe("invalid");
+  f.files.set(f.path,bytes!);
+  const restored = new RecallStore(f.storage);
+  await restored.load();
+  expect(restored.memory().events).toHaveLength(1);
+  f.files.set(f.path,bytes! + " ");
+  await expect(restored.reviewCard(candidate().id,"easy",202)).rejects.toThrow("could not be saved");
+  expect(f.files.get(f.path)).toBe(bytes! + " ");
 });

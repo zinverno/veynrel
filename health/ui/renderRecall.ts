@@ -1,5 +1,5 @@
 import type { RecallScope } from "../../recall/domain/topics";
-import { t } from "../../i18n";
+import { localLabel as l, t } from "../../i18n";
 import type { RecallRating } from "../../recall/scheduler/types";
 import { healthButton } from "./renderHealthHome";
 import type { RecallViewModel } from "./recallViewModel";
@@ -97,7 +97,7 @@ export function renderRecall(parent: HTMLElement, model: RecallViewModel, action
     return () => review.removeEventListener("keydown", keydown);
   }
   if (model.mode === "complete") {
-    section.createEl("h2", { text: t("@recall.caught-up") });
+    section.createEl("h2", { text: model.completion });
     section.createEl("p", { text: model.session!.count });
     if (model.nextDue) section.createEl("p", { text: t("@recall.next-at", { date: model.nextDue }) });
     healthButton(section, t("@recall.back"), actions.back, "recall-back").addClass("veynrel-quiet");
@@ -107,6 +107,13 @@ export function renderRecall(parent: HTMLElement, model: RecallViewModel, action
   const controls = overview.createDiv({ cls: "veynrel-recall-actions" });
   if (model.start) healthButton(controls, t("@recall.start"), actions.start, "recall-start", model.busy, true);
   healthButton(controls, t(model.mode === "first-run" ? "@recall.find" : "@recall.refresh"), actions.refresh, "recall-refresh", model.busy, model.mode === "first-run").addClass("veynrel-quiet");
+  if (model.policy) {
+    const { newLimit, reviewLimit, sessionLimit } = model.policy;
+    const cap = (n: number) => n === 10000 ? "∞" : String(n);
+    overview.createEl("p", { cls: "veynrel-health-muted", text:
+      l("Лимиты за день UTC · новые ", "Daily limits UTC · new ") + cap(newLimit) +
+      l(" · повторы ", " · reviews ") + cap(reviewLimit) + l(" · за сессию ", " · per session ") + cap(sessionLimit) });
+  }
   if (model.mode === "first-run") overview.createEl("p", { text: t("@recall.first-run"), cls: "veynrel-health-muted" });
   if (model.mode !== "first-run" && model.stats.length) {
     const stats = overview.createEl("dl", { cls: "veynrel-recall-stats" });
