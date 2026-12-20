@@ -8,7 +8,7 @@ The owner set the following sequence for 2.6.0 on 2026-12-13. It takes precedenc
 |---|---|
 | R25.7 | Final research stage. Diagnose the Recall evidence contract and the reliability of the benchmark. |
 | R25.8 | Optional final round of competitive optimization. It requires a specific, evidence-backed hypothesis and a separate decision to proceed. Skip this stage if no such hypothesis exists. |
-| R26 | Owner acceptance of the UX and UI. Record the owner's decisions. |
+| R26 | Isolated UX build prepared for owner review on 2026-12-20. R21-07 FAIL 16/24 (89/90). Record owner decisions separately. Scores and release authorization remain pending. See the [progress log](../../R25_PROGRESS.md). |
 | R27 | Final release preparation and verification of mandatory safety and security requirements. |
 
 R25.9 and any further research stages for 2.6.0 are prohibited. After R25.8, or after R25.7 if R25.8 is skipped, refer every remaining limitation to the owner for a separate decision. Preserve the actual PASS, FAIL, BLOCKED and NOT_RUN results. An accepted limitation does not turn a failed or missing check into a pass.

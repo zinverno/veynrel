@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Overview** shows available cards, topics and a temporary session limit. Start a session or return to its paused question. Review a note from its editor menu or the optional floating panel.
+- **Recall** puts the source, progress, reveal control and due intervals together. Quick sessions restore the previous question on a confirmed grade undo. Choose a vocabulary direction, open a forecast or preview changes to due dates.
+- **Search and review** keep the initial search tab available, show both sources of a possible duplicate and distinguish a rate refusal from a missing payment receipt.
+- **Notes and Inbox** link directly to a broken link or an already prepared move. Review the target and affected links before confirming. A verified single move can show its inverse next to the result.
+
 - **Tools** shows all 16 entries on a labeled wheel or in a searchable list. Hover or focus to preview a tool, select it, then use **Open tool** to review its scope before continuing.
 - **Floating Actions** opens around a fixed button, uses two arcs in corners and switches to a scrollable list in tight spaces. Each action identifies what it will use. Changing the editor or selection closes the menu so the next action cannot silently target a different note or range.
 
