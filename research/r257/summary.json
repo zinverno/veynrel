@@ -1,0 +1,1838 @@
+{
+  "individual": 2066,
+  "cohorts": {
+    "current-dense": {
+      "n": 120,
+      "errors": {
+        "unsupported-correct": 1,
+        "invalid": 1
+      },
+      "barriers": {
+        "guard": 1
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 12,
+            "fp": 0,
+            "n": 12
+          },
+          "vote": {
+            "tp": 12,
+            "fp": 0,
+            "n": 12
+          },
+          "claim": {
+            "tp": 12,
+            "fp": 0,
+            "n": 12
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 12,
+            "fp": 0,
+            "n": 12
+          },
+          "vote": {
+            "tp": 11,
+            "fp": 0,
+            "n": 12
+          },
+          "claim": {
+            "tp": 12,
+            "fp": 0,
+            "n": 12
+          }
+        }
+      },
+      "retrieval": {
+        "direct": {
+          "unknown": 0,
+          "queue": 120,
+          "duplicate": {
+            "tp": 12,
+            "fp": 0,
+            "n": 12,
+            "hits": 12,
+            "pass": true
+          },
+          "conflict": {
+            "tp": 11,
+            "fp": 0,
+            "n": 12,
+            "hits": 12,
+            "pass": true
+          }
+        },
+        "priority": {
+          "unknown": 0,
+          "queue": 71,
+          "duplicate": {
+            "tp": 12,
+            "fp": 0,
+            "n": 12,
+            "hits": 12,
+            "pass": true
+          },
+          "conflict": {
+            "tp": 11,
+            "fp": 0,
+            "n": 12,
+            "hits": 12,
+            "pass": true
+          }
+        },
+        "all": {
+          "unknown": 0,
+          "queue": 71,
+          "duplicate": {
+            "tp": 12,
+            "fp": 0,
+            "n": 12,
+            "hits": 12,
+            "pass": true
+          },
+          "conflict": {
+            "tp": 11,
+            "fp": 0,
+            "n": 12,
+            "hits": 12,
+            "pass": true
+          }
+        }
+      }
+    },
+    "current-stability": {
+      "n": 120,
+      "errors": {
+        "unsupported-correct": 5,
+        "invalid": 6,
+        "wrong-claim": 4,
+        "false-positive": 3,
+        "missed-claim": 1
+      },
+      "barriers": {
+        "schema": 3,
+        "coordination": 3
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 29,
+            "fp": 2,
+            "n": 30
+          },
+          "vote": {
+            "tp": 29,
+            "fp": 2,
+            "n": 30
+          },
+          "claim": {
+            "tp": 30,
+            "fp": 2,
+            "n": 30
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 25,
+            "fp": 1,
+            "n": 30
+          },
+          "vote": {
+            "tp": 25,
+            "fp": 1,
+            "n": 30
+          },
+          "claim": {
+            "tp": 29,
+            "fp": 2,
+            "n": 30
+          }
+        }
+      },
+      "retrieval": {
+        "direct": {
+          "unknown": 0,
+          "queue": 120,
+          "duplicate": {
+            "tp": 29,
+            "fp": 2,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          },
+          "conflict": {
+            "tp": 25,
+            "fp": 1,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          }
+        },
+        "priority": {
+          "unknown": 788,
+          "queue": 877,
+          "duplicate": {
+            "tp": 29,
+            "fp": 2,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          },
+          "conflict": {
+            "tp": 25,
+            "fp": 1,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          }
+        },
+        "all": {
+          "unknown": 1249,
+          "queue": 1339,
+          "duplicate": {
+            "tp": 29,
+            "fp": 2,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          },
+          "conflict": {
+            "tp": 25,
+            "fp": 1,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          }
+        }
+      }
+    },
+    "glm-dense": {
+      "n": 120,
+      "errors": {
+        "invalid": 27,
+        "unsupported-correct": 9,
+        "no-claim": 2
+      },
+      "barriers": {
+        "quote": 1,
+        "schema": 10,
+        "target": 7,
+        "guard": 1,
+        "coordination": 2,
+        "length": 1,
+        "serialization": 5
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 6,
+            "fp": 0,
+            "n": 12
+          },
+          "vote": {
+            "tp": 6,
+            "fp": 0,
+            "n": 12
+          },
+          "claim": {
+            "tp": 12,
+            "fp": 0,
+            "n": 12
+          },
+          "ceiling-names": {
+            "correct": 11,
+            "wrong": 0
+          },
+          "ceiling-quotes": {
+            "correct": 6,
+            "wrong": 0
+          },
+          "ceiling-names-quotes": {
+            "correct": 11,
+            "wrong": 0
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 7,
+            "fp": 0,
+            "n": 12
+          },
+          "vote": {
+            "tp": 7,
+            "fp": 0,
+            "n": 12
+          },
+          "claim": {
+            "tp": 10,
+            "fp": 0,
+            "n": 12
+          },
+          "ceiling-names": {
+            "correct": 9,
+            "wrong": 0
+          },
+          "ceiling-quotes": {
+            "correct": 7,
+            "wrong": 0
+          },
+          "ceiling-names-quotes": {
+            "correct": 9,
+            "wrong": 0
+          }
+        }
+      },
+      "retrieval": {
+        "direct": {
+          "unknown": 0,
+          "queue": 120,
+          "duplicate": {
+            "tp": 6,
+            "fp": 0,
+            "n": 12,
+            "hits": 12,
+            "pass": false
+          },
+          "conflict": {
+            "tp": 7,
+            "fp": 0,
+            "n": 12,
+            "hits": 12,
+            "pass": false
+          }
+        },
+        "priority": {
+          "unknown": 0,
+          "queue": 71,
+          "duplicate": {
+            "tp": 6,
+            "fp": 0,
+            "n": 12,
+            "hits": 12,
+            "pass": false
+          },
+          "conflict": {
+            "tp": 7,
+            "fp": 0,
+            "n": 12,
+            "hits": 12,
+            "pass": false
+          }
+        },
+        "all": {
+          "unknown": 0,
+          "queue": 71,
+          "duplicate": {
+            "tp": 6,
+            "fp": 0,
+            "n": 12,
+            "hits": 12,
+            "pass": false
+          },
+          "conflict": {
+            "tp": 7,
+            "fp": 0,
+            "n": 12,
+            "hits": 12,
+            "pass": false
+          }
+        }
+      }
+    },
+    "glm-dev": {
+      "n": 120,
+      "errors": {
+        "unsupported-correct": 11,
+        "invalid": 19,
+        "no-claim": 2
+      },
+      "barriers": {
+        "guard": 2,
+        "target": 8,
+        "schema": 5,
+        "serialization": 1,
+        "coordination": 1,
+        "quote": 1,
+        "transport": 1
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 22,
+            "fp": 0,
+            "n": 30
+          },
+          "vote": {
+            "tp": 22,
+            "fp": 0,
+            "n": 30
+          },
+          "claim": {
+            "tp": 28,
+            "fp": 0,
+            "n": 30
+          },
+          "ceiling-names": {
+            "correct": 27,
+            "wrong": 0
+          },
+          "ceiling-quotes": {
+            "correct": 22,
+            "wrong": 0
+          },
+          "ceiling-names-quotes": {
+            "correct": 27,
+            "wrong": 0
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 25,
+            "fp": 0,
+            "n": 30
+          },
+          "vote": {
+            "tp": 25,
+            "fp": 0,
+            "n": 30
+          },
+          "claim": {
+            "tp": 30,
+            "fp": 0,
+            "n": 30
+          },
+          "ceiling-names": {
+            "correct": 28,
+            "wrong": 0
+          },
+          "ceiling-quotes": {
+            "correct": 26,
+            "wrong": 0
+          },
+          "ceiling-names-quotes": {
+            "correct": 29,
+            "wrong": 0
+          }
+        }
+      },
+      "retrieval": {
+        "direct": {
+          "unknown": 0,
+          "queue": 120,
+          "duplicate": {
+            "tp": 22,
+            "fp": 0,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          },
+          "conflict": {
+            "tp": 25,
+            "fp": 0,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          }
+        },
+        "priority": {
+          "unknown": 713,
+          "queue": 803,
+          "duplicate": {
+            "tp": 22,
+            "fp": 0,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          },
+          "conflict": {
+            "tp": 25,
+            "fp": 0,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          }
+        },
+        "all": {
+          "unknown": 1157,
+          "queue": 1247,
+          "duplicate": {
+            "tp": 22,
+            "fp": 0,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          },
+          "conflict": {
+            "tp": 25,
+            "fp": 0,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          }
+        }
+      }
+    },
+    "glm-stability": {
+      "n": 120,
+      "errors": {
+        "invalid": 27,
+        "no-claim": 7,
+        "unsupported-correct": 9
+      },
+      "barriers": {
+        "schema": 6,
+        "serialization": 9,
+        "target": 5,
+        "quote": 4,
+        "transport": 1,
+        "length": 1,
+        "direction": 1
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 24,
+            "fp": 0,
+            "n": 30
+          },
+          "vote": {
+            "tp": 24,
+            "fp": 0,
+            "n": 30
+          },
+          "claim": {
+            "tp": 26,
+            "fp": 0,
+            "n": 30
+          },
+          "ceiling-names": {
+            "correct": 25,
+            "wrong": 0
+          },
+          "ceiling-quotes": {
+            "correct": 24,
+            "wrong": 0
+          },
+          "ceiling-names-quotes": {
+            "correct": 26,
+            "wrong": 0
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 20,
+            "fp": 0,
+            "n": 30
+          },
+          "vote": {
+            "tp": 20,
+            "fp": 0,
+            "n": 30
+          },
+          "claim": {
+            "tp": 27,
+            "fp": 0,
+            "n": 30
+          },
+          "ceiling-names": {
+            "correct": 24,
+            "wrong": 0
+          },
+          "ceiling-quotes": {
+            "correct": 22,
+            "wrong": 0
+          },
+          "ceiling-names-quotes": {
+            "correct": 26,
+            "wrong": 0
+          }
+        }
+      },
+      "retrieval": {
+        "direct": {
+          "unknown": 0,
+          "queue": 120,
+          "duplicate": {
+            "tp": 24,
+            "fp": 0,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          },
+          "conflict": {
+            "tp": 20,
+            "fp": 0,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          }
+        },
+        "priority": {
+          "unknown": 788,
+          "queue": 877,
+          "duplicate": {
+            "tp": 24,
+            "fp": 0,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          },
+          "conflict": {
+            "tp": 20,
+            "fp": 0,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          }
+        },
+        "all": {
+          "unknown": 1249,
+          "queue": 1339,
+          "duplicate": {
+            "tp": 24,
+            "fp": 0,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          },
+          "conflict": {
+            "tp": 20,
+            "fp": 0,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          }
+        }
+      }
+    },
+    "kimi-dev": {
+      "n": 24,
+      "errors": {
+        "unsupported-correct": 5,
+        "invalid": 10,
+        "wrong-claim": 3,
+        "false-positive": 1
+      },
+      "barriers": {
+        "guard": 2,
+        "coordination": 3,
+        "quote": 3,
+        "schema": 2
+      },
+      "classes": {
+        "duplicate": {
+          "vote": {
+            "tp": 4,
+            "fp": 1,
+            "n": 6
+          },
+          "claim": {
+            "tp": 6,
+            "fp": 3,
+            "n": 6
+          },
+          "ceiling-names": {
+            "correct": 4,
+            "wrong": 1
+          },
+          "ceiling-quotes": {
+            "correct": 5,
+            "wrong": 1
+          },
+          "ceiling-names-quotes": {
+            "correct": 5,
+            "wrong": 1
+          }
+        },
+        "conflict": {
+          "vote": {
+            "tp": 2,
+            "fp": 0,
+            "n": 6
+          },
+          "claim": {
+            "tp": 5,
+            "fp": 0,
+            "n": 6
+          },
+          "ceiling-names": {
+            "correct": 2,
+            "wrong": 0
+          },
+          "ceiling-quotes": {
+            "correct": 2,
+            "wrong": 0
+          },
+          "ceiling-names-quotes": {
+            "correct": 2,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "r25-pilot": {
+      "n": 2,
+      "errors": {},
+      "barriers": {},
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 1,
+            "fp": 0,
+            "n": 1
+          },
+          "vote": {
+            "tp": 1,
+            "fp": 0,
+            "n": 1
+          },
+          "claim": {
+            "tp": 1,
+            "fp": 0,
+            "n": 1
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 1,
+            "fp": 0,
+            "n": 1
+          },
+          "vote": {
+            "tp": 1,
+            "fp": 0,
+            "n": 1
+          },
+          "claim": {
+            "tp": 1,
+            "fp": 0,
+            "n": 1
+          }
+        }
+      }
+    },
+    "r252-dev-base": {
+      "n": 20,
+      "errors": {
+        "unsupported-correct": 1,
+        "invalid": 2,
+        "wrong-claim": 2,
+        "false-positive": 1
+      },
+      "barriers": {
+        "guard": 1,
+        "coordination": 1
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 6,
+            "fp": 0,
+            "n": 6
+          },
+          "vote": {
+            "tp": 6,
+            "fp": 0,
+            "n": 6
+          },
+          "claim": {
+            "tp": 6,
+            "fp": 1,
+            "n": 6
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 6,
+            "fp": 1,
+            "n": 6
+          },
+          "vote": {
+            "tp": 5,
+            "fp": 1,
+            "n": 6
+          },
+          "claim": {
+            "tp": 6,
+            "fp": 1,
+            "n": 6
+          }
+        }
+      }
+    },
+    "r252-dev-new": {
+      "n": 20,
+      "errors": {
+        "unsupported-correct": 1,
+        "invalid": 2,
+        "wrong-claim": 2,
+        "false-positive": 1
+      },
+      "barriers": {
+        "guard": 2
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 6,
+            "fp": 1,
+            "n": 6
+          },
+          "vote": {
+            "tp": 6,
+            "fp": 0,
+            "n": 6
+          },
+          "claim": {
+            "tp": 6,
+            "fp": 1,
+            "n": 6
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 5,
+            "fp": 1,
+            "n": 6
+          },
+          "vote": {
+            "tp": 4,
+            "fp": 1,
+            "n": 6
+          },
+          "claim": {
+            "tp": 5,
+            "fp": 1,
+            "n": 6
+          }
+        }
+      }
+    },
+    "r253-dev": {
+      "n": 120,
+      "errors": {
+        "wrong-claim": 5,
+        "false-positive": 5,
+        "unsupported-correct": 2,
+        "invalid": 2
+      },
+      "barriers": {
+        "coordination": 2
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 30,
+            "fp": 2,
+            "n": 30
+          },
+          "vote": {
+            "tp": 30,
+            "fp": 2,
+            "n": 30
+          },
+          "claim": {
+            "tp": 30,
+            "fp": 2,
+            "n": 30
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 27,
+            "fp": 3,
+            "n": 30
+          },
+          "vote": {
+            "tp": 27,
+            "fp": 3,
+            "n": 30
+          },
+          "claim": {
+            "tp": 29,
+            "fp": 3,
+            "n": 30
+          }
+        }
+      }
+    },
+    "r253-slot": {
+      "n": 120,
+      "errors": {
+        "invalid": 19,
+        "unsupported-correct": 8,
+        "wrong-claim": 4,
+        "uncertain": 3,
+        "false-positive": 1,
+        "no-claim": 1
+      },
+      "barriers": {
+        "schema": 4,
+        "coordination": 13,
+        "transport": 2
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 26,
+            "fp": 0,
+            "n": 30
+          },
+          "vote": {
+            "tp": 26,
+            "fp": 0,
+            "n": 30
+          },
+          "claim": {
+            "tp": 30,
+            "fp": 2,
+            "n": 30
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 22,
+            "fp": 1,
+            "n": 30
+          },
+          "vote": {
+            "tp": 22,
+            "fp": 1,
+            "n": 30
+          },
+          "claim": {
+            "tp": 26,
+            "fp": 2,
+            "n": 30
+          }
+        }
+      }
+    },
+    "r254-dev": {
+      "n": 120,
+      "errors": {
+        "unsupported-correct": 54,
+        "invalid": 62,
+        "wrong-claim": 3,
+        "false-positive": 1
+      },
+      "barriers": {
+        "schema": 59,
+        "quote": 1,
+        "coordination": 2
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 2,
+            "fp": 1,
+            "n": 30
+          },
+          "vote": {
+            "tp": 2,
+            "fp": 1,
+            "n": 30
+          },
+          "claim": {
+            "tp": 30,
+            "fp": 3,
+            "n": 30
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 2,
+            "fp": 0,
+            "n": 30
+          },
+          "vote": {
+            "tp": 2,
+            "fp": 0,
+            "n": 30
+          },
+          "claim": {
+            "tp": 28,
+            "fp": 0,
+            "n": 30
+          }
+        }
+      }
+    },
+    "r254-glm": {
+      "n": 24,
+      "errors": {
+        "invalid": 13,
+        "unsupported-correct": 9
+      },
+      "barriers": {
+        "schema": 9,
+        "guard": 1,
+        "quote": 3
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 3,
+            "fp": 0,
+            "n": 6
+          },
+          "vote": {
+            "tp": 2,
+            "fp": 0,
+            "n": 6
+          },
+          "claim": {
+            "tp": 6,
+            "fp": 0,
+            "n": 6
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 1,
+            "fp": 0,
+            "n": 6
+          },
+          "vote": {
+            "tp": 1,
+            "fp": 0,
+            "n": 6
+          },
+          "claim": {
+            "tp": 6,
+            "fp": 0,
+            "n": 6
+          }
+        }
+      }
+    },
+    "r254-schema": {
+      "n": 120,
+      "errors": {
+        "wrong-claim": 9,
+        "false-positive": 4,
+        "invalid": 10,
+        "unsupported-correct": 3
+      },
+      "barriers": {
+        "guard": 6,
+        "target": 1,
+        "schema": 1,
+        "coordination": 2
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 29,
+            "fp": 1,
+            "n": 30
+          },
+          "vote": {
+            "tp": 29,
+            "fp": 1,
+            "n": 30
+          },
+          "claim": {
+            "tp": 30,
+            "fp": 4,
+            "n": 30
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 26,
+            "fp": 3,
+            "n": 30
+          },
+          "vote": {
+            "tp": 26,
+            "fp": 3,
+            "n": 30
+          },
+          "claim": {
+            "tp": 28,
+            "fp": 5,
+            "n": 30
+          }
+        }
+      }
+    },
+    "r255-conflict": {
+      "n": 120,
+      "errors": {
+        "invalid": 8,
+        "missed-claim": 1,
+        "unsupported-correct": 2
+      },
+      "barriers": {
+        "guard": 3,
+        "schema": 5
+      },
+      "classes": {
+        "conflict": {
+          "original": {
+            "tp": 27,
+            "fp": 0,
+            "n": 30
+          },
+          "vote": {
+            "tp": 27,
+            "fp": 0,
+            "n": 30
+          },
+          "claim": {
+            "tp": 29,
+            "fp": 0,
+            "n": 30
+          }
+        }
+      }
+    },
+    "r255-current": {
+      "n": 120,
+      "errors": {
+        "unsupported-correct": 4,
+        "invalid": 7,
+        "wrong-claim": 6,
+        "false-positive": 3
+      },
+      "barriers": {
+        "guard": 5,
+        "schema": 2
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 28,
+            "fp": 4,
+            "n": 30
+          },
+          "vote": {
+            "tp": 27,
+            "fp": 3,
+            "n": 30
+          },
+          "claim": {
+            "tp": 30,
+            "fp": 6,
+            "n": 30
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 28,
+            "fp": 0,
+            "n": 30
+          },
+          "vote": {
+            "tp": 28,
+            "fp": 0,
+            "n": 30
+          },
+          "claim": {
+            "tp": 29,
+            "fp": 0,
+            "n": 30
+          }
+        }
+      },
+      "retrieval": {
+        "direct": {
+          "unknown": 0,
+          "queue": 120,
+          "duplicate": {
+            "tp": 27,
+            "fp": 3,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          },
+          "conflict": {
+            "tp": 28,
+            "fp": 0,
+            "n": 30,
+            "hits": 30,
+            "pass": true
+          }
+        },
+        "priority": {
+          "unknown": 713,
+          "queue": 803,
+          "duplicate": {
+            "tp": 27,
+            "fp": 3,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          },
+          "conflict": {
+            "tp": 28,
+            "fp": 0,
+            "n": 30,
+            "hits": 30,
+            "pass": true
+          }
+        },
+        "all": {
+          "unknown": 1157,
+          "queue": 1247,
+          "duplicate": {
+            "tp": 27,
+            "fp": 3,
+            "n": 30,
+            "hits": 30,
+            "pass": false
+          },
+          "conflict": {
+            "tp": 28,
+            "fp": 0,
+            "n": 30,
+            "hits": 30,
+            "pass": true
+          }
+        }
+      }
+    },
+    "r255-dupe": {
+      "n": 120,
+      "errors": {
+        "unsupported-correct": 5,
+        "invalid": 10,
+        "wrong-claim": 2
+      },
+      "barriers": {
+        "target": 3,
+        "guard": 4,
+        "schema": 2,
+        "direction": 1
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 25,
+            "fp": 0,
+            "n": 30
+          },
+          "vote": {
+            "tp": 25,
+            "fp": 0,
+            "n": 30
+          },
+          "claim": {
+            "tp": 30,
+            "fp": 2,
+            "n": 30
+          }
+        }
+      }
+    },
+    "r255-joint": {
+      "n": 120,
+      "errors": {
+        "unsupported-correct": 4,
+        "invalid": 7,
+        "wrong-claim": 5,
+        "missed-claim": 1,
+        "false-positive": 3
+      },
+      "barriers": {
+        "guard": 4,
+        "schema": 2,
+        "coordination": 1
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 27,
+            "fp": 2,
+            "n": 30
+          },
+          "vote": {
+            "tp": 27,
+            "fp": 2,
+            "n": 30
+          },
+          "claim": {
+            "tp": 30,
+            "fp": 4,
+            "n": 30
+          },
+          "ceiling-names": {
+            "correct": 27,
+            "wrong": 2
+          },
+          "ceiling-quotes": {
+            "correct": 27,
+            "wrong": 2
+          },
+          "ceiling-names-quotes": {
+            "correct": 27,
+            "wrong": 2
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 26,
+            "fp": 1,
+            "n": 30
+          },
+          "vote": {
+            "tp": 26,
+            "fp": 1,
+            "n": 30
+          },
+          "claim": {
+            "tp": 27,
+            "fp": 1,
+            "n": 30
+          },
+          "ceiling-names": {
+            "correct": 26,
+            "wrong": 1
+          },
+          "ceiling-quotes": {
+            "correct": 26,
+            "wrong": 1
+          },
+          "ceiling-names-quotes": {
+            "correct": 26,
+            "wrong": 1
+          }
+        }
+      }
+    },
+    "r25b-audit": {
+      "n": 120,
+      "errors": {
+        "wrong-claim": 11,
+        "invalid": 16,
+        "false-positive": 5,
+        "missed-claim": 1
+      },
+      "barriers": {
+        "historical-refusal": 8,
+        "schema": 1,
+        "quote": 7
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 30,
+            "fp": 3,
+            "n": 30
+          },
+          "vote": {
+            "tp": 30,
+            "fp": 3,
+            "n": 30
+          },
+          "claim": {
+            "tp": 30,
+            "fp": 7,
+            "n": 30
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 28,
+            "fp": 2,
+            "n": 30
+          },
+          "vote": {
+            "tp": 28,
+            "fp": 2,
+            "n": 30
+          },
+          "claim": {
+            "tp": 28,
+            "fp": 4,
+            "n": 30
+          }
+        }
+      }
+    },
+    "r25b-audit-sample": {
+      "n": 12,
+      "errors": {
+        "wrong-claim": 3,
+        "invalid": 3
+      },
+      "barriers": {
+        "historical-refusal": 3
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 1,
+            "fp": 0,
+            "n": 1
+          },
+          "vote": {
+            "tp": 1,
+            "fp": 0,
+            "n": 1
+          },
+          "claim": {
+            "tp": 1,
+            "fp": 0,
+            "n": 1
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 2,
+            "fp": 0,
+            "n": 2
+          },
+          "vote": {
+            "tp": 2,
+            "fp": 0,
+            "n": 2
+          },
+          "claim": {
+            "tp": 2,
+            "fp": 3,
+            "n": 2
+          }
+        }
+      }
+    },
+    "r25b-challenge": {
+      "n": 12,
+      "errors": {
+        "wrong-claim": 3,
+        "invalid": 3
+      },
+      "barriers": {
+        "historical-refusal": 3
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 4,
+            "fp": 0,
+            "n": 4
+          },
+          "vote": {
+            "tp": 4,
+            "fp": 0,
+            "n": 4
+          },
+          "claim": {
+            "tp": 4,
+            "fp": 2,
+            "n": 4
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 4,
+            "fp": 0,
+            "n": 4
+          },
+          "vote": {
+            "tp": 4,
+            "fp": 0,
+            "n": 4
+          },
+          "claim": {
+            "tp": 4,
+            "fp": 1,
+            "n": 4
+          }
+        }
+      }
+    },
+    "r25b-select": {
+      "n": 16,
+      "errors": {
+        "invalid": 2,
+        "wrong-claim": 1
+      },
+      "barriers": {
+        "historical-refusal": 2
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 4,
+            "fp": 0,
+            "n": 4
+          },
+          "vote": {
+            "tp": 4,
+            "fp": 0,
+            "n": 4
+          },
+          "claim": {
+            "tp": 4,
+            "fp": 1,
+            "n": 4
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 4,
+            "fp": 0,
+            "n": 4
+          },
+          "vote": {
+            "tp": 4,
+            "fp": 0,
+            "n": 4
+          },
+          "claim": {
+            "tp": 4,
+            "fp": 0,
+            "n": 4
+          }
+        }
+      }
+    },
+    "r25c-audit": {
+      "n": 120,
+      "errors": {
+        "wrong-claim": 4,
+        "false-positive": 2,
+        "unsupported-correct": 5,
+        "invalid": 9
+      },
+      "barriers": {
+        "guard": 2,
+        "quote": 1,
+        "coordination": 2,
+        "schema": 4
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 28,
+            "fp": 2,
+            "n": 30
+          },
+          "vote": {
+            "tp": 28,
+            "fp": 2,
+            "n": 30
+          },
+          "claim": {
+            "tp": 30,
+            "fp": 4,
+            "n": 30
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 26,
+            "fp": 0,
+            "n": 30
+          },
+          "vote": {
+            "tp": 26,
+            "fp": 0,
+            "n": 30
+          },
+          "claim": {
+            "tp": 29,
+            "fp": 0,
+            "n": 30
+          }
+        }
+      }
+    },
+    "r25c-dev-new": {
+      "n": 40,
+      "errors": {
+        "unsupported-correct": 3,
+        "invalid": 9,
+        "wrong-claim": 8,
+        "false-positive": 2
+      },
+      "barriers": {
+        "historical-refusal": 9
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 9,
+            "fp": 1,
+            "n": 10
+          },
+          "vote": {
+            "tp": 9,
+            "fp": 1,
+            "n": 10
+          },
+          "claim": {
+            "tp": 10,
+            "fp": 5,
+            "n": 10
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 8,
+            "fp": 1,
+            "n": 10
+          },
+          "vote": {
+            "tp": 8,
+            "fp": 1,
+            "n": 10
+          },
+          "claim": {
+            "tp": 10,
+            "fp": 3,
+            "n": 10
+          }
+        }
+      }
+    },
+    "r25c-dev-prior": {
+      "n": 12,
+      "errors": {
+        "wrong-claim": 6,
+        "false-positive": 5,
+        "invalid": 1
+      },
+      "barriers": {
+        "historical-refusal": 1
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 2,
+            "fp": 3,
+            "n": 2
+          },
+          "vote": {
+            "tp": 2,
+            "fp": 3,
+            "n": 2
+          },
+          "claim": {
+            "tp": 2,
+            "fp": 4,
+            "n": 2
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 2,
+            "fp": 2,
+            "n": 2
+          },
+          "vote": {
+            "tp": 2,
+            "fp": 2,
+            "n": 2
+          },
+          "claim": {
+            "tp": 2,
+            "fp": 2,
+            "n": 2
+          }
+        }
+      }
+    },
+    "r25c-final-dev": {
+      "n": 28,
+      "errors": {
+        "wrong-claim": 2,
+        "invalid": 2,
+        "missed-claim": 1
+      },
+      "barriers": {
+        "guard": 2
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 8,
+            "fp": 1,
+            "n": 8
+          },
+          "vote": {
+            "tp": 8,
+            "fp": 0,
+            "n": 8
+          },
+          "claim": {
+            "tp": 8,
+            "fp": 1,
+            "n": 8
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 7,
+            "fp": 1,
+            "n": 8
+          },
+          "vote": {
+            "tp": 7,
+            "fp": 0,
+            "n": 8
+          },
+          "claim": {
+            "tp": 7,
+            "fp": 1,
+            "n": 8
+          }
+        }
+      }
+    },
+    "r25c-property": {
+      "n": 28,
+      "errors": {
+        "wrong-claim": 3,
+        "invalid": 5,
+        "no-claim": 1,
+        "unsupported-correct": 1
+      },
+      "barriers": {
+        "guard": 3,
+        "transport": 1,
+        "coordination": 1
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 3,
+            "fp": 0,
+            "n": 8
+          },
+          "vote": {
+            "tp": 7,
+            "fp": 0,
+            "n": 8
+          },
+          "claim": {
+            "tp": 7,
+            "fp": 2,
+            "n": 8
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 8,
+            "fp": 1,
+            "n": 8
+          },
+          "vote": {
+            "tp": 7,
+            "fp": 0,
+            "n": 8
+          },
+          "claim": {
+            "tp": 8,
+            "fp": 1,
+            "n": 8
+          }
+        }
+      }
+    },
+    "r25c-qualification": {
+      "n": 28,
+      "errors": {
+        "unsupported-correct": 7,
+        "invalid": 10,
+        "wrong-claim": 3,
+        "false-positive": 1
+      },
+      "barriers": {
+        "historical-refusal": 10
+      },
+      "classes": {
+        "duplicate": {
+          "original": {
+            "tp": 7,
+            "fp": 0,
+            "n": 8
+          },
+          "vote": {
+            "tp": 7,
+            "fp": 0,
+            "n": 8
+          },
+          "claim": {
+            "tp": 7,
+            "fp": 1,
+            "n": 8
+          }
+        },
+        "conflict": {
+          "original": {
+            "tp": 0,
+            "fp": 1,
+            "n": 8
+          },
+          "vote": {
+            "tp": 0,
+            "fp": 1,
+            "n": 8
+          },
+          "claim": {
+            "tp": 7,
+            "fp": 2,
+            "n": 8
+          }
+        }
+      }
+    },
+    "r255-split": {
+      "n": 120,
+      "lost": [
+        "00e66b1e497e1826",
+        "e21f7a95b8405cca"
+      ],
+      "classes": {
+        "duplicate": {
+          "vote": {
+            "tp": 23,
+            "fp": 0,
+            "n": 30
+          }
+        },
+        "conflict": {
+          "vote": {
+            "tp": 27,
+            "fp": 0,
+            "n": 30
+          }
+        }
+      }
+    },
+    "r255-confirm": {
+      "n": 120,
+      "lost": [
+        "f4048c0c24631376",
+        "242e321f939da75b",
+        "a80ed783cad6cd0c",
+        "300fd912cebbf44d",
+        "a23299227c9009b2"
+      ],
+      "classes": {
+        "duplicate": {
+          "vote": {
+            "tp": 23,
+            "fp": 0,
+            "n": 30
+          }
+        },
+        "conflict": {
+          "vote": {
+            "tp": 25,
+            "fp": 0,
+            "n": 30
+          }
+        }
+      }
+    }
+  },
+  "newContractObserved": 0,
+  "admit": false
+}

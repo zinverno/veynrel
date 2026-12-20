@@ -1,0 +1,80 @@
+{
+  "consent": {
+    "event": "consent",
+    "slot": 0,
+    "utc": 1797182232.5468588,
+    "phase": "five",
+    "sha": "e0c41a946c52508ff04b4e342c847412f604db5af32b56429817b9e5723492b0",
+    "start": 1,
+    "end": 5,
+    "upper": "1.95233340159000",
+    "limit": 10,
+    "held": "38.9045907220705300",
+    "total": "75",
+    "previous": "ea1a841b49d202e461c332814a458778b3d267ca08185757d95639b5ddb9b039"
+  },
+  "intent": {
+    "event": "intent",
+    "slot": 1,
+    "utc": 1797182233.4711344,
+    "model": "z-ai/glm-5.4",
+    "provider": "PrimeIntellect",
+    "sha": "b17478a2f3e87b1fe732e235009c015667df5338e8eca45c94de8997de791ba8",
+    "reserve": "0.39059583849000",
+    "limited": false,
+    "inputLimit": 1566,
+    "outputLimit": 256
+  },
+  "receipt": {
+    "event": "receipt",
+    "slot": 1,
+    "utc": 1797182242.9249065,
+    "reasoningTokensReported": 11,
+    "cached": 0,
+    "cost": "0.08593323710400001",
+    "billed": "0.08593323710400001",
+    "debit": "0.085933237105",
+    "ms": 7457,
+    "input": 342,
+    "output": 97,
+    "provider_ok": true,
+    "model_ok": true
+  },
+  "spent": "0.085933237105",
+  "source": "090098f273ae423862e07ae568f8f557ba645ed17869ba687ee127cc256f2ea7",
+  "tariffs": {
+    "prompt": "0.000129158172",
+    "completion": "0.00043052724",
+    "input_cache_read": "0.0000236789982"
+  },
+  "firstFive": "1.95233340159000",
+  "pilot": "9.41837534995500",
+  "development": "141.09303288366000",
+  "protected": "38.9045907220705300",
+  "aggregate": "142.8329779106826204411",
+  "attempts": 1,
+  "retries": 0,
+  "verified": 1,
+  "unknown": 0,
+  "rows": [
+    {
+      "ticket": "58b19c1020fefd744605b83f",
+      "hash": "b17478a2f3e87b1fe732e235009c015667df5338e8eca45c94de8997de791ba8",
+      "content": "{\"check\": [\"58b19c1020fefd744605b83f\", \"same\", \"same\", \"same\", \"same\", \"yes\", \"yes\", \"fixed\", \"exclusive\", \"no\", [\"0.0.0.0\"], [\"0.1.0.0\"], [\"1.0.0.0\"], [\"1.1.0.0\"]]}",
+      "finish": "stop",
+      "usable": true
+    }
+  ],
+  "outcome": {
+    "details": [
+      {
+        "id": "224eb4d943ce8ede",
+        "previous": "targets",
+        "expected": "conflict",
+        "vote": "invalid",
+        "gate": "stop-dense"
+      }
+    ],
+    "gate": "stop-dense"
+  }
+}

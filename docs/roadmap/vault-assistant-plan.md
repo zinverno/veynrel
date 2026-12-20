@@ -1,5 +1,22 @@
 # Veynrel: advisory vault assistant — frozen scope and PR plan
 
+## Final roadmap for Veynrel 2.6.0
+
+The owner set the following sequence for 2.6.0 on 2026-12-13. It takes precedence over earlier plans for this version. The [R25 progress log](../../R25_PROGRESS.md) records the evidence and decisions.
+
+| Stage | Scope and stopping rule |
+|---|---|
+| R25.7 | Final research stage. Diagnose the Recall evidence contract and the reliability of the benchmark. |
+| R25.8 | Optional final round of competitive optimization. It requires a specific, evidence-backed hypothesis and a separate decision to proceed. Skip this stage if no such hypothesis exists. |
+| R26 | Owner acceptance of the UX and UI. Record the owner's decisions. |
+| R27 | Final release preparation and verification of mandatory safety and security requirements. |
+
+R25.9 and any further research stages for 2.6.0 are prohibited. After R25.8, or after R25.7 if R25.8 is skipped, refer every remaining limitation to the owner for a separate decision. Preserve the actual PASS, FAIL, BLOCKED and NOT_RUN results. An accepted limitation does not turn a failed or missing check into a pass.
+
+Publication requires both verified compliance with all mandatory safety and security requirements and explicit owner approval for the release. No stage starts automatically. This roadmap grants no permission to merge, enable auto-merge or publish.
+
+## Original planning context
+
 Status: proposed implementation plan. Product constraints below reflect the current requested direction; dependency order, module boundaries, budgets and engineering choices remain proposals. This is not a shipped-feature list and not an approval to deploy services, merge PRs or publish releases.
 
 Planning date: 2026-11-11. Inspected default-branch reference: `aae049c98794922b33404bc5168191e9972c9863` (contains #136). The latest stable release observed during planning was 2.3.1 at `cd9e8fc4048b4a17d0dc68993bd8b340d9da4720`. Recheck both references before implementation. This document does not independently rerun historical tests.

@@ -1,0 +1,28 @@
+{
+  "index37": {
+    "exit": 143,
+    "cdp": true,
+    "observation": false
+  },
+  "index78": {
+    "exit": 1,
+    "cdp": false,
+    "observation": false,
+    "display": {
+      "digest": "82a17d06cf444fb9f2b065748cd8943db8a02ac664b31f129a118f88a8c4e251",
+      "excerpt": "Cannot write display number to fd 4"
+    },
+    "wm": {
+      "digest": "6f326d71d2b176c357d2f1faf71fc534131fd1c887739409c9f6135f6cd5036d",
+      "excerpt": "Failed to open the display"
+    },
+    "harness": {
+      "digest": "34039ffe9210457a1787caebc0c5bd9347c05558c9bd661fa44f9fbe4447a673",
+      "excerpt": "Openbox exited before readiness"
+    }
+  },
+  "initialTest": {
+    "digest": "4b9c1902ca7662393825a820319dcf5dad78d0e099fbb85377407dd22634b7e3",
+    "excerpt": "2 failed | 6 passed (8)"
+  }
+}
