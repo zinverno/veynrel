@@ -1,0 +1,331 @@
+{
+  "candidate": {
+    "arm": "candidate",
+    "track": "HLT",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "1431c11e6303fc4a459cfad8174e7eeb1cd01a4e0bf32323203687abf6c24865",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 6663,
+    "modified": [],
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "model": "none",
+    "input": [
+      "Autumn Scenery.md",
+      "Copper Patina.md",
+      "Drops on Slate.md",
+      "Folded Panels.md",
+      "Linen Samples.md",
+      "Orchard Journal.md",
+      "Painted Hills.md",
+      "Paper Lanterns.md",
+      "Pear Blossom.md",
+      "Petal Counts.md",
+      "Quiet Alcove.md",
+      "Rain Recordings.md",
+      "Ridge Spacing.md",
+      "Sand Ripples.md",
+      "Shell Register.md",
+      "Sound Library.md",
+      "Spiral Shells.md",
+      "Stage Archive.md",
+      "Studio Ledger.md",
+      "Winter Sundial.md",
+      "Альбом оттисков.md",
+      "Видимость у волнолома.md",
+      "Глиняный кувшин.md",
+      "Дневник причала.md",
+      "Золотая кайма.md",
+      "Каменный мостик.md",
+      "Картотека тканей.md",
+      "Каталог мозаик.md",
+      "Лесное эхо.md",
+      "Образцы шерсти.md",
+      "Первая пороша.md",
+      "Печать на картоне.md",
+      "Полевой архив.md",
+      "Рельеф края.md",
+      "Синяя пряжа.md",
+      "Стеклянное панно.md",
+      "Тени на стене.md",
+      "Тропа вдоль ручья.md",
+      "Утренний туман.md",
+      "Янтарные бусы.md"
+    ],
+    "predictions": [
+      [
+        "orphan-note",
+        "Первая пороша.md"
+      ],
+      [
+        "broken-link",
+        "Рельеф края.md"
+      ],
+      [
+        "orphan-note",
+        "Тени на стене.md"
+      ],
+      [
+        "orphan-note",
+        "Linen Samples.md"
+      ],
+      [
+        "orphan-note",
+        "Sand Ripples.md"
+      ],
+      [
+        "orphan-note",
+        "Quiet Alcove.md"
+      ],
+      [
+        "broken-link",
+        "Каменный мостик.md"
+      ],
+      [
+        "broken-link",
+        "Видимость у волнолома.md"
+      ],
+      [
+        "broken-link",
+        "Drops on Slate.md"
+      ],
+      [
+        "broken-link",
+        "Синяя пряжа.md"
+      ],
+      [
+        "orphan-note",
+        "Янтарные бусы.md"
+      ],
+      [
+        "broken-link",
+        "Painted Hills.md"
+      ],
+      [
+        "orphan-note",
+        "Copper Patina.md"
+      ],
+      [
+        "broken-link",
+        "Золотая кайма.md"
+      ],
+      [
+        "orphan-note",
+        "Лесное эхо.md"
+      ],
+      [
+        "broken-link",
+        "Ridge Spacing.md"
+      ],
+      [
+        "orphan-note",
+        "Глиняный кувшин.md"
+      ],
+      [
+        "broken-link",
+        "Petal Counts.md"
+      ],
+      [
+        "orphan-note",
+        "Winter Sundial.md"
+      ],
+      [
+        "broken-link",
+        "Folded Panels.md"
+      ]
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 11.292
+    },
+    "rawHash": "b72cc68fdc115e2d19bdb9ac92a91c4ff828cd1b9e18c8fd42f2a8dc82b4fa78"
+  },
+  "find-unlinked-files": {
+    "arm": "find-unlinked-files",
+    "track": "HLT",
+    "hashes": {
+      "find-unlinked-files/manifest.json": "258e86537694a67f056ca103d3041c67e1fdf86e20ab8a39418b4f9250f1059b",
+      "find-unlinked-files/main.js": "ebc0745195fd1c883874a0cecbab936f4c19f6194b691cae1c155c8d5906db09"
+    },
+    "plugins": [
+      "find-unlinked-files"
+    ],
+    "readyMs": 13019,
+    "modified": [],
+    "registered": [
+      "find-unlinked-files:find-unlinked-files",
+      "find-unlinked-files:find-unresolved-link",
+      "find-unlinked-files:delete-unlinked-files",
+      "find-unlinked-files:archive-unlinked-files",
+      "find-unlinked-files:create-files-of-broken-links",
+      "find-unlinked-files:find-files-without-tags",
+      "find-unlinked-files:find-empty-files",
+      "find-unlinked-files:delete-empty-files",
+      "find-unlinked-files:find-empty-folders",
+      "find-unlinked-files:delete-empty-folders"
+    ],
+    "model": "none",
+    "input": [
+      "Autumn Scenery.md",
+      "Copper Patina.md",
+      "Drops on Slate.md",
+      "Folded Panels.md",
+      "Linen Samples.md",
+      "Orchard Journal.md",
+      "Painted Hills.md",
+      "Paper Lanterns.md",
+      "Pear Blossom.md",
+      "Petal Counts.md",
+      "Quiet Alcove.md",
+      "Rain Recordings.md",
+      "Ridge Spacing.md",
+      "Sand Ripples.md",
+      "Shell Register.md",
+      "Sound Library.md",
+      "Spiral Shells.md",
+      "Stage Archive.md",
+      "Studio Ledger.md",
+      "Winter Sundial.md",
+      "Альбом оттисков.md",
+      "Видимость у волнолома.md",
+      "Глиняный кувшин.md",
+      "Дневник причала.md",
+      "Золотая кайма.md",
+      "Каменный мостик.md",
+      "Картотека тканей.md",
+      "Каталог мозаик.md",
+      "Лесное эхо.md",
+      "Образцы шерсти.md",
+      "Первая пороша.md",
+      "Печать на картоне.md",
+      "Полевой архив.md",
+      "Рельеф края.md",
+      "Синяя пряжа.md",
+      "Стеклянное панно.md",
+      "Тени на стене.md",
+      "Тропа вдоль ручья.md",
+      "Утренний туман.md",
+      "Янтарные бусы.md"
+    ],
+    "broken links output.md": "Don't forget that creating the file from here may create the file in the wrong directory!\n- [[Roof Survey]] in [[Drops on Slate]]\n- [[Crease Pattern]] in [[Folded Panels]]\n- [[Backdrop Sketch]] in [[Painted Hills]]\n- [[Flower Diagram]] in [[Petal Counts]]\n- [[Caliper Readings]] in [[Ridge Spacing]]\n- [[Вечерняя сводка]] in [[Видимость у волнолома]]\n- [[Эскиз бордюра]] in [[Золотая кайма]]\n- [[План оврага]] in [[Каменный мостик]]\n- [[Замеры толщины]] in [[Рельеф края]]\n- [[Ведомость красителей]] in [[Синяя пряжа]]",
+    "orphaned files output.md": "- [[Янтарные бусы.md]]\n- [[Первая пороша.md]]\n- [[Глиняный кувшин.md]]\n- [[Лесное эхо.md]]\n- [[Тени на стене.md]]\n- [[Winter Sundial.md]]\n- [[Linen Samples.md]]\n- [[Sand Ripples.md]]\n- [[Copper Patina.md]]\n- [[Quiet Alcove.md]]\n",
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 18.49
+    },
+    "rawHash": "2ff473442d83458f9caa9e49448a5a90541cfe61b5e4ee28a1b1c8508ac24c90"
+  },
+  "obsidian-linter": {
+    "arm": "obsidian-linter",
+    "track": "HLT",
+    "hashes": {
+      "obsidian-linter/manifest.json": "c462f2ec0ed09b858513f0f0b122a0a41b68fc82015e5b091a20f5877969b150",
+      "obsidian-linter/main.js": "2b162b8b3acd7eda564c1bccaceb48164abddfe5a000892395c82c86e1d08d37",
+      "obsidian-linter/styles.css": "aeda3a668070de1e48650d1613a96bd018e0b7b3aa5fabdc85263589f1198634"
+    },
+    "plugins": [
+      "obsidian-linter"
+    ],
+    "readyMs": 10050,
+    "modified": [],
+    "registered": [
+      "obsidian-linter:lint-file",
+      "obsidian-linter:lint-file-unless-ignored",
+      "obsidian-linter:lint-all-files",
+      "obsidian-linter:lint-all-files-in-folder",
+      "obsidian-linter:paste-as-plain-text",
+      "obsidian-linter:ignore-folder",
+      "obsidian-linter:ignore-file",
+      "obsidian-linter:preview-lint-file"
+    ],
+    "model": "none",
+    "input": [
+      "Autumn Scenery.md",
+      "Copper Patina.md",
+      "Drops on Slate.md",
+      "Folded Panels.md",
+      "Linen Samples.md",
+      "Orchard Journal.md",
+      "Painted Hills.md",
+      "Paper Lanterns.md",
+      "Pear Blossom.md",
+      "Petal Counts.md",
+      "Quiet Alcove.md",
+      "Rain Recordings.md",
+      "Ridge Spacing.md",
+      "Sand Ripples.md",
+      "Shell Register.md",
+      "Sound Library.md",
+      "Spiral Shells.md",
+      "Stage Archive.md",
+      "Studio Ledger.md",
+      "Winter Sundial.md",
+      "Альбом оттисков.md",
+      "Видимость у волнолома.md",
+      "Глиняный кувшин.md",
+      "Дневник причала.md",
+      "Золотая кайма.md",
+      "Каменный мостик.md",
+      "Картотека тканей.md",
+      "Каталог мозаик.md",
+      "Лесное эхо.md",
+      "Образцы шерсти.md",
+      "Первая пороша.md",
+      "Печать на картоне.md",
+      "Полевой архив.md",
+      "Рельеф края.md",
+      "Синяя пряжа.md",
+      "Стеклянное панно.md",
+      "Тени на стене.md",
+      "Тропа вдоль ручья.md",
+      "Утренний туман.md",
+      "Янтарные бусы.md"
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 14.156
+    },
+    "rawHash": "9cee6f8cf9e1b8e23ff9b7a75108c09372d504153de315c079c405008744efe9"
+  }
+}

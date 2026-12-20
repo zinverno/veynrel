@@ -1,0 +1,282 @@
+[
+  {
+    "path": "Образцы шерсти.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Картотека тканей. Исходящие связи с заметками Синяя пряжа, Картотека тканей."
+  },
+  {
+    "path": "Shell Register.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Входящие связи с заметками Spiral Shells. Исходящие связи с заметками Spiral Shells. «Specimen Label» находится в блоке кода и является образцом записи."
+  },
+  {
+    "path": "Winter Sundial.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящих связей нет. Исходящих связей с существующими заметками нет."
+  },
+  {
+    "path": "Лесное эхо.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящих связей нет. Исходящих связей с существующими заметками нет."
+  },
+  {
+    "path": "Картотека тканей.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Входящие связи с заметками Образцы шерсти. Исходящие связи с заметками Образцы шерсти. «Номер мотка» находится в блоке кода и является образцом записи."
+  },
+  {
+    "path": "Полевой архив.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Входящие связи с заметками Тропа вдоль ручья. Исходящие связи с заметками Тропа вдоль ручья. «Метка маршрута» находится в блоке кода и является образцом записи."
+  },
+  {
+    "path": "Autumn Scenery.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Stage Archive. Исходящие связи с заметками Painted Hills, Stage Archive."
+  },
+  {
+    "path": "Sand Ripples.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящих связей нет. Исходящих связей с существующими заметками нет."
+  },
+  {
+    "path": "Дневник причала.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Входящие связи с заметками Утренний туман. Исходящие связи с заметками Утренний туман. «Название бухты» находится в блоке кода и является образцом записи."
+  },
+  {
+    "path": "Печать на картоне.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Альбом оттисков. Исходящие связи с заметками Рельеф края, Альбом оттисков."
+  },
+  {
+    "path": "Rain Recordings.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Sound Library. Исходящие связи с заметками Drops on Slate, Sound Library."
+  },
+  {
+    "path": "Spiral Shells.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Shell Register. Исходящие связи с заметками Ridge Spacing, Shell Register."
+  },
+  {
+    "path": "Petal Counts.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Pear Blossom. Исходящих связей с существующими заметками нет. У ссылки «Flower Diagram» нет файла назначения."
+  },
+  {
+    "path": "Рельеф края.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Печать на картоне. Исходящих связей с существующими заметками нет. У ссылки «Замеры толщины» нет файла назначения."
+  },
+  {
+    "path": "Золотая кайма.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Стеклянное панно. Исходящих связей с существующими заметками нет. У ссылки «Эскиз бордюра» нет файла назначения."
+  },
+  {
+    "path": "Orchard Journal.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Входящие связи с заметками Pear Blossom. Исходящие связи с заметками Pear Blossom. «Tree Number» находится в блоке кода и является образцом записи."
+  },
+  {
+    "path": "Синяя пряжа.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Образцы шерсти. Исходящих связей с существующими заметками нет. У ссылки «Ведомость красителей» нет файла назначения."
+  },
+  {
+    "path": "Copper Patina.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящих связей нет. Исходящих связей с существующими заметками нет."
+  },
+  {
+    "path": "Видимость у волнолома.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Утренний туман. Исходящих связей с существующими заметками нет. У ссылки «Вечерняя сводка» нет файла назначения."
+  },
+  {
+    "path": "Глиняный кувшин.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящих связей нет. Исходящих связей с существующими заметками нет."
+  },
+  {
+    "path": "Ridge Spacing.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Spiral Shells. Исходящих связей с существующими заметками нет. У ссылки «Caliper Readings» нет файла назначения."
+  },
+  {
+    "path": "Каменный мостик.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Тропа вдоль ручья. Исходящих связей с существующими заметками нет. У ссылки «План оврага» нет файла назначения."
+  },
+  {
+    "path": "Linen Samples.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящих связей нет. Исходящих связей с существующими заметками нет."
+  },
+  {
+    "path": "Pear Blossom.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Orchard Journal. Исходящие связи с заметками Petal Counts, Orchard Journal."
+  },
+  {
+    "path": "Studio Ledger.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Входящие связи с заметками Paper Lanterns. Исходящие связи с заметками Paper Lanterns. «Batch Name» находится в блоке кода и является образцом записи."
+  },
+  {
+    "path": "Утренний туман.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Дневник причала. Исходящие связи с заметками Видимость у волнолома, Дневник причала."
+  },
+  {
+    "path": "Painted Hills.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Autumn Scenery. Исходящих связей с существующими заметками нет. У ссылки «Backdrop Sketch» нет файла назначения."
+  },
+  {
+    "path": "Sound Library.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Входящие связи с заметками Rain Recordings. Исходящие связи с заметками Rain Recordings. «Track Identifier» находится в блоке кода и является образцом записи."
+  },
+  {
+    "path": "Тропа вдоль ручья.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Полевой архив. Исходящие связи с заметками Каменный мостик, Полевой архив."
+  },
+  {
+    "path": "Стеклянное панно.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Каталог мозаик. Исходящие связи с заметками Золотая кайма, Каталог мозаик."
+  },
+  {
+    "path": "Янтарные бусы.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящих связей нет. Исходящих связей с существующими заметками нет."
+  },
+  {
+    "path": "Folded Panels.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Paper Lanterns. Исходящих связей с существующими заметками нет. У ссылки «Crease Pattern» нет файла назначения."
+  },
+  {
+    "path": "Тени на стене.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящих связей нет. Исходящих связей с существующими заметками нет."
+  },
+  {
+    "path": "Первая пороша.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящих связей нет. Исходящих связей с существующими заметками нет."
+  },
+  {
+    "path": "Quiet Alcove.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящих связей нет. Исходящих связей с существующими заметками нет."
+  },
+  {
+    "path": "Каталог мозаик.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Входящие связи с заметками Стеклянное панно. Исходящие связи с заметками Стеклянное панно. «Название фрагмента» находится в блоке кода и является образцом записи."
+  },
+  {
+    "path": "Drops on Slate.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Rain Recordings. Исходящих связей с существующими заметками нет. У ссылки «Roof Survey» нет файла назначения."
+  },
+  {
+    "path": "Альбом оттисков.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Входящие связи с заметками Печать на картоне. Исходящие связи с заметками Печать на картоне. «Имя пластины» находится в блоке кода и является образцом записи."
+  },
+  {
+    "path": "Stage Archive.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Входящие связи с заметками Autumn Scenery. Исходящие связи с заметками Autumn Scenery. «Scene Title» находится в блоке кода и является образцом записи."
+  },
+  {
+    "path": "Paper Lanterns.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Входящие связи с заметками Studio Ledger. Исходящие связи с заметками Folded Panels, Studio Ledger."
+  }
+]

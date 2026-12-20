@@ -1,0 +1,182 @@
+{
+  "ai-flashcard-generator": {
+    "ratings": [
+      {
+        "sources": 8,
+        "sufficient": 6,
+        "useful": 6,
+        "insufficient": 2,
+        "abstain": 2,
+        "units": 18,
+        "covered": 13,
+        "cards": 17,
+        "usable": 14,
+        "accurate": 17,
+        "atomic": 16,
+        "clear": 16,
+        "conditions": 15,
+        "duplicate": 0
+      },
+      {
+        "sources": 8,
+        "sufficient": 6,
+        "useful": 6,
+        "insufficient": 2,
+        "abstain": 2,
+        "units": 18,
+        "covered": 12,
+        "cards": 17,
+        "usable": 13,
+        "accurate": 17,
+        "atomic": 16,
+        "clear": 15,
+        "conditions": 15,
+        "duplicate": 0
+      }
+    ],
+    "disagreements": {
+      "usable": 1,
+      "accurate": 0,
+      "atomic": 0,
+      "clear": 1,
+      "conditions": 0,
+      "duplicate": 0,
+      "units": 0
+    }
+  },
+  "decks": {
+    "ratings": [
+      {
+        "sources": 8,
+        "sufficient": 6,
+        "useful": 6,
+        "insufficient": 2,
+        "abstain": 0,
+        "units": 18,
+        "cards": 25,
+        "usable": 14,
+        "accurate": 22,
+        "atomic": 23,
+        "clear": 19,
+        "conditions": 16,
+        "duplicate": 1,
+        "covered": 13
+      },
+      {
+        "sources": 8,
+        "sufficient": 6,
+        "useful": 6,
+        "insufficient": 2,
+        "abstain": 0,
+        "units": 18,
+        "cards": 25,
+        "usable": 14,
+        "accurate": 22,
+        "atomic": 23,
+        "clear": 17,
+        "conditions": 16,
+        "duplicate": 1,
+        "covered": 13
+      }
+    ],
+    "disagreements": {
+      "usable": 0,
+      "accurate": 0,
+      "atomic": 0,
+      "clear": 2,
+      "conditions": 0,
+      "duplicate": 0,
+      "units": 0
+    }
+  },
+  "true-recall": {
+    "ratings": [
+      {
+        "sources": 8,
+        "sufficient": 6,
+        "useful": 6,
+        "insufficient": 2,
+        "abstain": 0,
+        "units": 18,
+        "cards": 25,
+        "usable": 16,
+        "accurate": 19,
+        "atomic": 25,
+        "clear": 21,
+        "conditions": 21,
+        "duplicate": 0,
+        "covered": 15
+      },
+      {
+        "sources": 8,
+        "sufficient": 6,
+        "useful": 6,
+        "insufficient": 2,
+        "abstain": 0,
+        "units": 18,
+        "cards": 25,
+        "usable": 16,
+        "accurate": 19,
+        "atomic": 24,
+        "clear": 18,
+        "conditions": 20,
+        "duplicate": 0,
+        "covered": 15
+      }
+    ],
+    "disagreements": {
+      "usable": 0,
+      "accurate": 0,
+      "atomic": 1,
+      "clear": 3,
+      "conditions": 1,
+      "duplicate": 0,
+      "units": 0
+    }
+  },
+  "veynrel": {
+    "ratings": [
+      {
+        "sources": 8,
+        "sufficient": 6,
+        "useful": 5,
+        "insufficient": 2,
+        "abstain": 1,
+        "units": 18,
+        "covered": 11,
+        "cards": 17,
+        "usable": 12,
+        "accurate": 14,
+        "atomic": 15,
+        "clear": 17,
+        "conditions": 16,
+        "duplicate": 0
+      },
+      {
+        "sources": 8,
+        "sufficient": 6,
+        "useful": 5,
+        "insufficient": 2,
+        "abstain": 1,
+        "units": 18,
+        "covered": 11,
+        "cards": 17,
+        "usable": 11,
+        "accurate": 14,
+        "atomic": 14,
+        "clear": 14,
+        "conditions": 16,
+        "duplicate": 0
+      }
+    ],
+    "disagreements": {
+      "usable": 1,
+      "accurate": 0,
+      "atomic": 1,
+      "clear": 3,
+      "conditions": 0,
+      "duplicate": 0,
+      "units": 0
+    }
+  }
+}

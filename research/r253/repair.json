@@ -1,0 +1,67 @@
+{
+  "arm": "candidate",
+  "track": "HLT",
+  "hashes": {
+    "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "candidate/main.js": "1431c11e6303fc4a459cfad8174e7eeb1cd01a4e0bf32323203687abf6c24865",
+    "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+  },
+  "plugins": [
+    "ai-knowledge-hub"
+  ],
+  "readyMs": 1856,
+  "modified": [],
+  "registered": [
+    "ai-knowledge-hub:consolidation-operation-history",
+    "ai-knowledge-hub:ai-semantic-search",
+    "ai-knowledge-hub:ai-rag-ask-vault",
+    "ai-knowledge-hub:ai-semantic-find-similar-notes",
+    "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+    "ai-knowledge-hub:ai-semantic-index-vault",
+    "ai-knowledge-hub:ai-semantic-index-current-note",
+    "ai-knowledge-hub:ai-semantic-clear-index",
+    "ai-knowledge-hub:ai-semantic-rebuild-index",
+    "ai-knowledge-hub:review-ai-change-proposals",
+    "ai-knowledge-hub:veynrel-open-health",
+    "ai-knowledge-hub:veynrel-recall-note",
+    "ai-knowledge-hub:veynrel-open-instructions",
+    "ai-knowledge-hub:veynrel-open-inbox",
+    "ai-knowledge-hub:veynrel-classify-material",
+    "ai-knowledge-hub:veynrel-open-vault-rules",
+    "ai-knowledge-hub:veynrel-open-portrait",
+    "ai-knowledge-hub:veynrel-review-vault",
+    "ai-knowledge-hub:ai-hub-open-panel",
+    "ai-knowledge-hub:ai-deep-vault-audit",
+    "ai-knowledge-hub:ai-simple-append",
+    "ai-knowledge-hub:ai-vault-append",
+    "ai-knowledge-hub:ai-selection",
+    "ai-knowledge-hub:ai-dataview-generate",
+    "ai-knowledge-hub:ai-flashcards-note",
+    "ai-knowledge-hub:ai-vault-audit",
+    "ai-knowledge-hub:ai-batch-process",
+    "ai-knowledge-hub:ai-generate-mocs",
+    "ai-knowledge-hub:ai-atomize-note",
+    "ai-knowledge-hub:veynrel-floating-actions"
+  ],
+  "model": "none",
+  "options": [
+    "Choose…",
+    "[112, 132) ones. The full sequence appears in [[Caliper Readings]]."
+  ],
+  "applied": [
+    "Ridge Spacing.md"
+  ],
+  "resolved": true,
+  "undo": true,
+  "control": {
+    "exitCode": 0,
+    "processGroupClean": true,
+    "cdpClosed": true,
+    "seconds": 7.442
+  },
+  "rawHash": "4e62ef10ea2efb1fac57fa9c571770fc6f818bef6dc398e6de36f8c1a7456759",
+  "screens": {
+    "screens/health/repair.png": "d5db8a799ededef1a2d4b6d33ce752687ea270360b9232feebecb3f13a251ee8",
+    "screens/health/undo.png": "e0f3d810dd6d49f4126e88afe5afdabfa289e51f5e69710726c2b85b53f12964"
+  }
+}

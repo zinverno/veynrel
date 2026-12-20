@@ -1,0 +1,470 @@
+[
+  {
+    "id": "1c4fa1048113ac3685de",
+    "topic": "offline cartography",
+    "lang": "en",
+    "grades": {
+      "Tile cache review.md": 3,
+      "Пакеты атласа.md": 2
+    },
+    "reason": "Both require digest and decode checks and keep the previous pointer on failure. Only the field log states when the previous pack can go."
+  },
+  {
+    "id": "cb15c42268bb08da079f",
+    "topic": "translation circle",
+    "lang": "en",
+    "grades": {
+      "Разговор о переводах.md": 3,
+      "Next reading evening.md": 3
+    },
+    "reason": "The meeting notes and plan state independent preparation, anonymous readings and disclosure after discussion."
+  },
+  {
+    "id": "be710addfca6a885acf8",
+    "topic": "tabular imports",
+    "lang": "en",
+    "grades": {
+      "Фонд минералов.md": 3,
+      "Spreadsheet rehearsal.md": 3
+    },
+    "reason": "Both import notes describe conversion of leading zero codes and choosing text at read time."
+  },
+  {
+    "id": "ec7750a3a78ecd152149",
+    "topic": "night photography",
+    "lang": "ru",
+    "grades": {
+      "Back garden stack.md": 3,
+      "Трек над скоплением.md": 3
+    },
+    "reason": "Обе записи про стек описывают совмещение по звёздам и исключение отдельных выбросов перед усреднением."
+  },
+  {
+    "id": "185f668f9a813cdb9558",
+    "topic": "theatre wardrobe",
+    "lang": "ru",
+    "grades": {
+      "The quick change.md": 3,
+      "За кулисами.md": 2,
+      "Вид с балкона.md": 1
+    },
+    "reason": "В дневнике приведены переделки, двенадцать секунд и занятая правая рука. Записка за кулисами знает переделки и порядок. Балконная заметка локализует проблему с рукавами и упоминает нехватку времени на шляпу."
+  },
+  {
+    "id": "e820cfee1d0dab19f183",
+    "topic": "sound playback",
+    "lang": "mixed",
+    "grades": {
+      "Репетиционная петля.md": 3,
+      "Gallery load.md": 2,
+      "Приёмка плеера.md": 1
+    },
+    "reason": "В дневнике указаны общая очередь и её разделение. Трасса объясняет причину и содержит гипотезу о приоритете. Сценарий приёмки связывает проявление с нагрузкой."
+  },
+  {
+    "id": "b9d3f0c727a9146aa68d",
+    "topic": "subtitle language",
+    "lang": "ru",
+    "grades": {},
+    "reason": "Записи о документальном фильме касаются времени показа строк. Язык перевода интервью и зарубежный сеанс не упоминаются."
+  },
+  {
+    "id": "7c9449d6118aa8ee0e03",
+    "topic": "weaving",
+    "lang": "ru",
+    "grades": {
+      "Selvedge sampling.md": 3,
+      "Первые полосы.md": 2
+    },
+    "reason": "Запись об образцах содержит причину, дугу и проверку через пять прокидок. На русском дана причина и способ укладки без частоты."
+  },
+  {
+    "id": "b31bd6463463eb63552c",
+    "topic": "caption timing",
+    "lang": "en",
+    "grades": {
+      "Screening room.md": 1,
+      "Caption bench.md": 3
+    },
+    "reason": "The bench note gives the speaker and line limits and the fallback. The screening note documents the flash as a viewing issue."
+  },
+  {
+    "id": "8f840a5ba9dbb0948080",
+    "topic": "museum calendar",
+    "lang": "ru",
+    "grades": {},
+    "reason": "Данных о выходных музея или расписании уборки нет."
+  },
+  {
+    "id": "305ea993af29a9d05a0b",
+    "topic": "architecture walk",
+    "lang": "en",
+    "grades": {
+      "Вдоль старого канала.md": 3,
+      "Morning route.md": 3
+    },
+    "reason": "The walk diary and route list give the sequence and the favourable angle of morning light through the arch."
+  },
+  {
+    "id": "4e7ed19b0ab016864af8",
+    "topic": "museum entry",
+    "lang": "ru",
+    "grades": {
+      "Первые полчаса.md": 1,
+      "Arrival counts.md": 3,
+      "Утренние группы.md": 2
+    },
+    "reason": "Английская методика определяет обе границы и отдельную медиану первых тридцати минут. Утренний план даёт границы. Запись кассы объясняет, почему замер нужен по всему маршруту."
+  },
+  {
+    "id": "ff4c782852dde06d8b80",
+    "topic": "ceramic display",
+    "lang": "ru",
+    "grades": {
+      "Витрина на втором этаже.md": 3,
+      "Парные вещи.md": 3
+    },
+    "reason": "Обе записи о паре дают расположение, различие венчиков и общую подпись с упорядоченными профилями."
+  },
+  {
+    "id": "ce8efed90414e837c0ba",
+    "topic": "offline cartography",
+    "lang": "ru",
+    "grades": {
+      "Tile cache review.md": 3,
+      "Names along the river.md": 2
+    },
+    "reason": "Разбор связывает прежние просмотры с ключом без версии и называет оба новых поля. Наблюдения на реке дают причину без полного исправления."
+  },
+  {
+    "id": "23d2aeb56a4ff2e44e3a",
+    "topic": "museum entry",
+    "lang": "en",
+    "grades": {
+      "Первые полчаса.md": 3,
+      "Arrival counts.md": 3,
+      "Утренние группы.md": 1
+    },
+    "reason": "Two accounts identify the side desk and the delay at the cloakroom. The group note describes how people wait there."
+  },
+  {
+    "id": "7138b895216768ccc3f5",
+    "topic": "compilation",
+    "lang": "en",
+    "grades": {
+      "Cold builds.md": 3,
+      "Drawing language fixtures.md": 2
+    },
+    "reason": "The diary covers byte comparisons, interpreted output and diagnostic positions. The fixture description covers output and positions only."
+  },
+  {
+    "id": "3e1f402516f68acdeb9f",
+    "topic": "architecture walk",
+    "lang": "ru",
+    "grades": {
+      "Вдоль старого канала.md": 3,
+      "Morning route.md": 1,
+      "Семь минут на фасад.md": 2
+    },
+    "reason": "Дневник описывает семиминутный набросок с отдельной деталью и двадцать минут на панораму. Маршрут подтверждает цель. Памятка даёт технику и лимит без результата."
+  },
+  {
+    "id": "ec136c130e2c34df71c1",
+    "topic": "train timetable",
+    "lang": "en",
+    "grades": {},
+    "reason": "There is no passenger timetable, named lakeside stop or last departure in the material."
+  },
+  {
+    "id": "14300f56c285ecfeb25b",
+    "topic": "font licensing",
+    "lang": "ru",
+    "grades": {},
+    "reason": "В записях о гарнитуре описано отображение символов. Суммы и условия лицензирования не указаны."
+  },
+  {
+    "id": "312da3368aa348d03182",
+    "topic": "translation circle",
+    "lang": "ru",
+    "grades": {
+      "The ferry chapter.md": 3,
+      "Разговор о переводах.md": 3
+    },
+    "reason": "Обе заметки о сцене объясняют сюжетную функцию эха, которое принимают за ответ."
+  },
+  {
+    "id": "0294c47aab89d6da4a25",
+    "topic": "web typography",
+    "lang": "mixed",
+    "grades": {
+      "Прыгающий заголовок.md": 3,
+      "Festival landing page.md": 3
+    },
+    "reason": "В обеих записях про загрузку указаны подгонка резервного шрифта и высота строки. Состав глифов сам по себе этот эффект не объясняет."
+  },
+  {
+    "id": "a96740d0be4bea09947a",
+    "topic": "keyboard controls",
+    "lang": "en",
+    "grades": {
+      "Раскладка клавиш.md": 3,
+      "Live set.md": 2
+    },
+    "reason": "The layout specifies the boundary below small-octave C and the routing. The live note gives the channels and pedal filtering without the split note."
+  },
+  {
+    "id": "7f16cbffa1f8427a6812",
+    "topic": "tabular imports",
+    "lang": "ru",
+    "grades": {
+      "Фонд минералов.md": 3,
+      "Разбор мест хранения.md": 3
+    },
+    "reason": "И опись, и разбор хранения противопоставляют пустую ячейку явному слову в поле полки."
+  },
+  {
+    "id": "6339de23add5db31efdc",
+    "topic": "map distribution",
+    "lang": "en",
+    "grades": {},
+    "reason": "Local package handling is covered, but no distribution endpoint or mirror is given."
+  },
+  {
+    "id": "ba0cae295b8b6b5b9067",
+    "topic": "caption timing",
+    "lang": "mixed",
+    "grades": {
+      "Screening room.md": 1,
+      "Пересчёт реплик.md": 3,
+      "Caption bench.md": 3
+    },
+    "reason": "На просмотре виден характер смещения и единицы разметки, в двух остальных записях даны ошибка импорта и верная частота."
+  },
+  {
+    "id": "3d2a527e37cadb754d9a",
+    "topic": "compilation",
+    "lang": "ru",
+    "grades": {
+      "Cold builds.md": 3,
+      "Разбор по фазам.md": 2
+    },
+    "reason": "Первый дневник связывает задержку с повторной сборкой префиксов и описывает новое представление. Замеры фаз дают диагноз без решения."
+  },
+  {
+    "id": "9efb95c83acb62617fab",
+    "topic": "textile materials",
+    "lang": "en",
+    "grades": {},
+    "reason": "No fibre composition is given for any yarn."
+  },
+  {
+    "id": "cd77a803df19e2c7630f",
+    "topic": "theatre wardrobe",
+    "lang": "en",
+    "grades": {
+      "The quick change.md": 3,
+      "Вид с балкона.md": 2
+    },
+    "reason": "The dress run covers the silhouette and a check with fresh observers. The balcony account identifies the costume changes but omits the independent check."
+  },
+  {
+    "id": "ea90497f3a38ffa18fdd",
+    "topic": "paper folding",
+    "lang": "en",
+    "grades": {
+      "Лодочки для окна.md": 3,
+      "Paper boat prototype.md": 2
+    },
+    "reason": "The workshop log covers overlap, equal gaps and an end-on check. The prototype explains the cause and the fold without the check."
+  },
+  {
+    "id": "2515295903ed2008b286",
+    "topic": "sound playback",
+    "lang": "en",
+    "grades": {
+      "Репетиционная петля.md": 3,
+      "Gallery load.md": 1,
+      "Приёмка плеера.md": 3
+    },
+    "reason": "Both Russian notes specify duration, block size, workload and both criteria. The trace explains the workload and the limits of an offline bounce."
+  },
+  {
+    "id": "6baa04c0757d570a9e86",
+    "topic": "ceramic display",
+    "lang": "en",
+    "grades": {
+      "Витрина на втором этаже.md": 3,
+      "Foot ring photographs.md": 3
+    },
+    "reason": "The display diary and photo note both describe matching the base photograph and leaving the item unnumbered pending a ledger check."
+  },
+  {
+    "id": "f8d10849c92f2bd09d04",
+    "topic": "keyboard controls",
+    "lang": "ru",
+    "grades": {
+      "Two pedal tests.md": 3,
+      "Live set.md": 3
+    },
+    "reason": "Тест и описание выступления связывают полярность с положением при старте и требуют отпустить педаль."
+  },
+  {
+    "id": "4117fed57646959f1371",
+    "topic": "annotation merge",
+    "lang": "en",
+    "grades": {
+      "A month of margin notes.md": 3,
+      "Цитата пережила вёрстку.md": 3
+    },
+    "reason": "Reading notes and the Russian placement memo both cover quote matching, context and manual handling of ties."
+  },
+  {
+    "id": "2aa8872b5416d81cc861",
+    "topic": "web typography",
+    "lang": "ru",
+    "grades": {
+      "Type specimen.md": 2,
+      "Festival landing page.md": 3
+    },
+    "reason": "Обе заметки дают причину и отдельный файл, а подключение через диапазон в том же семействе описано на странице фестиваля."
+  },
+  {
+    "id": "c9a7ec04879b3d16c8e1",
+    "topic": "annotation merge",
+    "lang": "ru",
+    "grades": {
+      "Пометки на полях.md": 3,
+      "A month of margin notes.md": 3
+    },
+    "reason": "Оба описания сверяют ключ и общего предка и оставляют обе расходящиеся версии человеку. Перенос цитаты отвечает за другую задачу."
+  },
+  {
+    "id": "1fae4c0dc614ca04ba3a",
+    "topic": "print proofs",
+    "lang": "ru",
+    "grades": {
+      "Проба на матовой бумаге.md": 3,
+      "Driver settings.md": 1,
+      "Смотровая кабина.md": 3
+    },
+    "reason": "Описание пробы и памятка кабины дают сутки, фон и освещение. Настройки уточняют, какой исходник использовать при сравнении."
+  },
+  {
+    "id": "eefe36a23e246f0f6a2c",
+    "topic": "partner dance",
+    "lang": "ru",
+    "grades": {
+      "Поворот в паре.md": 1,
+      "Formation grid.md": 3,
+      "Прогон в маленьком зале.md": 2
+    },
+    "reason": "В сетке зала есть смещение и сокращение с четырёх шагов до двух. В записи прогона указано только смещение. Запись о повороте поясняет, где начинается диагональ."
+  },
+  {
+    "id": "b624805af9b8b8721d62",
+    "topic": "partner dance",
+    "lang": "en",
+    "grades": {
+      "Поворот в паре.md": 3,
+      "Formation grid.md": 2,
+      "Прогон в маленьком зале.md": 1
+    },
+    "reason": "The turn note gives the fourth-beat cue and three filmed silent runs. The formation plan confirms the cue. The small-room note discusses how to film footwork."
+  },
+  {
+    "id": "d29ff908035a72b4ff46",
+    "topic": "print proofs",
+    "lang": "en",
+    "grades": {
+      "Проба на матовой бумаге.md": 3,
+      "Driver settings.md": 3,
+      "Смотровая кабина.md": 1
+    },
+    "reason": "The test log and driver note identify double conversion and give ownership to the editor. The booth note describes evaluating the affected patch."
+  },
+  {
+    "id": "9167e24f378ba683be06",
+    "topic": "typesetting equations",
+    "lang": "mixed",
+    "grades": {},
+    "reason": "В корпусе нет настройки формульного набора или нумерации уравнений."
+  },
+  {
+    "id": "6ab398008a0fa24e1ea7",
+    "topic": "choral arrangement",
+    "lang": "ru",
+    "grades": {},
+    "reason": "Нет сведений о хоре, зимнем концерте или транспонировании его партии."
+  },
+  {
+    "id": "7df1346b72384552fe2d",
+    "topic": "night photography",
+    "lang": "mixed",
+    "grades": {
+      "Ровное поле.md": 3,
+      "Back garden stack.md": 3
+    },
+    "reason": "The two calibration notes link the shifted dust pattern to camera rotation and specify matching orientation and focus."
+  },
+  {
+    "id": "32cd030d0b63cd3d3ab2",
+    "topic": "seed exchange",
+    "lang": "en",
+    "grades": {
+      "Обмен у окна.md": 1,
+      "Воскресная выдача.md": 3
+    },
+    "reason": "The Sunday note records running out by noon and the one-third reserve. The window memo documents early demand for marigolds and the later visitors."
+  },
+  {
+    "id": "a4a58d92b0b5b434eade",
+    "topic": "cooperative game",
+    "lang": "mixed",
+    "grades": {
+      "Караван облаков.md": 3,
+      "Table test.md": 2
+    },
+    "reason": "Русская запись о караване даёт один общий обмен двух на один и возврат обсуждения. Протокол стола описывает ограничение и прежнюю проблему, без курса."
+  },
+  {
+    "id": "abae7cebd6ba91f240af",
+    "topic": "paper folding",
+    "lang": "ru",
+    "grades": {
+      "Лодочки для окна.md": 3,
+      "Схемы без цвета.md": 2
+    },
+    "reason": "Отчёт указывает вид линий и проверку с новой группой на копии. Краткая записка даёт только обозначения."
+  },
+  {
+    "id": "357690c00a08945a549f",
+    "topic": "cooperative game",
+    "lang": "en",
+    "grades": {
+      "Table test.md": 3,
+      "Конец партии.md": 3
+    },
+    "reason": "Both rules notes specify completing the round, no bonus turn for the drawer and counting delivered letters afterwards."
+  },
+  {
+    "id": "5cd025074a07ebbc684f",
+    "topic": "weaving",
+    "lang": "en",
+    "grades": {
+      "Первые полосы.md": 1,
+      "Colour boundaries.md": 3
+    },
+    "reason": "The colour memo gives the even pick count, same starting edge and pencil mark. The first stripes document the visible step."
+  },
+  {
+    "id": "a095d65aa2d1cf5521ac",
+    "topic": "seed exchange",
+    "lang": "ru",
+    "grades": {
+      "Returns at the seed shelf.md": 3,
+      "Обмен у окна.md": 2,
+      "Воскресная выдача.md": 2
+    },
+    "reason": "Полный порядок с отдельным лотком есть в описании возврата. Одна памятка знает критерии сортировки, другая знает лоток."
+  }
+]

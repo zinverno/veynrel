@@ -93,6 +93,7 @@ export interface SemanticRuntime {
     options?: SemanticSearchOptions,
   ) => Promise<SemanticDocumentResult[]>;
   buildRagContext: (question: string) => Promise<RagContext>;
+  verifiedSource?: (path: string) => Promise<import("../indexing/types").IndexDocumentInput | undefined>;
   prepareRerankCandidates?: (results: readonly SemanticDocumentResult[], isCurrent: () => boolean) => Promise<PreparedRerankCandidate[]>;
   prepareOverlapPair?: (pair: SemanticDuplicatePair, isCurrent: () => boolean, allowed: (path: string) => boolean) => Promise<PreparedPair>;
   /**

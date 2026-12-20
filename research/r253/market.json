@@ -1,0 +1,605 @@
+{
+  "google/gemini-3.5-flash": [
+    {
+      "provider_name": "Google Vertex",
+      "tag": "google-vertex",
+      "country": "us",
+      "context_length": 1048576,
+      "max_completion_tokens": 65536,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "seed",
+        "response_format",
+        "stop",
+        "structured_outputs",
+        "tools",
+        "tool_choice"
+      ],
+      "status": 0,
+      "pricing": {
+        "audio": 0.00032289543,
+        "image": 0.000161447715,
+        "prompt": 0.000161447715,
+        "completion": 0.00096868629,
+        "web_search": 1.50684534,
+        "input_cache_read": 1.61447715e-05,
+        "input_audio_cache": 3.2289543e-05,
+        "input_cache_write": 8.9693175e-06,
+        "internal_reasoning": 0.00096868629
+      }
+    },
+    {
+      "provider_name": "Google Vertex",
+      "tag": "google-vertex/flex",
+      "country": "us",
+      "context_length": 1048576,
+      "max_completion_tokens": 65536,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "seed",
+        "response_format",
+        "stop",
+        "structured_outputs",
+        "tools",
+        "tool_choice"
+      ],
+      "status": 0,
+      "pricing": {
+        "audio": 0.000161447715,
+        "image": 0.000161447715,
+        "prompt": 8.07238575e-05,
+        "completion": 0.000484343145,
+        "web_search": 1.50684534,
+        "input_cache_read": 8.07238575e-06,
+        "input_audio_cache": 1.61447715e-05,
+        "input_cache_write": 4.48465875e-06,
+        "internal_reasoning": 0.000484343145
+      }
+    },
+    {
+      "provider_name": "Google Vertex",
+      "tag": "google-vertex/priority",
+      "country": "us",
+      "context_length": 1048576,
+      "max_completion_tokens": 65536,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "seed",
+        "response_format",
+        "stop",
+        "structured_outputs",
+        "tools",
+        "tool_choice"
+      ],
+      "status": 0,
+      "pricing": {
+        "audio": 0.000581211774,
+        "image": 0.000161447715,
+        "prompt": 0.000290605887,
+        "completion": 0.001743635322,
+        "web_search": 1.50684534,
+        "input_cache_read": 2.90605887e-05,
+        "input_audio_cache": 5.81211774e-05,
+        "input_cache_write": 1.61447715e-05,
+        "internal_reasoning": 0.001743635322
+      }
+    },
+    {
+      "provider_name": "Google AI Studio",
+      "tag": "google-ai-studio",
+      "country": "us",
+      "context_length": 1048576,
+      "max_completion_tokens": 65536,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "seed",
+        "response_format",
+        "structured_outputs",
+        "tool_choice",
+        "tools"
+      ],
+      "status": 0,
+      "pricing": {
+        "audio": 0.00032289543,
+        "image": 0.000161447715,
+        "prompt": 0.000161447715,
+        "completion": 0.00096868629,
+        "web_search": 1.50684534,
+        "input_cache_read": 1.61447715e-05,
+        "input_audio_cache": 3.2289543e-05,
+        "input_cache_write": 8.9693175e-06,
+        "internal_reasoning": 0.00096868629
+      }
+    }
+  ],
+  "openai/gpt-5.4-mini": [
+    {
+      "provider_name": "OpenAI",
+      "tag": "openai",
+      "country": "us",
+      "context_length": 400000,
+      "max_completion_tokens": 128000,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "seed",
+        "max_tokens",
+        "response_format",
+        "structured_outputs",
+        "tools",
+        "tool_choice",
+        "verbosity"
+      ],
+      "status": 0,
+      "pricing": {
+        "prompt": 8.07238575e-05,
+        "completion": 0.000484343145,
+        "web_search": 1.0763181,
+        "input_cache_read": 8.07238575e-06
+      }
+    },
+    {
+      "provider_name": "OpenAI",
+      "tag": "openai/flex",
+      "country": "us",
+      "context_length": 400000,
+      "max_completion_tokens": 128000,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "seed",
+        "max_tokens",
+        "response_format",
+        "structured_outputs",
+        "tools",
+        "tool_choice",
+        "verbosity"
+      ],
+      "status": 0,
+      "pricing": {
+        "prompt": 4.036192875e-05,
+        "completion": 0.0002421715725,
+        "web_search": 1.0763181,
+        "input_cache_read": 4.036192875e-06
+      }
+    },
+    {
+      "provider_name": "OpenAI",
+      "tag": "openai/priority",
+      "country": "us",
+      "context_length": 400000,
+      "max_completion_tokens": 128000,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "seed",
+        "max_tokens",
+        "response_format",
+        "structured_outputs",
+        "tools",
+        "tool_choice",
+        "verbosity"
+      ],
+      "status": 0,
+      "pricing": {
+        "prompt": 0.000161447715,
+        "completion": 0.00096868629,
+        "web_search": 1.0763181,
+        "input_cache_read": 1.61447715e-05
+      }
+    }
+  ],
+  "z-ai/glm-5.4": [
+    {
+      "provider_name": "BytePlus",
+      "tag": "byteplus",
+      "country": "sg",
+      "context_length": 1048576,
+      "max_completion_tokens": 943718,
+      "supported_parameters": [
+        "frequency_penalty",
+        "include_reasoning",
+        "logit_bias",
+        "logprobs",
+        "max_tokens",
+        "min_p",
+        "presence_penalty",
+        "reasoning",
+        "reasoning_effort",
+        "repetition_penalty",
+        "response_format",
+        "seed",
+        "stop",
+        "strict_tool_schemas",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_k",
+        "top_logprobs",
+        "top_p"
+      ],
+      "status": 0,
+      "pricing": {
+        "prompt": 0.000150684534,
+        "completion": 0.000473579964,
+        "input_cache_read": 2.79842706e-05
+      }
+    },
+    {
+      "provider_name": "PrimeIntellect",
+      "tag": "primeintellect",
+      "country": "us",
+      "context_length": 1048576,
+      "max_completion_tokens": 943718,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "response_format",
+        "structured_outputs",
+        "tools",
+        "tool_choice",
+        "logprobs",
+        "top_logprobs",
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "top_k",
+        "min_p",
+        "stop",
+        "seed",
+        "frequency_penalty",
+        "presence_penalty",
+        "repetition_penalty",
+        "logit_bias",
+        "reasoning_effort"
+      ],
+      "status": 0,
+      "pricing": {
+        "prompt": 0.000129158172,
+        "completion": 0.00043052724,
+        "input_cache_read": 2.36789982e-05
+      }
+    },
+    {
+      "provider_name": "Modal",
+      "tag": "modal",
+      "country": "us",
+      "context_length": 1048576,
+      "max_completion_tokens": 1048576,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "temperature",
+        "top_p",
+        "stop",
+        "max_tokens",
+        "response_format",
+        "structured_outputs",
+        "tools",
+        "tool_choice",
+        "logprobs",
+        "top_logprobs"
+      ],
+      "status": 0,
+      "pricing": {
+        "prompt": 0.000150684534,
+        "completion": 0.000473579964,
+        "input_cache_read": 2.79842706e-05
+      }
+    },
+    {
+      "provider_name": "Friendli",
+      "tag": "friendli",
+      "country": "us",
+      "context_length": 1048576,
+      "max_completion_tokens": 1048576,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "stop",
+        "frequency_penalty",
+        "presence_penalty",
+        "seed",
+        "top_k",
+        "min_p",
+        "repetition_penalty",
+        "response_format",
+        "structured_outputs",
+        "tools",
+        "tool_choice"
+      ],
+      "status": 0,
+      "pricing": {
+        "prompt": 0.000150684534,
+        "completion": 0.000473579964,
+        "input_cache_read": 2.79842706e-05
+      }
+    }
+  ],
+  "qwen/qwen3.7-max": [
+    {
+      "provider_name": "Alibaba",
+      "tag": "alibaba",
+      "country": "sg",
+      "context_length": 1000000,
+      "max_completion_tokens": 131072,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "seed",
+        "presence_penalty",
+        "response_format",
+        "tools",
+        "tool_choice",
+        "structured_outputs",
+        "logprobs",
+        "top_logprobs",
+        "top_k",
+        "frequency_penalty",
+        "stop"
+      ],
+      "status": 0,
+      "pricing": {
+        "prompt": 0.00015875691975,
+        "completion": 0.00047627075925,
+        "input_cache_read": 3.175138395e-05,
+        "input_cache_write": 0.0001984461496875
+      }
+    }
+  ],
+  "moonshotai/kimi-k2.6": [
+    {
+      "provider_name": "Moonshot AI",
+      "tag": "moonshotai",
+      "country": "sg",
+      "context_length": 262144,
+      "max_completion_tokens": 235929,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "stop",
+        "frequency_penalty",
+        "presence_penalty",
+        "structured_outputs",
+        "response_format",
+        "tool_choice",
+        "tools",
+        "logprobs",
+        "top_logprobs"
+      ],
+      "status": 0,
+      "pricing": {
+        "prompt": 0.0001022502195,
+        "completion": 0.00043052724,
+        "input_cache_read": 1.72210896e-05
+      }
+    },
+    {
+      "provider_name": "DigitalOcean",
+      "tag": "digitalocean",
+      "country": "us",
+      "context_length": 262144,
+      "max_completion_tokens": 262144,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "structured_outputs",
+        "response_format",
+        "tool_choice",
+        "tools",
+        "logprobs",
+        "top_logprobs"
+      ],
+      "status": 0,
+      "pricing": {
+        "prompt": 6.13501317e-05,
+        "completion": 0.000258316344,
+        "input_cache_read": 1.227002634e-05
+      }
+    },
+    {
+      "provider_name": "CoreWeave",
+      "tag": "coreweave",
+      "country": "us",
+      "context_length": 262144,
+      "max_completion_tokens": 262144,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "top_k",
+        "repetition_penalty",
+        "frequency_penalty",
+        "presence_penalty",
+        "stop",
+        "seed",
+        "response_format",
+        "structured_outputs",
+        "tools",
+        "tool_choice",
+        "logprobs",
+        "top_logprobs"
+      ],
+      "status": 0,
+      "pricing": {
+        "prompt": 6.99606765e-05,
+        "completion": 0.0003670244721,
+        "input_cache_read": 1.61447715e-05
+      }
+    },
+    {
+      "provider_name": "SiliconFlow",
+      "tag": "siliconflow",
+      "country": "us",
+      "context_length": 262144,
+      "max_completion_tokens": 262144,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "temperature",
+        "top_p",
+        "top_k",
+        "frequency_penalty",
+        "response_format",
+        "tools",
+        "tool_choice",
+        "structured_outputs",
+        "max_tokens"
+      ],
+      "status": 0,
+      "pricing": {
+        "prompt": 8.28764937e-05,
+        "completion": 0.000365948154,
+        "input_cache_read": 1.50684534e-05
+      }
+    }
+  ],
+  "deepseek/deepseek-v4-pro-0813": [
+    {
+      "provider_name": "DeepSeek",
+      "tag": "deepseek",
+      "country": "cn",
+      "context_length": 1048576,
+      "max_completion_tokens": 393216,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "stop",
+        "frequency_penalty",
+        "presence_penalty",
+        "logprobs",
+        "top_logprobs",
+        "tools",
+        "tool_choice",
+        "response_format"
+      ],
+      "status": 0,
+      "pricing": {
+        "prompt": 9.945179244e-05,
+        "completion": 0.00029835537732,
+        "input_cache_read": 3.315059748e-06
+      }
+    },
+    {
+      "provider_name": "Baidu",
+      "tag": "baidu",
+      "country": "cn",
+      "context_length": 1048576,
+      "max_completion_tokens": 393216,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "stop",
+        "response_format",
+        "structured_outputs",
+        "tools",
+        "tool_choice"
+      ],
+      "status": 0,
+      "pricing": {
+        "prompt": 8.274389131008e-05,
+        "completion": 0.00024823167393024,
+        "input_cache_read": 2.632760178048e-06
+      }
+    },
+    {
+      "provider_name": "Relace",
+      "tag": "relace",
+      "country": "us",
+      "context_length": 1048576,
+      "max_completion_tokens": 393216,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "temperature",
+        "top_p",
+        "top_k",
+        "min_p",
+        "stop",
+        "max_tokens",
+        "logit_bias",
+        "frequency_penalty",
+        "presence_penalty",
+        "repetition_penalty",
+        "tools",
+        "tool_choice",
+        "response_format"
+      ],
+      "status": 0,
+      "pricing": {
+        "prompt": 8.28764937e-05,
+        "completion": 0.000301369068,
+        "input_cache_read": 4.52053602e-05
+      }
+    },
+    {
+      "provider_name": "DeepInfra",
+      "tag": "deepinfra",
+      "country": "us",
+      "context_length": 1048576,
+      "max_completion_tokens": 393216,
+      "supported_parameters": [
+        "reasoning",
+        "include_reasoning",
+        "max_tokens",
+        "temperature",
+        "top_p",
+        "stop",
+        "frequency_penalty",
+        "presence_penalty",
+        "repetition_penalty",
+        "top_k",
+        "seed",
+        "min_p",
+        "logit_bias",
+        "tools",
+        "tool_choice",
+        "structured_outputs",
+        "response_format"
+      ],
+      "status": 0,
+      "pricing": {
+        "prompt": 0.0001958898942,
+        "completion": 0.0003917797884,
+        "input_cache_read": 1.50684534e-05
+      }
+    }
+  ]
+}

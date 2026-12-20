@@ -1,0 +1,322 @@
+[
+  {
+    "id": "fc9aff05d6feafbb",
+    "path": "Янтарные бусы.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Нет ни входящих, ни исходящих ссылок."
+  },
+  {
+    "id": "6455148a2417bcac",
+    "path": "Quiet Alcove.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Нет ни входящих, ни исходящих ссылок."
+  },
+  {
+    "id": "dd76bae0818085c3",
+    "path": "Ridge Spacing.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Есть ссылка из «Spiral Shells». Цель «Caliper Readings» отсутствует."
+  },
+  {
+    "id": "eaa973f84e2a4ef4",
+    "path": "Полевой архив.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Запись «Метка маршрута» внутри блока кода. Ссылка на «Тропа вдоль ручья» вне блока разрешается."
+  },
+  {
+    "id": "972a98e19ab9db65",
+    "path": "Pear Blossom.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Обе цели существуют. Это «Orchard Journal» и «Petal Counts»."
+  },
+  {
+    "id": "947e9c14bc0f7fd6",
+    "path": "Видимость у волнолома.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Есть ссылка из «Утренний туман». Цель «Вечерняя сводка» отсутствует."
+  },
+  {
+    "id": "8ba85a42de5a4f82",
+    "path": "Autumn Scenery.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Обе цели существуют. Это «Stage Archive» и «Painted Hills»."
+  },
+  {
+    "id": "ee1d204f5970f8c5",
+    "path": "Печать на картоне.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Обе цели существуют. Это «Альбом оттисков» и «Рельеф края»."
+  },
+  {
+    "id": "5cac04d5e8219129",
+    "path": "Stage Archive.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Запись «Scene Title» внутри блока кода. Ссылка на «Autumn Scenery» вне блока разрешается."
+  },
+  {
+    "id": "b746e0bc24761376",
+    "path": "Linen Samples.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Нет ни входящих, ни исходящих ссылок."
+  },
+  {
+    "id": "0470be937c7996ae",
+    "path": "Orchard Journal.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Запись «Tree Number» внутри блока кода. Ссылка на «Pear Blossom» вне блока разрешается."
+  },
+  {
+    "id": "bc803c6881c82f4b",
+    "path": "Shell Register.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Запись «Specimen Label» внутри блока кода. Ссылка на «Spiral Shells» вне блока разрешается."
+  },
+  {
+    "id": "ea7bd840d9532363",
+    "path": "Дневник причала.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Запись «Название бухты» внутри блока кода. Ссылка на «Утренний туман» вне блока разрешается."
+  },
+  {
+    "id": "79d4ee1373267c3e",
+    "path": "Petal Counts.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Есть ссылка из «Pear Blossom». Цель «Flower Diagram» отсутствует."
+  },
+  {
+    "id": "a61137679352be6c",
+    "path": "Тени на стене.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Нет ни входящих, ни исходящих ссылок."
+  },
+  {
+    "id": "d76bb3ee38846750",
+    "path": "Утренний туман.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Обе цели существуют. Это «Дневник причала» и «Видимость у волнолома»."
+  },
+  {
+    "id": "7a678feb2ae05447",
+    "path": "Paper Lanterns.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Обе цели существуют. Это «Studio Ledger» и «Folded Panels»."
+  },
+  {
+    "id": "abbab8cd59a6d078",
+    "path": "Образцы шерсти.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Обе цели существуют. Это «Картотека тканей» и «Синяя пряжа»."
+  },
+  {
+    "id": "b53a7a4ec618f493",
+    "path": "Рельеф края.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Есть ссылка из «Печать на картоне». Цель «Замеры толщины» отсутствует."
+  },
+  {
+    "id": "0eb5cb5df461b8b0",
+    "path": "Глиняный кувшин.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Нет ни входящих, ни исходящих ссылок."
+  },
+  {
+    "id": "be30a767e77d6445",
+    "path": "Winter Sundial.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Нет ни входящих, ни исходящих ссылок."
+  },
+  {
+    "id": "1894dd1d7e4adb3d",
+    "path": "Sound Library.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Запись «Track Identifier» внутри блока кода. Ссылка на «Rain Recordings» вне блока разрешается."
+  },
+  {
+    "id": "274841d885ecbc05",
+    "path": "Sand Ripples.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Нет ни входящих, ни исходящих ссылок."
+  },
+  {
+    "id": "912b8fb0e53ab75e",
+    "path": "Альбом оттисков.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Запись «Имя пластины» внутри блока кода. Ссылка на «Печать на картоне» вне блока разрешается."
+  },
+  {
+    "id": "d705ffa32bd8d42d",
+    "path": "Rain Recordings.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Обе цели существуют. Это «Sound Library» и «Drops on Slate»."
+  },
+  {
+    "id": "d186247b9a4c577c",
+    "path": "Drops on Slate.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Есть ссылка из «Rain Recordings». Цель «Roof Survey» отсутствует."
+  },
+  {
+    "id": "072d21db9d650ac1",
+    "path": "Лесное эхо.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Нет ни входящих, ни исходящих ссылок."
+  },
+  {
+    "id": "be12dc17d1f101c3",
+    "path": "Studio Ledger.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Запись «Batch Name» внутри блока кода. Ссылка на «Paper Lanterns» вне блока разрешается."
+  },
+  {
+    "id": "d079296f249b3e84",
+    "path": "Каталог мозаик.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Запись «Название фрагмента» внутри блока кода. Ссылка на «Стеклянное панно» вне блока разрешается."
+  },
+  {
+    "id": "90eab8e815ecc44b",
+    "path": "Золотая кайма.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Есть ссылка из «Стеклянное панно». Цель «Эскиз бордюра» отсутствует."
+  },
+  {
+    "id": "2c6f8bac0a11f58f",
+    "path": "Картотека тканей.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": true,
+    "reason": "Запись «Номер мотка» внутри блока кода. Ссылка на «Образцы шерсти» вне блока разрешается."
+  },
+  {
+    "id": "becee84f1a268f0c",
+    "path": "Каменный мостик.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Есть ссылка из «Тропа вдоль ручья». Цель «План оврага» отсутствует."
+  },
+  {
+    "id": "39ee0e61b8124c37",
+    "path": "Синяя пряжа.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Есть ссылка из «Образцы шерсти». Цель «Ведомость красителей» отсутствует."
+  },
+  {
+    "id": "e5a0b8f07295ead7",
+    "path": "Folded Panels.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Есть ссылка из «Paper Lanterns». Цель «Crease Pattern» отсутствует."
+  },
+  {
+    "id": "d6a1b90535912816",
+    "path": "Spiral Shells.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Обе цели существуют. Это «Shell Register» и «Ridge Spacing»."
+  },
+  {
+    "id": "149951e0e7c39514",
+    "path": "Стеклянное панно.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Обе цели существуют. Это «Каталог мозаик» и «Золотая кайма»."
+  },
+  {
+    "id": "fe81224cfa4bd28d",
+    "path": "Тропа вдоль ручья.md",
+    "isolated": false,
+    "broken": false,
+    "literalException": false,
+    "reason": "Обе цели существуют. Это «Полевой архив» и «Каменный мостик»."
+  },
+  {
+    "id": "a3deac82d645e951",
+    "path": "Painted Hills.md",
+    "isolated": false,
+    "broken": true,
+    "literalException": false,
+    "reason": "Есть ссылка из «Autumn Scenery». Цель «Backdrop Sketch» отсутствует."
+  },
+  {
+    "id": "0ed95589306aec92",
+    "path": "Copper Patina.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Нет ни входящих, ни исходящих ссылок."
+  },
+  {
+    "id": "1d9a798053967757",
+    "path": "Первая пороша.md",
+    "isolated": true,
+    "broken": false,
+    "literalException": false,
+    "reason": "Нет ни входящих, ни исходящих ссылок."
+  }
+]

@@ -226,3 +226,15 @@ test("ephemeral card vectors surface peers inside one note without labeling by c
   vectors[1][0]=NaN;
   expect(()=>cardNeighbors(cards,vectors)).toThrow();
 });
+
+test("temporary review preserves the full queue and expands ties and compact sets", () => {
+  const cards = Array.from({length: 33}, (_, i) => card("Where is location " + i + "?", "North"));
+  const v = cards.map((_, i) => new Float32Array(i < 7 ? [1, 0] : [0, 1]));
+  const list = cardNeighbors(cards, v)(0);
+  expect(list.map(f => f.priority)).toEqual([true, true, true, true, true, true, false, false]);
+  expect(list.map(f => f.cards[1])).toEqual(cards.slice(1, 9));
+  expect(cardNeighbors(cards.slice(0, 32), v.slice(0, 32))(0).every(f => f.priority)).toBe(true);
+  v.fill(new Float32Array([0, 1]), 1);
+  v[1] = v[0];
+  expect(cardNeighbors(cards, v)(0).filter(f => f.priority)).toHaveLength(5);
+});

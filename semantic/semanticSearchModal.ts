@@ -242,6 +242,7 @@ export class SemanticSearchModal extends Modal {
     }
     const actions = container.createDiv({ cls: "ai-semantic-refinement-actions" });
     if (this.refined) {
+      if (this.session.local) container.createEl("p", { text: tr("@rerank.local.original"), cls: "setting-item-description" });
       for (const mode of ["original", "refined"] as const) {
         const selected = (mode === "refined") === this.showRefined;
         const button = actions.createEl("button", { text: tr(`@rerank.manual.${mode}`),
@@ -256,11 +257,28 @@ export class SemanticSearchModal extends Modal {
       return;
     }
     const disclosureId = `ai-rerank-disclosure-${this.session.id}`;
-    const button = actions.createEl("button", { text: tr("@rerank.manual.refine"),
+    const session = this.session;
+    const local = session.local;
+    const button = actions.createEl("button", { text: tr(local ? "@rerank.local.preview" : "@rerank.manual.refine"),
       attr: { "data-rerank-action": "refine", "aria-describedby": disclosureId } });
     button.disabled = this.refining || this.original.length < 2;
-    button.addEventListener("click", () => { void this.runRefinement(button); });
-    container.createEl("p", { text: tr(this.retry ? "@rerank.manual.retry" : "@rerank.manual.disclosure", {
+    let inspected = false;
+    button.addEventListener("click", () => {
+      if (!local || inspected) { void this.runRefinement(button); return; }
+      button.disabled = true;
+      void local.preview().then(text => {
+        if (this.session !== session || !button.isConnected) return;
+        container.createEl("pre", { text, attr: { tabindex: "0" } });
+        inspected = true;
+        button.setText(tr("@rerank.local.send"));
+        button.disabled = false;
+        button.focus();
+      }).catch(() => {
+        if (this.session === session) this.setStatus(tr("@rerank.local.failed"), "error");
+      });
+    });
+    container.createEl("p", { text: local ? tr("@rerank.local.notice", { endpoint: local.endpoint }) :
+      tr(this.retry ? "@rerank.manual.retry" : "@rerank.manual.disclosure", {
       provider: this.session.provider === "routerai" ? "RouterAI" : "OpenRouter",
     }),
       cls: "setting-item-description", attr: { id: disclosureId } });

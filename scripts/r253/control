@@ -1,0 +1,16 @@
+#!/bin/bash
+set -uC
+function runInstrument {
+ local name="$1"
+ shift
+ local rc=0
+ "$@" > "$BASE/runs/$name.log" 2>&1 || rc=$?
+ echo "$name exit $rc"
+ sha256sum --quiet -c "$BASE/runs/production.hash" || exit 1
+}
+runInstrument control-bge python3 -B scripts/r253/bge.py
+runInstrument control-miyo python3 -B scripts/r253/miyo.py
+for arm in smart-lookup smart-connections;do
+ runInstrument control-$arm python3 -B scripts/r253/lookup.py "$arm"
+done
+python3 -B scripts/r253/desktop.py control RET copilot copilot

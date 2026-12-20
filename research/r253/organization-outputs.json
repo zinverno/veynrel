@@ -1,0 +1,192 @@
+[
+  {
+    "id": "0096efddacdb59b8",
+    "path": "Inbox/17e9c1b26d.md",
+    "status": "ambiguous"
+  },
+  {
+    "id": "7b9082157a42a132",
+    "path": "Inbox/167cdf17b6.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "drum-groove-brushes-sticks",
+      "projectId": null
+    }
+  },
+  {
+    "id": "ac7066ebc399c337",
+    "path": "Inbox/24a0c249f6.md",
+    "status": "ambiguous"
+  },
+  {
+    "id": "0582107257983aca",
+    "path": "Inbox/3afc057bac.md",
+    "status": "unclassified"
+  },
+  {
+    "id": "0717bfec4b1001a5",
+    "path": "Inbox/5d114f5c5b.md",
+    "status": "resolved",
+    "folder": "Design",
+    "fields": {
+      "typeId": "design",
+      "title": "compact-wordmark-identity",
+      "projectId": null
+    }
+  },
+  {
+    "id": "98e84483b16fb472",
+    "path": "Inbox/0e9c10535e.md",
+    "status": "resolved",
+    "folder": "Botany",
+    "fields": {
+      "typeId": "botany",
+      "title": "fern-frond-spore-clusters",
+      "projectId": null
+    }
+  },
+  {
+    "id": "515bcddcf2616d4f",
+    "path": "Inbox/91363aecef.md",
+    "status": "resolved",
+    "folder": "Design",
+    "fields": {
+      "typeId": "design",
+      "title": "search-icon-outline-fix",
+      "projectId": null
+    }
+  },
+  {
+    "id": "734d4b333d467e7d",
+    "path": "Inbox/660b1b8cc8.md",
+    "status": "unclassified"
+  },
+  {
+    "id": "aded6276bbec46d0",
+    "path": "Inbox/eb7c6cd231.md",
+    "status": "resolved",
+    "folder": "Botany",
+    "fields": {
+      "typeId": "botany",
+      "title": "bean-seed-germination-observation",
+      "projectId": null
+    }
+  },
+  {
+    "id": "a2e569ed0ff50cd2",
+    "path": "Inbox/ade3f09b21.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "quartet-rehearsal-note",
+      "projectId": null
+    }
+  },
+  {
+    "id": "8fa195d11ea95870",
+    "path": "Inbox/df1cf38690.md",
+    "status": "invalid"
+  },
+  {
+    "id": "b27396f785f3385f",
+    "path": "Inbox/e5673708df.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "пересадка-электричка-расписание",
+      "projectId": null
+    }
+  },
+  {
+    "id": "0a80d541cb58cb34",
+    "path": "Inbox/5bbd221a50.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "freight-terminal-container-trains",
+      "projectId": null
+    }
+  },
+  {
+    "id": "97f4e72600fe9b69",
+    "path": "Inbox/e1adade211.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "verse-chorus-bass-third-transition",
+      "projectId": null
+    }
+  },
+  {
+    "id": "94fe551b515ad833",
+    "path": "Inbox/79cf230f63.md",
+    "status": "resolved",
+    "folder": "Transport",
+    "fields": {
+      "typeId": "transport",
+      "title": "ferry-crossings-schedule",
+      "projectId": null
+    }
+  },
+  {
+    "id": "8f087eefb9e525f6",
+    "path": "Inbox/6dc77f26a5.md",
+    "status": "resolved",
+    "folder": "Music",
+    "fields": {
+      "typeId": "music",
+      "title": "choir-cadence-rehearsal",
+      "projectId": null
+    }
+  },
+  {
+    "id": "32da644c0280bc28",
+    "path": "Inbox/08cc16b2a0.md",
+    "status": "resolved",
+    "folder": "Botany",
+    "fields": {
+      "typeId": "botany",
+      "title": "young-stem-cross-section",
+      "projectId": null
+    }
+  },
+  {
+    "id": "770f721aa4009052",
+    "path": "Inbox/6ba8980afb.md",
+    "status": "resolved",
+    "folder": "Design",
+    "fields": {
+      "typeId": "design",
+      "title": "cover-grid-layout",
+      "projectId": null
+    }
+  },
+  {
+    "id": "35e0b69efecc10ae",
+    "path": "Inbox/bd4b9580f3.md",
+    "status": "resolved",
+    "folder": "Design",
+    "fields": {
+      "typeId": "design",
+      "title": "field-label-layout-fix",
+      "projectId": null
+    }
+  },
+  {
+    "id": "8663737309965419",
+    "path": "Inbox/0c45f714f6.md",
+    "status": "resolved",
+    "folder": "Botany",
+    "fields": {
+      "typeId": "botany",
+      "title": "siren-listya-supoprotivnoe",
+      "projectId": null
+    }
+  }
+]

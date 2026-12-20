@@ -1,0 +1,102 @@
+[
+  {
+    "id": "0717bfec4b1001a5",
+    "target": "Design",
+    "reason": "A visual identity system adapted to different packaging sizes."
+  },
+  {
+    "id": "aded6276bbec46d0",
+    "target": "Botany",
+    "reason": "Описание стадий прорастания семени."
+  },
+  {
+    "id": "32da644c0280bc28",
+    "target": "Botany",
+    "reason": "A description of stem anatomy and plant tissue."
+  },
+  {
+    "id": "8fa195d11ea95870",
+    "target": "Transport",
+    "reason": "Оборот автобусов и интервал движения на маршруте."
+  },
+  {
+    "id": "770f721aa4009052",
+    "target": "Design",
+    "reason": "Типографика и вёрстка печатного издания."
+  },
+  {
+    "id": "35e0b69efecc10ae",
+    "target": "Design",
+    "reason": "Компоновка элементов формы в адаптивном интерфейсе."
+  },
+  {
+    "id": "ac7066ebc399c337",
+    "target": null,
+    "reason": "Отдельные наблюдения о развитии растения и движении трамвая без главной темы."
+  },
+  {
+    "id": "b27396f785f3385f",
+    "target": "Transport",
+    "reason": "Сопоставление расписаний железнодорожных рейсов."
+  },
+  {
+    "id": "0a80d541cb58cb34",
+    "target": "Transport",
+    "reason": "Movement of cargo between rail and road services."
+  },
+  {
+    "id": "a2e569ed0ff50cd2",
+    "target": "Music",
+    "reason": "Наблюдения об исполнении партии и ритме камерного ансамбля."
+  },
+  {
+    "id": "0582107257983aca",
+    "target": null,
+    "reason": "An astronomical observation falls outside the available topics."
+  },
+  {
+    "id": "94fe551b515ad833",
+    "target": "Transport",
+    "reason": "Ferry operations and passenger service schedules."
+  },
+  {
+    "id": "97f4e72600fe9b69",
+    "target": "Music",
+    "reason": "Разбор гармонии и мелодии песни."
+  },
+  {
+    "id": "0096efddacdb59b8",
+    "target": null,
+    "reason": "Chamber repertoire and poster typography have equal weight."
+  },
+  {
+    "id": "7b9082157a42a132",
+    "target": "Music",
+    "reason": "Comparison of percussion techniques and instrumental balance."
+  },
+  {
+    "id": "8663737309965419",
+    "target": "Botany",
+    "reason": "Наблюдение за листорасположением и почками растения."
+  },
+  {
+    "id": "8f087eefb9e525f6",
+    "target": "Music",
+    "reason": "A rehearsal note on pitch and timing in choral singing."
+  },
+  {
+    "id": "98e84483b16fb472",
+    "target": "Botany",
+    "reason": "Observation of reproductive structures on a fern."
+  },
+  {
+    "id": "515bcddcf2616d4f",
+    "target": "Design",
+    "reason": "Visual consistency and legibility of interface icons."
+  },
+  {
+    "id": "734d4b333d467e7d",
+    "target": null,
+    "reason": "Кулинарная запись о приготовлении теста вне четырёх категорий."
+  }
+]
