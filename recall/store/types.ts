@@ -8,7 +8,7 @@ export interface RecallStoragePort {
   read(): Promise<string | null>;
   /** Required before rewriting a loaded legacy schema; preserve exact original contents. */
   backupOriginal?(contents: string, target?: number): Promise<void>;
-  write(contents: string, previous?: string | null, guard?: () => Promise<void>): Promise<void>;
+  write(contents: string, previous?: string | null, guard?: () => Promise<void>, rollingBackup?: boolean): Promise<void>;
 }
 
 export interface RecallCardsSnapshot {

@@ -86,9 +86,11 @@ export function previewHistory(raw: string, local: readonly ReviewEvent[]) {
   const data: unknown = JSON.parse(raw);
   if (!isRecord(data) || !hasOnlyKeys(data,["version","events"]) || data.version !== 1 || !validEvents(data.events)) throw Error("Invalid history");
   const ids = new Map(local.map(e => [e.id,e]));
+  // Compare validated flat records including nested policy/schedule keys independent of disk key order.
+  const signature = (e: ReviewEvent) => JSON.stringify(e,[...new Set([...Object.keys(e),...Object.keys(e.before),...Object.keys(e.policy)])].sort());
   for (const e of data.events) {
     const existing = ids.get(e.id);
-    if (existing && JSON.stringify(existing) !== JSON.stringify(e)) throw Error("Event collision");
+    if (existing && signature(existing) !== signature(e)) throw Error("Event collision");
   }
   return { events: data.events, additions: data.events.filter(e => !ids.has(e.id)).length };
 }

@@ -1,0 +1,92 @@
+{
+  "accuracy": 0.13333333333333333,
+  "adapter": "68261cc0305e4e2d64c440090b39ca765fcc63828d04f3725700b5c91622f00e",
+  "assigned": 120,
+  "by_class": {
+    "conflict": {
+      "f1": 0.125,
+      "fn": 28,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.06666666666666667,
+      "tp": 2
+    },
+    "duplicate": {
+      "f1": 0.3333333333333333,
+      "fn": 24,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.2,
+      "tp": 6
+    },
+    "related": {
+      "f1": 0.38095238095238093,
+      "fn": 22,
+      "fp": 4,
+      "precision": 0.6666666666666666,
+      "recall": 0.26666666666666666,
+      "tp": 8
+    },
+    "unrelated": {
+      "f1": 0.0,
+      "fn": 30,
+      "fp": 0,
+      "precision": null,
+      "recall": 0.0,
+      "tp": 0
+    }
+  },
+  "calls": 0,
+  "confusion": [
+    {
+      "actual": "conflict",
+      "n": 2,
+      "predicted": "conflict"
+    },
+    {
+      "actual": "conflict",
+      "n": 2,
+      "predicted": "related"
+    },
+    {
+      "actual": "conflict",
+      "n": 26,
+      "predicted": "uncertain"
+    },
+    {
+      "actual": "duplicate",
+      "n": 6,
+      "predicted": "duplicate"
+    },
+    {
+      "actual": "duplicate",
+      "n": 24,
+      "predicted": "uncertain"
+    },
+    {
+      "actual": "related",
+      "n": 8,
+      "predicted": "related"
+    },
+    {
+      "actual": "related",
+      "n": 22,
+      "predicted": "uncertain"
+    },
+    {
+      "actual": "unrelated",
+      "n": 2,
+      "predicted": "related"
+    },
+    {
+      "actual": "unrelated",
+      "n": 28,
+      "predicted": "uncertain"
+    }
+  ],
+  "correct": 16,
+  "inputSHA256": "a39d131f567cfe373a3f6c79ab321b08d55c39cff8053884bce245d6a022441c",
+  "labelSHA256": "8596100627d753f654e8a2594adb95e2b51f34ea08535350a427f958c8e38d47",
+  "split": "holdout",
+  "unclassified": 100
+}

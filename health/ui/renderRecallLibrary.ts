@@ -1,10 +1,10 @@
 import { exerciseOf } from "../../recall/domain/exercise";
 import { localLabel as l } from "../../i18n";
 import type { RecallProductPort } from "../../recall/product/types";
-import { qualityPairs, type Finding } from "../../recall/quality";
+import { sourceLeads, qualityPairs, type Finding } from "../../recall/quality";
 import { healthButton } from "./renderHealthHome";
 
-export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort, open: (path: string) => void) {
+export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort, open: (path: string) => void, semantic?: import("../semanticIntelligencePort").SemanticIntelligencePort) {
   const box = parent.createEl("details", { cls: "veynrel-health-home veynrel-recall-draft" });
   box.setAttribute("data-recall-panel","library");
   box.createEl("summary", { text: l("Карточки и качество", "Cards and quality") });
@@ -26,6 +26,7 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
     const source = (parent: HTMLElement, path: string) =>
       healthButton(parent, path, () => open(path), "recall-edit-source").addClass("veynrel-quiet", "veynrel-recall-source");
     const names = {
+      similar: l("Похожи заметки по локальному индексу. Сверьте цель карточек и актуальность источников.", "Similar notes in the local index. Check card goals and source freshness."),
       duplicate: l("Текст совпадает", "Same text"),
       conflict: l("Один вопрос, разные ответы. Сверьте условия.", "Same question, different answers. Check conditions."),
       related: l("Общие слова. Сверьте учебную цель.", "Shared terms. Compare the learning goals."),
@@ -39,9 +40,11 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
       for (const f of findings.slice(0,100)) {
         const row = results.createEl("details");
         row.createEl("summary", { text: names[f.kind] + " · " + (f.cards[0]?.question ?? f.quote) });
+        if (f.score !== undefined) row.createEl("p",{text:l("Косинусная близость заметок · ","Note cosine similarity · ")+f.score.toFixed(3)});
         if (f.quote) row.createEl("blockquote", { text: f.quote });
         for (const c of f.cards) {
-          row.createEl("p", { text: c.question + " → " + c.answer });
+          const item = exerciseOf(c);
+          row.createEl("p", { text: (item?.prompt ?? c.question) + " → " + (item?.answers.join(" · ") ?? c.answer) });
           source(row, c.path);
         }
         healthButton(row, l("Отложить", "Defer"), () => row.remove(), "recall-defer");
@@ -75,6 +78,15 @@ export function renderRecallLibrary(parent: HTMLElement, port: RecallProductPort
             const ids = saved.memory.suspended;
             void port.configureStudy!({ ...saved.memory, suspended: paused ? ids.filter(id => id !== c.id) : [...ids,c.id] }, saved.revision);
           }, "recall-suspend");
+        }
+        if (semantic?.recallSources && port.verifyStudy && semantic.getSnapshot().state === "ready") {
+          healthButton(row, l("Сравнить по локальному индексу", "Compare using local index"), () => void run(async signal => {
+            await port.verifyStudy!(c.id,signal);
+            const sources = await semantic.recallSources!(c.path,new Set(cards.map(other=>other.path)),signal);
+            const leads = sourceLeads(c,cards,sources);
+            for (const lead of leads) await port.verifyStudy!(lead.cards[1].id,signal);
+            return leads;
+          }),"recall-local-index");
         }
         const idea = row.createEl("input", { type: "text", placeholder: l("Фрагмент из заметки", "Note excerpt"),
           attr: { "aria-label": l("Проверить охват фрагмента", "Check excerpt coverage"), maxlength: "1200" } });

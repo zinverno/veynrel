@@ -291,3 +291,22 @@ describe("Recall review service APIs", () => {
     expect(f.storage.write).not.toHaveBeenCalled();
   });
 });
+
+it("selects the same first card as the full sorted queue after grades, caps and suspension",async()=>{
+  const f=fixture();
+  f.vault.read.mockResolvedValue("## Flashcards\nQ::A\nB::C\nD::E");
+  const s=f.service;
+  await s.initialize(); await s.scan(signal());
+  const first=s.listDue(100)[0];
+  expect(s.listDue(100,1)).toEqual([first]);
+  await s.reviewCard(first.id,"good",200);
+  expect(s.library({}).find(c=>c.id===first.id)).toEqual(s.getCard(first.id));
+  const {revision,memory}=s.history();
+  memory.policy.newLimit=1;
+  await s.configure(memory,revision);
+  expect(s.listDue(201,1)).toEqual([]);
+  expect(s.listDue(1e7,1)).toEqual(s.listDue(1e7).slice(0,1));
+  const update=s.history();
+  await s.configure({...update.memory,suspended:[first.id]},update.revision);
+  expect(s.listDue(1e7,1)).toEqual([]);
+});

@@ -1,4 +1,4 @@
-import { emptyMemory, stateHash, type Memory, type ReviewEvent } from "./memory";
+import { remaining, emptyMemory, stateHash, type Memory, type ReviewEvent } from "./memory";
 import type { StudyPolicy } from "../scheduler/policy";
 import { compareStrings, isTimestamp } from "../../health/domain/validation";
 import { stableHash } from "../../utils/stableHash";
@@ -70,6 +70,10 @@ export class RecallStore {
     const events = this.snapshot.memory?.events;
     const event = events?.[events.length-1];
     return event?.mode === "review" && this.snapshot.cards[event.card]?.state === "active" ? event.id : undefined;
+  }
+  availability(at: number) {
+    const saved = this.snapshot.memory ?? emptyMemory();
+    return { ...remaining(saved,at), suspended:new Set(saved.suspended) };
   }
   memory(): Memory { return structuredClone(this.snapshot.memory ?? emptyMemory()); }
 
@@ -207,7 +211,7 @@ export class RecallStore {
         this.migrationOriginal = undefined;
         await options.beforeCommit?.(); throwIfAborted(options.signal);
       }
-      await this.storage.write(raw, next.version === 5 ? this.previous : undefined, options.beforeCommit);
+      await this.storage.write(raw, next.version === 5 ? this.previous : undefined, options.beforeCommit, this.snapshot.version === 5);
       this.previous = raw;
     }
     catch {

@@ -16,6 +16,7 @@ interface SemanticEngine {
   openSearch(query?: string): void;
   openSimilarNotes(): void;
   openPotentialDuplicates(): void;
+  recallSources?: SemanticIntelligencePort["recallSources"];
 }
 
 const PROVIDERS: Record<SemanticSetupMode, EmbeddingProviderId> = {
@@ -92,6 +93,11 @@ export class SemanticIntelligenceController implements SemanticIntelligencePort 
     if (this.getSnapshot().state !== "incompatible") return;
     await this.run("rebuild", () => this.engine.rebuildIndex());
   }
+  async recallSources(path:string, allowed:ReadonlySet<string>, signal:AbortSignal) {
+    if (signal.aborted || this.getSnapshot().state !== "ready" || !this.engine.recallSources) throw Error("Unavailable");
+    return this.engine.recallSources(path,allowed,signal);
+  }
+
   openSearch(query?: string): void {
     if (this.getSnapshot().state !== "ready") return;
     if (query === undefined) this.engine.openSearch(); else this.engine.openSearch(query);

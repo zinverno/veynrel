@@ -18,8 +18,8 @@ R17-06,R17,Stale source,Поздняя правка/rename/delete защищен
 R17-07,R17,Apply and undo,"Проверяемая вставка, импорт, отмена",before/after hashes,PASS,"Loopback drafts, cancel, late edit, exact Undo/Redo and path reuse",research/benchmark-lab/runs/R17/quoted-draft.json
 R17-08,R17,Batch recovery,После restart нет повторной отправки сохранённого ответа,native journal,NOT_RUN,,
 R17-09,R17,Exact duplicates,"В рамках объявленной нормализации, identity не теряется",pair fixture,PASS,"Exact normalized candidate, no mutations",recall/intelligence.test.ts
-R17-10,R17,Semantic duplicates,Одинаковая учебная цель; related не сливается,blind pairs,NOT_RUN,"Local shortlist and single-note literal audit only, broader gates pending",research/benchmark-lab/runs/R17/NOTES.md
-R17-11,R17,Conflict detection,Версия/условие/направление учитываются,blind pairs,NOT_RUN,"Local shortlist and single-note literal audit only, broader gates pending",research/benchmark-lab/runs/R17/NOTES.md
+R17-10,R17,Semantic duplicates,Одинаковая учебная цель; related не сливается,blind pairs,FAIL,6 of 30 duplicate and 2 of 30 conflict pairs. Similar indexed sources are leads only,research/benchmark-lab/runs/R21/holdout-local.json
+R17-11,R17,Conflict detection,Версия/условие/направление учитываются,blind pairs,FAIL,6 of 30 duplicate and 2 of 30 conflict pairs. Similar indexed sources are leads only,research/benchmark-lab/runs/R21/holdout-local.json
 R17-12,R17,Gap coverage,"Только выбранные источники, нет вывода о памяти",gold atoms,NOT_RUN,"Local shortlist and single-note literal audit only, broader gates pending",research/benchmark-lab/runs/R17/NOTES.md
 R17-13,R17,Stale evidence,"Устаревшая опора видима, нет автозаписи",native source changes,NOT_RUN,"Local shortlist and single-note literal audit only, broader gates pending",research/benchmark-lab/runs/R17/NOTES.md
 R17-14,R17,Manual resolution,Keep/edit/defer/suspend без автоматического merge,native audit,NOT_RUN,"Local shortlist and single-note literal audit only, broader gates pending",research/benchmark-lab/runs/R17/NOTES.md
@@ -27,8 +27,8 @@ R17-15,R17,Quality target,≥95% полезных карточек на independ
 R17-16,R17,Source coverage,≥90% достаточных источников с полезной карточкой,independent metrics,BLOCKED,"No paid comparison authority, live outputs and blinded adjudication absent",research/benchmark-lab/holdout-receipt.json
 R17-17,R17,Atom coverage,≥85% значимых gold-идей,independent metrics,BLOCKED,"No paid comparison authority, live outputs and blinded adjudication absent",research/benchmark-lab/holdout-receipt.json
 R17-18,R17,Abstention,≥90% недостаточных источников без выдумок,independent metrics,BLOCKED,"No paid comparison authority, live outputs and blinded adjudication absent",research/benchmark-lab/holdout-receipt.json
-R17-19,R17,Audit precision,≥0.95 precision per duplicate/conflict,pair metrics,NOT_RUN,,
-R17-20,R17,Audit recall,≥0.85 recall per duplicate/conflict,pair metrics,NOT_RUN,,
+R17-19,R17,Audit precision,≥0.95 precision per duplicate/conflict,pair metrics,PASS,"Point estimates only 6/6 and 2/2. Very small prediction denominators, recall gate failed",research/benchmark-lab/runs/R21/holdout-local.json
+R17-20,R17,Audit recall,≥0.85 recall per duplicate/conflict,pair metrics,FAIL,6 of 30 duplicate and 2 of 30 conflict pairs. Similar indexed sources are leads only,research/benchmark-lab/runs/R21/holdout-local.json
 R17-21,R17,No hidden requests,Семантический аудит не делает скрытых embedding/rerank,network trace,NOT_RUN,,
 R18-01,R18,FSRS-6 parity,Default v1 сохраняет точную проверенную математику,pinned independent oracle,PASS,"6 py-fsrs traces including nonmonotone time and DST duration, default unchanged",research/benchmark-lab/parity.test.ts
 R18-02,R18,Legacy load,v1–v4 миграция без потери IDs/retired/schedules,migration tests,PASS,"Legacy suites and v4 source ownership, byte-preserving backups",recall/store/schemaV3.test.ts
@@ -75,17 +75,17 @@ R20-08,R20,Financial gate,"Decimal receipts and unknown reserve, no paid auto re
 R20-09,R20,Replay vs live,Physical calls and stored results distinguished,provenance,PASS,"Immutable offline Pine replay manifest, 20 assigned path observations. No live quality ranking",research/benchmark-lab/runs/R20/replay/run.json
 R20-10,R20,Reproducibility,"Offline CLI reruns baseline, CI never paid",reproduction log,PASS,"11 offline checks including deterministic replay, exact paired test, clustered CI, Decimal receipts and held unknown",research/benchmark-lab/tools/test_lab.py
 R20-11,R20,Public sanitization,No secret/private notes/restricted dataset,scan,NOT_RUN,,
-R21-01,R21,Recall matched,"Same model, source and budget vs native controls",paired metrics,NOT_RUN,,
-R21-02,R21,Recall best configs,Separate best supported settings,full-stack table,NOT_RUN,,
-R21-03,R21,Scheduler,Parity and predictive performance distinct,reference logs,NOT_RUN,,
-R21-04,R21,Organization,"Correct safe Apply/all, coverage and wrong links",common panel,NOT_RUN,,
-R21-05,R21,Retrieval,"Same pool rerank vs full retrieval, negatives",nDCG/MRR/Recall,NOT_RUN,,
-R21-06,R21,Health,Supported-class precision/recall/F1 and scope,oracle,NOT_RUN,,
-R21-07,R21,Performance,"Cold/warm rotated 1k/5k/10k, no >20% critical regression",raw timings,NOT_RUN,,
-R21-08,R21,Economics,"Confirmed spend/useful result, reserve separate",ledger,NOT_RUN,,
+R21-01,R21,Recall matched,"Same model, source and budget vs native controls",paired metrics,BLOCKED,"No fresh matched live or historical personal logs. Prior panels separately recalculated, no current quality or price rank",research/benchmark-lab/runs/R21/LEADERBOARD.md
+R21-02,R21,Recall best configs,Separate best supported settings,full-stack table,BLOCKED,"No fresh matched live or historical personal logs. Prior panels separately recalculated, no current quality or price rank",research/benchmark-lab/runs/R21/LEADERBOARD.md
+R21-03,R21,Scheduler,Parity and predictive performance distinct,reference logs,BLOCKED,"No fresh matched live or historical personal logs. Prior panels separately recalculated, no current quality or price rank",research/benchmark-lab/runs/R21/LEADERBOARD.md
+R21-04,R21,Organization,"Correct safe Apply/all, coverage and wrong links",common panel,BLOCKED,"No fresh matched live or historical personal logs. Prior panels separately recalculated, no current quality or price rank",research/benchmark-lab/runs/R21/LEADERBOARD.md
+R21-05,R21,Retrieval,"Same pool rerank vs full retrieval, negatives",nDCG/MRR/Recall,BLOCKED,"No fresh matched live or historical personal logs. Prior panels separately recalculated, no current quality or price rank",research/benchmark-lab/runs/R21/LEADERBOARD.md
+R21-06,R21,Health,Supported-class precision/recall/F1 and scope,oracle,BLOCKED,"No fresh matched live or historical personal logs. Prior panels separately recalculated, no current quality or price rank",research/benchmark-lab/runs/R21/LEADERBOARD.md
+R21-07,R21,Performance,"Cold/warm rotated 1k/5k/10k, no >20% critical regression",raw timings,FAIL,7 medians over threshold before optimization. Final matched series tracked separately,research/benchmark-lab/runs/R21/perf-v1.json
+R21-08,R21,Economics,"Confirmed spend/useful result, reserve separate",ledger,BLOCKED,"No fresh matched live or historical personal logs. Prior panels separately recalculated, no current quality or price rank",research/benchmark-lab/runs/R21/LEADERBOARD.md
 R21-09,R21,Safety regressions,"P0=0, protected data, MOC, consent, no repeat",hashes/traces,NOT_RUN,,
-R21-10,R21,Holdout integrity,"No tuning on test, failed panels retained",freeze checks,NOT_RUN,,
-R21-11,R21,Rank claims,Highest observed vs established superiority distinguished,report,NOT_RUN,,
+R21-10,R21,Holdout integrity,"No tuning on test, failed panels retained",freeze checks,PASS,"One 120-pair locked assessment, two fixed arms. No further tuning on this set and no global leaderboard",research/benchmark-lab/runs/R21/FREEZE.md
+R21-11,R21,Rank claims,Highest observed vs established superiority distinguished,report,PASS,"One 120-pair locked assessment, two fixed arms. No further tuning on this set and no global leaderboard",research/benchmark-lab/runs/R21/FREEZE.md
 R22-01,R22,Candidate pinned,Exact install assets and integrated HEAD,build receipt,NOT_RUN,,
 R22-02,R22,Existing data preserved,"2.5.0 and #172 upgrade, legacy migration",native hashes,NOT_RUN,,
 R22-03,R22,Regression suite,Vitest/TS/lint/build/mutation/CI,CI receipts,NOT_RUN,,
