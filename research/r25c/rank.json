@@ -1,0 +1,150 @@
+{
+  "separate": {
+    "total": {
+      "pairs": 61776,
+      "duplicate": 48,
+      "conflict": 48,
+      "related": 60,
+      "unrelated": 20,
+      "unknown": 61600
+    },
+    "all": {
+      "pairs": 1851,
+      "duplicate": 46,
+      "conflict": 48,
+      "related": 59,
+      "unrelated": 9,
+      "unknown": 1689
+    },
+    "full": {
+      "pairs": 1810,
+      "duplicate": 41,
+      "conflict": 38,
+      "related": 55,
+      "unrelated": 9,
+      "unknown": 1667
+    },
+    "indexed": {
+      "pairs": 492,
+      "duplicate": 46,
+      "conflict": 48,
+      "related": 59,
+      "unrelated": 9,
+      "unknown": 330
+    },
+    "focus": {
+      "pairs": 437,
+      "duplicate": 38,
+      "conflict": 34,
+      "related": 51,
+      "unrelated": 9,
+      "unknown": 305
+    },
+    "deep": {
+      "pairs": 1242,
+      "duplicate": 46,
+      "conflict": 48,
+      "related": 59,
+      "unrelated": 9,
+      "unknown": 1080
+    },
+    "adaptive": {
+      "pairs": 1197,
+      "duplicate": 40,
+      "conflict": 37,
+      "related": 53,
+      "unrelated": 9,
+      "unknown": 1058
+    },
+    "six": {
+      "pairs": 1139,
+      "duplicate": 41,
+      "conflict": 36,
+      "related": 54,
+      "unrelated": 9,
+      "unknown": 999
+    },
+    "semantic": {
+      "pairs": 193,
+      "duplicate": 44,
+      "conflict": 48,
+      "related": 58,
+      "unrelated": 4,
+      "unknown": 39
+    }
+  },
+  "dense": {
+    "total": {
+      "pairs": 210,
+      "duplicate": 18,
+      "conflict": 12,
+      "related": 33,
+      "unrelated": 147,
+      "unknown": 0
+    },
+    "all": {
+      "pairs": 161,
+      "duplicate": 18,
+      "conflict": 12,
+      "related": 33,
+      "unrelated": 98,
+      "unknown": 0
+    },
+    "deep": {
+      "pairs": 161,
+      "duplicate": 18,
+      "conflict": 12,
+      "related": 33,
+      "unrelated": 98,
+      "unknown": 0
+    },
+    "full": {
+      "pairs": 144,
+      "duplicate": 18,
+      "conflict": 12,
+      "related": 33,
+      "unrelated": 81,
+      "unknown": 0
+    },
+    "indexed": {
+      "pairs": 24,
+      "duplicate": 0,
+      "conflict": 0,
+      "related": 3,
+      "unrelated": 21,
+      "unknown": 0
+    },
+    "focus": {
+      "pairs": 24,
+      "duplicate": 0,
+      "conflict": 0,
+      "related": 3,
+      "unrelated": 21,
+      "unknown": 0
+    },
+    "adaptive": {
+      "pairs": 144,
+      "duplicate": 18,
+      "conflict": 12,
+      "related": 33,
+      "unrelated": 81,
+      "unknown": 0
+    },
+    "six": {
+      "pairs": 78,
+      "duplicate": 12,
+      "conflict": 9,
+      "related": 27,
+      "unrelated": 30,
+      "unknown": 0
+    },
+    "semantic": {
+      "pairs": 14,
+      "duplicate": 0,
+      "conflict": 0,
+      "related": 0,
+      "unrelated": 14,
+      "unknown": 0
+    }
+  }
+}

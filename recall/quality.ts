@@ -38,22 +38,32 @@ export async function qualityPairs(cards: RecallCard[], signal: AbortSignal): Pr
 }
 
 /** Show either-direction retrieval even when the automatic rules abstain. */
-export async function reviewNeighbors(card: RecallCard, cards: RecallCard[], signal: AbortSignal, lead?: Finding): Promise<Finding[]> {
+export async function reviewNeighbors(card: RecallCard, cards: RecallCard[], signal: AbortSignal, lead?: Finding, deep=false): Promise<Finding[]> {
   const seed=cards.findIndex(c=>c.id===card.id && c.fingerprint===card.fingerprint);
   if (seed<0) throw Error("Missing card");
   const first=new Map<number,Finding>(), other=new Map<number,Finding>();
   const indexed=lead?.kind==="similar" && lead.cards[0]===card && (lead.score ?? 0)>0 ? cards.indexOf(lead.cards[1]) : -1;
-  if(indexed>=0 && indexed!==seed)
-    first.set(indexed,{kind:"similar",score:lead?.score,cards:[card,cards[indexed]],priority:true});
-  await visitPairs(cards,signal,(i,j,kind,exact,priority)=>{
+  if(indexed>=0 && indexed!==seed) {
+    for(const peer of lead!.cards.slice(1,deep ? 4 : 2)) {
+      const index=cards.indexOf(peer);
+      if(index>=0 && index!==seed && peer.path===cards[indexed].path)
+        first.set(index,{kind:"similar",score:lead?.score,cards:[card,peer],priority:true});
+    }
+  }
+  if(deep) {
+    // The note index excludes the current source, including its other cards.
+    for(const peer of rankPeers(card,cards.filter(c=>c!==card && c.path===card.path)))
+      first.set(cards.indexOf(peer),{kind:"candidate",cards:[card,peer],priority:true});
+  }
+  await visitPairs(cards,signal,(i,j,kind,exact,priority,expanded)=>{
     if (i!==seed && j!==seed) return;
     const peer=i===seed ? j : i;
     // Either direction may promote the pair. Keep the lexical verdict separate from note similarity.
-    const promote=priority || first.has(peer);
+    const promote=(deep ? expanded : priority) || first.has(peer);
     const bucket=promote ? first : other;
     if (bucket.size>=100 && !bucket.has(peer)) return;
     bucket.set(peer,{kind:kind==="unrelated" ? "candidate" : kind,exact,cards:[card,cards[peer]],
-      priority:promote,score:peer===indexed ? lead?.score : undefined});
+      priority:promote,score:first.get(peer)?.score});
   });
   const findings=[...first.values()];
   for(const [peer,item] of other) {

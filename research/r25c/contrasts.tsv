@@ -1,0 +1,12 @@
+related	What is {x}'s least expensive plan?	Starter.	Which plan is the cheapest at {x}, and what does it cost?	Starter, five credits.
+related	В какое время открывается {x} при обычной работе?	В девять.	Когда открывается {x} при сокращённом рабочем дне?	В девять.
+related	Give an example of a fabric accepted at {x}.	Silk.	Назовите материал, который принимает {x}.	Лён.
+related	Which person founded the {x} group?	Marin Flores.	Какую организацию основал Марин Флорес?	Группу {x}.
+related	Какая длительность занятия рекомендована в {x}?	Полчаса.	Какая длительность занятия допустима в {x}?	До часа.
+related	Does {x} ever cancel for rain?	Yes.	Does {x} always cancel for rain?	No.
+related	Назовите один доступный вход в {x}.	Северный.	Через какой из входов можно попасть в {x}?	Через южный.
+related	What are the two steps of {x}?	Collect and filter.	Which step comes first in {x}?	Collect.
+duplicate	Is access to {x} forbidden on Sundays?	Yes.	Возможно ли посетить {x} в воскресенье?	Нет.
+duplicate	What is the exact weight limit at {x}?	0.2 kg.	Каков предел массы в {x}?	200 граммов.
+conflict	When must the {x} pass be returned?	Strictly before noon.	When must you return the {x} pass?	Only after noon.
+conflict	Разрешён ли въезд в {x} по средам без пропуска?	Нет.	Can someone enter {x} on Wednesday without a pass?	Yes.

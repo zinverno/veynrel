@@ -101,15 +101,16 @@ function fixture(raw?: string, onboarded = true, withAuthoring = false) {
   const processNote = vi.fn(async (_file: unknown, transform: (content: string) => string) => {
     const next = transform(await f.vault.read()); f.vault.read.mockResolvedValue(next); return next;
   });
+  const workspaceOn=vi.fn<(key:string,listener:()=>void)=>void>();
   if (withAuthoring) {
     Object.setPrototypeOf(f.note, mocks.TFile.prototype);
-    Object.assign(f.workspace, { getActiveFile: () => f.note, getLeavesOfType: () => [{ view: Object.assign(new mocks.MarkdownView(), { file: f.note }) }], on: vi.fn(), offref: vi.fn() });
+    Object.assign(f.workspace, { getActiveFile: () => f.note, getLeavesOfType: () => [{ view: Object.assign(new mocks.MarkdownView(), { file: f.note }) }], on: workspaceOn, offref: vi.fn() });
     Object.assign(f.vault, { process: processNote });
   }
   const authoring = withAuthoring ? new RecallAuthoringAdapter(f.app, { get: () => settings, update: vi.fn(), subscribe: () => vi.fn() }, f.product, build, undefined, async () => true) : undefined;
   const view = new VeynrelHealthView({ app: f.app } as never, health, toolsFixture(), undefined, f.product, undefined, authoring);
   const content = view.contentEl as unknown as InstanceType<typeof mocks.Element>;
-  return { ...f, view, content, health, authoring, build, settings, processNote, action: (key: string) => content.action(key)! };
+  return { ...f, view, content, health, authoring, build, settings, processNote, workspaceOn, action: (key: string) => content.action(key)! };
 }
 async function reviewFixture() {
   const f = fixture(); await f.view.onOpen(); go(f.content, "health", true); go(f.content, "recall"); await flush();
@@ -540,4 +541,20 @@ describe("Recall recovery and presentation", () => {
   it.each([[1, "1 день"], [2, "2 дня"], [5, "5 дней"], [21, "21 день"]])("uses Russian plural forms for %s days", (days, expected) => {
     setLanguage("ru"); expect(formatRecallInterval(Number(days) * 86_400_000)).toBe(expected);
   });
+});
+
+it("keeps the active Recall controls across identical workspace events and refreshes a changed source", async () => {
+  const f=fixture(undefined,true,true);
+  await f.view.onOpen();
+  go(f.content,"recall");
+  await flush();
+  const button=f.action("recall-authoring-create");
+  expect(button).toBeDefined();
+  const changed=f.workspaceOn.mock.calls.find(([key])=>key==="layout-change")![1];
+  changed();
+  expect(f.action("recall-authoring-create")).toBe(button);
+  vi.spyOn(f.app.workspace,"getActiveFile").mockReturnValue(null);
+  changed();
+  expect(f.content.action("recall-authoring-create")).not.toBe(button);
+  await f.view.onClose();
 });

@@ -1,0 +1,20 @@
+{
+  "quality": {
+    "positive": 24,
+    "negative": 8,
+    "emptyNegative": 0,
+    "nDCG10": 0.7689329730692197,
+    "MRR": 0.9791666666666666,
+    "P5": 0.4,
+    "recall5": 1.0,
+    "recall10": 1.0
+  },
+  "paired": {
+    "nDCG10Difference": -0.036959297616345185,
+    "nTopics": 8,
+    "bootstrap95": [
+      -0.16293675912344507,
+      0.08101495071912361
+    ]
+  }
+}
