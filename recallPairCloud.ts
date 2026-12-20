@@ -72,9 +72,14 @@ async function confirmReceipt(s:LanguageModelSettingsSnapshot,signal:AbortSignal
   const u=gen.usage;
   if(gen.id!==id || gen.model!==s.model || gen.provider!=="baidu" || gen.has_web_search!==false ||
     !amount(gen.total_cost) || gen.total_cost>RESERVE/100 || !isRecord(u) ||
-    !amount(u.input_tokens) || !Number.isSafeInteger(u.input_tokens) || !u.input_tokens || u.input_tokens>MAX_INPUT ||
+    !amount(u.input_tokens) || !Number.isSafeInteger(u.input_tokens) ||
     !amount(u.output_tokens) || !Number.isSafeInteger(u.output_tokens) || !u.output_tokens || u.output_tokens>MAX_OUTPUT)throw Error();
-  return {cost:gen.total_cost,input:u.input_tokens,output:u.output_tokens};
+  // Baidu receipts split cache hits out of the total reported as prompt_tokens.
+  const cached=u.input_cached_tokens===undefined ? 0 : u.input_cached_tokens;
+  if(!amount(cached) || !Number.isSafeInteger(cached))throw Error();
+  const input=u.input_tokens+cached;
+  if(!input || input>MAX_INPUT)throw Error();
+  return {cost:gen.total_cost,input,output:u.output_tokens};
 }
 
 export class PairBilling {

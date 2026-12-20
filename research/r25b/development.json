@@ -1,0 +1,260 @@
+{
+  "cards": 184,
+  "order": [
+    "duplicate",
+    "conflict",
+    "related",
+    "unrelated"
+  ],
+  "total": [
+    24,
+    24,
+    24,
+    20
+  ],
+  "variants": {
+    "either1": {
+      "pairs": 107,
+      "known": [
+        23,
+        23,
+        21,
+        8
+      ]
+    },
+    "mutual1": {
+      "pairs": 73,
+      "known": [
+        22,
+        22,
+        19,
+        7
+      ]
+    },
+    "mixed1": {
+      "pairs": 138,
+      "known": [
+        23,
+        23,
+        21,
+        9
+      ]
+    },
+    "either2": {
+      "pairs": 212,
+      "known": [
+        24,
+        23,
+        23,
+        9
+      ]
+    },
+    "mutual2": {
+      "pairs": 126,
+      "known": [
+        23,
+        22,
+        20,
+        9
+      ]
+    },
+    "mixed2": {
+      "pairs": 279,
+      "known": [
+        24,
+        23,
+        23,
+        9
+      ]
+    },
+    "either3": {
+      "pairs": 303,
+      "known": [
+        24,
+        23,
+        23,
+        9
+      ]
+    },
+    "mutual3": {
+      "pairs": 182,
+      "known": [
+        23,
+        22,
+        21,
+        9
+      ]
+    },
+    "mixed3": {
+      "pairs": 378,
+      "known": [
+        24,
+        23,
+        23,
+        9
+      ]
+    },
+    "either4": {
+      "pairs": 375,
+      "known": [
+        24,
+        23,
+        23,
+        9
+      ]
+    },
+    "mutual4": {
+      "pairs": 247,
+      "known": [
+        23,
+        23,
+        22,
+        9
+      ]
+    },
+    "mixed4": {
+      "pairs": 451,
+      "known": [
+        24,
+        23,
+        24,
+        9
+      ]
+    },
+    "either6": {
+      "pairs": 484,
+      "known": [
+        24,
+        23,
+        23,
+        9
+      ]
+    },
+    "mutual6": {
+      "pairs": 354,
+      "known": [
+        23,
+        23,
+        23,
+        9
+      ]
+    },
+    "mixed6": {
+      "pairs": 573,
+      "known": [
+        24,
+        23,
+        24,
+        9
+      ]
+    },
+    "either12": {
+      "pairs": 659,
+      "known": [
+        24,
+        23,
+        24,
+        9
+      ]
+    },
+    "mutual12": {
+      "pairs": 557,
+      "known": [
+        24,
+        23,
+        24,
+        9
+      ]
+    },
+    "mixed12": {
+      "pairs": 659,
+      "known": [
+        24,
+        23,
+        24,
+        9
+      ]
+    },
+    "either2-index1-0": {
+      "pairs": 235,
+      "known": [
+        24,
+        24,
+        24,
+        9
+      ]
+    },
+    "either2-index1-0.45": {
+      "pairs": 235,
+      "known": [
+        24,
+        24,
+        24,
+        9
+      ]
+    },
+    "either2-index1-0.6": {
+      "pairs": 234,
+      "known": [
+        24,
+        24,
+        24,
+        9
+      ]
+    },
+    "either2-index2-0": {
+      "pairs": 358,
+      "known": [
+        24,
+        24,
+        24,
+        9
+      ]
+    },
+    "either2-index2-0.45": {
+      "pairs": 358,
+      "known": [
+        24,
+        24,
+        24,
+        9
+      ]
+    },
+    "either2-index2-0.6": {
+      "pairs": 349,
+      "known": [
+        24,
+        24,
+        24,
+        9
+      ]
+    },
+    "either2-index8-0": {
+      "pairs": 1090,
+      "known": [
+        24,
+        24,
+        24,
+        10
+      ]
+    },
+    "either2-index8-0.45": {
+      "pairs": 1090,
+      "known": [
+        24,
+        24,
+        24,
+        10
+      ]
+    },
+    "either2-index8-0.6": {
+      "pairs": 875,
+      "known": [
+        24,
+        24,
+        24,
+        10
+      ]
+    }
+  }
+}

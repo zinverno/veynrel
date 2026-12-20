@@ -16,3 +16,15 @@ test("duplicate drafts are checked before suppression, contradictory answers fai
   await expect(read({quote:"wrong"})).rejects.toThrow("invalid-output");
   await expect(read({answer:"Five"})).rejects.toThrow("invalid-output");
 });
+
+test("opposite recall directions veto a positive vote, never decide a relation",()=>{
+  function check(label:string,answers:string,q1:string,a1:string,q2:string,a2:string) {
+    return readAdvice(JSON.stringify({...vote,label,answers,quotes:[q1,a1,q2,a2]}),
+      JSON.stringify([{question:q1,answers:[a1]},{question:q2,answers:[a2]}]));
+  }
+  expect(()=>check("D","equivalent","Who drew Map B?","Оля.","Что нарисовала Оля?","Map B.")).toThrow();
+  expect(()=>check("C","exclusive","Tag for New Bay?","X8","City with tag X8?","New Bay")).toThrow();
+  expect(check("R","compatible","Tag for New Bay?","X8","City with tag X8?","New Bay").kind).toBe("related");
+  expect(check("C","exclusive","Which value after 15?","12","Which value after 12?","5").kind).toBe("conflict");
+  expect(check("D","equivalent","Who signs for Ada?","Ada","Who signs for Ada?","Ada").kind).toBe("duplicate");
+});

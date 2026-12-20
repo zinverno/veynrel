@@ -112,3 +112,20 @@ test("invalid grounds are rejected independently of a settled bill",async()=>{
   expect(await prepare().send(signal,45,verify)).toEqual({cost:.03,advice:undefined});
   expect([...rows.values()][0]).toMatchObject({status:"settled",cost:.03,result:"rejected"});
 });
+
+test.each([0,72,123])("receipt counts %i cached tokens within the original total",async cached=>{
+  Object.assign(meta.generation.usage,{input_tokens:123-cached,input_cached_tokens:cached});
+  const {prepare,ledger}=fixture();
+  expect((await prepare().send(signal,45,verify)).advice?.kind).toBe("conflict");
+  expect(await ledger.pending()).toBeUndefined();
+  expect(call).toHaveBeenCalledTimes(1);
+});
+
+test.each([-1,null,0.5,"1",1,3500])("cache mismatch stays pending without a second request (%s)",async cached=>{
+  Object.assign(meta.generation.usage,{input_cached_tokens:cached});
+  const {prepare,ledger}=fixture();
+  await expect(prepare().send(signal,45,verify)).rejects.toThrow();
+  expect((await ledger.pending())?.status).toBe("unknown");
+  if(cached!==1)await expect(new PairBilling(ledger).reconcile(s,signal)).rejects.toThrow();
+  expect(call).toHaveBeenCalledTimes(1);
+});

@@ -4,6 +4,7 @@ import {qualityPairs, reviewNeighbors, sourceLeads} from "./quality";
 import {exerciseLine, EXERCISE} from "./domain/exercise";
 import {WORD,wordCards} from "./domain/word";
 import {createRecallCandidate} from "./domain/identity";
+import type {RecallCard} from "./domain/card";
 import {createInitialSchedule} from "./scheduler/fsrs6";
 
 function card(question:string,answer:string,path="Lesson.md"){
@@ -158,4 +159,41 @@ test("cross-script leads and rare terms recover candidates without changing thei
   expect(leads[0]?.cards).toEqual(cards);
   expect(leads[0]?.kind).toBe("candidate");
   expect(await qualityPairs(cards,new AbortController().signal)).toEqual([]);
+});
+
+test("focus preserves either direction and makes the long tail available without duplicate suggestions",async()=>{
+  const cards=Array.from({length:10},(_,i)=>card("Reading room policy section "+i+"?","See chapter "+i,i+".md"));
+  const signal=new AbortController().signal;
+  const seed=cards.at(-1)!;
+  const items=await reviewNeighbors(seed,cards,signal);
+  expect(items.length).toBeGreaterThan(2);
+  expect(items.some(f=>!f.priority)).toBe(true);
+  const peer=items.find(f=>!f.priority)!.cards[1];
+  const leads=sourceLeads(seed,cards,[{path:peer.path,score:0.93}]);
+  const focused=await reviewNeighbors(seed,cards,signal,leads[0]);
+  expect(focused[0]).toMatchObject({priority:true,cards:[seed,peer],score:.93});
+  expect(new Set(focused.map(f=>f.cards[1])).size).toBe(items.length);
+  expect(focused.find(f=>f.cards[1]===peer)?.kind).toBe(items.find(f=>f.cards[1]===peer)?.kind);
+  const reverse=await reviewNeighbors(peer,cards,signal);
+  expect(reverse.find(f=>f.cards[1]===seed)?.priority).toBe(false);
+  const other=card("Независимый вопрос?","Совет","Note.md");
+  const extra=sourceLeads(seed,[seed,other],[{path:other.path,score:.85}])[0];
+  expect(await reviewNeighbors(seed,[seed,other],signal,extra)).toEqual([{...extra,priority:true}]);
+  expect(await reviewNeighbors(seed,cards,signal,extra)).toEqual(items);
+});
+
+test.each([0,5])("priority from either direction keeps distinct results within the limit, seed %i",async seed=>{
+  const cards:RecallCard[]=Array.from({length:118},(_,i)=>card("Which example is allowed?","Section "+i,i+".md"));
+  const signal=new AbortController().signal;
+  const first=new Set<number>(),all=new Set<number>();
+  await visitPairs(cards,signal,(i,j,_kind,_exact,promote)=>{
+    if(i!==seed && j!==seed)return;
+    const peer=i===seed ? j : i;
+    all.add(peer);
+    if(promote)first.add(peer);
+  });
+  const result=await reviewNeighbors(cards[seed],cards,signal);
+  expect(all.size).toBe(117);
+  expect(result).toHaveLength(100);
+  expect(result.map(f=>cards.indexOf(f.cards[1]))).toEqual([...new Set([...first,...all])].slice(0,100));
 });

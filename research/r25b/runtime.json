@@ -1,0 +1,12 @@
+{
+  "runtime": "04f9811c636d5585b3958c598d3567fe17c132f95e64bc712341edf770e44359",
+  "engine": "83ae3046bb700fc0d70ca45893eaf37cb0850e770c3dcfc0249f8556d1dcdd5c",
+  "changes": [
+    "recall/pairs.test.ts",
+    "recall/quality.ts"
+  ],
+  "compared": 40,
+  "comparison": "b7a7d23c57f8f4546b519c628431a405c577559d6dbbeeaeae2b3ac1d0c1dc1f",
+  "original": "970b4fa83a95208eaefa3017e90ff07756a3fbf852e13b61a88132111a11fea8",
+  "final": "ca01e116d86d33df5c71e403e3f7d3b4251dfed774e06b2a60e160a2d26411f7"
+}
