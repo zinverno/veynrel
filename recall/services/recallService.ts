@@ -269,16 +269,20 @@ export class RecallService {
     return this.overview(at,scope).summary;
   }
 
-  private cachedGlobal?: { revision: number; at: number; until: number; nextDueAt?: number;
+  private cachedGlobal?: { key?: string; revision: number; at: number; until: number; nextDueAt?: number;
     summary: { active: number; due: number; new: number; learning: number; review: number; relearning: number } };
+  // Health, Recall and authoring share one filtered count without evicting the vault total.
+  private cachedSelection?: RecallService["cachedGlobal"];
 
   overview(at: number, scope: RecallScope = {}) {
     this.validateQueryTime(at);
     const summary = { active: 0, due: 0, new: 0, learning: 0, review: 0, relearning: 0 };
     let nextDueAt: number | undefined;
-    const scoped = scope.kind !== undefined || scope.tag !== undefined || scope.path !== undefined || scope.language !== undefined;
-    const previous = this.cachedGlobal;
-    if (!scoped && previous && previous.revision === this.store.getRevision() && at >= previous.at && at < previous.until) {
+    const scoped = scope.kind !== undefined || scope.tag !== undefined || scope.path !== undefined ||
+      scope.language !== undefined || scope.direction !== undefined;
+    const key = scoped ? JSON.stringify(scope) : undefined;
+    const previous = scoped ? this.cachedSelection : this.cachedGlobal;
+    if (previous && previous.key === key && previous.revision === this.store.getRevision() && at >= previous.at && at < previous.until) {
       return { summary: { ...previous.summary }, nextDueAt: previous.nextDueAt };
     }
     let until = Infinity;
@@ -292,7 +296,9 @@ export class RecallService {
       else if (schedule.dueAt < until) until = schedule.dueAt;
       if (nextDueAt === undefined || schedule.dueAt < nextDueAt) nextDueAt = schedule.dueAt;
     }
-    if (!scoped) this.cachedGlobal = { revision: this.cachedRevision, at, until, summary: { ...summary }, nextDueAt };
+    const entry = { key, revision: this.cachedRevision, at, until, summary: { ...summary }, nextDueAt };
+    if (scoped) this.cachedSelection = entry;
+    else this.cachedGlobal = entry;
     return {summary,nextDueAt};
   }
 

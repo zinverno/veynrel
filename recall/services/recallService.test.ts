@@ -1,5 +1,6 @@
 import type { TFile } from "obsidian";
 import { describe, expect, it, vi } from "vitest";
+import * as topics from "../domain/topics";
 import { ObsidianRecallSource } from "../source/obsidianRecallSource";
 import { RecallService, RecallScanAlreadyRunningError } from "./recallService";
 import { RecallStorageBlockedError } from "../store/types";
@@ -325,4 +326,27 @@ it("expires cached counts on the exact due boundary, a backward clock or a commi
   expect(f.service.getSummary(due).due).toBe(1);
   expect(f.service.getSummary(due-1).due).toBe(0);
   expect(f.service.getSummary(due,{tag:"flashcards/missing"}).active).toBe(0);
+});
+
+it("shares one filtered overview across readers until scope, revision or time changes", async () => {
+  const { service } = fixture();
+  await service.initialize();
+  await service.scan(signal());
+  const scope = { path: "A.md" };
+  const match = vi.spyOn(topics, "matchesRecallScope");
+  try {
+    const first = service.getSummary(100, scope);
+    expect(first.due).toBe(1);
+    first.due = 0;
+    service.getSummary(100);
+    expect(service.getSummary(101, { ...scope }).due).toBe(1);
+    expect(match).toHaveBeenCalledTimes(1);
+    expect(service.getSummary(101, { ...scope, tag: "flashcards/missing" }).active).toBe(0);
+    expect(service.getSummary(101, scope).active).toBe(1);
+    await service.reviewCard(candidate().id, "good", 200);
+    const due = service.getCard(candidate().id)!.schedule.dueAt;
+    expect(service.getSummary(200, scope).due).toBe(0);
+    expect(service.getSummary(due, scope).due).toBe(1);
+    expect(service.getSummary(due - 1, scope).due).toBe(0);
+  } finally { match.mockRestore(); }
 });
