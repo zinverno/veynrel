@@ -1,0 +1,41 @@
+{
+  "codeHead": "7e49eb25866d1ee0e2f32f68abbcd481bba3ecfe",
+  "fingerprint": {
+    "runtime": "8c281334e2cd8fcc5fcfaa3105d5acfe51bbd602ef190f9757d622b05d4c4841",
+    "files": {
+      "scripts/r25/api.mjs": "6c7dfd5e523aa7a704283df9c9339013cc7b2018eea9c2b171a0db3f2614191f",
+      "scripts/r25/control.mjs": "788299388a0c8e52ccff2bc0a5817b64e7a62f17621166f9ff9d3456c0360eb9",
+      "research/r25/PROTOCOL.md": "f3fad766e14c0dfc783be69a519ec5e93b91c54bb339a7f37deca87c9e00f69d",
+      "research/r25/pilot.json": "e413e496a563bc26920f538ac63ee24dd4a95cd268a592898c54d13b9393ac9f",
+      "recallPairCloud.ts": "fae7d8a40aeac1b79e25da7f66912df2993569fb138bc0e2d785cf934c626c11",
+      "recallPairLedger.ts": "7478d0dbf8d9528fa19d73ed1af0599ad18c830a496adb9c833b385f7a587157",
+      "routerAiTransport.ts": "b55d93b15e83ad4285e6899e05f8e018d558f444572bb3a5d4b14bf77dcfed3f"
+    },
+    "prompt": "5f601cd6d7cf80090893b15a92512f5a652c621993d3925615c1a36ebfdbe2fa",
+    "plugin": "7bb630120bb50d42017ea7da12c7a6c94641682e6c933da8907855111295cdb9"
+  },
+  "receiptSHA256": "0c1d29e5c45ee4ab407813b9e8fbc1cd9db6f9fd1b6904d8dd60190ef46ff988",
+  "sha256": {
+    "collection.json": "fc75824787aea2b7113132ba57b2a25d4599fc140df6c92268393bdbb7ba041c",
+    "gold.json": "cc0c1f4de62db95cb1f7c9ff74755e30d7f7a300e5737d9472061177bba294f2",
+    "inputs.json": "cda303e13c2286b00d6593c64ff8b1e224484cc0bce483c45b029003d739dec3",
+    "links.json": "4df36b0504d3c3d747f4df8b7b4b647f53ba34ff2a9dd2ed89ec5204d8502a42"
+  },
+  "policy": {
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "only": [
+      "baidu"
+    ],
+    "fallbacks": false,
+    "temperature": 0,
+    "reasoning": false,
+    "format": "json_object",
+    "output": 256,
+    "precision": 0.95,
+    "recall": 0.85,
+    "k": 12,
+    "rerank": "local",
+    "live": "NOT_RUN",
+    "additionalSpend": 0
+  }
+}

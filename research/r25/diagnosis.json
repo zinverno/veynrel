@@ -1,0 +1,109 @@
+{
+  "result": {
+    "dev": {
+      "duplicate": {
+        "n": 16,
+        "equalAnswer": 10,
+        "basis": {
+          "answer": 9,
+          "quantity": 5,
+          "polarity": 1,
+          "scope": 1
+        },
+        "correct": 15,
+        "mixed": 3
+      },
+      "conflict": {
+        "n": 16,
+        "equalAnswer": 0,
+        "basis": {
+          "quantity": 10,
+          "answer": 1,
+          "polarity": 3,
+          "uncertain": 1,
+          "scope": 1
+        },
+        "correct": 14,
+        "mixed": 3
+      },
+      "related": {
+        "n": 16,
+        "equalAnswer": 5,
+        "basis": {
+          "scope": 12,
+          "uncertain": 3,
+          "goal": 1
+        },
+        "correct": 16,
+        "mixed": 2
+      },
+      "unrelated": {
+        "n": 16,
+        "equalAnswer": 9,
+        "basis": {
+          "goal": 9,
+          "scope": 7
+        },
+        "correct": 14,
+        "mixed": 2
+      }
+    },
+    "exposed": {
+      "related": {
+        "n": 30,
+        "equalAnswer": 1,
+        "basis": {
+          "goal": 3,
+          "scope": 23,
+          "answer": 1,
+          "uncertain": 3
+        },
+        "correct": 13,
+        "mixed": 9,
+        "original": 24,
+        "now": 22
+      },
+      "conflict": {
+        "n": 30,
+        "equalAnswer": 0,
+        "basis": {
+          "scope": 19,
+          "uncertain": 8,
+          "goal": 2,
+          "quantity": 1
+        },
+        "correct": 1,
+        "mixed": 10,
+        "original": 27,
+        "now": 30
+      },
+      "duplicate": {
+        "n": 30,
+        "equalAnswer": 1,
+        "basis": {
+          "scope": 27,
+          "uncertain": 2,
+          "goal": 1
+        },
+        "correct": 0,
+        "mixed": 10,
+        "original": 25,
+        "now": 28
+      },
+      "unrelated": {
+        "n": 30,
+        "equalAnswer": 0,
+        "basis": {
+          "scope": 27,
+          "goal": 3
+        },
+        "correct": 28,
+        "mixed": 10,
+        "original": 11,
+        "now": 13
+      }
+    }
+  },
+  "oldUnique": 1778,
+  "newUnique": 1058
+}

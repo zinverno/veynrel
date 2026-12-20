@@ -1,0 +1,6 @@
+[
+  {"text":"A Hazel permit covers the upper gallery only. The holder must show photo ID on entry. The permit expires at noon on the day of issue.","units":["upper gallery only","photo ID on entry","noon on day of issue"]},
+  {"text":"В клубе Ирис новые книги поступают по вторникам. На дом выдают до трёх книг. Справочники доступны только в зале.","units":["вторник","до трёх книг","справочники только в зале"]},
+  {"text":"Before version 8, Marlin stores charts in a single file. Version 8 splits charts by date. This reduces the time to open a single day.","units":["before v8 one file","v8 by date","faster day opening"]},
+  {"text":"Can we extend the summer term? How much would that cost?","units":[]}
+]

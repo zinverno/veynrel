@@ -62,7 +62,7 @@ function rank(a:Description,b:Description) {
   if (a.context!==b.context) return -1;
   if (a.exact===b.exact) return 4;
   if (a.key===b.key) return 3;
-  return overlap(a,b)+(a.answers.some(v=>b.answers.includes(v)) || (a.amount && a.amount===b.amount) ? 0.1 : 0);
+  return overlap(a,b)+(a.answers.some(v=>b.answers.includes(v)) || (a.amount && a.amount===b.amount) ? 0.4 : 0);
 }
 
 export function rankPeers(card:RecallCard,peers:RecallCard[]) {
@@ -71,13 +71,27 @@ export function rankPeers(card:RecallCard,peers:RecallCard[]) {
     .sort((x,y)=>y.score-x.score).slice(0,3).map(v=>v.peer);
 }
 
+// Only for retrieval. Script folding never decides equivalence or changes a card.
+const roman="a b v g d e zh z i y k l m n o p r s t u f h ts ch sh sch - y - e yu ya".split(" ");
+function leads(d:Description) {
+  const text=lower(d.question.slice(0,512)+" "+d.answers.slice(0,2).map(s=>s.slice(0,128)).join(" "));
+  const words=text.match(/[\p{L}\p{N}]+/gu) ?? [];
+  const prefixes=new Set<string>();
+  for (const word of words.slice(0,64)) {
+    const folded=word.replace(/[а-я]/gu,ch=>roman[ch.charCodeAt(0)-1072]).replace(/c/gu,"k");
+    if (folded.length>=4) prefixes.add(":"+folded.slice(0,4));
+    if (/^[a-z]$/u.test(word)) prefixes.add(":"+word);
+  }
+  return prefixes;
+}
+
 /** Ephemeral postings for one audit. The semantic runtime alone owns note vectors. */
 export async function visitPairs(cards:RecallCard[],signal:AbortSignal,
   visit:(i:number,j:number,kind:PairKind,exact:boolean)=>void) {
   const rows:Description[]=[], postings=new Map<string,number[]>();
-  const keys=(d:Description)=>new Set(["="+d.exact,"?"+d.key,...d.terms,
+  const keys=(d:Description)=>new Set(["="+d.exact,"?"+d.key,...d.terms,...leads(d),
     ...(d.amount ? ["#"+d.amount] : []),
-    ...Array.from(d.terms).filter(w=>w.length>=4 && /^\p{L}+$/u.test(w)).map(w=>"~"+w.slice(0,4)),
+
     ...d.answers.slice(0,2).map(s=>"!"+lower(s).slice(0,100))]);
   for (const [i,c] of cards.entries()) {
     await recallCheckpoint(signal,i);
@@ -101,8 +115,8 @@ export async function visitPairs(cards:RecallCard[],signal:AbortSignal,
         candidates.set(j,(candidates.get(j) ?? 0)+1/group.length);
       }
     }
-    const best=Array.from(candidates,([j,weight])=>({j,score:rank(d,rows[j])+0.01*weight}))
-      .sort((a,b)=>b.score-a.score || a.j-b.j).slice(0,12);
+    const best=Array.from(candidates,([j,weight])=>({j,score:rank(d,rows[j])+Math.min(1,weight)*0.45}))
+      .filter(x=>x.score>=0.2).sort((a,b)=>b.score-a.score || a.j-b.j).slice(0,12);
     for (const {j} of best) visit(i,j,classify(d,rows[j]).kind,d.exact===rows[j].exact);
   }
 }

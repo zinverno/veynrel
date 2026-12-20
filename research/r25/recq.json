@@ -1,0 +1,14 @@
+{
+  "verified": {
+    "inputs/sources.jsonl": "5923ffc2216ce5a36b4fac35147f1109c0dcbddba451b4c47061d195fc8b9628",
+    "reviewer/source-gold.jsonl": "50e33c0a7b7e4707fe7323c7ee4eb7d7865fe91a7d7bcbd3b1c1e058976467d9",
+    "reviewer/rubric.md": "086aa6064ddc9d56f09db50fbe38b5d90f5aab03bb3b9d08b06b06f261c4dc86",
+    "reviewer/strata.jsonl": "2f1923052e14996696b2ba38977abc75acd7efaace9703932dbe3b36dfa89058"
+  },
+  "sources": 96,
+  "atoms": 216,
+  "sufficient": 72,
+  "insufficient": 24,
+  "generation": "NOT_RUN",
+  "humanRatings": "NOT_RUN"
+}

@@ -1,0 +1,64 @@
+{
+  "series": "36b029697146d96c410239c8bc0a7079d135b78f6067a4481cf5dd004ffe1f0f",
+  "verifiedLogs": {
+    "lab": {
+      "exitCode": 0,
+      "logSHA256": "a392c33c97194700035d02ddeb9ff914a8ebceb8a847eb6698085fed251712ae",
+      "observed": "Ran 11 tests"
+    },
+    "isolation": {
+      "exitCode": 0,
+      "logSHA256": "d5d1ee5b22ee2d7187e74c7dceee2ff63ba51b8b3913acedffdc5a8692237955",
+      "observed": "pass 2"
+    },
+    "full": {
+      "exitCode": 0,
+      "logSHA256": "b238c02e1034ee6d3f2156defa78f018f7bd9775c5bbe4415e9408f9d073c6eb",
+      "observed": "5936 passed (5936)"
+    },
+    "recall-mut": {
+      "exitCode": 0,
+      "logSHA256": "cf4600f81adcb307921aa14c259b3b5694ccf89332bc0c9733aafe7690561a4f",
+      "observed": "11/11 Recall mutations killed"
+    },
+    "proposals-mut": {
+      "exitCode": 0,
+      "logSHA256": "7d3dfc1051dff3ac7a1f0a59a33ef03ee773c4ba0eee95f500ee4922043cf1ed",
+      "observed": "5/5 Stage 11 mutations killed"
+    },
+    "org-mut": {
+      "exitCode": 0,
+      "logSHA256": "6e6a4476f96af8b352ce20730e685a9c3e207897bda7e0d292e836079dd00552",
+      "observed": "5/5 organization mutations killed"
+    },
+    "full-lint": {
+      "exitCode": 0,
+      "logSHA256": "67a9c412b8b2b871b831c36be5e282679b6ab13ea70f2455f26c80612d0078e3",
+      "observed": "0 errors, 6 warnings"
+    }
+  },
+  "testFiles": 247,
+  "installerRuntime": "7bb630120bb50d42017ea7da12c7a6c94641682e6c933da8907855111295cdb9",
+  "launcherSHA256": "2b01c10c213474ea4aaf5420010791039aeba8de7ad41061d86a13c65244c15d",
+  "journeySHA256": "2479704298f80d311e9533f69ab5a81f9f4721cf6b19fec86a3f214e0b76a6b1",
+  "reviewedWarnings": "Six pre-existing fetch advisories. No changed rule or warning budget.",
+  "firstCloudTrial": "Failed local path assertion against the entire UI row. Fixed test scope to preview and actual bounded messages. Raw log retained.",
+  "nativeCounts": {
+    "fresh2": 64,
+    "minimal": 65,
+    "r24-10000": 4,
+    "r24-100000": 4,
+    "r24-50000": 4,
+    "r24-workshop": 27,
+    "r25-cloud-video": 10,
+    "r25-cloud": 9,
+    "resume-batch-full": 9,
+    "semantic-floating-radial": 68,
+    "semantic-floating-recall-pair": 7,
+    "semantic-floating-recall-safety": 12,
+    "upgrade-redesign": 5,
+    "upgrade-stable": 5
+  },
+  "paidInsideObsidian": 0,
+  "filesChangedAfterFreeze": "No production changes"
+}
