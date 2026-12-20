@@ -1,0 +1,35 @@
+{
+  "files": {
+    "rec-cards.json": "f9f1b7e6ecebd5013ce08ad611e40659e904680d05e85f98d1f7bc8144a24d45",
+    "rec-gold.json": "18046431308455f73583893a2c1a9c329a99fb32c1d75c3354f18f449bba5aab",
+    "rec-pairs.json": "153df371162676bd61dae429ec70cadd011b0d6e4fa3bf1a7759c2675ed015fc",
+    "ret-docs.json": "b85fbb8c8a9481d0838e6417537091e3e52bab7e9fbea15826afee7a42db3c3a",
+    "ret-gold.json": "9ce47eea480f61b1eb43ae466379fb0df2761e7fe344d589cd2178cbed481a70",
+    "ret-queries.json": "cf25396460b8d35abc18342dbe241c79953e5a13531dc8d453a53980ce7fff86"
+  },
+  "counts": {
+    "ret_docs": 48,
+    "ret_queries": 32,
+    "ret_answerable": 24,
+    "ret_unanswerable": 8,
+    "ret_topics": 12,
+    "ret_cross_language": 8,
+    "ret_short": 24,
+    "ret_long": 8,
+    "rec_cards": 240,
+    "rec_notes": 48,
+    "rec_pairs": 120,
+    "rec_same_note": 60,
+    "rec_labels": {
+      "conflict": 30,
+      "duplicate": 30,
+      "related": 30,
+      "unrelated": 30
+    },
+    "rec_languages": {
+      "en": 48,
+      "mixed": 24,
+      "ru": 48
+    }
+  }
+}

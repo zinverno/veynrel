@@ -1,0 +1,10 @@
+{
+  "emb": {
+    "n": 13,
+    "sha": "e2db92caa502c550ebde8c485eefae02b6378b15f56957a09067d8f6feccaf16"
+  },
+  "rerank": {
+    "n": 32,
+    "sha": "22b32b0b1ad8680ff32124548504ea27db1e2b54363215d2bc876325994f9577"
+  }
+}

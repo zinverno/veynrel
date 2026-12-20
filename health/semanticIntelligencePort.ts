@@ -40,6 +40,11 @@ export interface SemanticIntelligencePort {
   openSearch(query?: string): void;
   openSimilarNotes(): void;
   openPotentialDuplicates(): void;
+  localCardEncoder?(): {
+    endpoint: string;
+    model: string;
+    encode(texts: string[], signal: AbortSignal): Promise<Float32Array[]>;
+  } | undefined;
   recallSources?(path:string, allowed:ReadonlySet<string>, signal:AbortSignal): Promise<{path:string;score:number}[]>;
   subscribe(listener: () => void): () => void;
 }

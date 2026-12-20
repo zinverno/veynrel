@@ -38,21 +38,23 @@ export async function qualityPairs(cards: RecallCard[], signal: AbortSignal): Pr
 }
 
 /** Show either-direction retrieval even when the automatic rules abstain. */
-export async function reviewNeighbors(card: RecallCard, cards: RecallCard[], signal: AbortSignal, lead?: Finding, deep=false): Promise<Finding[]> {
+export async function reviewNeighbors(card: RecallCard, cards: RecallCard[], signal: AbortSignal, leads?: Finding | Finding[], deep=false): Promise<Finding[]> {
   const seed=cards.findIndex(c=>c.id===card.id && c.fingerprint===card.fingerprint);
   if (seed<0) throw Error("Missing card");
   const first=new Map<number,Finding>(), other=new Map<number,Finding>();
-  const indexed=lead?.kind==="similar" && lead.cards[0]===card && (lead.score ?? 0)>0 ? cards.indexOf(lead.cards[1]) : -1;
-  if(indexed>=0 && indexed!==seed) {
-    for(const peer of lead!.cards.slice(1,deep ? 4 : 2)) {
+  for(const lead of (Array.isArray(leads) ? leads : leads ? [leads] : []).slice(0,deep ? 5 : 1)) {
+    if(lead.kind!=="similar" || lead.cards[0]!==card || !Number.isFinite(lead.score) || !(lead.score!>0)) continue;
+    const indexed=cards.indexOf(lead.cards[1]);
+    if(indexed<0 || indexed===seed)continue;
+    for(const peer of lead.cards.slice(1,deep ? 4 : 2)) {
       const index=cards.indexOf(peer);
       if(index>=0 && index!==seed && peer.path===cards[indexed].path)
-        first.set(index,{kind:"similar",score:lead?.score,cards:[card,peer],priority:true});
+        first.set(index,{kind:"similar",score:lead.score,cards:[card,peer],priority:true});
     }
   }
   if(deep) {
     // The note index excludes the current source, including its other cards.
-    for(const peer of rankPeers(card,cards.filter(c=>c!==card && c.path===card.path)))
+    for(const peer of rankPeers(card,cards.filter(c=>c!==card && c.path===card.path),8))
       first.set(cards.indexOf(peer),{kind:"candidate",cards:[card,peer],priority:true});
   }
   await visitPairs(cards,signal,(i,j,kind,exact,priority,expanded)=>{

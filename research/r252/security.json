@@ -1,0 +1,125 @@
+{
+  "lock": "dbbefa1dce72d57e44a0edf45707c2c5e6f90c6291347ab16792367ea3efa3af",
+  "runtime": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "dev": {
+    "info": 0,
+    "low": 0,
+    "moderate": 7,
+    "high": 0,
+    "critical": 0,
+    "total": 7
+  },
+  "inputs": 456,
+  "findings": {
+    "@microsoft/eslint-plugin-sdl": {
+      "instances": {
+        "node_modules/@microsoft/eslint-plugin-sdl": "1.1.0"
+      },
+      "advisories": [],
+      "upstream": [
+        "eslint-plugin-n"
+      ],
+      "fix": {
+        "name": "eslint-plugin-obsidianmd",
+        "version": "0.6.0",
+        "isSemVerMajor": true
+      }
+    },
+    "eslint-plugin-json-schema-validator": {
+      "instances": {
+        "node_modules/eslint-plugin-json-schema-validator": "5.1.0"
+      },
+      "advisories": [],
+      "upstream": [
+        "minimatch"
+      ],
+      "fix": {
+        "name": "eslint-plugin-obsidianmd",
+        "version": "0.6.0",
+        "isSemVerMajor": true
+      }
+    },
+    "eslint-plugin-n": {
+      "instances": {
+        "node_modules/eslint-plugin-n": "17.10.3"
+      },
+      "advisories": [],
+      "upstream": [
+        "minimatch"
+      ],
+      "fix": {
+        "name": "eslint-plugin-obsidianmd",
+        "version": "0.6.0",
+        "isSemVerMajor": true
+      }
+    },
+    "eslint-plugin-obsidianmd": {
+      "instances": {
+        "node_modules/eslint-plugin-obsidianmd": "0.4.2"
+      },
+      "advisories": [],
+      "upstream": [
+        "@microsoft/eslint-plugin-sdl",
+        "eslint-plugin-json-schema-validator",
+        "obsidian"
+      ],
+      "fix": {
+        "name": "eslint-plugin-obsidianmd",
+        "version": "0.6.0",
+        "isSemVerMajor": true
+      }
+    },
+    "minimatch": {
+      "instances": {
+        "node_modules/eslint-plugin-json-schema-validator/node_modules/minimatch": "8.0.7",
+        "node_modules/eslint-plugin-n/node_modules/minimatch": "9.0.9"
+      },
+      "advisories": [
+        "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+        "https://github.com/advisories/GHSA-c859-jr93-m5j4"
+      ],
+      "upstream": [],
+      "fix": {
+        "name": "eslint-plugin-obsidianmd",
+        "version": "0.6.0",
+        "isSemVerMajor": true
+      }
+    },
+    "moment": {
+      "instances": {
+        "node_modules/moment": "2.29.4"
+      },
+      "advisories": [
+        "https://github.com/advisories/GHSA-4p3w-j4w9-5jqw"
+      ],
+      "upstream": [],
+      "fix": {
+        "name": "eslint-plugin-obsidianmd",
+        "version": "0.6.0",
+        "isSemVerMajor": true
+      }
+    },
+    "obsidian": {
+      "instances": {
+        "node_modules/eslint-plugin-obsidianmd/node_modules/obsidian": "1.12.3",
+        "node_modules/obsidian": "1.13.1"
+      },
+      "advisories": [],
+      "upstream": [
+        "moment"
+      ],
+      "fix": {
+        "name": "eslint-plugin-obsidianmd",
+        "version": "0.6.0",
+        "isSemVerMajor": true
+      }
+    }
+  }
+}

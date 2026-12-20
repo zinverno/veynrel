@@ -1,0 +1,745 @@
+{
+  "free-HLT-candidate": {
+    "arm": "candidate",
+    "track": "HLT",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "baa81356c669dd9d0d1671a775c99d4071db3021381a1f058012a61c57fb114b",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 9707,
+    "duration": 1023,
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "predictions": [
+      [
+        "broken-link",
+        "Section-6129e653/Entry.md"
+      ],
+      [
+        "orphan-note",
+        "Section-4de301f0/Entry.md"
+      ],
+      [
+        "broken-link",
+        "Section-cccefa69/Entry.md"
+      ],
+      [
+        "orphan-note",
+        "Section-b59d492b/Entry.md"
+      ],
+      [
+        "broken-link",
+        "Section-938eb452/Entry.md"
+      ],
+      [
+        "broken-link",
+        "Section-e0174203/Entry.md"
+      ],
+      [
+        "broken-link",
+        "Section-63f4f079/Entry.md"
+      ],
+      [
+        "orphan-note",
+        "Section-f46885c5/Entry.md"
+      ],
+      [
+        "broken-link",
+        "Section-42cdbbea/Entry.md"
+      ],
+      [
+        "orphan-note",
+        "Section-79a4584f/Entry.md"
+      ],
+      [
+        "orphan-note",
+        "Section-946ceedd/Entry.md"
+      ],
+      [
+        "orphan-note",
+        "Section-748c6f7c/Entry.md"
+      ],
+      [
+        "orphan-note",
+        "Section-39ca7a92/Entry.md"
+      ],
+      [
+        "broken-link",
+        "Section-ad249456/Entry.md"
+      ],
+      [
+        "broken-link",
+        "Section-055000e3/Entry.md"
+      ],
+      [
+        "orphan-note",
+        "Section-44cec423/Entry.md"
+      ]
+    ],
+    "modified": [],
+    "model": "none",
+    "input": [
+      "Section-055000e3/Detail.md",
+      "Section-055000e3/Entry.md",
+      "Section-0d6babfa/Detail.md",
+      "Section-0d6babfa/Entry.md",
+      "Section-0db7b752/Detail.md",
+      "Section-0db7b752/Entry.md",
+      "Section-1c35a421/Detail.md",
+      "Section-1c35a421/Entry.md",
+      "Section-20da8dd9/Detail.md",
+      "Section-20da8dd9/Entry.md",
+      "Section-29290c65/Detail.md",
+      "Section-29290c65/Entry.md",
+      "Section-39ca7a92/Detail-aux.md",
+      "Section-39ca7a92/Detail.md",
+      "Section-39ca7a92/Entry.md",
+      "Section-42cdbbea/Detail.md",
+      "Section-42cdbbea/Entry.md",
+      "Section-42f937ff/Detail.md",
+      "Section-42f937ff/Entry.md",
+      "Section-44cec423/Detail-aux.md",
+      "Section-44cec423/Detail.md",
+      "Section-44cec423/Entry.md",
+      "Section-4de301f0/Detail-aux.md",
+      "Section-4de301f0/Detail.md",
+      "Section-4de301f0/Entry.md",
+      "Section-5caea64f/Detail.md",
+      "Section-5caea64f/Entry.md",
+      "Section-5db2098c/Detail.md",
+      "Section-5db2098c/Entry.md",
+      "Section-6129e653/Detail.md",
+      "Section-6129e653/Entry.md",
+      "Section-63f4f079/Detail.md",
+      "Section-63f4f079/Entry.md",
+      "Section-748c6f7c/Detail-aux.md",
+      "Section-748c6f7c/Detail.md",
+      "Section-748c6f7c/Entry.md",
+      "Section-79a4584f/Detail-aux.md",
+      "Section-79a4584f/Detail.md",
+      "Section-79a4584f/Entry.md",
+      "Section-7f714b89/Detail.md",
+      "Section-7f714b89/Entry.md",
+      "Section-81b616df/Detail.md",
+      "Section-81b616df/Entry.md",
+      "Section-938eb452/Detail.md",
+      "Section-938eb452/Entry.md",
+      "Section-946ceedd/Detail-aux.md",
+      "Section-946ceedd/Detail.md",
+      "Section-946ceedd/Entry.md",
+      "Section-a18cc2dd/Detail.md",
+      "Section-a18cc2dd/Entry.md",
+      "Section-a46ed4b6/Detail.md",
+      "Section-a46ed4b6/Entry.md",
+      "Section-ad249456/Detail.md",
+      "Section-ad249456/Entry.md",
+      "Section-b3297a47/Detail.md",
+      "Section-b3297a47/Entry.md",
+      "Section-b59d492b/Detail-aux.md",
+      "Section-b59d492b/Detail.md",
+      "Section-b59d492b/Entry.md",
+      "Section-cccefa69/Detail.md",
+      "Section-cccefa69/Entry.md",
+      "Section-dd0a4e6b/Detail.md",
+      "Section-dd0a4e6b/Entry.md",
+      "Section-e0174203/Detail.md",
+      "Section-e0174203/Entry.md",
+      "Section-e783263c/Detail.md",
+      "Section-e783263c/Entry.md",
+      "Section-f46885c5/Detail-aux.md",
+      "Section-f46885c5/Detail.md",
+      "Section-f46885c5/Entry.md",
+      "Section-ff20bb3d/Detail.md",
+      "Section-ff20bb3d/Entry.md"
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 13.814
+    },
+    "raw": "5e58c96eb52ac3223907efc68d6b624237789de62e8de9d5e320c0b83a6fd1ae"
+  },
+  "free-HLT-find-unlinked-files": {
+    "arm": "find-unlinked-files",
+    "track": "HLT",
+    "hashes": {
+      "find-unlinked-files/manifest.json": "258e86537694a67f056ca103d3041c67e1fdf86e20ab8a39418b4f9250f1059b",
+      "find-unlinked-files/main.js": "ebc0745195fd1c883874a0cecbab936f4c19f6194b691cae1c155c8d5906db09"
+    },
+    "plugins": [
+      "find-unlinked-files"
+    ],
+    "readyMs": 7901,
+    "duration": 983,
+    "registered": [
+      "find-unlinked-files:find-unlinked-files",
+      "find-unlinked-files:find-unresolved-link",
+      "find-unlinked-files:delete-unlinked-files",
+      "find-unlinked-files:archive-unlinked-files",
+      "find-unlinked-files:create-files-of-broken-links",
+      "find-unlinked-files:find-files-without-tags",
+      "find-unlinked-files:find-empty-files",
+      "find-unlinked-files:delete-empty-files",
+      "find-unlinked-files:find-empty-folders",
+      "find-unlinked-files:delete-empty-folders"
+    ],
+    "broken links output.md": "Don't forget that creating the file from here may create the file in the wrong directory!\n- [[Absent-d2a52b0a6dc8792905dd6a8908bf6c78]] in [[Section-055000e3/Entry]]\n- [[Absent-2c6f6fe6db35940360516bfd08bb9d95]] in [[Section-42cdbbea/Entry]]\n- [[Absent-8e9ec4cc63eb58e9ee1a62238f6b3697]] in [[Section-6129e653/Entry]]\n- [[Absent-ad62f44329b5a2b79860588362b511b5]] in [[Section-63f4f079/Entry]]\n- [[Absent-b1fbc095187eca2ccd62db5aecb5860d]] in [[Section-938eb452/Entry]]\n- [[Absent-107ba3db770d1e9efb0ef0f97a7f0db3]] in [[Section-ad249456/Entry]]\n- [[Absent-ae4810026a8c194c9e3a6199a5492210]] in [[Section-cccefa69/Entry]]\n- [[Absent-7af79df6dbeb326317f13bb436d346d4]] in [[Section-e0174203/Entry]]",
+    "orphaned files output.md": "- [[Section-4de301f0/Entry.md]]\n- [[Section-b59d492b/Entry.md]]\n- [[Section-946ceedd/Entry.md]]\n- [[Section-748c6f7c/Entry.md]]\n- [[Section-44cec423/Entry.md]]\n- [[Section-39ca7a92/Entry.md]]\n- [[Section-f46885c5/Entry.md]]\n- [[Section-79a4584f/Entry.md]]\n- [[Section-e0174203/Detail.md]]\n- [[Section-cccefa69/Detail.md]]\n- [[Section-ad249456/Detail.md]]\n- [[Section-938eb452/Detail.md]]\n- [[Section-63f4f079/Detail.md]]\n- [[Section-6129e653/Detail.md]]\n- [[Section-42cdbbea/Detail.md]]\n- [[Section-055000e3/Detail.md]]\n",
+    "modified": [],
+    "model": "none",
+    "input": [
+      "Section-055000e3/Detail.md",
+      "Section-055000e3/Entry.md",
+      "Section-0d6babfa/Detail.md",
+      "Section-0d6babfa/Entry.md",
+      "Section-0db7b752/Detail.md",
+      "Section-0db7b752/Entry.md",
+      "Section-1c35a421/Detail.md",
+      "Section-1c35a421/Entry.md",
+      "Section-20da8dd9/Detail.md",
+      "Section-20da8dd9/Entry.md",
+      "Section-29290c65/Detail.md",
+      "Section-29290c65/Entry.md",
+      "Section-39ca7a92/Detail-aux.md",
+      "Section-39ca7a92/Detail.md",
+      "Section-39ca7a92/Entry.md",
+      "Section-42cdbbea/Detail.md",
+      "Section-42cdbbea/Entry.md",
+      "Section-42f937ff/Detail.md",
+      "Section-42f937ff/Entry.md",
+      "Section-44cec423/Detail-aux.md",
+      "Section-44cec423/Detail.md",
+      "Section-44cec423/Entry.md",
+      "Section-4de301f0/Detail-aux.md",
+      "Section-4de301f0/Detail.md",
+      "Section-4de301f0/Entry.md",
+      "Section-5caea64f/Detail.md",
+      "Section-5caea64f/Entry.md",
+      "Section-5db2098c/Detail.md",
+      "Section-5db2098c/Entry.md",
+      "Section-6129e653/Detail.md",
+      "Section-6129e653/Entry.md",
+      "Section-63f4f079/Detail.md",
+      "Section-63f4f079/Entry.md",
+      "Section-748c6f7c/Detail-aux.md",
+      "Section-748c6f7c/Detail.md",
+      "Section-748c6f7c/Entry.md",
+      "Section-79a4584f/Detail-aux.md",
+      "Section-79a4584f/Detail.md",
+      "Section-79a4584f/Entry.md",
+      "Section-7f714b89/Detail.md",
+      "Section-7f714b89/Entry.md",
+      "Section-81b616df/Detail.md",
+      "Section-81b616df/Entry.md",
+      "Section-938eb452/Detail.md",
+      "Section-938eb452/Entry.md",
+      "Section-946ceedd/Detail-aux.md",
+      "Section-946ceedd/Detail.md",
+      "Section-946ceedd/Entry.md",
+      "Section-a18cc2dd/Detail.md",
+      "Section-a18cc2dd/Entry.md",
+      "Section-a46ed4b6/Detail.md",
+      "Section-a46ed4b6/Entry.md",
+      "Section-ad249456/Detail.md",
+      "Section-ad249456/Entry.md",
+      "Section-b3297a47/Detail.md",
+      "Section-b3297a47/Entry.md",
+      "Section-b59d492b/Detail-aux.md",
+      "Section-b59d492b/Detail.md",
+      "Section-b59d492b/Entry.md",
+      "Section-cccefa69/Detail.md",
+      "Section-cccefa69/Entry.md",
+      "Section-dd0a4e6b/Detail.md",
+      "Section-dd0a4e6b/Entry.md",
+      "Section-e0174203/Detail.md",
+      "Section-e0174203/Entry.md",
+      "Section-e783263c/Detail.md",
+      "Section-e783263c/Entry.md",
+      "Section-f46885c5/Detail-aux.md",
+      "Section-f46885c5/Detail.md",
+      "Section-f46885c5/Entry.md",
+      "Section-ff20bb3d/Detail.md",
+      "Section-ff20bb3d/Entry.md"
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 12.314
+    },
+    "raw": "b80e403b1f5498775b34c2eefa70970ccddcf0076d0042d89bd965bf5f2b7819"
+  },
+  "free-HLT-obsidian-linter": {
+    "arm": "obsidian-linter",
+    "track": "HLT",
+    "hashes": {
+      "obsidian-linter/manifest.json": "c462f2ec0ed09b858513f0f0b122a0a41b68fc82015e5b091a20f5877969b150",
+      "obsidian-linter/main.js": "2b162b8b3acd7eda564c1bccaceb48164abddfe5a000892395c82c86e1d08d37",
+      "obsidian-linter/styles.css": "aeda3a668070de1e48650d1613a96bd018e0b7b3aa5fabdc85263589f1198634"
+    },
+    "plugins": [
+      "obsidian-linter"
+    ],
+    "readyMs": 9997,
+    "duration": 606,
+    "registered": [
+      "obsidian-linter:lint-file",
+      "obsidian-linter:lint-file-unless-ignored",
+      "obsidian-linter:lint-all-files",
+      "obsidian-linter:lint-all-files-in-folder",
+      "obsidian-linter:paste-as-plain-text",
+      "obsidian-linter:ignore-folder",
+      "obsidian-linter:ignore-file",
+      "obsidian-linter:preview-lint-file"
+    ],
+    "modified": [],
+    "model": "none",
+    "input": [
+      "Section-055000e3/Detail.md",
+      "Section-055000e3/Entry.md",
+      "Section-0d6babfa/Detail.md",
+      "Section-0d6babfa/Entry.md",
+      "Section-0db7b752/Detail.md",
+      "Section-0db7b752/Entry.md",
+      "Section-1c35a421/Detail.md",
+      "Section-1c35a421/Entry.md",
+      "Section-20da8dd9/Detail.md",
+      "Section-20da8dd9/Entry.md",
+      "Section-29290c65/Detail.md",
+      "Section-29290c65/Entry.md",
+      "Section-39ca7a92/Detail-aux.md",
+      "Section-39ca7a92/Detail.md",
+      "Section-39ca7a92/Entry.md",
+      "Section-42cdbbea/Detail.md",
+      "Section-42cdbbea/Entry.md",
+      "Section-42f937ff/Detail.md",
+      "Section-42f937ff/Entry.md",
+      "Section-44cec423/Detail-aux.md",
+      "Section-44cec423/Detail.md",
+      "Section-44cec423/Entry.md",
+      "Section-4de301f0/Detail-aux.md",
+      "Section-4de301f0/Detail.md",
+      "Section-4de301f0/Entry.md",
+      "Section-5caea64f/Detail.md",
+      "Section-5caea64f/Entry.md",
+      "Section-5db2098c/Detail.md",
+      "Section-5db2098c/Entry.md",
+      "Section-6129e653/Detail.md",
+      "Section-6129e653/Entry.md",
+      "Section-63f4f079/Detail.md",
+      "Section-63f4f079/Entry.md",
+      "Section-748c6f7c/Detail-aux.md",
+      "Section-748c6f7c/Detail.md",
+      "Section-748c6f7c/Entry.md",
+      "Section-79a4584f/Detail-aux.md",
+      "Section-79a4584f/Detail.md",
+      "Section-79a4584f/Entry.md",
+      "Section-7f714b89/Detail.md",
+      "Section-7f714b89/Entry.md",
+      "Section-81b616df/Detail.md",
+      "Section-81b616df/Entry.md",
+      "Section-938eb452/Detail.md",
+      "Section-938eb452/Entry.md",
+      "Section-946ceedd/Detail-aux.md",
+      "Section-946ceedd/Detail.md",
+      "Section-946ceedd/Entry.md",
+      "Section-a18cc2dd/Detail.md",
+      "Section-a18cc2dd/Entry.md",
+      "Section-a46ed4b6/Detail.md",
+      "Section-a46ed4b6/Entry.md",
+      "Section-ad249456/Detail.md",
+      "Section-ad249456/Entry.md",
+      "Section-b3297a47/Detail.md",
+      "Section-b3297a47/Entry.md",
+      "Section-b59d492b/Detail-aux.md",
+      "Section-b59d492b/Detail.md",
+      "Section-b59d492b/Entry.md",
+      "Section-cccefa69/Detail.md",
+      "Section-cccefa69/Entry.md",
+      "Section-dd0a4e6b/Detail.md",
+      "Section-dd0a4e6b/Entry.md",
+      "Section-e0174203/Detail.md",
+      "Section-e0174203/Entry.md",
+      "Section-e783263c/Detail.md",
+      "Section-e783263c/Entry.md",
+      "Section-f46885c5/Detail-aux.md",
+      "Section-f46885c5/Detail.md",
+      "Section-f46885c5/Entry.md",
+      "Section-ff20bb3d/Detail.md",
+      "Section-ff20bb3d/Entry.md"
+    ],
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 14.042
+    },
+    "raw": "34447b167e774caf1225211a82cbec3f0603a30698a430f73cec260f626ac03f"
+  },
+  "free-ORG-ai-organizer": {
+    "arm": "ai-organizer",
+    "track": "ORG",
+    "hashes": {
+      "ai-organizer/manifest.json": "03e26777491c4cb04c8120dfcff81bcd0934b7caa41716017edd5d462a7802b3",
+      "ai-organizer/main.js": "33dfaed0b78ef2919f218e862922513fb8150f7ba9ab679cab1927e6dcea9d0b",
+      "ai-organizer/styles.css": "7c4672b5b0d6e06bb962f33719942e5d2f6a31c7cb9a5091d988be82756e415c"
+    },
+    "plugins": [
+      "ai-organizer"
+    ],
+    "readyMs": 10624,
+    "registered": [
+      "ai-organizer:open-chat",
+      "ai-organizer:close-chat",
+      "ai-organizer:open-settings",
+      "ai-organizer:restore-last-scroll-position",
+      "ai-organizer:format-active-note",
+      "ai-organizer:organize-active-images",
+      "ai-organizer:find-orphan-attachments",
+      "ai-organizer:generate-note-metadata",
+      "ai-organizer:organize-inbox",
+      "ai-organizer:suggest-links",
+      "ai-organizer:batch-process",
+      "ai-organizer:translate-selection",
+      "ai-organizer:edit-selection",
+      "ai-organizer:export-annotations-to-note"
+    ],
+    "options": [],
+    "count": 88,
+    "modified": [],
+    "model": "none",
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 16.026
+    },
+    "raw": "74e014736dff772892fa90df3011139a121d3854777317ad447663fdb71fa463"
+  },
+  "free-ORG-candidate": {
+    "arm": "candidate",
+    "track": "ORG",
+    "hashes": {
+      "candidate/manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+      "candidate/main.js": "baa81356c669dd9d0d1671a775c99d4071db3021381a1f058012a61c57fb114b",
+      "candidate/styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+    },
+    "plugins": [
+      "ai-knowledge-hub"
+    ],
+    "readyMs": 10551,
+    "registered": [
+      "ai-knowledge-hub:consolidation-operation-history",
+      "ai-knowledge-hub:ai-semantic-search",
+      "ai-knowledge-hub:ai-rag-ask-vault",
+      "ai-knowledge-hub:ai-semantic-find-similar-notes",
+      "ai-knowledge-hub:ai-semantic-find-potential-duplicates",
+      "ai-knowledge-hub:ai-semantic-index-vault",
+      "ai-knowledge-hub:ai-semantic-index-current-note",
+      "ai-knowledge-hub:ai-semantic-clear-index",
+      "ai-knowledge-hub:ai-semantic-rebuild-index",
+      "ai-knowledge-hub:review-ai-change-proposals",
+      "ai-knowledge-hub:veynrel-open-health",
+      "ai-knowledge-hub:veynrel-recall-note",
+      "ai-knowledge-hub:veynrel-open-instructions",
+      "ai-knowledge-hub:veynrel-open-inbox",
+      "ai-knowledge-hub:veynrel-classify-material",
+      "ai-knowledge-hub:veynrel-open-vault-rules",
+      "ai-knowledge-hub:veynrel-open-portrait",
+      "ai-knowledge-hub:veynrel-review-vault",
+      "ai-knowledge-hub:ai-hub-open-panel",
+      "ai-knowledge-hub:ai-deep-vault-audit",
+      "ai-knowledge-hub:ai-simple-append",
+      "ai-knowledge-hub:ai-vault-append",
+      "ai-knowledge-hub:ai-selection",
+      "ai-knowledge-hub:ai-dataview-generate",
+      "ai-knowledge-hub:ai-flashcards-note",
+      "ai-knowledge-hub:ai-vault-audit",
+      "ai-knowledge-hub:ai-batch-process",
+      "ai-knowledge-hub:ai-generate-mocs",
+      "ai-knowledge-hub:ai-atomize-note",
+      "ai-knowledge-hub:veynrel-floating-actions"
+    ],
+    "panel": "← Overview\nInbox\nRefresh\nSet up your inbox folder\nOpen vault rules",
+    "count": 88,
+    "modified": [],
+    "model": "none",
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 14.751
+    },
+    "raw": "d501f1047f8183bc24390e3aa0a16cd78831e0bb9b886d0fb51bc8603ad11d9a"
+  },
+  "free-ORG-clip-tidy": {
+    "arm": "clip-tidy",
+    "track": "ORG",
+    "hashes": {
+      "clip-tidy/manifest.json": "1a7aca2ce71fd06f74ee23559d76989fa960e34e6a53618f4c108934d550f701",
+      "clip-tidy/main.js": "f67fed263a42dcc4a00a39514745a1ca3931c5d186da516e02a8e96e36f80319",
+      "clip-tidy/styles.css": "bac4d94ef21132111b4e531a36919cd3b016ec6a277bd4e584a835bd3969616f"
+    },
+    "plugins": [
+      "clip-tidy"
+    ],
+    "readyMs": 8064,
+    "registered": [
+      "clip-tidy:organize",
+      "clip-tidy:history",
+      "clip-tidy:stop"
+    ],
+    "options": [],
+    "count": 88,
+    "modified": [],
+    "model": "none",
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 14.188
+    },
+    "raw": "ff1dba2f6cb3636312bf008ccbafee5ee7a075bb12e3456b43b4a73235d02a1f"
+  },
+  "free-ORG-fileorganizer2000": {
+    "arm": "fileorganizer2000",
+    "track": "ORG",
+    "hashes": {
+      "fileorganizer2000/manifest.json": "25a9ce0c658d09997f5b12185b5952b0586b6306cd8bdbb1807429ac664507d2",
+      "fileorganizer2000/main.js": "29bed397cdb6a3946fa89cb3d9e25cf74a8f1d0645781244773f14e23fa3e1e5",
+      "fileorganizer2000/styles.css": "f9895b286706640f8855ac1f9335b283cade20ab9f58e417a94716d3f16a4013"
+    },
+    "plugins": [
+      "fileorganizer2000"
+    ],
+    "readyMs": 13886,
+    "registered": [
+      "fileorganizer2000:add-to-inbox",
+      "fileorganizer2000:open-organizer-tab",
+      "fileorganizer2000:open-inbox-tab",
+      "fileorganizer2000:process-inbox-now",
+      "fileorganizer2000:open-chat-tab",
+      "fileorganizer2000:open-meetings-tab",
+      "fileorganizer2000:create-study-note",
+      "fileorganizer2000:restore-default-templates",
+      "fileorganizer2000:view-meetings-metadata",
+      "fileorganizer2000:add-selection-to-chat",
+      "fileorganizer2000:extract-selection-to-new-note",
+      "fileorganizer2000:test-screenpipe",
+      "fileorganizer2000:test-screenpipe-search",
+      "fileorganizer2000:open-fo2k-dashboard"
+    ],
+    "options": [],
+    "count": 99,
+    "modified": [],
+    "model": "none",
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 22.909
+    },
+    "raw": "39b97de8f3914ad80eb6bd1489a90875afd8199064e911a47e9b267407d4e641"
+  },
+  "free-ORG-kzyiym-inbox-curator": {
+    "arm": "kzyiym-inbox-curator",
+    "track": "ORG",
+    "hashes": {
+      "kzyiym-inbox-curator/manifest.json": "abb8d11a3cef60b069ae10616914b02dbd877768913dc4f28fba0d4b52761ade",
+      "kzyiym-inbox-curator/main.js": "d049843a0acde4d4e571007c54509074a3aa58431706134306c650e9336fdcc4",
+      "kzyiym-inbox-curator/styles.css": "dc1ace46f053b8fa8fc9968758d84f22fd9094706b15a68b87b67a5fd42178a3"
+    },
+    "plugins": [
+      "kzyiym-inbox-curator"
+    ],
+    "readyMs": 13478,
+    "registered": [
+      "kzyiym-inbox-curator:review-current-note",
+      "kzyiym-inbox-curator:review-current-note-diagnostics",
+      "kzyiym-inbox-curator:process-watched-folder",
+      "kzyiym-inbox-curator:execute-proposed-action",
+      "kzyiym-inbox-curator:cleanup-processing-markers",
+      "kzyiym-inbox-curator:undo-last-auto-sort",
+      "kzyiym-inbox-curator:open-action-review-panel",
+      "kzyiym-inbox-curator:dry-run-auto-sort",
+      "kzyiym-inbox-curator:review-selected-notes-as-collection",
+      "kzyiym-inbox-curator:review-folder-as-collection"
+    ],
+    "options": [],
+    "count": 88,
+    "modified": [],
+    "model": "none",
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 21.589
+    },
+    "raw": "05e733c0219a33554a992444ae3ea5c1b0828d358ff01aa29bf403bfe2d29223"
+  },
+  "free-ORG-note-mover-shortcut": {
+    "arm": "note-mover-shortcut",
+    "track": "ORG",
+    "hashes": {
+      "note-mover-shortcut/manifest.json": "fbe83553e356cd1735a4cbdd12345a8d755bd4452bdb31a73f05dafd52a76c40",
+      "note-mover-shortcut/main.js": "926fc1845bdef4fa36cda377c852c13431621aa2cb23f57aae23949d1be1185d",
+      "note-mover-shortcut/styles.css": "754ac88c978dad10054dda7df5cb697663c703d37330a434cd602233e2cbbfac"
+    },
+    "plugins": [
+      "note-mover-shortcut"
+    ],
+    "readyMs": 7900,
+    "registered": [
+      "note-mover-shortcut:trigger-note-movement",
+      "note-mover-shortcut:trigger-note-bulk-move",
+      "note-mover-shortcut:why-not-moved",
+      "note-mover-shortcut:show-release-notes",
+      "note-mover-shortcut:show-history",
+      "note-mover-shortcut:show-conflict-skip-cache",
+      "note-mover-shortcut:preview-bulk-movement",
+      "note-mover-shortcut:re-evaluate-vault-with-rules",
+      "note-mover-shortcut:preview-note-movement",
+      "note-mover-shortcut:add-current-file-to-blacklist"
+    ],
+    "options": [],
+    "count": 88,
+    "modified": [],
+    "model": "none",
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 14.128
+    },
+    "raw": "5ec9fd6524a20b5b30b8227c1794d9a4a091d102492446eaae9c0a3a4fab2084"
+  },
+  "free-ORG-opdoc-ai-auto-organizer": {
+    "arm": "opdoc-ai-auto-organizer",
+    "track": "ORG",
+    "hashes": {
+      "opdoc-ai-auto-organizer/manifest.json": "b0004dfd0aa70c993b98126ff3dceeb073731aefa375deb404a06a9490bbba18",
+      "opdoc-ai-auto-organizer/main.js": "5cef0444e32994d4aca194e560fbcaa36c8f897a2701179d1ed5d6af19e7d401",
+      "opdoc-ai-auto-organizer/styles.css": "91709561c02ce5a3cd39c037644444ff18ae71d18fe1ecec7cda153c99caf887"
+    },
+    "plugins": [
+      "opdoc-ai-auto-organizer"
+    ],
+    "readyMs": 15747,
+    "registered": [],
+    "options": [],
+    "count": 88,
+    "modified": [],
+    "model": "none",
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 22.894
+    },
+    "raw": "69f1475bac3a049278dfb2cfe1e5b2c27acac4cc212398cd93ecffbdc30a4860"
+  },
+  "free-RET-copilot": {
+    "arm": "copilot",
+    "track": "RET",
+    "hashes": {
+      "copilot/manifest.json": "3dc8882cbc0a2fe6940e1de9304aa7cf023bbaabd6b92cfb7d62402879d2692e",
+      "copilot/main.js": "d6f88a23c01f76d07cc91183781449a42420e6367be4df0bdc4a1ab05bc1d61e",
+      "copilot/styles.css": "93e94151631486f28b383cd4bd8bf5f325c07e2cce410b6bd18b696a05f0733b"
+    },
+    "plugins": [
+      "copilot"
+    ],
+    "readyMs": 9642,
+    "registered": [
+      "copilot:turn-diff-next-change",
+      "copilot:turn-diff-previous-change",
+      "copilot:publish-file-to-symposium",
+      "copilot:count-word-and-tokens-selection",
+      "copilot:count-total-vault-tokens",
+      "copilot:chat-toggle-window",
+      "copilot:chat-open-window",
+      "copilot:open-relevant-notes-view",
+      "copilot:new-chat",
+      "copilot:agent-chat-open-window",
+      "copilot:agent-sessions-sidebar-open",
+      "copilot:agent-chat-toggle-window",
+      "copilot:new-agent-chat",
+      "copilot:trigger-quick-command",
+      "copilot:load-copilot-chat-conversation",
+      "copilot:clear-copilot-cache",
+      "copilot:open-log-file",
+      "copilot:clear-log-file",
+      "copilot:add-selection-to-chat-context",
+      "copilot:add-web-selection-to-chat-context",
+      "copilot:add-custom-command",
+      "copilot:apply-custom-command",
+      "copilot:download-youtube-script",
+      "copilot:trigger-quick-ask"
+    ],
+    "options": [],
+    "related": "e bin with the margins.\n\n\nA spare black print became a hinge guide. We taped it along the top of the press bed, cut two tiny windows through the centres of opposite corner letters and swung it down over each new sheet. When both letters showed cleanly through the holes we lifted the guide and printed the violet. The first six copies are a little lively around the W. I think they will go to the umbrella shop.\n0 backlinks\n419 words\n2,213 characters",
+    "count": 48,
+    "modified": [],
+    "model": "none",
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 17.924
+    },
+    "raw": "46aa1d8cec404771f984e4e7b05681404794ac2fd9f6b957a4a677708ff1070c"
+  },
+  "free-RET-host": {
+    "arm": "host",
+    "track": "RET",
+    "hashes": {},
+    "plugins": [],
+    "readyMs": 5662,
+    "registered": [],
+    "count": 48,
+    "modified": [],
+    "model": "none",
+    "control": {
+      "exitCode": 0,
+      "processGroupClean": true,
+      "cdpClosed": true,
+      "seconds": 41.573
+    },
+    "raw": "14826bd10d454f52409d3c901a5d33dcf401ff34de17884ff7d80778a9846794"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "scenario": "r24-workshop",
+  "checks": [
+    "Fresh inventory is complete and ungraded",
+    "Pausing prevents an accidental reveal",
+    "Active time stored only with confirmed grade",
+    "Explicit v5 transfer is complete",
+    "Forecast 7 days with separate current and scenario columns",
+    "Forecast 30 days with separate current and scenario columns",
+    "Forecast 90 days with separate current and scenario columns",
+    "Insufficient data cannot activate personal weights",
+    "Approved dates and policy changed with no new review",
+    "Exact policy and schedules restored after application restart",
+    "Import starts with a complete current inventory",
+    "csv preview leaves the destination and inventory untouched",
+    "csv exact Markdown read-back and fresh independent schedules",
+    "A repeated CSV identifies its source and has no confirmation action",
+    "word preview leaves the destination and inventory untouched",
+    "word exact Markdown read-back and fresh independent schedules",
+    "Two senses produce exactly two forward cards and one reverse card",
+    "Portable CSV retains the selected directions and variants without paths or scheduling data",
+    "Exported senses map back to all three present identities and cannot be added twice",
+    "Word answers and examples are absent until reveal",
+    "A declared alternative matches in context before manual grading",
+    "Only the chosen word direction changed schedule",
+    "anki preview leaves the destination and inventory untouched",
+    "anki exact Markdown read-back and fresh independent schedules",
+    "Undo requires a separate decision and the note still exists",
+    "Anki text undo removes only the imported note and archives its card",
+    "Full chronological export retains both administrative operations"
+  ],
+  "screenshots": [
+    "01-review.png",
+    "02-journal.png",
+    "03-policy.png",
+    "04-forecast.png",
+    "05-fallback.png",
+    "06-dates.png",
+    "07-restore.png",
+    "port-csv.png",
+    "port-repeat.png",
+    "port-word.png",
+    "port-export.png",
+    "port-answer.png",
+    "port-anki.png"
+  ],
+  "versions": {
+    "obsidian": "1.13.7",
+    "electron": "43.6.0"
+  },
+  "artifacts": {
+    "main.js": "07e895bb20efa07736a96a002ca810b21975641d23a847b61458cc5b642cdea9",
+    "manifest.json": "39b7ab9d3ae92f2820b99b41f0e4d1e6143ab9b43b921d29b828c19200544a2d",
+    "styles.css": "d79adf9eb2a45d84c7997a0f2f2c1f8061a1e7609267276c8ef5a2c0ff497ef6"
+  },
+  "modelQuality": "NOT TESTED: synthetic transport",
+  "limits": "Linux desktop only; no physical mobile, screen reader, custom theme or offline/Sync rename inference.",
+  "exceptions": [],
+  "measuredMs": 2148,
+  "storeSha256": "145d51283b6c582031eec432e487bb4cc8d8c6b77fbf4c4218f98db9c8654468",
+  "fullLog": 2,
+  "providerRequests": 0,
+  "passed": true,
+  "rawSHA256": "ff8121cd4479af2d29517adc9e8afefaa04de824dadd95f1773e5204bd6dd38f",
+  "control": {
+    "exitCode": 0,
+    "processGroupClean": true,
+    "cdpClosed": true,
+    "seconds": 41.939,
+    "startedAt": 1797121621.193726
+  }
+}

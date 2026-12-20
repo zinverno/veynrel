@@ -1,0 +1,61 @@
+{
+  "build": "07e895bb20efa07736a96a002ca810b21975641d23a847b61458cc5b642cdea9",
+  "preUnblind": "baa81356c669dd9d0d1671a775c99d4071db3021381a1f058012a61c57fb114b",
+  "search": {
+    "raw": "3c25c212c691ef48aae437b677ddeef921fa515b9d0e1429d0bdc4758b22efe2",
+    "seconds": 11.095,
+    "exit": 0,
+    "isolated": true,
+    "bge-dense": 32,
+    "bge-dense-pool": 32
+  },
+  "ux": {
+    "raw": "b682b90394ec7a2261aeb3bace8dd71e04efbab0a6a2878db45074879a6fdabe",
+    "seconds": 18.035,
+    "exit": 0,
+    "isolated": true,
+    "actions": [
+      "veynrel-recall-note",
+      "document.querySelector(\"[data-health-action=recall-reveal]\")",
+      "[...document.querySelectorAll('button,[role=button],a')].find(e=>e.offsetWidth&&/^Good/i.test(e.innerText))",
+      "document.querySelector(\"[data-health-action=recall-source]\")",
+      "veynrel-recall-note",
+      "document.querySelector(\"[data-health-action=recall-undo]\")",
+      "document.querySelector(\"[data-recall-panel=library]>summary\")",
+      "document.querySelector(\"[data-health-action=recall-local-encode]\").closest(\"details\").querySelector(\"summary\")",
+      "document.querySelector(\"[data-health-action=recall-local-encode]\")"
+    ],
+    "before": {
+      "active": 3,
+      "due": 3,
+      "new": 3,
+      "learning": 3,
+      "review": 0,
+      "relearning": 0
+    },
+    "graded": {
+      "active": 3,
+      "due": 2,
+      "new": 2,
+      "learning": 3,
+      "review": 0,
+      "relearning": 0
+    },
+    "undo": {
+      "active": 3,
+      "due": 3,
+      "new": 3,
+      "learning": 3,
+      "review": 0,
+      "relearning": 0
+    },
+    "selectedNoteOnly": true,
+    "sourceUnchanged": true,
+    "restoredSession": true,
+    "localInputs": [
+      "What color is the tower? Gold",
+      "Where is the river? West",
+      "What is the hue of the tower? Golden"
+    ]
+  }
+}

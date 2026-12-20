@@ -1182,3 +1182,13 @@ it.each([
   expect(chunks.map(c => content.slice(c.source.startOffset, c.source.endOffset)).join("")).toBe(body);
   for (const chunk of chunks) { expect(chunk.text.length).toBeLessThanOrEqual(16); expect(chunk.text.trim()).not.toBe(""); }
 });
+
+it("keeps an opaque filename as metadata only and preserves explicit headings and offsets", () => {
+  const id = "ab1234ef".repeat(4);
+  const path = id + ".md";
+  const [chunk] = defaultChunker.chunk({path, content:"Petal"});
+  expect(chunk).toMatchObject({text:"Petal", headingPath:[id], source:{startOffset:0,endOffset:5}});
+  expect(defaultChunker.outboundText(chunk)).toBe("Petal");
+  expect(defaultChunker.chunk({path, content:"# " + id + "\nPetal"})[0].text).toContain(id);
+  expect(defaultChunker.chunk({path:"Plants.md", content:"Petal"})[0].text).toContain("Plants");
+});
