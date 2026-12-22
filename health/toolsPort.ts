@@ -12,7 +12,7 @@ export interface VeynrelToolsPort {
   generateMocs(): Promise<void>;
   captureClassifySelection?():{source:import("../floating/editorSource").EditorSource;release():void}|undefined;
   inboxStatus?(): "idle" | "loading" | "ready" | "setup" | "storage-error" | "pending";
-  preparedMove?(): {path: string; destination: string; links: number; open: (refresh: () => void) => void} | undefined;
+  preparedMove?(): {path: string; destination: string; open: (refresh: () => void) => void} | undefined;
   mountInbox?(parent:HTMLElement,rules:()=>void):{element:HTMLElement;dispose():void};
   mountClassify?(parent:HTMLElement,rules:()=>void,back:()=>void):{element:HTMLElement;dispose():void;suspend():void;capture(source:import("../floating/editorSource").EditorSource|undefined):void};
   mountVaultRules?(parent:HTMLElement):{element:HTMLElement;dispose():void};

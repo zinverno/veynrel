@@ -42,10 +42,17 @@ SUITES = {
 }
 
 
+def lifecycle(control, event, **info):
+    with (control / 'lifecycle.log').open('a') as log:
+        print(json.dumps(dict(time=time.time(), event=event, pid=os.getpid(), ppid=os.getppid(),
+                              pgid=os.getpgrp(), **info)), file=log)
+
+
 def worker(spec_path):
     spec = json.loads(Path(spec_path).read_text())
     control = Path(spec_path).parent
     assert os.environ.get('VEYNREL_NATIVE_CONTROL') == str(control)
+    lifecycle(control, 'worker')
     wm = xvfb = None
     try:
         if not spec['desktop']:
@@ -57,6 +64,7 @@ def worker(spec_path):
                 with (control / 'xvfb.log').open('w') as log:
                     xvfb = subprocess.Popen(['Xvfb', '-displayfd', str(write_fd), '-auth', str(authority), '-screen', '0', '1600x1000x24', '-nolisten', 'tcp', '-noreset'], pass_fds=(write_fd,), stdout=log, stderr=log)
                 os.close(write_fd); write_fd = None
+                lifecycle(control, 'xvfb', child=xvfb.pid)
                 deadline = time.monotonic() + 10
                 data = bytearray()
                 while not data.endswith(b'\n'):
@@ -106,7 +114,10 @@ def worker(spec_path):
         # No activation directories: do not start the user's keyring, portals or desktop services.
         bus = control / 'dbus.conf'
         bus.write_text('<busconfig><type>session</type><listen>unix:tmpdir=' + str(control) + '</listen><auth>EXTERNAL</auth><policy context="default"><allow send_destination="*" eavesdrop="true"/><allow receive_sender="*" eavesdrop="true"/><allow own="*"/></policy></busconfig>')
-        return subprocess.call(['dbus-run-session', '--config-file=' + str(bus), '--', *spec['command']], cwd=REPO)
+        lifecycle(control, 'display-ready', wm=wm.pid if wm else None)
+        with subprocess.Popen(['dbus-run-session', '--config-file=' + str(bus), '--', *spec['command']], cwd=REPO) as driver:
+            lifecycle(control, 'driver', child=driver.pid)
+            return driver.wait()
     finally:
         if wm and wm.poll() is None:
             wm.terminate()
@@ -156,11 +167,18 @@ def run(command, root, timeout=180, desktop=False):
     old_handlers = {}
     def interrupted(signum, _frame):
         raise InterruptedError(signum)
+    def stop_group(sig):
+        try:
+            os.killpg(child.pid, sig)
+        except ProcessLookupError:
+            return  # The private group exited during cleanup.
+        lifecycle(control, 'signal-sent', target=child.pid, signal=int(sig))
     try:
         for sig in [signal.SIGTERM, signal.SIGINT]:
             old_handlers[sig] = signal.signal(sig, interrupted)
         with (control / 'harness.log').open('w') as log:
             child = subprocess.Popen(argv, cwd=REPO, env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
+        lifecycle(control, 'waiting', child=child.pid, timeout=timeout)
         result['exitCode'] = child.wait(timeout=timeout)
     except subprocess.TimeoutExpired:
         result.update(exitCode=124, failure='TIMEOUT')
@@ -172,15 +190,14 @@ def run(command, root, timeout=180, desktop=False):
         # No global pkill: only the group created above, including Electron/DBus/Xvfb.
         for sig in old_handlers:
             signal.signal(sig, signal.SIG_IGN)
+        lifecycle(control, 'wait-ended', code=result['exitCode'], reason=result.get('failure'))
         if child:
-            if group_alive(child.pid):
-                os.killpg(child.pid, signal.SIGTERM)
+            stop_group(signal.SIGTERM)
             try:
                 child.wait(timeout=3)
             except subprocess.TimeoutExpired:
                 pass
-            if group_alive(child.pid):
-                os.killpg(child.pid, signal.SIGKILL)
+            stop_group(signal.SIGKILL)
             child.wait()
             for _ in range(100):
                 try:
@@ -202,6 +219,7 @@ def run(command, root, timeout=180, desktop=False):
         if not result.get('processGroupClean', False) or not result['cdpClosed']:
             result.update(exitCode=1, cleanupFailure=True)
         result['seconds'] = round(time.time() - result['startedAt'], 3)
+        lifecycle(control, 'closed', clean=result.get('processGroupClean'), cdpClosed=result['cdpClosed'], code=result['exitCode'])
         evidence = root / 'isolation'; evidence.mkdir()
         for path in control.iterdir():
             if path.suffix in ['.log', '.json'] and path.name != 'spec.json':

@@ -3,6 +3,8 @@ import type { App, PluginManifest } from "obsidian";
 import { HealthPreferencesController, DEFAULT_HEALTH_PREFERENCES } from "./health/preferences";
 import type { HealthPreferences } from "./health/preferences";
 import manifest from "./manifest.json";
+import { DEFAULT_SETTINGS } from "./settings";
+import Plugin from "./main.ts";
 
 vi.mock("obsidian", () => ({
   Plugin: class { constructor(public app: App, public manifest: PluginManifest) {} },
@@ -11,8 +13,6 @@ vi.mock("obsidian", () => ({
 }));
 
 async function fixture(health?: unknown) {
-  const { default: Plugin } = await vi.importActual<typeof import("./main")>("./main.ts");
-  const { DEFAULT_SETTINGS } = await import("./settings");
   // Synthetic sentinels only. Compare equality as a boolean so credentials never enter failure output.
   const stored = { ...structuredClone(DEFAULT_SETTINGS), apiKey: "synthetic-llm", model: "retained-model", health,
     semantic: { ...DEFAULT_SETTINGS.semantic, enabled: true, openRouterApiKey: "synthetic-semantic", openAICompatibleApiKey: "synthetic-compatible" },

@@ -50,12 +50,21 @@ function fixture() {
     if (!("apply" in plan)) throw Error("Unexpected collision");
     return plan;
   };
-  return {app,vault,disk,files,refreshNote,trashFile,abort,preview,ready,leaves,
+  return {app,port,vault,disk,files,refreshNote,trashFile,abort,preview,ready,leaves,
     bump:()=>{ revision++; },partial:()=>{ complete=false; }};
 }
 const raw=()=>Promise.resolve(source);
 
 describe("owner-mediated Recall import",()=>{
+  it("does not create a note if the dialog disappears during the Anki reread",async()=>{
+    const f=fixture(), anki="Q\tA";
+    let open=true;
+    const plan=await inspectRecallImport(f.app,f.port,anki,{...mapping,mode:"anki",delimiter:"\t"},f.abort.signal,()=>open);
+    if (!("apply" in plan)) throw Error("Unexpected collision");
+    await expect(plan.apply(async()=>{open=false;return anki;})).rejects.toMatchObject({problem:"stale"});
+    expect(f.vault.create).not.toHaveBeenCalled();
+  });
+
   it("previews exact bytes without writes, confirms once and preserves the archive on Undo",async()=>{
     const f=fixture(), plan=await f.ready();
     expect(plan.sourceHash).toMatch(/^[a-f0-9]{64}$/u);

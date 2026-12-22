@@ -77,11 +77,13 @@ function wordEditor(parent:HTMLElement,invalidate:()=>void) {
     exact:exact.checked,senses:senses.map(fn=>fn())}));
 }
 
-function textInput(parent:HTMLElement,mode:string) {
+function textInput(parent:HTMLElement,mode:string,invalidate:()=>void) {
   const file=parent.createDiv("veynrel-recall-filters").createEl("label",{text:l("Локальный файл UTF-8","Local UTF-8 file")})
     .createEl("input",{type:"file",attr:{accept:".csv,.txt,.tsv","data-recall-import":"file"}});
   const source=parent.createEl("label",{text:l("Или вставьте текст","Or paste text")})
     .createEl("textarea",{attr:{"data-recall-import":"source"}});
+  file.onclick=invalidate;
+  file.addEventListener("cancel",invalidate);
   file.onchange=()=>{ source.disabled=!!file.files?.length; };
   source.placeholder=mode==="anki"?"Front\tBack":mode==="csv"?"Question,Answer":"veynrel-v1,record";
   return async()=>{
@@ -94,16 +96,17 @@ function textInput(parent:HTMLElement,mode:string) {
   };
 }
 
-export function openRecallPortability(app:App,port:RecallProductPort) {
+export function openRecallPortability(app:App,port:RecallProductPort,initial?: "anki") {
   const modal=new Modal(app);
   let current:AbortController|undefined;
   const parent=modal.contentEl;
-  const trigger = parent.ownerDocument.activeElement?.closest<HTMLElement>('[data-health-action="recall-portability"]');
+  const selector = initial ? '[data-health-action="overview-anki"]' : '[data-health-action="recall-portability"],[data-health-action="overview-import"]';
+  const trigger = parent.ownerDocument.activeElement?.closest<HTMLElement>(selector);
+  const view = trigger?.closest(".veynrel-health-view");
   modal.onClose=()=>{
     current?.abort(); parent.empty();
     // Ingestion may have replaced the invoking control during the dialog.
-    const doc=parent.ownerDocument;
-    if (trigger) (trigger.isConnected ? trigger : doc.querySelector<HTMLElement>('[data-health-action="recall-portability"]'))?.focus();
+    if (trigger) (trigger.isConnected ? trigger : view?.querySelector<HTMLElement>(selector))?.focus();
   };
   modal.setTitle(l("Словарь и перенос карточек","Vocabulary and card transfer"));
   modal.titleEl.setText(l("Словарь и перенос карточек", "Vocabulary and card transfer"));
@@ -124,7 +127,7 @@ export function openRecallPortability(app:App,port:RecallProductPort) {
     output.empty(); status.setText(reason); status.focus();
   };
   const render=()=>{
-    invalidate(); editor.empty();
+    invalidate(); editor.empty(); editor.onchange=invalidate;
     const selected=mode.value;
     if (selected==="export") {
       editor.createEl("p",{text:l("До 500 карточек текущей выборки. Без путей, истории и расписаний. Формулы хранятся внутри JSON.",
@@ -147,7 +150,7 @@ export function openRecallPortability(app:App,port:RecallProductPort) {
       healthButton(editor,l("Показать CSV","Preview CSV"),()=>void show(),"recall-export-csv");
       return;
     }
-    const reader=selected==="word"?wordEditor(editor,invalidate):textInput(editor,selected);
+    const reader=selected==="word"?wordEditor(editor,invalidate):textInput(editor,selected,invalidate);
     const plain=selected==="csv" || selected==="anki";
     const delimiter=plain && select(editor.createDiv("veynrel-recall-filters"),l("Разделитель","Separator"),"separator",
       [[",",l("Запятая","Comma")],[";",l("Точка с запятой","Semicolon")],["\t",l("Табуляция","Tab")]]);
@@ -169,8 +172,8 @@ export function openRecallPortability(app:App,port:RecallProductPort) {
         include:numbers && numbers.value.trim()?numbers.value.split(",").map(n=>Number(n.trim())):undefined};
       status.setText(l("Проверка…","Checking…"));
       try {
-        const plan=await inspectRecallImport(app,port,await reader(),mapping,token.signal);
-        if (token.signal.aborted) return;
+        const plan=await inspectRecallImport(app,port,await reader(),mapping,token.signal,()=>parent.isConnected);
+        if (token.signal.aborted || !parent.isConnected) return;
         const issues=plan.rows.filter(r=>r.problem);
         const repeated = issues.filter(row => row.problem === "repeat").length;
         status.setText(l("Новых карточек · ","New cards · ") + plan.count +
@@ -188,6 +191,7 @@ export function openRecallPortability(app:App,port:RecallProductPort) {
           });
         });
         output.createEl("pre",{cls:"veynrel-recall-pair",attr:{tabindex:"0"},text:summary.join("\n")});
+        status.focus();
         if (!("apply" in plan)) return;
         const {apply,path}=plan;
         output.createEl("p",{text:path});
@@ -221,11 +225,20 @@ export function openRecallPortability(app:App,port:RecallProductPort) {
       } catch(e) { if (!token.signal.aborted) fail(e); }
     };
     healthButton(editor,l("Предварительный просмотр","Preview"),()=>void preview(),"recall-import-preview");
+    if (selected==="anki") {
+      const file=editor.querySelector<HTMLInputElement>('[data-recall-import="file"]')!;
+      editor.onchange=event=>{
+        if (event.target===file && file.files?.length) void preview();
+        else invalidate();
+      };
+    }
   };
-  editor.oninput=editor.onchange=invalidate;
+  editor.oninput=invalidate;
   mode.onchange=render;
+  if (initial) mode.value=initial;
   render();
   healthButton(parent,l("Закрыть","Close"),()=>modal.close(),"recall-import-close").addClass("veynrel-quiet");
   modal.open();
+  if (initial) editor.querySelector<HTMLInputElement>('[data-recall-import="file"]')?.click();
   return ()=>modal.close();
 }

@@ -1,5 +1,5 @@
 import { setIcon } from "obsidian";
-import { countLabel, linkCountLabel, localLabel as l, t } from "../../i18n";
+import { countLabel, localLabel as l, t } from "../../i18n";
 import type { RecallProductPort, RecallProductSnapshot } from "../../recall/product/types";
 import type { HealthControllerState } from "../obsidian/healthPluginController";
 import type { Finding } from "../domain/finding";
@@ -38,9 +38,9 @@ export function renderOverview(parent: HTMLElement, state: HealthControllerState
     navigate: (route: VeynrelHealthRoute) => void; search: (query: string) => void; setup: () => void;
     study: (limit: number, tag?: string) => void; find: () => void; undo: (id: string) => void;
     history: () => void; repair?: (path: string) => void; compare: () => void; related: () => void;
-    menu: (nav: HTMLElement) => void; check: () => void; importCards?: () => void;
+    menu: (nav: HTMLElement) => void; check: () => void; importCards?: (mode?: "anki") => void;
     incoming?: ReturnType<NonNullable<VeynrelToolsPort["inboxStatus"]>>;
-    manual?: () => void; resume: () => void; move?: {path: string; destination: string; links: number; open: () => void};
+    manual?: () => void; resume: () => void; move?: {path: string; destination: string; open: () => void};
     area: string; scoped: boolean; snapshot?: RecallProductSnapshot; plan?: ReturnType<NonNullable<RecallProductPort["studyPlan"]>>;
   }, query: { value: string }, inventory: VaultScopeSnapshot, loadCounts?: () => void): void {
   const page = parent.createEl("section", { cls: "veynrel-overview" });
@@ -156,7 +156,7 @@ export function renderOverview(parent: HTMLElement, state: HealthControllerState
       (move.path.split("/").pop() === move.destination.split("/").pop() ? folder(move.destination) : move.destination), attr: { dir: "ltr" } });
     const links = transfer.createEl("small");
     icon(links, "link");
-    links.createSpan({ text: linkCountLabel(move.links) });
+    links.createSpan({ text: l("Ссылки в плане", "Links in plan") });
     const review = healthButton(transfer, l("Проверить перенос", "Review move"), move.open, "overview-transfer", state.busy || state.recovering);
     icon(review, "arrow-right");
   } else if (incoming === "pending" || incoming === "storage-error") {
@@ -194,7 +194,7 @@ export function renderOverview(parent: HTMLElement, state: HealthControllerState
   } else if (!session && !actions.scoped && plan && !s?.totalActive) {
     row(topics, "search", l("Найти темы в заметках", "Find topics in notes"), "", "overview-find", actions.find).disabled = disabled;
     if (manual) row(topics, "square-plus", l("Создать карточку", "Create card"), "", "overview-create", manual);
-    if (actions.importCards) row(topics, "folder-input", l("Импортировать карточки", "Import cards"), "", "overview-import", actions.importCards).disabled = disabled;
+    if (actions.importCards) row(topics, "folder-input", l("Импортировать карточки", "Import cards"), "", "overview-import", () => actions.importCards?.()).disabled = disabled;
   } else row(topics, "tags", scope || l("Выбрать тему в библиотеке", "Choose a topic in the library"), "", "overview-filter", library);
 
   const check = section("list-checks", t("@ux.check"), open, "overview-check", () => actions.navigate({ page: "health" }));
@@ -212,7 +212,10 @@ export function renderOverview(parent: HTMLElement, state: HealthControllerState
   row(check, "columns-2", l("Сверка карточек", "Compare cards"), "", "compare", actions.compare).disabled = disabled || !!session || !s?.summary?.active;
   row(check, "scan", t("@workspace.process"), "", "overview-batch", process);
   const footer = page.createDiv({ cls: "veynrel-home-quick" });
-  shortcut(footer, "square-plus", add, "overview-manual", manual ?? library).disabled = !!session || disabled || !s || s.loadState !== "ready";
+  const unavailable = !!session || disabled || s?.loadState !== "ready";
+  shortcut(footer, "square-plus", add, "overview-manual", manual ?? library).disabled = unavailable;
+  if (actions.importCards) shortcut(footer, "file-input", l("Импорт текста Anki", "Import Anki text"), "overview-anki",
+    () => actions.importCards?.("anki")).disabled = unavailable;
   shortcut(footer, "git-fork", t("@followup.semantic.neighborhood"), "related", actions.related);
   shortcut(footer, "compass", t("@ux.semantic"), "overview-semantic", () => actions.navigate({ page: "semantic" }));
 }

@@ -23,7 +23,7 @@ function inventory(app:App, port:RecallProductPort) {
 }
 
 /** A file picker supplies text only. Paths, vault references, operations and undo handles are not imported. */
-export async function inspectRecallImport(app:App,port:RecallProductPort,raw:string,mapping:Mapping,signal:AbortSignal) {
+export async function inspectRecallImport(app:App,port:RecallProductPort,raw:string,mapping:Mapping,signal:AbortSignal,isOpen=()=>true) {
   throwIfAborted(signal);
   const initial = inventory(app,port);
   const plan = await inspectTable(raw,mapping,initial.cards,signal,initial.units);
@@ -40,6 +40,7 @@ export async function inspectRecallImport(app:App,port:RecallProductPort,raw:str
     app.workspace.getLeavesOfType("markdown").every(leaf => (leaf.view as MarkdownView).file?.path !== path);
   const unchanged = () => {
     throwIfAborted(signal);
+    if (!isOpen()) throw new ImportError("stale");
     const current=inventory(app,port);
     if (initial.revision!==current.revision || initial.files!==current.files) throw new ImportError("stale");
     if (!available() || app.vault.getAbstractFileByPath(path)) throw new ImportError("target");

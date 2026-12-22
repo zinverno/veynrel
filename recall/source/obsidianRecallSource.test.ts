@@ -13,6 +13,33 @@ function fixture(paths = ["B.md", "A.md"]) {
 }
 
 describe("Recall Obsidian read source", () => {
+  it("reuses only an exact parse while reading disk again and checking open buffers", async () => {
+    const f = fixture(["A.md"]);
+    let clean = true;
+    const source = new ObsidianRecallSource(f.vault, () => clean);
+    const inventory = await source.capture(signal());
+    const same = await source.captureNote("A.md", signal());
+    expect(same.cards[0]).toBe(inventory.cards[0]);
+    clean = false;
+    expect(same.isCurrent()).toBe(false);
+    await expect(source.captureNote("A.md", signal())).rejects.toThrow("unavailable");
+    clean = true;
+    f.vault.read.mockResolvedValueOnce("PRIVATE BODY\n## Flashcards\nQ::B");
+    expect((await source.captureNote("A.md", signal())).cards[0].answer).toBe("B");
+    expect(f.vault.read).toHaveBeenCalledTimes(4);
+    f.vault.getFileByPath.mockReturnValue(null);
+    expect((await source.captureNote("A.md", signal())).cards).toEqual([]);
+  });
+
+  it("evicts older parses and never reuses a parse for a renamed path", async () => {
+    const f = fixture(Array.from({ length: 17 }, (_, i) => i + ".md"));
+    const first = await f.source.captureNote("0.md", signal());
+    for (const file of f.files.slice(1)) await f.source.captureNote(file.path, signal());
+    expect((await f.source.captureNote("0.md", signal())).cards).not.toBe(first.cards);
+    f.files[0] = { ...f.files[0], path: "New.md" };
+    expect((await f.source.captureNote("New.md", signal())).cards[0].path).toBe("New.md");
+  });
+
   it("captures exactly one selected note with final identity/stat revalidation, without listing the vault", async () => {
     const f = fixture(); const note = await f.source.captureNote("A.md", signal());
     expect(note.cards.map((card: {path:string}) => card.path)).toEqual(["A.md"]);

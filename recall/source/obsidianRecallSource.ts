@@ -27,6 +27,9 @@ function outsideRecallStorage(path: string, configDir: string): boolean {
 
 /** Read-only public Obsidian APIs. No metadata cache, plugin registry, index or provider. */
 export class ObsidianRecallSource implements RecallSource {
+  // Keep only a small, bounded set of immutable parses. Never reuse a read or a freshness check.
+  private readonly recent: { path: string; text: string; parsed: RecallExtraction }[] = [];
+
   constructor(private readonly vault: RecallVault, private readonly bufferMatches: (path: string, content: string) => boolean = () => true, private readonly parseYaml?: (yaml: string) => unknown, private readonly excluded: (path:string)=>boolean = ()=>false) {
     if (!isVaultPath(vault.configDir)) throw new Error("Invalid Recall configuration directory.");
   }
@@ -124,8 +127,16 @@ export class ObsidianRecallSource implements RecallSource {
     if (changed()) return unavailable("note-changed");
     if (!this.bufferMatches(entry.path, content)) return unavailable("note-changed");
     captured?.(content);
-    const extracted = await parseMarkdownFlashcards(entry.path, content, signal, this.parseYaml);
+    const hit = this.recent.find(item => item.path === entry.path && item.text === content);
+    const extracted = hit?.parsed ?? await parseMarkdownFlashcards(entry.path, content, signal, this.parseYaml);
     if (changed()) return unavailable("note-changed");
+    if (!hit && extracted.complete && !extracted.diagnostics.length && extracted.cards.length &&
+        extracted.cards.length <= 1024 && content.length <= 64 * 1024) {
+      const old = this.recent.findIndex(item => item.path === entry.path);
+      if (old >= 0) this.recent.splice(old, 1);
+      if (this.recent.length >= 16) this.recent.shift();
+      this.recent.push({ path: entry.path, text: content, parsed: extracted });
+    }
     return { ...extracted, read: true };
   }
 }

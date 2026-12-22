@@ -22,7 +22,7 @@ export interface RecallAuthoringSnapshot {
 }
 
 export interface RecallAuthoringPort {
-  openPortability?(): void;
+  openPortability?(mode?: "anki"): void;
   reconcilePair?(signal:AbortSignal):Promise<number>;
   preparePair?(ids: readonly string[], cloud?:boolean): {
     destination: string;

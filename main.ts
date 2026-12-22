@@ -238,11 +238,7 @@ export default class AIHubPlugin extends Plugin {
           if (!record.destination || record.destination === path || inbox.status(path) !== "ready") continue;
           const input = inboxInput(inbox, path);
           const current = () => this.incoming === inbox && this.safeApply?.organization === service;
-          // Count occurrences in the host's resolved cache only. The review validates each edit.
-          const resolved = this.app.metadataCache.resolvedLinks;
-          let links = 0;
-          for (const from in resolved) if (from !== path) links += resolved[from][path] ?? 0;
-          return { path, destination: record.destination, links, open: refresh => {
+          return { path, destination: record.destination, open: refresh => {
             if (current()) new OrganizationModal(this.app, service, [input], undefined, current, () => {
               if (current()) void inbox.refresh().then(refresh, refresh);
             }, () => this.getToolsPort().openOperationHistory()).open();

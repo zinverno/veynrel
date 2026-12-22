@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { App, PluginManifest } from "obsidian";
+import { DEFAULT_SETTINGS } from "./settings";
+import Plugin, { BatchProcessModal } from "./main.ts";
 
 const mocks = vi.hoisted(() => ({ opened: [] as unknown[] }));
 vi.mock("obsidian", () => ({
@@ -12,8 +14,6 @@ afterEach(() => { vi.restoreAllMocks(); mocks.opened.length = 0; });
 
 describe("Tools host delegates to authoritative legacy workflows", () => {
   it("launches the exact batch and audit modals, existing RAG controller, MOC generator and legacy report once", async () => {
-    const { default: Plugin, BatchProcessModal } = await vi.importActual<typeof import("./main")>("./main.ts");
-    const { DEFAULT_SETTINGS } = await import("./settings");
     const plugin = new Plugin({} as App, {} as PluginManifest);
     plugin.settings = { ...structuredClone(DEFAULT_SETTINGS), provider: "ollama", model: "fixture", baseUrl: "http://localhost:11434/v1" };
     const rag = { openAskVault: vi.fn() };
@@ -34,8 +34,6 @@ describe("Tools host delegates to authoritative legacy workflows", () => {
     await port.runLegacyVaultAudit(); expect(legacy).toHaveBeenCalledTimes(1);
   });
   it("retains the authoritative missing-LLM validation before Deep Audit opens", async () => {
-    const { default: Plugin } = await vi.importActual<typeof import("./main")>("./main.ts");
-    const { DEFAULT_SETTINGS } = await import("./settings");
     const { Notice } = await import("obsidian");
     vi.mocked(Notice).mockClear();
     const plugin = new Plugin({} as App, {} as PluginManifest); plugin.settings = structuredClone(DEFAULT_SETTINGS);

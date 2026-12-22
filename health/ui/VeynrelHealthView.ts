@@ -302,8 +302,9 @@ export class VeynrelHealthView extends ItemView {
     // Scans belong to the plugin controller and continue after this view closes.
   }
 
+  private openingStudy = false;
   private render(): void {
-    if (!this.body || !this.status || !this.areaIndex) return;
+    if (this.openingStudy || !this.body || !this.status || !this.areaIndex) return;
     this.clearKnowledgeElapsedTimer();
     const state = this.controller.getState();
     const model = healthHomeViewModel(state, Boolean(resolveHealthNote(this.app, state.recommendationFinding?.notePaths[0])));
@@ -423,8 +424,8 @@ export class VeynrelHealthView extends ItemView {
         snapshot, plan, area: scopeName(scope), scoped, menu: this.shellMain!.renderMenu,
         incoming: scoped ? undefined : this.tools.inboxStatus?.(),
         check: scoped ? () => this.navigate({ page: "health" }) : scan,
-        importCards: !scoped && this.authoring?.openPortability && port?.importInventory ? () => {
-          if (current() && !port.getSnapshot().session) this.authoring?.openPortability?.();
+        importCards: !scoped && this.authoring?.openPortability && port?.importInventory ? mode => {
+          if (current() && !port.getSnapshot().session) this.authoring?.openPortability?.(mode);
         } : undefined,
         move: move ? { ...move, open: () => {
           if (current()) move.open(() => {
@@ -453,12 +454,20 @@ export class VeynrelHealthView extends ItemView {
         study: (limit, tag) => {
           if (!port || !current() || scoped || !plan || port.studyPlan?.() !== plan) return;
           if (tag !== undefined && !plan.topics.some(topic => topic.tag === tag)) return;
-          this.navigate({ page: "recall" });
-          if (VeynrelHealthView.recallViews.get(port) !== this || scope.selection.kind !== "all") return;
-          if (tag !== undefined) port.setScope?.({ ...snapshot?.scope, tag });
-          if (tag !== undefined && port.getSnapshot().scope?.tag !== tag) return;
-          this.authoring?.cancelConfirmation();
-          void port.startSession(limit);
+          // Navigation and tag selection are synchronous. Paint the busy state before yielding.
+          if (this.openingStudy) return;
+          this.openingStudy = true;
+          try {
+            this.navigate({ page: "recall" });
+            if (VeynrelHealthView.recallViews.get(port) !== this || scope.selection.kind !== "all") return;
+            if (tag !== undefined) port.setScope?.({ ...snapshot?.scope, tag });
+            if (tag !== undefined && port.getSnapshot().scope?.tag !== tag) return;
+            this.authoring?.cancelConfirmation();
+            void port.startSession(limit);
+          } finally {
+            this.openingStudy = false;
+            this.render();
+          }
         },
         find: () => { if (current() && !scoped && port?.studyPlan?.() && !port.getSnapshot().summary?.active) void port.refreshCards(); },
         undo: id => {

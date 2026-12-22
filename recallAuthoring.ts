@@ -105,10 +105,10 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
   }
 
   private closePortability?: () => void;
-  openPortability() {
+  openPortability(mode?: "anki") {
     if (this.disposed || this.busy) return;
     this.closePortability?.();
-    this.closePortability = openRecallPortability(this.app,this.recall);
+    this.closePortability = openRecallPortability(this.app,this.recall,mode);
   }
 
   private readonly pairBilling=new PairBilling();
