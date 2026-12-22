@@ -1,7 +1,8 @@
 import { Modal, type App } from "obsidian";
-import { localLabel as l } from "../i18n";
+import { moveSummary, type MoveStep } from "./moveSummary";
+import { countLabel, localLabel as l } from "../i18n";
 import { renderPlanDiff } from "../consolidation/planDiffView";
-import { assertIndependent, footprint, type Input } from "./plan";
+import { assertIndependent, footprint, reads, type Input } from "./plan";
 import type { HistoryRow, OrganizationApply, Review } from "./service";
 
 const reasons: Record<string, [string, string]> = {
@@ -96,7 +97,12 @@ function button(
     cls: primary ? "mod-cta" : "",
     attr: { type: "button", "data-org-apply": key },
   });
-  b.onclick = fn;
+  b.onclick = event => {
+    if (b.isConnected && !b.disabled && event.detail < 2) fn();
+  };
+  b.onkeydown = event => {
+    if ((event.repeat || event.isComposing) && (event.key === "Enter" || event.key === " ")) event.preventDefault();
+  };
   return b;
 }
 const names = {
@@ -124,7 +130,8 @@ type Item = {
 export class OrganizationModal extends Modal {
   private items: Item[];
   private selected = 0;
-  private tab = 0;
+  private quick = false;
+  private stopWatching?: () => void;
   private format = false;
   private live = false;
   private stop = false;
@@ -140,6 +147,7 @@ export class OrganizationModal extends Modal {
     private inverse?: string,
     private ownerCurrent: () => boolean = () => true,
     private refreshed: () => void = () => {},
+    private history?: () => void,
   ) {
     super(app);
     this.items = inputs.map((input) => ({ input, included: true }));
@@ -167,6 +175,7 @@ export class OrganizationModal extends Modal {
     if (this.trigger?.isConnected) this.trigger.focus();
   }
   private clear() {
+    this.stopWatching?.();
     for (const i of this.items)
       if (i.review) {
         this.service.discard(i.review);
@@ -178,7 +187,7 @@ export class OrganizationModal extends Modal {
     const n = ++this.generation;
     this.clear();
     this.failure = "";
-    this.tab = 0;
+    this.quick = false;
     this.contentEl.empty();
     this.contentEl.createEl("p", {
       text: l("Проверка файлов…", "Checking files…"),
@@ -200,6 +209,7 @@ export class OrganizationModal extends Modal {
   private draw() {
     const root = this.contentEl;
     root.empty();
+    this.modalEl.removeClass("oa-move");
     this.titleEl.setText(
       this.inverse
         ? l("Предпросмотр отмены", "Undo preview")
@@ -209,19 +219,13 @@ export class OrganizationModal extends Modal {
     );
     const item = this.items[this.selected],
       t = item.review;
-    const tools = root.createDiv({ cls: "oa-controls" });
-    if (!this.inverse) {
-      const label = tools.createEl("label");
-      const input = label.createEl("input", {
-        attr: { type: "checkbox", "data-org-apply": "format" },
-      });
-      input.checked = this.format;
-      label.appendText(l("Оформить по правилу", "Format using rule"));
-      input.onchange = () => {
-        this.format = input.checked;
-        void this.prepare();
-      };
+    if (!this.inverse && this.items.length === 1 && t?.plan.action === "move") {
+      this.quick = true;
+      this.watchMove(t);
+      this.move(this.items, "plan");
+      return;
     }
+    if (!this.inverse) this.formatOption(root.createDiv({ cls: "oa-controls" }));
     const grid = root.createDiv({
       cls: this.items.length > 1 ? "oa-batch" : "",
     });
@@ -276,9 +280,6 @@ export class OrganizationModal extends Modal {
               ? l(" · будет создана .trash/", " · creates .trash/")
               : ""),
         });
-      const changes = (p.dependencies ?? []).filter(
-        (d) => !this.inverse || t.restore?.includes(d.path),
-      );
       if (p.dependencies)
         body.createEl("p", {
           text: l(
@@ -286,6 +287,63 @@ export class OrganizationModal extends Modal {
             "Files are written one at a time. If interrupted, review Undo in History.",
           ),
         });
+      this.details(body, t, !!this.inverse);
+    } else
+      body.createEl("p", { text: item.error ?? "", attr: { role: "alert" } });
+    const selected = this.items.filter((i) => i.included);
+    let valid = selected.length > 0 && selected.every((i) => i.review);
+    if (valid)
+      try {
+        assertIndependent(selected.map((i) => i.review!.plan));
+      } catch (e) {
+        valid = false;
+        this.failure = message(e);
+      }
+    if (this.failure)
+      root.createEl("p", { text: this.failure, attr: { role: "alert" } });
+    root.createEl("small", {
+      text: l(
+        "Применение локальное. Запросов к модели — 0.",
+        "Local operation. Model requests: 0.",
+      ),
+    });
+    const foot = root.createDiv({ cls: "oa-footer" });
+    button(foot, "back", l("Назад", "Back"), () => this.close());
+    button(
+      foot,
+      "check",
+      l("Перепроверить", "Recheck"),
+      () => void this.prepare(),
+    );
+    button(
+      foot,
+      "review",
+      this.inverse ? l("Проверить отмену", "Review undo") :
+        selected.length === 1 && selected[0].review ? operation(selected[0].review) + "…" : l("К подтверждению", "Review confirmation"),
+      () => this.confirm(selected),
+      true,
+    ).disabled = !valid;
+  }
+  private formatOption(tools: HTMLElement) {
+    const label = tools.createEl("label");
+    const input = label.createEl("input", {
+      attr: { type: "checkbox", "data-org-apply": "format" },
+    });
+    input.checked = this.format;
+    label.appendText(l("Оформить по правилу", "Format using rule"));
+    input.onchange = () => {
+      if (!input.isConnected || this.running) return;
+      this.format = input.checked;
+      void this.prepare();
+    };
+  }
+  private details(host: HTMLElement, t: Review, inverse: boolean) {
+    const p = t.plan;
+    const changes = (p.dependencies ?? []).filter(d => !inverse || t.restore?.includes(d.path));
+    const body = host.createDiv();
+    let tab = 0;
+    const render = () => {
+      body.empty();
       const tabs = body.createDiv({ cls: "oa-controls" });
       [
         l("Изменения", "Changes"),
@@ -293,19 +351,19 @@ export class OrganizationModal extends Modal {
         l("Основания", "Evidence"),
       ].forEach((v, j) => {
         const b = button(tabs, "tab-" + j, v, () => {
-          this.tab = j;
-          this.draw();
+          tab = j;
+          render();
           this.contentEl
             .querySelector<HTMLButtonElement>(
               '[data-org-apply="tab-' + j + '"]',
             )
             ?.focus();
         });
-        b.setAttr("aria-pressed", j === this.tab ? "true" : "false");
+        b.setAttr("aria-pressed", j === tab ? "true" : "false");
       });
-      if (!this.tab) {
-        const before = this.inverse ? p.after : p.source.content,
-          after = t.trash ? p.after : this.inverse ? p.source.content : p.after;
+      if (!tab) {
+        const before = inverse ? p.after : p.source.content,
+          after = t.trash ? p.after : inverse ? p.source.content : p.after;
         const show = (initial: string, final: string) => {
           if (initial === final)
             body.createEl("p", {
@@ -342,11 +400,11 @@ export class OrganizationModal extends Modal {
         for (const d of changes) {
           body.createEl("h4", { text: d.path, cls: "oa-path" });
           show(
-            this.inverse ? d.after : d.before,
-            this.inverse ? d.before : d.after,
+            inverse ? d.after : d.before,
+            inverse ? d.before : d.after,
           );
         }
-      } else if (this.tab === 1) {
+      } else if (tab === 1) {
         for (const path of [
           ...footprint(p),
           ...(t.trash ? [t.trash.path] : []),
@@ -379,41 +437,123 @@ export class OrganizationModal extends Modal {
             body.createEl("p", { text: value, cls: "oa-path" });
           }
       }
-    } else
-      body.createEl("p", { text: item.error ?? "", attr: { role: "alert" } });
-    const selected = this.items.filter((i) => i.included);
-    let valid = selected.length > 0 && selected.every((i) => i.review);
-    if (valid)
-      try {
-        assertIndependent(selected.map((i) => i.review!.plan));
-      } catch (e) {
-        valid = false;
-        this.failure = message(e);
-      }
-    if (this.failure)
-      root.createEl("p", { text: this.failure, attr: { role: "alert" } });
-    root.createEl("small", {
-      text: l(
-        "Применение локальное. Запросов к модели — 0.",
-        "Local operation. Model requests: 0.",
-      ),
-    });
-    const foot = root.createDiv({ cls: "oa-footer" });
-    button(foot, "back", l("Назад", "Back"), () => this.close());
-    button(
-      foot,
-      "check",
-      l("Перепроверить", "Recheck"),
-      () => void this.prepare(),
+    };
+    render();
+  }
+  private preference(root: HTMLElement, p: Review["plan"]) {
+    const label = root.createEl("label"),
+      ck = label.createEl("input", {
+        attr: { type: "checkbox", "data-org-apply": "opt-in" },
+      });
+    label.appendText(
+      l("Предлагать правило", "Suggest rule") +
+        " " +
+        p.rules[0] +
+        " · " +
+        [p.type, p.project].filter(Boolean).join(" / "),
     );
-    button(
-      foot,
-      "review",
-      this.inverse ? l("Проверить отмену", "Review undo") :
-        selected.length === 1 && selected[0].review ? operation(selected[0].review) + "…" : l("К подтверждению", "Review confirmation"),
-      () => this.confirm(selected),
-      true,
-    ).disabled = !valid;
+    const save = button(
+      root,
+      "save-preference",
+      l("Сохранить предпочтение", "Save preference"),
+      () => {
+        save.disabled = true;
+        void this.service.preferences
+          .change(p.type, p.project, p.rules[0])
+          .then(() => save.setText(l("Сохранено", "Saved")))
+          .catch((e) => {
+            root.createEl("p", { text: message(e) });
+            save.disabled = false;
+          });
+      },
+    );
+    save.disabled = true;
+    ck.onchange = () => {
+      save.disabled = !ck.checked;
+    };
+  }
+  // Withdraw the visible consent on an observed edit. Apply still rebuilds and compares the entire plan.
+  private watchMove(ticket: Review) {
+    const { vault, workspace } = this.app;
+    const paths = new Set([...footprint(ticket.plan), ...reads(ticket.plan)]);
+    const invalidate = (file: { path: string }, old?: string) => {
+      if (!this.live || this.running || this.items[0].review !== ticket ||
+        !(paths.has(file.path) || (old && paths.has(old)))) return;
+      this.clear();
+      this.contentEl.empty();
+      this.titleEl.setText(l("План устарел", "Plan expired"));
+      const body = this.contentEl.createDiv({ cls: "oa-body" });
+      body.createEl("p", { text: message(Error("stale")), attr: { role: "alert" } });
+      const foot = this.contentEl.createDiv({ cls: "oa-footer" });
+      button(foot, "close", l("Закрыть", "Close"), () => this.close()).focus();
+      button(foot, "check", l("Перепроверить", "Recheck"), () => void this.prepare());
+    };
+    const refs = [vault.on("create", invalidate), vault.on("delete", invalidate),
+      vault.on("modify", invalidate), vault.on("rename", invalidate)];
+    const editor = workspace.on("editor-change", (_editor, info) => { if (info.file) invalidate(info.file); });
+    this.stopWatching = () => {
+      this.stopWatching = undefined;
+      refs.forEach(ref => vault.offref(ref));
+      workspace.offref(editor);
+    };
+  }
+  private move(items: Item[], step: MoveStep, receipt?: string) {
+    const t = items[0].review!;
+    const p = t.plan;
+    const root = this.contentEl;
+    this.modalEl.addClass("oa-move");
+    root.empty();
+    this.titleEl.setText(step === "plan" ? l("Перенос заметки", "Move note")
+      : step === "confirm" ? l("Подтвердите перенос", "Confirm move")
+      : step === "undo" ? l("Заметка перенесена", "Note moved") : l("Перенос отменён", "Move undone"));
+    const body = root.createDiv({ cls: "oa-body" });
+    const count = moveSummary(body, t, step);
+    const inverse = step === "undo" || step === "restored";
+    const details = body.createEl("details");
+    details.createEl("summary", { text: l("Markdown, файлы и основания", "Markdown, files and evidence") });
+    details.ontoggle = () => {
+      if (!details.open || details.querySelector(".oa-controls")) return;
+      this.details(details, t, inverse);
+      const source = details.createEl("details");
+      source.createEl("summary", { text: l("Markdown заметки", "Note Markdown") });
+      source.createEl("pre", { text: p.source.content, attr: { tabindex: "0" } });
+    };
+    if (step === "plan") {
+      const options = body.createDiv({ cls: "oa-controls" });
+      this.formatOption(options);
+      button(options, "check", l("Перепроверить", "Recheck"), () => void this.prepare());
+    }
+    const notice = step === "confirm"
+      ? l("Файлы будут записаны по очереди. Если запись прервётся, сверьте результат в истории.",
+        "Files are written one at a time. If interrupted, check the result in History.")
+      : step === "plan" ? l("Содержимое заметки сохранится. Перенос выполняется локально.", "The note content is preserved. The move is local.")
+      : step === "undo" ? l("Отмена возможна, пока файлы совпадают с результатом.", "Undo requires all files to match the result.")
+      : l("Исходное расположение и содержимое восстановлены.", "Original location and content restored.");
+    body.createEl("p", { cls: "oa-notice", text: notice, attr: { role: "status" } });
+    if (step === "undo") {
+      const preference = body.createEl("details");
+      preference.createEl("summary", { text: l("Предпочтение для правила", "Rule preference") });
+      this.preference(preference, p);
+    }
+    const foot = root.createDiv({ cls: "oa-footer" });
+    if (step === "confirm") {
+      const back = button(foot, "back", l("Назад", "Back"), () => this.move(items, "plan"));
+      button(foot, "apply", count ? l("Перенести и обновить ", "Move and update ") +
+        countLabel(count, ["ссылку", "ссылки", "ссылок"], "link") : l("Перенести", "Move"),
+      () => void this.execute(items), true);
+      back.focus();
+    } else {
+      const close = button(foot, step === "plan" ? "back" : "close", l("Закрыть", "Close"), () => this.close(), step === "restored");
+      if (step === "plan")
+        button(foot, "review", l("К подтверждению", "Continue to confirmation"), () => this.move(items, "confirm"), true);
+      if (step === "undo" && receipt) {
+        button(foot, "undo", l("Отменить перенос", "Undo move"), () => {
+          this.inverse = receipt;
+          void this.execute(items);
+        });
+      }
+      close.focus({ preventScroll: true });
+    }
   }
   private confirm(items: Item[]) {
     const root = this.contentEl;
@@ -487,6 +627,7 @@ export class OrganizationModal extends Modal {
   private async execute(items: Item[]) {
     if (this.running || !this.current()) return;
     this.running = true;
+    this.stopWatching?.();
     this.stop = false;
     this.completed = 0;
     let receipt: string | undefined;
@@ -546,6 +687,36 @@ export class OrganizationModal extends Modal {
     }
     this.running = false;
     if (!this.live) return;
+    if (this.quick || (!this.inverse && items.length === 1 && items[0].review?.plan.action === "move")) {
+      if (!this.failure && this.completed === 1 && this.inverse) {
+        this.move(items, "restored");
+        return;
+      }
+      if (!this.failure && this.completed === 1 && receipt) {
+        try {
+          const ticket = await this.service.undoReview(receipt, this.current);
+          if (!this.current()) { this.service.discard(ticket); return; }
+          items[0].review = ticket;
+          this.quick = true;
+          this.move(items, "undo", receipt);
+          return;
+        } catch (e) {
+          if (!this.live) return;
+          this.failure = message(e);
+        }
+      }
+      root.empty();
+      this.modalEl.addClass("oa-move");
+      this.titleEl.setText(this.inverse ? l("Отмена остановлена", "Undo stopped") :
+        this.completed ? l("Отмена недоступна", "Undo unavailable") : l("Перенос не подтверждён", "Move not confirmed"));
+      const body = root.createDiv({ cls: "oa-body" });
+      body.createEl("p", { text: this.failure || message(Error("recovery")), attr: { role: "alert" } });
+      body.createEl("p", { text: l("Не повторяйте запись. Сверьте файлы и историю операций.", "Do not repeat the write. Check the files and operation history.") });
+      const foot = root.createDiv({ cls: "oa-footer" });
+      button(foot, "close", l("Закрыть", "Close"), () => this.close()).focus();
+      if (this.history) button(foot, "history", l("Открыть историю", "Open history"), () => { this.close(); this.history?.(); });
+      return;
+    }
     root.empty();
     this.titleEl.setText(
       this.inverse
@@ -593,59 +764,7 @@ export class OrganizationModal extends Modal {
     }
     if (!this.inverse && this.completed === 1 && items.length === 1) {
       const p = items[0].review!.plan;
-      if (receipt && !this.failure && p.action === "move") {
-        const id = receipt;
-        const inverse = root.createDiv();
-        void this.service.undoReview(id, this.current).then(ticket => {
-          if (!this.current() || !inverse.isConnected) { this.service.discard(ticket); return; }
-          const plan = ticket.plan;
-          inverse.createEl("h3", { text: l("Предпросмотр отмены", "Undo preview") });
-          inverse.createEl("p", { cls: "oa-path", text: plan.destination + " → " + plan.source.path });
-          for (const link of plan.dependencies ?? []) {
-            if (!ticket.restore?.includes(link.path)) continue;
-            inverse.createEl("h4", { cls: "oa-path", text: link.path });
-            renderPlanDiff(inverse, link.after, link.before);
-          }
-          items[0].review = ticket;
-          button(inverse, "undo", l("Вернуть файл и ссылки", "Restore file and links"), () => {
-            if (!inverse.isConnected || this.running) return;
-            this.inverse = id;
-            void this.execute(items);
-          });
-        }).catch(e => {
-          if (this.current()) inverse.createEl("p", { text: message(e), attr: { role: "status" } });
-        });
-      }
-      const label = root.createEl("label"),
-        ck = label.createEl("input", {
-          attr: { type: "checkbox", "data-org-apply": "opt-in" },
-        });
-      label.appendText(
-        l("Предлагать правило", "Suggest rule") +
-          " " +
-          p.rules[0] +
-          " · " +
-          [p.type, p.project].filter(Boolean).join(" / "),
-      );
-      const save = button(
-        root,
-        "save-preference",
-        l("Сохранить предпочтение", "Save preference"),
-        () => {
-          save.disabled = true;
-          void this.service.preferences
-            .change(p.type, p.project, p.rules[0])
-            .then(() => save.setText(l("Сохранено", "Saved")))
-            .catch((e) => {
-              root.createEl("p", { text: message(e) });
-              save.disabled = false;
-            });
-        },
-      );
-      save.disabled = true;
-      ck.onchange = () => {
-        save.disabled = !ck.checked;
-      };
+      this.preference(root, p);
     }
     button(root, "close", l("Закрыть", "Close"), () => this.close());
   }

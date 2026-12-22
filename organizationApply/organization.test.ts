@@ -3,6 +3,7 @@ import { TFile, TFolder } from "obsidian";
 import { localNoteFixture } from "../tests/localNoteFixture";
 import { formatOrganization, byteLength } from "./format";
 import { assertIndependent, validPath, linkProof, type Input } from "./plan";
+import { replaceReference } from "./dependencies";
 import { ApplyPreferences } from "./preferences";
 import { OrganizationApply, validateRecord } from "./service";
 import { checksum } from "../consolidation/operationJournal";
@@ -462,6 +463,14 @@ describe("Deterministic formatting", () => {
   });
 });
 describe("Explicit inbound move plan", () => {
+  it.each([
+    ["[[Source#Anchor|alias]]", "[[Folder/Reviewed#Anchor|alias]]"],
+    ["[alias](Source#Anchor)", "[alias](Folder/Reviewed.md#Anchor)"],
+    ["![[Source#Anchor]]", "![[Folder/Reviewed#Anchor]]"],
+  ])("shows exactly the planned target, alias and fragment for %s", (original, after) => {
+    expect(replaceReference({ offset: 0, original, link: "Source#Anchor" },
+      "Ref.md", "Source.md", "Folder/Reviewed.md")).toBe(after);
+  });
   async function linked() {
     const f = await fixture();
     for (const p of ["First.md", "Second.md"]) f.put(p, "Note [[Source]]!");

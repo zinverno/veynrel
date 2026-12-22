@@ -143,7 +143,7 @@ export class VeynrelHealthView extends ItemView {
   private scenarioRevision = -1;
   private semanticReturn?: Extract<VeynrelHealthRoute, { page: "semantic-scenario" }>;
   private workbenchRevision = -1;
-  private shellMain?: HTMLElement;
+  private shellMain?: ReturnType<typeof renderWorkspaceShell>;
   private shellLanguage = currentLanguage();
   private shellRevision = -1;
   private scopeAcknowledged = false;
@@ -355,7 +355,7 @@ export class VeynrelHealthView extends ItemView {
         route => this.navigate(route), path => this.selectScope(path), this.shellState, () => this.tools.openTagTaxonomy(structuredClone(scope.selection), this.controller.listFindings()), this.tools.openLocalTag ? () => { if (!this.controller.getState().busy) this.tools.openLocalTag!(); } : undefined, this.tools.openSettings ? () => this.tools.openSettings!() : undefined, () => this.tools.openOperationHistory(), this.app) : undefined;
       this.shellRevision = this.scopeRevision; this.shellLanguage = currentLanguage();
     }
-    const main = this.shellMain ?? this.body;
+    const main = this.shellMain?.main ?? this.body;
     // Keep the mounted pair session and browser DOM alive during unrelated source notifications.
     if (normal && !this.focusDestination && this.route.page === "discover" && this.workbench && this.workbenchRevision === this.scopeRevision &&
       main.contains(this.workbench.element)) {
@@ -420,15 +420,32 @@ export class VeynrelHealthView extends ItemView {
         && !this.controller.getState().busy;
       const move = !scoped && this.tools.preparedMove?.();
       renderOverview(surface, state, this.controller.listFindings(), semanticSnapshot, {
-        snapshot, plan, area: scopeName(scope), scoped,
+        snapshot, plan, area: scopeName(scope), scoped, menu: this.shellMain!.renderMenu,
+        incoming: scoped ? undefined : this.tools.inboxStatus?.(),
+        check: scoped ? () => this.navigate({ page: "health" }) : scan,
+        importCards: !scoped && this.authoring?.openPortability && port?.importInventory ? () => {
+          if (current() && !port.getSnapshot().session) this.authoring?.openPortability?.();
+        } : undefined,
         move: move ? { ...move, open: () => {
-          if (current()) move.open(() => { if (this.route === scanRoute) this.render(); });
+          if (current()) move.open(() => {
+            if (this.route !== scanRoute || !this.body) return;
+            const doc = this.contentEl.ownerDocument;
+            const restore = !doc.activeElement || doc.activeElement === doc.body || this.body.contains(doc.activeElement);
+            this.render();
+            if (restore) (this.body.querySelector<HTMLElement>('[data-health-action="overview-transfer"]')
+              ?? this.body.querySelector<HTMLElement>('[data-health-action="overview-inbox"]'))?.focus({ preventScroll: true });
+          });
         } } : undefined,
-        manual: this.authoring?.addManual && this.authoring.currentSourcePath?.() ? () => {
+        manual: this.authoring?.addManual ? () => {
           if (!current() || port?.getSnapshot().session) return;
           this.navigate({ page: "recall" });
           const form = this.body?.querySelector<HTMLDetailsElement>("[data-manual-entry]");
           if (form) { form.open = true; form.querySelector("textarea")?.focus(); }
+          else {
+            const author = this.body?.querySelector<HTMLElement>(".veynrel-recall-authoring");
+            author?.setAttribute("tabindex", "-1");
+            author?.focus();
+          }
         } : undefined,
         resume: () => {
           if (current() && port?.getSnapshot().session?.card) void this.resumeReview(port);

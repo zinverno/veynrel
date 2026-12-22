@@ -27,6 +27,13 @@ export function currentLanguage(): "en" | "ru" {
 
 export const localLabel = (ru: string, en: string) => resolved === "ru" ? ru : en;
 
+export function countLabel(n: number, ru: [string, string, string], en: string): string {
+  const part = n % 100 >= 11 && n % 100 <= 14 ? 2 : n % 10 === 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 ? 1 : 2;
+  return n + " " + localLabel(ru[part], en + (n === 1 ? "" : "s"));
+}
+
+export const linkCountLabel = (n: number) => countLabel(n, ["ссылка", "ссылки", "ссылок"], "link");
+
 export function dateLocale(): string {
   return resolved === "ru" ? "ru-RU" : "en-US";
 }
@@ -294,7 +301,7 @@ const RU: Record<string, string> = {
   "@overview.batch-result": "Проверьте результаты и журнал выбранной операции. Изменения требуют её обычного подтверждения.",
   "@overview.review-title": "Результаты, Review и отмена",
   "@overview.review-description": "Предложения в Review проверяются перед отдельным Apply; поддержанные изменения отменяются через Undo в истории. Пакетное редактирование использует свой диалог подтверждения и резервные копии, а не общий Review/Undo. Deep Audit сохраняет отчёт и кластеры; MOC создаётся отдельным действием.",
-  "@polish.catalog.process": "Массовый аудит",
+  "@polish.catalog.process": "Обработать заметки",
   "@polish.catalog.process.summary": "Выбрать заметки и операцию",
   "@polish.catalog.process.details": "Аудит и обработка выбранных заметок.",
   "@polish.tool.openAtomization": "Разделить заметку на связанные части",
@@ -2970,7 +2977,7 @@ const EN: Record<string, string> = {
   "@overview.batch-result": "Inspect the results and operation history. Changes require the operation’s existing confirmation.",
   "@overview.review-title": "Results, Review and undo",
   "@overview.review-description": "Review proposals are inspected before a separate Apply; supported changes can be undone from History. Batch editing uses its own confirmation and backups, not the shared Review/Undo. Deep Audit saves a report and clusters; MOC creation is a separate action.",
-  "@polish.catalog.process": "Bulk audit",
+  "@polish.catalog.process": "Process notes",
   "@polish.catalog.process.summary": "Choose notes and an operation",
   "@polish.catalog.process.details": "Audit and process selected notes.",
   "@polish.tool.openAtomization": "Split a note into connected parts",

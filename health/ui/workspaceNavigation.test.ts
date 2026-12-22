@@ -32,6 +32,15 @@ describe("workspace presentation contract", () => {
     expect(css).toContain("repeat(auto-fit, minmax(min(100%, 324px), 1fr))");
   });
 
+  it("keeps the home grid responsive to the leaf and the move footer outside the scroll area", () => {
+    expect(rule(".veynrel-today-columns")).toContain("repeat(2, minmax(0, 1fr))");
+    expect(rule(".veynrel-today-columns > section")).toContain("min-height: 237px");
+    expect(css.split("@container (max-width: 699px)").at(-1)).toContain(".veynrel-today-columns, .veynrel-home-quick { grid-template-columns: minmax(0, 1fr)");
+    expect(css).not.toMatch(/\.veynrel-(today|finished)[^{}]*::(after|before)/u);
+    expect(rule(".oa-move .oa-body")).toContain("overflow: auto");
+    expect(rule(".oa-move .oa-footer")).toContain("flex: none");
+  });
+
   it("integrates the preview section while retaining the neutral map surface", () => {
     expect(rule(".veynrel-topology-preview")).toContain("border-bottom: 1px solid var(--background-modifier-border);");
     expect(rule(".veynrel-topology-svg")).toContain("background: var(--background-secondary);");

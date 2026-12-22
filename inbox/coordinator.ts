@@ -71,7 +71,8 @@ interface Proof {
   templateDigest: string | null;
 }
 export class InboxCoordinator {
-  private outcomes={moved:new Set<string>(),formatted:new Set<string>()};
+  private outcomes: {moved:Set<string>;formatted:Set<string>;pending?:boolean} = {moved:new Set(),formatted:new Set()};
+  get overviewStatus() { return this.state === "ready" && this.outcomes.pending ? "pending" : this.state; }
   readonly inventory: InboxInventory;
   readonly store: InboxStore;
   private readonly listeners = new Set<() => void>();
@@ -97,7 +98,7 @@ export class InboxCoordinator {
     readonly registry: OrganizationRegistry,
     readonly make: (changed?: (expired: boolean) => void) => MaterialSession,
     root: string,
-    private readOutcomes?:()=>Promise<{moved:Set<string>;formatted:Set<string>}>,
+    private readOutcomes?:()=>Promise<{moved:Set<string>;formatted:Set<string>;pending?:boolean}>,
   ) {
     this.inventory = new InboxInventory(app);
     this.store = new InboxStore(app.vault.adapter, root);

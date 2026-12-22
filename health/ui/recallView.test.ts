@@ -570,6 +570,22 @@ describe("Home study shortcuts", () => {
     return f;
   }
 
+  it("uses the current scope and existing study plan when entering the library", async () => {
+    const f = await home();
+    f.product.setScope({tag:"flashcards/maps"});
+    const plan = f.product.studyPlan(), initial = f.product.getSnapshot();
+    expect(plan?.available).toBe(1);
+    expect(f.content.texts()).toContain("flashcards/maps");
+    f.vault.read.mockClear();
+    f.action("overview-recall").click();
+    expect(currentPage(f.content)).toBe("recall");
+    expect(f.product.studyPlan()).toBe(plan);
+    expect(f.product.getSnapshot().summary).toEqual(initial.summary);
+    expect(f.product.getSnapshot().scope).toEqual(initial.scope);
+    expect(f.vault.read).not.toHaveBeenCalled();
+    await f.view.onClose();
+  });
+
   it("uses three actions to commit exactly one grade and a fourth to restore the same question", async () => {
     const f = await home();
     const before = f.service().listCards();

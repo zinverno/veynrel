@@ -37,7 +37,7 @@ function pointsAt(from: string, raw: string, target: string) {
   const expected = raw.includes("/") ? target : target.split("/").pop()!;
   return full === expected || full + ".md" === expected;
 }
-function replaceReference(edit: Edit, from: string, src: string, dst: string) {
+export function replaceReference(edit: Edit, from: string, src: string, dst: string) {
   const { original, link } = edit;
   const raw = parseLinktext(link).path;
   insist(pointsAt(from, raw, src) && !/[#%[\]^|]/u.test(dst), "links");

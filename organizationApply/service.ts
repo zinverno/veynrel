@@ -382,11 +382,15 @@ export class OrganizationApply {
     return row;
   }
   async inboxOutcomes() {
+    let pending = false;
     const moved = new Set<string>(),
       formatted = new Set<string>();
     for (const entry of await this.journal.entries()) {
       const p = entry.record?.plan,
         mark = entry.receipts.find((v) => v.state === "applied");
+      if (entry.damaged || (p && p.scope === await this.scope &&
+        !entry.receipts.some(v => v.state === "undone") &&
+        (!mark || entry.receipts.some(v => v.state !== "applied")))) pending = true;
       if (
         entry.damaged ||
         !p ||
@@ -411,7 +415,7 @@ export class OrganizationApply {
         moved.add(p.source.path);
       formatted.add(p.destination);
     }
-    return { moved, formatted };
+    return { moved, formatted, pending };
   }
   async history() {
     const rows: HistoryRow[] = [];

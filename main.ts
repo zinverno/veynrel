@@ -229,18 +229,23 @@ export default class AIHubPlugin extends Plugin {
         const editor=workspace.on("editor-change",(_e,info)=>{if(info.file)changed(info.file);});
         return {source,release:()=>{workspace.offref(editor);for(const ref of files)vault.offref(ref);}};
       },
+      inboxStatus: () => this.incoming?.overviewStatus ?? "idle",
       preparedMove: () => {
         // Only proposals already verified in the open workspace. Home never starts Inbox.
         const inbox = this.incoming, service = this.safeApply?.organization;
-        if (!inbox || inbox.state !== "ready" || !service) return;
+        if (!inbox || inbox.overviewStatus !== "ready" || !service || inbox.inventory.partial) return;
         for (const [path, record] of inbox.store.records) {
           if (!record.destination || record.destination === path || inbox.status(path) !== "ready") continue;
           const input = inboxInput(inbox, path);
           const current = () => this.incoming === inbox && this.safeApply?.organization === service;
-          return { path, destination: record.destination, open: refresh => {
+          // Count occurrences in the host's resolved cache only. The review validates each edit.
+          const resolved = this.app.metadataCache.resolvedLinks;
+          let links = 0;
+          for (const from in resolved) if (from !== path) links += resolved[from][path] ?? 0;
+          return { path, destination: record.destination, links, open: refresh => {
             if (current()) new OrganizationModal(this.app, service, [input], undefined, current, () => {
               if (current()) void inbox.refresh().then(refresh, refresh);
-            }).open();
+            }, () => this.getToolsPort().openOperationHistory()).open();
           } };
         }
       },

@@ -14,26 +14,28 @@ export function workspaceSection(page: VeynrelHealthRoute["page"]): string {
 }
 
 export function renderWorkspaceShell(parent: HTMLElement, route: VeynrelHealthRoute, scope: VaultScopeIndex, _vaultName: string,
-  navigate: (route: VeynrelHealthRoute) => void, select: (path?: string) => void, state: { menuOpen: boolean }, audit?: () => void, tag?: () => void, settings?: () => void, history?: () => void, app?: App): HTMLElement {
+  navigate: (route: VeynrelHealthRoute) => void, select: (path?: string) => void, state: { menuOpen: boolean }, audit?: () => void, tag?: () => void, settings?: () => void, history?: () => void, app?: App) {
   const shell = parent.createDiv({ cls: "veynrel-shell", attr: { "data-menu-open": String(state.menuOpen) } });
   const content = shell.createDiv({ cls: "veynrel-shell-content" });
-  const top = content.createEl("header", { cls: "veynrel-topbar" });
+  const renderMenu = (top: HTMLElement) => {
+    const extra = top.createEl("details", { cls: "veynrel-workspace-more", attr: { "data-health-disclosure": "workspace-more" } });
+    const summary = extra.createEl("summary", { attr: { "aria-label": route.page === "home" ? t("@workspace.settings") : t("@ux.more"), "data-health-action": "workspace-menu" } });
+    setIcon(summary, "settings");
+    const menu = extra.createDiv({ cls: "veynrel-workspace-menu" });
+    for (const page of ["history", "settings"] as const) {
+      const button = healthButton(menu, t(`@workspace.${page}`), () => { extra.open = false; if (page === "settings" && settings) settings(); else if (page === "history" && history) history(); else navigate({ page }); }, `nav-${page}`);
+      if (workspaceSection(route.page) === page) button.setAttribute("aria-current", "page");
+    }
+    if (audit) healthButton(menu, t("@workspace.organization-audit"), audit, "organization-audit");
+    if (tag) healthButton(menu, t("@localNote.tag"), tag, "tag-note");
+    extra.addEventListener("toggle", () => { state.menuOpen = extra.open; shell.setAttribute("data-menu-open", String(extra.open)); });
+    shell.onkeydown = event => {
+      if (event.key === "Escape" && extra.open) { extra.open = false; state.menuOpen = false; shell.setAttribute("data-menu-open", "false"); summary.focus(); }
+    };
+  };
+  if (route.page !== "home") renderMenu(content.createEl("header", { cls: "veynrel-topbar" }));
   if (route.page === "classify" || route.page === "vault-rules" || route.page === "instructions" || route.page === "portrait") healthButton(content, "← " + t("@workspace.tools"), () => navigate({ page: "tools" }), "portrait-tools").addClass("veynrel-overview-back");
   else if (route.page !== "home") healthButton(content, "← " + t("@workspace.home"), () => navigate({ page: "home" }), "nav-home").addClass("veynrel-overview-back");
-  const extra = top.createEl("details", { cls: "veynrel-workspace-more", attr: { "data-health-disclosure": "workspace-more" } });
-  const summary = extra.createEl("summary", { attr: { "aria-label": t("@ux.more"), "data-health-action": "workspace-menu" } });
-  setIcon(summary, "settings");
-  const menu = extra.createDiv({ cls: "veynrel-workspace-menu" });
-  for (const page of ["history", "settings"] as const) {
-    const button = healthButton(menu, t(`@workspace.${page}`), () => { extra.open = false; if (page === "settings" && settings) settings(); else if (page === "history" && history) history(); else navigate({ page }); }, `nav-${page}`);
-    if (workspaceSection(route.page) === page) button.setAttribute("aria-current", "page");
-  }
-  if (audit) healthButton(menu, t("@workspace.organization-audit"), audit, "organization-audit");
-  if (tag) healthButton(menu, t("@localNote.tag"), tag, "tag-note");
-  extra.addEventListener("toggle", () => { state.menuOpen = extra.open; shell.setAttribute("data-menu-open", String(extra.open)); });
-  shell.addEventListener("keydown", event => {
-    if (event.key === "Escape" && extra.open) { extra.open = false; state.menuOpen = false; shell.setAttribute("data-menu-open", "false"); summary.focus(); }
-  });
   if (route.page === "discover" || route.page === "semantic-scenario" && ["map", "families", "pair"].includes(route.entry.intent)) {
     const label = content.createDiv({ cls: "veynrel-scope-picker" });
     const picker = healthButton(label, scope.selection.kind === "all" ? t("@workspace.all") : scope.selection.path, () => {
@@ -47,5 +49,5 @@ export function renderWorkspaceShell(parent: HTMLElement, route: VeynrelHealthRo
     }, "scope-picker");
     picker.setAttribute("aria-label", t("@workspace.folders"));
   }
-  return content.createDiv({ cls: "veynrel-shell-main" });
+  return { main: content.createDiv({ cls: "veynrel-shell-main" }), renderMenu };
 }

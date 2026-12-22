@@ -2108,11 +2108,34 @@ describe("embedded global computed coverage",()=>{
 });
 
 describe("Overview-first entry", () => {
-  it.each(["en", "ru"] as const)("opens six panels and five explicit destinations without analysis in %s", async language => {
+  it.each([
+    ["configured", "", 0, "No model selected"],
+    ["configured", "local", 0, "Empty index"],
+    ["configured", "local", 10, "Index not ready"],
+    ["incompatible", "local", 10, ""],
+    ["error", "local", 0, "Index error"],
+  ] as const)("identifies the unavailable search state %s/%s/%i without querying", async (state, model, vectorCount, message) => {
+    const { renderSearchEntry } = await import("./renderSearchEntry");
+    const parent = new mocks.Element(), search = vi.fn(), setup = vi.fn();
+    renderSearchEntry(parent as unknown as HTMLElement, {
+      state, model, vectorCount, providerLabel: "local", provider: "ollama", enabled: true, busy: false, indexRequired: false,
+    }, { value: "kept" }, search, setup, true);
+    expect(parent.texts()).toContain(state === "incompatible" ? t("@semantic.state.incompatible") : message);
+    expect(parent.action("overview-query").value).toBe("kept");
+    expect(parent.action("overview-search").disabled).toBe(true);
+    parent.action("overview-setup").click();
+    expect(setup).toHaveBeenCalledOnce();
+    expect(search).not.toHaveBeenCalled();
+  });
+  it.each(["en", "ru"] as const)("opens the four overview sections and five explicit destinations without analysis in %s", async language => {
     setLanguage(language); const f = fixture({}); await f.view.onOpen();
     expect(currentPage(f.content)).toBe("home");
     for (const panel of ["check", "batch", "semantic", "recall", "tools"]) expect(f.content.action(`overview-${panel}`)).toBeDefined();
-    expect(f.content.action("overview-query")).toBeDefined(); expect(f.content.action("overview-search").disabled).toBe(true);
+    const grid = f.content.all().find(e => e.cls === "veynrel-today-columns")!;
+    expect(grid.children.map(e => e.tag)).toEqual(["section", "section", "section", "section"]);
+    for (const [i, key] of ["overview-recall", "overview-inbox", "all-topics", "overview-check"].entries())
+      expect(grid.children[i].action(key)).toBeDefined();
+    expect(f.content.action("overview-query").disabled).toBe(true); expect(f.content.action("overview-search").disabled).toBe(true);
     expect(f.content.texts()).not.toMatch(/@overview\.|Studio/u);
     expect(f.content.action("nav-home")).toBeUndefined(); expect(f.content.action("scope-picker")).toBeUndefined();
     expect(f.vault.read).not.toHaveBeenCalled(); expect(f.adapter.write).not.toHaveBeenCalled(); expect(f.save).not.toHaveBeenCalled();
