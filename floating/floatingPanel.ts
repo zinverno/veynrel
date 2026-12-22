@@ -289,8 +289,6 @@ class DocumentPanel {
       const style = nodes[i].style;
       style.setProperty("--node-x", `${rect.left}px`);
       style.setProperty("--node-y", `${rect.top}px`);
-      style.setProperty("--from-x", `${center.left - rect.left}px`);
-      style.setProperty("--from-y", `${center.top - rect.top}px`);
     });
   }
   private clamp = (): void => { if (this.alive) this.place(); };
