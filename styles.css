@@ -4339,6 +4339,29 @@
   .veynrel-health-view .veynrel-home-quick button:not(.mod-cta) { justify-content: start; }
   .veynrel-home-quick button + button::before { display: none; }
 }
+@container (min-width: 22em) and (max-width: 699px) and (min-height: 46em) {
+  .veynrel-today-columns > section { padding-block: 10px; }
+  .veynrel-today-columns > section:nth-child(n+3) .veynrel-home-title { margin-bottom: 4px; }
+  .veynrel-health-view .veynrel-overview button.veynrel-today-row:not(.mod-cta) { min-height: 44px; }
+  .veynrel-home-focus { padding: 4px 0 10px; }
+  .veynrel-home-quick {
+    position: sticky;
+    bottom: 0;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    background: var(--vx-bg);
+    padding-block: 6px 24px;
+    border-block-start: 1px solid var(--background-modifier-border);
+  }
+  .veynrel-health-view .veynrel-home-quick button:not(.mod-cta) {
+    justify-content: center;
+    text-align: center;
+    padding: 4px;
+    text-wrap: balance;
+  }
+  .veynrel-overview .veynrel-home-quick .veynrel-home-icon { display: none; }
+  .veynrel-home-quick button + button::before { display: block; }
+  .veynrel-today-columns :is(button,select) { scroll-margin-block-end: 6em; }
+}
 @container (max-width: 350px) {
   .veynrel-today-actions { grid-template-columns: 78px minmax(0, 1fr); }
   .veynrel-health-view .veynrel-overview .veynrel-home-search { flex-wrap: wrap; }
