@@ -11,6 +11,8 @@ export interface IndexDocumentInput {
   path: string;
   /** Verifies the physical source still matches the revision read for this operation. */
   isCurrent?: () => boolean;
+  /** Compare uncached bytes before handing selected text to the model. */
+  verifyCurrent?: () => Promise<boolean>;
   content: string;
   cache?: MarkdownChunkInput["cache"];
 }

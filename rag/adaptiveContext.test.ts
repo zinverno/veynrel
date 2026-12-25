@@ -234,3 +234,28 @@ describe("Multi-document intent", () => {
     expect(routeQuestion(text)).toBe(expected);
   });
 });
+
+describe("Ask Vault adversarial controls", () => {
+  it("AV03 · prefix matches cannot evict an exact code from the read budget", async () => {
+    const h = fixture({
+      ...Object.fromEntries(Array.from({ length: 42 }, (_, i) => [i + ".md", "Item DE-7" + i])),
+      "Z.md": "Item DE-7",
+    });
+    const c = await h.run("DE-7?");
+    expect(c.sources[0].path).toBe("Z.md");
+  });
+  it("AV06 · distinguishes signed amounts, codes, short quotes and uncited claims", async () => {
+    const c = await fixture({ "Z.md": "Code B2-300, balance -12, «да»." }).run("B2-300?");
+    const id = c.sources.find(s => s.path === "Z.md")!.id;
+    const result = inspectEvidence(`B2-300 -12 «да» [${id}].\nB3-300 [${id}].\n12 [${id}].\n«нет» [${id}].\nЗапуск отменён.`, c);
+    expect(result.unsupported).toEqual(["B3-300 .", "12 .", "«нет» ."]);
+    expect(result.missing).toEqual(["Запуск отменён."]);
+  });
+  it("AV08 · invalidates a partial research corpus when more files become eligible", async () => {
+    const h = fixture();
+    h.options.mode = "research";
+    const c = await h.run();
+    h.options.allowed = () => true;
+    expect(() => c.assertCurrent?.()).toThrow("changed");
+  });
+});

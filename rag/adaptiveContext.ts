@@ -112,6 +112,7 @@ function pack(route: RagRoute, selection: Selection) {
       sources.push(item);
     }
   }
+  if (selection.ordered.some(({ p }) => !texts.has(p.text))) truncated = true;
   return { sources, usedCodePoints: used, truncated };
 }
 
@@ -203,9 +204,13 @@ export class AdaptiveContext {
           isCurrent: () => !options.signal?.aborted && options.current(),
         });
     valid();
+    const excluded = new Set<string>();
     const metadata = new Map<string, VectorChunkMetadata[]>();
     for (const m of d.vectorStore.listMetadata()) {
-      if (!allowed(m.path, options)) continue;
+      if (!allowed(m.path, options)) {
+        if (full) excluded.add(m.path);
+        continue;
+      }
       let list = metadata.get(m.path);
       if (!list) metadata.set(m.path, (list = []));
       list.push(m);
@@ -245,11 +250,12 @@ export class AdaptiveContext {
                   ),
               ].join(" "),
             );
+            const exact = new Set(entities(normalized));
             return {
               path,
               score:
                 anchors.reduce(
-                  (n, k) => n + (normalized.includes(k) ? 5 : 0),
+                  (n, k) => n + (exact.has(k) ? 5 : 0),
                   0,
                 ) +
                 words.reduce((v, k) => v + Number(normalized.includes(k)), 0),
@@ -269,6 +275,7 @@ export class AdaptiveContext {
       if (full && paths.length > 12000) throw new RagScopeError("size");
       const pages = new Map<string, Page>();
       let units = 0;
+      options.progress?.(0, paths.length);
       for (let pos = 0; pos < paths.length; pos += 32) {
         valid();
         const batch = paths
@@ -316,6 +323,7 @@ export class AdaptiveContext {
           pages.set(doc.path, {
             path: doc.path,
             passages,
+            verifyCurrent: doc.verifyCurrent,
             current: doc.isCurrent ?? (() => true),
           });
         }
@@ -359,11 +367,25 @@ export class AdaptiveContext {
     // released before displaying consent or waiting for the generator.
     const assertCurrent = () => {
       valid();
+      if (full && [...excluded].some((path) => allowed(path, options)))
+        throw new RagScopeError("changed");
       if (!pages.every((page) => page.current() && allowed(page.path, options)))
         throw new RagScopeError("changed");
     };
+    const revalidate = async () => {
+      assertCurrent();
+      for (const page of pages) {
+        stopIfCancelled(options.signal);
+        if (page.verifyCurrent && !(await page.verifyCurrent())) {
+          this.invalidate();
+          throw new RagScopeError("changed");
+        }
+      }
+      assertCurrent();
+    };
     assertCurrent();
     return Object.freeze({
+      revalidate,
       sources: Object.freeze(packed.sources),
       usedCodePoints: packed.usedCodePoints,
       assertCurrent,

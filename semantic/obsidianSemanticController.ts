@@ -703,7 +703,11 @@ export class ObsidianSemanticController {
       this.plugin.settings.semantic.enabled &&
       sourceRevision === this.sourceRevision &&
       signature === settingsSignature(this.plugin.settings.semantic) &&
-      (mode !== "research" || sameLanguageModelConnection(settings, this.plugin.settings));
+      (mode !== "research" || (sameLanguageModelConnection(settings, this.plugin.settings) &&
+        settings.temperature === this.plugin.settings.temperature && settings.topK === this.plugin.settings.topK));
+    const credentials = [settings.apiKey, embeddingApiKey(settings.semantic)].filter(Boolean);
+    const containsCredential = (text: string) => credentials.some(value => text.includes(value));
+    if (containsCredential(question)) throw new RagScopeError("changed");
     let context: RagContext | undefined;
     return this.ragService.ask(question, {
       ...callbacks, mode, signal,
@@ -717,7 +721,8 @@ export class ObsidianSemanticController {
         callbacks.onContext?.(value);
       },
       generate: async request => {
-        if (!context || !current()) throw new RagScopeError("changed");
+        if (!context || !current() || !context.sources.every(s => this.indexPathAllowed(s.path)) ||
+          containsCredential(request.system) || containsCredential(request.user)) throw new RagScopeError("changed");
         if (mode === "research") {
           return this.research.run(settings, context, request, prompt => this.confirm(this.plugin.app, prompt));
         }
@@ -1463,7 +1468,8 @@ export class ObsidianSemanticController {
     return this.barrier.withShared(async () => {
       const runtime = await this.runtimeForDiscovery();
       const initial = await runtime.buildRagContext(question, options);
-      const sources = Object.freeze(initial.sources.filter(source => this.indexPathAllowed(source.path)));
+      const sources = Object.freeze(initial.sources.filter(source => this.indexPathAllowed(source.path) &&
+        !source.path.split("/").some(part => part.startsWith("."))));
       const context = Object.freeze({ ...initial, sources });
       if (initial.trace && initial.sources.length !== context.sources.length) throw new RagScopeError("changed");
       this.updateReadyStatus(runtime);

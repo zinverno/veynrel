@@ -6,7 +6,7 @@ import type {
   SemanticChunkMatch,
   SemanticDocumentResult,
 } from "../semantic/types";
-import { RagValidationError } from "./errors";
+import { RagScopeError, RagValidationError } from "./errors";
 import type {
   RagContext,
   RagContextBuildOptions,
@@ -29,6 +29,7 @@ interface PreparedOptions {
 
 interface ReconstructedCandidate {
   isCurrent?: () => boolean;
+  verifyCurrent?: () => Promise<boolean>;
   path: string;
   score: number;
   chunk: NoteChunk;
@@ -197,6 +198,7 @@ export class RagContextBuilder {
         seenContent.add(chunk.text);
         documentCandidates.push({
           isCurrent: sourceDocument.isCurrent,
+          verifyCurrent: sourceDocument.verifyCurrent,
           path: document.path,
           score: match.score,
           chunk,
@@ -209,6 +211,7 @@ export class RagContextBuilder {
 
   private select(documents: readonly ReconstructedCandidate[][]): RagContext {
     const sources: RagSource[] = [];
+    const checks = new Set<() => Promise<boolean>>();
     const selectedDocuments = new Set<string>();
     const selectedPerDocument = new Map<string, number>();
     let usedCodePoints = 0;
@@ -241,6 +244,7 @@ export class RagContextBuilder {
         ) {
           continue;
         }
+        if (candidate.verifyCurrent) checks.add(candidate.verifyCurrent);
         selectedDocuments.add(candidate.path);
         selectedPerDocument.set(
           candidate.path,
@@ -263,6 +267,9 @@ export class RagContextBuilder {
     }
 
     return Object.freeze({
+      ...(checks.size ? { revalidate: async () => {
+        for (const verify of checks) if (!(await verify())) throw new RagScopeError("changed");
+      } } : {}),
       sources: Object.freeze(sources),
       usedCodePoints,
     });

@@ -106,6 +106,8 @@ export class RagService {
     if (options.signal?.aborted) throw abortError();
     if (!context.sources.length) throw new RagInsufficientContextError();
 
+    if (options.mode !== "research" && context.revalidate) await context.revalidate();
+    if (options.signal?.aborted) throw abortError();
     options.onContext?.(context);
     const prompt = buildRagPrompt(question, context);
     const system = ticket ? ticket.system(prompt.system, text) : prompt.system;
@@ -121,6 +123,9 @@ export class RagService {
         ...prompt,
         system,
         beforeDispatch,
+        revalidateInstruction: async () => {
+          if (ticket && await ticket.resolve() !== text) throw new RagScopeError("changed");
+        },
         signal: options.signal,
         onToken: (token) => {
           if (options.signal?.aborted || ticket?.current() === false) return;

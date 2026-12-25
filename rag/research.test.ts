@@ -222,3 +222,29 @@ describe("Research egress (offline, transport exercised with fetch replaced)", (
     },
   );
 });
+
+describe("AV08 · verify the complete quote and dispatch boundary", () => {
+  it.each(["cache", "capacity", "currency", "units"])("rejects changes to %s", async key => {
+    const h = trial();
+    const e = h.prices[1].data.endpoints[0];
+    if (key === "cache") e.pricing.input_cache_read = "1";
+    if (key === "capacity") e.max_completion_tokens++;
+    if (key === "currency") Object.assign(e, { currency: "USD" });
+    if (key === "units") e.pricing_units.input_cache_read = "request";
+    await expect(h.run()).rejects.toThrow("price");
+    expect(h.post).not.toHaveBeenCalled();
+  });
+
+  it("uses a conservative input bound even when the estimate fits", () => {
+    expect(() => estimateResearch(catalog(), 4_190_000)).toThrow("size");
+    expect(() => estimateResearch(catalog("0x01"), 24)).toThrow("price");
+  });
+
+  it("AV09 · treats a mixed error/success as uncertain without retry", async () => {
+    const h = trial();
+    h.post.mockResolvedValue(Response.json({ ...successful, error: { code: 503 } }));
+    await expect(h.run()).rejects.toThrow("uncertain");
+    expect(h.post).toHaveBeenCalledOnce();
+    expect(h.request.onToken).not.toHaveBeenCalled();
+  });
+});

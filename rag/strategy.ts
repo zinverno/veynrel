@@ -84,6 +84,7 @@ export interface Page {
   path: string;
   passages: Passage[];
   current: () => boolean;
+  verifyCurrent?: () => Promise<boolean>;
 }
 export interface LocalGraph {
   pages: Map<string, Page>;
@@ -198,12 +199,14 @@ export function selectPassages(
   );
   const pool = new Map<Passage, Choice>();
   const byPage = new Map<string, Choice[]>();
-  let anchored = false;
+  const anchored = new Set<string>();
   for (const page of graph.pages.values()) {
     const candidates: Choice[] = [];
     const title = normalize(page.path);
     for (const p of page.passages) {
-      const exact = p.keys.filter((k) => names.has(k)).length;
+      const matches = p.keys.filter((k) => names.has(k));
+      for (const key of matches) anchored.add(key);
+      const exact = matches.length;
       const lexical =
         words.reduce(
           (a, t) =>
@@ -212,7 +215,6 @@ export function selectPassages(
         ) / Math.max(words.length, 1);
       const sem = semantic.get(p.chunk.id) ?? 0;
       const score = exact * 8 + lexical * 4 + sem;
-      if (exact) anchored = true;
       const item: Choice = { p, score, via: "rank" };
       if (score > 0) pool.set(p, item);
       candidates.push(item);
@@ -267,8 +269,8 @@ export function selectPassages(
   const ordered = diversify([...kept.values()].sort(cmp), names).slice(0, 128);
   const weak =
     !ordered.length ||
-    (names.size > 0 && !anchored) ||
-    (route === "links" && entityHops + graphHops === 0) ||
+    anchored.size < names.size ||
+    (route === "links" && entityHops + graphHops < 2) ||
     (route === "overview" &&
       new Set(ordered.map((x) => x.p.chunk.path)).size < 2);
   return { ordered, entityHops, graphHops, weak };

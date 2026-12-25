@@ -19,16 +19,19 @@ function record(v: unknown): Record<string, unknown> {
     throw new RagScopeError("price");
   return v as Record<string, unknown>;
 }
-function cost(value: unknown) {
+function cost(value: unknown, zero = false) {
   if (typeof value !== "string" && typeof value !== "number")
     throw new RagScopeError("price");
+  if (!/^\d+(?:\.\d+)?(?:e[+-]?\d+)?$/iu.test(String(value))) throw new RagScopeError("price");
   const x = Number(value);
-  if (!Number.isFinite(x) || x <= 0) throw new RagScopeError("price");
+  if (!Number.isFinite(x) || x < 0 || (!zero && x === 0)) throw new RagScopeError("price");
   return x;
 }
 
 export function estimateResearch(raw: unknown, bytes: number) {
-  const data = record(record(raw).data);
+  const root = record(raw);
+  const data = record(root.data);
+  if (root.error || !Number.isSafeInteger(bytes) || bytes <= 0) throw new RagScopeError("price");
   if (data.id !== RESEARCH_MODEL || !Array.isArray(data.endpoints))
     throw new RagScopeError("price");
   const candidates = data.endpoints
@@ -44,6 +47,8 @@ export function estimateResearch(raw: unknown, bytes: number) {
   const price = record(e.pricing),
     units = record(e.pricing_units);
   if (
+    [root, data, e, price].some(x => "currency" in x && x.currency !== "RUB") ||
+    ("input_cache_read" in price && units.input_cache_read !== "token") ||
     units.prompt !== "token" ||
     units.completion !== "token" ||
     !Array.isArray(e.variable_pricings) ||
@@ -54,9 +59,9 @@ export function estimateResearch(raw: unknown, bytes: number) {
     ) ||
     Object.entries(price).some(
       ([k, v]) =>
-        !["prompt", "completion", "image_token", "input_cache_read"].includes(
+        !["prompt", "completion", "image_token", "input_cache_read", "currency"].includes(
           k,
-        ) && Number(v) !== 0,
+        ) && cost(v, true) !== 0,
     )
   )
     throw new RagScopeError("price");
@@ -77,14 +82,20 @@ export function estimateResearch(raw: unknown, bytes: number) {
   const approx = Math.ceil(bytes / 2) + 256;
   if (!Number.isSafeInteger(maxPrompt) || maxPrompt <= 0)
     throw new RagScopeError("price");
-  if (approx > maxPrompt) throw new RagScopeError("size");
+  // Reserve one token per UTF-8 byte plus framing. The UI estimate is not an admission bound.
+  if (bytes + 256 > maxPrompt) throw new RagScopeError("size");
   const input = cost(price.prompt),
     completion = cost(price.completion);
+  const cache = "input_cache_read" in price ? cost(price.input_cache_read, true) : null;
   const total = (n: number) =>
-    Math.ceil(100 * (n * input + output * completion)) / 100;
+    Math.ceil(100 * (n * Math.max(input, cache ?? 0) + output * completion)) / 100;
   if (!Number.isFinite(total(maxPrompt))) throw new RagScopeError("price");
   return {
     approx,
+    cache,
+    window,
+    limit,
+    promptLimit: e.max_prompt_tokens ?? null,
     input,
     completion,
     maxPrompt,
@@ -184,6 +195,9 @@ export class ResearchDispatcher {
       if (JSON.stringify(offer) !== JSON.stringify(await quote()))
         throw new RagScopeError("price");
       check();
+      await context.revalidate?.();
+      await request.revalidateInstruction?.();
+      check();
       timer = timerHost.setTimeout(cancel, 240000);
       const response = await postToRouterAi(
         ROUTERAI_BASE_URL + "/chat/completions",
@@ -207,7 +221,7 @@ export class ResearchDispatcher {
       );
       const message = record(choice.message);
       if (
-        controller.signal.aborted ||
+        controller.signal.aborted || data.error != null || choice.error != null ||
         typeof data.id !== "string" ||
         !data.id.trim() ||
         data.provider !== "Subquadratic" ||

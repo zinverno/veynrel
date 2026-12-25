@@ -22,6 +22,7 @@ export interface RagSource {
 /** Fully materialized, immutable request context used after retrieval ends. */
 export interface RagContext {
   readonly trace?: RagTrace;
+  readonly revalidate?: () => Promise<void>;
   readonly assertCurrent?: () => void;
   readonly sources: readonly RagSource[];
   readonly usedCodePoints: number;
@@ -44,6 +45,7 @@ export interface RagAskCallbacks {
 }
 
 export interface RagGenerationRequest {
+  revalidateInstruction?: () => Promise<void>;
   beforeDispatch?: () => void;
   system: string;
   user: string;

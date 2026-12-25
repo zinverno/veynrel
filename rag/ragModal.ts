@@ -252,6 +252,7 @@ export class AskVaultModal extends Modal {
         this.busy = false;
         this.abortController = null;
         this.setBusy(false);
+        if (!this.contentEl.contains?.(this.contentEl.ownerDocument?.activeElement ?? null)) this.questionEl?.focus();
       }
     }
   }
@@ -313,9 +314,10 @@ export class AskVaultModal extends Modal {
       this.sourcesEl.createDiv({ cls: "ai-rag-hint", text: tr("@ask.coverage", {
         route: tr("@ask." + trace.route), n: trace.documents, graph: trace.graphHops, entity: trace.entityHops,
       }) });
-      if (trace.weak || trace.limited) this.sourcesEl.createDiv({
-        cls: "ai-rag-caution", text: tr(trace.weak ? "@ask.weak" : "@ask.limited"),
+      if (trace.weak) this.sourcesEl.createDiv({
+        cls: "ai-rag-caution", text: tr(trace.route === "links" ? "@ask.gap" : "@ask.weak"),
       });
+      if (trace.limited) this.sourcesEl.createDiv({ cls: "ai-rag-caution", text: tr("@ask.limited") });
     }
     const evidence = result?.evidence;
     const cited = new Set(evidence?.known);
@@ -337,10 +339,14 @@ export class AskVaultModal extends Modal {
     const pageSize = trace ? 10 : 30;
     if (ordered.length > pageSize) {
       const nav = this.sourcesEl.createDiv({ cls: "ai-rag-modes" });
+      nav.createEl("span", { text: tr("@ask.page", { n: page + 1, total: Math.ceil(ordered.length / pageSize) }), attr: { role: "status" } });
       for (const [direction, offset] of [["prev", -1], ["next", 1]] as const) {
         const button = nav.createEl("button", { text: tr("@ask." + direction), attr: { type: "button" } });
         button.disabled = page + offset < 0 || (page + offset) * pageSize >= ordered.length;
-        button.addEventListener("click", () => this.renderSources(context, result, page + offset));
+        button.addEventListener("click", () => {
+          this.renderSources(context, result, page + offset);
+          this.sourcesEl?.querySelector<HTMLButtonElement>(".ai-rag-source")?.focus();
+        });
       }
     }
     for (const source of ordered.slice(page * pageSize, (page + 1) * pageSize)) {

@@ -10,6 +10,7 @@ export interface ObsidianMarkdownSourceApp {
     getMarkdownFiles(): TFile[];
     getFileByPath?(path:string):TFile|null;
     getAbstractFileByPath?(path: string): TAbstractFile | null;
+    read?(file: TFile): Promise<string>;
     cachedRead(file: TFile): Promise<string>;
   };
   metadataCache: {
@@ -94,7 +95,14 @@ export class ObsidianMarkdownDocumentSource
       if (!isCurrent()) throw new IndexingSourceError("Source changed during read.");
       if (protectedMarkdownContent(content) || instructionPath(this.app.vault, file.path)) return null;
       const cache = this.app.metadataCache.getFileCache(file);
-      return { path, content, cache, isCurrent };
+      // mtime and size can survive a replacement. Vault.read bypasses cachedRead.
+      const verifyCurrent = vault.read && (async () => {
+        try {
+          return isCurrent() && !instructionPath(vault, path) &&
+            await vault.read!(file) === content && isCurrent();
+        } catch { return false; }
+      });
+      return { path, content, cache, isCurrent, verifyCurrent };
     } catch {
       throw new IndexingSourceError(
         `Failed to read Markdown document "${file.path}".`,

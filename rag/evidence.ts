@@ -3,7 +3,7 @@ import { normalize } from "./strategy";
 
 const literals = (s: string) =>
   normalize(s).match(
-    /[\p{L}]+[-_]\d[\p{L}\d_-]*|\d{4}-\d\d-\d\d|\d+(?:[.,]\d+)?/gu,
+    /[\p{L}][\p{L}\d]*(?:[-_:.][\p{L}\d]+)*[-_:.]\d[\p{L}\d_-]*|\d{4}-\d\d-\d\d|[+-]?\d+(?:[.,]\d+)?/gu,
   ) ?? [];
 
 /** A content check, not a verdict on truth. Arithmetic and paraphrases may require review. */
@@ -33,12 +33,12 @@ export function inspectEvidence(
       .trim();
     if (!plain) continue;
     const values = literals(plain);
-    const quotes = [...plain.matchAll(/[«“"]([^»”"\n]{4,150})[»”"]/gu)].map(
+    const quotes = [...plain.matchAll(/[«“"]([^»”"\n]+)[»”"]/gu)].map(
       (m) => normalize(m[1]),
     );
     if (!valid.length) {
       if (
-        (values.length || quotes.length || /\p{L}.{24,}/u.test(plain)) &&
+        (values.length || quotes.length || /\p{L}.{2,}/u.test(plain)) &&
         !/[:?]$/u.test(plain)
       )
         missing.push(plain.slice(0, 160));
