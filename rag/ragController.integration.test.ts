@@ -1,6 +1,7 @@
 import {setOrganizationScope,setInstructionScope} from "../utils/knowledgeScope";
 import { DEFAULT_DECISIONS_SETTINGS } from "../decisions/types";
 import { DEFAULT_RERANK_SETTINGS } from "../rerank/types";
+import { ROUTERAI_BASE_URL as routerBaseUrl } from "../constants";
 import { DEFAULT_HEALTH_PREFERENCES } from "../health/preferences";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -574,6 +575,34 @@ describe("Ask Vault mode isolation", () => {
 });
 
 describe("AV08 · configured credentials never enter the prompt", () => {
+  for (const origin of ["question", "note"]) {
+    it.each(["smart", "fast", "research"] as const)(`blocks the RouterAI rerank key in a ${origin} in %s`, async mode => {
+      const h = createHarness();
+      const s = h.plugin.settings;
+      const marker = "fixture-router-rerank";
+      s.provider = "routerai";
+      s.baseUrl = routerBaseUrl;
+      s.rerank.routerAiApiKey = marker;
+      const context = ragContext(origin === "note" ? "example " + marker : "example");
+      h.first.setContext(mode === "research" ? {
+        ...context, assertCurrent: vi.fn(),
+        trace: { route: mode, documents: 1, graphHops: 0, entityHops: 0, weak: false, limited: false },
+      } : context);
+      const network = vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("Unexpected request"));
+      try {
+        const question = origin === "question" ? "find " + marker : "find example";
+        await expect(h.controller.askVault(question, { mode }, new AbortController().signal))
+          .rejects.toMatchObject({ reason: "changed" });
+        expect(h.first.runtime.buildRagContext).toHaveBeenCalledTimes(origin === "question" ? 0 : 1);
+        expect(h.streamLanguageModel).not.toHaveBeenCalled();
+        expect(h.confirm).not.toHaveBeenCalled();
+        expect(network).not.toHaveBeenCalled();
+      } finally {
+        network.mockRestore();
+      }
+    });
+  }
+
   it.each(["smart", "fast"] as const)("checks inactive profiles and secondary services in %s", async mode => {
     const h = createHarness(), s = h.plugin.settings;
     const tokens = ["fixture-alpha", "fixture-bravo", "fixture-charlie", "fixture-delta", "fixture-echo"];

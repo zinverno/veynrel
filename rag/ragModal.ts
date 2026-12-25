@@ -339,7 +339,7 @@ export class AskVaultModal extends Modal {
     const pageSize = trace ? 10 : 30;
     if (ordered.length > pageSize) {
       const nav = this.sourcesEl.createDiv({ cls: "ai-rag-modes" });
-      nav.createEl("span", { text: tr("@ask.page", { n: page + 1, total: Math.ceil(ordered.length / pageSize) }), attr: { role: "status" } });
+      nav.createSpan({ text: tr("@ask.page", { n: page + 1, total: Math.ceil(ordered.length / pageSize) }), attr: { role: "status" } });
       for (const [direction, offset] of [["prev", -1], ["next", 1]] as const) {
         const button = nav.createEl("button", { text: tr("@ask." + direction), attr: { type: "button" } });
         button.disabled = page + offset < 0 || (page + offset) * pageSize >= ordered.length;

@@ -213,7 +213,7 @@ function languageModelSettingsSnapshot(settings: AIHubSettings): AIHubSettings {
 
 function askCredentials(s: AIHubSettings): string[] {
   return [
-    s.apiKey, s.companion?.token, s.rerank?.apiKey, s.decisions?.apiKey,
+    s.apiKey, s.companion?.token, s.rerank?.apiKey, s.rerank?.routerAiApiKey, s.decisions?.apiKey,
     s.semantic.openRouterApiKey, s.semantic.openAICompatibleApiKey, s.semantic.routerAiApiKey,
     ...Object.values(s.inactiveProviderProfiles ?? {}).map(profile => profile?.apiKey),
   ].map(value => value?.trim() ?? "").filter(Boolean);
