@@ -10,6 +10,7 @@
     "lint:obsidian": "npm run typecheck && npm run build && node scripts/lint-obsidian.mjs",
     "typecheck": "tsc --noEmit --module ES2020 --ignoreDeprecations 5.0 && tsc --project health/tsconfig.json",
     "test": "vitest run",
+    "engineering": "python3 -B scripts/engineering/run.py",
     "version": "node version-bump.mjs",
     "audit:proposals": "node scripts/proposal-mutation-audit.mjs",
     "companion:smoke-sibling": "node scripts/companion-smoke-sibling.mjs"

@@ -68,6 +68,25 @@ describe("proposal review UI", () => {
     expect(f.content.all().some((e) => e.tag === "script" || e.tag === "img")).toBe(false);
     expect(f.app.approve).not.toHaveBeenCalled(); expect(f.app.reject).not.toHaveBeenCalled();
   });
+  it("INBOX-001 Close leaves a reviewed update pending for explicit approval on reopen", async () => {
+    const f = fixture();
+    f.modal.open(); await flush(); f.content.button("Review").click(); await flush();
+    expect(f.content.texts()).toContain("− old");
+    expect(f.content.texts()).toContain("+ <script>alert(1)</script>");
+    expect(f.app.approve).not.toHaveBeenCalled();
+    f.content.button("Close").click(); await flush();
+    expect(f.content.children).toEqual([]);
+    expect(f.app.approve, "INBOX-001 premature approval on Close").not.toHaveBeenCalled();
+    expect(f.app.reject).not.toHaveBeenCalled();
+    expect(f.proposal.status).toBe("PENDING");
+    f.modal.open(); await flush(); f.content.button("Review").click(); await flush();
+    expect(f.content.texts()).toContain("− old");
+    expect(f.app.approve).not.toHaveBeenCalled();
+    expect(f.app.reject).not.toHaveBeenCalled();
+    f.content.button("Approve").click(); await flush();
+    expect(f.app.approve).toHaveBeenCalledExactlyOnceWith(f.proposal);
+    expect(f.content.texts()).toContain("APPLIED");
+  });
   it("Approve requires an explicit click and double clicks start only one application", async () => {
     const f = fixture(); f.modal.open(); await flush(); f.content.button("Review").click(); await flush();
     const button = f.content.button("Approve"); button.click(); button.click();
