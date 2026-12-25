@@ -588,7 +588,8 @@ describe("AV08 · configured credentials never enter the prompt", () => {
         ...context, assertCurrent: vi.fn(),
         trace: { route: mode, documents: 1, graphHops: 0, entityHops: 0, weak: false, limited: false },
       } : context);
-      const network = vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("Unexpected request"));
+      const network = vi.fn().mockRejectedValue(new Error("Unexpected request"));
+      vi.stubGlobal("fetch", network);
       try {
         const question = origin === "question" ? "find " + marker : "find example";
         await expect(h.controller.askVault(question, { mode }, new AbortController().signal))
@@ -598,7 +599,7 @@ describe("AV08 · configured credentials never enter the prompt", () => {
         expect(h.confirm).not.toHaveBeenCalled();
         expect(network).not.toHaveBeenCalled();
       } finally {
-        network.mockRestore();
+        vi.unstubAllGlobals();
       }
     });
   }
