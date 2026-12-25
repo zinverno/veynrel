@@ -224,6 +224,7 @@ export function selectPassages(
   const ranked = [...pool.values()].sort(cmp);
   const direct = diversify(ranked.slice(0, 256), names).slice(0, 128);
   const kept = new Map<Passage, Choice>(direct.map((x) => [x.p, x]));
+  let secondHop = false;
   let entityHops = 0,
     graphHops = 0;
   if (route === "links" || route === "compare") {
@@ -258,6 +259,7 @@ export function selectPassages(
         }
       }
       wave = diversify([...next.values()].sort(cmp), names).slice(0, 16);
+      if (depth === 2 && wave.length) secondHop = true;
       for (const x of wave) {
         kept.set(x.p, x);
         seen.add(x.p);
@@ -270,7 +272,7 @@ export function selectPassages(
   const weak =
     !ordered.length ||
     anchored.size < names.size ||
-    (route === "links" && entityHops + graphHops < 2) ||
+    (route === "links" && !secondHop) ||
     (route === "overview" &&
       new Set(ordered.map((x) => x.p.chunk.path)).size < 2);
   return { ordered, entityHops, graphHops, weak };

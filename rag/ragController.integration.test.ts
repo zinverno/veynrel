@@ -572,3 +572,22 @@ describe("Ask Vault mode isolation", () => {
     expect(h.streamLanguageModel).not.toHaveBeenCalled();
   });
 });
+
+describe("AV08 · configured credentials never enter the prompt", () => {
+  it.each(["smart", "fast"] as const)("checks inactive profiles and secondary services in %s", async mode => {
+    const h = createHarness(), s = h.plugin.settings;
+    const tokens = ["fixture-alpha", "fixture-bravo", "fixture-charlie", "fixture-delta", "fixture-echo"];
+    s.companion.token = tokens[0];
+    s.rerank = { ...s.rerank, apiKey: tokens[1] };
+    s.decisions = { ...s.decisions, apiKey: tokens[2] };
+    s.semantic.routerAiApiKey = tokens[3];
+    s.inactiveProviderProfiles = { openrouter: { model: "test", baseUrl: "https://invalid.example", apiKey: tokens[4] } };
+    for (const token of tokens) {
+      const c = ragContext();
+      h.first.setContext({ ...c, sources: [{ ...c.sources[0], text: "example " + token }] });
+      await expect(h.controller.askVault("example", { mode }, new AbortController().signal)).rejects.toMatchObject({reason:"changed"});
+      await expect(h.controller.askVault(token, { mode }, new AbortController().signal)).rejects.toMatchObject({reason:"changed"});
+    }
+    expect(h.streamLanguageModel).not.toHaveBeenCalled();
+  });
+});

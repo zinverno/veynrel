@@ -1,3 +1,4 @@
+import { indexProtectionHeader } from "../chunking/markdownChunker";
 import { protectedMarkdownContent } from "../utils/protectedMarkdown";
 import { instructionPath } from "../utils/knowledgeScope";
 import { TFile } from "obsidian";
@@ -93,7 +94,7 @@ export class ObsidianMarkdownDocumentSource
         (!vault.getFileByPath || vault.getFileByPath(path) === file);
       const content = await vault.cachedRead(file);
       if (!isCurrent()) throw new IndexingSourceError("Source changed during read.");
-      if (protectedMarkdownContent(content) || instructionPath(this.app.vault, file.path)) return null;
+      if (protectedMarkdownContent(indexProtectionHeader(content)) || instructionPath(this.app.vault, file.path)) return null;
       const cache = this.app.metadataCache.getFileCache(file);
       // mtime and size can survive a replacement. Vault.read bypasses cachedRead.
       const verifyCurrent = vault.read && (async () => {

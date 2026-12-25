@@ -1,3 +1,4 @@
+import { indexProtectionHeader } from "../chunking/markdownChunker";
 import { sameLanguageModelConnection } from "../deep/product/languageModelSettingsPort";
 import { RagScopeError } from "../rag/errors";
 import type { RagRetrieval } from "../rag/types";
@@ -208,6 +209,14 @@ function languageModelSettingsSnapshot(settings: AIHubSettings): AIHubSettings {
     deepAudit: { ...settings.deepAudit },
     semantic: { ...settings.semantic },
   };
+}
+
+function askCredentials(s: AIHubSettings): string[] {
+  return [
+    s.apiKey, s.companion?.token, s.rerank?.apiKey, s.decisions?.apiKey,
+    s.semantic.openRouterApiKey, s.semantic.openAICompatibleApiKey, s.semantic.routerAiApiKey,
+    ...Object.values(s.inactiveProviderProfiles ?? {}).map(profile => profile?.apiKey),
+  ].map(value => value?.trim() ?? "").filter(Boolean);
 }
 
 function settingsSignature(settings: EmbeddingSettings): string {
@@ -699,15 +708,16 @@ export class ObsidianSemanticController {
     const epoch = this.settingsEpoch;
     const sourceRevision = this.sourceRevision;
     const signature = settingsSignature(settings.semantic);
+    const credentials = askCredentials(settings);
     const current = () => !this.isDisposed() && this.settingsEpoch === epoch &&
       this.plugin.settings.semantic.enabled &&
       sourceRevision === this.sourceRevision &&
       signature === settingsSignature(this.plugin.settings.semantic) &&
-      (mode !== "research" || (sameLanguageModelConnection(settings, this.plugin.settings) &&
+      (mode !== "research" || (JSON.stringify(credentials) === JSON.stringify(askCredentials(this.plugin.settings)) &&
+        sameLanguageModelConnection(settings, this.plugin.settings) &&
         settings.temperature === this.plugin.settings.temperature && settings.topK === this.plugin.settings.topK));
-    const credentials = [settings.apiKey, embeddingApiKey(settings.semantic)].filter(Boolean);
     const containsCredential = (text: string) => credentials.some(value => text.includes(value));
-    if (containsCredential(question)) throw new RagScopeError("changed");
+    if (typeof question === "string" && containsCredential(question)) throw new RagScopeError("changed");
     let context: RagContext | undefined;
     return this.ragService.ask(question, {
       ...callbacks, mode, signal,
@@ -721,7 +731,9 @@ export class ObsidianSemanticController {
         callbacks.onContext?.(value);
       },
       generate: async request => {
-        if (!context || !current() || !context.sources.every(s => this.indexPathAllowed(s.path)) ||
+        if (mode !== "research") credentials.push(...askCredentials(this.plugin.settings));
+        if (!context || !current() || !context.sources.every(s => this.indexPathAllowed(s.path) &&
+          !containsCredential(s.path) && !containsCredential(s.text)) ||
           containsCredential(request.system) || containsCredential(request.user)) throw new RagScopeError("changed");
         if (mode === "research") {
           return this.research.run(settings, context, request, prompt => this.confirm(this.plugin.app, prompt));
@@ -1201,7 +1213,7 @@ export class ObsidianSemanticController {
             return;
           }
           if (!current()) return;
-          if (protectedMarkdownContent(document.content)) {
+          if (protectedMarkdownContent(indexProtectionHeader(document.content))) {
             this.notice(tr("@semantic.currentExcluded"));
             return;
           }

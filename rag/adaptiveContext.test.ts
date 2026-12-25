@@ -259,3 +259,25 @@ describe("Ask Vault adversarial controls", () => {
     expect(() => c.assertCurrent?.()).toThrow("changed");
   });
 });
+
+describe("Independent review controls", () => {
+  it("AV06 · a source after punctuation belongs to just one sentence", async () => {
+    const [source] = (await fixture().run("ЯНТАРЬ-91?")).sources;
+    const c = { usedCodePoints: 0, sources: [
+      { ...source, id: "S1", text: "Срок 112 дней." },
+      { ...source, id: "S2", text: "Возврат 990 рублей." },
+    ] };
+    const evidence = inspectEvidence("Срок 990 дней. [S1] Возврат 112 рублей. [S2] Протокол принят.", c);
+    expect(evidence.unsupported).toHaveLength(2);
+    expect(evidence.missing).toEqual(["Протокол принят."]);
+  });
+  it("AV04 · two parallel neighbors do not establish a second hop", async () => {
+    const h = fixture({ "Б.md": "Первый сосед", "В.md": "Второй сосед" });
+    h.options.links = () => ({ "Б.md": { "Старт.md": 1 }, "В.md": { "Старт.md": 1 } });
+    try {
+      const c = await h.run("Куда ведёт цепочка ЯНТАРЬ-91?");
+      expect(c.trace?.graphHops).toBe(2);
+      expect(c.trace?.weak).toBe(true);
+    } finally { h.adaptive.clear(); }
+  });
+});

@@ -334,6 +334,16 @@ function detectFrontmatter(
   return null;
 }
 
+/** Obsidian may not recognize spaces or YAML's document end. Normalize
+ * delimiters for the index eligibility check only. Never change chunk offsets. */
+export function indexProtectionHeader(content: string): string {
+  if (!/^\uFEFF?---[ \t]*(?:\r?\n|$)/u.test(content)) return content;
+  const lines = scanLines(content);
+  const header = detectFrontmatter(lines);
+  if (!header) return content;
+  return "---\n" + content.slice(lines[0].fullEndOffset, header.closingLine.startOffset) + "---\n";
+}
+
 function cachedFrontmatterBodyStart(
   content: string,
   lines: SourceLine[],

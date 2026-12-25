@@ -49,3 +49,34 @@ describe("knowledge source bytes", () => {
     expect(snapshot.isCurrent?.()).toBe(false);
   });
 });
+
+describe("AV08 · Obsidian 1.15 narrow header recognition", () => {
+  it.each(["...", "---  ", "...\t"])("classifies and chunks the same delimited header %s", async end => {
+    const { MarkdownChunker } = await import("../chunking/markdownChunker");
+    const file = Object.assign(new TFile(), { path: "note.md", extension: "md", stat: {mtime: 1, size: 40} });
+    const text = "\uFEFF---  \r\nprivate: hidden\r\n" + end + "\r\nVisible";
+    const source = new ObsidianMarkdownDocumentSource({ vault: { getMarkdownFiles: () => [file], getFileByPath: () => file,
+      cachedRead: async () => text, read: async () => text }, metadataCache: { getFileCache: () => null } });
+    yaml.parse.mockReset().mockReturnValueOnce({private: "hidden"}).mockReturnValueOnce({veynrel_prompt: 1})
+      .mockImplementationOnce(() => { throw Error("malformed"); });
+    const { documents } = await source.readPaths([file.path]);
+    expect(documents).toHaveLength(1);
+    expect(yaml.parse).toHaveBeenCalledWith("private: hidden");
+    const chunker = new MarkdownChunker();
+    const [chunk] = chunker.chunk(documents[0]);
+    expect(chunker.outboundText(chunk)).toBe("Visible");
+    expect(chunk.source.startOffset).toBe(text.indexOf("Visible"));
+    await expect(source.readAll()).resolves.toEqual([]);
+    await expect(source.readAll()).resolves.toEqual([]);
+  });
+  it("detects an uncached, same-stat replacement without a modify event", async () => {
+    const file = Object.assign(new TFile(), { path: "open.md", extension:"md", stat:{mtime:1,size:6} });
+    let text = "public";
+    const source = new ObsidianMarkdownDocumentSource({ vault: {getMarkdownFiles: () => [file],
+      getFileByPath: () => file, cachedRead: async () => "public", read: async () => text}, metadataCache: {getFileCache: () => null} });
+    const [doc] = await source.readAll();
+    await expect(doc.verifyCurrent!()).resolves.toBe(true);
+    text = "secret";
+    await expect(doc.verifyCurrent!()).resolves.toBe(false);
+  });
+});

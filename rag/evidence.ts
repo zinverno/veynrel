@@ -20,6 +20,8 @@ export function inspectEvidence(
   // Each line/sentence must support its own literal facts. A citation in a
   // different statement cannot validate an unrelated quotation or number.
   const statements = answer
+    // Keep trailing source IDs with the sentence they qualify.
+    .replace(/([.!?])((?:[ \t]*\[S\d+\])+)(?=[ \t]+(?![ \t]|\[S\d+\])|$)/gmu, "$2$1")
     .replace(/([.!?])[ \t]+(?![ \t]|\[S\d+\])/gu, "$1\n")
     .split(/\n+/u);
   const indexed = new Map<string, Set<string>>();
