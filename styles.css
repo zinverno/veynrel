@@ -1402,6 +1402,46 @@
     overflow: hidden;
 }
 
+.ai-rag-modes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--size-4-2, 8px);
+    margin-block: 6px;
+}
+
+.ai-rag-modes :is(select, button) {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.ai-rag-modes button[hidden] {
+    display: none;
+}
+
+.ai-rag-modes button[aria-pressed="true"] {
+    color: var(--text-on-accent);
+    background-color: var(--interactive-accent);
+}
+
+.ai-rag-hint, .ai-rag-caution {
+    font-size: var(--font-ui-small);
+    color: var(--text-muted);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.ai-rag-caution {
+    color: var(--text-normal);
+    padding-inline-start: var(--size-4-2, 8px);
+    border-inline-start: 2px solid var(--text-warning);
+}
+
+.ai-rag-modal .ai-rag-compose {
+    max-height: 64%;
+    overflow-y: auto;
+}
+
 .ai-rag-compose {
     flex: 0 0 auto;
     min-width: 0;

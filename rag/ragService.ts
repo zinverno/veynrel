@@ -1,3 +1,5 @@
+import { inspectEvidence } from "./evidence";
+import { RagScopeError } from "./errors";
 import { type PromptRegistry } from "../instructions/registry";
 
 import {
@@ -7,6 +9,7 @@ import {
 } from "./errors";
 import { buildRagPrompt } from "./ragPrompt";
 import type {
+  RagRetrieval,
   RagAskOptions,
   RagAskResult,
   RagContext,
@@ -14,7 +17,10 @@ import type {
 
 export const MAX_RAG_QUESTION_CODE_POINTS = 2000;
 
-export type RagContextLoader = (question: string) => Promise<RagContext>;
+export type RagContextLoader = (
+  question: string,
+  retrieval?: RagRetrieval,
+) => Promise<RagContext>;
 
 function normalizeQuestion(value: unknown): string {
   if (typeof value !== "string") {
@@ -67,13 +73,19 @@ export function parseRagCitations(
 }
 
 export class RagService {
-  constructor(private readonly loadContext: RagContextLoader, private readonly registry?: () => PromptRegistry | undefined) {
+  constructor(
+    private readonly loadContext: RagContextLoader,
+    private readonly registry?: () => PromptRegistry | undefined,
+  ) {
     if (typeof loadContext !== "function") {
       throw new RagValidationError("A RAG context loader is required.");
     }
   }
 
-  async ask(rawQuestion: string, options: RagAskOptions): Promise<RagAskResult> {
+  async ask(
+    rawQuestion: string,
+    options: RagAskOptions,
+  ): Promise<RagAskResult> {
     const question = normalizeQuestion(rawQuestion);
     if (!options || typeof options.generate !== "function") {
       throw new RagValidationError("A RAG generator is required.");
@@ -81,28 +93,43 @@ export class RagService {
     if (options.signal?.aborted) throw abortError();
 
     const ticket = this.registry?.()?.ticket("ask");
-    const text=ticket ? await ticket.resolve() : undefined;
-    const context = await this.loadContext(question);
+    const text = ticket ? await ticket.resolve() : undefined;
+    const context = options.retrieval
+      ? await this.loadContext(question, options.retrieval)
+      : await this.loadContext(question);
+    if (
+      options.mode === "research" &&
+      (context.trace?.route !== "research" || !context.assertCurrent)
+    )
+      throw new RagScopeError("changed");
     ticket?.assert();
     if (options.signal?.aborted) throw abortError();
     if (!context.sources.length) throw new RagInsufficientContextError();
 
     options.onContext?.(context);
     const prompt = buildRagPrompt(question, context);
-    const system = ticket ? ticket.system(prompt.system,text) : prompt.system;
+    const system = ticket ? ticket.system(prompt.system, text) : prompt.system;
+    const beforeDispatch = () => {
+      if (options.signal?.aborted) throw abortError();
+      ticket?.assert();
+      context.assertCurrent?.();
+    };
+    beforeDispatch();
     let answer = "";
     try {
       await options.generate({
-        ...prompt, system,
+        ...prompt,
+        system,
+        beforeDispatch,
         signal: options.signal,
         onToken: (token) => {
-          if (options.signal?.aborted || ticket?.current()===false) return;
+          if (options.signal?.aborted || ticket?.current() === false) return;
           answer += token;
           options.onToken?.(token);
         },
       });
     } catch (error) {
-      if (isCancellation(error)) throw error;
+      if (error instanceof RagScopeError || isCancellation(error)) throw error;
       throw new RagGenerationError(undefined, error);
     }
     if (options.signal?.aborted) throw abortError();
@@ -115,6 +142,7 @@ export class RagService {
     return Object.freeze({
       answer,
       context,
+      evidence: inspectEvidence(answer, context),
       citedSourceIds: Object.freeze(citations.citedSourceIds),
       unknownCitationIds: Object.freeze(citations.unknownCitationIds),
     });

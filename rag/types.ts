@@ -1,3 +1,11 @@
+import type { RagEvidence, RagMode, RagRetrieval, RagTrace } from "./options";
+export type {
+  RagEvidence,
+  RagMode,
+  RagRetrieval,
+  RagRoute,
+  RagTrace,
+} from "./options";
 import type { ChunkSourceRange } from "../chunking/types";
 
 export interface RagSource {
@@ -13,6 +21,8 @@ export interface RagSource {
 
 /** Fully materialized, immutable request context used after retrieval ends. */
 export interface RagContext {
+  readonly trace?: RagTrace;
+  readonly assertCurrent?: () => void;
   readonly sources: readonly RagSource[];
   readonly usedCodePoints: number;
 }
@@ -26,11 +36,15 @@ export interface RagContextBuildOptions {
 }
 
 export interface RagAskCallbacks {
+  mode?: RagMode;
+  deeper?: boolean;
+  onProgress?: (done: number, total: number) => void;
   onContext?: (context: RagContext) => void;
   onToken?: (token: string) => void;
 }
 
 export interface RagGenerationRequest {
+  beforeDispatch?: () => void;
   system: string;
   user: string;
   onToken: (token: string) => void;
@@ -40,11 +54,13 @@ export interface RagGenerationRequest {
 export type RagGenerator = (request: RagGenerationRequest) => Promise<void>;
 
 export interface RagAskOptions extends RagAskCallbacks {
+  retrieval?: RagRetrieval;
   generate: RagGenerator;
   signal?: AbortSignal;
 }
 
 export interface RagAskResult {
+  readonly evidence?: RagEvidence;
   readonly answer: string;
   readonly context: RagContext;
   readonly citedSourceIds: readonly string[];

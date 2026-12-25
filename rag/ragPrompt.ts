@@ -27,7 +27,14 @@ export function buildRagPrompt(
     content: source.text,
   }));
   return {
-    system: RAG_SYSTEM_PROMPT,
+    system: context.trace
+      ? [
+          RAG_SYSTEM_PROMPT,
+          "Use exact source IDs beside each factual claim. Separate direct evidence, calculation and inference.",
+          "For a chain, document each hop separately. If a link is missing, identify the gap rather than guessing it.",
+          "Resolve dates as of the requested time. For a summary, state coverage and flag missing items before giving a total.",
+        ].join("\n")
+      : RAG_SYSTEM_PROMPT,
     user: [
       "USER_QUESTION_JSON:",
       JSON.stringify(question),

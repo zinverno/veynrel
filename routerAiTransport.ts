@@ -46,7 +46,7 @@ export async function postToRouterAi(url: string, text: string, headers: Record<
   return send(request);
 }
 
-export function routerAiMetadata(path:"/credits"|"/key"|"/models/deepseek/deepseek-v4-pro-0813/endpoints"|`/generation?id=${string}`,key:string,signal:AbortSignal) {
+export function routerAiMetadata(path:"/models/subquadratic/subq-savant-1.5/endpoints"|"/credits"|"/key"|"/models/deepseek/deepseek-v4-pro-0813/endpoints"|`/generation?id=${string}`,key:string,signal:AbortSignal) {
   const request=new Request(ROUTERAI_BASE_URL+path,{signal,redirect:"error",credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store"});
   if(!path.startsWith("/models/"))request.headers.set("Authorization","Bearer "+key);
   return send(request);

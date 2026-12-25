@@ -30,6 +30,12 @@ export class RagGenerationError extends RagError {
   }
 }
 
+export class RagScopeError extends RagError {
+  constructor(readonly reason: "changed"|"size"|"settings"|"price"|"uncertain"|"busy") {
+    super("RagScopeError", reason);
+  }
+}
+
 export class RagSettingsError extends RagError {
   constructor() {
     super(

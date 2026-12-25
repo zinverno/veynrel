@@ -1,3 +1,7 @@
+import { sameLanguageModelConnection } from "../deep/product/languageModelSettingsPort";
+import { RagScopeError } from "../rag/errors";
+import type { RagRetrieval } from "../rag/types";
+import { ResearchDispatcher, researchProfile } from "../rag/research";
 import { localRefinement } from "./localRefinement";
 import { localCardEncoder } from "./localCardEncoder";
 import { protectedMarkdownContent } from "../utils/protectedMarkdown";
@@ -301,6 +305,7 @@ export class ObsidianSemanticController {
   private readonly barrier: AsyncReadWriteBarrier;
   private readonly storeRegistry: SemanticStoreRegistry;
   private readonly streamLanguageModel: typeof streamOpenRouter;
+  private readonly research = new ResearchDispatcher();
   private readonly ragService: RagService;
   private readonly autoSync: SemanticAutoSync;
   private readonly companionService: CompanionSyncPort;
@@ -383,8 +388,8 @@ export class ObsidianSemanticController {
       });
     this.streamLanguageModel =
       dependencies.streamLanguageModel ?? streamOpenRouter;
-    this.ragService = new RagService((question) =>
-      this.materializeRagContext(question), () => registryFor(this.plugin.app),
+    this.ragService = new RagService((question, options) =>
+      this.materializeRagContext(question, options), () => registryFor(this.plugin.app),
     );
     this.resetStorage = dependencies.resetStorage ?? resetSemanticStorage;
     this.probeIndex = dependencies.probeIndex ?? probeSemanticIndex;
@@ -685,21 +690,41 @@ export class ObsidianSemanticController {
     signal: AbortSignal,
   ): Promise<RagAskResult> {
     const settings = languageModelSettingsSnapshot(this.plugin.settings);
-    if (validateSettings(settings)) throw new RagSettingsError();
+    const mode = callbacks.mode ?? "smart";
+    if (!["fast", "smart", "research"].includes(mode)) throw new RagScopeError("settings");
+    if (mode === "research") {
+      if (!researchProfile(settings)) throw new RagScopeError("settings");
+    } else if (validateSettings(settings)) throw new RagSettingsError();
+
+    const epoch = this.settingsEpoch;
+    const sourceRevision = this.sourceRevision;
+    const signature = settingsSignature(settings.semantic);
+    const current = () => !this.isDisposed() && this.settingsEpoch === epoch &&
+      this.plugin.settings.semantic.enabled &&
+      sourceRevision === this.sourceRevision &&
+      signature === settingsSignature(this.plugin.settings.semantic) &&
+      (mode !== "research" || sameLanguageModelConnection(settings, this.plugin.settings));
+    let context: RagContext | undefined;
     return this.ragService.ask(question, {
-      ...callbacks,
-      signal,
-      generate: ({ system, user, onToken, signal: streamSignal }) =>
-        this.streamLanguageModel(
-          settings,
-          system,
-          user,
-          onToken,
-          {
-            maxTokens: MAX_TOKENS_STREAM,
-            signal: streamSignal,
-          },
-        ),
+      ...callbacks, mode, signal,
+      retrieval: {
+        mode, signal, current, sourceRevision, allowed: this.indexPathAllowed,
+        links: () => this.plugin.app.metadataCache?.resolvedLinks ?? {},
+        progress: callbacks.onProgress, deeper: callbacks.deeper,
+      },
+      onContext: value => {
+        context = value;
+        callbacks.onContext?.(value);
+      },
+      generate: async request => {
+        if (!context || !current()) throw new RagScopeError("changed");
+        if (mode === "research") {
+          return this.research.run(settings, context, request, prompt => this.confirm(this.plugin.app, prompt));
+        }
+        request.beforeDispatch?.();
+        await this.streamLanguageModel(settings, request.system, request.user, request.onToken,
+          { maxTokens: MAX_TOKENS_STREAM, signal: request.signal });
+      },
     });
   }
 
@@ -1365,6 +1390,7 @@ export class ObsidianSemanticController {
   }
 
   errorMessage(error: unknown): string {
+    if (error instanceof RagScopeError) return tr("@ask." + error.reason);
     if (error instanceof RagInsufficientContextError) {
       return tr("Не удалось найти достаточно индексированного контекста Vault для этого вопроса.");
     }
@@ -1433,11 +1459,13 @@ export class ObsidianSemanticController {
     }
   }
 
-  private materializeRagContext(question: string): Promise<RagContext> {
+  private materializeRagContext(question: string, options?: RagRetrieval): Promise<RagContext> {
     return this.barrier.withShared(async () => {
       const runtime = await this.runtimeForDiscovery();
-      const initial = await runtime.buildRagContext(question);
-      const context = {...initial,sources:initial.sources.filter(source=>!instructionPath(this.plugin.app.vault,source.path))};
+      const initial = await runtime.buildRagContext(question, options);
+      const sources = Object.freeze(initial.sources.filter(source => this.indexPathAllowed(source.path)));
+      const context = Object.freeze({ ...initial, sources });
+      if (initial.trace && initial.sources.length !== context.sources.length) throw new RagScopeError("changed");
       this.updateReadyStatus(runtime);
       return context;
     });

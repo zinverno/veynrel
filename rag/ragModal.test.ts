@@ -855,3 +855,24 @@ describe("AskVaultModal", () => {
     expect(codeBlock).toMatch(/overflow-x:\s*auto/);
   });
 });
+
+describe("Ask Vault mode selection", () => {
+  it("starts smart, supports deeper retrieval and resets on the next mode", async () => {
+    const { content, delegate } = harness();
+    const select = content.findByTag("select")[0];
+    const question = content.findByTag("textarea")[0];
+    const submit = content.findByClass("mod-cta")[0];
+    expect(select.value).toBe("smart");
+    expect(select.children).toHaveLength(3);
+    question.value = "Проект";
+    content.findByClass("ai-rag-modes")[0].findByTag("button")[0].trigger("click");
+    submit.trigger("click");
+    await flush();
+    expect(delegate.askVault.mock.calls[0][1]).toMatchObject({ mode: "smart", deeper: true });
+    select.value = "fast"; select.trigger("change");
+    submit.trigger("click");
+    await flush();
+    expect(delegate.askVault.mock.calls[1][1]).toMatchObject({ mode: "fast", deeper: false });
+    expect(question.value).toBe("Проект");
+  });
+});

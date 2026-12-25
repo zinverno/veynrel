@@ -10,6 +10,7 @@ import {
 import { t as tr } from "../i18n";
 import { semanticBreadcrumb } from "../semantic/semanticSearchModal";
 import type {
+  RagMode,
   RagAskCallbacks,
   RagAskResult,
   RagContext,
@@ -70,6 +71,9 @@ export class AskVaultModal extends Modal {
   private statusEl: HTMLElement | null = null;
   private answerEl: HTMLElement | null = null;
   private sourcesEl: HTMLElement | null = null;
+  private modeEl?: HTMLSelectElement;
+  private deeperEl?: HTMLButtonElement;
+  private deeper = false;
   private busy = false;
   private openState = false;
   private requestGeneration = 0;
@@ -101,6 +105,27 @@ export class AskVaultModal extends Modal {
         rows: "4",
       },
     });
+    const controls = compose.createDiv({ cls: "ai-rag-modes" });
+    const mode = this.modeEl = controls.createEl("select", {
+      attr: { "aria-label": tr("@ask.mode") },
+    });
+    for (const value of ["smart", "fast", "research"]) {
+      mode.createEl("option", { attr: { value }, text: tr("@ask." + value) });
+    }
+    mode.value = "smart";
+    const deeper = this.deeperEl = controls.createEl("button", {
+      text: tr("@ask.more"), attr: { type: "button" },
+    });
+    this.deeper = false;
+    const hint = compose.createDiv({ cls: "ai-rag-hint", attr: { "aria-live": "polite" } });
+    const refresh = () => {
+      deeper.hidden = mode.value !== "smart";
+      deeper.setAttribute("aria-pressed", String(this.deeper));
+      hint.setText(tr("@ask." + (this.deeper ? "more" : mode.value) + "Hint"));
+    };
+    mode.addEventListener("change", () => { this.deeper = false; refresh(); });
+    deeper.addEventListener("click", () => { this.deeper = !this.deeper; refresh(); });
+    refresh();
     const actions = compose.createDiv({ cls: "ai-rag-actions" });
     this.cancelButton = actions.createEl("button", {
       text: tr("Отменить генерацию"),
@@ -112,7 +137,7 @@ export class AskVaultModal extends Modal {
       cls: "mod-cta",
       attr: { type: "button" },
     });
-    this.statusEl = compose.createDiv({ cls: "ai-rag-status" });
+    this.statusEl = compose.createDiv({ cls: "ai-rag-status", attr: { role: "status" } });
 
     const results = this.contentEl.createDiv({ cls: "ai-rag-results" });
     this.answerEl = results.createDiv({ cls: "ai-rag-answer" });
@@ -146,6 +171,8 @@ export class AskVaultModal extends Modal {
     this.statusEl = null;
     this.answerEl = null;
     this.sourcesEl = null;
+    this.deeperEl = undefined;
+    this.modeEl = undefined;
   }
 
   private async runAsk(): Promise<void> {
@@ -168,7 +195,15 @@ export class AskVaultModal extends Modal {
     this.sourcesEl?.empty();
     this.setStatus(tr("Ищу контекст в Vault..."), "loading");
 
+    const mode = (this.modeEl?.value ?? "smart") as RagMode;
     const callbacks: RagAskCallbacks = {
+      mode,
+      deeper: mode === "smart" && this.deeper,
+      onProgress: (done, total) => {
+        if (!this.isCurrent(request)) return;
+        this.setGenerationActive(true);
+        this.setStatus(tr("@ask.loading", { n: done, total }), "loading");
+      },
       onContext: (context) => {
         if (!this.isCurrent(request)) return;
         this.setGenerationActive(true);
@@ -178,6 +213,7 @@ export class AskVaultModal extends Modal {
           })}\n${tr("Генерирую ответ...")}`,
           "loading",
         );
+        if (mode === "research") this.setStatus(tr("@ask.review"), "loading");
         this.renderSources(context);
       },
       onToken: (token) => {
@@ -197,6 +233,7 @@ export class AskVaultModal extends Modal {
       this.setGenerationActive(false);
       await this.renderFinalAnswer(result.answer, request);
       if (!this.isCurrent(request)) return;
+      if (result.evidence) this.renderSources(result.context, result);
       this.setStatus(
         tr("Ответ готов. Источников: {n}.", {
           n: result.context.sources.length,
@@ -267,11 +304,46 @@ export class AskVaultModal extends Modal {
     component.unload();
   }
 
-  private renderSources(context: RagContext): void {
+  private renderSources(context: RagContext, result?: RagAskResult, page = 0): void {
     if (!this.sourcesEl) return;
     this.sourcesEl.empty();
     this.sourcesEl.createEl("h3", { text: tr("Источники") });
-    for (const source of context.sources) {
+    const trace = context.trace;
+    if (trace) {
+      this.sourcesEl.createDiv({ cls: "ai-rag-hint", text: tr("@ask.coverage", {
+        route: tr("@ask." + trace.route), n: trace.documents, graph: trace.graphHops, entity: trace.entityHops,
+      }) });
+      if (trace.weak || trace.limited) this.sourcesEl.createDiv({
+        cls: "ai-rag-caution", text: tr(trace.weak ? "@ask.weak" : "@ask.limited"),
+      });
+    }
+    const evidence = result?.evidence;
+    const cited = new Set(evidence?.known);
+    if (evidence) {
+      this.sourcesEl.createDiv({ cls: "ai-rag-hint", text: tr("@ask.known", { n: cited.size }) });
+      if (evidence.unknown.length) this.sourcesEl.createDiv({
+        cls: "ai-rag-caution", text: tr("@ask.unknown", { list: evidence.unknown.slice(0, 10).join(", ") }),
+      });
+      for (const key of ["missing", "unsupported"] as const) {
+        const issues = evidence[key];
+        if (!issues.length) continue;
+        const details = this.sourcesEl.createEl("details", { cls: "ai-rag-caution" });
+        details.createEl("summary", { text: tr("@ask." + key, { n: issues.length }) });
+        for (const text of issues.slice(0, 10)) details.createDiv({ text });
+      }
+    }
+    const ordered = cited.size ? [...context.sources.filter(x => cited.has(x.id)),
+      ...context.sources.filter(x => !cited.has(x.id))] : context.sources;
+    const pageSize = trace ? 10 : 30;
+    if (ordered.length > pageSize) {
+      const nav = this.sourcesEl.createDiv({ cls: "ai-rag-modes" });
+      for (const [direction, offset] of [["prev", -1], ["next", 1]] as const) {
+        const button = nav.createEl("button", { text: tr("@ask." + direction), attr: { type: "button" } });
+        button.disabled = page + offset < 0 || (page + offset) * pageSize >= ordered.length;
+        button.addEventListener("click", () => this.renderSources(context, result, page + offset));
+      }
+    }
+    for (const source of ordered.slice(page * pageSize, (page + 1) * pageSize)) {
       const card = this.sourcesEl.createEl("button", {
         cls: "ai-rag-source",
         attr: {
@@ -309,6 +381,8 @@ export class AskVaultModal extends Modal {
   }
 
   private setBusy(value: boolean): void {
+    if (this.modeEl) this.modeEl.disabled = value;
+    if (this.deeperEl) this.deeperEl.disabled = value;
     if (this.questionEl) this.questionEl.disabled = value;
     if (this.askButton) this.askButton.disabled = value;
     this.setGenerationActive(false);

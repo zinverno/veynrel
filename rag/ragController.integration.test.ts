@@ -551,3 +551,24 @@ describe("Ask your Vault controller integration", () => {
     gate.release();
   });
 });
+
+describe("Ask Vault mode isolation", () => {
+  it.each(["smart", "fast"] as const)("preserves the %s request and immutable source set", async (mode) => {
+    const h = createHarness();
+    const res = await h.controller.askVault("project", { mode, onContext: ctx => {
+      expect(Object.isFrozen(ctx.sources)).toBe(true);
+      expect(Object.isFrozen(ctx)).toBe(true);
+    } }, new AbortController().signal);
+    expect(h.first.runtime.buildRagContext).toHaveBeenCalledWith("project", expect.objectContaining({ mode }));
+    expect(res.context.sources).toHaveLength(1);
+    expect(h.streamLanguageModel).toHaveBeenCalledOnce();
+    expect(h.confirm).not.toHaveBeenCalled();
+  });
+
+  it("rejects research instead of routing to an existing standard profile", async () => {
+    const h = createHarness();
+    await expect(h.controller.askVault("private", { mode: "research" }, new AbortController().signal)).rejects.toThrow("settings");
+    expect(h.first.runtime.buildRagContext).not.toHaveBeenCalled();
+    expect(h.streamLanguageModel).not.toHaveBeenCalled();
+  });
+});

@@ -3,7 +3,8 @@ import { prepareRerankCandidates } from "../rerank/prepareCandidates";
 import { preparePair } from "../decisions/preparePair";
 import { DecisionsError } from "../decisions/openRouterDecisions";
 import type { RagContextBuilder } from "../rag/ragContextBuilder";
-import type { RagContext } from "../rag/types";
+import { AdaptiveContext } from "../rag/adaptiveContext";
+import type { RagContext, RagRetrieval } from "../rag/types";
 import { stableHash } from "../chunking/hash";
 import type { ChunkingStrategy, NoteChunk } from "../chunking/types";
 import type {
@@ -155,9 +156,16 @@ export class LazySemanticRuntime implements SemanticRuntime {
     return this.requireComponents().searchService.search(query, options);
   }
 
-  async buildRagContext(question: string): Promise<RagContext> {
+  private readonly adaptive = new AdaptiveContext();
+
+  async buildRagContext(question: string, options?:RagRetrieval): Promise<RagContext> {
     await this.initialize();
     if (!this.ragContextBuilder) throw new SemanticNotReadyError();
+    if(options && options.mode !== "fast"){
+      const {chunker,vectorStore,source,searchService}=this.requireComponents();
+      if(!chunker)throw new SemanticNotReadyError();
+      return this.adaptive.build(question,options,{chunker,vectorStore,source,searchService});
+    }
     return this.ragContextBuilder.build(question);
   }
 
@@ -283,6 +291,7 @@ export class LazySemanticRuntime implements SemanticRuntime {
 
   async clear(): Promise<void> {
     await this.initialize();
+    this.adaptive.clear();
     await this.requireComponents().vectorStore.clear();
   }
 

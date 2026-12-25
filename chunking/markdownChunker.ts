@@ -312,11 +312,11 @@ function cachedHeadingsIfValid(
 }
 
 function isFrontmatterOpeningLine(text: string): boolean {
-  return text === "---" || text === "\uFEFF---";
+  return /^\uFEFF?---[ \t]*$/u.test(text);
 }
 
 function isFrontmatterClosingLine(text: string): boolean {
-  return text === "---";
+  return /^(?:---|\.\.\.)[ \t]*$/u.test(text);
 }
 
 function detectFrontmatter(
