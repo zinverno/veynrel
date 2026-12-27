@@ -16,6 +16,11 @@ export interface RagTrace {
   entityHops: number;
   graphHops: number;
   weak: boolean;
+  expanded?: boolean;
+  supportGap?: boolean;
+  gap?: EvidenceGap;
+  conflict?: readonly { id: string; value: string }[];
+  expansion?: "bridge" | "gap";
   limited: boolean;
 }
 export interface RagEvidence {
@@ -25,3 +30,6 @@ export interface RagEvidence {
   unsupported: string[];
   checked: number;
 }
+
+export type EvidenceGap = "opening" | "closing" | "date" | "time" | "measurement" |
+  "role" | "sequence" | "cause" | "records";

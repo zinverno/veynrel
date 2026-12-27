@@ -18,6 +18,7 @@ import type {
 } from "./types";
 
 export interface RagModalDelegate {
+  onAskInvalidated?(clear: () => void): () => void;
   askVault(
     question: string,
     callbacks: RagAskCallbacks,
@@ -37,6 +38,7 @@ function sourceSnippet(text: string, maxCodePoints = 240): string {
 export async function openRagSource(
   app: App,
   source: RagSource,
+  current: () => boolean = () => true,
 ): Promise<void> {
   const file = app.vault.getFileByPath(source.path);
   if (!(file instanceof TFile)) {
@@ -45,16 +47,25 @@ export async function openRagSource(
   }
   try {
     const leaf = app.workspace.getLeaf(false);
-    await leaf.openFile(file);
-    if (leaf.view instanceof MarkdownView) {
-      const position = { line: source.source.startLine, ch: 0 };
+    const position = { line: source.source.startLine, ch: 0 };
+    // Let Obsidian restore this location, not the last selection of this leaf.
+    await leaf.openFile(file, { eState: { line: position.line } });
+    const view = leaf.view;
+    if (view instanceof MarkdownView) {
+      const doc = view.containerEl?.ownerDocument;
+      const host = doc?.defaultView;
+      if (host && !doc.hidden) {
+        await new Promise<void>(resolve => host.requestAnimationFrame(() => resolve()));
+      }
+      if (!current() || leaf.view !== view || view.file !== file || file.path !== source.path ||
+          app.workspace.getActiveViewOfType(MarkdownView) !== view) return;
       try {
-        leaf.view.editor.setCursor(position);
-        leaf.view.editor.scrollIntoView(
+        view.editor.setCursor(position);
+        view.editor.scrollIntoView(
           { from: position, to: position },
           true,
         );
-        leaf.view.editor.focus();
+        view.editor.focus();
       } catch {
         // Exact-path opening is primary; source-line navigation is best effort.
       }
@@ -75,8 +86,11 @@ export class AskVaultModal extends Modal {
   private deeperEl?: HTMLButtonElement;
   private deeper = false;
   private busy = false;
+  private unwatch?: () => void;
+  private visibleContext?: RagContext;
   private openState = false;
   private requestGeneration = 0;
+  private navigation = 0;
   private abortController: AbortController | null = null;
   private streamedAnswer = "";
   private answerRenderComponent: Component | null = null;
@@ -90,6 +104,12 @@ export class AskVaultModal extends Modal {
 
   onOpen(): void {
     this.openState = true;
+    this.unwatch = this.delegate.onAskInvalidated?.(() => {
+      if (!this.visibleContext && !this.busy) return;
+      this.requestGeneration++;
+      this.abortController?.abort();
+      this.clearStaleResult();
+    });
     this.unloadAnswerRenderComponent();
     this.titleEl.setText(tr("Спросить Vault"));
     this.contentEl.empty();
@@ -158,6 +178,9 @@ export class AskVaultModal extends Modal {
 
   onClose(): void {
     this.openState = false;
+    this.unwatch?.();
+    this.unwatch = undefined;
+    this.visibleContext = undefined;
     this.requestGeneration++;
     this.abortController?.abort();
     this.abortController = null;
@@ -175,6 +198,15 @@ export class AskVaultModal extends Modal {
     this.modeEl = undefined;
   }
 
+  private clearStaleResult(): void {
+    this.visibleContext = undefined;
+    this.streamedAnswer = "";
+    this.unloadAnswerRenderComponent();
+    this.sourcesEl?.empty();
+    this.answerEl?.empty();
+    this.setStatus(tr("@ask.changed"), "error");
+  }
+
   private async runAsk(): Promise<void> {
     if (this.busy || !this.questionEl) return;
     const question = this.questionEl.value.trim();
@@ -184,6 +216,7 @@ export class AskVaultModal extends Modal {
     }
 
     this.busy = true;
+    this.visibleContext = undefined;
     this.streamedAnswer = "";
     const request = ++this.requestGeneration;
     const controller = new AbortController();
@@ -191,6 +224,8 @@ export class AskVaultModal extends Modal {
     this.setBusy(true);
     this.unloadAnswerRenderComponent();
     this.answerEl?.removeClass("ai-rag-answer-markdown");
+    if (this.answerEl) this.answerEl.scrollTop = 0;
+    if (this.sourcesEl) this.sourcesEl.scrollTop = 0;
     this.answerEl?.empty();
     this.sourcesEl?.empty();
     this.setStatus(tr("Ищу контекст в Vault..."), "loading");
@@ -214,6 +249,7 @@ export class AskVaultModal extends Modal {
           "loading",
         );
         if (mode === "research") this.setStatus(tr("@ask.review"), "loading");
+        this.visibleContext = context;
         this.renderSources(context);
       },
       onToken: (token) => {
@@ -231,8 +267,12 @@ export class AskVaultModal extends Modal {
       );
       if (!this.isCurrent(request)) return;
       this.setGenerationActive(false);
+      result.context.assertCurrent?.();
+      this.visibleContext = result.context;
       await this.renderFinalAnswer(result.answer, request);
       if (!this.isCurrent(request)) return;
+      if (this.visibleContext !== result.context) return;
+      result.context.assertCurrent?.();
       if (result.evidence) this.renderSources(result.context, result);
       this.setStatus(
         tr("Ответ готов. Источников: {n}.", {
@@ -242,13 +282,14 @@ export class AskVaultModal extends Modal {
       );
     } catch (error) {
       if (!this.isCurrent(request)) return;
+      if (error instanceof Error && error.name === "RagScopeError") this.clearStaleResult();
       if (error instanceof Error && error.name === "AbortError") {
         this.setStatus(tr("Генерация отменена."), "empty");
       } else {
         this.setStatus(this.delegate.errorMessage(error), "error");
       }
     } finally {
-      if (this.isCurrent(request)) {
+      if (this.abortController === controller) {
         this.busy = false;
         this.abortController = null;
         this.setBusy(false);
@@ -308,24 +349,37 @@ export class AskVaultModal extends Modal {
   private renderSources(context: RagContext, result?: RagAskResult, page = 0): void {
     if (!this.sourcesEl) return;
     this.sourcesEl.empty();
-    this.sourcesEl.createEl("h3", { text: tr("Источники") });
+    // Put evidence warnings in the first visible row before coverage details.
     const trace = context.trace;
+    const evidence = result?.evidence;
+    if (trace) {
+      if (trace.conflict) this.sourcesEl.createDiv({
+        cls: "ai-rag-caution",
+        text: tr("@ask.evidence.conflict", { values: trace.conflict.map(x => "[" + x.id + "] " + x.value).join(" / ") }),
+      });
+      if (trace.supportGap) this.sourcesEl.createDiv({
+        cls: "ai-rag-caution", text: tr(trace.gap ? "@ask.evidence." + trace.gap : "@ask.supportGap"),
+      });
+      else if (trace.weak) this.sourcesEl.createDiv({
+        cls: "ai-rag-caution", text: tr(trace.route === "links" ? "@ask.gap" : "@ask.weak"),
+      });
+    }
+    if (evidence?.unknown.length) this.sourcesEl.createDiv({
+      cls: "ai-rag-caution", text: tr("@ask.unknown", { list: evidence.unknown.slice(0, 10).join(", ") }),
+    });
+    this.sourcesEl.createEl("h3", { text: tr("Источники") });
     if (trace) {
       this.sourcesEl.createDiv({ cls: "ai-rag-hint", text: tr("@ask.coverage", {
         route: tr("@ask." + trace.route), n: trace.documents, graph: trace.graphHops, entity: trace.entityHops,
       }) });
-      if (trace.weak) this.sourcesEl.createDiv({
-        cls: "ai-rag-caution", text: tr(trace.route === "links" ? "@ask.gap" : "@ask.weak"),
+      if (trace.expanded) this.sourcesEl.createDiv({
+        cls: "ai-rag-hint", text: tr(trace.expansion === "bridge" ? "@ask.evidence.bridge" : "@ask.expanded"),
       });
       if (trace.limited) this.sourcesEl.createDiv({ cls: "ai-rag-caution", text: tr("@ask.limited") });
     }
-    const evidence = result?.evidence;
     const cited = new Set(evidence?.known);
     if (evidence) {
       this.sourcesEl.createDiv({ cls: "ai-rag-hint", text: tr("@ask.known", { n: cited.size }) });
-      if (evidence.unknown.length) this.sourcesEl.createDiv({
-        cls: "ai-rag-caution", text: tr("@ask.unknown", { list: evidence.unknown.slice(0, 10).join(", ") }),
-      });
       for (const key of ["missing", "unsupported"] as const) {
         const issues = evidence[key];
         if (!issues.length) continue;
@@ -344,6 +398,8 @@ export class AskVaultModal extends Modal {
         const button = nav.createEl("button", { text: tr("@ask." + direction), attr: { type: "button" } });
         button.disabled = page + offset < 0 || (page + offset) * pageSize >= ordered.length;
         button.addEventListener("click", () => {
+          if (context !== this.visibleContext) return;
+          try { context.assertCurrent?.(); } catch { this.clearStaleResult(); return; }
           this.renderSources(context, result, page + offset);
           this.sourcesEl?.querySelector<HTMLButtonElement>(".ai-rag-source")?.focus();
         });
@@ -377,8 +433,26 @@ export class AskVaultModal extends Modal {
         card.createDiv({ cls: "ai-rag-source-snippet", text: snippet });
       }
       card.addEventListener("click", () => {
-        void openRagSource(this.app, source);
+        void this.visit(context, source);
       });
+    }
+    // The :empty list is display:none and browsers ignore scrollTop then.
+    this.sourcesEl.scrollTop = 0;
+  }
+
+  private async visit(context: RagContext, source: RagSource): Promise<void> {
+    if (context !== this.visibleContext) return;
+    const navigation = ++this.navigation;
+    const current = () => navigation === this.navigation && context === this.visibleContext;
+    try {
+      context.assertCurrent?.();
+      await context.revalidate?.();
+      if (!current()) return;
+      context.assertCurrent?.();
+      await openRagSource(this.app, source, current);
+      if (current()) this.questionEl?.focus();
+    } catch {
+      if (current()) this.clearStaleResult();
     }
   }
 

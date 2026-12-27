@@ -7,6 +7,7 @@ import type { ChunkingStrategy, NoteChunk } from "../chunking/types";
 import type { MarkdownDocumentSource } from "../indexing/types";
 import type { SemanticSearchService } from "../semantic/semanticSearchService";
 import type { VectorChunkMetadata, VectorStore } from "../vectorStore/types";
+import { support, multipleDetails } from "./coverage";
 import { RagInsufficientContextError, RagScopeError } from "./errors";
 import {
   connect,
@@ -72,8 +73,18 @@ function matches(c: NoteChunk, m: VectorChunkMetadata | undefined) {
   );
 }
 
-function pack(route: RagRoute, selection: Selection) {
+function sourceCost(item: RagSource): number {
+  return length(JSON.stringify({ id: item.id, path: item.path, headingPath: item.headingPath,
+    source: item.source, content: item.text })) + 1;
+}
+
+function pack(route: RagRoute, selection: Selection, question: string, manual = false) {
   const budget = limits[route];
+  // A scoped list with a single exact code still scans every note. Retain all
+  // direct records plus at least one lookup window, not arbitrary low scores.
+  const keys = route === "overview" && !manual ? entities(question) : [];
+  const compact = keys.length === 1 && /\d/u.test(keys[0]) &&
+    /\b(?:list|show|give) (?:all|each|every)\b|перечисл/u.test(normalize(question));
   const sources: RagSource[] = [];
   const selected = new Map<string, number>(),
     texts = new Set<string>();
@@ -85,22 +96,17 @@ function pack(route: RagRoute, selection: Selection) {
       const path = p.chunk.path;
       const count = selected.get(path) ?? 0;
       if (count !== round || texts.has(p.text)) continue;
+      if (compact && sources.length >= limits.lookup.documents && !p.keys.includes(keys[0])) {
+        truncated = true;
+        continue;
+      }
       if (count === 0 && selected.size >= budget.documents) {
         truncated = true;
         continue;
       }
       const n = length(p.text);
       const item = sourceOf(p, sources.length, score);
-      const envelope =
-        length(
-          JSON.stringify({
-            id: item.id,
-            path,
-            headingPath: item.headingPath,
-            source: item.source,
-            content: item.text,
-          }),
-        ) + 1;
+      const envelope = sourceCost(item);
       if (used + n > budget.content || wire + envelope > budget.wire) {
         truncated = true;
         continue;
@@ -113,6 +119,18 @@ function pack(route: RagRoute, selection: Selection) {
     }
   }
   if (selection.ordered.some(({ p }) => !texts.has(p.text))) truncated = true;
+  // Reorder only already budgeted sources. The moved range may be the
+  // second piece of the very same note. S1..Sn stay in presentation order.
+  if (route === "lookup" && sources.length > 6 && multipleDetails(question)) {
+    const other = sources.findIndex((s, i) => i >= 6 &&
+      sources.slice(0, 3).some(first => first.path === s.path));
+    if (other >= 6) {
+      const [pair] = sources.splice(other, 1);
+      sources.splice(5, 0, pair);
+      for (let i = 5; i <= other; i++)
+        sources[i] = Object.freeze({ ...sources[i], id: "S" + (i + 1) });
+    }
+  }
   return { sources, usedCodePoints: used, truncated };
 }
 
@@ -154,17 +172,8 @@ function allowed(p: string, options: RagRetrieval) {
   );
 }
 
-function check(
-  options: RagRetrieval,
-  generation: number,
-  d: AdaptiveDependencies,
-) {
-  stopIfCancelled(options.signal);
-  if (!options.current() || generation !== d.vectorStore.getStats().generation)
-    throw new RagScopeError("changed");
-}
-
 interface Snapshot {
+  validity: { revoked: boolean };
   sourceRevision?: number;
   generation: number;
   graph: LocalGraph;
@@ -174,6 +183,7 @@ interface Snapshot {
 
 /** One bounded, disposable, memory-only view per runtime. No indexing at plugin load. */
 export class AdaptiveContext {
+  private epoch = 0;
   private snapshot?: Snapshot;
   private timer?: ReturnType<typeof setTimeout>;
   private invalidate() {
@@ -182,6 +192,8 @@ export class AdaptiveContext {
     this.timer = undefined;
   }
   clear() {
+    // Unlike ordinary TTL eviction, a scope change also invalidates pending reads.
+    this.epoch++;
     this.invalidate();
   }
 
@@ -191,17 +203,33 @@ export class AdaptiveContext {
     d: AdaptiveDependencies,
   ): Promise<RagContext> {
     const generation = d.vectorStore.getStats().generation;
-    const valid = () => check(options, generation, d);
+    const epoch = this.epoch;
+    // Share only a revocation marker, never the graph. Answers for a rejected
+    // snapshot stay invalid after access is restored, even without a vault event.
+    let validity = { revoked: false };
+    const changed = (): never => {
+      validity.revoked = true;
+      if (this.snapshot?.validity === validity) this.invalidate();
+      throw new RagScopeError("changed");
+    };
+    const valid = () => {
+      stopIfCancelled(options.signal);
+      if (validity.revoked || this.epoch !== epoch || !options.current() ||
+          generation !== d.vectorStore.getStats().generation)
+        changed();
+    };
     valid();
     const full = options.mode === "research";
     const route = routeQuestion(question);
+    const mayExpand = !full && route === "lookup" && !options.deeper;
     const deep = full || route !== "lookup" || options.deeper === true;
     const hit = full
       ? []
       : await d.searchService.search(question, {
-          limit: deep ? 100 : 32,
+          // One query embedding even if more evidence is needed.
+          limit: deep || multipleDetails(question) ? 100 : 32,
           matchesPerDocument: 3,
-          isCurrent: () => !options.signal?.aborted && options.current(),
+          isCurrent: () => this.epoch === epoch && !options.signal?.aborted && options.current(),
         });
     valid();
     const excluded = new Set<string>();
@@ -230,9 +258,11 @@ export class AdaptiveContext {
       );
     let graph: LocalGraph;
     let incomplete = false;
-    if (reuse && this.snapshot) graph = this.snapshot.graph;
-    else {
-      if (deep) this.invalidate();
+    if (reuse && this.snapshot) {
+      graph = this.snapshot.graph;
+      validity = this.snapshot.validity;
+    } else {
+      if (deep || this.snapshot?.paths.some(path => !metadata.has(path))) this.invalidate();
       let paths = indexed;
       if (!deep || (indexed.length > 12000 && !full)) {
         const words = terms(question);
@@ -344,7 +374,11 @@ export class AdaptiveContext {
             connect(graph, path, other);
       }
       if (deep && !full && !incomplete && pages.size) {
+        valid();
+        if (indexed.some(p => !allowed(p, options))) changed();
+        this.invalidate();
         this.snapshot = {
+          validity,
           sourceRevision: options.sourceRevision,
           graph,
           generation,
@@ -355,10 +389,87 @@ export class AdaptiveContext {
       }
     }
     const effective = options.deeper && route === "lookup" ? "links" : route;
-    const selection = full
-      ? undefined
-      : selectPassages(question, effective, hit, graph);
-    const packed = selection ? pack(effective, selection) : corpus(graph);
+    let selection = full ? undefined : selectPassages(question, effective, hit, graph);
+    let packed = selection ? pack(effective, selection, question, options.deeper) : corpus(graph);
+    let assessment = full ? {} : support(question, route, packed.sources);
+    let expansion: "bridge" | "gap" | undefined;
+
+    if (mayExpand && selection && !incomplete) {
+      const names = entities(question);
+      // Expand only from an anchored result or a shared, low-degree key.
+      const leads = packed.sources.slice(0, 4).map(s => entities(s.text));
+      const bridges = new Set<string>();
+      if (multipleDetails(question)) {
+        for (const keys of leads) {
+          if (names.length && !keys.some(key => names.includes(key))) continue;
+          for (const key of keys) {
+            const size = graph.names.get(key)?.size ?? 0;
+            if (size < 2 || size > 8 || names.includes(key) || !/\d/u.test(key)) continue;
+            if (names.length || leads.filter(row => row.includes(key)).length > 1)
+              bridges.add(key);
+          }
+        }
+      }
+      const bridge = bridges.size > 0;
+      if (assessment.gap || selection.weak || bridge) {
+        valid();
+        const links = options.links?.();
+        if (links) {
+          for (const path of graph.pages.keys())
+            for (const other of Object.keys(links[path] ?? {})) connect(graph, path, other);
+        }
+        // Exactly one bounded, local rerank over the already approved material.
+        // Never replace a direct source with a speculative neighbor.
+        const wider = selectPassages(question, "links", hit, graph);
+        const directIds = new Set(packed.sources.map(s => s.chunkId));
+        const linked = new Set(leads.filter(keys => keys.some(k => bridges.has(k))).flat());
+        const extra = wider.ordered.filter(x => x.via !== "rank" && !directIds.has(x.p.chunk.id) &&
+          (!bridge || x.p.keys.some(k => linked.has(k) && !names.includes(k) && /\d/u.test(k))));
+        if (extra.length) {
+          const candidate = pack("links", wider, question);
+          const supported = new Set(extra.map(x => x.p.chunk.id));
+          const tail = candidate.sources.filter(s => supported.has(s.chunkId)).slice(0, 8);
+          const sources = [...packed.sources];
+          // IDs and wire length must be computed after the final ordering.
+          let used = packed.usedCodePoints;
+          let wire = sources.reduce((n, s) => n + sourceCost(s), 0);
+          const seen = new Set(sources.map(s => s.text));
+          const counts = new Map<string, number>();
+          for (const s of sources) counts.set(s.path, (counts.get(s.path) ?? 0) + 1);
+          for (const s of tail) {
+            const item = Object.freeze({ ...s, id: "S" + (sources.length + 1) });
+            const n = length(s.text);
+            const wireCost = sourceCost(item);
+            if (seen.has(s.text) || (counts.get(s.path) ?? 0) >= limits.links.chunks ||
+                (!counts.has(s.path) && counts.size >= limits.links.documents) ||
+                used + n > limits.links.content || wire + wireCost > limits.links.wire) continue;
+            seen.add(s.text);
+            counts.set(s.path, (counts.get(s.path) ?? 0) + 1);
+            sources.push(item);
+            used += n;
+            wire += wireCost;
+          }
+          if (bridge && packed.sources.length >= 6 && sources.length > packed.sources.length) {
+            const [neighbor] = sources.splice(packed.sources.length, 1);
+            sources.splice(5, 0, neighbor);
+            for (let i = 5; i <= packed.sources.length; i++)
+              sources[i] = Object.freeze({ ...sources[i], id: "S" + (i + 1) });
+          }
+          const next = support(question, route, sources);
+          if (sources.length > packed.sources.length && (bridge || (assessment.gap && !next.gap))) {
+            const kept = extra.filter(x => sources.some(s => s.chunkId === x.p.chunk.id));
+            packed = { sources, usedCodePoints: used, truncated: true };
+            assessment = next;
+            selection = {
+              ...selection,
+              entityHops: kept.filter(x => x.via === "entity").length,
+              graphHops: kept.filter(x => x.via === "link").length,
+            };
+            expansion = bridge ? "bridge" : "gap";
+          }
+        }
+      }
+    }
     if (!packed.sources.length) throw new RagInsufficientContextError();
     const pages = [...new Set(packed.sources.map((z) => z.path))].map(
       (p) => graph.pages.get(p)!,
@@ -368,18 +479,16 @@ export class AdaptiveContext {
     const assertCurrent = () => {
       valid();
       if (full && [...excluded].some((path) => allowed(path, options)))
-        throw new RagScopeError("changed");
+        changed();
       if (!pages.every((page) => page.current() && allowed(page.path, options)))
-        throw new RagScopeError("changed");
+        changed();
     };
     const revalidate = async () => {
       assertCurrent();
       for (const page of pages) {
         stopIfCancelled(options.signal);
-        if (page.verifyCurrent && !(await page.verifyCurrent())) {
-          this.invalidate();
-          throw new RagScopeError("changed");
-        }
+        if (page.verifyCurrent && !(await page.verifyCurrent())) changed();
+        if (validity.revoked || this.epoch !== epoch) changed();
       }
       assertCurrent();
     };
@@ -395,7 +504,10 @@ export class AdaptiveContext {
         graphHops: selection?.graphHops ?? 0,
         entityHops: selection?.entityHops ?? 0,
         limited: incomplete || packed.truncated,
-        weak: !!selection?.weak || incomplete,
+        weak: (!!selection?.weak && effective === route) || incomplete || !!assessment.gap,
+        ...assessment,
+        ...(expansion ? { expanded: true, expansion } : {}),
+        ...(assessment.gap ? { supportGap: true } : {}),
       }),
     });
   }

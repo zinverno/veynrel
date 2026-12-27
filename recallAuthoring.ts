@@ -99,7 +99,7 @@ export class RecallAuthoringAdapter implements RecallAuthoringPort {
       instructionSource: this.confirmation?.prompt ? sourceLabel(this.confirmation.prompt.binding) : undefined,
       local: provider === "ollama", providerLabel: PROVIDER_PROFILES[provider]?.label ?? "",
       inputLimit: MAX_FLASHCARD_INPUT_LENGTH, options: { ...this.options }, prompt: this.prompts?.get(),
-      tags: this.recall.getSnapshot().facets?.tags,
+      tags: this.state === "confirming" ? this.recall.getSnapshot().facets?.tags : undefined,
       selectionLength: this.captured ? this.captured.selection.length : this.currentEditor()?.editor?.getSelection().length ?? 0,
       result: result ? { ...result } : undefined };
   }

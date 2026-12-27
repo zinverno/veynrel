@@ -6,6 +6,7 @@ import { ResearchDispatcher, researchProfile } from "../rag/research";
 import { localRefinement } from "./localRefinement";
 import { localCardEncoder } from "./localCardEncoder";
 import { protectedMarkdownContent } from "../utils/protectedMarkdown";
+import { observeInstructionScope } from "../utils/knowledgeScope";
 import { embeddingApiKey } from "../embeddings/factory";
 import { buildEmbeddingEndpoint, parseEmbeddingBaseUrl } from "../embeddings/shared";
 import { registryFor, instructionPath } from "../instructions/registry";
@@ -280,6 +281,13 @@ export class ObsidianSemanticController {
   private readonly decisionsProvider: (settings: DecisionsSettings) => DecisionsProvider;
   private rerankRevision = 0;
   private sourceRevision = 0;
+  private readonly askInvalidations = new Set<() => void>();
+  private readonly stopObservingScope: () => void;
+
+  onAskInvalidated(clear: () => void): () => void {
+    this.askInvalidations.add(clear);
+    return () => this.askInvalidations.delete(clear);
+  }
   private readonly rerankRequests = new Set<AbortController>();
   private readonly manualRerankRequests = new Set<AbortController>();
   private rerankSessionId = 0;
@@ -421,6 +429,8 @@ export class ObsidianSemanticController {
     });
     // The state machine remains dormant until Vault listeners are registered.
     this.autoSync.reconfigure({ paused: true, preservePending: false });
+    this.stopObservingScope = observeInstructionScope(this.plugin.app.vault,
+      () => this.invalidateRerankSources());
     this.status = this.defaultStatus(
       this.plugin.settings.semantic.enabled
         ? "not-initialized"
@@ -522,9 +532,11 @@ export class ObsidianSemanticController {
     if (this.disposePromise) return this.disposePromise;
     if (this.autoSyncPolicy !== "disposed") {
       this.autoSyncPolicy = "disposed";
+      this.stopObservingScope();
       this.autoSync.dispose();
       this.status = this.defaultStatus("not-initialized");
       this.statusListeners.clear();
+      this.invalidateAskSources();
       this.runtimeSlot = null;
     }
     this.disposePromise = Promise.all([
@@ -608,6 +620,7 @@ export class ObsidianSemanticController {
     this.notifyDecisionsSettingsChanged();
     this.notifyRerankSettingsChanged();
     this.settingsEpoch++;
+    this.invalidateAskSources();
     this.runtimeSlot = null;
     if (this.autoSyncPolicy !== "disposed") {
       const syncSuspended =
@@ -727,6 +740,8 @@ export class ObsidianSemanticController {
         progress: callbacks.onProgress, deeper: callbacks.deeper,
       },
       onContext: value => {
+        if (!current() || value.sources.some(s => !this.indexPathAllowed(s.path) ||
+          containsCredential(s.path) || containsCredential(s.text))) throw new RagScopeError("changed");
         context = value;
         callbacks.onContext?.(value);
       },
@@ -895,9 +910,16 @@ export class ObsidianSemanticController {
     }
   }
 
+  private invalidateAskSources(): void {
+    this.sourceRevision++;
+    // Never initialize a cold runtime or clear the persistent vector store here.
+    this.runtimeSlot?.runtime.invalidateRagCache?.();
+    for (const clear of this.askInvalidations) clear();
+  }
+
   private invalidateRerankSources(): void {
     // Conservative v1: any vault event invalidates pending refinement, without reading text.
-    this.sourceRevision++;
+    this.invalidateAskSources();
     for (const request of this.rerankRequests) request.abort();
   }
 
@@ -1315,6 +1337,7 @@ export class ObsidianSemanticController {
               );
               return;
             }
+            this.invalidateAskSources();
             await runtime.clear();
             companionSnapshot = await this.captureFromRuntime(runtime);
             this.updateReadyStatus(runtime);
@@ -1364,6 +1387,7 @@ export class ObsidianSemanticController {
         this.barrier.withExclusive(async () => {
           if (!current()) return;
           const basePath = this.basePath();
+          this.invalidateAskSources();
           this.runtimeSlot = null;
           try {
             await this.resetStorage(this.plugin.app.vault.adapter, basePath);
@@ -1482,7 +1506,10 @@ export class ObsidianSemanticController {
       const initial = await runtime.buildRagContext(question, options);
       const sources = Object.freeze(initial.sources.filter(source => this.indexPathAllowed(source.path) &&
         !source.path.split("/").some(part => part.startsWith("."))));
-      const context = Object.freeze({ ...initial, sources });
+      const context = Object.freeze({ ...initial, sources, assertCurrent: options?.mode === "fast" ? () => {
+        initial.assertCurrent?.();
+        if (!options.current() || sources.some(s => !options.allowed(s.path))) throw new RagScopeError("changed");
+      } : initial.assertCurrent });
       if (initial.trace && initial.sources.length !== context.sources.length) throw new RagScopeError("changed");
       this.updateReadyStatus(runtime);
       return context;
@@ -1734,17 +1761,19 @@ export class ObsidianSemanticController {
     intent: SemanticRuntimeIntent,
   ): Promise<SemanticRuntime | null> {
     const signature = settingsSignature(snapshot);
-    if (
-      this.runtimeSlot?.signature === signature &&
-      this.runtimeSlot.epoch === epoch
-    ) {
-      return this.runtimeSlot.runtime;
-    }
+    const matchingRuntime = () => this.runtimeSlot?.signature === signature &&
+      this.runtimeSlot.epoch === epoch ? this.runtimeSlot.runtime : undefined;
+    const ready = matchingRuntime();
+    if (ready) return ready;
 
     const basePath = this.basePath();
     let existingDescriptor: SemanticIndexDescriptor | undefined;
     if (intent !== "rebuild") {
       const probe = await this.probeRuntimeDescriptor(basePath);
+      // Another cold reader can finish the same probe while this one waits.
+      // Reuse its slot so status refresh cannot revoke a concurrent first ask.
+      const concurrent = matchingRuntime();
+      if (concurrent) return concurrent;
       if (probe.state === "present") {
         existingDescriptor = probe.descriptor;
         const expectedEmbeddingSpaceId = buildEmbeddingSpaceId({
@@ -1782,6 +1811,7 @@ export class ObsidianSemanticController {
       epoch === this.settingsEpoch &&
       signature === settingsSignature(this.plugin.settings.semantic)
     ) {
+      if (this.runtimeSlot && this.runtimeSlot.runtime !== runtime) this.invalidateAskSources();
       this.runtimeSlot = {
         signature,
         runtime,

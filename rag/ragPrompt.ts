@@ -30,6 +30,15 @@ export function buildRagPrompt(
     system: context.trace
       ? [
           RAG_SYSTEM_PROMPT,
+          ...(context.trace.weak && context.trace.route !== "research" ? [
+            "Evidence may be incomplete. Give only directly supported details. Identify missing fields, do not infer them from similar records, and explicitly say when the question cannot be answered.",
+          ] : []),
+          ...(context.trace.conflict ? [
+            "Report both versions with their respective source IDs. Do not select or average conflicting values.",
+          ] : []),
+          ...(context.trace.gap ? [
+            "Missing evidence for: " + context.trace.gap + ". Check subject, event, role and period. Never substitute closing for opening.",
+          ] : []),
           "Use exact source IDs beside each factual claim. Separate direct evidence, calculation and inference.",
           "For a chain, document each hop separately. If a link is missing, identify the gap rather than guessing it.",
           "Resolve dates as of the requested time. For a summary, state coverage and flag missing items before giving a total.",

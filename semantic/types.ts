@@ -93,6 +93,8 @@ export interface SemanticRuntime {
     options?: SemanticSearchOptions,
   ) => Promise<SemanticDocumentResult[]>;
   buildRagContext: (question: string,options?: import("../rag/types").RagRetrieval) => Promise<RagContext>;
+  /** Synchronous, memory-only eviction for runtimes that cache Ask Vault passages. */
+  invalidateRagCache?(): void;
   verifiedSource?: (path: string) => Promise<import("../indexing/types").IndexDocumentInput | undefined>;
   prepareRerankCandidates?: (results: readonly SemanticDocumentResult[], isCurrent: () => boolean) => Promise<PreparedRerankCandidate[]>;
   prepareOverlapPair?: (pair: SemanticDuplicatePair, isCurrent: () => boolean, allowed: (path: string) => boolean) => Promise<PreparedPair>;

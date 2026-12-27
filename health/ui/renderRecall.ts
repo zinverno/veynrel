@@ -7,6 +7,7 @@ import { scopeCaption, type RecallViewModel } from "./recallViewModel";
 const VOCABULARY_TEMPLATE = "---\nveynrel-recall: vocabulary\nrecall-language: en\nrecall-translation-language: ru\nrecall-direction: forward\ntags:\n  - flashcards/languages/en/travel\n---\n\n## Vocabulary\nluggage::багаж\nboarding pass::посадочный талон";
 
 export interface RecallActions {
+  focusHeading?: boolean;
   scope?: (scope: RecallScope) => void;
   vocabulary?: (scope: RecallScope) => void;
   pause?: (id: string, value: string) => void;
@@ -20,7 +21,10 @@ export interface RecallActions {
 /** Literal text prevents note embeds, remote images or HTML from turning card display into IO. */
 export function renderRecall(parent: HTMLElement, model: RecallViewModel, actions: RecallActions): () => void {
   const section = parent.createEl("section", { cls: "veynrel-health-home veynrel-recall", attr: { "aria-label": model.title, "aria-busy": String(model.busy) } });
-  section.createEl("h1", { text: model.title, attr: { tabindex: "-1", "data-health-heading": "true" } });
+  const heading = section.createEl("h1", { text: model.title, attr: { tabindex: "-1", "data-health-heading": "true" } });
+  // Focus the mounted title before the browser has to lay out all form controls.
+  // The form still completes synchronously in this render.
+  if (actions.focusHeading) heading.focus();
   if (model.mode === "loading") { section.createEl("p", { text: t("@recall.loading") }); return () => {}; }
   if (model.mode === "confirm") {
     section.createEl("h2", { text: t("@recall.confirm-title") });

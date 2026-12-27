@@ -129,6 +129,7 @@ export class RagService {
         signal: options.signal,
         onToken: (token) => {
           if (options.signal?.aborted || ticket?.current() === false) return;
+          context.assertCurrent?.();
           answer += token;
           options.onToken?.(token);
         },

@@ -1,4 +1,4 @@
-import {setOrganizationScope,setInstructionScope} from "../utils/knowledgeScope";
+import {notifyInstructionScope,setOrganizationScope,setInstructionScope} from "../utils/knowledgeScope";
 import { DEFAULT_DECISIONS_SETTINGS } from "../decisions/types";
 import { DEFAULT_RERANK_SETTINGS } from "../rerank/types";
 import { ROUTERAI_BASE_URL as routerBaseUrl } from "../constants";
@@ -311,6 +311,84 @@ beforeEach(() => {
 });
 
 describe("Ask your Vault controller integration", () => {
+  for (const mode of ["smart", "fast"] as const) {
+    it("REVOKE · first " + mode + " ask shares a cold runtime with status refresh", async () => {
+      const h = createHarness();
+      const onInvalidated = vi.fn();
+      const stop = h.controller.onAskInvalidated(onInvalidated);
+      try {
+        await Promise.all([
+          h.controller.refreshSemanticStatus(),
+          h.controller.askVault("Where is A-102?", { mode }, new AbortController().signal),
+        ]);
+        expect(onInvalidated).not.toHaveBeenCalled();
+        expect(h.runtimeFactory).toHaveBeenCalledOnce();
+        expect(h.streamLanguageModel).toHaveBeenCalledOnce();
+      } finally {
+        stop();
+        await h.controller.dispose();
+      }
+    });
+  }
+
+  it("REVOKE · invalidates the revision guard even in a runtime without a graph", async () => {
+    const h = createHarness();
+    h.controller.registerAutomaticSync();
+    await h.controller.askVault("question", {}, new AbortController().signal);
+    const request = vi.mocked(h.first.runtime.buildRagContext).mock.calls[0][1];
+    expect(request?.current()).toBe(true);
+    const file = new obsidianMocks.TFile();
+    file.path = "Alpha.md";
+    h.vaultListeners.get("modify")?.[0]?.(file);
+    expect(request?.current()).toBe(false);
+    await h.controller.dispose();
+  });
+
+  it("REVOKE · policy replacement and notification work without another ask or a file event", async () => {
+    const h = createHarness();
+    const evict = vi.fn();
+    const invalidated = vi.fn();
+    Object.assign(h.first.runtime, { invalidateRagCache: evict });
+    await h.controller.askVault("question", {}, new AbortController().signal);
+    const stop = h.controller.onAskInvalidated(invalidated);
+    const vault = h.plugin.app.vault;
+    const release = setInstructionScope(vault, path => path === "Alpha.md");
+    expect(evict).toHaveBeenCalledOnce();
+    expect(invalidated).toHaveBeenCalledOnce();
+    notifyInstructionScope(vault);
+    expect(evict).toHaveBeenCalledTimes(2);
+    release();
+    const off = setOrganizationScope(vault, () => true);
+    expect(evict).toHaveBeenCalledTimes(4);
+    stop();
+    await h.controller.dispose();
+    expect(evict).toHaveBeenCalledTimes(5);
+    off();
+    expect(invalidated).toHaveBeenCalledTimes(4);
+    expect(h.first.runtime.clear).not.toHaveBeenCalled();
+  });
+  it("REVOKE · drops a warm graph synchronously on vault events without clearing the index", async () => {
+    const h = createHarness();
+    const evict = vi.fn();
+    Object.assign(h.first.runtime, { invalidateRagCache: evict });
+    h.controller.registerAutomaticSync();
+    const file = new obsidianMocks.TFile();
+    file.path = "Changed.md";
+    h.vaultListeners.get("modify")?.[0]?.(file);
+    expect(h.runtimeFactory).not.toHaveBeenCalled();
+    await h.controller.askVault("question", {}, new AbortController().signal);
+    for (const event of ["modify", "create", "delete", "rename"]) {
+      evict.mockClear();
+      h.vaultListeners.get(event)?.[0]?.(file, "Before.md");
+      expect(evict).toHaveBeenCalledOnce();
+    }
+    evict.mockClear();
+    h.controller.notifySettingsChanged();
+    expect(evict).toHaveBeenCalledOnce();
+    expect(h.first.runtime.clear).not.toHaveBeenCalled();
+    await h.controller.dispose();
+  });
+
   it("registers a stable command and opens the modal without eager runtime work", () => {
     const harness = createHarness();
     harness.controller.registerCommands();

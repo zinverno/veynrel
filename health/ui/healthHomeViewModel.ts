@@ -34,11 +34,15 @@ export interface HealthHomeViewModel {
 const dimensions: HealthDimension[] = ["structure", "connections", "recall", "knowledge"];
 const icons = { structure: "network", connections: "link", recall: "history", knowledge: "book-open" };
 
-export function healthHomeViewModel(state: HealthControllerState, canOpenNote = false): HealthHomeViewModel {
+export function healthRecoveryScope(state: HealthControllerState): HealthRecoveryScope | undefined {
+  const load = state.snapshot?.initialization;
+  return load && (!load.findingsWritable ? "all" : !load.historyWritable ? "history" : undefined);
+}
+
+function healthCards(state: HealthControllerState): HealthCardModel[] {
   const { snapshot, outcome } = state;
-  const initial = !snapshot?.lastLocalScan;
   const limited = outcome?.scan.status === "partial" || outcome?.scan.status === "failed" || state.error === "scan";
-  const cards = snapshot ? dimensions.map((id): HealthCardModel => {
+  return snapshot ? dimensions.map((id): HealthCardModel => {
     const card = snapshot.dimensions[id];
     const recall = snapshot.recall;
     if (id === "recall" && recall) {
@@ -69,6 +73,15 @@ export function healthHomeViewModel(state: HealthControllerState, canOpenNote = 
         ? t(`@health.${card.analysisDepth}${complete ? "" : "-incomplete"}`) : "",
       icon: icons[id], action: enabled || card.openFindings > 0 ? "findings" : "none" };
   }) : [];
+}
+
+// Most routes need only status and recovery. Materialize the dashboard at most
+// once per render, never retaining counts across notifications or scope changes.
+export function healthHomeViewModel(state: HealthControllerState, canOpenNote = false): HealthHomeViewModel {
+  const { snapshot, outcome } = state;
+  const initial = !snapshot?.lastLocalScan;
+  let cards: HealthCardModel[] | undefined;
+  let dashboard: HealthDashboardModel | undefined;
   let status: string | undefined;
   if (state.recovering) status = t("@health.recovering");
   else if (state.deepScanRunning) status = t("@knowledge.checking");
@@ -79,14 +92,16 @@ export function healthHomeViewModel(state: HealthControllerState, canOpenNote = 
   else if (outcome?.freshness === "stale") status = t("@health.stale");
   else if (outcome) status = t(`@health.outcome.${outcome.scan.status}`);
   const load = snapshot?.initialization;
-  const scope = load && (!load.findingsWritable ? "all" : !load.historyWritable ? "history" : undefined);
+  const scope = healthRecoveryScope(state);
   const inaccessible = load?.storage.findings === "unavailable" || load?.storage.scanRuns === "unavailable";
   return { initial, scanLabel: t(state.busy && !state.semanticScanRunning && !state.deepScanRunning && !state.recovering && !state.mutatingFindingId ? "@health.checking" : state.error === "scan" || outcome?.scan.status === "failed"
     ? "@health.try-again" : initial ? "@health.scan" : "@health.scan-again"),
     scanDisabled: state.busy || !snapshot || !load?.findingsWritable,
     recoveryDisabled: state.busy,
     status, statusError: Boolean(state.error) || outcome?.scan.status === "failed",
-    cards, count: t("@health.open-findings", { n: snapshot?.openFindings ?? 0 }), dashboard: healthDashboardModel(state),
+    get cards() { return cards ??= healthCards(state); },
+    count: t("@health.open-findings", { n: snapshot?.openFindings ?? 0 }),
+    get dashboard() { return dashboard ??= healthDashboardModel(state); },
     recommendation: snapshot?.recommendation ? { ...(state.recommendationFinding ? findingPresentation(state.recommendationFinding)
       : { title: snapshot.recommendation.title, explanation: snapshot.recommendation.explanation }), canOpenNote,
       ...(snapshot.recommendation.findingId ? { findingId: snapshot.recommendation.findingId } : {}) } : undefined,

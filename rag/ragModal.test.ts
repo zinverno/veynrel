@@ -18,6 +18,7 @@ const mocks = vi.hoisted(() => {
     value = "";
     disabled = false;
     focused = false;
+    scrollTop = 0;
     attributes = new Map<string, string>();
 
     createDiv(options: { cls?: string; text?: string; attr?: Record<string, string> } = {}) {
@@ -149,6 +150,7 @@ const mocks = vi.hoisted(() => {
   }
 
   class MarkdownView {
+    file: TFile | null = null;
     editor = {
       setCursor: vi.fn(),
       scrollIntoView: vi.fn(),
@@ -265,6 +267,7 @@ function harness() {
   const file = new mocks.TFile();
   file.path = "Folder/Alpha.md";
   const view = new mocks.MarkdownView();
+  view.file = file;
   const leaf = {
     view,
     openFile: vi.fn(async () => undefined),
@@ -277,9 +280,15 @@ function harness() {
     },
     workspace: {
       getLeaf: vi.fn(() => leaf),
+      getActiveViewOfType: vi.fn(() => view),
     },
   };
+  let invalidate: () => void = () => {};
   const delegate = {
+    onAskInvalidated: (clear: () => void) => {
+      invalidate = clear;
+      return () => { invalidate = () => {}; };
+    },
     askVault: vi.fn(async (
       _question: string,
       callbacks: RagAskCallbacks,
@@ -297,7 +306,7 @@ function harness() {
   const content = modal.contentEl as unknown as InstanceType<
     typeof mocks.FakeElement
   >;
-  return { app, content, delegate, leaf, modal, view };
+  return { app, content, delegate, leaf, modal, view, invalidate: () => invalidate() };
 }
 
 function cssRule(styles: string, selector: string): string {
@@ -781,7 +790,70 @@ describe("AskVaultModal", () => {
 
     expect(app.vault.getFileByPath).toHaveBeenCalledWith("Folder/Alpha.md");
     expect(leaf.openFile).toHaveBeenCalledOnce();
+    expect(leaf.openFile).toHaveBeenCalledWith(view.file, { eState: { line: 7 } });
     expect(view.editor.setCursor).toHaveBeenCalledWith({ line: 7, ch: 0 });
+  });
+
+  it("VIEW · does not set the cursor on a different file while the leaf is opening", async () => {
+    const { app, leaf, view } = harness();
+    leaf.openFile.mockImplementation(async () => {
+      view.file = new mocks.TFile();
+      view.file.path = "Folder/Other.md";
+    });
+    await openRagSource(app as never, context().sources[0]);
+    expect(view.editor.setCursor).not.toHaveBeenCalled();
+    expect(view.editor.focus).not.toHaveBeenCalled();
+  });
+
+  it("VIEW · an invalidated stream cannot republish its source or late tokens", async () => {
+    const { content, delegate, invalidate, modal } = harness();
+    const reply = result("outdated");
+    let aborted = false;
+    delegate.askVault.mockImplementationOnce(async (_q, callbacks, signal) => {
+      callbacks.onContext?.(reply.context);
+      callbacks.onToken?.("original");
+      invalidate();
+      aborted = signal.aborted;
+      callbacks.onToken?.("late");
+      return reply;
+    });
+    const field = content.findByTag("textarea")[0];
+    field.value = "question";
+    content.findByClass("mod-cta")[0].trigger("click");
+    await flush();
+    expect(aborted).toBe(true);
+    expect(field.disabled).toBe(false);
+    expect(content.findByClass("ai-rag-source")).toHaveLength(0);
+    expect(content.findByClass("ai-rag-answer")[0].text).toBe("");
+    expect(content.findByClass("mock-rendered-markdown")).toHaveLength(0);
+    modal.close();
+  });
+
+  it("VIEW · a new answer resets both scroll positions and puts the warning first", async () => {
+    const { content, delegate, modal } = harness();
+    const field = content.findByTag("textarea")[0];
+    field.value = "original";
+    content.findByClass("mod-cta")[0].trigger("click");
+    await flush();
+    const sources = content.findByClass("ai-rag-sources")[0];
+    const answer = content.findByClass("ai-rag-answer")[0];
+    sources.scrollTop = 366;
+    answer.scrollTop = 57;
+    delegate.askVault.mockImplementationOnce(async (_q, callbacks) => {
+      const current: RagContext = { ...context(), trace: { route: "lookup", documents: 1,
+        graphHops: 0, entityHops: 0, weak: true, supportGap: true, gap: "opening", limited: false } };
+      callbacks.onContext?.(current);
+      return { ...result(), context: current,
+        evidence: { known: ["S1"], unknown: [], missing: [], unsupported: [], checked: 1 } };
+    });
+    field.value = "next";
+    content.findByClass("mod-cta")[0].trigger("click");
+    await flush();
+    expect(sources.scrollTop).toBe(0);
+    expect(answer.scrollTop).toBe(0);
+    expect(sources.children[0].cls).toBe("ai-rag-caution");
+    expect(content.findByClass("ai-rag-caution")).toHaveLength(1);
+    modal.close();
   });
 
   it("handles a source deleted after answering without throwing", async () => {
@@ -875,4 +947,27 @@ describe("Ask Vault mode selection", () => {
     expect(delegate.askVault.mock.calls[1][1]).toMatchObject({ mode: "fast", deeper: false });
     expect(question.value).toBe("Проект");
   });
+});
+
+it("F5 · discards a stale answer and blocks navigation after a same-size modification", async () => {
+  const { content, delegate, modal, leaf } = harness();
+  const changed = vi.fn(async () => { throw new Error("changed"); });
+  const reply = result();
+  const original = { ...reply.context, revalidate: changed };
+  delegate.askVault.mockImplementation(async (_q, callbacks) => {
+    callbacks.onContext?.(original);
+    return { ...reply, context: original };
+  });
+  const field = content.findByTag("textarea")[0];
+  field.value = "original question";
+  content.findByClass("mod-cta")[0].trigger("click");
+  await flush();
+  content.findByClass("ai-rag-source")[0].trigger("click");
+  await flush();
+  expect(changed).toHaveBeenCalledOnce();
+  expect(leaf.openFile).not.toHaveBeenCalled();
+  expect(field.value).toBe("original question");
+  expect(content.findByClass("ai-rag-source")).toHaveLength(0);
+  expect(content.findByClass("mock-rendered-markdown")).toHaveLength(0);
+  modal.close();
 });

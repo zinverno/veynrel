@@ -13,6 +13,7 @@
     "engineering": "python3 -B scripts/engineering/run.py",
     "version": "node version-bump.mjs",
     "audit:proposals": "node scripts/proposal-mutation-audit.mjs",
+    "audit:ask-vault": "python3 -IB scripts/engineering/ask_mutations.py",
     "companion:smoke-sibling": "node scripts/companion-smoke-sibling.mjs"
   },
   "keywords": [],

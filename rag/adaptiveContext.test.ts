@@ -63,6 +63,86 @@ function fixture(extra: Record<string, string> = {}) {
 }
 
 describe("Adaptive Ask Vault", () => {
+  it("REVOKE · drops the snapshot as soon as the old context detects denied access", async () => {
+    const h = fixture();
+    try {
+      const answer = await h.run();
+      const permit = h.options.allowed;
+      const reads = h.readPaths.mock.calls.length;
+      h.options.allowed = p => permit(p) && p !== "Финиш.md";
+      expect(() => answer.assertCurrent?.()).toThrow("changed");
+      h.options.allowed = permit;
+      await h.run();
+      expect(h.readPaths.mock.calls.length).toBeGreaterThan(reads);
+    } finally { h.adaptive.clear(); }
+  });
+
+  it("REVOKE · a clear while reading cannot repopulate the graph or publish a stale context", async () => {
+    const h = fixture();
+    try {
+      h.readPaths.mockImplementationOnce(async paths => {
+        h.adaptive.clear();
+        return { documents: h.files.filter(f => paths.includes(f.path)), missingPaths: [] };
+      });
+      await expect(h.run()).rejects.toThrow("changed");
+      const current = await h.run();
+      expect(h.readPaths).toHaveBeenCalledTimes(2);
+      h.adaptive.clear();
+      expect(() => current.assertCurrent?.()).toThrow("changed");
+    } finally { h.adaptive.clear(); }
+  });
+
+  it("REVOKE · a stale validator cannot evict the replacement snapshot", async () => {
+    const h = fixture();
+    try {
+      const old = await h.run();
+      h.adaptive.clear();
+      const fresh = await h.run();
+      const reads = h.readPaths.mock.calls.length;
+      await expect(old.revalidate?.()).rejects.toThrow("changed");
+      await h.run();
+      expect(h.readPaths).toHaveBeenCalledTimes(reads);
+      fresh.assertCurrent?.();
+    } finally { h.adaptive.clear(); }
+  });
+
+  it("REVOKE · restoring permission never revives answers tied to the rejected snapshot", async () => {
+    const h = fixture();
+    try {
+      const old = await h.run();
+      const other = await h.run();
+      const permit = h.options.allowed;
+      h.options.allowed = p => permit(p) && p !== "Финиш.md";
+      expect(() => old.assertCurrent?.()).toThrow("changed");
+      h.options.allowed = permit;
+      const fresh = await h.run();
+      await expect(old.revalidate?.()).rejects.toThrow("changed");
+      expect(() => other.assertCurrent?.()).toThrow("changed");
+      fresh.assertCurrent?.();
+    } finally { h.adaptive.clear(); }
+  });
+
+  it("BRIDGE · an exact two-step handoff outranks a matching page header and nearby codes", async () => {
+    const h = fixture({
+      "A.md": "# Project IX-204\n\nProject IX-204 dispatch records and revision notes.\n\n## Handoff\n\nIX-204 uses KA-605.\n\n[[B]]",
+      "B.md": "KA-605 was sent to UN-891.",
+      "C.md": "UN-891 is handled by Willow.",
+      "D.md": "IX-204 uses KA-6050.",
+      "E.md": "IX-204 determines the revision of the dispatch records.",
+      "F.md": "Revised dispatch records for IX-204.",
+      "G.md": "IX-204 dispatch records and version labels.",
+    });
+    h.options.links = () => ({ "A.md": { "B.md": 1 } });
+    try {
+      const c = await h.run("Trace the project IX-204 dispatch records and revision notes.");
+      const first = c.sources.slice(0, 3);
+      expect(first.map(s => s.path)).toEqual(["A.md", "B.md", "C.md"]);
+      expect(first[0].text).toContain("KA-605.");
+      expect(first.map(s => s.id)).toEqual(["S1", "S2", "S3"]);
+      expect(h.search).toHaveBeenCalledOnce();
+    } finally { h.adaptive.clear(); }
+  });
+
   it.each([
     ["Где талон ЯНТАРЬ-91?", "lookup"],
     ["Сопоставь итоговые данные по всем группам", "overview"],
@@ -278,6 +358,86 @@ describe("Independent review controls", () => {
       const c = await h.run("Куда ведёт цепочка ЯНТАРЬ-91?");
       expect(c.trace?.graphHops).toBe(2);
       expect(c.trace?.weak).toBe(true);
+    } finally { h.adaptive.clear(); }
+  });
+});
+
+describe("R26 Final · evidence and scope", () => {
+  it.each([
+    ["When did the PV-24 office open?", "PV-24 closed on 4 May 2032.", "PV-42 opened on 2 May 2032.", "PV-24 opened on 7 May 2032."],
+    ["Во сколько начался осмотр на причале Ивовый в мае 2034 года?", "На причале Ивовый в мае 2034 года осмотр закончился в 08:15.", "На причале Ивовый в июле 2034 года осмотр начался в 06:00.", "На причале Ивовый в мае 2034 года осмотр начался в 07:25."],
+    ["Who designed the Amber Gate trolley?", "The Amber Gate trolley was delivered by Sara.", "Ana designed the River Gate trolley.", "John Marsh designed the Amber Gate trolley."],
+    ["What is the outer diameter of the KS-89 ring?", "The inner diameter of KS-89 is 8 cm.", "The outer diameter of KS-98 is 9 cm.", "KS-89 outer diameter is 10 cm."],
+    ["Когда подписали акт «Пион»?", "Акт «Пион» не подписали 4 мая 2034 года.", "Акт «Лён» подписали 8 мая 2034 года.", "Акт «Пион» подписали 11 мая 2034 года."],
+  ])("F1 · binds the claim to its subject and relation · %s", async (q, wrong, other, correct) => {
+    for (const positive of [false, true]) {
+      const h = fixture({ "Main.md": wrong, "Side.md": other, ...(positive ? { "Result.md": correct } : {}) });
+      h.search.mockImplementation(async () => h.files.map(f => ({ path: f.path, score: 0.6, matches: [] })));
+      try {
+        const c = await h.run(q);
+        expect(Boolean(c.trace?.supportGap)).toBe(!positive);
+        expect(h.search).toHaveBeenCalledOnce();
+      } finally { h.adaptive.clear(); }
+    }
+  });
+
+  it("F1 · keeps two conflicting opening dates with their own source IDs", async () => {
+    const h = fixture({ "North.md": "KV-71 opened on 3 March 2032.", "South.md": "KV-71 opened on 4 March 2032." });
+    try {
+      const c = await h.run("When did KV-71 open?");
+      const pairs = c.trace?.conflict ?? [];
+      expect(pairs).toHaveLength(2);
+      expect(new Set(pairs.map(x => x.id)).size).toBe(2);
+      for (const { id, value } of pairs)
+        expect(c.sources.find(s => s.id === id)?.text).toContain(value);
+      expect(c.trace?.supportGap).toBeFalsy();
+    } finally { h.adaptive.clear(); }
+  });
+
+  it("F4 · counts records, not copies or paths", async () => {
+    const one = "Transfer HD-30 on 2034-01-01: 5 kg.";
+    const two = "Transfer HD-30 on 2034-02-02: 8 kg.";
+    const three = "Transfer HD-30 on 2034-03-03: 7 kg.";
+    for (const full of [false, true]) {
+      const h = fixture({ "First.md": full ? one + "\n" + two : one, "Second.md": full ? three : one + "\nCopy." });
+      try {
+        const c = await h.run("List all 3 transfers for HD-30.");
+        expect(Boolean(c.trace?.supportGap)).toBe(!full);
+      } finally { h.adaptive.clear(); }
+    }
+  });
+
+  const comparisons: [string, string[], boolean][] = [
+    ["List all 2 transfers for CT-78.", ["Transfer CT-78 on 2033-02-01: 7 kg.", "Transfer CT-78 on 2033-02-01: 7 kg.\n\nSee registry."], true],
+    ["List all 3 workshops at show RD-48.", ["Morning workshops at RD-48: Tin Bell and Copper Pot.", "Afternoon workshop at RD-48: Old Mill."], false],
+    ["List all 3 workshops at show RN-12.", ["RN-12 workshops: Moss Garden, River Tide and Silver Ring."], false],
+    ["Compare the number of cases in QA-70 and AX-13.", ["QA-70 has 8 cases.", "AX-13 has 7 cases."], false],
+    ["Compare the number of cases in QA-70 and AX-13.", ["QA-70 has 8 cases.", "AX-31 has 7 cases."], true],
+  ];
+  it.each(comparisons)("F4 · distinct rows and comparison subjects · %s", async (q, records, missing) => {
+    const notes: Record<string, string> = {};
+    for (const [i, text] of records.entries()) notes["Sheet" + i + ".md"] = text;
+    const h = fixture(notes);
+    h.search.mockImplementation(async () => h.files.map(f => ({ path: f.path, score: 0.6, matches: [] })));
+    try {
+      const c = await h.run(q);
+      expect(Boolean(c.trace?.supportGap)).toBe(missing);
+      expect(c.trace?.weak).toBe(missing);
+      expect(c.trace?.conflict).toBeUndefined();
+    } finally { h.adaptive.clear(); }
+  });
+
+  it("F5 · a revoked path cannot survive a warm graph or an old result", async () => {
+    const h = fixture();
+    try {
+      const c = await h.run();
+      const revoked = "Финиш.md";
+      expect(c.sources.map(s => s.path)).toContain(revoked);
+      const permit = h.options.allowed;
+      h.options.allowed = p => permit(p) && p !== revoked;
+      expect(() => c.assertCurrent?.()).toThrow("changed");
+      const next = await h.run();
+      expect(next.sources.map(s => s.path)).not.toContain(revoked);
     } finally { h.adaptive.clear(); }
   });
 });

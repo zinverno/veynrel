@@ -5,6 +5,12 @@ import type { RagRoute } from "./types";
 /** Local routing only. No labels, filenames, extra embeddings or model calls. */
 export function routeQuestion(question: string): RagRoute {
   const x = normalize(question);
+  // Combining records requires a wider set than a comparison of two numbers.
+  if (
+    /\b(?:compile|aggregate|consolidate|combine|merge|gather)\b.{0,80}\b(?:all|both|every|lists?|reports?|records?|sources?|entries|files?)\b/u.test(x) ||
+    /\b(?:give|show|include|name|enumerate|collect|list)\s+(?:me\s+)?(?:each|all|every)\b/u.test(x) ||
+    /(?:объедини|сведи|свести|сгруппиру|составь список).{0,80}(?:запис|отчет|документ|обоих|обеих|папок|все|кажд)/u.test(x)
+  ) return "overview";
   if (
     /свод|сумм|итог|совокуп|обобщ|собер|перечисл|всех|по кажд|сколько всего|хронолог|summari[sz]|across|altogether|in total|timeline|list all|total for/u.test(
       x,
@@ -12,7 +18,7 @@ export function routeQuestion(question: string): RagRoute {
   )
     return "overview";
   if (
-    /цепоч|связ|связан|завис|ссыла|переход|посредник|через кого|котор|кому подчин|повлиял|следств|взаим|link(?:ed|s)?|connect|relation|depend|chain|via |that (?:handles|owns|manages)|who .* (?:which|that|whose)/u.test(
+    /цепоч|связ|связан|завис|ссыла|прослед|маршрут.{0,32}через|путь.{0,32}через|\b(?:follow|trace|traced|tracing|track(?!\s+number))\b|переход|посредник|через кого|котор|кому подчин|повлиял|следств|взаим|link(?:ed|s)?|connect|relation|depend|chain|via |that (?:handles|owns|manages)|who .* (?:which|that|whose)/u.test(
       x,
     )
   )
@@ -24,7 +30,7 @@ export function routeQuestion(question: string): RagRoute {
   )
     return "compare";
   if (
-    /сравн|разниц|противореч|совпад|изменил|почему|объясн|подробн|исслед|сопостав|contrast|compa[rn]|contradict|conflict|disagree|differ|explain|why |analy[sz]/u.test(
+    /сравн|разниц|противореч|совпад|изменил|почему|объясн|подробн|исслед|сопостав|contrast|\bcompar(?:e|ing|ison)|contradict|conflict|disagree|differ|explain|why |analy[sz]/u.test(
       x,
     )
   )
@@ -72,6 +78,15 @@ export function entities(value: string): string[] {
     if (/\p{L}/u.test(name)) keys.add(name);
   }
   return [...keys];
+}
+
+// Exact identifiers stay exact. Inflection only helps rank quoted prose.
+export function mentions(text: string, name: string) {
+  if (text.includes(name)) return true;
+  if (!/^[а-я ]{5,}$/u.test(name)) return false;
+  const roots = name.split(" ").filter(w => w.length > 3)
+    .map(w => w.replace(/(?:ая|ой|ей|ые|ых|ого|ому|ом|ам|а|у|е|ы|и|ь|я|ю)$/u, ""));
+  return roots.length > 0 && roots.every(w => w.length >= 3 && text.includes(w));
 }
 
 export interface Passage {
@@ -176,6 +191,39 @@ function diversify(ranked: Choice[], anchors: Set<string>): Choice[] {
   return first.concat(repeats);
 }
 
+/** A page edge can also belong to a different section. Prefer a chain whose
+ * actual passages carry both handoffs. Work only on already ranked passages,
+ * with distinct documents, bounded keys and a query anchor at the start. */
+function passageChain(ordered: Choice[], names: Set<string>, graph: LocalGraph) {
+  if (!names.size) return;
+  const byKey = new Map<string, Choice[]>();
+  const joins = new Map<Choice, string[]>();
+  for (const item of ordered) {
+    const keys = item.p.keys.filter(k => !names.has(k) && /\d/u.test(k) &&
+      (graph.names.get(k)?.size ?? 0) <= 32);
+    joins.set(item, keys);
+    for (const key of keys) {
+      const rows = byKey.get(key);
+      if (rows) rows.push(item);
+      else byKey.set(key, [item]);
+    }
+  }
+  for (const a of ordered) {
+    if (!a.p.keys.some(k => names.has(k))) continue;
+    for (const first of joins.get(a) ?? []) {
+      for (const b of byKey.get(first) ?? []) {
+        if (b.p.chunk.path === a.p.chunk.path) continue;
+        for (const second of joins.get(b) ?? []) {
+          if (a.p.keys.includes(second)) continue;
+          const end = byKey.get(second)?.find(c => c.p.chunk.path !== a.p.chunk.path &&
+            c.p.chunk.path !== b.p.chunk.path);
+          if (end) return [a, b, end];
+        }
+      }
+    }
+  }
+}
+
 /** Blend semantic rank and lexical matches, then traverse two local hops.
  * Always keep some direct hits. A high-degree hub cannot consume the whole context. */
 export function selectPassages(
@@ -186,6 +234,7 @@ export function selectPassages(
 ): Selection {
   const words = terms(question);
   const names = new Set(entities(question));
+  const phrases = [...names].filter(name => !/\d/u.test(name));
   const semantic = new Map<string, number>();
   hits.forEach((doc, i) =>
     doc.matches.forEach((m, j) => {
@@ -205,6 +254,10 @@ export function selectPassages(
     const title = normalize(page.path);
     for (const p of page.passages) {
       const matches = p.keys.filter((k) => names.has(k));
+      // Unquoted multi-word titles in a table are also direct matches.
+      for (const phrase of phrases) {
+        if (!matches.includes(phrase) && mentions(p.normalized, phrase)) matches.push(phrase);
+      }
       for (const key of matches) anchored.add(key);
       const exact = matches.length;
       const lexical =
@@ -269,11 +322,47 @@ export function selectPassages(
     }
   }
   const ordered = diversify([...kept.values()].sort(cmp), names).slice(0, 128);
+  const chainByText = route === "links" && passageChain(ordered, names, graph);
+  if (chainByText) {
+    secondHop = true;
+    entityHops = Math.max(2, entityHops);
+    ordered.splice(0, ordered.length, ...chainByText, ...ordered.filter(x => !chainByText.includes(x)));
+  } else if (route === "links") {
+    // Keep the page-edge fallback for backlinks without a written identifier.
+    chain: for (const a of direct.slice(0, 6)) {
+      const neighbors = graph.edges.get(a.p.chunk.path);
+      if (names.size && ![...names].some(n => a.p.keys.includes(n) || (!/\d/u.test(n) && mentions(a.p.normalized, n)))) continue;
+      const joins = a.p.keys.filter(k => !names.has(k) && /\d/u.test(k) && (graph.names.get(k)?.size ?? 0) <= 32);
+      if ((!neighbors && !joins.length) || (joins.length && secondHop)) continue;
+      for (const b of ordered) {
+        if (b.p.chunk.path === a.p.chunk.path) continue;
+        const shared = joins.filter(k => b.p.keys.includes(k));
+        if (!shared.length && (joins.length || !neighbors?.has(b.p.chunk.path))) continue;
+        const end = ordered.find(c => c.p.chunk.path !== b.p.chunk.path && c.p.chunk.path !== a.p.chunk.path &&
+          b.p.keys.some(k => !names.has(k) && !a.p.keys.includes(k) && /\d/u.test(k) && c.p.keys.includes(k) && (graph.names.get(k)?.size ?? 0) <= 32));
+        if (!end) continue;
+        const path = [a, b, end];
+        if (path.every(c => ordered.includes(c))) {
+          secondHop = true;
+          if (!shared.length) graphHops = Math.max(1, graphHops);
+          entityHops = Math.max(shared.length ? 2 : 1, entityHops);
+          ordered.splice(0, ordered.length, ...path, ...ordered.filter(x => !path.includes(x)));
+          break chain;
+        }
+      }
+    }
+  }
   const weak =
     !ordered.length ||
     anchored.size < names.size ||
     (route === "links" && !secondHop) ||
-    (route === "overview" &&
+    (route === "overview" && !/(?:\ball|все(?:х|м)?)\s+\d{1,3}\s+\p{L}/u.test(normalize(question)) &&
       new Set(ordered.map((x) => x.p.chunk.path)).size < 2);
+  // Reserve two direct candidates so a dense neighborhood cannot bury
+  // both original versions. Keep the existing one-per-document packing pass.
+  if (route === "compare" && (graphHops || entityHops)) {
+    const reserve = direct.slice(0, 2).filter(x => ordered.includes(x));
+    return { ordered: [...reserve, ...ordered.filter(x => !reserve.includes(x))], entityHops, graphHops, weak };
+  }
   return { ordered, entityHops, graphHops, weak };
 }

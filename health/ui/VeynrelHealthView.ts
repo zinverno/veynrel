@@ -27,7 +27,7 @@ import { t, currentLanguage, localLabel } from "../../i18n";
 import type { HealthPluginController } from "../obsidian/healthPluginController";
 import { VEYNREL_HEALTH_VIEW_TYPE } from "../obsidian/openHealthView";
 import { openHealthNote, openHealthNotePair, resolveHealthNote } from "../obsidian/openHealthNote";
-import { healthHomeViewModel } from "./healthHomeViewModel";
+import { healthHomeViewModel, healthRecoveryScope } from "./healthHomeViewModel";
 import { healthButton, healthDetails, renderHealthCard, renderHealthHome, renderHealthProfile } from "./renderHealthHome";
 import { HealthRecoveryModal } from "./healthRecoveryModal";
 import { healthOnboardingViewModel } from "./healthOnboardingViewModel";
@@ -157,6 +157,10 @@ export class VeynrelHealthView extends ItemView {
   private noteLimit = 80;
   private shellState = { menuOpen: false };
   private sceneObserver?: IntersectionObserver;
+  // Until the first paint or interaction the new view has no scroll history.
+  // Reading its viewport solely to discard it forces layout of the outgoing page.
+  private initialViewport = false;
+  private readonly viewportUsed = () => { this.initialViewport = false; };
   private stopVisibility?: () => void;
   private findingMutationErrorRoute?: FindingsRoute;
   private expandedPaths = false;
@@ -200,7 +204,11 @@ export class VeynrelHealthView extends ItemView {
     },this.startInstructions || this.route.page==="home");
     const ownerWindow = this.contentEl.ownerDocument.defaultView;
     if (ownerWindow?.IntersectionObserver) {
+      this.initialViewport = true;
+      this.contentEl.addEventListener("scroll", this.viewportUsed, { once: true });
+      this.contentEl.addEventListener("focusin", this.viewportUsed, { once: true });
       this.sceneObserver = new ownerWindow.IntersectionObserver(entries => {
+        this.viewportUsed();
         this.contentEl.setAttribute("data-scene-visible", String(entries.some(entry => entry.isIntersecting)));
       });
       this.sceneObserver.observe(this.contentEl);
@@ -275,6 +283,9 @@ export class VeynrelHealthView extends ItemView {
     this.searchQuery.value = ""; this.toolSelection = {};
     this.areaIndex?.dispose(); this.areaIndex = undefined;
     this.sceneObserver?.disconnect(); this.sceneObserver = undefined;
+    this.contentEl.removeEventListener("scroll", this.viewportUsed);
+    this.contentEl.removeEventListener("focusin", this.viewportUsed);
+    this.initialViewport = false;
     this.stopVisibility?.(); this.stopVisibility = undefined;
     this.scopeAcknowledged = false; this.pendingTool = undefined; this.shellState.menuOpen = false; this.noteQuery = ""; this.noteLimit = 80;
     this.clearKnowledgeElapsedTimer();
@@ -342,8 +353,9 @@ export class VeynrelHealthView extends ItemView {
     this.dueWakeup = undefined;
     const enteringPage = this.body.getAttribute("data-page") !== this.route.page;
     const searchSelection = (focusKey === "scope-search" || focusKey === "finding-search" || focusKey === "overview-query" || focusKey === "tool-search") ? [(active as HTMLInputElement).selectionStart, (active as HTMLInputElement).selectionEnd] : undefined;
-    const scrollTop = this.contentEl.scrollTop;
-    const scrollLeft = this.contentEl.scrollLeft;
+    const preserveViewport = normal && !enteringPage && !this.focusDestination;
+    const scrollTop = preserveViewport ? this.contentEl.scrollTop : 0;
+    const scrollLeft = preserveViewport ? this.contentEl.scrollLeft : 0;
     const disclosures = new Map<string, boolean>();
     if (!enteringPage && normal) for (const detail of Array.from(this.body.querySelectorAll<HTMLDetailsElement>("details[data-health-disclosure]"))) {
       disclosures.set(detail.getAttribute("data-health-disclosure")!, detail.open);
@@ -389,6 +401,7 @@ export class VeynrelHealthView extends ItemView {
       }, "scope-continue");
     };
     const routeNeedsScope = ["health", "findings", "recall", "topology", "semantic-map", "semantic-neighborhood", "connection-opportunities"].includes(this.route.page);
+    let focusedRecallHeading = false;
     const gated = normal && scoped && routeNeedsScope && !this.scopeAcknowledged;
     if (normal && this.pendingTool) {
       const action = this.pendingTool, route = this.route;
@@ -613,7 +626,9 @@ export class VeynrelHealthView extends ItemView {
       this.renderConnect(surface);
     } else if (recall && this.recall) {
       const port = this.recall;
+      focusedRecallHeading = enteringPage && !scoped && recall.mode === "overview" && this.focusDestination === "heading";
       this.cleanupRecall = renderRecall(surface, recall, {
+        focusHeading: focusedRecallHeading,
         activity: (id,active) => port.answerActivity?.(id,active),
         draft: this.pausedAnswer,
         pause: (id, value) => {
@@ -829,8 +844,9 @@ export class VeynrelHealthView extends ItemView {
     const heading = (): HTMLElement | null => this.body?.querySelector<HTMLElement>("[data-findings-heading]")
       ?? this.body?.querySelector<HTMLElement>("[data-health-heading]") ?? null;
     // Explicit navigation/step destinations retain their intentional focus behavior.
-    const preserveViewport = normal && !enteringPage && !this.focusDestination;
-    if (this.focusDestination) {
+    if (focusedRecallHeading) {
+      this.focusDestination = undefined;
+    } else if (this.focusDestination) {
       const target = this.focusDestination === "connect-confirmation" ? this.body.querySelector<HTMLElement>("[data-connect-confirmation]")
         : this.focusDestination === "recall-question" ? this.body.querySelector<HTMLElement>("[data-recall-question]")
         : this.focusDestination === "recall-authoring" ? this.body.querySelector<HTMLElement>("[data-recall-authoring-confirmation]")
@@ -949,18 +965,20 @@ export class VeynrelHealthView extends ItemView {
   }
   private navigate(route: VeynrelHealthRoute, acknowledgeScope = false, pause = false): void {
     if(!["home","health","findings","tools","material-inbox","classify","instructions","vault-rules"].includes(route.page)){this.startInstructions=false;this.areaIndex?.activate();}
-    if (!this.body || Boolean(healthHomeViewModel(this.controller.getState()).recovery)) return;
+    if (!this.body || healthRecoveryScope(this.controller.getState())) return;
+    const freshHome = this.initialViewport && this.route.page === "home" && !this.routeContexts.size;
+    this.initialViewport = false;
     if (["home", "findings"].includes(this.route.page) && !this.body.querySelector('[data-health-action="scope-continue"]')) {
       const active = this.contentEl.ownerDocument.activeElement;
-      this.routeContexts.set(JSON.stringify(this.route), { scroll: this.contentEl.scrollTop,
+      this.routeContexts.set(JSON.stringify(this.route), { scroll: freshHome ? 0 : this.contentEl.scrollTop,
         focus: active && this.contentEl.contains(active) ? active.getAttribute("data-health-action") : null,
         disclosures: new Map(Array.from(this.body.querySelectorAll<HTMLDetailsElement>("details[data-health-disclosure]")).map(d => [d.getAttribute("data-health-disclosure")!, d.open])),
         paths: this.expandedPaths, snooze: this.expandedSnooze });
     }
     if (this.route.page === "findings") this.lastFindingsRoute = { ...this.route };
     this.restoreSearch = false;
-    this.restoreRouteContext = JSON.stringify(route);
-    const context = this.routeContexts.get(this.restoreRouteContext);
+    const restoreKey = JSON.stringify(route);
+    const context = this.routeContexts.get(restoreKey);
     if (this.route.page === "semantic-scenario") this.scenario?.suspend();
     if (this.route.page === "discover" && route.page !== "discover") this.workbench?.suspend();
     if (this.route.page === "recall") this.leaveRecall(pause);
@@ -982,11 +1000,14 @@ export class VeynrelHealthView extends ItemView {
     if (this.route.page==="instructions" && route.page!=="instructions"){this.instructions?.dispose();this.instructions=undefined;}
     if (this.route.page === "portrait" && route.page !== "portrait") { this.portrait?.dispose(); this.portrait = undefined; }
     this.toolSelection = route.page === "tools" && this.route.page === "portrait" ? { selected: "tools-portrait" } : {};
+    // Leaving Recall can synchronously render the outgoing route. Only the
+    // destination may consume its saved keyboard and viewport position.
+    this.restoreRouteContext = restoreKey;
     this.route = route; this.expandedPaths = context?.paths ?? false; this.expandedSnooze = context?.snooze ?? false;
     this.changingProfile = false; this.navigationMessage = undefined;
     this.findingMutationErrorRoute = undefined;
     this.focusDestination = route.page === "findings" && route.selectedFindingId ? "detail" : "heading";
-    this.contentEl.scrollTop = 0;
+    if (!freshHome) this.contentEl.scrollTop = 0;
     if (route.page === "process") this.processingClusters = "loading";
     this.render();
     if (route.page === "process") void this.refreshProcessing(route);
@@ -1007,7 +1028,7 @@ export class VeynrelHealthView extends ItemView {
   }
 
   private async launchTool(action: VeynrelToolAction, route: VeynrelHealthRoute, acknowledged = false): Promise<void> {
-    if (!this.body || this.route !== route || !["tools", "health", "findings", "topology", "process", "history"].includes(route.page) || Boolean(healthHomeViewModel(this.controller.getState()).recovery)) return;
+    if (!this.body || this.route !== route || !["tools", "health", "findings", "topology", "process", "history"].includes(route.page) || healthRecoveryScope(this.controller.getState())) return;
     if (this.areaIndex?.selection.kind === "folder" && !acknowledged && !this.scopeAcknowledged) {
       this.pendingTool = action; this.render(); return;
     }
@@ -1024,7 +1045,7 @@ export class VeynrelHealthView extends ItemView {
   }
 
   private settingsAction(action: ProductSettingsAction): void {
-    if (!this.body || Boolean(healthHomeViewModel(this.controller.getState()).recovery)) return;
+    if (!this.body || healthRecoveryScope(this.controller.getState())) return;
     if (action === "connect") this.navigate({ page: "connect" });
     else if (action === "semantic") this.semanticAction("change");
     else if (this.deep && !this.deep.getSnapshot().busy && !this.controller.getState().busy) this.openDeepSetup();

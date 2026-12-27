@@ -5,8 +5,12 @@ export function setInstructionScope(
   test: (path: string) => boolean,
 ): () => void {
   scopes.set(vault, test);
+  notifyInstructionScope(vault);
   return () => {
-    if (scopes.get(vault) === test) scopes.delete(vault);
+    if (scopes.get(vault) === test) {
+      scopes.delete(vault);
+      notifyInstructionScope(vault);
+    }
   };
 }
 export function instructionPath(vault: object, path: string): boolean {
@@ -23,9 +27,12 @@ export function setOrganizationScope(
   test: (path: string) => boolean,
 ) {
   organizationScopes.set(vault, test);
+  notifyInstructionScope(vault);
   return () => {
-    if (organizationScopes.get(vault) === test)
+    if (organizationScopes.get(vault) === test) {
       organizationScopes.delete(vault);
+      notifyInstructionScope(vault);
+    }
   };
 }
 const listeners = new WeakMap<object, Set<() => void>>();

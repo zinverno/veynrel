@@ -158,6 +158,10 @@ export class LazySemanticRuntime implements SemanticRuntime {
 
   private readonly adaptive = new AdaptiveContext();
 
+  invalidateRagCache(): void {
+    this.adaptive.clear();
+  }
+
   async buildRagContext(question: string, options?:RagRetrieval): Promise<RagContext> {
     await this.initialize();
     if (!this.ragContextBuilder) throw new SemanticNotReadyError();
@@ -290,8 +294,8 @@ export class LazySemanticRuntime implements SemanticRuntime {
   }
 
   async clear(): Promise<void> {
+    this.invalidateRagCache();
     await this.initialize();
-    this.adaptive.clear();
     await this.requireComponents().vectorStore.clear();
   }
 

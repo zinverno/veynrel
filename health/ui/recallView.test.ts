@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => {
     open = false; style: Record<string, string> = {};
     children: Element[] = []; text = ""; cls = ""; tag = "div"; disabled = false; parent?: Element;
     attrs: Record<string, string> = {}; listeners = new Map<string, Set<(event: unknown) => void>>();
-    ownerDocument: { activeElement: Element | null } = { activeElement: null };
+    ownerDocument: { activeElement: Element | null; onFocus?: (target: Element) => void } = { activeElement: null };
     private append(tag: string, opts: { text?: string; cls?: string; attr?: Record<string, string> } = {}): Element {
       const child = new Element(); Object.assign(child, { tag, text: opts.text ?? "", cls: opts.cls ?? "", attrs: opts.attr ?? {}, parent: this, ownerDocument: this.ownerDocument });
       this.children.push(child); return child;
@@ -35,7 +35,10 @@ const mocks = vi.hoisted(() => {
       return ["input", "textarea", "select"].includes(this.tag) || (this.attrs.contenteditable !== undefined && this.attrs.contenteditable !== "false") || this.attrs.role === "textbox"
         ? this : this.parent?.closest(_selector);
     }
-    focus(): void { if (!this.disabled) this.ownerDocument.activeElement = this; }
+    focus(): void {
+      this.ownerDocument.onFocus?.(this);
+      if (!this.disabled) this.ownerDocument.activeElement = this;
+    }
     addEventListener(type: string, listener: (event: unknown) => void): void {
       const listeners = this.listeners.get(type) ?? new Set(); listeners.add(listener); this.listeners.set(type, listeners);
     }
@@ -570,6 +573,42 @@ describe("Home study shortcuts", () => {
     return f;
   }
 
+  it("R21-07 opens with current scope, one focus and no redundant dashboard or authoring projection", async () => {
+    const f = fixture(undefined, true, true);
+    f.vault.read.mockResolvedValue("## Flashcards\n#flashcards/sun Ray?::Sunlight\n#flashcards/rock Rock?::Sandstone");
+    await f.view.onOpen();
+    await f.product.initialize();
+    await f.product.refreshCards();
+    f.product.setScope({tag:"flashcards/sun"});
+    const read=vi.spyOn(f.product, "getSnapshot");
+    const focus=vi.spyOn(mocks.Element.prototype, "focus");
+    const plurals=vi.spyOn(Intl.PluralRules.prototype, "select");
+    f.action("overview-recall").click();
+    expect(currentPage(f.content)).toBe("recall");
+    expect(f.content.ownerDocument.activeElement?.getAttribute("data-health-heading")).toBe("true");
+    expect(focus).toHaveBeenCalledTimes(1);
+    expect(f.action("recall-start").disabled).toBe(false);
+    expect(f.content.texts()).toContain("flashcards/sun");
+    expect(read.mock.calls.length).toBeLessThanOrEqual(3);
+    expect(plurals).not.toHaveBeenCalled();
+    read.mockRestore(); focus.mockRestore(); plurals.mockRestore();
+    f.action("recall-authoring-create").click();
+    expect(f.authoring!.getSnapshot().tags).toContain("flashcards/rock");
+    await f.view.onClose();
+  });
+
+  it("keeps the home scroll and keyboard origin when leaving Recall emits synchronously", async () => {
+    const f = await home();
+    const owner = Object.assign(f.content, {scrollTop:137});
+    f.action("overview-recall").focus();
+    f.action("overview-recall").click();
+    expect(owner.scrollTop).toBe(0);
+    f.action("nav-home").click();
+    expect(owner.scrollTop).toBe(137);
+    expect(owner.ownerDocument.activeElement).toBe(f.action("overview-recall"));
+    await f.view.onClose();
+  });
+
   it("uses the current scope and existing study plan when entering the library", async () => {
     const f = await home();
     f.product.setScope({tag:"flashcards/maps"});
@@ -670,4 +709,25 @@ describe("Home study shortcuts", () => {
     expect(now.summary).toEqual(before.summary);
     await f.view.onClose();
   });
+});
+
+it("R21-07 focuses the connected title once before form layout and enables start within the click", async () => {
+  const f = fixture(undefined, true, true);
+  await f.view.onOpen();
+  await f.product.initialize();
+  await f.product.refreshCards();
+  const origin = f.action("overview-recall");
+  origin.focus();
+  const trace: boolean[] = [];
+  const doc = f.content.ownerDocument;
+  doc.onFocus = target => {
+    trace.push(target.attrs["data-health-heading"] === "true" && f.content.contains(target) && !f.content.action("recall-start"));
+  };
+  try { origin.click(); } finally { delete doc.onFocus; }
+  expect(f.action("recall-start").disabled).toBe(false);
+  expect(f.content.ownerDocument.activeElement?.getAttribute("data-health-heading")).toBe("true");
+  expect(trace).toEqual([true]);
+  f.action("recall-start").click();
+  await vi.waitFor(() => expect(f.content.querySelector("[data-recall-question]")).toBeDefined());
+  await f.view.onClose();
 });
