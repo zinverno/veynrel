@@ -65,7 +65,7 @@ const mocks = vi.hoisted(() => {
 vi.mock("obsidian", () => ({ ...mocks, getLanguage: () => "en", normalizePath: (path: string) => path, parseYaml: () => ({}), parseLinktext: (path: string) => ({ path, subpath: "" }) }));
 import { toolsFixture } from "./testSupport";
 import { setLanguage } from "../../i18n";
-import { productFixture, cardsPath } from "../../recall/product/testSupport";
+import { productFixture, cardsPath, recallRoot } from "../../recall/product/testSupport";
 import { legacyCandidate, gate } from "../../recall/testSupport";
 import { HealthPluginController } from "../obsidian/healthPluginController";
 import { preferencesFixture, flush, root } from "../obsidian/testSupport";
@@ -607,6 +607,117 @@ describe("Home study shortcuts", () => {
     expect(owner.scrollTop).toBe(137);
     expect(owner.ownerDocument.activeElement).toBe(f.action("overview-recall"));
     await f.view.onClose();
+  });
+
+  describe.each(["library", "overview"])("R26-G05-UNDO-01 · %s", (route) => {
+    async function start() {
+      const f = await home();
+      if (route === "library") {
+        f.action("overview-recall").click();
+        f.action("recall-start").click();
+      } else {
+        f.action("overview-study").click();
+      }
+      await vi.waitFor(() => expect(f.content.action("recall-reveal")).toBeDefined());
+      expect(f.product.getSnapshot().session?.planned).toBe(route === "library" ? undefined : 2);
+      async function grade(rating: RecallRating) {
+        f.action("recall-reveal").click();
+        f.action(`recall-${rating}`).click();
+        await vi.waitFor(() => expect(f.product.getSnapshot().reviewSaving).toBe(false));
+      }
+      return { ...f, grade };
+    }
+
+    describe.each([0, 1])("after %i previous grades", (reviewed) => {
+      it.each(["again", "hard", "good", "easy"] as const)("restores the question after %s", async (rating) => {
+        const f = await start();
+        try {
+          if (reviewed) await f.grade("good");
+          const before = f.product.getSnapshot(), cards = f.service().listCards();
+          const card = before.session!.card!;
+          await f.grade(rating);
+          const rated = f.product.getSnapshot();
+          expect(rated.session).toMatchObject({ reviewed: reviewed + 1, complete: reviewed === 1 });
+          expect(rated.session?.card?.id).not.toBe(card.id);
+          expect(f.product.history().memory.events.at(-1)).toMatchObject({ card: card.id, rating, mode: "review" });
+          expect(f.service().listCards()).not.toEqual(cards);
+
+          f.action("recall-undo").click();
+          await vi.waitFor(() => expect(f.product.getSnapshot().reviewSaving).toBe(false));
+          const restored = f.product.getSnapshot();
+          expect(f.service().listCards()).toEqual(cards);
+          expect(restored.summary).toEqual(before.summary);
+          expect(restored.undoId).toBeUndefined();
+          expect(restored.session).toEqual(before.session);
+          const question = f.content.querySelector("[data-recall-question]");
+          expect(question?.text).toBe(card.question);
+          expect(f.content.ownerDocument.activeElement).toBe(question);
+          expect(f.content.querySelector("[data-recall-answer]")).toBeUndefined();
+          expect(f.action("recall-reveal").disabled).toBe(false);
+        } finally { await f.view.onClose(); }
+      });
+    });
+
+    it("applies a double click and a replayed Undo only once", async () => {
+      const f = await start();
+      try {
+        const before = f.product.getSnapshot().session;
+        await f.grade("hard");
+        const id = f.product.getSnapshot().undoId!, undo = f.action("recall-undo");
+        f.adapter.write.mockClear();
+        undo.click(); undo.click();
+        await vi.waitFor(() => expect(f.product.getSnapshot().reviewSaving).toBe(false));
+        await f.product.undoRating(id);
+        expect(f.adapter.write.mock.calls.map(([path]) => path)).toEqual([`${recallRoot}/cards.previous.json`, cardsPath]);
+        expect(f.product.getSnapshot().session).toEqual(before);
+        expect(f.content.action("recall-undo")).toBeUndefined();
+        expect(f.product.getSnapshot().error).toBeUndefined();
+        expect(f.content.ownerDocument.activeElement).toBe(f.content.querySelector("[data-recall-question]"));
+      } finally { await f.view.onClose(); }
+    });
+
+    it.each(["grade", "undo"])("keeps the committed schedule if the %s write fails", async (operation) => {
+      const f = await start();
+      try {
+        await f.grade("easy");
+        if (operation === "grade") f.action("recall-reveal").click();
+        const before = f.product.getSnapshot(), bytes = f.files.get(cardsPath);
+        const write = f.adapter.write.getMockImplementation()!;
+        // Let the rolling backup succeed and fail the primary write.
+        f.adapter.write.mockImplementationOnce(write).mockRejectedValueOnce(new Error("EIO"));
+        f.action(operation === "grade" ? "recall-good" : "recall-undo").click();
+        await vi.waitFor(() => expect(f.product.getSnapshot().loadState).toBe("unavailable"));
+        expect(f.product.getSnapshot()).toMatchObject({ session: before.session, error: "review" });
+        expect(f.adapter.write.mock.calls.at(-1)?.[0]).toBe(cardsPath);
+        expect(f.files.get(cardsPath)).toBe(bytes);
+        await f.product.retryLoad();
+        expect(f.product.getSnapshot().undoId).toBe(before.undoId);
+        await f.product.undoRating(before.undoId!);
+        expect(f.product.getSnapshot().summary?.due).toBe(2);
+        expect(f.product.getSnapshot().session).toBeUndefined();
+      } finally { await f.view.onClose(); }
+    });
+
+    it("does not reopen a lesson closed during Undo", async () => {
+      const f = await start(), entered = gate(), hold = gate();
+      try {
+        const cards = f.service().listCards();
+        await f.grade("good");
+        const write = f.adapter.write.getMockImplementation()!;
+        f.adapter.write.mockImplementationOnce(write).mockImplementationOnce(async (path, raw) => {
+          entered.release(); await hold.promise; await write(path, raw);
+        });
+        f.action("recall-undo").click();
+        await entered.promise;
+        f.action("recall-back").click();
+        expect(f.product.getSnapshot().session).toBeUndefined();
+        hold.release();
+        await vi.waitFor(() => expect(f.product.getSnapshot().reviewSaving).toBe(false));
+        expect(f.service().listCards()).toEqual(cards);
+        expect(f.product.getSnapshot().session).toBeUndefined();
+        expect(f.content.action("recall-reveal")).toBeUndefined();
+      } finally { hold.release(); await f.view.onClose(); }
+    });
   });
 
   it("uses the current scope and existing study plan when entering the library", async () => {

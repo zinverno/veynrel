@@ -241,7 +241,7 @@ export class RecallProductController implements RecallProductPort {
   }
 
   async undoRating(eventId: string) {
-    if (!this.ready) return;
+    if (!this.ready || this.service!.undoId() !== eventId) return;
     const session = this.session;
     const previous = session?.previous;
     await this.updateStudy(async () => {
@@ -327,7 +327,7 @@ export class RecallProductController implements RecallProductPort {
     finally {
       // Navigation/close invalidates the object identity, but never cancels an issued write or resurrects its UI.
       if (committed && this.session === session && !this.disposed) {
-        const id = session.planned && this.service!.undoId();
+        const id = this.service!.undoId();
         session.previous = id ? { id, card: session.card, elapsed: session.elapsed ?? 0 } : undefined;
         session.reviewed++; session.elapsed=(session.elapsed??0)+(session.activeMs??0);
         try { await this.selectNext(session); } catch { this.session = undefined; this.error = "session"; }
